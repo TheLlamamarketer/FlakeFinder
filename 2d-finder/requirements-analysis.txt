@@ -1,0 +1,12 @@
+# Versions used for the offline checks on Windows with Python 3.14.
+numpy==2.3.5
+pandas==2.3.3
+opencv-python==4.13.0.92
+scipy==1.16.3
+scikit-image==0.26.0
+xgboost==3.4.1
+catboost==1.2.10
+scikit-learn==1.8.0
+matplotlib==3.10.8
+tqdm==4.67.3
+Pillow==12.0.0
