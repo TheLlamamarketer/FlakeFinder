@@ -1,7 +1,7 @@
 import ctypes
 
 # Load the DSCam.dll
-dscam = ctypes.CDLL('./DSCam.dll')
+dscam = ctypes.CDLL('./KsCamExample/SDK/DSCam.dll')
 
 # Define the Other Definition code
 CAM_VERSION_MAX = 16  
