@@ -1,0 +1,143 @@
+{
+  "id": "wse2",
+  "material": "WSe2",
+  "substrate": "SiO2 on Si",
+  "oxide_thickness_nm": 90,
+  "reference": "images/reference.tif",
+  "reference_um_per_pixel": 0.029339853300734,
+  "annotation_project": "annotations/layers.krz",
+  "layers": [
+    {
+      "count": 1,
+      "name": "Monolayer",
+      "path": "masks/1L.tif",
+      "rgb": [
+        0,
+        220,
+        0
+      ],
+      "cmap": "Greens"
+    },
+    {
+      "count": 2,
+      "name": "Bilayer",
+      "path": "masks/2L.tif",
+      "rgb": [
+        0,
+        180,
+        255
+      ],
+      "cmap": "Blues"
+    },
+    {
+      "count": 3,
+      "name": "Trilayer",
+      "path": "masks/3L.tif",
+      "rgb": [
+        255,
+        165,
+        0
+      ],
+      "cmap": "Oranges"
+    },
+    {
+      "count": 4,
+      "name": "Quadlayer",
+      "path": "masks/4L.tif",
+      "rgb": [
+        220,
+        0,
+        220
+      ],
+      "cmap": "Purples"
+    },
+    {
+      "count": 5,
+      "name": "Pentalayer",
+      "path": "masks/5L.tif",
+      "rgb": [
+        220,
+        0,
+        0
+      ],
+      "cmap": "Reds"
+    }
+  ],
+  "views": [
+    {
+      "id": "refocus",
+      "path": "images/refocus.tif",
+      "original_name": "WSe2 test03.tif",
+      "expected_scale_to_reference": 1.0,
+      "effective_um_per_pixel": 0.029339853300734,
+      "stored_calibration_is_stale": false,
+      "objective_magnification_x": 100
+    },
+    {
+      "id": "survey_04",
+      "path": "images/survey_04.tif",
+      "original_name": "WSe2 test04.tif",
+      "expected_scale_to_reference": 0.2,
+      "effective_um_per_pixel": 0.14669926650367,
+      "stored_calibration_is_stale": true,
+      "objective_magnification_x": 20
+    },
+    {
+      "id": "survey_05",
+      "path": "images/survey_05.tif",
+      "original_name": "WSe2 test05.tif",
+      "expected_scale_to_reference": 0.1,
+      "effective_um_per_pixel": 0.293398533007335,
+      "stored_calibration_is_stale": false,
+      "objective_magnification_x": 10
+    },
+    {
+      "id": "survey_06",
+      "path": "images/survey_06.tif",
+      "original_name": "WSe2 test06.tif",
+      "expected_scale_to_reference": 0.05,
+      "effective_um_per_pixel": 0.58679706601467,
+      "stored_calibration_is_stale": false,
+      "objective_magnification_x": 5
+    }
+  ],
+  "files": {
+    "images/reference.tif": {
+      "sha256": "710d4415db4b0732e31445e17a449adeec219da497b8fa453b96a2fc5a265d3a"
+    },
+    "images/refocus.tif": {
+      "sha256": "e27c9fd3f718352227c18bd5c2e7c6e255c31ac07d1a998a6b73e1806f1e388b"
+    },
+    "images/survey_04.tif": {
+      "sha256": "f1744f1bb87c50f628762a5dc3374334b4bbd6817c72fa90bbe0094bb77bbfa0"
+    },
+    "images/survey_05.tif": {
+      "sha256": "c988f161b0bcff3dc9a303cc2c00016bab8350faac06fd7f04c577284ec1f3ca"
+    },
+    "images/survey_06.tif": {
+      "sha256": "72e782aaa253b401052ab128d23793f945c5c3f137232c78ffcfea5d37af70e2"
+    },
+    "masks/1L.tif": {
+      "sha256": "3f0d4f0bab328abbd7b5409313b0fed5c50af48f119857335ef84f6f40213d3b"
+    },
+    "masks/2L.tif": {
+      "sha256": "3687383f37b50915be5c8c6ce2da30184109168adb625979d6dde1f8effa9638"
+    },
+    "masks/3L.tif": {
+      "sha256": "03c68022438f6ecccdb6c8fae7760af5b153989ef69369d0b8921a68c135df06"
+    },
+    "masks/4L.tif": {
+      "sha256": "719d1d16c0c31672f3cf40c70d84cf53520166af3579d0939588a4db5b8b5d57"
+    },
+    "masks/5L.tif": {
+      "sha256": "b6efdde95a6030405fc61c9df993643ca68670c0b7f9ff9be39ac9b24d0d534f"
+    },
+    "annotations/layers.krz": {
+      "sha256": "b8e018c73f8aa1d71c46a7cc6dc2743b9d820f4891d6df589674b27758b9bd3d"
+    }
+  },
+  "calibration_notes": "survey_04 has the original reference calibration stored in its TIFF, despite a registered 1/5 pixel scale. Its effective calibration here is corrected; original image bytes and its baked-in scale annotation are unchanged.",
+  "display_name": "WSe2",
+  "provenance_notes": "Same WSe2 sample imaged at 100x, 20x, 10x, and 5x, with an additional refocused 100x view. Only objective magnification was intentionally changed. Microscope differs from the one used in earlier work.",
+  "reference_objective_magnification_x": 100
+}

@@ -14,7 +14,7 @@ import shutil
 import xgboost as xgb
 import catboost as cat
 from sklearn.ensemble import AdaBoostClassifier
-from tqdm import tqdm
+from tqdm.auto import tqdm
 
 
 
@@ -173,8 +173,8 @@ def identify_monolayers(image_path_pattern, tol,show_prediction=False,save_predi
         segmented_image = prediction.reshape((grayscale_image.shape))
 
         if show_prediction:
-            print(file_number)
             plt.imshow(segmented_image, cmap='gray')
+            plt.title(file_number)
             plt.axis('off')
             plt.show()
             

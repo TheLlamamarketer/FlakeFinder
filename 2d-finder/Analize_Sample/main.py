@@ -7,7 +7,7 @@ BASE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE_DIR.parent))
 TRAINING_DIR = BASE_DIR / "train"
 MASK_DIR = BASE_DIR / "Mask"
-SAMPLE_DIR = BASE_DIR / "test"
+SAMPLE_DIR = BASE_DIR.parent / "Dataset" / "test" / "Test" / "SiO2" / "mono"
 DETECTED_DIR = BASE_DIR / "detected"
 MODEL_TYPE = "XGB"  # XGB, CAT, or ADA
 MIN_FLAKE_AREA = 100  # Square micrometers
