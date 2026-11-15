@@ -1,5 +1,19 @@
 # Nikon camera diagnostic and capture
 
+For a visit without Codex access, follow [LAB_WALKTHROUGH.md](LAB_WALKTHROUGH.md).
+It includes an extensive camera-only `lab-tests` suite, RAM/disk/stability
+measurements, motion prerequisites, Z-stack experiments and evidence packaging.
+
+The modular cross-grid focus application is documented in
+[CALIBRATION.md](CALIBRATION.md). Start with
+`python -m Nikon_test.calibration doctor`, then the camera-only `capture`
+command. It includes TIFF acquisition, saved-stack analysis, cross detection,
+coarse/fine focus, per-objective profiles, plane/uncertainty reports and an
+offline test suite under `Nikon_test/tests`. Physical image retrieval and the
+new calibration/motion workflows still require microscope validation.
+
+The original standalone diagnostic below remains available.
+
 `probing.py` is a small Windows test for the Nikon DSCam SDK. It uses the
 64-bit `DSCam.dll` in this folder and requires 64-bit Python plus the Nikon
 camera driver on the microscope PC. The SDK declarations and original C++
@@ -11,24 +25,35 @@ From the repository root:
 ```powershell
 python Nikon_test/probing.py
 python Nikon_test/probing.py --open --index 0
-python Nikon_test/probing.py --capture results/nikon/frame1 --index 0 --timeout 15
+python -m pip install Pillow
+python Nikon_test/probing.py --capture results/nikon/frame1 --timeout 15
 ```
 
 The first command lists cameras, including simulator devices. The second opens
 and closes the selected camera. The third starts live frame transfer and saves
-one frame. It writes:
+one frame. Capture automatically selects the unique physical DS-Fi3 (type 5);
+an explicit index must also refer to a physical DS-Fi3. It writes:
 
-- `frame1.bin`: original pixel bytes followed by the SDK's 256-byte image
-  information block.
+- `frame1.bin`: the entire original SDK buffer. Pixel bytes occupy
+  `image_bytes` bytes, followed by Nikon's information line, whose first 256
+  bytes contain packed frame metadata.
 - `frame1.json`: dimensions, pixel format, exposure, gain, frame number and
   transfer information.
-- `frame1.png`: when Pillow is installed and the returned format is RGB24,
+- `frame1.png`: a lossless image when the returned format is RGB24,
   Mono16 or Y16 with tightly packed pixels.
 
-Install Pillow with `python -m pip install Pillow` if a PNG is wanted. The
-binary and JSON files are saved without it. RGB48, YUV444 and Raw16 currently
+Pillow is required before capture. RGB48, YUV444 and Raw16 currently
 remain in the original binary form because their display conversion needs
-validation against actual camera frames. A missing image event may mean the
+validation against actual camera frames; these formats cause an explicit error
+after preserving the binary and JSON files. No resizing, normalization or
+8-bit conversion is performed. RGB24 is decoded as BGR bytes, following the
+C++ sample's direct copy into a Windows bitmap; verify colors and orientation
+against a recognizable scene on the first hardware test.
+
+This saves exactly one retrieved frame, then stops transfer. The SDK may stream
+several frames before stopping; it does not promise exactly one sensor exposure.
+The timeout bounds the event wait, not native SDK calls. No exposure, white
+balance, gain or trigger settings are changed. A missing image event may mean the
 camera is in trigger mode, another program owns it, or the camera/driver is
 not transferring frames. The script reports SDK return codes and transfer
 errors to help distinguish these cases.
@@ -36,3 +61,14 @@ errors to help distinguish these cases.
 The camera and driver must be tested on the microscope PC. Start with device
 listing, then open/close, then capture. Keep the console output and the
 `.json` file if capture fails or the PNG does not match Nikon's software.
+
+Device enumeration, opening and frame-size querying have already succeeded on
+the physical DS-Fi3. Image retrieval/export remains unverified on hardware.
+The header does not state units for `uiFrameInterval`, so its value is recorded
+without assigning units. Close NIS-Elements before the direct acquisition test.
+
+Offline tests (test doubles only; never used by the capture command):
+
+```powershell
+python -m unittest tests.test_nikon_probe -v
+```

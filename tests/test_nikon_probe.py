@@ -40,6 +40,9 @@ class FakeSDK:
         struct.pack_into("<H", info, 0, 7)
         struct.pack_into("<I", info, 8, 1000)
         info[66] = 1
+        info[64] = 3
+        struct.pack_into("<I", info, 68, 123)
+        struct.pack_into("<I", info, 92, 262)
         struct.pack_into("<HH", info, 84, 2, 1)
         struct.pack_into("<H", info, 104, 120)
         C.memmove(image.buffer, pixels + info, 262)
@@ -49,6 +52,38 @@ class FakeSDK:
 
 
 class ProbeTests(unittest.TestCase):
+    def test_windows_abi(self):
+        self.assertEqual(C.sizeof(probing.Device), 232)
+        self.assertEqual(C.sizeof(probing.Image), 48)
+        self.assertEqual(C.sizeof(probing.Event), 552)
+        self.assertEqual(C.sizeof(probing.ImageInfo), 256)
+        self.assertEqual(probing.ImageInfo.width.offset, 84)
+        self.assertEqual(probing.ImageInfo.gain.offset, 104)
+
+    def test_png_preserves_rgb_without_resizing(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "frame"
+            probing.save_preview(bytes((0, 0, 255, 0, 255, 0)),
+                                 {"width": 2, "height": 1, "color_code": 1}, output)
+            with Image.open(output.with_suffix(".png")) as image:
+                self.assertEqual(image.size, (2, 1))
+                self.assertEqual(list(image.getdata()), [(255, 0, 0), (0, 255, 0)])
+
+    def test_metadata_rejects_wrong_camera_and_sizes(self):
+        device = probing.Device()
+        device.serial = 123
+        info = probing.ImageInfo()
+        info.camera_type, info.serial = 3, 123
+        info.width, info.height, info.color, info.frame_size = 2, 1, 1, 262
+        probing.validate_frame(b"123456" + bytes(info), 6, 262, device)
+        info.frame_size = 999
+        with self.assertRaisesRegex(RuntimeError, "frame size"):
+            probing.validate_frame(b"123456" + bytes(info), 6, 262, device)
+        info.frame_size, info.camera_type = 262, 1
+        with self.assertRaisesRegex(RuntimeError, "identity"):
+            probing.validate_frame(b"123456" + bytes(info), 6, 262, device)
+
     def test_capture_preserves_pixels_and_metadata(self):
         sdk = FakeSDK()
         device = probing.Device()

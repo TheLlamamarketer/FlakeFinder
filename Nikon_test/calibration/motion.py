@@ -1,0 +1,189 @@
+"""Opt-in bounded movement, using only interfaces present in this repository.
+
+Never import the old NikonFocus module: it constructs a COM object on import.
+NikonLV.py is the authoritative generated interface for properties and AbortZ.
+"""
+
+import math
+import time
+import warnings
+
+import numpy as np
+
+
+def wait_at(read, target, tolerance, timeout, settle):
+    """Require readback inside tolerance continuously for the settling time."""
+    deadline, stable_since = time.monotonic()+timeout, None
+    target = np.asarray(target, float)
+    while time.monotonic() < deadline:
+        actual = np.asarray(read(), float)
+        if actual.shape != target.shape or not np.isfinite(actual).all():
+            raise RuntimeError("Invalid position readback")
+        if np.max(abs(actual-target)) <= tolerance:
+            stable_since = stable_since if stable_since is not None else time.monotonic()
+            if time.monotonic()-stable_since >= settle:
+                return actual.tolist()
+        else:
+            stable_since = None
+        time.sleep(0.02)
+    raise TimeoutError(f"Motion did not settle at {target.tolist()}")
+
+
+class NikonZ:
+    def __init__(self, settings, allow_motion=False, drive=None):
+        self.settings, self.allow_motion = settings, allow_motion
+        self.drive, self.owner, self.com = drive, None, None
+
+    def __enter__(self):
+        if self.drive is None:
+            import pythoncom
+            from win32com.client import Dispatch
+            self.com = pythoncom
+            self.com.CoInitialize()
+            try:
+                self.owner = Dispatch("Nikon.LvMic.NikonLv.1")
+                self.drive = self.owner.ZDrive
+            except BaseException:
+                self.com.CoUninitialize()
+                self.com = None
+                raise
+        try:
+            # Nikon EnumStatus: True=1, False=0, Unknown=-1. Unknown is truthy
+            # in Python and must never be mistaken for a mounted controller.
+            if self.drive.IsMounted != 1:
+                raise RuntimeError("Nikon Z drive is not confirmed mounted")
+            return self
+        except BaseException:
+            self.__exit__(None, None, None)
+            raise
+
+    def status(self):
+        values = {}
+        for name in ("IsMounted", "Position", "Unit", "ValuePerUnit", "LowerLimit", "UpperLimit",
+                     "SoftwareLowerLimit", "SoftwareUpperLimit", "Tolerance", "Speed"):
+            values[name] = getattr(self.drive, name)
+        values["configured_units_per_um"] = self.settings.z_units_per_um
+        return values
+
+    def position_um(self):
+        factor = self.settings.z_units_per_um
+        if factor is None or not math.isfinite(factor) or factor <= 0:
+            raise ValueError("Verify z_units_per_um before interpreting Z readback")
+        position = float(self.drive.Position)/factor
+        if not math.isfinite(position):
+            raise RuntimeError("Nonfinite Z position")
+        return position
+
+    def check_target(self, z):
+        self.settings.validate()
+        if not math.isfinite(z) or not self.settings.z_min_um <= z <= self.settings.z_max_um:
+            raise ValueError(f"Z target {z} outside configured travel limits")
+        raw = round(z*self.settings.z_units_per_um)
+        if not -(2**31) <= raw < 2**31:
+            raise ValueError("Z target exceeds native signed 32-bit range")
+        quantized = raw/self.settings.z_units_per_um
+        if not self.settings.z_min_um <= quantized <= self.settings.z_max_um:
+            raise ValueError("Quantized Z target outside configured travel limits")
+        return raw, quantized
+
+    def move_um(self, z):
+        if not self.allow_motion:
+            raise PermissionError("Movement requires --allow-motion")
+        raw, target = self.check_target(z)
+        try:
+            self.drive.MoveAbsolute(raw)
+            return float(wait_at(self.position_um, target, self.settings.z_tolerance_um,
+                                 self.settings.timeout_s, self.settings.settle_s))
+        except BaseException:
+            try:
+                self.abort()
+            except Exception as exc:
+                warnings.warn(f"Z abort failed: {exc}", RuntimeWarning)
+            raise
+
+    def abort(self):
+        self.drive.AbortZ()
+
+    def __exit__(self, exc_type, exc, traceback):
+        self.drive = self.owner = None
+        if self.com:
+            self.com.CoUninitialize()
+            self.com = None
+
+
+class TangoXY:
+    """Existing Tango commands: ?pos readback and moa x y absolute move.
+
+    No guessed stop command is sent. On an XY timeout the run stops issuing
+    commands; the operator must use the controller stop if motion continues.
+    """
+
+    def __init__(self, settings, allow_motion=False, serial_port=None):
+        self.settings, self.allow_motion = settings, allow_motion
+        self.serial = serial_port
+
+    def __enter__(self):
+        if self.serial is None:
+            import serial
+            self.serial = serial.Serial(self.settings.xy_port, self.settings.xy_baud,
+                                        timeout=1, write_timeout=1)
+        return self
+
+    def position_native(self):
+        self.serial.reset_input_buffer()
+        self.serial.write(b"?pos\r\n")
+        response = self.serial.read_until(b"\r").decode("ascii").strip()
+        parts = response.split()
+        if len(parts) < 2:
+            raise RuntimeError(f"Invalid Tango position response: {response!r}")
+        try:
+            position = [float(parts[0]), float(parts[1])]
+        except ValueError:
+            raise RuntimeError(f"Invalid Tango position response: {response!r}") from None
+        if not np.isfinite(position).all():
+            raise RuntimeError("Nonfinite Tango position")
+        return position
+
+    def position_um(self):
+        factor = self.settings.xy_units_per_um
+        if factor is None or not math.isfinite(factor) or factor <= 0:
+            raise ValueError("Verify xy_units_per_um before interpreting XY readback")
+        return (np.asarray(self.position_native())/factor).tolist()
+
+    def check_target(self, xy):
+        self.settings.validate(xy=True)
+        xy = np.asarray(xy, float)
+        limits = np.asarray(self.settings.xy_limits_um)
+        if xy.shape != (2,) or not np.isfinite(xy).all() or (xy < limits[:, 0]).any() or (xy > limits[:, 1]).any():
+            raise ValueError(f"XY target outside configured travel limits: {xy}")
+
+    def move_um(self, xy):
+        if not self.allow_motion:
+            raise PermissionError("Movement requires --allow-motion")
+        self.check_target(xy)
+        x, y = np.asarray(xy)*self.settings.xy_units_per_um
+        self.serial.write(f"moa {x:.9f} {y:.9f}\r\n".encode("ascii"))
+        return wait_at(self.position_um, xy, self.settings.xy_tolerance_um,
+                       self.settings.timeout_s, self.settings.settle_s)
+
+    def __exit__(self, exc_type, exc, traceback):
+        if self.serial:
+            self.serial.close()
+
+
+def make_plan(origin, column, row, rows, columns, z_seed):
+    origin, column, row = map(lambda a: np.asarray(a, float), (origin, column, row))
+    if any(a.shape != (2,) or not np.isfinite(a).all() for a in (origin, column, row)):
+        raise ValueError("Plan vectors must be finite XY pairs in micrometres")
+    if abs(np.linalg.det(np.column_stack((column, row)))) < 1e-9:
+        raise ValueError("Row and column vectors must span a plane")
+    if not 1 <= rows <= 1000 or not 1 <= columns <= 1000 or rows*columns > 10000 or not math.isfinite(z_seed):
+        raise ValueError("Invalid plan dimensions or Z seed")
+    sites = []
+    for j in range(rows):
+        for i in (range(columns) if j % 2 == 0 else reversed(range(columns))):
+            x, y = origin+i*column+j*row
+            sites.append({"id": f"r{j:03d}_c{i:03d}", "row": j, "column": i,
+                          "x_um": float(x), "y_um": float(y), "z_seed_um": z_seed})
+    return {"units": "um", "sites": sites,
+            "note": "Measured stage vectors; local IDs, no OCR or inferred 200 um pitch"}

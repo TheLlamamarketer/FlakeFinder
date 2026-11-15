@@ -1,0 +1,194 @@
+import json
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+
+from Nikon_test.calibration.acquisition import capture_stack, calibrate_site, validate_sweep, calibrate_plan
+from Nikon_test.calibration.camera import ConstantSettings
+from Nikon_test.calibration.cli import main
+from Nikon_test.calibration.motion import NikonZ, TangoXY, make_plan, wait_at
+from Nikon_test.tests.fixtures import FakeCamera, FakeZ, profile, settings
+
+
+class MotionTests(unittest.TestCase):
+    def test_unknown_mount_status_refused(self):
+        for value in (-1,0,None):
+            with self.subTest(status=value), self.assertRaisesRegex(RuntimeError,"confirmed mounted"):
+                with NikonZ(settings(),drive=SimpleNamespace(IsMounted=value)):
+                    pass
+
+    def test_z_property_units_and_quantization(self):
+        drive = SimpleNamespace(IsMounted=True,Position=200,AbortZ=lambda: None)
+        calls = []
+        def move(raw):
+            calls.append(raw)
+            drive.Position = raw
+        drive.MoveAbsolute = move
+        with NikonZ(settings(),True,drive) as z:
+            self.assertEqual(z.position_um(),10)
+            self.assertEqual(z.move_um(1.23),1.25)
+        self.assertEqual(calls,[25])
+
+    def test_no_motion_without_opt_in_and_no_motion_outside_limits(self):
+        drive = SimpleNamespace(Position=0,IsMounted=True,MoveAbsolute=lambda _: self.fail("Unexpected movement"))
+        z = NikonZ(settings(),drive=drive)
+        with self.assertRaises(PermissionError):
+            z.move_um(1)
+        z.allow_motion = True
+        for value in (100,float("nan")):
+            with self.assertRaises(ValueError):
+                z.move_um(value)
+
+    def test_z_timeout_aborts(self):
+        aborted = []
+        drive = SimpleNamespace(Position=0,IsMounted=True,MoveAbsolute=lambda _: None,
+                                AbortZ=lambda: aborted.append(True))
+        with self.assertRaises(TimeoutError):
+            NikonZ(settings(),True,drive).move_um(1)
+        self.assertEqual(aborted,[True])
+
+    def test_readback_nan_and_unsettled_motion_rejected(self):
+        with self.assertRaises(RuntimeError):
+            wait_at(lambda: float("nan"),1,0.1,1,0)
+        with self.assertRaises(TimeoutError):
+            wait_at(lambda: 0,1,0.1,0.01,0)
+
+    def test_tango_native_units_and_exact_command(self):
+        class Serial:
+            def __init__(self):
+                self.commands = []
+            def reset_input_buffer(self):
+                pass
+            def write(self,cmd):
+                self.commands.append(cmd)
+            def read_until(self,ending):
+                return b"0.100000 0.200000 0\r"
+            def close(self):
+                pass
+        serial = Serial()
+        with TangoXY(settings(),True,serial) as xy:
+            self.assertEqual(xy.position_um(),[100,200])
+            self.assertEqual(xy.move_um([100,200]),[100,200])
+        self.assertIn(b"moa 0.100000000 0.200000000\r\n",serial.commands)
+        self.assertTrue(all(b"!pos" not in c for c in serial.commands))
+
+    def test_sweep_rejects_limits_resolution_and_backlash_overrun(self):
+        z = FakeZ()
+        for positions in ([-21,0,1],[0,0.01,0.02],[1,0,-1]):
+            with self.assertRaises(ValueError):
+                validate_sweep(z,positions)
+        z.settings.backlash_um = 1
+        with self.assertRaises(ValueError):
+            validate_sweep(z,[-20,-19,-18])
+        self.assertEqual(z.moves,[])
+
+    def test_measured_plan_preserves_rotation_and_serpentine_order(self):
+        plan = make_plan([10,20],[200,10],[-10,200],2,3,1)
+        self.assertEqual([s["column"] for s in plan["sites"]],[0,1,2,2,1,0])
+        self.assertEqual([plan["sites"][3][k] for k in ("x_um","y_um")],[400,240])
+        with self.assertRaises(ValueError):
+            make_plan([0,0],[1,0],[2,0],2,2,1)
+
+
+class AcquisitionTests(unittest.TestCase):
+    def test_fine_resolution_failure_is_detected_before_coarse_motion(self):
+        z = FakeZ()
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaises(ValueError):
+                calibrate_site(FakeCamera(z),z,profile(fine_step_um=0.01),Path(folder)/"site")
+        self.assertEqual(z.moves,[])
+
+    def test_disk_failure_aborts_without_more_motion(self):
+        z = FakeZ()
+        with tempfile.TemporaryDirectory() as folder:
+            with patch("Nikon_test.calibration.acquisition.write_tiff",side_effect=OSError("disk full")):
+                with self.assertRaisesRegex(OSError,"disk full"):
+                    capture_stack(FakeCamera(z),z,profile(),[-1,0,1],1,1,folder)
+            self.assertTrue(z.aborted)
+            self.assertEqual(z.moves,[-1])
+            self.assertTrue((Path(folder)/"failure.json").exists())
+
+    def test_debug_stack_records_readback_and_lossless_images(self):
+        z = FakeZ()
+        with tempfile.TemporaryDirectory() as folder:
+            result = capture_stack(FakeCamera(z),z,profile(),[-1,0,1],2,1,folder)
+            self.assertEqual(result["status"],"complete")
+            self.assertEqual([f["z_um"] for f in result["frames"]],[-1,-1,0,0,1,1])
+            self.assertEqual(len(list(Path(folder).glob("*.tif"))),6)
+            self.assertEqual(z.moves,[-1,0,1])
+
+    def test_stack_failure_keeps_partial_manifest_and_aborts_without_return_move(self):
+        z = FakeZ()
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaises(TimeoutError):
+                capture_stack(FakeCamera(z,fail_at=3),z,profile(),[-1,0,1],1,1,folder)
+            manifest = json.loads((Path(folder)/"stack.json").read_text())
+            self.assertEqual(manifest["status"],"incomplete")
+            self.assertEqual(len(manifest["frames"]),1)
+            self.assertTrue(z.aborted)
+            self.assertEqual(z.moves,[-1,0])
+
+    def test_coarse_fine_verification_saves_only_selected_images_by_default(self):
+        z = FakeZ()
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"site"
+            result = calibrate_site(FakeCamera(z),z,profile(),path,repeats=2)
+            self.assertEqual(result["status"],"accepted",result)
+            self.assertAlmostEqual(result["focus"]["z_um"],0.3,delta=0.2)
+            self.assertTrue((path/"focused.tif").is_file())
+            self.assertFalse(list(path.glob("fine_*.tif")))
+            self.assertEqual(len(list(path.glob("*.tif"))),2)
+            self.assertGreaterEqual(result["verification_ratio"],0.8)
+
+    def test_missing_cross_does_not_move_z(self):
+        z = FakeZ()
+        with tempfile.TemporaryDirectory() as folder:
+            result = calibrate_site(FakeCamera(z,empty=True),z,profile(),Path(folder)/"site")
+            self.assertEqual(result["status"],"skipped")
+            self.assertEqual(z.moves,[])
+
+    def test_automatic_exposure_fails_before_movement(self):
+        z, camera = FakeZ(), FakeCamera(FakeZ())
+        get = camera.next_frame
+        def automatic(timeout):
+            frame = get(timeout)
+            frame.metadata["exposure_mode"] = 0
+            return frame
+        camera.next_frame = automatic
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(RuntimeError,"manual exposure"):
+                capture_stack(camera,z,profile(),[-1,0,1],1,1,folder)
+        self.assertEqual(z.moves,[])
+
+    def test_multi_site_run_skips_missing_crosses(self):
+        z = FakeZ()
+        class XY:
+            def __init__(self):
+                self.value = [0,0]
+            def check_target(self,xy):
+                pass
+            def move_um(self,xy):
+                self.value = xy
+            def position_um(self):
+                return self.value
+        xy = XY()
+        objective = profile(pixel_to_stage_um=[[0.1,0],[0,0.1]])
+        plan = make_plan([0,0],[200,0],[0,200],1,2,0)
+        with tempfile.TemporaryDirectory() as folder:
+            result = calibrate_plan(FakeCamera(z,empty=True),z,xy,objective,plan,folder,repeats=1)
+            self.assertEqual(result["status"],"complete")
+            self.assertEqual([s["status"] for s in result["sites"]],["skipped","skipped"])
+            self.assertTrue((Path(folder)/"height_map.png").is_file())
+
+    def test_cli_motion_gate_before_hardware_import(self):
+        with tempfile.TemporaryDirectory() as folder:
+            config = Path(folder)/"config.json"
+            main(["init-config",str(config)])
+            with patch("Nikon_test.calibration.camera.NikonCamera", side_effect=AssertionError("hardware opened")):
+                with self.assertRaises(PermissionError):
+                    main(["focus","--config",str(config),"--objective","20","--output",str(Path(folder)/"out")])
+            self.assertFalse((Path(folder)/"out").exists())

@@ -6,6 +6,7 @@ See KsCamExample/SDK/include/DSCam*.h for the SDK declarations.
 import argparse
 import ctypes as C
 import json
+import math
 import os
 from pathlib import Path
 import struct
@@ -45,12 +46,62 @@ class TransferError(C.Structure):
                 ("received", C.c_uint32), ("expected", C.c_uint32)]
 
 
+class VariantData(C.Union):
+    # Largest native member is wchar_t[256]; uint64 enforces native alignment.
+    # Opaque: no feature API reads or writes these values.
+    _fields_ = [("text", C.c_wchar * 256), ("alignment", C.c_uint64)]
+
+
+class Variant(C.Structure):
+    _fields_ = [("type", C.c_int32), ("data", VariantData)]
+
+
+class FeatureEvent(C.Structure):
+    _fields_ = [("tick", C.c_uint32), ("tick64", C.c_uint64),
+                ("feature_id", C.c_uint32), ("variant", Variant)]
+
+
+class SignalEvent(C.Structure):
+    _fields_ = [("tick", C.c_uint32), ("tick64", C.c_uint64),
+                ("type", C.c_int32)]
+
+
+class BusResetEvent(C.Structure):
+    _fields_ = [("tick", C.c_uint32), ("tick64", C.c_uint64),
+                ("code", C.c_int32), ("image_cleared", C.c_bool)]
+
+
 class EventData(C.Union):
-    _fields_ = [("image", ImageEvent), ("error", TransferError)]
+    _fields_ = [("image", ImageEvent), ("error", TransferError),
+                ("feature", FeatureEvent), ("signal", SignalEvent),
+                ("bus_reset", BusResetEvent)]
 
 
 class Event(C.Structure):
     _fields_ = [("type", C.c_int32), ("data", EventData)]
+
+
+class ImageInfo(C.LittleEndianStructure):
+    """CAM_ImageInfo: packed fields through gain; unused tail preserved."""
+    _pack_ = 1
+    _fields_ = [
+        ("frame_number", C.c_uint16), ("trigger_option", C.c_uint16),
+        ("multi_exposure", C.c_uint16), ("reserved006", C.c_ubyte * 2),
+        ("exposure_us", C.c_uint32), ("focus", C.c_uint32 * 4),
+        ("reserved028", C.c_ubyte * 36),
+        ("camera_type", C.c_uint8), ("mode", C.c_uint8),
+        ("color", C.c_uint8), ("trigger_mode", C.c_uint8),
+        ("serial", C.c_uint32), ("firmware", C.c_uint32),
+        ("fpga", C.c_uint32), ("usb_dc", C.c_uint16),
+        ("reserved082", C.c_ubyte * 2),
+        ("width", C.c_uint16), ("height", C.c_uint16),
+        ("roi_left", C.c_uint16), ("roi_top", C.c_uint16),
+        ("frame_size", C.c_uint32),
+        ("exposure_mode", C.c_uint8), ("exposure_bias", C.c_int8),
+        ("tone", C.c_uint8), ("scene", C.c_uint8),
+        ("reserved100", C.c_ubyte * 4), ("gain", C.c_uint16),
+        ("unused106", C.c_ubyte * 150),
+    ]
 
 
 CALLBACK = C.CFUNCTYPE(None, C.c_uint32, C.POINTER(Event), C.c_void_p)
@@ -60,7 +111,7 @@ TYPES = {0: "Unknown", 1: "DS-Ri2", 2: "DS-Ri2 simulator",
          8: "Digital Sight 10 simulator"}
 COLORS = {1: "RGB24", 2: "YUV444", 3: "Mono16", 4: "RGB48",
           5: "Y16", 6: "Raw16"}
-INFO_SIZE = 256  # Packed CAM_ImageInfo
+INFO_SIZE = C.sizeof(ImageInfo)
 MAX_FRAME = 143460000  # CAM_FEA_FRAME_SIZE_MAX
 DLL_DIR_HANDLES = []
 ACTIVE_CALLBACKS = {}
@@ -72,6 +123,9 @@ def ok(code, action):
 
 
 def load_sdk(path):
+    if (C.sizeof(C.c_void_p), C.sizeof(C.c_wchar), C.sizeof(Device),
+        C.sizeof(Image), C.sizeof(Event), C.sizeof(ImageInfo)) != (8, 2, 232, 48, 552, 256):
+        raise RuntimeError("Unexpected ABI layout; use 64-bit Windows Python")
     if not path.is_file():
         raise RuntimeError(f"SDK DLL missing: {path}")
     with path.open("rb") as stream:
@@ -111,13 +165,11 @@ def save_preview(raw, metadata, basename):
     color = metadata["color_code"]
     channels = {1: 3, 3: 2, 5: 2}.get(color)
     if channels is None or len(raw) != width * height * channels:
-        print("Preview skipped: pixel layout needs camera validation")
-        return
+        raise RuntimeError("Unsupported pixel layout; original frame retained in .bin")
     try:
         from PIL import Image as PillowImage
     except ImportError:
-        print("Preview skipped: install Pillow for PNG export")
-        return
+        raise RuntimeError("Install Pillow for lossless PNG export") from None
     if color == 1:
         # The C++ sample passes RGB24 directly to a Windows BGR DIB.
         preview = PillowImage.frombytes("RGB", (width, height), raw,
@@ -127,6 +179,24 @@ def save_preview(raw, metadata, basename):
     path = basename.with_suffix(".png")
     preview.save(path)
     print(f"Saved {path}")
+
+
+def validate_frame(raw, image_size, frame_size, device):
+    if not 0 < image_size <= frame_size - INFO_SIZE:
+        raise RuntimeError(f"Invalid image size: {image_size}")
+    if len(raw) < image_size + INFO_SIZE:
+        raise RuntimeError("Truncated image information")
+    info = ImageInfo.from_buffer_copy(raw[image_size:image_size + INFO_SIZE])
+    if info.camera_type != 3 or info.serial != device.serial:
+        raise RuntimeError("Frame identity does not match the physical DS-Fi3")
+    if not (0 < info.width <= 2880 and 0 < info.height <= 2048):
+        raise RuntimeError(f"Invalid DS-Fi3 dimensions: {info.width}x{info.height}")
+    bytes_per_pixel = {1: 3, 2: 3, 3: 2, 4: 6, 5: 2, 6: 2}.get(info.color)
+    if bytes_per_pixel is None or image_size != info.width * info.height * bytes_per_pixel:
+        raise RuntimeError("Pixel format/dimensions do not match image byte count")
+    if info.frame_size != frame_size:
+        raise RuntimeError("Metadata frame size differs from queried buffer size")
+    return info
 
 
 def acquire(sdk, handle, device, index, basename, timeout):
@@ -152,15 +222,17 @@ def acquire(sdk, handle, device, index, basename, timeout):
             errors.append({"usb": error.usb, "driver": error.driver,
                            "received": error.received,
                            "expected": error.expected})
+        elif event.type == 9:
+            errors.append({"bus_reset": event.data.bus_reset.code})
 
     ok(sdk.CAM_SetEventCallback(handle, on_event, None), "set event callback")
     ACTIVE_CALLBACKS[handle] = on_event
     started = False
     try:
         buffers = C.c_uint32(3)  # CAM_CMD_StartFrameTransfer
+        started = True  # Attempt STOP even if START fails after partial initialization.
         ok(sdk.CAM_Command(handle, "CAM_CMD_START_FRAMETRANSFER",
                            C.byref(buffers)), "start frame transfer")
-        started = True
         print(f"Waiting up to {timeout:g} seconds for image...")
         if not ready.wait(timeout):
             raise RuntimeError(f"No image received; transfer errors: {errors}")
@@ -173,20 +245,17 @@ def acquire(sdk, handle, device, index, basename, timeout):
            "get image")
         if not 0 < image.size <= frame.size - INFO_SIZE:
             raise RuntimeError(f"Invalid image size: {image.size}")
-        raw = storage.raw[:image.size + INFO_SIZE]
-        info = raw[image.size:]
-        width, height = struct.unpack_from("<HH", info, 84)
-        if not width or not height:
-            raise RuntimeError("Frame metadata reports zero width or height")
-        color = info[66]
+        raw = storage.raw  # Preserve the entire SDK buffer, including its info line.
+        info = validate_frame(raw, image.size, frame.size, device)
+        width, height, color = info.width, info.height, info.color
         metadata = {
             "device_index": index, "device_name": device.name,
             "device_type": TYPES.get(device.type, f"unknown ({device.type})"),
             "serial": device.serial, "width": width, "height": height,
             "color_code": color, "color_format": COLORS.get(color, "unknown"),
-            "frame_number": struct.unpack_from("<H", info)[0],
-            "exposure_us": struct.unpack_from("<I", info, 8)[0],
-            "gain": struct.unpack_from("<H", info, 104)[0],
+            "frame_number": info.frame_number,
+            "exposure_us": info.exposure_us, "gain": info.gain,
+            "trigger_mode": info.trigger_mode,
             "image_bytes": image.size, "info_bytes": INFO_SIZE,
             "frame_buffer_bytes": frame.size,
             "frame_interval": frame.interval,
@@ -207,6 +276,8 @@ def acquire(sdk, handle, device, index, basename, timeout):
             code = sdk.CAM_Command(handle, "CAM_CMD_STOP_FRAMETRANSFER", None)
             if code:
                 print(f"Warning: stop transfer returned {code}", file=sys.stderr)
+                if sys.exc_info()[0] is None:
+                    raise RuntimeError(f"stop frame transfer: SDK error {code}")
         # Keep callback alive until CAM_Close in main.
 
 
@@ -218,13 +289,21 @@ def main(argv=None):
                         help="Open and close a selected camera")
     parser.add_argument("--capture", type=Path, metavar="BASENAME",
                         help="Save one frame as BASENAME.bin and BASENAME.json")
-    parser.add_argument("--index", type=int, default=0)
+    parser.add_argument("--index", type=int, default=None,
+                        help="Physical DS-Fi3 index; defaults to the unique physical DS-Fi3")
     parser.add_argument("--timeout", type=float, default=10)
     args = parser.parse_args(argv)
-    if args.index < 0 or args.timeout <= 0:
+    if (args.index is not None and args.index < 0) or not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("--index must be nonnegative and --timeout positive")
     if sys.platform != "win32":
         parser.error("Nikon DSCam requires Windows")
+    if C.sizeof(C.c_void_p) != 8 or C.sizeof(C.c_wchar) != 2:
+        parser.error("Use 64-bit Windows Python")
+    if args.capture:
+        try:
+            import PIL.Image  # Fail before opening the camera if PNG export is unavailable.
+        except ImportError:
+            parser.error("Install Pillow: python -m pip install Pillow")
     print(f"Python: {C.sizeof(C.c_void_p) * 8}-bit; DLL: {args.dll.resolve()}")
     sdk = load_sdk(args.dll.resolve())
     count = C.c_uint32()
@@ -234,15 +313,24 @@ def main(argv=None):
     try:
         if count.value > 32:
             raise RuntimeError(f"Implausible device count: {count.value}")
+        if count.value and not devices:
+            raise RuntimeError("SDK returned a null device list")
         print(f"Cameras found: {count.value}")
         for i in range(count.value):
             d = devices[i]
             print(f"[{i}] {d.name} ({TYPES.get(d.type, d.type)}), "
                   f"serial {d.serial}; firmware {d.firmware}; driver {d.driver}")
         if args.open or args.capture:
+            if args.index is None:
+                physical = [i for i in range(count.value) if devices[i].type == 5]
+                if len(physical) != 1:
+                    raise RuntimeError("Expected one physical DS-Fi3; specify --index")
+                args.index = physical[0]
             if args.index >= count.value:
                 raise RuntimeError(f"Camera index {args.index} unavailable")
             device = devices[args.index]
+            if device.type != 5:
+                raise RuntimeError("Selected device is not a physical DS-Fi3")
             handle = C.c_uint32()
             error = C.create_unicode_buffer(256)
             code = sdk.CAM_Open(args.index, C.byref(handle), 256, error)
@@ -254,11 +342,10 @@ def main(argv=None):
                     acquire(sdk, handle.value, device, args.index,
                             args.capture, args.timeout)
             finally:
-                try:
-                    ok(sdk.CAM_Close(handle.value), "close camera")
-                    print("Camera closed")
-                finally:
-                    ACTIVE_CALLBACKS.pop(handle.value, None)
+                # On close failure retain callback: SDK may still invoke it.
+                ok(sdk.CAM_Close(handle.value), "close camera")
+                ACTIVE_CALLBACKS.pop(handle.value, None)
+                print("Camera closed")
     finally:
         ok(sdk.CAM_CloseDevices(), "close device list")
 

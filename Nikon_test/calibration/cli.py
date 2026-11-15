@@ -1,0 +1,314 @@
+"""Command-line application. Hardware is opened only by explicit subcommands."""
+
+import argparse
+from dataclasses import asdict
+import importlib.metadata
+import json
+from pathlib import Path
+import platform
+import sys
+import time
+
+import numpy as np
+
+from .config import MotionSettings, Objective, load_config, z_positions
+from .images import new_run_directory, write_json, write_tiff
+
+
+def parser():
+    root = argparse.ArgumentParser(description="Nikon cross-grid focus calibration prototype")
+    commands = root.add_subparsers(dest="command", required=True)
+    commands.add_parser("doctor", help="Check Python/dependencies without loading a DLL or moving hardware")
+    p = commands.add_parser("lab-tests", help="Export camera throughput, RAM, disk and fixed-position stability tests; NO motion")
+    p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--dll",type=Path)
+    p.add_argument("--index",type=int)
+    p.add_argument("--timeout",type=float,default=15)
+    p.add_argument("--frames",type=int,default=300)
+    p.add_argument("--save-frames",type=int,default=60)
+    p.add_argument("--ram-frames",type=int,default=8)
+    p.add_argument("--ram-budget-mb",type=float,default=256)
+    p.add_argument("--fsync",action="store_true",help="Flush each live TIFF write through the OS; slower")
+    p = commands.add_parser("session-summary",help="Summarise a session's saved reports offline")
+    p.add_argument("source",type=Path)
+    p = commands.add_parser("bundle",help="Package saved session evidence offline, without deleting originals")
+    p.add_argument("source",type=Path)
+    p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--include-images",action="store_true",help="Include all files, including TIFF/raw frames; potentially large")
+    p = commands.add_parser("init-config", help="Write profiles with unmeasured values left null")
+    p.add_argument("output", type=Path)
+    p = commands.add_parser("inspect-image", help="Read NIS TIFF calibration candidates and camera identity; no hardware")
+    p.add_argument("inputs", type=Path, nargs="+")
+    p.add_argument("--output", type=Path, help="Optional new JSON file; no profile is modified")
+    descriptions = {
+        "capture": "Save one real DS-Fi3 frame as an uncompressed TIFF (no motion)",
+        "benchmark": "Measure camera delivery and optional TIFF writing (no motion)",
+        "stack": "Collect a bounded Z stack with readback and debug TIFFs",
+        "focus": "Coarse/fine focus and return verification at the current XY",
+        "run": "Visit a taught XY plan, center crosses and measure focus heights",
+    }
+    for name, description in descriptions.items():
+        p = commands.add_parser(name, help=description, description=description)
+        p.add_argument("--output", type=Path, required=True, help="New run directory (must not exist)")
+        p.add_argument("--dll", type=Path)
+        p.add_argument("--index", type=int)
+        p.add_argument("--timeout", type=float, default=15)
+        if name == "capture":
+            p.add_argument("--raw", action="store_true", help="Also preserve the full SDK buffer")
+        if name == "benchmark":
+            p.add_argument("--frames", type=int, default=100)
+            p.add_argument("--save-every", type=int, default=0, help="0=no TIFF I/O; 1=save all frames")
+        if name in ("stack", "focus", "run"):
+            add_profile(p)
+            p.add_argument("--allow-motion", action="store_true", help="Enable configured bounded physical motion")
+            p.add_argument("--repeats", type=int, default=3)
+        if name == "stack":
+            p.add_argument("--z-start", type=float, required=True)
+            p.add_argument("--z-stop", type=float, required=True)
+            p.add_argument("--z-step", type=float, required=True)
+        if name in ("focus", "run"):
+            p.add_argument("--save-stack", action="store_true", help="Retain debug TIFFs in addition to best/focused images")
+        if name == "run":
+            p.add_argument("--plan", type=Path, required=True)
+    p = commands.add_parser("motion-status", help="Read COM Z properties and optionally XY; no movement")
+    add_profile(p)
+    p.add_argument("--xy", action="store_true")
+    for name in ("detect", "analyze"):
+        p = commands.add_parser(name)
+        add_profile(p)
+        p.add_argument("input", type=Path, help="Image for detect; stack.json for analyze")
+        p.add_argument("--output", type=Path, required=True)
+    p = commands.add_parser("plan", help="Generate a serpentine grid from measured stage vectors; no hardware")
+    p.add_argument("--origin", nargs=2, type=float, required=True, metavar=("X_UM", "Y_UM"))
+    p.add_argument("--column-vector", nargs=2, type=float, required=True)
+    p.add_argument("--row-vector", nargs=2, type=float, required=True)
+    p.add_argument("--rows", type=int, required=True)
+    p.add_argument("--columns", type=int, required=True)
+    p.add_argument("--z-seed", type=float, required=True)
+    p.add_argument("--output", type=Path, required=True)
+    p = commands.add_parser("repeatability", help="Summarise repeated site.json measurements of the SAME physical cross")
+    p.add_argument("inputs", type=Path, nargs="+")
+    p.add_argument("--output", type=Path, required=True)
+    return root
+
+
+def add_profile(p):
+    p.add_argument("--config", type=Path, required=True)
+    p.add_argument("--objective", type=int, choices=(5, 10, 20, 50, 100), required=True)
+
+
+def doctor():
+    from Nikon_test import probing as abi
+    import ctypes as C
+    result = {"python": sys.version, "platform": platform.platform(), "bits": C.sizeof(C.c_void_p)*8,
+              "sdk_abi_sizes": {name: C.sizeof(getattr(abi, name)) for name in ("Device", "Image", "Event", "ImageInfo")},
+              "hardware_accessed": False}
+    result["dependencies"] = {}
+    for name in ("numpy", "opencv-python", "tifffile", "matplotlib", "pywin32", "pyserial", "psutil"):
+        try:
+            result["dependencies"][name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            result["dependencies"][name] = "not installed"
+    print(json.dumps(result, indent=2))
+
+
+def init_config(path):
+    profiles = {}
+    for magnification in (5, 10, 20, 50, 100):
+        profile = asdict(Objective(magnification))
+        del profile["magnification"]
+        profiles[str(magnification)] = profile
+    data = {"objectives": profiles, "motion": asdict(MotionSettings())}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as stream:
+        json.dump(data, stream, indent=2)
+        stream.write("\n")
+
+
+def camera_test(args):
+    from .camera import NikonCamera
+    if not np.isfinite(args.timeout) or args.timeout <= 0:
+        raise ValueError("Timeout must be positive and finite")
+    if args.command == "benchmark" and (not 2 <= args.frames <= 100000 or args.save_every < 0):
+        raise ValueError("Benchmark needs 2..100000 frames and save-every >= 0")
+    directory = new_run_directory(args.output)
+    timings = []
+    previous = None
+    skipped = 0
+    try:
+        with NikonCamera(args.dll, args.index) as camera:
+            if args.command == "capture":
+                frame = camera.next_frame(args.timeout)
+                write_tiff(directory/"frame.tif", frame.pixels, frame.metadata)
+                write_json(directory/"frame.json", frame.metadata)
+                if args.raw:
+                    (directory/"frame.bin").write_bytes(frame.raw)
+                print(json.dumps(frame.metadata, indent=2))
+                return
+            camera.next_frame(args.timeout)  # Warm-up excluded from throughput.
+            start = time.perf_counter()
+            for i in range(args.frames):
+                before = time.perf_counter()
+                frame = camera.next_frame(args.timeout)
+                received = time.perf_counter()
+                if previous is not None:
+                    gap = (frame.metadata["frame_number"]-previous) % 65536
+                    if gap == 0 or gap > 32768:
+                        raise RuntimeError("Unexpected camera frame-number discontinuity")
+                    skipped += gap-1
+                previous = frame.metadata["frame_number"]
+                if args.save_every and i % args.save_every == 0:
+                    write_tiff(directory/f"frame_{i:05d}.tif", frame.pixels, frame.metadata)
+                timings.append({"frame_number": previous, "get_decode_s": received-before,
+                                "write_s": time.perf_counter()-received})
+            elapsed = time.perf_counter()-start
+            result = {"frames": args.frames, "elapsed_s": elapsed, "delivered_fps": args.frames/elapsed,
+                      "skipped_camera_frame_numbers": skipped, "save_every": args.save_every,
+                      "pixel_MB_per_s": frame.pixels.nbytes*args.frames/elapsed/1e6,
+                      "p50_get_decode_s": float(np.median([r["get_decode_s"] for r in timings])),
+                      "p95_get_decode_s": float(np.percentile([r["get_decode_s"] for r in timings], 95)),
+                      "last_frame": frame.metadata, "timings": timings,
+                      "note": "Delivered Python throughput, including selected TIFF writes; not sensor FPS or settled Z-stack rate"}
+            write_json(directory/"benchmark.json", result)
+            print(f"Delivered {result['delivered_fps']:.3f} fps; skipped frame numbers: {skipped}")
+    except BaseException as exc:
+        write_json(directory/"failure.json", {"error": str(exc), "type": type(exc).__name__, "timings": timings})
+        raise
+
+
+def main(argv=None):
+    args = parser().parse_args(argv)
+    if args.command == "doctor":
+        doctor()
+        return 0
+    if args.command in ("lab-tests","session-summary","bundle"):
+        from .diagnostics import lab_tests, session_summary, bundle
+        if args.command == "lab-tests":
+            if args.output.exists():
+                raise FileExistsError(args.output)
+            try:
+                lab_tests(args)
+            except BaseException as exc:
+                import traceback
+                # Preserve preflight/open/cleanup failures as well as phase errors.
+                if args.output.is_dir():
+                    write_json(args.output/"suite_failure.json",{"error":str(exc),"traceback":traceback.format_exc()})
+                raise
+        elif args.command == "session-summary":
+            session_summary(args.source)
+        else:
+            inventory = bundle(args.source,args.output,args.include_images)
+            print(f"Bundled {len(inventory)} files into {args.output}")
+        return 0
+    if args.command == "init-config":
+        init_config(args.output)
+        return 0
+    if args.command == "inspect-image":
+        from .metadata import inspect_tiff
+        if args.output and args.output.exists():
+            raise FileExistsError(args.output)
+        result = {"images": [inspect_tiff(path) for path in args.inputs]}
+        if args.output:
+            write_json(args.output, result)
+        print(json.dumps(result, indent=2))
+        return 0
+    if args.command in ("capture", "benchmark"):
+        camera_test(args)
+        return 0
+    if args.command == "plan":
+        from .motion import make_plan
+        if args.output.exists():
+            raise FileExistsError(args.output)
+        write_json(args.output, make_plan(args.origin, args.column_vector, args.row_vector,
+                                         args.rows, args.columns, args.z_seed))
+        return 0
+    if args.command == "repeatability":
+        results = [json.loads(p.read_text(encoding="utf-8-sig")) for p in args.inputs]
+        if any(r.get("status") != "accepted" for r in results):
+            raise ValueError("Repeatability inputs must all be accepted site.json files")
+        groups = {}
+        for r in results:
+            groups.setdefault(str(r["objective"]), []).append(r["focus"]["z_um"])
+        output = {}
+        for objective, values in groups.items():
+            output[objective] = {"n": len(values), "mean_z_um": float(np.mean(values)),
+                                 "std_z_um": float(np.std(values, ddof=1)) if len(values) > 1 else None,
+                                 "range_um": float(np.ptp(values)), "values_um": values}
+        if args.output.exists():
+            raise FileExistsError(args.output)
+        write_json(args.output, {"same_physical_cross_assumed": True, "objectives": output})
+        return 0
+    objective, settings = load_config(args.config, args.objective)
+    if args.command == "motion-status":
+        from .motion import NikonZ, TangoXY
+        with NikonZ(settings) as z:
+            print(json.dumps(z.status(), indent=2))
+        if args.xy:
+            with TangoXY(settings) as xy:
+                print(json.dumps({"xy_native": xy.position_native(), "configured_units_per_um": settings.xy_units_per_um}))
+        return 0
+    if args.command in ("detect", "analyze"):
+        from .crosses import detect_crosses, load_template
+        from .images import read_image
+        from .geometry import fit_grid
+        from .report import detection_overlay
+        load_template(objective)  # Validate before creating output.
+        directory = new_run_directory(args.output)
+        if args.command == "detect":
+            image = read_image(args.input)
+            crosses = detect_crosses(image, objective)
+            result = {"crosses": [c.to_dict() for c in crosses],
+                      "grid": fit_grid([[c.x, c.y] for c in crosses])}
+            write_json(directory/"detections.json", result)
+            detection_overlay(directory/"detections.png", image, crosses)
+            print(f"Found {len(crosses)} crosses; grid: {result['grid']['status']}")
+        else:
+            from .analysis import analyze_manifest
+            result = analyze_manifest(args.input, objective, directory)
+            print(f"Analysed {len(result['crosses'])} crosses; plane: {result['plane']['status']}")
+        return 0
+    if not args.allow_motion:
+        raise PermissionError("This command moves hardware. Set verified limits and explicitly pass --allow-motion")
+    if not np.isfinite(args.timeout) or args.timeout <= 0 or not 1 <= args.repeats <= 100:
+        raise ValueError("Timeout must be positive; repeats must be in [1,100]")
+    settings.validate(xy=args.command == "run")
+    if args.command in ("focus", "run"):
+        objective.validate(acquisition=True)
+        from .crosses import load_template
+        load_template(objective)
+    from .camera import NikonCamera
+    from .motion import NikonZ, TangoXY
+    from .acquisition import capture_stack, calibrate_site, calibrate_plan
+    directory = new_run_directory(args.output)
+    try:
+        with NikonZ(settings, allow_motion=True) as z:
+            with NikonCamera(args.dll, args.index) as camera:
+                if args.command == "stack":
+                    positions = z_positions(args.z_start, args.z_stop, args.z_step)
+                    capture_stack(camera, z, objective, positions, args.repeats, args.timeout, directory)
+                elif args.command == "focus":
+                    result = calibrate_site(camera, z, objective, directory/"site", args.timeout,
+                                            args.repeats, args.save_stack)
+                    print(f"Focus: {result['status']}")
+                elif args.command == "run":
+                    plan = json.loads(args.plan.read_text(encoding="utf-8-sig"))
+                    with TangoXY(settings, allow_motion=True) as xy:
+                        result = calibrate_plan(camera, z, xy, objective, plan, directory,
+                                                args.timeout, args.repeats, args.save_stack)
+                    print(f"Completed {len(result['sites'])} sites")
+    except BaseException as exc:
+        if not (directory/"failure.json").exists():
+            write_json(directory/"failure.json", {"error": str(exc), "type": type(exc).__name__})
+        raise
+    return 0
+
+
+def entrypoint():
+    try:
+        return main()
+    except KeyboardInterrupt:
+        print("Interrupted; camera cleanup attempted. Inspect the run's failure.json.", file=sys.stderr)
+        return 130
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError, ImportError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
