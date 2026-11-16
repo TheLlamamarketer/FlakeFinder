@@ -39,6 +39,8 @@ image += rng.normal(0, input_noise_std, size=image.shape)
 # Construct a normalized Gaussian kernel.
 if sigma == 0:
     blurred_image = image.copy()
+    radius = 0
+    output_height, output_width = blurred_image.shape
 else:
     radius = int(np.ceil(4 * sigma))
     kernel_size = 2 * radius + 1
@@ -64,6 +66,34 @@ else:
 # This noise is added after blur, unlike input_noise_std.
 blurred_image += rng.normal(0, output_noise_std, size=blurred_image.shape)
 
+
+def gaussian_derivative_2(x, sigma):
+    """Second derivative of a Gaussian function."""
+    return (x**2 - sigma**2) * np.exp(-x**2 / (2 * sigma**2)) / (sigma**5 * np.sqrt(2 * np.pi))
+
+sigma_gauss = 2.0
+radius_gauss = int(np.ceil(4 * sigma_gauss))
+
+kernel_size_gauss = 2 * radius_gauss + 1
+x_gauss = np.arange(-radius_gauss, radius_gauss + 1)
+y_gauss = gaussian_derivative_2(x_gauss, sigma_gauss)
+y_gauss /= np.sum(np.abs(y_gauss))  # Normalize absolute weights to sum to 1.
+
+g_gauss = np.exp(-x_gauss**2 / (2 * sigma_gauss**2))
+g_gauss /= np.sum(g_gauss)
+y_gauss = np.outer(g_gauss, y_gauss)  # Smooth rows; second derivative along columns.
+
+output_height_gauss = blurred_image.shape[0] - kernel_size_gauss + 1
+output_width_gauss = blurred_image.shape[1] - kernel_size_gauss + 1
+if min(output_height_gauss, output_width_gauss) <= 0:
+    raise ValueError("The derivative kernel must fit inside the blurred image.")
+derivative_image = np.empty((output_height_gauss, output_width_gauss))
+for row in range(output_height_gauss):
+    for column in range(output_width_gauss):
+        patch = blurred_image[row:row + kernel_size_gauss, column:column + kernel_size_gauss]
+        derivative_image[row, column] = np.sum(patch * y_gauss[::-1, ::-1])
+
+
 # Average rows while retaining one value per original column position.
 profile_rows = blurred_image[profile_row_start:profile_row_stop, :]
 if profile_rows.shape[0] == 0:
@@ -72,11 +102,16 @@ if profile_rows.shape[0] == 0:
 profile = np.mean(profile_rows, axis=0)
 positions = np.arange(output_width) + radius
 
-# Finite differences for samples spaced one pixel apart.
+# Keep the first difference to locate the dominant edge.
 first_derivative = profile[1:] - profile[:-1]
-second_derivative = profile[2:] - 2 * profile[1:-1] + profile[:-2]
 first_positions = (positions[:-1] + positions[1:]) / 2
-second_positions = positions[1:-1]
+
+# Measure the lobes of the Gaussian second derivative applied AFTER blur.
+derivative_rows = derivative_image[profile_row_start:profile_row_stop, :]
+if derivative_rows.shape[0] == 0:
+    raise ValueError("The derivative profile must include at least one row.")
+second_derivative = np.mean(derivative_rows, axis=0)
+second_positions = np.arange(output_width_gauss) + radius + radius_gauss
 
 # Select lobes around the dominant edge. This example assumes a rising edge.
 edge_index = np.argmax(np.abs(first_derivative))
@@ -106,7 +141,7 @@ if measurement_valid:
     width = trough_position - peak_position
     sigma_estimate = width / 2
     print("Measured width (pixels):", width)
-    print("Estimated sigma (pixels):", sigma_estimate)
+    print("Estimated effective sigma, including derivative smoothing (pixels):", sigma_estimate)
 else:
     print("Invalid measurement: no usable peak-trough pair.")
 
@@ -147,7 +182,8 @@ derivative_ax.plot(
     first_positions, first_derivative, label="First derivative", color="green"
 )
 derivative_ax.plot(
-    second_positions, second_derivative, label="Second derivative", color="red"
+    second_positions, second_derivative,
+    label="Gaussian second derivative after blur", color="purple",
 )
 if measurement_valid:
     # Heights are sampled values; horizontal positions are refined estimates.
@@ -160,5 +196,14 @@ if measurement_valid:
 derivative_ax.set_title("Edge derivatives")
 derivative_ax.set_xlabel("Column position (pixels)")
 derivative_ax.legend()
+
+# Show the signed response before averaging its rows into a profile.
+limit = np.max(np.abs(derivative_image))
+plt.figure()
+plt.imshow(derivative_image, cmap="RdBu_r", vmin=-limit, vmax=limit)
+plt.colorbar(label="Gaussian second-derivative response")
+plt.title("Second derivative after blur")
+plt.xlabel("Column in cropped response")
+plt.ylabel("Row in cropped response")
 
 plt.show()
