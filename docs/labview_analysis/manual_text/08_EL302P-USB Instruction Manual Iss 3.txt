@@ -1,0 +1,2449 @@
+EL302P-USB
+
+Programmable Bench Power Supply
+                                 Table of Contents
+
+Introduction                     1
+
+Specification                    2
+
+EMC                              5
+
+Safety                           6
+
+Installation                     7
+
+Connections                      8
+
+Operation                        8
+
+Remote Operation                 10
+
+Remote Commands                  10
+
+Maintenance                      12
+
+Instructions en Francais         13
+
+Bedienungsanleitung auf Deutsch  20
+
+Istruzioni in Italiano           27
+
+Instrucciones en Español         34
+
+                                                           Introduction
+
+        The EL302P is a digitally controlled version of the standard EL302 linear power supply with an
+        isolated USB interface.
+
+        It offers a low-cost solution for a basic programmable PSU, and will be sufficient for many
+        applications where the sophistication and complexity of GPIB is not needed.
+
+        A simple command set allows remote control of voltage, current and output enable together with
+        read-back of metering values and operational status.
+
+        Local control is via three rotary encoders providing rapid and accurate setting of voltage and
+        current during bench use.
+
+        Excellent line and load regulation is matched by very low noise and good transient response.
+        Improved power efficiency ensures that the units require no fan cooling.
+
+        The EL series has been designed to meet the stringent requirements of relevant IEC standards
+        for safety and EMC. All outputs are intrinsically short circuit proof and are protected against
+        external voltages and reverse currents.
+
+                                 1
+                                                       Specification
+
+   General specifications apply for the temperature range 5°C to 40°C. Accuracy specifications
+   apply for the temperature range 18°C to 28°C after 1 hour warm-up with no load and calibration
+   at 23°C. Typical specifications are determined by design and are not guaranteed.
+
+OUTPUT
+
+   Voltage Range:       0V to 30V minimum.
+
+   Current Range:       0.01A to 2A minimum.
+
+   Voltage Setting:     By coarse and fine rotary encoders or USB interface.
+                        Resolution 10mV. Setting accuracy 0.3% ± 20mV (for V >0.1V)
+
+   Current Setting:     By single rotary encoder or USB interface.
+                        Resolution 10mA. Setting accuracy 0.6% ± 20mV (for I >0.1A)
+
+   Operating Mode:      Constant voltage (CV) or constant current (CC) with automatic
+                        cross-over.
+
+   Output Switch:       Electronic. Preset voltage and current displayed when off.
+
+   Output Protection:   Outputs will withstand forward voltages of up to 20V above the rated
+                        output voltage. Reverse protection by diode clamp for currents up to
+                        3A.
+
+   Load Regulation:     <0.01% of maximum output for 90% load change.
+
+   Line Regulation:     <0.01% of maximum output for 10% line change.
+
+   Ripple & Noise:      Typically <1mVrms (CV mode).
+   (20MHz bandwidth)
+
+   Transient Load Response: <20µs to within 50mV of set level for a 5% to 95% load change.
+
+   Voltage Programming  Maximum time required for the output to settle within 1% of its total
+   speed:               excursion (for a resistive load). Excludes command processing time.
+
+                        90% load No load               90% load No load
+
+                        Up 20ms             20ms       Down 20ms                       1.0s
+
+   Temperature Coefficient: Typically <100ppm/°C
+
+   Status Indication:   Output on lamp. CC mode lamp.
+
+METER SPECIFICATIONS
+
+   Meter Types:         Separate 4 digit meter for voltage and 3 digit meter for current with
+   Meter Resolutions:   14mm (0.56") LED displays. Reading rate 4/sec.
+
+   Meter Accuracies:    100mV, 10mA
+
+                        Note that in constant voltage mode the meter will show the set voltage
+                        to resolution of 10mV. However the metering resolution is limited to
+                        100mV and when in CC mode the last digit will be set to zero.
+
+                        Voltage (CC mode) 0.3% ± 100mV.
+                        Current (CV mode) 0.6% ± 20mA.
+
+MEMORY
+
+      The power supply saves the voltage, current and output-enable status at power down and restores
+      the settings at power up.
+
+2
+USB CONTROL
+
+USB Interface          Standard, ground-connected, USB 2.0 hardware connection (opto-
+                       isolated from power supply output). Operates as a virtual-COM port.
+Remote Functions:
+                       Set Voltage, Set Current, Set Output On/Off, Read Voltage,
+Setting Accuracy:      Read Current, Read On/Off, Read Mode (CV or CC).
+
+Setting Resolution:   Voltage 0.3% ± 20mV (for V >0.1V).
+Readback Accuracy:    Current 0.6% ± 20mA (for I >0.1A).
+Readback Resolution:
+Remote command        Voltage 10mV. Current 10mA.
+processing time:
+                      Voltage 0.3% ± 100mV. Current 0.6% ± 20mA.
+
+                      Voltage 100mV. Current 10mA.
+
+                      Typically <10ms between receiving the command terminator for a step
+                      voltage change at the instrument and the output voltage beginning to
+                      change.
+
+GENERAL
+
+Output Terminals:     Universal 4mm safety binding posts on 19mm (0.75”) pitch.
+AC Input:             230V AC or 115VAC ± 10%, 50/60Hz. Installation Category II.
+Power Consumption:    160VA max.
+Operating Range:      +5ºC to +40ºC, 20% to 80% RH.
+Storage Range:        −40ºC to +70ºC.
+Environmental:        Indoor use at altitudes up to 2000m, Pollution Degree 2.
+Safety:               Complies with EN61010-1.
+EMC:                  Complies with EN61326.
+Size:                 140 x 160 x 295 mm (WxHxD)
+Weight:               4.1kg.
+
+                                                                                            3
+                  EC Declaration of Conformity
+
+We Thurlby Thandar Instruments Ltd
+         Glebe Road
+         Huntingdon
+         Cambridgeshire PE29 7DR
+         England
+
+declare that the
+
+                          EL302P-USB Bench Power Supply
+
+meets the intent of the EMC Directive 2004/108/EC and the Low Voltage Directive 2006/95/EC.
+Compliance was demonstrated by conformance to the following specifications which have been
+listed in the Official Journal of the European Communities.
+
+EMC               a) EN61326-1 (2006) Radiated, Class B
+Emissions:        b) EN61326-1 (2006) Conducted, Class B
+                  c) EN61326-1 (2006) Harmonics, referring to EN61000-3-2 (2006)
+
+Immunity:         EN61326-1 (2006) Immunity Table 1, referring to:
+                  a) EN61000-4-2 (2009) Electrostatic Discharge
+                  b) EN61000-4-3 (2006) Electromagnetic Field
+                  c) EN61000-4-11 (2004) Voltage Interrupt
+                  d) EN61000-4-4 (2004) Fast Transient
+                  e) EN61000-4-5 (2006) Surge
+                  f) EN61000-4-6 (2009) Conducted RF
+                  Performance levels achieved are detailed in the user manual.
+
+Safety
+EN61010-1 Installation Category II, Pollution Degree 2.
+
+      CHRIS WILDING
+      TECHNICAL DIRECTOR
+      2 January 2013
+
+4
+                                                                                             EMC
+
+This instrument has been designed to meet the requirements of the EMC Directive 2004/108/EC.
+
+         Compliance was demonstrated by meeting the test limits of the following standards:
+Emissions
+
+EN61326-1 (2006) EMC product standard for Electrical Equipment for Measurement, Control and
+Laboratory Use. Test limits used were:
+
+a) Radiated: Class B
+
+b) Conducted: Class B
+
+         c) Harmonics: EN61000-3-2 (2006) Class A; the instrument is Class A by product category.
+Immunity
+
+EN61326-1 (2006) EMC product standard for Electrical Equipment for Measurement, Control and
+Laboratory Use.
+
+Test methods, limits and performance achieved are shown below (requirement shown in
+brackets):
+
+a) EN61000-4-2 (2009) Electrostatic Discharge : 4kV air, 4kV contact, Performance A (B).
+
+b) EN61000-4-3 (2006) Electromagnetic Field:
+         3V/m, 80% AM at 1kHz, 80MHz – 1GHz: Performance A (A) and 1.4GHz to 2GHz:
+         Performance A (A); 1V/m, 2.0GHz to 2.7GHz: Performance A (A).
+
+c) EN61000-4-11 (2004) Voltage Interrupt: ½ cycle and 1 cycle, 0%: Performance B (B);
+         25 cycles, 70% and 250 cycles, 0%: Performance B (C).
+
+d) EN61000-4-4 (2004) Fast Transient, 1kV peak (AC line), 0·5kV peak (DC Outputs),
+         Performance B (B).
+
+e) EN61000-4-5 (2006) Surge, 0·5kV (line to line), 1kV (line to ground), Performance A (B).
+
+f)  EN61000-4-6 (2009) Conducted RF, 3V, 80% AM at 1kHz (AC line only; DC Output
+
+    connections <3m, therefore not tested), Performance A (A).
+
+According to EN61326-1 the definitions of performance criteria are:
+
+Performance criterion A: ‘During test normal performance within the specification limits.’
+
+Performance criterion B: ‘During test, temporary degradation, or loss of function or
+performance which is self-recovering’.
+
+Performance criterion C: ‘During test, temporary degradation, or loss of function or
+performance which requires operator intervention or system reset occurs.’
+
+Where Performance B is stated it is because DC Output regulation, or V & I measurement
+accuracy, may deviate beyond Specification limits under the test conditions. However, the
+possible deviations are still small and unlikely to be a problem in practice.
+
+         Note that if operation in a high RF field is unavoidable it is good practice to connect the PSU to
+         the target system using screened leads which have been passed (together) through an absorbing
+         ferrite sleeve fitted close to the PSU terminals.
+
+Cautions
+
+To ensure continued compliance with the EMC directive observe the following precautions:
+
+a) after opening the case for any reason ensure that all signal and ground connections are
+   remade correctly and that case screws are correctly refitted and tightened.
+
+b) In the event of part replacement becoming necessary, only use components of an identical
+   type, see the Service Guide.
+
+                                                                                             5
+                                                                Safety
+
+   This power supply is a Safety Class I instrument according to IEC classification and has been
+   designed to meet the requirements of EN61010-1 (Safety Requirements for Electrical Equipment
+   for Measurement, Control and Laboratory Use). It is an Installation Category II instrument
+   intended for operation from a normal single phase supply.
+
+   This instrument has been tested in accordance with EN61010-1 and has been supplied in a safe
+   condition. This instruction manual contains some information and warnings which have to be
+   followed by the user to ensure safe operation and to retain the instrument in a safe condition.
+
+   This instrument has been designed for indoor use in a Pollution Degree 2 environment in the
+   temperature range 5°C to 40°C, 20% - 80% RH (non-condensing). It may occasionally be
+   subjected to temperatures between +5°C and –10°C without degradation of its safety. Do not
+   operate while condensation is present.
+
+   Use of this instrument in a manner not specified by these instructions may impair the safety
+   protection provided. Do not operate the instrument outside its rated supply voltages or
+   environmental range.
+
+                               WARNING! THIS INSTRUMENT MUST BE EARTHED
+
+   Any interruption of the mains earth conductor inside or outside the instrument will make the
+   instrument dangerous. Intentional interruption is prohibited. The protective action must not be
+   negated by the use of an extension cord without a protective conductor.
+
+   When the instrument is connected to its supply, terminals may be live and opening the covers or
+   removal of parts (except those to which access can be gained by hand) is likely to expose live
+   parts. The apparatus shall be disconnected from all voltage sources before it is opened for any
+   adjustment, replacement, maintenance or repair. Capacitors inside the power supply may still be
+   charged even if the power supply has been disconnected from all voltage sources but will be
+   safely discharged about 1 minute after switching off power.
+
+   Any adjustment, maintenance and repair of the opened instrument under voltage shall be
+   avoided as far as possible and, if inevitable, shall be carried out only by a skilled person who is
+   aware of the hazard involved.
+
+   If the instrument is clearly defective, has been subject to mechanical damage, excessive
+   moisture or chemical corrosion the safety protection may be impaired and the apparatus should
+   be withdrawn from use and returned for checking and repair.
+
+   Make sure that only fuses with the required rated current and of the specified type are used for
+   replacement. The use of makeshift fuses and the short-circuiting of fuse holders is prohibited.
+
+   Do not wet the instrument when cleaning it. The following symbols are used on the instrument
+   and in this manual:-
+
+      Earth (ground) terminal.
+
+      mains supply OFF
+
+   l  mains supply ON
+
+      alternating current (ac)
+
+      direct current (dc)
+
+6
+                            Installation
+
+Mains Operating Voltage
+         Check that the instrument operating voltage marked on the rear panel is suitable for the local
+         supply. Should it be necessary to change the operating voltage, proceed as follows:
+         1. Ensure that the instrument is disconnected from the AC supply.
+         2. Remove the screws holding the case upper and handle and lift off the case upper.
+         3. Change the transformer connections following the diagram below:
+
+230V Operation              115V Operation
+
+BLUE BROWN                  BLUE BROWN
+
+         4. Re-assemble in the reverse order.
+
+         5. To comply with safety standard requirements the operating voltage marked on the rear panel
+                must be changed to clearly show the new voltage setting.
+
+Fuse
+         The AC fuse is located in the fuse drawer in the lower part of the IEC inlet connector. To change
+         the fuse remove the line cord and open the fuse drawer with a suitable tool.
+
+         The correct fuse type is 20 x 5mm 250V HBC time-lag with the following rating:
+
+230V operation:  1.6A (T)
+115V operation:  3.15A (T)
+
+Make sure that only fuses with the required current rating and of the specified type are used for
+replacement. The use of makeshift fuses and the short-circuiting of fuseholders are prohibited
+
+Mains Lead
+
+         Connect the instrument to the AC supply using the mains lead provided. Should a mains plug be
+         required for a different mains outlet socket, a suitably rated and approved mains lead set should
+         be used which is fitted with the required wall plug and an IEC60320 C13 connector for the
+         instrument end. To determine the minimum current rating of the lead-set for the intended AC
+         supply, refer to the power rating information on the equipment or in the Specification.
+
+                                     WARNING! THIS INSTRUMENT MUST BE EARTHED.
+
+Any interruption of the mains earth conductor inside or outside the instrument will make the
+instrument dangerous. Intentional interruption is prohibited.
+
+                                                                                                         7
+                                                        Connections
+
+Output Terminals
+
+         All power connections are made from the front panel.
+
+         The load should be connected to the positive (red) and negative (black) terminals marked
+         OUTPUT. Both are fully floating and either can be connected to ground.
+
+         The terminal marked is connected to the chassis and safety earth ground.
+USB
+
+         The USB port is connected to instrument ground. It conforms with USB 2.0 (Full Speed) and
+         accepts a standard USB cable. The Windows plug-and-play functions should automatically
+         recognise that the instrument has been connected. If the correct driver is not found, follow the
+         Windows on-screen prompts and install the required files from the CD supplied.
+
+                                                             Operation
+
+Setting Up the Output
+         With the POWER switch on (l) and the output off the output voltage and current limit can be
+         accurately preset using the VOLTAGE and CURRENT controls; the left-hand meter shows the set
+         voltage and the right-hand meter shows the set maximum current.
+         When the output switch is switched on, the ON lamp lights; the left-hand meter still shows the
+         preset voltage but the right-hand meter now shows the actual load current.
+         At power on, the output voltage, current limit and output status will be the same as at last
+         power off.
+
+Constant Voltage
+         The output voltage is adjusted using the coarse and fine VOLTAGE controls; the coarse control
+         changes the voltage in 100mV steps and the fine control in 10mV steps. The CURRENT control
+         sets the maximum current that can be supplied; the control changes the current limit in 10mA
+         steps.
+
+Constant Current
+         If the load resistance is low enough such that, at the output voltage set, a current greater than
+         the current limit setting would flow, the power supply will automatically move into constant current
+         operation. The current output is adjusted by the CURRENT control and the VOLTAGE controls
+         set the maximum voltage that can be generated.
+         The CC lamp lights to show constant current mode.
+
+Instantaneous Current Output
+         The current limit control can be set to limit the continuous output current to levels down to 10mA.
+         However, in common with all precision bench power supplies, a capacitor is connected across
+         the output to maintain stability and good transient response. This capacitor charges to the output
+         voltage and short-circuiting of the output will produce a current pulse as the capacitor discharges
+         which is independent of the current limit setting.
+
+Local Lock-out
+
+         To protect against accidental changes to the instrument’s settings, the rotary controls and On/Off
+         key can be disabled by pressing the Local Lock key; the display briefly shows the message LoC
+         on to confirm that Local Lock has been set. With Local Lock on, turning the rotary controls or
+         pressing the On/Off key will cause the message LoC on to be displayed and no settings will be
+         changed. Local Lock is turned off by pressing and holding the Local Lock key; the display initially
+         shows LoC on but changes after 2 seconds to LoC oFF to indicate that Local Lock is off.
+
+         At power on, the Local Lock status will be the same as at last power off.
+
+   8
+Efficiency
+         To improve efficiency at low output levels the overhead voltage to the output regulators is
+         automatically switched by a relay to a lower voltage; hysteresis at the threshold point prevents
+         unnecessary switching when the output voltage is set at about that level. Apart from an audible
+         ‘click’ the user will be unaware that the relay has switched; there will be no disturbance on the
+         output.
+
+Protection
+         The output has intrinsic short-circuit protection and is protected from reverse voltages by a diode;
+         the continuous reverse current must not exceed 3 Amps, although transients can be much higher.
+         In common with all series regulated single-ended power supplies, the unit is not capable of
+         sinking current provided from an external source.
+         If a voltage greater than the set output voltage of the unit is applied from an external source, the
+         internal regulator will turn off, no current will flow, and the voltage meter will read the applied
+         voltage. No damage will result providing the applied voltage does not exceed the maximum
+         output voltage of the power supply by more than 20 Volts. Application of a voltage greater than
+         this is prohibited.
+
+Series or Parallel Connection with Other Outputs
+         The outputs of the power supply are fully floating and may be used in series with other power
+         supply units to generate high DC voltages up to 300V DC.
+
+         The maximum permissible voltage between any terminal and earth ground ( ) is 300VDC; the
+         maximum permissible voltage between either terminal of one output and any terminal of another
+         output on the same supply is also 300VDC.
+         WARNING! Such voltages are exceedingly hazardous and great care should be taken to shield
+         the output terminals for such use. On no account should the output terminals be touched when
+         the unit is switched on under such use. All connections to the terminals must be made with the
+         power switched off on all units.
+         It should be noted that the unit can only source current and cannot sink it, thus units cannot be
+         series connected in anti-phase.
+         The unit can be connected in parallel with others to produce higher currents. Where several units
+         are connected in parallel, the output voltage will be equal to that of the unit with the highest
+         output voltage setting until the current drawn exceeds its current limit setting, upon which the
+         output will fall to that of the next highest setting, and so on. In constant current mode, units can
+         be connected in parallel to provide a current equal to the sum of the current limit settings.
+Ventilation
+         The power supply can generate significant heat at full power. The supply relies on convection
+         cooling only and it is therefore important that ventilation is never restricted if performance and
+         safety are to be maintained.
+
+                                                                                                                                       9
+                                               Remote Operation
+
+         Software supplied with the instrument sets up the controlling computer to treat the USB
+         connection as a virtual COM port. Application software on the computer can then access the
+         instrument via that COM port. Remote command format and the remote commands themselves
+         are detailed in the Remote Commands Chapter.
+
+Remote/Local Operation
+         At power on the instrument will be in the local state with the Remote lamp off. When a command
+         is received the remote state will be entered and the Remote lamp will be turned on. The rotary
+         controls and On/Off key are both locked out by this action but the instrument can be returned to
+         the local state at any time by pressing the Go to Local key; however, if the instrument receives
+         another character from the interface, the remote state will again be entered.
+         If Local Lock has been set On whilst in local operation, the instrument will still enter normal
+         remote mode when a command is received; when the instrument is then returned to the local
+         state by pressing the Go to Local key, Local Lock will automatically remain on but can be turned
+         off by pressing and holding the Local Lock key for 2 seconds.
+
+USB Interface
+
+         The USB interface is a virtual COM port which can be controlled by a PC as if it was an RS232
+         device. The instrument is supplied with a CD containing an .inf file for the standard Microsoft
+         drivers available in Windows 2000 through to Windows 8; the installation wizard will install the
+         driver (32-bit or 64-bit) appropriate to the PC’s operating system. Any updates are available via
+         the TTi website, www.tti-test.com.
+
+         Installation of the interface driver is achieved by connecting the instrument to a PC via a standard
+         USB cable. The Windows’ plug and play functions should automatically recognise the addition of
+         new hardware attached to the USB interface and, if this is the first time the connection has been
+         made, prompt for the location of a suitable driver. Provided that the standard Windows prompts
+         are followed correctly Windows will install the appropriate driver and establish a virtual COM port
+         within the PC. The number of the new COM port will depend upon the number of co-existing
+         COM ports within the PC. The virtual COM port can be driven by Windows applications in exactly
+         the same way as a standard COM port, except that the Baud rate setting of the virtual COM port
+         is ignored.
+
+         The driver will remain installed on the PC so that the establishment of a virtual COM port is done
+         automatically each time the instrument is connected to the PC via USB in the future.
+
+         Further virtual COM ports are created for each additional instrument connected to the PC via
+         USB. Each instrument is assigned a separate virtual COM port when it is first connected and the
+         same COM port will be assigned each time that instrument is subsequently connected; the PC
+         software makes use of the unique code embedded in each instrument to link it to the same virtual
+         COM port irrespective of which physical USB port it is connected to.
+
+PSU Sequencer
+
+         PSU Sequencer is a free PC software application that can be installed from the supplied CD. It
+         provides a simple method of remotely controlling the instrument’s output voltage, current limit and
+         DC On/Off status via a graphical user interface on the PC. A list of set-ups, created within the
+         program or imported from an Excel file, can be stepped through manually (forwards or
+         backwards) or automatically in a timed sequence. Alternatively, a new output voltage or current
+         limit can be set directly from the graphical user interface. The graphical user interface also
+         shows the output voltage and current as it is displayed on the instrument itself.
+
+         More information is provided in the Read-me file on the CD.
+
+   10
+                                             Remote Commands
+
+USB Remote Command Formats
+
+         The instrument's input buffer accepts a single command (or query) at a time, under interrupt, in a
+         manner transparent to other instrument operations. Commands and queries must be sent as
+         specified in the command list and must be terminated with the command terminator code 0AH
+         (Line Feed, LF). Note that parameters are separated from the command header by one space
+         (20H).
+
+         After a command has been sent the controller must wait at least 10ms from the command
+         terminator before the next command (or query) is started, to allow the instrument to clear the
+         input buffer.
+
+         Responses to queries are sent immediately. The controller must wait for the response to a query
+         before the next command or query is sent. The instrument responds to the controller after every
+         query as specified in the commands list. In every case a response is terminated by 0DH
+         (Carriage Return, CR) followed by 0AH (Line Feed, LF).
+
+<WHITE SPACE> is defined as character codes 00H to 20H inclusive. <WHITE SPACE> is ignored
+except in command identifiers. e.g. '*I DN?' is not equivalent to '*IDN?'.
+
+The high bit of all characters is ignored.
+
+The commands are case insensitive.
+
+Command List
+
+         This section lists all commands and queries implemented in this instrument. The commands are
+         listed in alphabetical order within the function groups.
+
+         The following nomenclature is used:
+
+<rmt>              <RESPONSE MESSAGE TERMINATOR>, CR followed by LF.
+
+<nr1>              A number with no fractional part, i.e. an integer.
+
+          <nr2>    A number in a fixed point format, e.g. 11.52, 3.61, etc.
+Set-up Commands
+
+V <nr2>            Set the voltage to <nr2>. The value of <nr2> must be in Volts; no
+                   multipliers are allowed. If the value of <nr2>, after rounding, is
+                   outside the range of the output an error will be generated.
+
+I <nr2>            Set current limit to <nr2>. The value of <nr2> must be in Amps; no
+                   multipliers are allowed. If the value of <nr2>, after rounding, is
+                   outside the range of the output an error will be generated.
+
+ON                 Sets the DC output on.
+
+OFF                Sets the DC output off.
+
+Readback Commands
+
+V?                 Returns the set output voltage in Volts in <nr2> numeric format.
+
+                   The syntax of the response is
+
+                             V<nr2><rmt>
+
+                   Example:  If the set output voltage is 12.55 Volts the response to
+                             the command V? will be V 12.55<rmt>.
+
+I?                 Returns the output current limit in Amps in <nr2> numeric format.
+
+                   The syntax of the response is
+
+                             I<nr2><rmt>
+
+                   Example:  If the current limit is 1.00 Amps the response to the
+                             command I? will be I 1.00<rmt>.
+
+                                                                                     11
+           VO?          Reads and returns the actual output voltage in Volts in <nr2>
+                        numeric format. The syntax of the response is
+           IO?
+                                  <nr2>V<rmt>
+           OUT?
+           M?           Example:  If the actual output voltage is 12.55 Volts the
+           ERR?                   response to the command VO? will be V12.55<rmt>.
+Miscellaneous Commands
+           *RST         Reads and returns the actual output current in Amps in the <nr2>
+           *IDN?        numeric format. The syntax of the response is
+
+                                  <nr2>A<rmt>
+
+                        Example:  If the output current is 0.93 Amps the response to
+                                  the command IO? will be A0.93<rmt>.
+
+                        Returns status of the output as
+
+                                           OUT ON<rmt>
+                                  or OUT OFF<rmt>
+
+                        Returns output mode status as
+
+                                           M CV<rmt>
+                                  or M CC<rmt>
+
+                        Returns the value in the error register in the form ERR <nr1><rmt>
+
+                        0 = no errors.
+                        1 = command not recognised.
+                        2 = command value outside instrument limits.
+
+                        Resets the instrument to the default power-up settings
+                        (1.00V, 1.00A, output off).
+
+                        Returns the instrument identification. The exact response is
+                        determined by the instrument configuration and is of the form
+                        <NAME>,<model>, 0, <version><rmt> where <NAME> is the
+                        manufacturer's name, <model> defines the type of instrument and
+                        <version> is the revision level of the software installed.
+
+                                                       Maintenance
+
+         The Manufacturers or their agents overseas will provide repair for any unit developing a fault.
+         Where owners wish to undertake their own maintenance work, this should only be done by skilled
+         personnel in conjunction with the service manual which may be purchased directly from the
+         Manufacturers or their agents overseas.
+
+Cleaning
+
+         If the PSU requires cleaning use a cloth that is only lightly dampened with water or a mild
+         detergent. Polish the display window with a soft dry cloth.
+
+         WARNING! TO AVOID ELECTRIC SHOCK, OR DAMAGE TO THE PSU, NEVER ALLOW
+         WATER TO GET INSIDE THE CASE. TO AVOID DAMAGE TO THE CASE OR DISPLAY
+         WINDOW NEVER CLEAN WITH SOLVENTS.
+
+12
+                                                         Sécurité
+
+Cet instrument est de Classe de sécurité 1 suivant la classification IEC et il a été construit pour
+satisfaire aux impératifs EN61010-1 (impératifs de sécurité pour le matériel électrique en vue de
+mesure, commande et utilisation en laboratoire). Il s'agit d'un instrument d'installation Catégorie
+II devant être exploité depuis une alimentation monophasée habituelle.
+
+Cet instrument a été soumis à des essais conformément à EN61010-1 et il a été fourni en tout
+état de sécurité. Ce manuel d'instructions contient des informations et avertissements qui doivent
+être suivis par l'utilisateur afin d'assurer un fonctionnement de toute sécurité et de conserver
+l'instrument dans un état de bonne sécurité.
+
+Cet instrument a été conçu pour être utilisé en interne dans un environnement de pollution
+Degré 2, plage de températures 5°C à 40°C, 20% - 80% HR (sans condensation). Il peut être
+soumis de temps à autre à des températures comprises entre +5°C et -10°C sans dégradation
+de sa sécurité. Ne pas l'utiliser lorsqu'il y a de la condensation.
+
+Toute utilisation de cet instrument de manière non spécifiée par ces instructions risque d'affecter
+la protection de sécurité conférée. Ne pas utiliser l'instrument à l'extérieur des tensions
+d'alimentation nominales ou de la gamme des conditions ambiantes spécifiées.
+
+          AVERTISSEMENT! CET INSTRUMENT DOIT ETRE RELIE A LA TERRE
+
+Toute interruption du conducteur de terre secteur à l'intérieur ou à l'extérieur de l'instrument
+rendra l'instrument dangereux. Il est absolument interdit d'effectuer une interruption à dessein.
+Ne pas utiliser de cordon de prolongation sans conducteur de protection, car ceci annulerait sa
+capacité de protection.
+
+Lorsque l'instrument est relié au secteur, il est possible que les bornes soient sous tension et par
+suite, l'ouverture des couvercles ou la dépose de pièces (à l'exception de celles auxquelles on
+peut accéder manuellement) risque de mettre à découvert des pièces sous tension. Il faut
+débrancher ke cordon secteur de l'appareil avant de l'ouvrir pour effectuer des réglages,
+remplacements, travaux d'entretien ou de réparations. Les condensateurs qui se trouvent dans le
+bloc d'alimentation risquent de rester chargés, même si le bloc d'alimentation a été déconnecté
+de toutes les sources de tension, mais ils se déchargeront en toute sécurité environ 10 minutes
+après extinction de l'alimentation.
+
+Eviter dans la mesure du possible d'effectuer des réglages, travaux de réparations ou d'entretien
+lorsque l'instrument ouvert est branché au secteur, mais si c'est absolument nécessaire, seul un
+technicien compétent au courant des risques encourus doit effectuer ce genre de travaux.
+
+S'il est évident que l'instrument est défectueux, qu'il a été soumis à des dégâts mécaniques, à
+une humidité excessive ou à une corrosion chimique, la protection de sécurité sera amoindrie et
+il faut retirer l'appareil, afin qu'il ne soit pas utilisé, et le renvoyer en vue de vérifications et de
+réparations.
+
+Remplacer les fusibles uniquement par des fusibles d'intensité nominale requise et de type
+spécifié. Il est interdit d'utiliser des fusibles bricolés et de court-circuiter des porte-fusibles.
+Eviter de mouiller l'instrument lors de son nettoyage.
+Les symboles suivants se trouvent sur l'instrument, ainsi que dans ce manuel.
+
+                 Borne de terre (masse)
+
+l  alimentation secteur ON (allumée)   courant continu (c.c.)
+                                       courant alternatif (c.a.)
+   alimentation secteur OFF (éteinte)
+
+                                                                  13
+                                                                        Installation
+
+Tension d’utilisation secteur
+
+    Vérifier que la tension opérationnelle de l'instrument indiquée sur le panneau arrière est
+    appropriée pour l'alimentation locale. S'il s'avère nécessaire de modifier la tension opérationnelle,
+    procéder de la manière décrite ci-dessous:
+
+    1. S'assurer que l'instrument est débranché de l'alimentation c.a.
+
+    2. Enlever les vis de retenue de la partie supérieure du boîtier et de la manette et soulever
+             la partie supérieure du boîtier.
+
+    3. Changer les connexions du transformateur conformément au schéma ci-dessous.
+
+         Fonctionnement 230 V   Fonctionnement 115 V
+
+         BLEU MARRON                       BLEU MARRON
+
+    4. Effecteur le remontage dans l'ordre inverse.
+
+    5. Afin de respecter les impératifs des normes de sécurité, il faut changer la tension de
+             fonctionnement marquée sur le panneau arrière pour indiquer clairement le nouveau
+             réglage de tension.
+
+Fusible
+
+    Le fusible c.a. se trouve dans le tiroir de fusibles dans la partie inférieure du connecteur d'entrée
+    IEC. Pour remplacer le fusible, enlever le cordon de ligne et ouvrir le tiroir de fusibles en utilisant
+    un outil approprié.
+
+    Le type de fusible correct est 20 x 5 mm HBC temporisé de régime suivant:
+
+         Fonctionnement 230V :  1,6A (T)
+         Fonctionnement 115V :  3,15A (T)
+
+    Veiller à remplacer les fusibles uniquement par des fusibles de courant nominal correct et de
+    type spécifié. Il est interdit d'utiliser des fusibles bricolés et de court-circuiter des porte-fusibles.
+
+Cordon secteur
+
+         Brancher l’appareil sur l’alimentation secteur à l’aide du cordon secteur fourni. S’il s’avère
+         nécessaire d’utiliser une fiche secteur destinée à un autre type de prise murale, employer un
+         cordon secteur correctement dimensionné et homologué en l’équipant de la fiche murale voulue
+         et d’un connecteur IEC60320 C13 du côté de l’appareil. Pour déterminer l’intensité nominale
+          minimale du cordon en fonction de l’alimentation sur secteur prévue, consulter les caractéristiques de
+          puissance nominale figurant sur le matériel ou dans le chapitre Spécifications.
+
+                         AVERTISSEMENT ! CET INSTRUMENT DOIT ÊTRE RELIÉ À LA TERRE
+
+         Toute interruption du conducteur de terre secteur à l’intérieur ou à l’extérieur de l’appareil rendra
+         ce dernier dangereux. Il est interdit d'effectuer une coupure intentionnelle.
+
+14
+                                                          Connexions
+
+Bornes de sortie
+
+         Toutes les connexions d’alimentation s’effectuent à partir du panneau avant.
+
+         Relier la charge aux bornes positive (rouge) et négative (noire) marquées OUTPUT (Sortie). Les
+         deux sont entièrement flottantes et l'une ou l'autre peut être connectée à la masse.
+
+USB  La borne désignée est reliée au châssis et à la terre de protection.
+
+     Le port USB est connecté à la masse de l’appareil. Il est compatible avec le standard USB 2.0
+     (Full Speed) et accepte les câbles USB standard. La fonction « Plug & Play » de Windows
+     devrait automatiquement reconnaître que l’appareil a été connecté. Si le bon pilote n’est pas
+     détecté, suivez les instructions Windows à l’écran et installez les fichiers requis qui se trouvent
+     sur le CD fourni avec l’appareil.
+
+                                                  Fonctionnement
+
+Réglage de la sortie
+
+         L’interrupteur POWER (alimentation) sur (l) et la sortie éteinte, il est possible de régler avec
+         précision la limite de tension et de courant de sortie au moyen des commandes VOLTAGE
+         (Tension) et CURRENT (Courant); l’appareil de mesure gauche indique la tension réglée et
+         l’appareil droit le courant maximum réglé.
+
+         Lorsque le commutateur de sortie est mis sous tension, le témoin ON s'allume ; le compteur
+         de gauche montre toujours la tension préréglée mais le compteur de droite montre maintenant
+         l'intensité réelle de la charge.
+
+         A l’allumage, la tension de sortie, la limite de courant et le statut de sortie sont les mêmes
+         que lorsque l’instrument a été éteint pour la dernière fois.
+
+Tension constante
+
+         Les commandes VOLTAGE de réglage grossier et de précision permettent d’ajuster la tension de
+         sortie ; la commande de réglage grossier change la tension par pas de 100mV et la commande
+         de réglage fin par pas de 10mV. La commande CURRENT règle le courant maximum qui peut
+         être fourni ; la commande change l'intensité par pas de 10mA.
+
+Courant constant
+
+         Si la résistance de charge est suffisamment basse qu’un courant supérieur au réglage de limite
+         de courant puisse passer pour la tension de sortie réglée, l’alimentation passera
+         automatiquement en mode de fonctionnement de courant constant. La commande CURRENT
+         ajuste le courant de sortie et les commandes VOLTAGE règlent la tension maximale qui peut être
+         engendrée. Le témoin CC s’allume pour indiquer le mode de courant constant.
+
+Sortie de courant instantanée
+
+         Il est possible de régler la commande de limite de courant pour limiter le courant de sortie
+         continu à des niveaux aussi bas que 10 mA. Toutefois, ainsi que c’est le cas de toutes les
+         alimentations de précision sur banc, un condensateur est relié aux bornes de la sortie, afin de
+         maintenir la stabilité, ainsi qu’une bonne réponse transitoire. Ce condensateur se charge jusqu’à
+         la tension de sortie, et le court-circuitage de la sortie produira une impulsion de courant, lors du
+         déchargement du condensateur indépendamment du réglage de limite de courant.
+
+Mode Local Lock désactivé
+
+         Pour protéger l’instrument contre toute modification accidentelle des paramètres, les boutons de
+         commande rotatifs et la touche Marche/Arrêt peuvent être désactivés en appuyant sur la touche
+         « Local Lock » (verrouillage en mode local) ; le message LoC on s’affiche brièvement à l’écran
+         pour confirmer que le mode « Local Lock » (verrouillage en mode local) a été activé. Lorsque
+         l’instrument est en mode « Local Lock », le message LoC on s’affiche à l’écran si l’opérateur
+
+     15
+         tourne les commandes rotatives ou appuie sur la touche Marche/Arrêt et aucun paramètre ne
+         peut être modifié. Le mode « Local Lock » peut être désactivé en appuyant sur la touche Local
+         Lock et en la maintenant enfoncée ; le message LoC on s’affiche initialement à l’écran mais
+         après 2 secondes, le message LoC oFF s’affiche pour indiquer que le mode « Local Lock » a
+         été désactivé.
+
+         A l’allumage, le statut du mode « Local Lock » sera le même que lorsque l’instrument a été éteint
+         pour la dernière fois.
+
+Performance
+
+         La tension aérienne aux régulateurs de sortie est automatiquement commutée par un relais à
+         une tension inférieure, en vue d'amélioration de performance à bas niveaux de sortie; l'hystérésis
+         au point de seuil empêche toute commutation non nécessaire lorsque la tension de sortie est
+         réglée pratiquement à ce niveau. L'utilisateur est uniquement au courant de la commutation du
+         relais, suite à un déclic "sonore"; il ne se produira pas de perturbation à la sortie.
+
+Protection
+
+         La sortie dispose d’une protection intrinsèque contre les courts-circuits et elle est protégée contre
+         la tension inverse par une diode; le courant inverse continu ne doit pas dépasser 3 A, bien qu’il
+         soit possible que l’intensité des transitoires soit nettement supérieure.
+
+         L'appareil n'est pas à même de débiter le courant fourni à partir d'une source externe, ainsi que
+         c'est le cas de toutes les alimentations à une extrémité régulées en série.
+
+         Si une tension supérieure à la tension de sortie réglée est appliquée à partir d'une source
+         externe, le régulateur interne sera désexcité, aucun courant ne passera et le voltmètre mesurera
+         la tension appliquée. Il n'y aura pas de dégâts, sous réserve que la tension appliquée ne
+         dépasse pas la tension de sortie maximale d'alimentation de plus de 20 V. Il est interdit
+         d'appliquer une tension supérieure.
+
+Connexion à la charge
+
+         Relier la charge aux bornes de sortie positive (rouge) et négative (noire). Les deux bornes sont
+         entièrement flottantes et il est possible de relier chacune à la terre.
+
+Connexion en série ou en parallèle avec d’autres sorties
+
+         Les sorties de l’alimentation sont entièrement flottantes et elles peuvent être utilisées en série
+         avec d’autres blocs d’alimentation, afin de produire des tensions c.c. jusqu’à 300 V c.c.
+
+         La tension maximale admissible entre une borne et la terre ( ) est de 300 V c.c.
+
+         AVERTISSEMENT! Des tensions de ce genre sont extrêmement dangereuses et il faut prendre
+         toutes les précautions d’usage pour protéger les bornes de sortie en conséquence. Ne jamais
+         toucher les bornes de sortie lorsque le bloc est allumé pour ces applications. Toutes les
+         connexions des bornes doivent être effectuées lorsque tous les blocs sont éteints.
+
+         Il faut noter que le bloc peut uniquement recevoir du courant, mais non le consommer, de sorte
+         qu’il n’est pas possible de mettre en opposition de phase les blocs reliés en série.
+
+         Il est possible de relier le bloc en parallèle avec d’autres, afin de produire des courants de haute
+         intensité. Lorsque plusieurs blocs sont reliés en parallèle, la tension de sortie doit être égale à
+         celle du bloc de réglage de tension de sortie le plus élevé, jusqu’à ce que le courant consommé
+         dépasse le réglage de limite de courant, auquel cas la sortie descend à celle du réglage le plus
+         haut suivant, etc. En mode de courant constant, les blocs peuvent être reliés en parallèle, afin
+         de donner un courant égal à la somme des réglages de limite de courant.
+
+         Il faut noter que la tension nominale maximale des bornes de sortie est de 15 A; si plusieurs
+         sorties sont utilisées en parallèle avec la source avec des courants plus élevés, effecteur une
+         jonction à un point séparé, et non à des bornes.
+
+Ventilation
+
+         L’alimentation est très performante, mais elle peut toutefois générer beaucoup de chaleur à
+         puissance maximale. L’alimentation a besoin d’un refroidissement par convection uniquement et
+         il est donc important que la ventilation ne soit jamais réduite, afin d’assurer une bonne
+         performance et sécurité.
+
+   16
+                                Fonctionnement à distance
+
+         Le logiciel fourni avec l’appareil configure l’ordinateur de contrôle pour traiter la connexion USB
+         comme un port COM virtuel. Le logiciel d’application de l’ordinateur peut ensuite communiquer
+         avec l’appareil via le port COM. Le format de télécommande et les commandes à distance se
+         sont détaillés dans le chapitre Commandes à distance.
+
+Commande à distance/locale
+
+         A l’allumage, l’instrument est en mode local et la lampe-témoin de télécommande est éteinte. Il
+         se met en mode télécommande à la réception d’une commande et la lampe-témoin de
+         télécommande s’allume. Les boutons de commandes rotatifs et la touche Marche/Arrêt sont
+         désactivés par cette action mais l’instrument peut être remis en mode local à tout moment en
+         appuyant sur la touche ‘Go to Local’ (revenir au mode local) ; cependant, si l’interface transmet
+         un autre caractère à l’instrument, il retourne au mode télécommande.
+
+         Si ‘Local Lock’ (verrouillage local) a été activé pendant une opération en mode local, l’instrument
+         passera néanmoins en mode télécommande normal à la réception d’une commande ; lorsque
+         l’instrument est ensuite remis en mode local en appuyant sur la touche ‘Go to Local’, la fonction
+         ‘Local Lock’ restera automatiquement activée mais elle peut être désactivée en appuyant sur la
+         touche ‘Local Lock’ et en la maintenant enfoncée pendant 2 secondes.
+
+Interface USB
+
+         L’interface USB est un port COM virtuel pouvant être contrôlé à partir d’un PC comme s’il
+         s’agissait d’un appareil RS232. L’appareil est fourni avec un CD contenant un fichier .inf pour les
+         pilotes Microsoft standard disponibles sous les systèmes d’exploitation Windows 2000 à
+         Windows 8; le logiciel d’aide à l’installation installe le lecteur (32-bit ou 64-bit) approprié en
+         fonction du système d’exploitation du PC. Toutes les mises à jour sont disponibles via le site
+         Internet de TTi, www.tti-test.com.
+
+         L’installation du pilote d’interface s’effectue en connectant l’appareil à un PC via un câble USB
+         standard. Les fonctions ’Plug & Play’ de Windows doivent automatiquement reconnaître l’ajout
+         d’un nouveau matériel sur l’interface USB et si c’est la première fois que la connexion est établie,
+         elles demanderont l’emplacement d’un pilote convenable. À condition que les invites standard de
+         Windows soient correctement suivies, Windows installera le pilote approprié et établira un port
+         COM virtuel dans le PC. Le numéro du nouveau port COM dépendra du nombre de ports COM
+         coexistants dans le PC. Le port COM virtuel peut être piloté par les applications Windows
+         exactement de la même manière qu’un port standard, sauf que le réglage de la vitesse de
+         transmission du port COM virtuel est ignoré.
+
+         Le pilote restera installé sur le PC de façon à ce que l’établissement d’un port COM virtuel soit
+         effectué automatiquement chaque fois que l’appareil sera connecté au PC via l’USB à l’avenir.
+
+         Des ports COM supplémentaires sont créés pour chaque appareil supplémentaire connecté au
+         PC via l’USB. Chaque appareil reçoit un port COM virtuel différent la première fois qu'il est
+         connecté et ce même port COM sera utilisé chaque fois qu’un appareil est reconnecté ; le logiciel
+         PC utilise le code unique intégré dans chaque appareil pour le lier au même port COM virtuel,
+         quelque soit le port USB utilisé.
+
+Séquenceur PSU
+
+         Le séquenceur PSU est un logiciel PC gratuit qui peut être installé à partir du CD fourni. Il offre
+         une méthode simple de contrôle de la tension de sortie, de la limite de courant et du mode
+         Marche/Arrêt CC à partir d’une interface utilisateur graphique dans le PC. Une liste de
+         paramètres, créés dans le programme ou importés à partir d’un fichier Excel, peuvent être réglés
+         manuellement (en plus ou en moins) ou automatiquement sous forme de séquence minutée.
+         Alternativement, une nouvelle tension de sortie ou limite de courant peut être réglée directement
+         à partir de l’interface graphique de l’utilisateur qui indique également la tension de sortie et le
+         courant qui sont affichés sur l’écran de l’instrument lui-même.
+
+         Des informations supplémentaires sont fournies dans le fichier Lisez-moi du CD.
+
+                                                                                                                                     17
+                                      Commandes à distance
+
+Formats des commandes à distances USB
+
+         Le tampon d'entrée de l'instrument accepte une seule commande (ou interrogation) à la fois,
+         sous interruption, d'une manière transparente pour les autres opérations de l'instrument. Les
+         commandes et interrogations doivent être envoyées comme spécifié dans la liste des
+         commandes et doivent se terminer par le code de fin de commande 0AH (saut de ligne, LF).
+         Noter que les paramètres sont séparés de l’entête de commande par un espace (20H).
+
+         Après qu’une commande a été envoyée, le contrôleur doit attendre au moins 10ms à partir de la
+         fin de commande avant de démarrer la commande (ou interrogation) suivante, pour permettre à
+         l’instrument de vider le tampon d’entrée.
+
+         Les réponses aux interrogations sont envoyées immédiatement. Le contrôleur doit attendre la
+         réponse à une interrogation avant d’envoyer la commande ou l’interrogation suivante.
+         L’instrument répond au contrôleur après chaque interrogation comme spécifié dans la liste des
+         commandes. Dans chaque cas, une réponse se termine par 0DH (retour chariot, CR) suivie de
+         0AH (saut de ligne, LF).
+
+         L’espace blanc <WHITE SPACE> désigne les codes caractères 00H à 20H inclus. <WHITE SPACE>
+         est ignoré excepté dans les identifiants de commande. Par ex. '*I DN?' n’est pas équivalent à
+         '*IDN?'.
+
+         Le bit haut de tous les caractères est ignoré.
+
+         Les commandes sont insensibles à la casse (majuscule/minuscule).
+
+Liste des commandes
+
+         Cette section énumère toutes les commandes et interrogations mises en œuvre dans cet
+         instrument. Les commandes sont énumérées dans l’ordre alphabétique au sein des groupes de
+         fonctions.
+         La nomenclature suivante est utilisée :
+          <rmt> <RESPONSE MESSAGE TERMINATOR>, fin de message réponse, CR suivi de LF.
+          <nr1> Un nombre sans partie décimale, c’est à dire un entier.
+          <nr2> Un nombre dans un format décimal fixe, par ex. 11,52, 3,61, etc.
+
+Commandes de configuration
+
+    V <nr2> Règle la tension à <nr2>. La valeur de <nr2> doit être en Volts ; aucun multiplicateur
+                  n’est permis. Si la valeur de <nr2>, après arrondi, sort de la plage de la sortie, une
+                  erreur est générée.
+
+    I <nr2>  Règle la limite d’intensité à <nr2>. La valeur de <nr2> doit être en A ; aucun
+             multiplicateur n’est permis. Si la valeur de <nr2>, après arrondi, sort de la plage de
+             la sortie, une erreur est générée.
+
+    ON       Active la sortie CC.
+
+    OFF      Désactive la sortie CC.
+
+Commandes de collationnement
+
+    V?       Renvoie la tension de sortie réglée en Volts sous le format numérique <nr2>. La
+
+             syntaxe de la réponse est
+
+                                   V<nr2><rmt>
+
+             Exemple :  Si la tension de sortie réglée est de 12,55 Volts, la réponse à la
+                        commande V? sera V 12.55<rmt>.
+
+18
+I?     Renvoie la limite d’intensité de sortie réglée en A sous le format numérique <nr2>.
+
+       La syntaxe de la réponse est
+
+                    I<nr2><rmt>
+
+       Exemple : Si la limite d’intensité de sortie réglée est de 1,00 A, la réponse à la
+                       commande I? sera I 1.00<rmt>.
+
+VO?    Lit et renvoie la tension réelle de sortie en Volts sous le format numérique <nr2>.
+IO?    La syntaxe de la réponse est
+
+                                    <nr2>V<rmt>
+
+       Exemple : Si la tension réelle de sortie est de 12,55 Volts, la réponse à la
+                       commande VO? sera V12.55<rmt>.
+
+       Lit et renvoie l’intensité réelle de sortie en A sous le format numérique <nr2>.
+       La syntaxe de la réponse est
+
+OUT?                                <nr2>A<rmt>
+
+       Exemple : Si l’intensité de sortie est de 0,93 A, la réponse à la commande IO?
+                       sera A0.93<rmt>.
+
+       Renvoie le statut de la sortie comme
+
+                                    OUT ON<rmt>
+                          ou OUT OFF<rmt>
+
+M?     Renvoie le statut du mode de sortie comme
+ERR?
+                                    M CV<rmt>
+                          ou M CC<rmt>
+
+       Renvoie la valeur dans le registre d’erreur sous la forme ERR <nr1><rmt>
+
+                                    0 = pas d’erreurs.
+                1 = commande non reconnue.
+                2 = valeur de commande hors des limites de l’instrument.
+
+Commandes diverses
+
+*RST   Réinitialise l’instrument aux réglages par défaut à la mise sous tension
+       (1,00V, 1,00A, sortie coupée).
+
+*IDN?  Renvoie l’identification de l’instrument. La réponse exacte est déterminée par la
+       configuration de l’instrument et est de la forme <NAME>,<model>, 0,
+       <version><rmt> où <NAME> est le nom du fabricant, <model> définit le type
+       d’instrument et <version> est le niveau de révision du logiciel installé.
+
+                                                       Maintenance
+
+         Le Constructeur ou ses agents à l'étranger répareront tout bloc qui tombe en panne. Si le
+         propriétaire de l'appareil décide d'effectuer lui-même la maintenance, ceci doit uniquement être
+         effectué par un personnel spécialisé qui doit se référer au manuel d’entretien que l'on peut se
+         procurer directement auprès du Constructeur ou de ses agents à l'étranger.
+
+Nettoyage
+
+         S'il faut nettoyer le bloc d'alimentation, utiliser un chiffon légèrement imbibé d'eau ou d'un
+         détergent doux. Nettoyer le cadran d'affichage au moyen d'un chiffon sec et doux.
+
+         AVERTISSEMENT! EMPECHER TOUTE INTRODUCTION D'EAU DANS LE BOITIER AFIN
+         D'EVITER TOUT CHOC ELECTRIQUE ET DEGATS AU BLOC D'ALIMENTATION. NE JAMAIS
+         UTILISER DE DISSOLVANTS POUR NETTOYER LE BLOC, AFIN D'EVITER
+         D'ENDOMMAGER LE BOITIER OU LE CADRAN D’AFFICHAGE.
+
+                                                                                           19
+                                                          Sicherheit
+
+    Dieses Gerät wurde nach der Sicherheitsklasse (Schutzart) I der IEC-Klassifikation und gemäß
+    den europäischen Vorschriften EN61010-1 (Sicherheitsvorschriften für elektrische Meß-, Steuer,
+    Regel- und Laboranlagen) entwickelt. Es handelt sich um ein Gerät der Installationskategorie II,
+    das für den Betrieb von einer normalen einphasigen Versorgung vorgesehen ist.
+
+    Das Gerät wurde gemäß den Vorschriften EN61010-1 geprüft und wurde in sicherem Zustand
+    geliefert. Die vorliegende Anleitung enthält vom Benutzer zu beachtende Informationen und
+    Warnungen, die den sicheren Betrieb und den sicheren Zustand des Gerätes gewährleisten.
+
+    Dieses Gerät ist für den Betrieb in Innenräumen der Umgebungsklass 2 , für einen
+    Temperaturbereich von 5° C bis 40° C und 20 −80 % relative Feuchtigkeit (nicht kondensierend)
+    vorgesehen. Gelegentlich kann es Temperaturen zwischen +5° und −10°C ausgesetzt sein, ohne
+    daß seine Sicherheit dadurch beeinträchtigt wird. Betreiben Sie das Gerät jedoch auf keinen Fall,
+    solange Kondensation vorhanden ist.
+
+    Ein Einsatz dieses Geräts in einer Weise, die für diese Anlage nicht vorgesehen ist, kann die
+    vorgesehene Sicherheit beeinträchtigen. Auf keinen Fall das Gerät außerhalb der angegebenen
+    Nennversorgungsspannungen oder Umgebungsbedingungen betreiben.
+
+                           WARNUNG! - DIESES GERÄT MUSS GEERDET WERDEN!
+
+    Jede Unterbrechung des Netzschutzleiters innerhalb oder außerhalb des Geräts macht das
+    Gerät gefährlich. Eine absichtliche Unterbrechung ist verboten. Die Schutzwirkung darf durch
+    Verwendung eines Verlängerungskabels ohne Schutzleiter nicht aufgehoben werden.
+
+    Ist das Gerät an die elektrische Versorgung angeschlossen, so können die Klemmen unter
+    Spannung stehen, was bedeutet, daß beim Entfernen von Verkleidungs- oder sonstigen Teilen
+    (mit Ausnahme der Teile, zu denen Zugang mit der Hand möglich ist) höchstwahrscheinlich
+    spannungsführende Teile bloßgelegt weden. Vor jeglichem Öffnen des Geräts zu Nachstell-,
+    Auswechsel-, Wartungs- oder Reparaturzwecken, Gerät stets von sämtlichen Spannungsquellen
+    abklemmen. Kondensatoren in der Stromversorgung können auch noch nach Abschalten
+    sämtlicher Stromversorgung Spannung führen, sie entladen sich jedoch innerhalb von etwa 10
+    Minuten nach Spannungsabschaltung.
+
+    Jegliche Nachstellung, Wartung und Reparatur am geöffneten, unter Spannung stehenden
+    Gerät, ist nach Möglichkeit zu vermeiden. Falls unvermeidlich, sollten solche Arbeiten nur von
+    qualifiziertem Personal ausgeführt werden, das sich der Gefahren bewußt ist.
+
+    Ist das Gerät eindeutig fehlerbehaftet, bzw. wurde es mechanisch beschädigt, übermäßiger
+    Feuchtigkeit oder chemischer Korrosion ausgesetzt, so können die Schutzeinrichtungen
+    beeinträchtigt sein, weshalb das Gerät aus dem Verkehr zurückgezogen und zur Überprüfung
+    und Reparatur eingesandt werden sollte.
+
+    Sicherstellen, daß nur Sicherungen der vorgeschriebenen Stromstärke und des vorgesehenen
+    Typs als Ersatz verwendet werden. Provisorische “Sicherungen” und der Kurzschluß von
+    Sicherungshaltern ist verboten.
+
+    Beim Reinigen darauf achten, daß das Gerät nicht naß wird.
+
+    Am Gerät werden folgende Symbole verwendet:
+
+       Erdungsklemme
+
+    l  Netz ON (ein)   Gleichstrom
+                       Wechselstrom
+       Netz OFF (aus)
+
+20
+                                                           Installation
+
+Netzbetriebsspannung
+
+Sicherstellen, daß die auf der Geräterückwand angegebene Betriebsspannung mit der
+Versorgungsspannung am Ort übereinstimmt. Falls es erforderlich ist, die Betriebsspannung zu
+ändern, wie folgt vorgehen:
+
+1. Sicherstellen, daß das Gerät vom Wechselstromnetz getrennt ist.
+
+2. Schrauben entfernen, mit denen die obere Gehäusehälfte und der Handgriff befestigt sind
+         und obere Gehäusehälfte abheben.
+
+3. Transformatoranschlüsse entsprechend dem nachstehenden Diagramm ändern.
+
+               230 V-Betrieb                             115 V-Betrieb
+
+               BLAU           BRAUN                BLAU             BRAUN
+
+4. Gerät in umgekehrter Reihenfolge wieder zusammenbauen.
+
+5. Die Sicherheitsvorschriften werden nur dann erfüllt, wenn auch die Angabe der
+         Betriebsspannung auf der Geräterückwand geändert wird, so daß die neue
+         Spannungseinstellung deutlich angezeigt ist.
+
+Sicherung
+
+Die Wechselstromsicherung befindet sich im schubladenförmigen Sicherungshalter im unteren
+Teil der des IEC Steckanschlusses. Zum Auswechseln der Sicherung, Netzkabel entfernen und
+Sicherungshalter mit geeignetem Werkzeug öffnen.
+
+Vorgeschriebene Sicherungsart: 20 x 5 mm 250 V träge Hochleistungssicherung für folgende
+
+Stromstärken:
+
+                      230 V Betrieb :  1,6 A (T)
+
+                      115 V Betrieb:   3,15 A (T)
+
+Stellen Sie sicher, daß beim Auswechseln der Sicherungen nur Sicherungen der erforderlichen
+Stromstärke und der angegebenen Art verwendet werden. Die Verwendung von
+Behelfssicherungen und das Kurzschließen von Sicherungshaltern ist unzulässig.
+
+Netzkabel
+
+          Schließen Sie das Gerät unter Verwendung des mitgelieferten Netzkabels an die
+          Wechselspannungsversorgung an. Falls ein Netzstecker für eine unterschiedliche Netzsteckdose
+          erforderlich ist, muss ein geeigneter und zugelassener Netzkabelsatz verwendet werden, der mit dem
+          geeigneten Wandstecker und einem IEC60320 C13-Stecker für das Geräteende versehen ist. Zur
+          Bestimmung der Mindest-Nennstromstärke des Kabelsatzes für die beabsichtigte
+          Wechselspannungsversorgung sind die Informationen zu Leistungswerten auf dem Gerät bzw. in
+          seiner Spezifikation hinzuzuziehen.
+
+                      ACHTUNG! DIESES GERÄT MUSS GEERDET SEIN.
+
+Jegliche Unterbrechung der Netzerdung, ob im Innern oder außerhalb des Geräts, macht das Gerät
+zur Gefahrenquelle! Eine absichtliche Unterbrechung ist verboten!
+
+                                                                                  21
+                                                         Anschlüsse
+
+Ausgangsklemmen
+         Alle Anschlüsse werden auf der Vorderseite hergestellt.
+         Der Verbraucher sollte an die mit AUSGANG (OUTPUT) markierte positive (rot) und negative
+         (schwarz) markierte Klemme angeschlossen werden. Beide sind galvanisch getrennt und
+
+     können beliebig geerdet werden. Die mit dem Symbol  gekennzeichnete Klemme ist mit dem
+     Chassis und der Schutzerde verbunden.
+
+USB
+
+     Der USB-Port ist an die Geräteerde angeschlossen. Er entspricht USB 2.0 (Full Speed) und
+     akzeptiert ein standardmäßiges USB-Kabel. Die Plug-and-Play-Funktion von Windows sollte
+     automatisch erkennen, dass das Gerät angeschlossen worden ist. Falls der korrekte Treiber
+     nicht gefunden wird, befolgen Sie bitte die Windows-Aufforderungen auf dem Bildschirm und
+     installieren die benötigten Dateien von der mitgelieferten CD.
+
+                                                                              Betrieb
+
+Einstellung des Ausgangs
+
+     Bei eingeschaltetem POWER-Schalter (Netz I) und ausgeschaltetem Ausgang  läßt sich die
+
+     Ausgangsspannung und Strombegrenzung mit Hilfe der Knöpfe VOLTAGE (Spannung) und
+
+     CURRENT (Strom) genau voreinstellen. Die linke Anzeige zeigt die eingestellte Spannung und
+
+     die rechte den eingestellten Maximalstrom an.
+
+     Bei eingeschaltetem Ausgang leuchtet die ON Lampe auf. Die linke Anzeige zeigt weiterhin
+     die voreingestellte Spannung an, während die rechte Anzeige nun den tatsächlich abgegebenen
+     Strom darstellt.
+
+     Beim Einschalten entsprechen die Werte für Ausgangsspannung, Strombegrenzung und
+     Ausgangsstatus denen beim letzten Ausschalten.
+
+Konstantspannung
+
+     Die Ausgangsspannung wird mit den Grob- und Feinreglern (VOLTAGE) eingestellt. Dabei beträgt die
+     Schrittgröße für den Grobregler 100 mV und für den Feinregler 10 mV. Der Stromregler (CURRENT)
+     regelt den maximal zur Verfügung stehenden Strom in Schritten von 10 mA.
+
+Konstantstrom
+
+     Ist der Belastungswiderstand ausreichend niedrig, daß bei der eingestellten Ausgangsspannung
+     ein Strom fließen würde, der größer wäre als die eingestellte Strombegrenzung, so schaltet die
+     Stromversorgung automatisch auf konstanten Strombetrieb. Der Stromausgang wird mit dem
+     Knopf CURRENT eingestellt und die maximal generierbare Spannung mit dem Knopf VOLTAGE.
+
+     Die CC-Leuchte leuchtet bei eingeschaltetem Konstantstrommodus auf.
+
+Augenblickstromausgang
+
+     Mit der Strombegrenzung kann der kontinuierliche Ausgangsstrom bis auf 10 mA begrenzt
+     werden. Wie bei allen Präzisions-Stromversorgungs-Tischgeräten ist der Ausgang zur
+     Aufrechterhaltung der Stabilität und zwecks gutem Einschwingverhalten mit einem Kondensator
+     versehen. Der Kondensator wird bis zur Höhe der Ausgangsspannung aufgeladen. Ein
+     Kurzschließen des Ausgangs bewirkt beim Entladen des Kondensators einen Stromimpuls, der
+     von der Strombegrenzungseinstellung unabhängig erfolgt.
+
+Local Lock-Taste
+
+     Damit die Geräteeinstellungen nicht versehentlich geändert werden, können Drehregler und An-
+     /Aus-Schalter durch Drücken der Local Lock-Taste deaktiviert werden. Zur Bestätigung, dass
+     diese lokale Sperre aktiviert wurde, erscheint auf der Anzeige kurz die Mitteilung LoC on. Ist
+
+     Lokal Lock aktiviert, erscheint beim Drehen der Regler bzw. beim Drücken der An-/Aus-Taste die
+     Mitteilung LoC on und es erfolgt keine Änderung der Einstellungen. Local Lock kann wieder
+
+     abgestellt werden, indem die Local Lock-Taste 2 Sekunden lang gedrückt wird, woraufhin die
+
+22
+         Anzeige LoC on zu LoC oFF wechselt. Beim Einschalten ist der Local Lock-Status derselbe
+         wie beim letzten Ausschalten.
+
+Leistung
+
+         Zur Verbesserung der Leistung bei niedrigen Ausgangsspannungen, wird an den
+         Ausgangsreglern anliegende Versorgungsspannung durch ein Reilais automatisch auf eine
+         niedrigere Spannung geschaltet; Hysterese am Schwellwert verhindert unnötiges Umschalten,
+         wenn die Ausgangsspannung auf etwa diese Höhe eingestellt ist. Abgesehen von einem
+         hörbaren Klickgeräusch wird der Anwender vom Schalten des Relais nichts bemerken, da der
+         Ausgang davon nicht beeinträchtigt wird.
+
+Schutzvorrichtungen
+
+         Der Ausgang ist mit einem eigenen Kurzschlußschutz versehen und mittels Diode vor
+         Umkehrspannungen geschützt. Kontinuierlicher Umkehrstrom darf 3 Amp nicht überschreiten.
+         Transiente Ströme können jedoch wesentlich höher liegen.
+
+         Wie bei allen Eintakt-Konstantstromversorgungen mit Serienregelung ist das Gerät nicht in der
+         Lage Strom aus einer externenQuelle zu ziehen.
+
+         Wird die Spannung einer externen Stromquelle angelegt, die größer ist als die eingestellte
+         Ausgangsspannung, so schaltet der interne Regler ab, so daß kein Strom mehr fließt. Das
+         Voltmeter zeigt dann die angelegte Spannung an. Solange die angelegte Spannung die maximale
+         Ausgangsspannung des Geräts nicht um mehr als 20 Volt überschreitet, entsteht kein Schaden.
+         Anlegen einer höheren Spannung ist unzulässig.
+
+Verbraucheranschluß
+
+         Der Verbraucher ist an die positive (rote) und negative (schwarze) Ausgangsklemme
+         anzuschließen. Bei beiden Anschlüssen handelt es sich um vollkommen potentialfreie, die jeweils
+         geerdet werden können.
+
+Reihen- und Parallelschaltung mit anderen Ausgängen
+
+         Da der Ausgang des Netzteils vollständig potentialfrei ist, kann er mit anderen Netzgeräten zur
+         Erzeugung hoher Gleichspannungen bis maximal 300V in Reihe geschaltet werden.
+
+         Die maximal zulässige Spannung zwischen einer beliebigen Klemme und Erde ( ) beträgt 300
+         V Gleichspannung.
+
+         WARNUNG! Spannungen in dieser Größenordnung sind überaus gefährlich. Bei einer solchen
+         Einsatzweise sollten die Ausgangsklemmen mit größter Sorgfalt abgeschirmt werden. Unter
+         diesen Bedingungen dürfen die Ausgangsklemmen keinesfalls berührt werden, wenn das Gerät
+         eingeschaltet ist. Wann immer Verbindungen mit den Klemmen hergestellt werden, müssen
+         sämtliche Geräte ausgeschaltet sein.
+
+         Zu beachten ist dabei, daß das Gerät ausschließlich stromliefernd, nicht aber stromziehend
+         arbeiten kann, und daß die Geräte daher nicht gegenphasig in Reihe geschaltet werden können.
+
+         Das Gerät kann zur Erzeugung einer höheren Stromabgabe mit anderen Geräten parallel zu
+         diesen geschaltet werden. Wenn mehrere Geräte parallel geschaltet werden, entspricht die
+         Ausgangsspannung der Ausgangsspannung des Geräts, bei dem der Einstellwert für die
+         Ausgangsspannung am höchsten ist, bis die Stromaufnahme den bei diesem Gerät eingestellten
+         Grenzwert überschreitet, woraufhin der Ausgang auf die zweilhöchste Einstellung abfällt, und so
+         weiter. Im Konstantstrombetrieb können Geräte parallel geschaltet werden, wodurch sich eine
+         Stromabgabe erreichen läßt, die der Summe der Einstellwerte für die Strombegrenzung
+         entspricht. Zu beachten ist, daß die Ausgangsklemmen für maximal 15 A vorgesehen sind.
+         Werden mehrere Ausgänge parallel betrieben, um höhere Ströme als diesen zu liefern, so sollte
+         die Verbindung an einer getrennten Stelle vorgenommen werden, nicht an einer der Klemmen.
+
+Ventilation
+
+         Obwohl die Stromversorgung äußerst effizient arbeitet kann sie bei voller Leistung ein
+         beträchtliches Maß an Wärme erzeugen. Die Kühlung der Stromversorgung erfolgt
+         ausschließlich durch Konvektion, weshalb es wichtig ist, daß die Ventilation niemals
+         eingeschränkt wird, wenn Leistung und Sicherheit aufrecht erhalten werden sollen.
+
+                                                                                                                                     23
+                                                    Fernbedienung
+
+         Die mit dem Gerät gelieferte Software richtet den steuernden Computer darauf ein, den USB-
+         Anschluss als virtuellen COM-Port zu behandeln. Die Anwendungssoftware auf dem Computer
+         kann dann über den COM-Port auf das Gerät zugreifen. Format und Inhalt der
+         Fernbedienungsbefehle sind im Kapitel “Fernbedienungsbefehle” aufgeführt.
+
+Ferngesteuerter/Lokaler Betrieb
+
+         Nach dem Einschalten befindet sich das Gerät im lokalen Modus, die Remote-Anzeige leuchtet
+         nicht. Wird ein Befehl empfangen, schaltet das Gerät auf Fernbedienung und Remote wird
+         aktiviert. Die Drehregler und An/Aus-Taste werden durch diese Aktion beide gesperrt, doch das
+         Gerät kann jederzeit wieder auf lokalen Modus geschaltet werden, indem die Taste Go to Local
+         gedrückt wird. Empfängt das Gerät jedoch ein weiteres Zeichen über die Schnittstelle, gelangt es
+         wieder in den Remote-Status.
+
+         Wenn die Taste Local Lock im lokalen Betrieb aktiviert wurde, schaltet das Gerät dennoch auf
+         normalen Remote-Betrieb, wenn ein Befehl empfangen wird; wird es dann durch Drücken der
+         Taste Go to Local auf lokalen Modus geschaltet, bleibt Local Lock automatisch an, kann aber
+         durch 2 Sekunden langes Drücken der Local Lock-Taste deaktiviert werden.
+
+USB-Schnittstelle
+
+         Die USB-Schnittstelle ist ein virtueller COM-Port, der vom PC so gesteuert werden kann, als
+         handele es sich um ein RS232 Gerät. Dem Gerät liegt eine CD mit einer „.inf-Datei“ für die
+         standardmäßigen Microsoft-Treiber in Windows 2000 bis Windows 8 bei. Der
+         Installationsassistent installiert den jeweiligen Treiber (32-Bit oder 64-Bit) für das Betriebssystem
+         des PCs. Treiber-Updates sind auf der Tti-Website www.tti-test.com erhältlich.
+
+         Die Installation des Schnittstellentreibers erfolgt, indem das Gerät über ein normales USB-Kabel
+         an einen PC angeschlossen wird. Durch die „Plug-and-Play“ Funktionalität unter Windows wird
+         die am USB-Port angeschlossene neue Hardware normalerweise automatisch erkannt. Beim
+         erstmaligen Anschluss des Geräts fragt Windows daraufhin nach dem Pfad des entsprechenden
+         Treibers. Nach korrekter Eingabe der entsprechenden Informationen installiert Windows nun den
+         geeigneten Treiber und richtet im PC einen virtuellen COM-Port ein. Die Nummer des neuen
+         COM-Ports richtet sich nach der Anzahl der bereits vorhandenen COM-Schnittstellen im PC.
+         Dieser virtuelle COM-Port kann von Windows genau wie jeder andere normale COM-Port
+         angesprochen werden, außer dass die Baudrateneinstellung des virtuellen COM-Port ignoriert
+         wird.
+
+         Der installierte Treiber verbleibt auf dem PC, sodass der virtuelle COM-Port in Zukunft
+         automatisch eingerichtet wird, sobald das Gerät über USB an den PC angeschlossen wird.
+
+         Weitere virtuelle COM-Ports werden für jedes zusätzliche, über USB an den PC angeschlossene
+         Gerät erstellt. Jedem Gerät wird bei seinem ersten Anschluss ein separater virtueller COM-Port
+         zugewiesen, und derselbe COM-Port wird bei jedem darauf folgenden Anschluss erneut
+         zugewiesen. Die PC-Software nutzt den in jedem Gerät enthaltenen eindeutigen Code zur
+         Verbindung mit demselben virtuellen COM-Port unabhängig vom physikalischen USB-Port, an
+         den es angeschlossen ist.
+
+PSU Sequencer
+
+         PSU Sequencer ist ein kostenloses PC-Softwareprogramm, das von der mitgelieferten CD
+         installiert werden kann. Es bietet eine einfache Methode zur ferngesteuerten Kontrolle von
+         Ausgangsspannungs- und Strombegrenzungswert sowie DC-An/Aus-Status des Geräts über eine
+         grafische Benutzeroberfläche am PC. Eine im Programm erstellte oder aus einer Excel-Datei
+         importierte Liste mit Einstellungen kann schrittweise manuell (vorwärts oder rückwärts) oder
+         automatisch in einer zeitlich festgelegten Abfolge durchgegangen werden. Alternativ kann ein
+         neuer Ausgangsspannungs- oder Strombegrenzungswert direkt von der grafischen
+         Benutzeroberfläche aus eingestellt werden. Die grafische Benutzeroberfläche zeigt auch die
+         Ausgangsspannung und den Stromwert an wie sie auf dem Gerät selbst erscheinen.
+
+         Weitere Informationen können der Readme-Datei auf der CD entnommen werden.
+
+   24
+                                         Fernbedienungsbefehle
+
+USB Format der Fernbedienungsbefehle
+
+         Der Eingabepuffer des Geräts akzeptiert jeweils einen einzelnen Befehl (bzw. Abfrage). Dies
+         erfolgt unter Verwendung eines Interrupts, quasi im Hintergrund und unabhängig zu allen
+         anderen Gerätefunktionen. Befehle und Abfragen müssen entsprechend der Befehlsliste
+         gesendet und mit dem Befehlsschlusszeichen „0AH“ (Line Feed, LF) abgeschlossen werden. Die
+         Parameter müssen durch ein Leerzeichen (20H) vom eigentlichen Befehl getrennt werden.
+
+         Nach Senden des Befehls muss der Controller ab Erhalt des Schlusszeichens mindestens 10 mS
+         mit dem nächsten Befehl (bzw. Abfrage) warten, damit das Gerät den Eingabepuffer löschen
+         kann.
+
+         Antworten auf Abfragen werden sofort gesandt. Der Controller muss auf die Antwort auf eine
+         Abfrage warten bevor der nächste Befehl (bzw. Abfrage) gesandt wird. Das Gerät antwortet nach
+         jeder Abfrage entsprechend der Befehlsliste. Jede Antwort wird mit dem Zeichen 0DH (Carriage
+         Return, CR) und anschließendem 0AH (Line Feed, LF) abgeschlossen.
+
+         <WHITE SPACE> wird mit den Zeichen 00H bis 20H (einschließlich) definiert. <WHITE SPACE> bleibt
+         unberücksichtigt, ausgenommen bei Befehlskennzeichen. So entspricht z. B. '*I DN?' nicht
+         '*IDN?'.
+
+         Das hochwertige Bit der gesendeten Zeichen bleibt immer unberücksichtigt.
+
+         Bei den Befehlen brauchen Groß- und Kleinbuchstaben nicht beachtet zu werden.
+
+Befehlsliste
+
+In diesem Abschnitt sind sämtliche Befehle und Abfragen aufgeführt, die in diesem Gerät
+implementiert sind. Innerhalb ihrer Funktionsgruppen sind die Befehle alphabetisch geordnet.
+
+Folgende Nomenklatur wurde verwendet:
+
+<rmt>          <RESPONSE MESSAGE TERMINATOR>, CR gefolgt von LF.
+
+<nr1>          Eine Nummer ohne Bruchteil, d.h. eine Ganzzahl.
+
+<nr2>          Eine Nummer mit Festkomma, z. B. 11.52, 3.61, usw.
+
+Setup Befehle
+
+V <nr2>        Spannung auf <nr2> setzen. Der Wert für <nr2> muss in Volt angegeben werden,
+               Multiplikatoren sind nicht erlaubt. Liegt der Wert von <nr2> (nach Rundung)
+               außerhalb des gültigen Bereichs wird eine Fehlermeldung erzeugt.
+
+I <nr2>        Strombegrenzung auf <nr2> setzen. Der Wert für <nr2> muss in Ampere
+               angegeben werden, Multiplikatoren sind nicht erlaubt. Liegt der Wert von <nr2>
+               (nach Rundung) außerhalb des gültigen Bereichs wird eine Fehlermeldung erzeugt.
+
+ON             DC Ausgang Ein.
+
+OFF            DC Ausgang Aus.
+
+Rückmeldungsbefehle
+
+V?             Rückmeldung der gesetzten Ausgangsspannung in <nr2> Volt (numerisches
+
+               Format). Die Antwort ist
+
+                                         V<nr2><rmt>
+
+               Beispiel: Wurde die Ausgangsspannung auf 12,55 Volt gesetzt so lautet die Antwort
+               auf den Befehl V? V 12.55<rmt>.
+
+I?             Rückmeldung der Ausgangsstrombegrenzung in <nr2> Ampere (numerisches
+
+               Format). Die Antwort ist
+
+                                         I<nr2><rmt>
+
+               Beispiel: Wurde die Strombegrenzung auf 1,00 Ampere gesetzt, so lautet die
+               Antwort auf den Befehl I? I 1.00<rmt>.
+
+                                                                                           25
+         VO?     Rückmeldung der tatsächlichen Ausgangsspannung in <nr2> Volt (numerisches
+                 Format). Die Antwort ist
+         IO?
+                                                        <nr2>V<rmt>
+         OUT?
+         M?      Beispiel: Beträgt die tatsächliche Ausgangsspannung 12,55 Volt, so lautet die
+         ERR?    Antwort auf den Befehl VO? V12.55<rmt>.
+Diverse Befehle
+         *RST    Rückmeldung des tatsächlichen Ausgangsstroms in <nr2> Ampere (numerisches
+         *IDN?   Format). Die Antwort ist
+
+                                                        <nr2>A<rmt>
+
+                 Beispiel: Beträgt der Ausgangsstrom 0,93 Ampere, so lautet die Antwort auf den
+                 Befehl IO? A0.93<rmt>.
+
+                 Rückmeldung des Status für den Ausgang mit:
+
+                                                        OUT ON<rmt>
+                                              oder OUT OFF<rmt>
+
+                 Rückmeldung der Betriebsart für den Ausgang mit:
+
+                                                        M CV<rmt>
+                                              oder M CC<rmt>
+
+                 Rückmeldung des Werts im Fehlerregister im Format ERR <nr1><rmt>
+                                    0 = keine Fehler.
+                                    1 = Befehl nicht erkannt.
+                                    2 = Befehlswert liegt außerhalb des gültigen Bereichs.
+
+                 Setzt das Gerät auf die Standardeinstellung beim Einschalten zurück
+                 (1,00 V, 1,00 A, Ausgang aus).
+
+                 Rückmeldung der Gerätebezeichnung. Die genaue Antwort hängt von der
+                 Gerätekonfiguration ab und hat das Format <NAME>,<model>, 0, <version><rmt>,
+                 wobei <NAME> den Herstellernamen, <model> den Gerätetyp und <version> die
+                 Revisionsnummer der installierten Software bezeichnet.
+
+                                                               Wartung
+
+         Die Hersteller bzw. deren Vertretungen im Ausland bieten die Reparatur von Geräten an, bei
+         denen eine Störung aufgetreten ist. Wenn der Eigentümer die Wartungsarbeiten selbst
+         durchführen möchte, hat er dafür Sorge zu tragen, daß diese Arbeiten ausschließlich von
+         entsprechend qualifiziertem Personal und gemäß Wartungshandbuch ausgeführt werden, das
+         direkt von den Herstellern oder deren Vertretungen im Ausland bezogen werden kann.
+
+Reinigung
+
+         Falls die Stromversorgung der Reinigung bedarf, einen mit Wasser oder einem milden Detergens
+         angefeuchteten Lappen benutzen. Anzeigefenster mit einem weichen, trockenen Lappen
+         polieren.
+
+          WARNUNG! ZUR VERMEIDUNG EINES ELEKTRISCHEN SCHLAGS BZW. BESCHÄDIGUNG DER
+          STROMVERSORGUNGSEINHEIT, DAFÜR SORGEN, DASS KEIN WASSER INS GEHÄUSE EINDRINGT.
+          UM SCHADEN AM GEHÄUSE BZW. AM ANZEIGEFENSTER ZU VERMEIDEN, KEINE
+          LÖSUNGSMITTEL ZUR REINIGUNG VERWENDEN!
+
+26
+                                                       Sicurezza
+
+Questo strumento appartiene alla Categoria di Sicurezza 1, secondo la classifica IEC, ed è stato
+progettato in modo da soddisfare i criteri EN61010-1 (requisiti di Sicurezza per Apparecchiature
+di misura, controllo e per uso in laboratorio). È uno strumento di Categoria d’installazione II ed è
+inteso per il funzionamento con un’alimentazione normale monofase.
+
+Questo strumento ha superato le prove previste da EN61010-1 e viene fornito in uno stato di
+sicurezza normale. Questo manuale contiene informazioni e avvertenze che devono essere
+seguite per assicurare un funzionamento sicuro e mantenere lo strumento in condizioni di
+sicurezza.
+
+Questo strumento è progettato per uso all’interno e in un ambiente d’inquinamento Grado 2,
+entro la gamma di temperatura da 5°C a 40C°, con umidità relativa (non condensante) di
+20% - 80%. Può occasionalmente essere assoggettato a temperature fra +5°C e -10°C senza
+comprometterne la sicurezza. Non usare in presenza di condensazione.
+
+L’uso dello strumento in maniera non conforme a quanto specificato in queste istruzioni potrebbe
+pregiudicare la protezione di cui è dotato. Non usare lo strumento per misurare tensioni al di
+sopra dei valori nominali o in condizioni ambientali al di fuori di quelle specificate.
+
+          ATTENZIONE: QUESTO STRUMENTO DEVE ESSERE COLLEGATO A TERRA
+
+Una qualsiasi interruzione sia interna che esterna del collegamento a terra rende pericoloso
+questo strumento. È proibito interrompere questo collegamento deliberatamente. L’azione
+protettiva non deve essere negata dall’uso di una prolunga priva conduttore di protezione.
+
+Quando lo strumento è collegato all’alimentazione, alcuni morsetti sono sotto tensione e
+l’apertura dei coperchi o la rimozione di parti (eccetto quei componenti accessibili senza l’uso di
+attrezzi) può lasciare scoperti i morsetti sotto tensione. Prima di aprirla per eseguire regolazioni,
+manutenzione o riparazioni, l’apparecchiatura deve essere staccata da tutte le sorgenti di
+tensione. I condensatori collegati all’alimentazione interna possono essere carichi anche dopo
+aver staccato l’alimentazione ma si scaricano in circa 10 minuti dopo aver staccato la corrente.
+
+Per quanto possibile, si consiglia di evitare qualsiasi operazione di regolazione e riparazione
+quando lo strumento è sotto tensione e, qualora fosse inevitabile, dette operazioni devono
+essere eseguite da una persona specializzata in materia, che sia pienamente conscia del
+pericolo presente.
+
+Quando sia chiaro che lo strumento è difettoso, o che ha subito un danno meccanico, un
+eccesso di umidità, o corrosione a mezzo di agenti chimici, la sicurezza potrebbe essere stata
+compromessa e lo strumento deve essere ritirato dall’uso e rimandato indietro per le prove e le
+riparazioni del caso.
+
+Assicurarsi di usare solo fusibili della portata giusta e del tipo corretto durante eventuali
+sostituzioni. Sono proibiti sia l’uso di fusibili improvvisati che il corto circuito deliberato dei
+portafusibili.
+
+Evitare di bagnare lo strumento quando lo si pulisce.
+
+Sullo strumento e in questo manuale si fa uso dei seguenti simboli.
+
+   Terminale di terra
+
+l  alimentazione ON (accesa)   Corrente Continua
+                               Corrente Alternata
+   alimentazione OFF (spenta)
+
+                                                   27
+                                                                          Installazione
+
+Tensione d’esercizio
+
+    Controllare che la tensione d’esercizio dello strumento segnata sul pannello posteriore sia uguale
+    a quella della rete elettrica locale. Se dovesse rendersi necessario cambiare la tensione
+    d'esercizio, osservare il seguente procedimento:
+
+1. Controllare che lo strumento sia scollegato dall'alimentazione a c.a.
+
+2. Togliere le viti che fissano il coperchio superiore e la maniglia e sollevare il coperchio superiore.
+
+3. Modificare le connessioni del trasformatore riferendosi al diagramma seguente:
+
+    Funzionamento a 230V  Funzionamento a 115V
+
+    BLU MARRONE                                         BLU MARRONE
+
+4. Riassemblare invertendo la procedura di smontaggio.
+
+5. Per soddisfare le norme di antinfortunistica, la tensione segnata sul pannello posteriore deve
+      essere opportunamente modificata per mostrare chiaramente la nuova impostazione di tensione.
+
+Fusibile
+
+         Il fusibile c.a. è situato nel portafusibili nella parte inferiore del connettore d'ingresso IEC. Per
+         sostituire il fusibile, rimuovere il cavo di linea ed aprire il portafusibili con uno strumento adatto.
+
+         Il tipo di fusibile corretto è: 20 x 5mm 250V HBC con dispositivo di regolazione del tempo e con
+         le seguenti portate nominali:
+
+                                       per esercizio alla tensione di 230 V: 1,6 A (T)
+                                       per esercizio alla tensione di 115V: 3,15 A (T)
+
+         Accertarsi che per la sostituzione vengano utilizzati esclusivamente fusibili con la corrente
+         nominale richiesta e del tipo specificato. Sono vietati l'uso di fusibili di ripiego e la
+         cortocircuitazione dei portafusibili.
+
+Cavo di alimentazione
+
+    Collegare lo strumento all’alimentazione AC utilizzando il cavo di alimentazione fornito. Qualora
+    sia necessaria una spina di alimentazione per una presa di rete diversa, utilizzare un cavo idoneo
+    e approvato, con spina a muro e connettore IEC60320 C13 per il collegamento con lo strumento.
+    Per determinare la portata corretta del set di cavi per l’alimentazione AC desiderata, fare
+    riferimento alle informazioni sull'attrezzatura e alle Specifiche.
+
+    AVVERTENZA! PROVVEDERE ALLA MESSA A TERRA DELLO STRUMENTO
+
+    Qualsiasi interruzione del conduttore di terra di rete interno od esterno allo strumento rende lo
+    strumento pericoloso. È vietata qualsiasi interruzione intenzionale.
+
+28
+                                                       Collegamenti
+
+Morsetti di uscita
+         Tutti i collegamenti elettrici si realizzano dal quadro anteriore.
+         Il carico va collegato ai morsetti positivo (rosso) e negativo (nero) contrassegnati OUTPUT
+         (uscita). Entrambe le uscite sono a tensione variabile e possono essere collegate a terra.
+
+USB  Il morsetto segnato è collegato allo chassis e al terminale di sicurezza di terra.
+
+     La porta USB viene collegata alla messa a terra dello strumento. È conforme allo standard USB
+     2.0 (Full Speed) e accetta cavi USB standard. La funzione plug-and-play di Windows riconosce
+     automaticamente che lo strumento è stato collegato. Se non viene trovato il driver corretto,
+     seguire i prompt sullo schermo di Windows e installare i file richiesti dal CD fornito.
+
+                                                    Funzionamento
+
+Impostazione dell’uscita
+
+         Con l’interruttore POWER (alimentazione) regolato su (l) e l’uscita su off (spenta), la
+         tensione di uscita ed il limite di corrente possono essere preimpostati accuratamente usando i
+         comandi VOLTAGE (tensione) e CURRENT (corrente); il misuratore di sinistra mostra la tensione
+         impostata mentre quello di destra indica la corrente massima impostata.
+
+         Quando si inserisce l'interruttore inserimento uscita , si accendono le spie ON; il contatore a
+         sinistra visualizza la tensione predefinita, quello di destra visualizza la corrente effettivamente
+         erogata. All’accensione, la tensione di uscita, il limite di corrente e lo stato dell’uscita sono
+         identici a quelli presenti all’ultimo spegnimento.
+
+Tensione costante
+
+         La tensione erogata viene regolata agendo sui comandi VOLTAGE, che sono destinati alla
+         regolazione approssimativa e precisa della TENSIONE; il comando destinato alla regolazione
+         approssimativa cambia il valore della tensione in passi da 100 mV, quello destinato alla
+         regolazione precisa la cambia in passi da 10 mV. Il comando CURRENT imposta il valore
+         massimo di corrente erogabile; il comando cambia il valore della corrente erogata in passi da
+         10mA.
+
+Corrente costante
+
+         Se la resistenza al carico è sufficientemente bassa da far sì che, con la tensione di uscita
+         impostata, scorra una corrente superiore al limite impostato, l’alimentazione assumerà
+         automaticamente un funzionamento a corrente costante. L’uscita di corrente viene regolata con il
+         comando CURRENT, mentre i comandi VOLTAGE impostano la tensione massima che è
+         possibile generare. L’indicatore CC si accende per mostrare il funzionamento a corrente
+         costante.
+
+Uscita di corrente istantanea
+
+         Il comando di limitazione di corrente può essere impostato per limitare la corrente di uscita
+         continua a livelli fino a 10mA. Tuttavia, in comune con tutti gli alimentatori da banco di precisione,
+         sull’uscita è collegato un condensatore che consente di mantenere stabilità ed una buona
+         risposta ai transienti. Le scariche di questo condensatore alla tensione di uscita e la
+         cortocircuitazione dell’uscita produrranno un impulso di corrente, che è indipendente
+         dall’impostazione della limitazione di corrente.
+
+Blocco locale
+
+         Per proteggere da modifiche accidentali alle impostazioni dello strumento, i comandi a rotazione
+         e il tasto On/Off possono essere disattivati premendo il tasto Local Lock; lo schermo mostra
+         brevemente il messaggio LoC on per confermare l’impostazione del blocco locale. Con il
+         blocco locale attivo, ruotando i comandi a rotazione o premendo il tasto On/Off viene visualizzato
+
+                                                                                                                                     29
+         il messaggio LoC on e non viene modificata alcuna impostazione. Il blocco locale viene
+         disattivato tenendo premuto il tasto Local Lock; inizialmente lo schermo mostra LoC on ma
+         cambia dopo 2 secondi in LoC oFF per indicare che il blocco locale è stato disattivato.
+         All’accensione, lo stato del blocco locale è identico a quello presente all’ultimo spegnimento.
+
+Efficienza
+
+         Per migliorare l'efficienza a livelli di uscita bassi, la tensione generale per i regolatori di uscita
+         viene commutata automaticamente in una tensione inferiore; l'isteresi al punto di soglia
+         impedisce commutazioni superflue quando la tensione di uscita è impostata su tale livello. A parte
+         un ‘click’ udibile, l'utente non si accorgerà che il relè è stato commutato; non vi sarà alcun
+         disturbo sull'uscita.
+
+Protezione
+
+         L’uscita è dotata di protezione da cortocircuito intrinseca ed è protetta dalle tensioni inverse a
+         mezzo di un diodo; la corrente inversa continua non deve superare 3 Amp, sebbene i transienti
+         possano essere molto più alti.
+
+         In comune con tutti gli alimentatori a estremità singola regolati di serie, l'unità non è in grado di
+         abbassare la corrente fornita da una fonte esterna.
+
+         Se da una fonte esterna si applica una tensione maggiore della tensione di uscita impostata, il
+         regolatore interno si spegne, il flusso di corrente si arresta e il voltmetro rileva la tensione
+         applicata. Non ne conseguirà alcun danno sempre che la tensione applicata non superi di oltre
+         20 volt la tensione di uscita massima dell'alimentatore. È vietata l'applicazione di una tensione
+         superiore a questa.
+
+llacciamento del carico
+
+         Il carico deve essere collegato ai morsetti d’uscita positivo (rosso) e negativo (nero). Ambedue
+         sono completamente flottanti e uno qualsiasi dei due può essere collegato a terra.
+
+Collegamento in serie/parallelo con altre uscite
+
+         Le uscite del dispositivo di alimentazione sono completamente flottanti e possono essere usate in
+         serie con l’uscita di altri dispositivi si alimentazione per generare tensioni più alte, fino a 300V c.c.
+
+         La tensione massima ammessa tra un morsetto qualsiasi e il morsetto di terra ( ) è 300Vc.c.
+
+         ATTENZIONE! Queste tensioni sono estremamente pericolose e bisogna assicurarsi nel modo
+         più assoluto di coprire i morsetti d’uscita. Quando l’unità è usata in questo modo ed è accesa,
+         non si devono assolutamente toccare i morsetti d’uscita. Tutti i collegamenti ai morsetti vanno
+         fatti quando l’alimentazione per tutte le unità è spenta. È da notare che questo dispositivo può
+         solo generare corrente e non può dissiparla; per questa ragione le unità non possono essere
+         collegate in serie in antifase.
+
+         Il dispositivo può essere collegato in parallelo con altri dispositivi di alimentazione per produrre
+         correnti piò alte. Quando vari gruppi sono collegati in parallelo, la tensione d’uscita sarà uguale a
+         quella del gruppo impostato sulla tensione più alta fino a quando non si eccede il limite di
+         corrente impostato; a questo punto la tensione in uscita impostata scende al valore
+         dell’impostazione più alta immediatamente inferiore e così via. In modalità di corrente costante,
+         vari gruppi possono essere collegati in parallelo per erogare una corrente uguale alla somma dei
+         limiti di corrente impostati.
+
+         È da notare che i morsetti d’uscita hanno una portata nominale massima di 15A; se si fanno
+         funzionare diverse uscite in parallelo per erogare correnti più alte di questo limite, il collegamento
+         deve essere fatto a un terminale separato e non su uno dei morsetti.
+
+Ventilazione
+
+         Il dispositivo di alimentazione è molto efficiente ma a piena potenza può generare una quantità
+         significativa di calore. Il raffreddamento è per convezione ed è perciò importante che la
+         ventilazione non sia mai ristretta se si vogliono mantenere i livelli ottimali di rendimento e
+         sicurezza. Se il dispositivo è montato in uno spazio ristretto, ad es. su una rastrelliera da 19
+         pollici, si deve provvedere una ventilazione adeguata usando, ad esempio, una base fornita di
+         ventola.
+
+   30
+                                       Funzionamento remoto
+
+         Il software fornito con lo strumento consente di configurare il computer controllante in modo che
+         consideri il collegamento USB come una porta COM virtuale. Il software dell'applicazione
+         presente nel computer è quindi in grado di accedere allo strumento tramite tale porta COM.
+         Il formato dei comandi remoti e la descrizione dei comandi stessi sono illustrati nel capitolo
+         Comandi remoti.
+
+Funzionamento locale/remoto
+
+         All’accensione lo strumento si trova in stato locale con la spia Remote spenta. Quando viene
+         ricevuto un comando, viene inserito lo stato remote e la spia Remote si accende. I comandi a
+         rotazione e il tasto On/Off vengono bloccati con questa azione, ma è possibile far tornare lo
+         strumento allo stato locale in qualsiasi momento premendo il tasto Go to Local; tuttavia, se lo
+         strumento riceve un altro carattere dall’interfaccia, viene nuovamente inserito lo stato remoto.
+
+         Se è stato attivo il Blocco locale durante il funzionamento in stato locale, lo strumento continua
+         ad andare in modalità remota alla ricezione di un comando; quando lo strumento torna in stato
+         locale con la pressione del tasto Go to Local, il Blocco locale rimane automaticamente attivo, ma
+         può essere disattivato tenendo premuto il tasto Local Lock per 2 secondi.
+
+Interfaccia USB
+
+         L'interfaccia USB è una porta COM virtuale controllabile via PC come se fosse un dispositivo
+         RS232. Lo strumento viene fornito con un CD contenente un file an .inf per i driver Microsoft
+         standard disponibile in nei sistemi operativi Windows da Windows 2000 a Windows 8; Il wizard
+         d’installazione installa il driver (da 32-bit o 64-bit) previsto per il sistema operativo del PC. Gli
+         aggiornamenti sono disponibili presso il sito Web di TTi, www.tti-test.com.
+
+         L'installazione del driver dell'interfaccia avviene collegando lo strumento a un PC con un cavo
+         USB standard. Le funzioni plug and play di Windows dovrebbero riconoscere automaticamente
+         l’aggiunta di nuovo hardware collegato all’interfaccia USB e, in occasione del primo
+         collegamento, invitano a digitare l’ubicazione di un driver idoneo. Se le richieste standard di
+         Windows vengono seguite correttamente, viene installato il driver idoneo e viene creata una
+         porta COM virtuale nel PC. Il numero della nuova porta COM dipenderà dal numero di porte
+         COM coesistenti nel PC. La porta COM virtuale può essere comandata dalle applicazioni di
+         Windows esattamente come una porta COM standard, con la differenza che l'impostazione della
+         velocità di trasmissione della porta COM virtuale viene ignorata.
+
+         Il driver rimane installato nel PC in modo che la creazione di una porta COM virtuale venga
+         eseguita automaticamente ogni volta che lo strumento viene collegato al PC tramite la porta
+         USB.
+
+         Vengono create ulteriori porte COM virtuali per ogni strumento aggiuntivo connesso al PC tramite
+         USB. A ciascuno strumento viene assegnata una porta COM virtuale separata alla prima
+         connessione e la stessa porta viene assegnata ad ogni connessione successiva. Il software del
+         PC utilizza il codice univoco integrato in ciascuno strumento per collegarlo alla stessa porta COM
+         virtuale, indipendentemente dalla porta USB fisica alla quale è effettivamente connesso.
+
+PSU Sequencer
+
+         PSU Sequencer è un’applicazione software gratuita per PC installabile dal CD fornito. Offre un
+         metodo semplice per controllare da remoto la tensione di uscita, il limite di corrente e lo stato
+         On/Off DC dello strumento attraverso un’interfaccia utente grafica sul PC. È possibile passare
+         manualmente o automaticamente attraverso un elenco di configurazioni, create nel programma o
+         importate da un file Excel, in una sequenza a tempo. In alternativa, è possibile impostare
+         direttamente dall’interfaccia utente grafica una nuova tensione di uscita o limite di corrente.
+         L’interfaccia mostra anche la tensione di uscita e la corrente come vengono mostrate nello
+         strumento stesso.
+
+         Ulteriori informazioni sono presenti nel file Read-me nel CD.
+
+                                                                                                                                     31
+                                                                 Comandi remoti
+
+Formato dei comandi remoti USB
+
+    La memoria di transito destinata alla memorizzazione dei dati ricevuti dallo strumento è in grado
+    di accettare un singolo comando (o richiesta di informazioni) per volta, durante l'interrupt, senza
+    interferire con le operazioni eseguite dallo strumento. I comandi e le richieste di informazioni
+    devono essere inviate come prevede l'elenco comandi e devono contenere il codice finale del
+    comando 0AH (interlinea, LF). Si fa presente che la presenza di uno spazio (20H) serve per
+    separare i parametri dal titolo del comando.
+
+    Dopo l'inoltro di un comando, il controller deve attendere almeno 10 ms dopo il codice finale del
+    comando prima di inoltrare il comando (o la richiesta di informazioni) successivi al fine di
+    consentire allo strumento di svuotare la memoria di transito che memorizza i dati in arrivo.
+
+    Le risposte alle richieste di informazioni vengono inoltrate immediatamente. Il controller deve
+    attendere fino a quando perviene la risposta ad una richiesta di informazioni prima di inoltrare il
+    comando successivo. Lo strumento risponde al controller dopo tutte le richieste di informazioni,
+    come indica l'elenco comandi. Tutte le risposte inoltrate terminano con il codice 0DH (Ritorno
+    carrello, CR) seguito dal codice 0AH (Interlinea, LF).
+
+    <WHITE SPACE> viene definito come codice compreso fra 00H e 20H. <WHITE SPACE> viene
+    ignorato, ad eccezione degli identificativi dei comandi, come ad esempio '*I DN?' non ha lo
+    stesso significato di '*IDN?'.
+
+    Il bit dal valore alto di tutti i caratteri viene ignorato.
+
+         I comandi non fanno distinzione tra lettere minuscole e maiuscole.
+
+Elenco dei comandi
+
+    La presente sezione elenca tutti i comandi e le richieste di informazioni utilizzati nello strumento.
+    I comandi sono elencati in ordine alfabetico all'interno dei gruppi di funzioni.
+
+    La nomenclatura adottata è la seguente:
+
+    <rmt>    <RESPONSE MESSAGE TERMINATOR>, CR seguito da LF.
+    <nr1>    Numero senza parte frazionaria, ovvero numero intero.
+
+    <nr2>    Numero espresso nel formato a virgola fissa, ad esempio 11,52, 3,61 ecc.
+
+Comandi di configurazione
+
+    V <nr2>  Imposta la tensione su <nr2>. Il valore di <nr2> deve essere espresso in Volt; non
+             sono ammessi moltiplicatori. Se il valore di <nr2>, dopo l'arrotondamento, non rientra
+             nella gamma delle tensioni erogate, viene generato un errore.
+
+    I <nr2>  Imposta il valore massimo di corrente su <nr2>. Il valore di <nr2> deve essere
+    ON       espresso in Ampere; non cono ammessi moltiplicatori. Se il valore di <nr2>, dopo
+             l'arrotondamento, non rientra nella gamma delle correnti delle correnti erogate, viene
+             generato un errore.
+
+             Inserisce l'erogazione della c.c.
+
+    OFF      Disinserisce l'erogazione della c.c.
+
+Comandi ritorno dati
+
+    V?       Ritorna la tensione erogata impostata in Volt nel formato numerico <nr2>.
+
+             La sintassi della risposta è:
+
+                                             V<nr2><rmt>
+
+             Esempio:      Se la tensione erogata impostata è 12,55 Volt, la risposta al
+                           comando V? sarà V 12.55<rmt>.
+
+32
+        I?     Ritorna il valore massimo di corrente erogata in Ampere nel formato numerico <nr2>.
+               La sintassi della risposta è:
+        VO?
+                         I<nr2><rmt>
+        IO?
+               Esempio:  Se il valore massimo di corrente è impostato su 1,00 Ampere, la
+        OUT?             risposta al comando I? sarà I 1.00<rmt>.
+        M?
+        ERR?   Rileva e ritorna il valore effettivo della tensione erogata in Volt nel formato numerico
+Comandi vari   <nr2>. La sintassi della risposta è:
+        *RST
+        *IDN?            <nr2>V<rmt>
+
+               Esempio:  Se la tensione effettivamente erogata è 12,55 Volt, la risposta al
+                         comando VO? sarà V12.55<rmt>.
+
+               Rileva e ritorna il valore effettivo della corrente erogata espresso in Ampere nel
+               formato numerico <nr2>. La sintassi della risposta è:
+
+                         <nr2>A<rmt>
+
+               Esempio:  Se la corrente effettivamente erogata è 0,93 Ampere, la risposta al
+                         comando IO? sarà A0.93<rmt>.
+
+               Ritorna la modalità di funzionamento dell'uscita, che può essere
+
+                                  OUT ON<rmt>
+                         oppure OUT OFF<rmt>
+
+               Ritorna la modalità di funzionamento dell'uscita, che può essere
+
+                                  M CV<rmt>
+                         oppure M CC<rmt>
+
+               Ritorna il valore nel registro errore espresso nel seguente formato: ERR <nr1><rmt>
+
+               0 = nessun errore.
+               1 = comando non riconosciuto.
+               2 = valore del comando al di fuori dei valori limite ammessi per lo strumento.
+
+               Riporta lo strumento ai valori predefiniti per l'accensione
+               (1.00V, 10.00A, erogazione disinserita).
+
+               Ritorna l'identificativo dello strumento. La risposta precisa dipende dalla
+               configurazione dello strumento e viene espressa nel seguente formato:
+               <NAME>,<model>, 0, <version><rmt> dove <NAME> è il nome del costruttore,
+               <model> definisce il tipo di strumento e <version> è la release della versione del
+               software installato.
+
+                                                      Manutenzione
+
+         I Produttori o i loro agenti all’estero faranno le riparazioni necessarie in caso di guasto. Qualora
+         l’utente desiderasse eseguire il lavoro di manutenzione, tale lavoro deve essere fatto solo da
+         personale qualificato e usando il manuale di servizio che può essere acquistato direttamente dai
+         Produttori o dai loro agenti all’estero.
+
+Pulizia
+
+         Se si deve pulire il dispositivo di alimentazione, usare uno strofinaccio appena bagnato con
+         acqua o con un detergente neutro. Pulire la finestrella di visualizzazione con un panno asciutto e
+         morbido.
+
+         ATTENZIONE! PER EVITARE SCOSSE ELETTRICHE ED EVENTUALI DANNI AL
+         DISPOSITIVO DI ALIMENTAZIONE, NON PERMETTERE MAI ALL’ACQUA DI ENTRARE
+         ALL’INTERNO DELL’ALLOGGIAMENTO. PER EVITARE DANNI ALL’ALLOGGIAMENTO E
+         ALLA FINESTRELLA DI VISUALIZZAZIONE, NON PULIRE MAI CON SOLVENTI.
+
+                                                                                                   33
+                                                           Seguridad
+
+    Este es un instrumento de Clase de Seguridad I según la clasificación del IEC y ha sido
+    diseñado para cumplir con los requisitos del EN61010-1 (Requisitos de Seguridad para Equipos
+    Eléctricos para la Medición, Control y Uso en Laboratorio). Es un instrumento de Categoría de
+    Instalación II propuesto para ser usado con un suministro monofásico normal.
+
+    Este instrumento ha sido comprobado según la norma EN61010-1 y ha sido suministrado en una
+    condición segura. El manual de instrucciones contiene información y advertencias que deben
+    seguirse para asegurar el empleo seguro por el usuario y para mantener al instrumento en una
+    condición segura.
+
+    Este instrumento ha sido diseñado para ser utilizado en un ambiente Grado 2 de Polución a
+    temperaturas de entre 5ºC y 40ºC y humedad relativa de entre el 20% y el 80% (sin
+    condensación). De manera ocasional puede someterse a temperaturas de entre −10ºC y +5ºC
+    sin que ello afecte a su seguridad. No hay que ponerlo en funcionamiento mientras haya
+    condensación.
+
+    El uso de este instrumento de forma no especificada por estas instrucciones puede afectar a su
+    seguridad. El instrumento no debe ser utilizado fuera de su rango de voltaje o de su gama
+    ambiental.
+
+                   ADVERTENCIA! ESTE INSTRUMENTO DEBE CONECTARSE A TIERRA
+
+    Cualquier interrupción del conductor a tierra dentro o fuera del instrumento implicaría que el
+    instrumento resultara peligroso. Está prohibida cualquier interrupción intencional. La acción
+    protectora no debe negarse por el uso de una extensión de cable sin conductor protector.
+
+    Cuando el instrumento está conectado a su suministro es posible que queden sin protección
+    elementos bajo tensión y la abertura de tapas o el retiro de piezas (salvo las accesibles por la
+    mano) pueden dejar expuestos a elementos bajo tensión. Si se tuviera que efectuar alguna
+    operación de ajuste, cambio, mantenimiento o reparación es necesario desconectar al
+    instrumento de todas las fuentes de tensión. Los capacitores dentro del aparato pueden
+    permanecer cargados aún cuando las fuentes de tensión hayan sido desconectadas, pero
+    quedarán seguramente descargadas a 10 minutos de haber desconectado la corriente.
+
+    Todo ajuste, mantenimiento o reparación del instrumento abierto bajo tensión debe ser evitado
+    en lo posible, pero si fuera ineludible, estos trabajos deben ser realizados exclusivamente por un
+    personal cualificado consciente del riesgo que implican.
+
+    Si el instrumento fuera claramente defectuoso, hubiera sido sometido a un daño mecánico, a
+    humedad excesiva o a corrosión química, su protección de seguridad puede fallar y el aparato
+    debe sacarse de uso y devolverse para comprobación y reparación.
+
+    Asegurar que sólo se empleen fusibles de la clasificación y tipo especificados para todo
+    recambio. Está prohibido utilizar fusibles improvisados así como el corto circuito de portafusibles.
+
+    El instrumento no debe humedecerse al ser limpiado. Los símbolos a continuación son
+    empleados en el instrumento y en este manual:-
+
+           Terminal a tierra                          corriente contínua (cc)
+                                                      corriente alterna (ca)
+    l alimentación principal ON (conectada)
+
+           alimentación principal OFF (desconectada)
+
+34
+                                                          Instalación
+
+Tensión de la Red Eléctrica
+
+         Verificar que la tensión de funcionamiento del instrumento que figura en el panel trasero
+         concuerde con el suministro local. Si fuese necesario cambiar la gama de tensiones de
+         functionamiento, proceda de la siguiente manera:
+
+1. Cerciorarse de que el instrumento esté desconectado del suministro de CA.
+2. Quitar los tornillos que sujetan la parte superior de la caja y la agarradera, y levantar la parte
+
+      superior de la caja.
+3. Cambiar las conexiones del transformador de acuerdo con el diagrama siguiente:
+
+Funcionamiento a 230 V  Funcionamiento a 115 V
+
+AZUL MARRÓN             AZUL MARRÓN
+
+   4. Volver a montar en el orden inverso.
+
+   5. Con el fin de cumplir con los requisitos de las normas de seguridad es necesario cambiar la tensión
+          de trabajo marcada en el panel posterior para indicar claramente el nuevo ajuste de tensión.
+
+Fusible
+
+         El fusible de CA está situado en el cajón de fusibles en la parte inferior del conector de entrada
+         IEC. Para cambiar el fusible retirar el cable de la línea y abrir el cajón de fusibles con una
+         herramienta adecuada.
+
+         El fusible correcto es del tipo retardado de 20 x 5 mm 250 V HBC con la intensidad nominal
+         siguiente:
+
+                                       Funcionamiento a 230V: 1,6A (T)
+                                       Funcionamiento a 115V: 3,15A (T)
+
+         Cerciórese de que se utilizan para repuesto únicamente fusibles que tengan el amperaje nominal
+         requerido y que sean del tipo especificado. Está prohibido el uso de fusibles de fortuna así como
+         el cortocircuitado de los portafusibles.
+
+Cable de alimentación
+
+          Conecte el instrumento a la toma de la red eléctrica por medio del cable de alimentación incluido. En
+          caso de que la toma requiera de un enchufe distinto, este deberá contar con su correspondiente
+          tomacorriente y un conector IEC60320 C13 en el extremo del instrumento. Para determinar la tensión
+          nominal mínima del conjunto del cable y enchufe adecuada para la toma en cuestión, consulte la
+          información sobre tensión nominal en el aparato o en las Especificaciones.
+
+                                   ¡ATENCIÓN! ESTE EQUIPO DEBE CONECTARSE A TIERRA.
+
+         Cualquier interrupción del conductor a tierra dentro o fuera del instrumento implicaría que el
+         instrumento resultará peligroso. Está prohibida cualquier interrupción intencional.
+
+                                                35
+     Conexiones
+
+Terminales de salida
+
+         Todas las conexiones de corriente se realizan desde el panel frontal.
+
+         La carga debe conectarse a los bornes positivos (rojos) y negativos (negros) marcados OUTPUT
+         (SALIDA). Ambos bornes son totalmente libres y cualquiera de los dos se puede conectar a
+         masa.
+
+USB  El borne marcado está conectado al bastidor y a la seguridad de tierra.
+
+     El puerto USB está conectado a la tierra del instrumento. Es compatible con USB 2.0 (Full
+     Speed) y acepta un cable USB estándar. Las funciones plug-and-play de Windows deberían
+     reconocer automáticamente que el instrumento ha sido conectado. Si no se encuentra el
+     controlador correcto, siga los mensajes en pantalla de Windows e instale los archivos necesarios
+     desde el CD adjunto.
+
+                                                            Operación
+
+Ajuste de la Salida
+
+         Con el interruptor POWER conectado (l) y se pueden preajustar la salida de la tensión de
+         salida y el límite de corriente con precisión usando los controles de VOLTAGE y CURRENT; el
+         medidor a la izquierda indica la tensión ajustada y el medidor a la derecha indica la corriente
+         máxima preajustada.
+
+         Cuando el conmutador de salida está conectado, la luz ON se enciende; el contador de la
+         izquierda seguirá mostrando el voltaje preajustado, pero el de la derecha mostrará ahora la
+         corriente de carga real.
+
+Tensión Constante
+
+         El voltaje de salida se ajusta con los controles de VOLTAJE de ajuste amplio y preciso; el control
+         de ajuste amplio cambia el voltaje en intervalos de 100mV y el control preciso en intervalos de
+         10mV. El control de CORRIENTE ajusta la corriente máxima que se puede suministrar; el control
+         cambia la corriente en intervalos de 10mA.
+
+Corriente Constante
+
+         Si la resitencia de carga es suficientemente baja tal que, con la tensión de salida ajustada,
+         correrá una corriente mayor que el límite de corriente ajustado, y la a,imentación eléctrica
+         cambiará automáticamente a operación con corriente constante. Se ajusta la salida de corriente
+         con el control ‘CURRENT’ y los controles ‘VOLTAGE’ ajustan la tensión máxima que se puede
+         generar. Se ilumina la lámpara CC para indicar el modo de corriente constante.
+
+Salida Instantánia de Corriente
+
+         Se puede ajustar el control de límite de la corriente para limitar la salida de corriente continua a
+         niveles de hasta 10mA. Sin embargo, en común con todas las alimentaciones eléctricas de
+         precisión de banca, se conecta una capacitancia a través de la salida para mantener estabilidad
+         y repuesta buena a tensiones de ondas transitorias. Esta capacitance carga hasta la tensión de
+         salida y un cortocircuito de la salida producirá un pulso de corriente mientras la capacitancia
+         descarga el cual es independiente del límite preajustado de la corriente.
+
+Bloqueo local con Local Lock
+
+         Para proteger el instrumento frente a cambios accidentales de su configuración, los controles
+         rotativos y la tecla On/Off pueden deshabilitarse pulsando la tecla Local Lock; la pantalla
+         muestra brevemente el mensaje LoC on para confirmar que se ha configurado Local Lock.
+
+   36
+         Con Local Lock habilitado, al girar los controles rotativos o pulsar la tecla On/Off se mostrará el
+         mensaje LoC on y no se modificará ninguna configuración. Local Lock se apaga manteniendo
+         pulsada la tecla Local Lock; la pantalla inicialmente muestra LoC on pero cambia a LoC oFF
+         tras 2 segundos para indicar que Local Lock se encuentra apagado. Al encender, el estado de
+         Local Lock será el mismo que antes del último apagado.
+Eficiencia
+
+         Para aumentar la eficiencia a niveles de salida bajos, la tensión excedida que se presenta a los
+         reguladores de salida se conmuta automáticamente por un relé a una tensión más baja; la
+         histéresis en el punto de umbral impide la conmutación innecesaria cuando la tensión de salida
+         se fija cerca de ese nivel. Aparte de un 'clic' audible, el usuario no realizará que el relé ha
+         conmutado; no habrá ninguna perturbación de la salida.
+
+Protección
+
+         La salida tiene protección intrínsica contra cortocircuitos y está protegida contra tensiones de
+         polaridad invertida mediante un diodo; La corriente continua al revés no debe exceder 3
+         Amperios, aunque las ondas transitorias pueden estar mucho superior a esto.
+
+         En concordancia con todas los suministros de fuerza asimétricos, regulados en serie, la unidad
+         no es capaz de sumir la corriente procedente de un suministro externo.
+
+         Si se aplica desde un suministro externo una tensión mayor que la tensión de salida ajustada de
+         la unidad, se desactivará el regulador interno, no pasará corriente, y el voltímetro mostrará la
+         tensión aplicada. No se provocará ningún daño siempre y cuando la tensión aplicada no
+         sobrepase en más de 20 V la tensión de salida máxima del suministro de fuerza. Se prohíbe la
+         aplicación de una tensión mayor que ésta.
+
+Conexión a la Carga
+
+         La carga debe conectarse a los bornes de salida OUTPUT positivos (rojos) y negativos (negros).
+         Ambos bornes son completamente flotantes y cualquiera de ellos puede conectarse a tierra.
+
+Conexión en Serie o en Paralelo a Otras Salidas
+
+         Las salidas del suministro de fuerza son completamente flotantes y pueden emplearse en serie
+         con otras unidades de suministro de fuerza para generar altos voltajes de CC de hasta 300V CC.
+
+         La tensión máxima admisible entre cualquier borne y la tierra física ( ) es de 300 VCC.
+
+         ADVERTENCIA! Dichos voltajes son extremamente peligrosos y se debe tener mucho cuidado
+         de proteger a los bornes de salida durante tal uso. Bajo ninguna circunstancia se debe tocar a
+         los bornes de salida si el aparato está conectado de ese modo. Toda conexión a los bornes debe
+         efectuarse con los aparatos desconectados. Se debe observar que la unidad sólo puede
+         suministrar corriente pero no puede sumirla, consecuentemente las unidades no pueden
+         conectarse en serie de modo antifásico.
+
+         La unidad puede conectarse en paralelo a otras para producir una corriente superior. Cuando
+         varias unidades están conectadas en paralelo, el voltaje de salida será igual al de la unidad con
+         el reglaje voltaje de salida superior hasta que la corriente suministrada supere el límite de
+         corriente fijado, lo que resultará en la salida bajando al mayor límite siguiente fijado, y así
+         sucesivamente. En la modalidad de corriente constante, las unidades pueden conectarse en
+         paralelo para proporcionar una corriente igual a la suma de los límites de corriente fijados.
+
+         Se debe observar que la salida de los bornes está clasificada a un máximo de 15A; si varias
+         salidas funcionan en paralelo para suministrar corrientes superiores a ésta, la junta debe
+         efectuarse en un punto distinto y no en los bornes.
+
+Ventilación
+
+         El suministro de fuerza es muy eficaz pero puede generar mucho calor a fuerza plena. El
+         suministro depende de enfriamiento por convección solamente y por lo tanto es importante que
+         la ventilación no esté restringida si se quiere mantener el rendimiento y la seguridad.
+
+                                                                                                                                     37
+                                     Funcionamiento remoto
+
+         El software suministrado con el instrumento configura el PC que actúa como controlador para
+         tratar la conexión USB como un puerto COM virtual. Las aplicaciones del PC pueden entonces
+         acceder al instrumento a través de ese puerto COM. Los comandos remotos y su formato se
+         describen pormenorizadamente en el capítulo Comandos Remotos.
+
+Funcionamiento remoto/local
+
+         En el encendido, el instrumento se encontrará en estado local con el indicador Remote apagado.
+         Al recibir un comando entrará en estado remoto y se iluminará el indicador Remote. Con esta
+         acción se bloquean tanto los controles rotativos como la tecla On/Off, aunque es posible retornar
+         el instrumento al estado local en cualquier momento pulsando la tecla Go to Local; sin embargo,
+         si el instrumento recibiera otro carácter de la interfaz volvería a entrar en estado remoto.
+
+         Si la opción Local Lock se ha fijado a On durante el funcionamiento local, el instrumento seguirá
+         entrando en el modo remoto normal al recibir un comando; cuando el instrumento retorne al
+         estado local pulsando la tecla Go To Local, Local Lock permanecerá activada automáticamente,
+         pudiéndose apagar mediante la pulsación de la tecla Local Lock durante 2 segundos.
+
+Interfaz USB
+
+         La interfaz USB es un puerto COM virtual que puede ser controlado desde un PC como si de un
+         dispositivo RS232 se tratara. El instrumento se suministra con un CD que contiene un archivo
+         .inf con los controladores estándar de Microsoft para todas las versiones desde Windows 2000
+         hasta Windows 8; el asistente de instalación seleccionará el controlador adecuado para el
+         sistema operativo del PC (32 ó 64 bits). Cualquier actualización se encontrará disponible en la
+         web de TTi, www.tti-test.com.
+
+         La instalación del controlador de la interfaz se realiza conectando el instrumento a un PC a
+         través de un cable estándar USB. La función plug and play de Windows debería reconocer
+         automáticamente el nuevo hardware que se conecte a la interfaz USB. Si es la primera vez que
+         se realiza la conexión, se le pedirá que indique la ubicación de un controlador adecuado. A
+         condición de que se sigan correctamente las indicaciones de Windows, el sistema operativo
+         instalará el controlador correspondiente y establecerá un puerto COM virtual en el PC. El número
+         del nuevo puerto COM dependerá del número de puertos COM que ya existan en el PC. El
+         puerto COM virtual podrá ser controlado por las aplicaciones de Windows exactamente igual que
+         un puerto COM estándar, salvo que el ajuste de velocidad en baudios del puerto COM virtual es
+         ignorado.
+
+         El controlador se quedará instalado en el PC, por lo que el establecimiento de un puerto COM
+         virtual se realizará automáticamente cada vez que el instrumento se conecte al PC a través del
+         puerto USB.
+
+         Para cada instrumento adicional conectado al PC vía USB se creará un nuevo puerto COM
+         virtual. A cada instrumento se le asignará un puerto COM virtual propio cuando se conecte por
+         primera vez. En posteriores conexiones se le asignará el mismo puerto. El software del PC utiliza
+         el código único que lleva grabado internamente cada instrumento para vincularlo siempre al
+         mismo puerto COM virtual, independientemente del puerto USB físico al que se haya conectado.
+
+PSU Sequencer
+
+         PSU Sequencer es una aplicación de software gratuita para PC que se puede instalar desde el
+         CD suministrado. Brinda un sencillo método para controlar remotamente la tensión de salida, el
+         límite de corriente y el estado On/Off de la corriente continua del instrumento a través de una
+         interfaz gráfica. Permite recorrer manualmente (hacia adelante o atrás) o automáticamente,
+         mediante tiempos, una lista de ajustes creada con el propio programa o importada desde Excel.
+         También permite configurar directamente una nueva tensión de salida o límite de corriente. La
+         interfaz muestra además la tensión y corriente de salida tal como en el propio instrumento.
+
+         Puede encontrar más información en el archivo Read-me del CD.
+
+   38
+                                         Comandos remotos
+
+Formato de los Comandos Remotos de USB
+
+         La memoria intermedia de entrada del instrumento acepta un solo comando individual (o
+         pregunta) al mismo tiempo, bajo interrupción, de forma transparente a las demás operaciones
+         del instrumento. Los comandos y las preguntas se deben enviar de la forma especificada en la
+         lista de comandos y deben finalizar con el código de finalización de comandos 0AH (Avance de
+         línea, LF). Tenga en cuenta que los parámetros están separados del encabezamiento de
+         comando por un espacio (20H).
+
+         Después de haberse enviado un comando, el controlador debe esperar al menos 10ms desde el
+         terminador de comando antes de que se inicie el comando siguiente (o pregunta), con el fin de
+         que el instrumento despeje la memoria intermedia de entrada.
+
+         Las respuestas a las preguntas se envían inmediatamente. El controlador debe esperar a la
+         respuesta de una pregunta antes de que se envíe el siguiente comando o pregunta. El
+         instrumento responde al controlador después de cada pregunta, según se especifica en la lista
+         de comandos. En todos los casos, la respuesta termina con 0DH (Retorno de carro, CR)
+         seguido por 0AH (Avance de línea, LF).
+
+         <ESPACIO EN BLANCO> se define como códigos de carácter del 00H al 20H inclusive. <ESPACIO EN
+         BLANCO> se hace caso omiso, excepto en los identificadores de comando. '*I DN?' no es
+         equivalente a '*IDN?'.
+
+         Se hace caso omiso del bit alto de todos los caracteres.
+
+         Los comandos da igual que se escriban en mayúscula que en minúscula.
+
+Lista de Comandos
+
+En este apartado se proporciona una lista de todos los comandos y todas las consultas
+implementadas en este instrumento. Los comandos se relacionan en orden alfabético dentro de
+los grupos de función.
+
+Se utiliza la siguiente nomenclatura:
+
+<rmt> <TERMINADOR DE MENSAJE DE RESPUESTA>, Retorno de carro seguido por Avance de línea.
+
+<nr1> Un número sin partes fraccionarias, es decir, un número entero.
+
+<nr2> Un número en formato de coma fija, ej.: 11.52, 3.61, etc.
+
+Comandos de ajuste
+
+V <nr2>  Ajusta el voltaje a <nr2>. El valor de <nr2> debe estar en voltios; no están
+         permitidos los multiplicadores. Si el valor de <nr2>, después del redondeo, está
+         fuera del rango de la salida, se generará un error.
+
+I <nr2>  Ajusta el límite de corriente en <nr2>. El valor de <nr2> debe estar en amperios;
+         no están permitidos los multiplicadores. Si el valor de <nr2>, después del
+         redondeo, está fuera del rango de la salida, se generará un error.
+
+ON       Conecta la salida de CC.
+
+OFF      Desconecta la salida de CC.
+
+Comandos de lectura de comprobación
+
+V?       Devuelve el voltaje de salida ajustado en voltios, en formato numérico <nr2>.
+
+         La sintaxis de la respuesta es
+
+                    V<nr2><rmt>
+
+         Ejemplo:   Si el voltaje de salida ajustado es 12,55 voltios, la respuesta al
+                    comando V? será V 12.55<rmt>.
+
+                                                                                        39
+    I?     Devuelve el límite de corriente de salida en amperios en formato numérico <nr2>.
+
+           La sintaxis de la respuesta es
+
+                        I<nr2><rmt>
+
+           Ejemplo:  Si el límite de corriente es 1.00 amperios, la respuesta al comando
+                     I? será I 1.00<rmt>.
+
+    VO?    Lee y devuelve el voltaje de salida real en voltios en formato numérico <nr2>.
+           La sintaxis de la respuesta es
+
+                        <nr2>V<rmt>
+
+           Ejemplo:  Si el voltaje de salida real es 12,55 voltios, la
+                     respuesta al comando VO? será V12.55V<rmt>.
+
+    IO?    Lee y devuelve la corriente de salida real en amperios en formato numérico <nr2>.
+
+           La sintaxis de la respuesta es
+
+                        <nr2>A<rmt>
+
+           Ejemplo:  Si la corriente de salida es 0,93 amperios, la respuesta al
+                     comando IO? será A0.93<rmt>.
+
+    OUT?   Devuelve el estado de la salida como
+
+                        OUT ON<rmt>
+
+                     o  OUT OFF<rmt>
+
+    M?     Devuelve el estado del modo de salida como
+
+                        M CV<rmt>
+
+                     o  M CC<rmt>
+
+    ERR?   Devuelve el valor en el registro de errores con la sintaxis ERR <nr1><rmt>
+
+                 0 = no hay errores.
+                 1 = comando no reconocido.
+                 2 = valor de comando fuera de los límites del instrumento.
+
+Comandos Varios
+
+    *RST   Reajusta el instrumento a los ajustes de encendido predeterminados.
+           (1.00V, 1.00A, salida desactivada).
+
+    *IDN?  Devuelve la identificación del instrumento. La respuesta exacta se determina por la
+           configuración del instrumento y tiene la sintaxis <NOMBRE>,<modelo>, 0,
+           <versión><rmt> en donde <NOMBRE> es el nombre del fabricante, <modelo> el
+           tipo de instrumento y <versión> el nivel de revisión del software instalado.
+
+                                                    Mantenimiento
+
+         Los fabricantes o sus agentes en el extranjero ofrecen un servicio de reparación para toda
+         unidad que desarrolle un defecto. Si los propietarios desearan establecer su propio servicio, esto
+         sólo debe realizarse por personas cualificadas en conjunto con el manual de servicio que puede
+         adquirirse directamente del Fabricante o de sus agentes en el extranjero.
+
+Limpieza
+
+         Si la unidad de suministro de fuerza necesita ser limpiada, utilizar un paño brevemente
+         humedecido en agua o en un detergente suave. La ventana de visualización debe lustrarse con
+         un paño suave y seco.
+
+         ADVERTENCIA! PARA EVITAR CHOQUES ELECTRICOS O DAÑAR A LA UNIDAD DE
+         SUMINISTRO DE FUERZA, NUNCA DEJE ENTRAR AGUA AL ENVASE. PARA EVITAR QUE
+         EL ENVASE O LA VENTANA DE VISUALIZACION SEAN DAÑADOS, NUNCA LIMPIE CON
+         SOLVENTES.
+
+40
+Book Part No. 48511-1700 Issue 3
+

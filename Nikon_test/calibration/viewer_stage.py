@@ -1,0 +1,244 @@
+"""Readback and opt-in single-axis jogs for both live viewer backends."""
+
+from contextlib import ExitStack
+import math
+from types import SimpleNamespace
+import time
+
+from .config import MotionSettings
+from .focus_experiment import real_z
+from .motion import TangoXY, wait_at
+from .z_diagnostics import read_property
+
+
+def options(args):
+    jog = getattr(args, 'allow_jog', False)
+    if not jog and not getattr(args, 'xyz', False):
+        return None
+    xy_bounds = args.xy_bounds
+    z_bounds = args.z_bounds
+    if jog and not (xy_bounds or z_bounds):
+        raise ValueError('--allow-jog requires approved --xy-bounds or --z-bounds')
+    if jog and xy_bounds and (not all(map(math.isfinite, xy_bounds)) or
+                              not (xy_bounds[0] < xy_bounds[1] and xy_bounds[2] < xy_bounds[3])):
+        raise ValueError('XY bounds must be finite XMIN XMAX YMIN YMAX in verified mm')
+    if jog and z_bounds and (not all(map(math.isfinite, z_bounds)) or
+                             not z_bounds[0] < z_bounds[1]):
+        raise ValueError('Z bounds must be finite ZMIN ZMAX in um')
+    if jog and xy_bounds and not 0.001 < args.xy_step_mm <= 0.05:
+        raise ValueError('XY jog step must be >0.001 and <=0.05 mm')
+    if jog and z_bounds:
+        scale = args.z_command_units_per_um
+        if scale is None or not math.isfinite(scale) or scale <= 0:
+            raise ValueError('Z jog requires a verified --z-command-units-per-um')
+        if not .05 <= args.z_step_um <= 1 or abs(round(args.z_step_um*scale)/scale-args.z_step_um) > .02:
+            raise ValueError('Z jog must be 0.05..1 um and representable at the verified command scale')
+    return {'xy_port': args.xy_port, 'xy_baud': args.xy_baud,
+            'xy_bounds': xy_bounds if jog else None, 'z_bounds': z_bounds if jog else None,
+            'xy_step': args.xy_step_mm, 'z_step': args.z_step_um,
+            'scale': args.z_command_units_per_um}
+
+
+def jog_xy(xy, axis, delta, bounds):
+    intervals = (bounds[:2], bounds[2:])
+
+    def check(point):
+        if not all(lo <= value <= hi for value, (lo, hi) in zip(point, intervals)):
+            raise ValueError('XY position or target outside approved bounds')
+        return point
+
+    start = check(xy.position_native())
+    target = start.copy()
+    target[axis] += delta
+    check(target)
+    # Same two-argument relative command as TangoStage.MoveXYRelative.
+    increments = [0., 0.]
+    increments[axis] = delta
+    xy.serial.write(f'mor {increments[0]:.9f} {increments[1]:.9f}\r\n'.encode('ascii'))
+    actual = wait_at(lambda: check(xy.position_native()), target, .0005, 4., .2)
+    return start, target, actual
+
+
+def worker(connection, config):
+    errors = {}
+    with connection, ExitStack() as stack:
+        xy = z = None
+        try:
+            if config['xy_bounds']:
+                from serial.tools.list_ports import comports
+                if not any(p.device.casefold() == config['xy_port'].casefold() and
+                           'tango' in ((p.description or '')+(p.hwid or '')).casefold()
+                           for p in comports()):
+                    raise RuntimeError('Selected port does not identify as Tango USB')
+            xy = stack.enter_context(TangoXY(MotionSettings(xy_port=config['xy_port'], xy_baud=config['xy_baud'])))
+        except Exception as exc:
+            errors['xy'] = str(exc)
+        try:
+            lo, hi = config['z_bounds'] or (None, None)
+            z = stack.enter_context(real_z(SimpleNamespace(z_min=lo, z_max=hi, tolerance=.02,
+                                                            settle=.25, timeout=4., command_units_per_um=config['scale'])))
+        except Exception as exc:
+            errors['z'] = str(exc)
+        motion_fault = False
+        while True:
+            try:
+                action = connection.recv()
+            except EOFError:
+                break
+            if action is None:
+                break
+            result = {'xy': None, 'z': None, 'errors': dict(errors), 'move': None}
+            if action != 'read':
+                axis, sign = action
+                try:
+                    if motion_fault or axis not in ('x','y','z') or sign not in (-1, 1):
+                        raise RuntimeError('Jog disabled after a fault or invalid request')
+                    if axis == 'z':
+                        if z is None or not config['z_bounds']:
+                            raise RuntimeError('Z jog unavailable')
+                        if read_property(z.drive,'IsMounted') != 1:
+                            raise RuntimeError('Nikon Z drive is no longer confirmed mounted')
+                        start = z.position()
+                        target = start + sign*config['z_step']
+                        z.check(start)
+                        z.check(target)
+                        try:
+                            actual = z.move(target)
+                            z.check(actual)
+                        except Exception:
+                            try:
+                                z.abort()
+                            except Exception as exc:
+                                result['errors']['abort'] = str(exc)
+                            raise
+                    else:
+                        if xy is None or not config['xy_bounds']:
+                            raise RuntimeError('XY jog unavailable')
+                        start, target, actual = jog_xy(xy, 'xy'.index(axis), sign*config['xy_step'], config['xy_bounds'])
+                    result['move'] = {'axis': axis, 'start': start, 'target': target, 'actual': actual}
+                except Exception as exc:
+                    motion_fault = True
+                    result['move'] = {'axis': axis, 'error': str(exc)}
+            for name, read in [('xy', xy.position_native if xy else None), ('z', z.position if z else None)]:
+                if read is not None:
+                    try:
+                        result[name] = read()
+                    except Exception as exc:
+                        result['errors'][name] = str(exc)
+                        if config[f'{name}_bounds']:
+                            motion_fault = True
+            result['sampled_monotonic_s'] = time.monotonic()
+            result['motion_fault'] = motion_fault
+            try:
+                connection.send(result)
+            except (BrokenPipeError, EOFError, OSError):
+                break
+
+
+class StageMonitor:
+    """One outstanding request with all serial and COM calls off the UI thread."""
+
+    def __init__(self, context, config, evidence):
+        self.config, self.evidence = config, evidence
+        self.evidence.log('Stage settings', **config)
+        self.connection, child = context.Pipe()
+        self.process = context.Process(target=worker, args=(child, config))
+        self.process.start()
+        child.close()
+        self.latest = None
+        self.pending = None
+        self.pending_since = self.next_poll = 0.
+        self.queued_jog = None
+        self.queued_at = 0.
+        self.last_errors = None
+
+    def jog(self, axis, sign, camera_live):
+        if not camera_live or self.queued_jog or isinstance(self.pending, tuple):
+            return
+        if not self.ready(axis):
+            return
+        self.queued_jog = (axis, sign)
+        self.queued_at = time.monotonic()
+
+    def ready(self, axis):
+        name = 'z' if axis == 'z' else 'xy'
+        return bool(self.latest and self.config[f'{name}_bounds'] and self.latest[name] is not None
+                    and not self.latest['motion_fault'] and self.process.is_alive()
+                    and time.monotonic()-self.latest['sampled_monotonic_s'] < 2.)
+
+    def tick(self, camera_live):
+        if not self.process.is_alive():
+            return 'Stage worker stopped. Reopen the viewer after checking the controller.'
+        now = time.monotonic()
+        if self.pending is not None and self.connection.poll():
+            try:
+                self.latest = self.connection.recv()
+            except (EOFError, OSError):
+                return 'Stage connection ended. Check the controller before further motion.'
+            self.pending = None
+            if self.latest['errors'] != self.last_errors or self.latest['move']:
+                self.evidence.log('Stage readback', **self.latest)
+                self.last_errors = self.latest['errors']
+        if self.pending is None:
+            action = self.queued_jog
+            self.queued_jog = None
+            if action and camera_live and now-self.queued_at < 1. and self.ready(action[0]):
+                self.send(action, now)
+            elif now >= self.next_poll:
+                self.send('read', now)
+                self.next_poll = now+.5
+        if self.pending and now-self.pending_since > 3.:
+            return 'Stage request pending. Check controller if the readback does not return.'
+        if self.latest is None:
+            return 'Reading XYZ ...'
+        xy, z = self.latest['xy'], self.latest['z']
+        xy_text = f'X {xy[0]:.4f}  Y {xy[1]:.4f} (Tango native)' if xy is not None else 'XY unavailable'
+        z_text = f'Z {z:.4f} um' if z is not None else 'Z unavailable'
+        state = ('Jog locked after fault' if self.latest['motion_fault'] else
+                 'Jog in progress' if isinstance(self.pending, tuple) else
+                 'Jog armed' if self.config['xy_bounds'] or self.config['z_bounds'] else 'Read only')
+        steps = []
+        if self.config['xy_bounds']:
+            steps.append(f"XY step {self.config['xy_step']:g} mm")
+        if self.config['z_bounds']:
+            steps.append(f"Z step {self.config['z_step']:g} um")
+        if self.latest['move'] and 'error' in self.latest['move']:
+            return f"{xy_text}  |  {z_text}  |  Jog stopped: {self.latest['move']['error']}"
+        return '  |  '.join([xy_text,z_text,state,*steps])
+
+    def send(self, action, now):
+        if isinstance(action,tuple):
+            self.evidence.log('Stage jog requested', axis=action[0], direction=action[1], prior_readback=self.latest)
+        try:
+            self.connection.send(action)
+        except (BrokenPipeError, EOFError, OSError):
+            return
+        self.pending, self.pending_since = action, now
+
+    def snapshot(self):
+        if self.latest and self.process.is_alive() and self.pending in (None, 'read'):
+            age = time.monotonic()-self.latest['sampled_monotonic_s']
+            if age < 2.:
+                return {'xy_native': self.latest['xy'], 'z_um': self.latest['z'], 'age_s': age,
+                        'sampled_monotonic_s': self.latest['sampled_monotonic_s'],
+                        'association': 'separate readback at snapshot request'}
+        return None
+
+    def close(self):
+        self.queued_jog = None
+        if isinstance(self.pending, tuple):
+            try:
+                if self.connection.poll(max(0., 7.-(time.monotonic()-self.pending_since))):
+                    self.evidence.log('Final stage readback', **self.connection.recv())
+                else:
+                    self.evidence.log('Jog position unverified at shutdown. Check the physical position.')
+            except (EOFError, OSError):
+                self.evidence.log('Jog worker disconnected. Check the physical position.')
+        self.send(None, time.monotonic())
+        self.connection.close()
+        self.process.join(2)
+        if self.process.is_alive():
+            self.evidence.log('Stage worker did not close. Check the physical position before another jog.')
+            self.process.terminate()
+            self.process.join(1)
+        self.process.close()

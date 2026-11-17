@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "position_native": {
+    "ok": true,
+    "value": [
+      54.598,
+      27.6277
+    ]
+  },
+  "ports": [
+    {
+      "device": "COM13",
+      "description": "USB Serial Port (COM13)",
+      "hwid": "USB VID:PID=0403:6010 SER=6"
+    },
+    {
+      "device": "COM3",
+      "description": "Intel(R) Active Management Technology - SOL (COM3)",
+      "hwid": "PCI\\VEN_8086&DEV_A363&SUBSYS_8591103C&REV_10\\3&11583659&0&B3"
+    },
+    {
+      "device": "COM14",
+      "description": "USB Serial Port (COM14)",
+      "hwid": "USB VID:PID=0403:6010 SER=6"
+    },
+    {
+      "device": "COM7",
+      "description": "Tango USB-Port (COM7)",
+      "hwid": "TANGOUSB\\QUAD_SERIAL_INTERFACE\\6&DB9D09F&0&0000"
+    },
+    {
+      "device": "COM4",
+      "description": "ELP-USB Series PSU (COM4)",
+      "hwid": "USB VID:PID=103E:049C SER=47061693 LOCATION=1-12.3"
+    }
+  ],
+  "note": "Native units only. No move, home, origin reset or unit change sent."
+}

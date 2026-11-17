@@ -1,0 +1,656 @@
+        LinLab Software
+
+       Setup and Operation Manual
+
+                 Revision 2.0
+Manual Part No.: S-LINLAB MANUAL
+             © Scientifica Ltd
+
+1A Kingfisher Court, Brambleside, Bellbrook Industrial Estate,
+                Uckfield, TN22 1QQ, United Kingdom
+
+                        Tel +44 (0) 1825 749 933
+                       Fax +44 (0) 1825 749 934
+
+                         info@scientifica.uk.com
+                           Contents
+
+Note: This manual describes the features, functions and operation of
+LinLab software. Before use, carefully read this manual, directions for all
+accessories, all precautionary information and specifications.
+
+1.0 Introduction and Installation......................................................... 2
+   1.1 Installing Windows drivers ..............................................................2
+   1.2 Installing Linlab ...............................................................................2
+
+2.0 Starting LinLab .............................................................................. 3
+3.0 Main window menu........................................................................ 4
+
+   3.1 Configure.........................................................................................4
+      3.1.1 Communications Port...............................................................4
+      3.1.2 System Configuration...............................................................4
+      3.1.3 Calibrate Focus ........................................................................5
+      3.1.4 Objective Changer ...................................................................6
+
+   3.2 Manipulators....................................................................................7
+   3.3 View...............................................................................................11
+   3.4 Approach .......................................................................................12
+   3.5 Speed ............................................................................................13
+   3.6 Step Control ..................................................................................15
+   3.7 Virtual JoyStick..............................................................................16
+4.0 Follow Control ............................................................................. 17
+   4.1 Setup .............................................................................................17
+   4.2 Example application ......................................................................22
+5.0 Heater ........................................................................................... 25
+   5.1 Heater Tab ....................................................................................25
+
+      5.1.1 Bath Gains .............................................................................26
+      5.1.2 Heater Delay ..........................................................................27
+      5.1.3 Bath Temperature ..................................................................27
+      5.1.4 Maximum Heater Temperature..............................................27
+      5.1.5 Calibrate .................................................................................27
+   5.2 Capture Menu ...............................................................................29
+      5.2.1 Capture Interval......................................................................29
+      5.2.2 Save Directory........................................................................29
+6.0 Programmable Perfusion System (PPS) .................................... 30
+   6.1 PPS Tab ........................................................................................30
+   6.2 Valve Operation ............................................................................30
+   6.3 Pump Operation ............................................................................30
+   6.4 Perfusion Menu............................................................................31
+      6.4.1 Protoc ol.................................................................................31
+      6.4.2 Pipe Type ...............................................................................33
+      6.4.3 Banks .....................................................................................33
+7.0 Programming linear motion and heater cards ........................... 34
+8.0 Warranty, Technical Queries and Returns ................................. 38
+9.0 About Scientifica ......................................................................... 39
+1.0 Introduction and Installation
+
+LinLab is a Windows™ based program for control and customisation of Scientifica
+products.
+Through a Windows graphical user interface it provides the same functionality of the
+standard Control Cube or Patchpad hardware, with the ability to change additional
+parameters. The software can control up to 12 devices using a tab selection menu
+and will auto-configure according to the connected devices.
+
+1.1 Installing Windows drivers
+
+               Important Note: Before connecting the Scientifica racks via the USB port
+               to the PC the necessary drivers must be pre-installed.
+
+To install the driver from the Linlab installation CD, run “CDM20802_Setup.exe” from
+the Windows 7 USB driver folder on the supplied CD.
+A DOS screen will appear and after a few seconds will state that the driver has been
+installed and will close automatically.
+Once the drivers have been installed, the Scientifica racks can be connected to the
+PC and LinLab Software installed.
+
+1.2 Installing Linlab
+
+Compatible Operating Systems: Windows 2000, XP and 7.
+         1. Insert the supplied CD into your drive
+         2. Run the LinLab setup Ver X_X_XX.exe file
+         3. Follow the on screen instructions to complete the installation.
+
+2| 1.0 Introduction and Installation
+2.0 Starting LinLab
+
+Ensure the controller rack is turned on. To initiate; select the LinLab program icon
+under the Scientifica program group. This will bring up the main window shown below
+3.0 Main window menu
+
+3.1 Configure
+
+3.1.1 Communications Port
+Opens Communication Port window
+
+LinLab will normally configure the serial ports automatically when first run.
+Should it be necessary to manually configure the serial port connection it can be
+done from this window.
+3.1.2 System Configuration
+Opens Configuration Window
+
+                  WARNING: All Systems are preconfigured before shipment.
+                  Changing values from those set can adversely affect control of
+                  the attached device. Settings in this menu should only be
+                  changed under direction from Scientifica.
+
+4| 3.0 Main window menu
+3.1.3 Calibrate Focus
+Follow the on screen instructions to calibrate the z focus
+3.1.4 Objective Changer
+
+The objective changer window is only available when a Motorised Objective Changer
+(MOC) is connected.
+High Magnification Objective Lift Distance in microns – sets the distance the
+objective changer moves up in between changes.
+Objective focus displacement – sets the difference between infocus positions of
+the two objectives.
+Objective Change Speed – Sets the objective change speed between fast and slow.
+
+6| 3.0 Main window menu
+3.2 Manipulators
+
+Current
+         Sets drive current for attached device
+
+            WARNING: All Systems are preconfigured before shipment. Changing
+
+               values from those set can adversely affect control of the attached device.
+               Settings in this menu should only be changed under direction from
+               Scientifica.
+Set Home Out Position
+Sets current position to Home Out position.
+
+Set Home In Offset
+Sets offset to Home In Position. Range is +/- 10mm. This is useful when controlling a
+manipulator, having changed a pipette and wanting to return close to the sample
+position without colliding into the sample. The manipulator will return to the position
+prior to Home Out less the Offset distance.
+         Note: The Home In position can either be fixed or dynamic.
+                   Fixed Mode: Home In will always move the Manipulator to the same
+                   position each time with no offset applied.
+                   Dynamic Mode: Home In will always move the manipulator to the
+                   position it was prior to being moved to the Home Out position. The
+                   offset in ‘Offset After Home In’ will be applied.
+
+Set Fixed Home In Position
+Home In position set as current position
+
+Use dynamic home in
+Home In position is set to position prior to Home Out
+
+Set step size after home in – Sets step size after Home In has been executed.
+Range is 0 – 1mm. If using a manipulator with a virtual axis; the step will be
+applied to the combined axes. If an approach angle has not been set, the step
+will only apply to the Z axis.
+
+8| 3.0 Main window menu
+Reverse X rotary motion – Reverses X direction of travel with respect to input from
+controller
+
+Reverse Y rotary motion – Reverses Y direction of travel with respect to input from
+controller
+
+Reverse Z rotary motion – Reverses Z direction of travel with respect to input from
+controller
+
+Position Units – Select displayed position units
+
+Reverse X Direction Units – Reverses polarity of displayed X position
+
+Reverse Y Direction Units – Reverses polarity of displayed Y position
+
+Reverse Z Direction Units – Reverses polarity of displayed Z position
+
+Follow Control – See the Follow control section (page 17).
+
+         Note: Follow control is only available in combination with a
+         IMTP,MMTP,MMBP,UMS or SliceScope
+
+Follow Z – When checked Manipulator Z axis follows movement of Z focus
+
+Creeper – Opens Creeper window
+PPL Wheel ReMap – Opens Patch Pad Lite Wheel Remap window, allowing the
+user to reconfigure the wheels controls on your Control Cube or PatchPad hardware.
+Press Next to display alternative control wheel configurations.
+
+10| 3.0 Main window menu
+3.3 View
+
+         Current Position – When checked displays Current Position in main window.
+         Home Controls – When checked displays Home Controls in main window.
+         Show Stored Points – When checked opens Stored Points window. This
+         window allows the user to move to positions of interest, store the coordinates
+         of those positions, edit the name of the positions, grade them accordingly if
+         required and then return to the positions.
+
+         To store a point, drive the manipulator or microscope stage to the required
+         location and select Add Point from the stored points window
+         The Point Information window will be displayed. The name of the stored point
+         automatically defaults to the coordinates of the point. If you wish to edit the
+         name of the stored point highlight the grade coordinates of the point
+         information and type the required name. If you wish to grade the point then
+         select the required grade.
+         To return to a stored point, click on the point’s name. You can filter the stored
+         points by grade by selecting the drop down menu.
+         If you want to cycle through the points select Start Auto Run. This will go from
+         one point to the next in a sequential fashion pausing for the time set in the
+         Delay field (default is 1000ms). To amend the delay, click on the current
+         value.
+         Enable Point Information – When checked opens Point Information Window
+         each time a point is stored
+         Show Grid Store – Feature not in use.
+
+3.4 Approach
+
+         The approach function is only used with a Scientifica PatchStar or MicroStar
+         manipulator. It allows the user to manually set an approach angle or sense an
+         approach angle (from the rotary sensor within the Manipulator). Once enabled
+         the X and Z axis will be driven proportionally to create a virtual 4th axis. This
+         allows the user to approach the sample on the same axis as the pipette rather
+         than vertically in the Z axis alone.
+         Enable Approach Angle – Checked when Approach is activated on
+         controller or angle is manually set
+         Set Approach Angle – Opens Approach angle window
+
+12| 3.0 Main window menu
+Use Auto Angle – Approach angle is read from the rotary axis on the Manipulator.
+Allow a few seconds for the angle to be read and displayed.
+Clicking on the angle value opens a new approach angle window to manually set an
+approach angle.
+
+         Note: This will override the value from the rotary axis sensor.
+
+3.5 Speed
+
+Opens Speed Setting Window
+Allows the user to adjust the Maximum speed and the rate of acceleration for
+computerised Point to Point moves, ie between Home In and Home Out or Memory
+positions. Changes to the acceleration setting also apply to the deceleration value.
+These settings can be used to optimise the system. For example, to reduce the
+effects of resonance when translating a stage.
+The Joystick / Rotary Speed scaling slider changes the ratio of control wheel
+rotation (or joystick deflection) to the distance moved by an axis.
+This scaling can be set independently for the Slow and Fast speed modes available
+from the control hardware.
+Acceleration / Deceleration is used to adjust the rate of acceleration and
+deceleration that is applied at the start or end of the input from the control cube or
+Joystick.
+A lower value gives a faster response to input.
+Z Speed Scaling is used to adjust the rate of motion for the Z axis of the selected
+device. This is most often used for the microscope focus module. At standard
+settings, the focus can be disproportionate compared to the lateral axes. By
+increasing the Z speed scaling the user can adjust for a faster response.
+Changes will not be saved until the OK or Apply button is selected. If the user wants
+to return to the default settings, select default and Apply or OK.
+
+14| 3.0 Main window menu
+3.6 Step Control
+
+This function enables the user to drive each axis by a specific amount. The user can
+select any step size from 0.001 to 50 mm.
+Each click of a directional button will then drive the device by the specified step size.
+The corner arrows within the X-Y Axes area drive the X and Y axis the specified
+amounts simultaneously.
+3.7 Virtual JoyStick
+
+Devices can be controlled through a virtual Joystick.
+Left click on the purple circle and drag to move the X & Y axes.
+Left click on the purple oval and drag up or down to move the Z axis.
+Clicking on the X1, X10 or X100 buttons adjusts the rate of change.
+
+16| 3.0 Main window menu
+4.0 Follow Control
+
+The Follow function allows the user to configure one or two manipulators to follow the
+movement of the stage.
+
+4.1 Setup
+
+First centre the MMTP, UMS or SLICESCOPE in the middle of its travel.
+In order to have the maximum useable “follow” travel; mount the manipulators so the
+pipette is close to the optical axis of the microscope.
+Ensure the MMTP, UMS or SLICESCOPE tab is selected.
+Select Follow Control from the Manipulator menu.
+Then press Set Angles.
+18| 4.0 Follow Control
+Follow instructions on screen to align the pipettes to a crosshair as in the example
+image. Press the Zero All Axes Button.
+
+Example image for aligning pipettes
+Then follow the instructions on the screen to move the stage by 2 mm and then use
+the manipulators to realign the pipettes. Once aligned press Store First Point.
+
+Then for the second point follow the instructions on the screen to move the stage by
+5 mm and then use the manipulators to realign the pipettes. Once aligned press
+Store Second Point.
+
+Then press Calculate Angles.
+
+The screen will change as below and will now be ready for follow control.
+20| 4.0 Follow Control
+To use follow control, check the two manipulator boxes and select Auto Follow.
+
+Now when the stage is moved via the user interface or computer control, the
+manipulators will follow the movement of the stage and remain within the field of
+view.
+4.2 Example application
+
+In the example below, we have used a multi-electrode array to demonstrate the
+follow function. This assumes that the Follow function has been setup as per section
+“4.1 Setup”.
+The sample was centred in the field of view.
+
+Now move the MMTP, UMS or SLICESCOPE until the first pipette is close to the first
+area of interest (A) (both manipulators will follow the movement of the stage).
+
+22| 4.0 Follow Control
+Uncheck the first manipulator and the Point Information popup box appears to allow
+the user to label this point. Click in the field Name of Stored Point and type over the
+coordinates your preferred name. Then click OK.
+
+Now move the MMTP, UMS or SLICESCOPE until the second pipette is close to the
+second area of interest (B) and uncheck the second manipulator and deselect the
+AutoFollow button.
+Again, the Point Information popup box appears to allow the user to label this point.
+Click in the field Name of Stored Point and type over the
+coordinates with your preferred name. Then click OK.
+Now when the stage is moved the pipettes will remain at the areas of
+interest.
+The user also has the ability to toggle between the stored points. In LinLab ensure
+that the MMTP, UMS or SLICESCOPE is selected then choose View from the menu
+and select Show Stored Points. Now when you click the point name the MMTP, UMS
+or SLICESCOPE will move to that point.
+The user also has the ability to “pick up” one or both of the manipulators again by
+selecting the MMTP, UMS or SLICESCOPE tab, Manipulators and Follow Control
+from the menu. Check the manipulator(s) to be picked up and select auto follow. The
+manipulator(s) will now follow the MMTP, UMS or SLICESCOPE motion.
+
+24| 4.0 Follow Control
+5.0 Heater
+
+5.1 Heater Tab
+
+Clicking on the heater menu will display the heater tab as below.
+
+If you are working with the stand-alone SliceMate and you are working at 33ºC there
+is no need to enter any of the menu items. Simply ensure your perfusion flow is
+working correctly and click on the enable heater button. The heater temperature will
+increase and bath will follow the increase after approximately 10 seconds.
+The Heater menu has the following options:
+5.1.1 Bath Gains
+Bath Gains allow you to adjust the feedback parameters for the thermal control loop.
+Varying the Proportional gain determines how much the feedback loop will react to
+an event. If this gain is set too high the system will oscillate around the required
+temperature. If it is set too low the system will take a very long time to reach the set
+point.
+The Differential gain controls the permitted overshoot. Again if this is set too high
+the control will become unstable. If set too low, the system will be slow to respond.
+
+26| 5.0 Heater
+5.1.2 Heater Delay
+The Heater delay is a value in seconds. This is the time that it takes fluid to enter the
+heat exchanger and leave the bath. 10 seconds is the default value for the SliceMate
+set at a flow rate of 2ml per minute. This value can be changed to suit alternative flow
+rates or other heating setups.
+
+5.1.3 Bath Temperature
+Bath Temperature allows the user to set the target bath temperature anywhere
+between 30 and 37ºC. Simply enter the desired temperature.
+
+5.1.4 Maximum Heater Temperature
+The Maximum Heater Temperature allows you to limit the temperature the heater is
+allowed to achieve. This prevents any overheating of solutions or indeed the system
+itself should there be any unscheduled interruptions to the flow.
+
+5.1.5 Calibrate
+The bath should not need to be re-calibrated as the chip thermistors used are
+repeatable to within 0.1ºC from chip to chip. If confirmation of bath accuracy is
+required this can be achieved through a simple process.
+You will need an accurate hand held thermometer. Scientifica recommends the Fluke
+type 51-II models or similar. Choose calibrate from the Settings menu, the following
+message will appear:
+
+After clicking yes the following dialogue box will appear:
+
+Place the bead thermistor from the handheld thermometer directly above the white
+bath thermistor and note the reading. Enter the measured temperature into the
+dialogue box and click OK.
+
+28| 5.0 Heater
+5.2 Capture Menu
+Capture allows you to record the temperature of both the bath and the heater as a
+text file in a directory of your choice.
+
+5.2.1 Capture Interval
+Clicking the Interval option opens the following dialogue box:
+
+The interval specifies the time in seconds between data points. Enter the timing that
+suits your requirement and select OK.
+5.2.2 Save Directory
+The default save directory for the recorded text file is set from the save directory
+menu.
+6.0 Programmable Perfusion System (PPS)
+
+6.1 PPS Tab
+
+Clicking on the PPS tab will show the following window:
+
+6.2 Valve Operation
+
+Clicking on the valve icons allows you to activate the valves manually. It is only
+possible to have a single valve open at any one time.
+
+6.3 Pump Operation
+
+Clicking on the Pump Speed label allows you to set the pump flow between 0 & 200.
+Clicking on PAUSE will stop the pump. RESUME will restart the pump.
+
+30| 6.0 Programmable Perfusion System (PPS)
+6.4 Perfusion Menu
+
+6.4.1 Protocol
+
+Opens the Perfusion Protocol Window:
+
+File > Open: Opens valve control data file
+File > Save: Closes Valve control data file
+File > Send to card: Sends valve control data to the PPS
+File > Send and start: Sends valve control data to the PPS and starts protocol
+File > Log Directory: Sets default save folder
+Select Edit from the perfusion protocol menu. Then select Edit and Add Line as
+below. This will reveal the Get chamber and open time screen.
+
+Select the solution to apply, how long to apply it for and its destination; experiment,
+waste (for priming) or recycle. Once the required parameters have been selected
+click on OK. Continue until all of the required operations have been entered.
+Note: By right clicking on the Chamber number, you will be able to edit the label of
+that chamber.
+
+32|
+Once the configuration has been finalised you may want to save it by selecting File
+and then Save from the menu.
+When you are ready to start the experiment select Send and Start to send the
+control record to the drive card and start the control. The protocol will start and the
+parameters will be stored in the location specified within the Log File Path.
+From this point the PC is playing no part in running the control record. All of the
+control is carried out by the PPS itself.
+
+6.4.2 Pipe Type
+
+Select fitted pipe type from list.
+
+6.4.3 Banks
+
+Select valve bank configuration from list.
+7.0 Programming linear motion and heater cards
+
+Scientifica are happy to provide a summary of commands should users wish to
+control the LinLab cards through their own software.
+This is a summary of the commands the cards accept.
+All commands and responses are terminated using Carriage return.
+In multi-card systems where the commands are sent through a master control card,
+the number that you are writing to should prefix the command.
+e.g. “3 REL 0 0 1000<CR>” would move the Z axis of the 3rd card by 1000 µm.
+
+Command Title           Description
+
+POS     Report Pos      This reports the position for all three Axis
+                        separated by tabs. It can also be used to
+P       Report Pos      enter new positions.
+PX      Report Pos X
+PY      Report Pos Y    As Above
+PZ      Report Pos Z
+VJ      Virtual Joy     This reports the position for the X Axis. It
+ABS     Move Absolute   can also be used to enter a new position.
+
+REL     Move Relative   This reports the position for the Y Axis. It
+                        can also be used to enter a new position.
+LIMITS  Limits
+                        This reports the position for the Z Axis. It
+TOP     Move Top Speed  can also be used to enter a new position.
+
+                        This starts the manipulator moving at the
+                        velocity specified for each axis.
+
+                        This moves to a new Absolute position for
+                        the three axis. Tabs, commas or spaces
+                        separate the arguments.
+                        “ABS X Y Z” where X, Y, and Z are positions.
+
+                        This moves to a new Relative position for the
+                        three axis i.e. it moves to the current position
+                        plus the values entered. . Tabs, commas or
+                        spaces separate the arguments.
+                        “REL X Y Z” where X, Y, and Z are positions.
+
+                        This reports the status of the limit switches in
+                        hexadecimal notation. The order is as
+                        below.
+                        Z+Z-Y+Y-X+X- so 1 would mean the X- limit
+                        is hit.
+
+                        This reads/sets the top speed of the
+                        manipulator.
+
+34| 7.0 Programming linear motion and heater cards
+Command Title                   Description
+
+ACC     Move Acceleration       This read/sets the acceleration for the
+                                manipulator.
+
+FIRST   Move Start Speed        This sets the speed that the motion will start
+                                at.
+
+CURRENT Current                 This sets the current for the controller in
+                                motion and at standby.
+                                “CURRENT Motion Standby” the values are
+                                in the range 1-255
+
+RESET   Restart with defaults.  This restores default values for speed,
+                                current, and position and restarts the
+                                controller.
+
+UUX     Move Set User Units X   This sets a multiplier, which will make the
+                                controller, move effectively larger steps for
+                                each step requested. The reported positions
+                                are also scaled accordingly. The command
+                                can also be used to reverse the direction of
+                                travel for software moves.
+
+UUY     Move Set User Units Y As Above
+
+UUZ     Move Set User Units Z As Above
+
+DATE    Make Date and version This reports the Firmware Version, compile
+                                          date and compile time.
+
+PROG    Enter Program mode      This puts the unit into programming mode,
+                                ready for Firmware updates.
+
+JDX     Reverse Joystick X Dir This reverses the direction the joystick
+
+                                makes the axis go.
+
+JDY     Reverse Joystick Y Dir This reverses the direction the joystick
+
+                                makes the axis go.
+
+JDZ     Reverse Joystick Z Dir This reverses the direction the joystick
+
+                                makes the axis go.
+
+S       Report Status           This reports the status of the axis so host
+
+                                software can tell if anything is moving.
+
+ZERO    Zero Pos                This sets the current position to 0,0,0.
+
+RESAVE  Re-map the SAVE         This command is used to change the
+        button                  function when the save command is sent
+                                from the joystick or control software. It may
+                                be followed by any of the commands and
+                                that command will replace the existing
+                                function.
+
+REGOTO Re-map the GOTO          As RESAVE but for the go to button.
+                  button
+Command Title              Description
+
+IN     Go to the home in pos. This command can only be used if the last
+
+                           action was “OUT”, it will move the axis to the
+
+                           position it was before the “OUT” command
+
+                           was issued less the was set by “OFFSET”
+
+OUT    Move to Home Out    This will move to the home out position,
+                           which must have been set by “SET”
+
+OFFSET Set Home in offset  This sets the home in Offset for use by the
+                           “IN” command.
+
+SET    Set Home Out position. This sets the position the manipulator will go
+
+                           to when “OUT” is sent to the current position.
+
+SETSTEP Set Step Size      This sets the step which the Step button will
+                           do after a home in.
+
+JS     Joystick speed      This adjusts the speed the Rotary Knob
+
+                           move the manipulator. If no argument is sent
+
+                           the current setting is returned.
+
+ANGLE  Approach Angle      This sets the approach angle for the
+                           manipulators x, and z-axis. The approach is
+                           enabled after an angle is sent.
+
+APROACH Enable approach    This enables or disables the approach, an
+                           argument of 1 enables, while 0 disables.
+
+36| 7.0 Programming linear motion and heater cards
+7.0 Programming linear motion and heater cards |37
+8.0 Warranty, Technical Queries and Returns
+
+All Scientifica instruments are sold with a two year warranty to give you
+complete peace of mind. This covers all defects in manufacturing and
+materials, providing the system is registered with us within 30 days of
+delivery. An extended warranty can be purchased if desired after this
+two year period.
+
+If you have any questions about Scientifica products please contact us
+at the address shown below.
+
+Tel:     +44 (0) 1825 749933
+E-mail:  info@scientifica.uk.com
+
+38| 8.0 Warranty, Technical Queries and Returns
+9.0 About Scientifica
+
+Scientifica specialises in the manufacture and distribution of innovative,
+high quality equipment for electrophysiology researchers, based on
+principles of careful design and solid engineering.
+By responding to the unique demands placed on the equipment of
+electrophysiologists and thinking laterally around these challenges,
+we've developed an impressive product range used in laboratories
+throughout the world, including many top universities, research centres
+and pharmaceutical companies.
+Scientifica Limited is a private limited company registered in England
+and Wales, registration number 3286415. VAT number: 684 3558 00.
+Registered office address: Albany House, 14 Shute End, Wokingham,
+Berks, RG40 1BJ
+
+                                                               9.0 About Scientifica |39
+             © Scientifica Ltd
+
+1A Kingfisher Court, Brambleside, Bellbrook Industrial Estate,
+                Uckfield, TN22 1QQ, United Kingdom
+
+                        Tel +44 (0) 1825 749 933
+                       Fax +44 (0) 1825 749 934
+
+                         info@scientifica.uk.com
+

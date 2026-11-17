@@ -1,0 +1,52 @@
+                                                                Märzhäuser Wetzlar GmbH & Co. KG
+                                                                In der Murch 15 | 35579 Wetzlar | Germany
+                                                                Tel.: +49 6441 9116-0 | Fax: +49 6441 9116-40
+                                                                info@marzhauser.com | www.marzhauser.com
+
+Scanning Stage SCANplus 75 × 50 with Integrated Measuring System
+
+Specifications      max. 76 × 52 mm                             Order Information
+                    max. 50 mm/s (with 2 mm ball screw pitch)
+Travel range        < 1 µm (bi-directional)1                    Order No.: 00-24-594-0000
+Travel speed        ±1 μm1                                      (2 mm ball screw pitch)
+Repeatability       0.05 µm (smallest step size)
+Accuracy            < 10 arcsec                                 Product Features
+Resolution          2-phase stepper motor
+Orthogonality       optical light beams                             highest accuracy through
+Motor               160 × 116 mm                                    integrated linear measuring systems
+Limit switches      aluminium / anodic coating, black laquered
+Stage opening       approx. 2.6 kg (without stage insert)           flat, ergonomic design
+Material / surface                                                  with rounded corners
+Weight
+                                                                    plain surface for easy cleaning
+Dimensions
+                                                                    exchangeable stage inserts
+                                                                    for different kinds of applications
+
+                                                                    motor/encoder cable connections
+                                                                    front right
+
+                                                                    integrated electronic stage identification
+                                                                    device ETS for automatic identification
+                                                                    of the scanning stage and parametrization
+                                                                    of the controller
+
+                                                                    5 years guarantee,
+                                                                    if the scanning stage is operated
+                                                                    in the system with the Märzhäuser
+                                                                    TANGO controller
+
+                                                                Accessories
+
+                                                                Glass plate (included in delivery)
+                                                                Order No.: 00-24-427-0810
+
+                                                                Stage insert for 1 slide 76 × 26 mm (3“ × 1“)
+                                                                Order No.: 00-24-427-8030
+
+                                                                For further accessories please visit:
+                                                                www.marzhauser.com
+
+1 measured according to VDI/DGQ 3441                            Specifications are subject to change without notice!
+Specifications valid with TANGO controllers only!                                                            Issue: April 2015
+

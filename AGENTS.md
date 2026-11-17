@@ -1,5 +1,15 @@
 # FlakeFinder — Project Context and Development Instructions
 
+## Laboratory development and safety
+
+- Work in small, reviewable steps. Inspect working Python and LabVIEW code before replacing it. Use Git commits to preserve working states before significant changes. Treat existing programs as evidence of working behavior. A diagnostic failure applies to the specific operation and session that produced it.
+- Preserve existing experimental data unless the user explicitly authorizes changes. Obtain explicit approval before modifying installed Nikon software, SDK DLLs, drivers, LabVIEW programs or system configuration.
+- File inspection, offline tests, simulations and analysis of saved data can proceed autonomously. On the lab PC, read hardware positions and status, acquire frames when the camera is available, and run short experiments with verified interfaces. Repeat previously approved motion within its verified safe bounds after checking controller identity, exclusive control, target limits and sample/objective clearance.
+- Obtain explicit approval for the first movement with a new controller implementation, unverified directions or bounds, large or unattended travel, homing, limit or firmware changes, driver changes, unvalidated coordinated movement, and actions that could cause a collision. Keep hardware interlocks and protective limits in effect.
+- Before introducing a hardware test, record the unknown, the smallest experiment, the success criterion, what failure establishes and what action follows. Advance when a capability is sufficiently demonstrated.
+- Record initial settings and positions. Use configurable local acquisition storage, unique output paths and concise permanent reports in the repository. Stop on unexpected motion, lost position feedback or unsafe state. Failed motion commands are never retried automatically.
+- The repository is used on both home and lab computers. Confirm the current host and hardware availability before running hardware operations. Keep edits focused and visible for review when working on the lab PC.
+
 ## Project overview
 
 FlakeFinder is a Python-based project for automating optical microscopy of exfoliated two-dimensional materials (MoS₂, WSe₂, hBN, etc.).
@@ -56,9 +66,7 @@ The buffer size is consistent with 2880 × 2048 RGB24 image data plus Nikon's fr
 
 The `ctypes` binding for `CAM_Command` and the way the command string is passed must be checked carefully against the header. A working test used an explicit `ctypes.c_wchar_p(...)` command argument.
 
-**Not yet confirmed:** successful image transfer and retrieval using `CAM_GetImage()`.
-
-Do not claim that an actual image has been captured until this has been tested on the hardware.
+Subsequent hardware runs confirmed direct DS-Fi3 image transfer with `CAM_GetImage()` and lossless saving. The [testing review](TESTING_REVIEW.md) records later acquisition evidence and the outstanding native crash. The existing `NikonFocus` route also performed a reported ±1 µm relative movement and return. The integrated Z-stack still needs its first hardware validation.
 
 ## Important SDK considerations
 
@@ -79,7 +87,7 @@ For all native API calls:
 
 Use the Nikon C/C++ SDK headers and working C++ example as the authoritative implementation reference.
 
-## Immediate task
+## Original camera acquisition milestone
 
 Review the existing Python acquisition scripts against:
 
@@ -105,9 +113,9 @@ It should:
 
 Keep the script simple enough to debug on the laboratory PC.
 
-The hardware is not connected to the home development computer. Do not simulate successful hardware acquisition or silently substitute synthetic images for real frames.
+Identify artificial fixtures clearly and keep them separate from hardware results.
 
-Once one frame is successfully retrieved at the microscope, we can proceed to continuous acquisition and benchmarking.
+The next experiment is a bounded, single-site cross Z-stack after the prerequisites and motion approval described above. See [the focus-stack walkthrough](Nikon_test/FOCUS_STACK_WALKTHROUGH.md).
 
 ## Longer-term architecture — not the current task
 
@@ -134,10 +142,8 @@ Thickness labels must not be assigned merely because an image contains a particu
 - Do not invent Nikon SDK functions or signatures.
 - Distinguish confirmed results from hypotheses.
 - Do not modify working microscope-control code without a specific reason.
-- Do not execute commands that move the stage or Z-drive without explicit authorization.
+- Repeat an already approved motion procedure only within its verified bounds. Obtain explicit approval for the high-risk actions above.
 - Do not assume NIS-Elements and the direct SDK can simultaneously access the camera.
 - Do not install or update drivers automatically.
 - Show diffs before significant structural changes.
 - Keep the code understandable so that the project owner can learn from it.
-
-The current milestone is complete only when an actual image from the physical Nikon DS-Fi3 has been saved successfully through Python.

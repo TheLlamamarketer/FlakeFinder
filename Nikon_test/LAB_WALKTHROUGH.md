@@ -1,5 +1,11 @@
 # Follow-up visit: Z access, camera reliability and actual focus data
 
+**Start with [QUICK_CHECKS.md](QUICK_CHECKS.md)** for bare-stage checks and the
+cross-height check after mounting the sample. See [VIEWER_LAB.md](VIEWER_LAB.md)
+for viewer controls and [FOCUS_STACK_WALKTHROUGH.md](FOCUS_STACK_WALKTHROUGH.md)
+for a forward/reverse Z-stack.
+Use the diagnostic checklist below for targeted troubleshooting if needed.
+
 This replaces the first-visit checklist. On 16 November, RGB24 capture, lossless
 saving and about 16.4 delivered images/s were established. The unresolved questions
 are Z access, intermittent SDK error -10, local storage speed, real focus curves,

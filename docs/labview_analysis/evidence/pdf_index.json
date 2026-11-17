@@ -1,0 +1,683 @@
+[
+  {
+    "path": "Transfer system 5-3/System manuals/ERGODRIVE operating manual.pdf",
+    "exit_code": 0,
+    "pages": 25,
+    "first_page": "                                                 M\u00e4rzh\u00e4user Wetzlar GmbH & Co. KG\r\n                                                 In der Murch 15 \uf8e6 D-35579 Wetzlar\r\n\r\n                                                 Tel.: +49 6441 9116-0\r\n                                                 Fax: +49 6441 9116-40\r\n\r\n                                                 info@marzhauser.com\r\n                                                 www.marzhauser.com\r\n\r\nBetriebsanleitung\r\nOperating Manual\r\n\r\n       ERGODRIVE\r\n\r\n        Bestell-Nr. / Order No.\r\n 00-27-322-1600 (ERGODRIVE 2)\r\n 00-27-322-1500 (ERGODRIVE 3)\r\n\r\nAbb. zeigt ERGODRIVE 3 / Fig. shows ERGODRIVE 3\r\n",
+    "interface_excerpts": []
+  },
+  {
+    "path": "Transfer system 5-3/System manuals/Hotplate power supply manual, EL302P-USB.pdf",
+    "exit_code": 0,
+    "pages": 40,
+    "first_page": "EL302P-USB\r\n\r\nProgrammable Bench Power Supply\r\n",
+    "interface_excerpts": [
+      {
+        "pdf_page": 2,
+        "text": "        The EL302P is a digitally controlled version of the standard EL302 linear power supply with an\n        isolated USB interface.\n\n        It offers a low-cost solution for a basic programmable PSU, and will be sufficient for many"
+      },
+      {
+        "pdf_page": 3,
+        "text": "\n   Voltage Setting:     By coarse and fine rotary encoders or USB interface.\n                        Resolution 10mV. Setting accuracy 0.3% \u00b1 20mV (for V >0.1V)\n"
+      },
+      {
+        "pdf_page": 3,
+        "text": "\n   Current Setting:     By single rotary encoder or USB interface.\n                        Resolution 10mA. Setting accuracy 0.6% \u00b1 20mV (for I >0.1A)\n"
+      },
+      {
+        "pdf_page": 4,
+        "text": "\nUSB Interface          Standard, ground-connected, USB 2.0 hardware connection (opto-\n                       isolated from power supply output). Operates as a virtual-COM port.\nRemote Functions:"
+      },
+      {
+        "pdf_page": 4,
+        "text": "USB Interface          Standard, ground-connected, USB 2.0 hardware connection (opto-\n                       isolated from power supply output). Operates as a virtual-COM port.\nRemote Functions:\n                       Set Voltage, Set Current, Set Output On/Off, Read Voltage,"
+      },
+      {
+        "pdf_page": 7,
+        "text": "\n   The USB port is connected to instrument ground. It conforms with USB 2.0 (Full Speed) and\n   accepts a standard USB cable. The Windows plug-and-play functions should automatically\n   recognise that the instrument has been connected. If the correct driver is not found, follow the"
+      },
+      {
+        "pdf_page": 9,
+        "text": "         Software supplied with the instrument sets up the controlling computer to treat the USB\n         connection as a virtual COM port. Application software on the computer can then access the\n         instrument via that COM port. Remote command format and the remote commands themselves\n         are detailed in the Remote Commands Chapter."
+      },
+      {
+        "pdf_page": 9,
+        "text": "         connection as a virtual COM port. Application software on the computer can then access the\n         instrument via that COM port. Remote command format and the remote commands themselves\n         are detailed in the Remote Commands Chapter.\n"
+      },
+      {
+        "pdf_page": 9,
+        "text": "\nUSB Interface\n\n         The USB interface is a virtual COM port which can be controlled by a PC as if it was an RS232"
+      },
+      {
+        "pdf_page": 9,
+        "text": "\n         The USB interface is a virtual COM port which can be controlled by a PC as if it was an RS232\n         device. The instrument is supplied with a CD containing an .inf file for the standard Microsoft\n         drivers available in Windows 2000 through to Windows 8; the installation wizard will install the"
+      },
+      {
+        "pdf_page": 9,
+        "text": "         USB cable. The Windows\u2019 plug and play functions should automatically recognise the addition of\n         new hardware attached to the USB interface and, if this is the first time the connection has been\n         made, prompt for the location of a suitable driver. Provided that the standard Windows prompts\n         are followed correctly Windows will install the appropriate driver and establish a virtual COM port"
+      },
+      {
+        "pdf_page": 9,
+        "text": "         made, prompt for the location of a suitable driver. Provided that the standard Windows prompts\n         are followed correctly Windows will install the appropriate driver and establish a virtual COM port\n         within the PC. The number of the new COM port will depend upon the number of co-existing\n         COM ports within the PC. The virtual COM port can be driven by Windows applications in exactly"
+      }
+    ]
+  },
+  {
+    "path": "Transfer system 5-3/System manuals/Light source manual, Intensilight-C-HGFI.pdf",
+    "exit_code": 0,
+    "pages": 33,
+    "first_page": "                                                                                M349 E 06.8.NF.1\r\n\r\n                                                                                                                                                                                *M349EN01*\r\n\r\n          INTENSILIGHT\r\n        C-HGFI / C-HGFIE\r\nPrecentered Fiber Illuminator\r\n\r\n                Instructions\r\n",
+    "interface_excerpts": [
+      {
+        "pdf_page": 11,
+        "text": "            Affxing the luminous sticker (only for the C-HGFIE) ............................................................................................ 13\n            Connecting the RS-232C cable (only for the C-HGFIE)....................................................................................... 13\n            Connecting the external shutter control signal I/O cable (only for the C-HGFIE)................................................. 13\n"
+      },
+      {
+        "pdf_page": 11,
+        "text": "VI Controlling by External Equipment (C-HGFIE) ........................................................................................................... 22\n            RS-232C interface ............................................................................................................................................... 22\n                    Overview..................................................................................................................................................... 22\n                    Command format ........................................................................................................................................ 23"
+      },
+      {
+        "pdf_page": 13,
+        "text": "       shutter open/close control and the light control by using the C-HGFIE-C HG controller. Also, you can operate them\n       by external equipment through RS-232C interface and shutter control signal I/O connector.\n\nLamp replace cover plate                                                                                      <Rear view>"
+      },
+      {
+        "pdf_page": 13,
+        "text": "                                                                                                                                                                 (1) This device may not cause harmful\n                                                                                                                                            RS-232C              interference, and (2) this device must\n                                                                                                                                                                 accept any interference received,\n                                                                                                                                                                 including interference that may"
+      },
+      {
+        "pdf_page": 13,
+        "text": "\n      RUN TIME hrs.         RUN TIME hrs.               LAMP                                                                                                                                                     RS-232C connector\ncounter (hour meter                                    POWER\n"
+      },
+      {
+        "pdf_page": 15,
+        "text": "\nConnecting the RS-232C cable (only for the C-HGFIE)\n\nThe C-HGFIE (motorized type illuminator) has a RS-232C interface that can be used to control the illuminator by"
+      },
+      {
+        "pdf_page": 15,
+        "text": "\nThe C-HGFIE (motorized type illuminator) has a RS-232C interface that can be used to control the illuminator by\nexternal equipment such as a PC. To utilize the RS-232C connector, see \"RS-232C interface\" in \"VI. Controlling by\nExternal Equipment (C-HGFIE).\""
+      },
+      {
+        "pdf_page": 15,
+        "text": "The C-HGFIE (motorized type illuminator) has a RS-232C interface that can be used to control the illuminator by\nexternal equipment such as a PC. To utilize the RS-232C connector, see \"RS-232C interface\" in \"VI. Controlling by\nExternal Equipment (C-HGFIE).\"\n"
+      },
+      {
+        "pdf_page": 24,
+        "text": "\nC-HGFIE (motorized type illuminator) has a RS-232C interface and a shutter control signal I/O connector. You can\ncontrol the illuminator with external equipment such as PCs through these interfaces.\nFor programming and creating control hardware, follow the descriptions of this chapter."
+      },
+      {
+        "pdf_page": 24,
+        "text": "\nRS-232C interface\n\nOverview"
+      },
+      {
+        "pdf_page": 24,
+        "text": "\nThe C-HGFIE (motorized type illuminator) has a RS-232C interface. You can connect the illuminator with a PC or other\nequipment. Read the followings to use the RS-232C interface.\n"
+      },
+      {
+        "pdf_page": 24,
+        "text": "The C-HGFIE (motorized type illuminator) has a RS-232C interface. You can connect the illuminator with a PC or other\nequipment. Read the followings to use the RS-232C interface.\n\nCommunication parameters"
+      }
+    ]
+  },
+  {
+    "path": "Transfer system 5-3/System manuals/Microscope controller manual, LV-ECON-E.pdf",
+    "exit_code": 0,
+    "pages": 59,
+    "first_page": "                                             M374 E 07.1.NF.2 (2/3)\r\n\r\n  LV-ECON\r\nE Controller\r\n\r\n Instructions\r\n",
+    "interface_excerpts": [
+      {
+        "pdf_page": 5,
+        "text": "\n\u2022 PC:                     Windows PC with an USB interface\n\n                                                                                                     3"
+      },
+      {
+        "pdf_page": 21,
+        "text": "            side is pushed).\n        3 Connect the special RS232C cable to the RS232C port on the light source and to the\n            C-HGFIE connector on the back of the LV-ECON.\n            Screws are provided for these connectors. Make sure to fix these connectors with screws."
+      },
+      {
+        "pdf_page": 21,
+        "text": "\n                               RS232C cable                  T\u00dcV       gepr\u00fcfte         4N75    This device complies with Part 15\n                                                          Rheinland    Sicherheit  INSPECTION   of the FCC Rules. Operation is subject\n                                                       Product Safety              EQUIPMENT    to the following two conditions :"
+      },
+      {
+        "pdf_page": 21,
+        "text": "                                                                                                (1) This device may not cause harmful\n                                                                                    RS-232C     interference, and (2) this device must\n                                                                                                accept any interference received,\n                                                                                                including interference that may"
+      },
+      {
+        "pdf_page": 24,
+        "text": "\n                       connector on the back of the LV-ECON with the special RS-232S cable.\n\n                                                                                                   LV-AF"
+      },
+      {
+        "pdf_page": 24,
+        "text": "\n                                                                      RS232C cable\n\n    For details about the installation of the LV-AF intermediate tube, refer to the instruction"
+      },
+      {
+        "pdf_page": 25,
+        "text": "\n                       RS232C cable                                           Lamp                    Power supply\n                                                                              cable\n                                                                                                    TE2-PS100W *1"
+      },
+      {
+        "pdf_page": 26,
+        "text": "\n               This product has a universal serial bus (USB) interface. Via the USB interface, various settings and\n               operations can be performed from a PC by using the setup software, \u201cLVSetup.\u201d\n"
+      },
+      {
+        "pdf_page": 26,
+        "text": "\n    * The USB interface circuit on this product complies with the USB 1.1 specification.\n\n        For details about operations and setup works of \u201cLVSetup,\u201d see \u201cLV Series Support Tools"
+      },
+      {
+        "pdf_page": 27,
+        "text": "           camera control unit can be used for the camera operation and the image display.\n           Connect the DS-L2 with the LV-ECON by using the USB interface on the back of the LV-ECON.\n           All motorized devices can be controlled on the DS-L2 display.\n"
+      },
+      {
+        "pdf_page": 43,
+        "text": "                         up.                                                     (Refer to \u201cLV Series Support\n                         The RS-232C cable is not connected                          Tools software manual.\u201d)\n                         correctly.\n                         The setup work has not performed. Or,      Turn on the power."
+      },
+      {
+        "pdf_page": 47,
+        "text": "\n                      PC:                   Windows PC with an USB interface\n\n                      External light source interface connector: RS232C interface"
+      }
+    ]
+  },
+  {
+    "path": "Transfer system 5-3/System manuals/PatchStar User Manual 6.0.pdf",
+    "exit_code": 0,
+    "pages": 34,
+    "first_page": "               PatchStar\r\n   Micromanipulator\r\n\r\n     Setup and Operation Manual\r\n\r\n            Revision 6.0\r\n  Revision Date: 24/09/2015\r\nManual Part No.: S-MAN-1011\r\n\r\n                                                                                               1\r\n",
+    "interface_excerpts": []
+  },
+  {
+    "path": "Transfer system 5-3/System manuals/XY stage controller manual, TANGO Desktop.pdf",
+    "exit_code": 0,
+    "pages": 17,
+    "first_page": "Operating Manual                                       TANGO Desktop\r\n\r\n                  TANGO Desktop\r\n                  Operating Manual\r\n\r\n                  M\u00e4rzh\u00e4user Sensotech GmbH\r\n                          An den Fichten 35\r\n                            35579 Wetzlar\r\n                                Germany\r\n\r\n                     www.marzhauser-st.com\r\n\r\n____________________________________________________________________________________________\r\n\r\n130409_Operating_Manual_TANGO_Desktop.doc, 09.04.2013  Page 1 of 17\r\n",
+    "interface_excerpts": [
+      {
+        "pdf_page": 2,
+        "text": "      6.3 HDI: HD D-Sub 15-Pin Socket.................................................................................................................. 8\n      6.4 RS 232: D-Sub 9-Pin Plug ......................................................................................................................... 8\n      6.5 AUX I/O: D-Sub 15-Pin Plug .................................................................................................................... 8\n      6.6 USB: 4-Pin Socket Type B ........................................................................................................................ 9"
+      },
+      {
+        "pdf_page": 5,
+        "text": "\n\u25cf Connect the interface of the controller via RS 232 or USB interface with the PC. Use provided RS 232 or USB\n    interface cable here for.\n"
+      },
+      {
+        "pdf_page": 6,
+        "text": "\u25cf Now check the connection between computer and controller. This is achieved by setting up the right connection\n    parameters (RS232 standard: 57600 Bauds, 11 bits frame, 1 start bit, 8 data bits, 2 stop bits). In case of the USB\n    interface the Baud rate adjusts itself automatically.\n"
+      },
+      {
+        "pdf_page": 8,
+        "text": "\n6.4 RS 232: D-Sub 9-Pin Plug\n\nPin     Label"
+      },
+      {
+        "pdf_page": 10,
+        "text": "\nNumber of Axes     Up to 4                                        RS232                  To connect the controller with the PC.\n\nType of Motor      Stepper motor 2/4 phases, e. g. 100, 200                              Standard baud rate: 57.6 kBaud"
+      }
+    ]
+  },
+  {
+    "path": "Transfer system 5-3/System manuals/XY stage datasheet, SCANplus 75x50.pdf",
+    "exit_code": 0,
+    "pages": 1,
+    "first_page": "                                                                M\u00e4rzh\u00e4user Wetzlar GmbH & Co. KG\r\n                                                                In der Murch 15 | 35579 Wetzlar | Germany\r\n                                                                Tel.: +49 6441 9116-0 | Fax: +49 6441 9116-40\r\n                                                                info@marzhauser.com | www.marzhauser.com\r\n\r\nScanning Stage SCANplus 75 \u00d7 50 with Integrated Measuring System\r\n\r\nSpecifications      max. 76 \u00d7 52 mm                             Order Information\r\n                    max. 50 mm/s (with 2 mm ball screw pitch)\r\nTravel range        < 1 \u00b5m (bi-directional)1                    Order No.: 00-24-594-0000\r\nTravel speed        \u00b11 \u03bcm1                                      (2 mm ball screw pitch)\r\nRepeatability       0.05 \u00b5m (smallest step size)\r\nAccuracy            < 10 arcsec                                 Product Features\r\nResolution          2-phase stepper motor\r\nOrthogonality       optical light beams                             highest accuracy through\r\nMotor               160 \u00d7 116 mm                                    integrated linear measuring systems\r\nLimit switches      aluminium / anodic coating, black laquered\r\nStage opening       approx. 2.6 kg (without stage insert)           flat, ergonomic design\r\nMaterial / surface                                                  with rounded corners\r\nWeight\r\n                                                                    plain surface for easy cleaning\r\nDimensions\r\n                                                                    exchangeable stage inserts\r\n                                                                    for different kinds of applications\r\n\r\n                                                                    motor/encoder cable connections\r\n                                                                    front right\r\n\r\n                                                                    integrated electronic stage identification\r\n                                                                    device ETS for automatic identification\r\n                                                                    of the scanning stage and parametrization\r\n                                                                    of the controller\r\n\r\n                                                                    5 years guarantee,\r\n                                                                    if the scanning stage is operated\r\n                                                                    in the system with the M\u00e4rzh\u00e4user\r\n                                                                    TANGO controller\r\n\r\n                                                                Accessories\r\n\r\n                                                                Glass plate (included in delivery)\r\n                                                                Order No.: 00-24-427-0810\r\n\r\n                                                                Stage insert for 1 slide 76 \u00d7 26 mm (3\u201c \u00d7 1\u201c)\r\n                                                                Order No.: 00-24-427-8030\r\n\r\n                                                                For further accessories please visit:\r\n                                                                www.marzhauser.com\r\n\r\n1 measured according to VDI/DGQ 3441                            Specifications are subject to change without notice!\r\nSpecifications valid with TANGO controllers only!                                                            Issue: April 2015\r\n",
+    "interface_excerpts": []
+  },
+  {
+    "path": "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PSU Drivers and Software/EL302P-USB _ EX355P-USB Power Supplies - Iss 3/EL302P-USB Instruction Manual Iss 3.pdf",
+    "exit_code": 0,
+    "pages": 42,
+    "first_page": "EL302P-USB\r\n\r\nProgrammable Bench Power Supply\r\n",
+    "interface_excerpts": [
+      {
+        "pdf_page": 2,
+        "text": "        The EL302P is a digitally controlled version of the standard EL302 linear power supply with an\n        isolated USB interface.\n\n        It offers a low-cost solution for a basic programmable PSU, and will be sufficient for many"
+      },
+      {
+        "pdf_page": 3,
+        "text": "\n   Voltage Setting:     By coarse and fine rotary encoders or USB interface.\n                        Resolution 10mV. Setting accuracy 0.3% \u00b1 20mV (for V >0.1V)\n"
+      },
+      {
+        "pdf_page": 3,
+        "text": "\n   Current Setting:     By single rotary encoder or USB interface.\n                        Resolution 10mA. Setting accuracy 0.6% \u00b1 20mV (for I >0.1A)\n"
+      },
+      {
+        "pdf_page": 4,
+        "text": "\nUSB Interface          Standard, ground-connected, USB 2.0 hardware connection (opto-\n                       isolated from power supply output). Operates as a virtual-COM port.\nRemote Functions:"
+      },
+      {
+        "pdf_page": 4,
+        "text": "USB Interface          Standard, ground-connected, USB 2.0 hardware connection (opto-\n                       isolated from power supply output). Operates as a virtual-COM port.\nRemote Functions:\n                       Set Voltage, Set Current, Set Output On/Off, Read Voltage,"
+      },
+      {
+        "pdf_page": 9,
+        "text": "\n         The USB port is connected to instrument ground. It conforms with USB 2.0 (Full Speed) and\n         accepts a standard USB cable. The Windows plug-and-play functions should automatically\n         recognise that the instrument has been connected. If the correct driver is not found, follow the"
+      },
+      {
+        "pdf_page": 11,
+        "text": "         Software supplied with the instrument sets up the controlling computer to treat the USB\n         connection as a virtual COM port. Application software on the computer can then access the\n         instrument via that COM port. Remote command format and the remote commands themselves\n         are detailed in the Remote Commands Chapter."
+      },
+      {
+        "pdf_page": 11,
+        "text": "         connection as a virtual COM port. Application software on the computer can then access the\n         instrument via that COM port. Remote command format and the remote commands themselves\n         are detailed in the Remote Commands Chapter.\n"
+      },
+      {
+        "pdf_page": 11,
+        "text": "\nUSB Interface\n\n         The USB interface is a virtual COM port which can be controlled by a PC as if it was an RS232"
+      },
+      {
+        "pdf_page": 11,
+        "text": "\n         The USB interface is a virtual COM port which can be controlled by a PC as if it was an RS232\n         device. The instrument is supplied with a CD containing an .inf file for the standard Microsoft\n         drivers available in Windows 2000 through to Windows 8; the installation wizard will install the"
+      },
+      {
+        "pdf_page": 11,
+        "text": "         USB cable. The Windows\u2019 plug and play functions should automatically recognise the addition of\n         new hardware attached to the USB interface and, if this is the first time the connection has been\n         made, prompt for the location of a suitable driver. Provided that the standard Windows prompts\n         are followed correctly Windows will install the appropriate driver and establish a virtual COM port"
+      },
+      {
+        "pdf_page": 11,
+        "text": "         made, prompt for the location of a suitable driver. Provided that the standard Windows prompts\n         are followed correctly Windows will install the appropriate driver and establish a virtual COM port\n         within the PC. The number of the new COM port will depend upon the number of co-existing\n         COM ports within the PC. The virtual COM port can be driven by Windows applications in exactly"
+      }
+    ]
+  },
+  {
+    "path": "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PSU Drivers and Software/EL302P-USB _ EX355P-USB Power Supplies - Iss 3/EX355P-USB Instruction Manual Iss 3.pdf",
+    "exit_code": 0,
+    "pages": 46,
+    "first_page": "EX355P-USB\r\n\r\nProgrammable Bench Power Supply\r\n",
+    "interface_excerpts": [
+      {
+        "pdf_page": 2,
+        "text": "\nThe EX355P is a digitally controlled version of the EX355 with an isolated USB interface. Using\nmixed-mode regulation technology it provides 0 to 35V at 0 to 5A in a compact and lightweight\nunit."
+      },
+      {
+        "pdf_page": 3,
+        "text": "           Voltage Setting:\n                                     By coarse and fine rotary encoders or USB interface.\n           Current Setting:          Resolution 10mV. Setting accuracy 0.3% \u00b1 20mV (for V >0.1V)\n"
+      },
+      {
+        "pdf_page": 3,
+        "text": "\n           Operating Mode:           By single rotary encoder or USB interface.\n                                     Resolution 10mA. Setting accuracy 0.6% \u00b1 20mA (for I >0.1A)\n           Output Switch:"
+      },
+      {
+        "pdf_page": 4,
+        "text": "\nUSB Interface                  Standard, ground-connected, USB 2.0 hardware connection (opto-\n                               isolated from power supply output). Operates as a virtual-COM port.\n"
+      },
+      {
+        "pdf_page": 4,
+        "text": "USB Interface                  Standard, ground-connected, USB 2.0 hardware connection (opto-\n                               isolated from power supply output). Operates as a virtual-COM port.\n\nRemote Functions:              Set voltage, Set Current, Set Output On/Off, Read Voltage, Read"
+      },
+      {
+        "pdf_page": 8,
+        "text": "\n         The USB port is connected to instrument ground. It conforms with USB 2.0 (Full Speed) and\n         accepts a standard USB cable. The Windows plug-and-play functions should automatically\n         recognise that the instrument has been connected. If the correct driver is not found, follow the"
+      },
+      {
+        "pdf_page": 10,
+        "text": "         Software supplied with the instrument sets up the controlling computer to treat the USB\n         connection as a virtual COM port. Application software on the computer can then access the\n         instrument via that COM port. Remote command format and the remote commands themselves\n         are detailed in the Remote Commands Chapter."
+      },
+      {
+        "pdf_page": 10,
+        "text": "         connection as a virtual COM port. Application software on the computer can then access the\n         instrument via that COM port. Remote command format and the remote commands themselves\n         are detailed in the Remote Commands Chapter.\n"
+      },
+      {
+        "pdf_page": 10,
+        "text": "\nUSB Interface\n\n         The USB interface is a virtual COM port which can be controlled by a PC as if it was an RS232"
+      },
+      {
+        "pdf_page": 10,
+        "text": "\n         The USB interface is a virtual COM port which can be controlled by a PC as if it was an RS232\n         device. The instrument is supplied with a CD containing an .inf file for the standard Microsoft\n         drivers available in Windows 2000 through to Windows 8; the installation wizard will install the"
+      },
+      {
+        "pdf_page": 10,
+        "text": "         USB cable. The Windows\u2019 plug and play functions should automatically recognise the addition of\n         new hardware attached to the USB interface and, if this is the first time the connection has been\n         made, prompt for the location of a suitable driver. Provided that the standard Windows prompts\n         are followed correctly Windows will install the appropriate driver and establish a virtual COM port"
+      },
+      {
+        "pdf_page": 10,
+        "text": "         made, prompt for the location of a suitable driver. Provided that the standard Windows prompts\n         are followed correctly Windows will install the appropriate driver and establish a virtual COM port\n         within the PC. The number of the new COM port will depend upon the number of co-existing\n         COM ports within the PC. The virtual COM port can be driven by Windows applications in exactly"
+      }
+    ]
+  },
+  {
+    "path": "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PSU Drivers and Software/EL302P-USB _ EX355P-USB Power Supplies - Iss 3/PSU Sequencer/read_me.pdf",
+    "exit_code": 0,
+    "pages": 3,
+    "first_page": "PSU Sequencer V2.00\r\n\r\nIntroduction\r\n\r\nThe software supports the EL302P, EX355P, EL320P-USB and EX355P-USB power supplies and provides a\r\nmethod of generating sequences of output voltages with a corresponding current limit. These sequences\r\nmay be entered manually from within the software or imported from data created in Excel.\r\n\r\nThe power supplies are controlled via the RS232 or USB connection. In the case of the EL302P and EX355P\r\nthe baud rate must be configured for 9600 from the front panel selector switches. For the EL302P-USB and\r\nEX355P-USB there is no baud rate selection required.\r\n\r\nFor USB instruments it is essential that USB driver is installed prior to running PSU Sequencer as this\r\ncreates the virtual COM port required. This driver and installation instructions can be found in the USB Driver\r\nfolder of the Product CD supplied with the instrument.\r\n\r\nThe first time the software is run it will default to expect to be controlling an EL302P/EL302P-USB. If this is\r\nnot the case and an EX355P/EX355P-USB is being used then this may be changed on the \"Instrument\"\r\nmenu.\r\n\r\nNote - This software will work with all EL302P,EL302P-USB, EX355P and EX355P-USB firmware revisions.\r\nHowever, on initial installation it expects the PSU to be fitted with V1.12 or later firmware. If the unit is fitted\r\nwith earlier firmware then the PSU Sequencer software will have to be reconfigured. This can be done by\r\nclicking the \"Comms\" menu item and selecting \"Configure\". The Communication Configuration window will\r\nopen which has a check box that by default is selected for V1.12 or later firmware. Clearing this box will allow\r\nthe Sequencer software to function with earlier revisions. This setting is stored when the software is closed\r\nand used again when the software is reloaded.\r\n\r\nIf an older version of PSU Sequencer v1.xx is installed on the PC it should be uninstalled prior to installation\r\nof v2.00 or later.\r\n\r\nMain Screen\r\n\r\nThis is the main display and shows the status of any connected PSU and controls any sequence currently\r\nloaded.\r\n\r\nButtons\r\nStart:- Begins the current sequence either in manually stepped mode or in a timed, auto-stepping mode.\r\n\r\nStop:- Terminates any running sequence in either manual or auto mode.\r\n\r\nVSet:- Clicking this brings up a small window which allows a voltage setting to be sent to the connected\r\nPSU. It can be used when the program is \"idle\" and not running a sequence or during a manually stepped\r\nsequence. It is not active during a timed auto sequence. A voltage value is typed into the text field and is sent\r\nto the PSU when the Send button is clicked. Any illegal value is rejected.\r\n\r\nISet:- This behaves as the VSet button but allows preset current limit to be entered.\r\n\r\nON/OFF:- Toggles the PSU DC output on and off. There is a LED to the left of this which is red when the DC\r\noutput is on.\r\n\r\n\"+\" and \" -\" :- These control the manual stepping of the sequence. Each click of the \"+\" button advances the\r\nsequence to the next step. On the final step of the sequence, a further click of this button returns the\r\nprogram to the idle mode. In auto mode these buttons are inactive.\r\n\r\nAuto DC ON:- This automatically turns the DC output of the PSU sequencer on when a sequence is started.\r\nIf this box is unchecked then the sequence will still run correctly but will use whatever the DC output status\r\nhappens to be at the time.\r\n\r\nAuto DC OFF;- Automatically turns the DC output off after a sequence has completed.\r\n",
+    "interface_excerpts": [
+      {
+        "pdf_page": 1,
+        "text": "\nThe power supplies are controlled via the RS232 or USB connection. In the case of the EL302P and EX355P\nthe baud rate must be configured for 9600 from the front panel selector switches. For the EL302P-USB and\nEX355P-USB there is no baud rate selection required."
+      },
+      {
+        "pdf_page": 1,
+        "text": "For USB instruments it is essential that USB driver is installed prior to running PSU Sequencer as this\ncreates the virtual COM port required. This driver and installation instructions can be found in the USB Driver\nfolder of the Product CD supplied with the instrument.\n"
+      },
+      {
+        "pdf_page": 2,
+        "text": "\nConfigure:- This allows a serial port to be selected. The COM port selection box shows any free COM port\nwhich can be selected.\n"
+      },
+      {
+        "pdf_page": 2,
+        "text": "\nSuspend/Resume:- Clicking this button will stop RS232 communications to the connected PSU to enable\nmanual adjustments to be made. Clicking this again will resume the communication.\n"
+      },
+      {
+        "pdf_page": 2,
+        "text": "\nTest:- This sends the *idn? query to the selected COM port which should return an identification message\nshowing the PSU model (and its firmware revision) that is connected to the selected COM port. This is\nprovided as a quick means of checking the serial link."
+      },
+      {
+        "pdf_page": 2,
+        "text": "Test:- This sends the *idn? query to the selected COM port which should return an identification message\nshowing the PSU model (and its firmware revision) that is connected to the selected COM port. This is\nprovided as a quick means of checking the serial link.\n"
+      }
+    ]
+  },
+  {
+    "path": "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PSU Drivers and Software/EL302P-USB _ EX355P-USB Power Supplies - Iss 3/USB Driver/USB readme.pdf",
+    "exit_code": 0,
+    "pages": 1,
+    "first_page": "                                     USB Virtual COM Port Driver\r\n\r\nThis CD contains the files necessary to create a virtual COM port driver on Windows operating systems from\r\nWindows 2000 through to Windows 8 in both 32 and 64 bit versions. The driver is most easily installed using\r\nthe plug and play capabilities of the PC operating system.\r\n\r\nThe driver is compatible with the following instruments: PL-P, PLH-P, TG5011, TG2511, QPX1200-L,\r\nQPX1200SP, QPX600DP, CPX400DP, CPX400SP, TGR6000, QL Series II, PSA1302, PSA2702, ELP-USB\r\nSeries and EXP-USB Series.\r\n\r\nConnect the instrument to the PC via a USB cable, at which point the PC should report new\r\nhardware found. The USB interface is always active.\r\n\r\nFollow the on screen directions on the PC for loading the driver from this CD. Should a Windows warning\r\nmessage that the driver \u2018has not passed Windows Logo testing\u2019 appear \u2013 select \u2018Continue Anyway\u2019.\r\n\r\nOnce the driver is loaded on the PC a virtual COM port will be established each time the\r\ninstrument is powered up and connected to the PC via USB. The virtual COM port will\r\ndisappear if either of these cease to be true.\r\n\r\nIf a different instrument is connected the message \u2018Found New Hardware\u2019 will again be\r\ndisplayed and a new COM port will automatically be assigned and shown on screen\r\nwithout asking for the driver again.\r\n\r\nNote that the Baud rate setting of the virtual COM port is ignored for USB operation.\r\nThe virtual COM port is treated as a standard hardware COM port by Windows based\r\nsoftware such as Hyperterminal.\r\n\r\nThe COM port driver will not function with earlier operating systems (pre Windows 2000) and no support is\r\navailable from TTi for these operating systems.\r\n\r\nApril 2013\r\n\r\nThurlby Thandar Instruments Ltd\r\nGlebe Road\r\nHuntingdon\r\nCambridgeshire PE29 7DR\r\nEngland, U.K.\r\n\r\nTel: 01480 412451 Fax: 01480 450409\r\ne mail: sales@tti-test.com web: www.tti-test.com\r\n",
+    "interface_excerpts": [
+      {
+        "pdf_page": 1,
+        "text": "                                     USB Virtual COM Port Driver\n\nThis CD contains the files necessary to create a virtual COM port driver on Windows operating systems from"
+      },
+      {
+        "pdf_page": 1,
+        "text": "\nThis CD contains the files necessary to create a virtual COM port driver on Windows operating systems from\nWindows 2000 through to Windows 8 in both 32 and 64 bit versions. The driver is most easily installed using\nthe plug and play capabilities of the PC operating system."
+      },
+      {
+        "pdf_page": 1,
+        "text": "Connect the instrument to the PC via a USB cable, at which point the PC should report new\nhardware found. The USB interface is always active.\n\nFollow the on screen directions on the PC for loading the driver from this CD. Should a Windows warning"
+      },
+      {
+        "pdf_page": 1,
+        "text": "\nOnce the driver is loaded on the PC a virtual COM port will be established each time the\ninstrument is powered up and connected to the PC via USB. The virtual COM port will\ndisappear if either of these cease to be true."
+      },
+      {
+        "pdf_page": 1,
+        "text": "Once the driver is loaded on the PC a virtual COM port will be established each time the\ninstrument is powered up and connected to the PC via USB. The virtual COM port will\ndisappear if either of these cease to be true.\n"
+      },
+      {
+        "pdf_page": 1,
+        "text": "If a different instrument is connected the message \u2018Found New Hardware\u2019 will again be\ndisplayed and a new COM port will automatically be assigned and shown on screen\nwithout asking for the driver again.\n"
+      },
+      {
+        "pdf_page": 1,
+        "text": "\nNote that the Baud rate setting of the virtual COM port is ignored for USB operation.\nThe virtual COM port is treated as a standard hardware COM port by Windows based\nsoftware such as Hyperterminal."
+      },
+      {
+        "pdf_page": 1,
+        "text": "Note that the Baud rate setting of the virtual COM port is ignored for USB operation.\nThe virtual COM port is treated as a standard hardware COM port by Windows based\nsoftware such as Hyperterminal.\n"
+      },
+      {
+        "pdf_page": 1,
+        "text": "\nThe COM port driver will not function with earlier operating systems (pre Windows 2000) and no support is\navailable from TTi for these operating systems.\n"
+      }
+    ]
+  },
+  {
+    "path": "Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Accessories/ERGODRIVE/ERGODRIVE_Operating_Manual_DE-EN_130227.pdf",
+    "exit_code": 0,
+    "pages": 25,
+    "first_page": "                                                 M\u00e4rzh\u00e4user Wetzlar GmbH & Co. KG\r\n                                                 In der Murch 15 \uf8e6 D-35579 Wetzlar\r\n\r\n                                                 Tel.: +49 6441 9116-0\r\n                                                 Fax: +49 6441 9116-40\r\n\r\n                                                 info@marzhauser.com\r\n                                                 www.marzhauser.com\r\n\r\nBetriebsanleitung\r\nOperating Manual\r\n\r\n       ERGODRIVE\r\n\r\n        Bestell-Nr. / Order No.\r\n 00-27-322-1600 (ERGODRIVE 2)\r\n 00-27-322-1500 (ERGODRIVE 3)\r\n\r\nAbb. zeigt ERGODRIVE 3 / Fig. shows ERGODRIVE 3\r\n",
+    "interface_excerpts": []
+  },
+  {
+    "path": "Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Accessories/LED 100/LED_100_Data_Sheet_EN_140409.pdf",
+    "exit_code": 0,
+    "pages": 2,
+    "first_page": "                                                                   M\u00e4rzh\u00e4user Wetzlar GmbH & Co. KG\r\n                                                                   In der Murch 15 | 35579 Wetzlar | Germany\r\n                                                                   Tel.: +49 6441 9116-0 | Fax: +49 6441 9116-40\r\n                                                                   info@marzhauser.com | www.marzhauser.com\r\n\r\n                                                                   LED 100\r\n                                                                   with TANGO Desktop\r\n\r\n                                                                   LED 100 with DSU-1\r\n\r\nLED 100\r\n\r\nLED Illumination for Microscopy\r\n\r\nSpecifications                                                     Product Features\r\n\r\nSystem           control unit DSU-1 or                                 manual and programmed/automated\r\nrequirements     TANGO controller with AUX I/O option                  change of brightness\r\n\r\nColours          cool white, warm white, blue                          use as an electronic shutter unit1:\r\n                                                                       no mechanical shutter required,\r\nBrightness       0\u2013100 %, infinitely adjustable                        no warm-up time, no afterglow\r\n\r\nLumen            > 70 % after 50,000 hours                             low photobleaching of preparations by flexible\r\nmaintenance                                                            programmable light pulses (e.g. flash function)2\r\n\r\nAngle            approx. 5\u00b0                                            constant colour temperature\r\nof radiation                                                           regardless of brightness\r\nPulse interval1  n*40 \u00b5s\r\n                 aluminium                                             constant brightness: no interference\r\nMaterial         black anodic coating                                  with the camera\u2019s video signal\r\n\r\nSurface                                                                no infrared component: no IR cut filter required,\r\n                                                                       contrasty and sharp images\r\nDimensions       outer diameter: 70 mm\r\nWeight           length (without adaption): 35 mm                      low heat production\r\n\r\n                 approx. 0.5 kg                                        long service life, no maintenance required\r\n\r\nDelivery         LED 100 incl. connection cable,                       low operating costs (power input of approx. 3 W)\r\ncontents         Allen key, operating manual\r\n                                                                       RoHS compliant, halogen-free\r\n\r\n                                                                   Accessories\r\n\r\n                                                                   Control unit DSU-1\r\n                                                                   Order No.: 00-76-110-6841\r\n\r\n                                                                   AUX I/O option for TANGO controllers\r\n                                                                   Order No.: 00-76-801-0801 (Desktop/PCI-S)\r\n                                                                   Order No.: 00-76-801-0802 (Desktop/PCI-E)\r\n\r\n         1 TANGO controller with AUX I/O option or DSU-1           Specifications are subject to change without notice!\r\n           with additional ext. trigger signal generator required                                               Issue: April 2014\r\n\r\n         2 TANGO controller with AUX I/O option required\r\n",
+    "interface_excerpts": []
+  },
+  {
+    "path": "Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Accessories/LED 100/LED_100_Datenblatt_DE_140409.pdf",
+    "exit_code": 0,
+    "pages": 2,
+    "first_page": "                                                             M\u00e4rzh\u00e4user Wetzlar GmbH & Co. KG\r\n                                                             In der Murch 15 | 35579 Wetzlar | Germany\r\n                                                             Tel.: +49 6441 9116-0 | Fax: +49 6441 9116-40\r\n                                                             info@marzhauser.com | www.marzhauser.com\r\n\r\n                                                             LED 100\r\n                                                             mit TANGO Desktop\r\n\r\n                                                             LED 100 mit DSU-1\r\n\r\nLED 100\r\n\r\nLED-Beleuchtung f\u00fcr die Mikroskopie\r\n\r\nSpezifikationen                                              Produktmerkmale\r\n\r\nSystem-          Steuereinheit DSU-1 oder                        manuelle und programmierte/automatisierte\r\nanforderungen    TANGO-Steuerung mit Option AUX/IO               Helligkeits\u00e4nderung\r\n\r\nFarben           cool white, warm white, blue                    Einsatz als elektronische Shuttereinheit1:\r\n                                                                 kein mechanischer Shutter notwendig,\r\nHelligkeit       0\u2013100 %, stufenlos regelbar                     keine Aufw\u00e4rmzeit, kein Nachleuchten\r\n\r\nLichtstrom-      > 70 % nach 50.000 Stunden                      geringes Photobleaching der Pr\u00e4parate durch flexibel\r\nstabilit\u00e4t                                                       programmierbare Lichtpulse (z. B. Blitz-Funktion)2\r\n\r\nAbstrahlwinkel   ca. 5\u00b0                                          konstante Farbtemperatur\r\nPulsintervall1   n*40 \u00b5s                                         unabh\u00e4ngig von der Helligkeit\r\nMaterial         Aluminium\r\n                                                                 konstante Helligkeit: keine Interferenz\r\nOberfl\u00e4che       schwarz eloxiert                                im Videosignal der Kamera\r\n\r\nAbmessungen      Au\u00dfendurchmesser: 70 mm                         kein Infrarotanteil: kein IR-Sperrfilter notwendig,\r\n                 L\u00e4nge (ohne Adaption): 35 mm                    kontrastreiche und scharfe Bilder\r\n\r\nGewicht          ca. 0,5 kg                                      nahezu keine W\u00e4rmeentwicklung\r\n\r\nLieferumfang     LED 100 inkl. Anschlusskabel,                   hohe Lebensdauer, keine Wartung notwendig\r\n                 Innensechskantschl\u00fcssel,\r\n                 Betriebsanleitung                               geringe Betriebskosten (ca. 3 W Leistungsaufnahme)\r\n\r\n                                                                 RoHS-konform, halogenfrei\r\n\r\n                                                             Zubeh\u00f6r\r\n\r\n                                                             Steuereinheit DSU-1\r\n                                                             Bestell-Nr.: 00-76-110-6841\r\n\r\n                                                             Option AUX/IO f\u00fcr TANGO-Steuerungen\r\n                                                             Bestell-Nr.: 00-76-801-0801 (Desktop/PCI-S)\r\n                                                             Bestell-Nr.: 00-76-801-0802 (Desktop/PCI-E)\r\n\r\n        1 TANGO-Steuerung mit Option AUX I/O oder DSU-1                         \u00c4nderungen vorbehalten!\r\n          mit zus. externem Triggersignalgeber erforderlich                               Stand: April 2014\r\n\r\n        2 TANGO-Steuerung mit Option AUX I/O erforderlich\r\n",
+    "interface_excerpts": []
+  },
+  {
+    "path": "Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Accessories/LED 100/LED_100_Operating_Manual_EN_101001.pdf",
+    "exit_code": 0,
+    "pages": 9,
+    "first_page": "Operating Manual                                          LED100\r\n\r\n                   LED100\r\n            Operating Manual\r\n\r\nIn der Murch 15                                           Page 1 of 9\r\n35579 Wetzlar\r\nGermany\r\nTel.: +49/6441/9116-0\r\nwww.marzhauser.com\r\n\r\n LED100_Operating_Manual_101001.odt, 01/10/2010 08:36:13\r\n",
+    "interface_excerpts": []
+  },
+  {
+    "path": "Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Instruction Sets/Emulated Instruction sets/Ludl _ ASI/TANGO_Instruction_Set_ASI_LEP_EN_090907.pdf",
+    "exit_code": 0,
+    "pages": 13,
+    "first_page": "Command Set ASI MS-2000 and LEP MAC-5000  Tango Controller\r\n\r\n  Description of the Command Sets for\r\n\r\n                ASI MS-2000\r\n                       and\r\n\r\n               LEP MAC-5000\r\n\r\n              compatible modes\r\nas implemented in the TANGO Controller\r\n\r\nM\u00e4rzh\u00e4user Wetzlar GmbH+Co.KG.            Page 1 of 13\r\nIn der Murch 15\r\n35579 Wetzlar\r\nGermany\r\nTel.: +49/6441/9116-0\r\nwww.marzhauser.com\r\n\r\n 090907_Tango_Instruction_Set_ASI_LEP_en\r\n",
+    "interface_excerpts": [
+      {
+        "pdf_page": 3,
+        "text": "\nThe Tango is available with RS232, USB, PCI or PCIe interface. From programmers point of view, all these interfaces\nbehave identical and are transmitting and receiving information to a serial port based on ASCII characters. The only\ndifferences are the communication speed and the port number."
+      }
+    ]
+  },
+  {
+    "path": "Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Instruction Sets/Emulated Instruction sets/Venus 1 _ 2/TANGO_Instruction_Set_Venus_EN_131022.pdf",
+    "exit_code": 0,
+    "pages": 60,
+    "first_page": "Venus Instruction Set Description       TANGO Controller\r\n\r\n     Description of\r\n  the Instruction Set\r\n\r\n          Venus\r\n\r\nas implemented in the\r\n  TANGO Controller\r\n\r\nIn der Murch 15                         Page 1 of 60\r\n35579 Wetzlar\r\nGermany\r\nTel.: +49/6441/9116-0\r\nwww.marzhauser.com\r\n\r\n 131022_TANGO_Instruction_Set_Venus_en\r\n",
+    "interface_excerpts": [
+      {
+        "pdf_page": 6,
+        "text": "overflow. To avoid this it is recommended to request the status in between and wait for a value to be\nreturned. Another solution is to activate the so called cts handshake (available in Desktop RS232 or USB\nversions). This will automatically halt the PC transmission for as long as the input buffer is full. The PC COM\nport then must be opened with hardware handshake on, too. Please refer the getcts and setcts commands"
+      },
+      {
+        "pdf_page": 11,
+        "text": "USB 2.0\n RS232        W        W                W       W\n              W        W                P       P\n              P        P                P       P"
+      },
+      {
+        "pdf_page": 12,
+        "text": "Writing a 0 disables the CTS hardware handshake, which is also the default.\nWriting a 1 enables the CTS hardware handshake for the controller (RS232 or USB) interface. You must not\nforget to open the PC COM port with same settings too. Next a save instruction may be sent to permanently\nstore the new CTS hardware handshake in the controller. For PCI bus communication this instruction has no"
+      },
+      {
+        "pdf_page": 12,
+        "text": "Writing a 1 enables the CTS hardware handshake for the controller (RS232 or USB) interface. You must not\nforget to open the PC COM port with same settings too. Next a save instruction may be sent to permanently\nstore the new CTS hardware handshake in the controller. For PCI bus communication this instruction has no\neffect."
+      }
+    ]
+  },
+  {
+    "path": "Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Instruction Sets/TANGO native/TANGO_Instruction_Set_141020.pdf",
+    "exit_code": 0,
+    "pages": 156,
+    "first_page": "Instruction Set Description                         TANGO Controller Firmware 1.65\r\n\r\nThe Instruction Set\r\n         of the\r\n\r\nTANGO Controller\r\n\r\nIn der Murch 15\r\n35579 Wetzlar\r\nGermany\r\nTel.: +49/6441/9116-0\r\nwww.marzhauser.com\r\n\r\n141020_TANGO_Instruction_Set.doc  Date: 2014-10-20  Page 1 of 156\r\n",
+    "interface_excerpts": [
+      {
+        "pdf_page": 2,
+        "text": "7.1.   baud (Baud Rate) .................................................................................................24\n7.2.   cts (Enable/Disable RS232 Hardware Handshake) ..............................................24\n8.     System Instructions ...........................................................................................25\n8.1.   save (Save Parameters) .......................................................................................25"
+      },
+      {
+        "pdf_page": 7,
+        "text": "Communication interface:\nAll TANGO controllers communicate via a serial COM port interface, independent\nof the controller type (RS232C, USB, PCI, PCI-E). The default setting is\n57600,8,2,N."
+      },
+      {
+        "pdf_page": 7,
+        "text": "All TANGO controllers communicate via a serial COM port interface, independent\nof the controller type (RS232C, USB, PCI, PCI-E). The default setting is\n57600,8,2,N.\n"
+      },
+      {
+        "pdf_page": 8,
+        "text": "Another solution is to activate the \u201c!cts\u201d handshake (available only with\nDesktop RS232C and some USB versions). This will automatically halt the PC\ntransmission for as long as the input buffer is full. The PC COM port then must\nbe opened with hardware handshake on, as well. Please refer to the \u201c!cts\u201d"
+      },
+      {
+        "pdf_page": 8,
+        "text": "Desktop RS232C and some USB versions). This will automatically halt the PC\ntransmission for as long as the input buffer is full. The PC COM port then must\nbe opened with hardware handshake on, as well. Please refer to the \u201c!cts\u201d\ninstruction description."
+      },
+      {
+        "pdf_page": 10,
+        "text": "Instruction     Example           Save  Example description                                          Page\n                                        Set RS232 baud rate (here to 115200Bd, default is 57600)        24\n? ! baud        !baud 115200      Y     Enable CTS hardware handshake                                   24\n"
+      },
+      {
+        "pdf_page": 24,
+        "text": "\nDescription:  Set or read the baudrate of the serial COM Port interface.\n\n              It applies to devices with a true RS232 serial connection, as"
+      },
+      {
+        "pdf_page": 24,
+        "text": "\n              It applies to devices with a true RS232 serial connection, as\n              available with TANGO-DT, TANGOmini (RS232 and USB versions)\n              and the USB Pilot stage."
+      },
+      {
+        "pdf_page": 24,
+        "text": "              It applies to devices with a true RS232 serial connection, as\n              available with TANGO-DT, TANGOmini (RS232 and USB versions)\n              and the USB Pilot stage.\n"
+      },
+      {
+        "pdf_page": 24,
+        "text": "\nRemarks:      For PCI/PCI-E card versions or TANGO-DT with USB interface\n              this instruction has no effect, as communication is managed by\n              the driver at a very high, internally fixed baudrate. In this"
+      },
+      {
+        "pdf_page": 24,
+        "text": "              the driver at a very high, internally fixed baudrate. In this\n              case it does not matter which baudrate the virtual COM port is\n              opened with, it has no effect on performance.\n"
+      },
+      {
+        "pdf_page": 24,
+        "text": "\n7.2. cts (Enable/Disable RS232 Hardware Handshake)\n\nSyntax:       ?cts or !cts"
+      }
+    ]
+  },
+  {
+    "path": "Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/TANGO Desktop/Documentation/TANGO_Desktop_Betriebsanleitung_DE_130409.pdf",
+    "exit_code": 0,
+    "pages": 17,
+    "first_page": "Betriebsanleitung                                       TANGO Desktop\r\n\r\n                   TANGO Desktop\r\n                   Betriebsanleitung\r\n\r\n                   M\u00e4rzh\u00e4user Sensotech GmbH\r\n                           An den Fichten 35\r\n                             35579 Wetzlar\r\n                                 Germany\r\n\r\n                      www.marzhauser-st.com\r\n\r\n_____________________________________________________________________________________________\r\n\r\n130409_Betriebsanleitung_TANGO_Desktop.doc, 09.04.2013  Seite 1 von 17\r\n",
+    "interface_excerpts": [
+      {
+        "pdf_page": 2,
+        "text": "      6.3 HDI: HD D-Sub 15 Pol Buchse ................................................................................................................. 8\n      6.4 RS 232: D-Sub 9 Pol Stecker ..................................................................................................................... 8\n      6.5 AUX I/O: D-Sub 15 Pol Stecker................................................................................................................ 8\n      6.6 USB: 4 Pol Buchse Typ B.......................................................................................................................... 9"
+      },
+      {
+        "pdf_page": 5,
+        "text": "\n\u25cf Verbinden Sie die Steuerung \u00fcber die RS232- oder die USB-Schnittstelle mit dem PC. Verwenden Sie dazu das\n    mitgelieferte RS232- bzw. USB-Schnittstellenkabel.\n"
+      },
+      {
+        "pdf_page": 5,
+        "text": "\u25cf Verbinden Sie die Steuerung \u00fcber die RS232- oder die USB-Schnittstelle mit dem PC. Verwenden Sie dazu das\n    mitgelieferte RS232- bzw. USB-Schnittstellenkabel.\n\n\u25cf Im Falle der Option AUX I/O: Pr\u00fcfen Sie die korrekte Verdrahtung. Die Motoren sind stromlos, wenn AUX I/O,"
+      },
+      {
+        "pdf_page": 6,
+        "text": "\u25cf Pr\u00fcfen Sie nun die Verbindung des Rechners mit der Steuerung. Stellen Sie dazu die richtigen\n    Verbindungsparameter ein (RS232 Standard: 57600 Baud, 11 Bit Rahmen, 1 Startbit, 8 Datenbits, 2 Stopbits).\n    Im Falle von USB stellt sich die Baudrate von selbst ein.\n"
+      },
+      {
+        "pdf_page": 8,
+        "text": "\n6.4 RS 232: D-Sub 9 Pol Stecker\n\nPin Nr. Bezeichnung"
+      },
+      {
+        "pdf_page": 10,
+        "text": "Daten der Motoreinheit   bis zu 4                               Schnittstelle        zur Verbindung der Steuerung mit einem\nAnzahl Achsen            Schrittmotor 2/4 Phasen, z. B. 100,    RS232                PC; Standard 57,6 kBaud,\nMotortyp                 200 oder 400 Vollschritte pro Umdr.                         max. 115,2 kBaud\n                         819.200 Schritte pro Umdrehung         USB"
+      }
+    ]
+  },
+  {
+    "path": "Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/TANGO Desktop/Documentation/TANGO_Desktop_Operating_Manual_EN_130409.pdf",
+    "exit_code": 0,
+    "pages": 17,
+    "first_page": "Operating Manual                                       TANGO Desktop\r\n\r\n                  TANGO Desktop\r\n                  Operating Manual\r\n\r\n                  M\u00e4rzh\u00e4user Sensotech GmbH\r\n                          An den Fichten 35\r\n                            35579 Wetzlar\r\n                                Germany\r\n\r\n                     www.marzhauser-st.com\r\n\r\n____________________________________________________________________________________________\r\n\r\n130409_Operating_Manual_TANGO_Desktop.doc, 09.04.2013  Page 1 of 17\r\n",
+    "interface_excerpts": [
+      {
+        "pdf_page": 2,
+        "text": "      6.3 HDI: HD D-Sub 15-Pin Socket.................................................................................................................. 8\n      6.4 RS 232: D-Sub 9-Pin Plug ......................................................................................................................... 8\n      6.5 AUX I/O: D-Sub 15-Pin Plug .................................................................................................................... 8\n      6.6 USB: 4-Pin Socket Type B ........................................................................................................................ 9"
+      },
+      {
+        "pdf_page": 5,
+        "text": "\n\u25cf Connect the interface of the controller via RS 232 or USB interface with the PC. Use provided RS 232 or USB\n    interface cable here for.\n"
+      },
+      {
+        "pdf_page": 6,
+        "text": "\u25cf Now check the connection between computer and controller. This is achieved by setting up the right connection\n    parameters (RS232 standard: 57600 Bauds, 11 bits frame, 1 start bit, 8 data bits, 2 stop bits). In case of the USB\n    interface the Baud rate adjusts itself automatically.\n"
+      },
+      {
+        "pdf_page": 8,
+        "text": "\n6.4 RS 232: D-Sub 9-Pin Plug\n\nPin     Label"
+      },
+      {
+        "pdf_page": 10,
+        "text": "\nNumber of Axes     Up to 4                                        RS232                  To connect the controller with the PC.\n\nType of Motor      Stepper motor 2/4 phases, e. g. 100, 200                              Standard baud rate: 57.6 kBaud"
+      }
+    ]
+  },
+  {
+    "path": "Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Software/SwitchBoard/Documentation/SwitchBoard_Bedienungsanleitung_DE_130626.pdf",
+    "exit_code": 0,
+    "pages": 41,
+    "first_page": "Bedienungsanleitung\r\n\r\nSwitchBoard\r\n\r\nBedienoberfl\u00e4che f\u00fcr TANGO-Steuerungen\r\n\r\n____________________________________________________________________________________________\r\n\r\nSwitchBoard_Bedienungsanleitung_DE_130626.docx  Seite 1 von 41\r\n",
+    "interface_excerpts": [
+      {
+        "pdf_page": 4,
+        "text": "typisch 57600 Baud - w\u00e4hlen und dann die [Verbinden] Taste bet\u00e4tigen. Ist die Baud rate nicht\nbekannt, kann nach Auswahl des COM Ports alternativ die Taste [Baud Rate Erkennung]\nbet\u00e4tigt werden. SwitchBoard zeigt eine Auswahl der vorhandenen COM Ports zwischen COM1\nbis COM16 an."
+      },
+      {
+        "pdf_page": 4,
+        "text": "bekannt, kann nach Auswahl des COM Ports alternativ die Taste [Baud Rate Erkennung]\nbet\u00e4tigt werden. SwitchBoard zeigt eine Auswahl der vorhandenen COM Ports zwischen COM1\nbis COM16 an.\n"
+      },
+      {
+        "pdf_page": 5,
+        "text": "\nTipp: COM Ports h\u00f6her als COM16 werden von SwitchBoard nicht automatisch angezeigt. Die\nh\u00f6here COM Nummer, z.B. COM25, kann manuell in das SwitchBoard [Schnittstelle] Fenster\neingegeben werden. Alternativ kann der Schnittstelle im Windows Ger\u00e4te-Manager eine"
+      },
+      {
+        "pdf_page": 6,
+        "text": "[Verbinden]                                     Programm verbindet sich mit der Steuerung am\n                                                gew\u00e4hlten COM Port\n\n[Baud Rate Erkennung]                           Programm verbindet sich mit der Steuerung am"
+      },
+      {
+        "pdf_page": 6,
+        "text": "[Baud Rate Erkennung]                           Programm verbindet sich mit der Steuerung am\n                                                gew\u00e4hlten COM Port, findet Baudrate selbst\n\nBei Start automatisch verbinden: Beim Programmstart wird die Verbindung automatisch"
+      },
+      {
+        "pdf_page": 13,
+        "text": "Status und Position:  Nach jedem Schritt werden die Position und der Status aus der\n                      TANGO ausgelesen. Bei RS232-Schnittstellen kann die Abfrage\n                      aufgrund der niedrigen Datenrate leichte Performanceverluste\n                      hervorrufen."
+      },
+      {
+        "pdf_page": 13,
+        "text": "\nm-Befehl verwenden:   Bei RS232-Schnittstellen mit niedriger Datenrate kann die\n                      \u00dcbertragung der Positionsdaten pro Schritt zu Performance-\n                      Einbu\u00dfen f\u00fchren."
+      },
+      {
+        "pdf_page": 41,
+        "text": "\n02 2.2  11. Oktober 2012 Hinweis auf COM Ports gr\u00f6\u00dfer 16\n\n03 2.3  18. Februar 2013 Neue SwitchBoard Version 1.60 Basierend auf SwitchBoard 1.60"
+      }
+    ]
+  },
+  {
+    "path": "Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Software/SwitchBoard/Documentation/SwitchBoard_Operating_Manual_EN_130626.pdf",
+    "exit_code": 0,
+    "pages": 40,
+    "first_page": "Operating Manual\r\n\r\nSwitchBoard\r\n\r\nUser Interface for TANGO Controller\r\n\r\n____________________________________________________________________________________________\r\n\r\nSwitchBoard_Operating_Manual_EN_130626.doc  Page 1 of 40\r\n",
+    "interface_excerpts": [
+      {
+        "pdf_page": 3,
+        "text": "- Diagnosis    (Encoder signals, HDI/Joystick)\n- Connect      (Connect to the TANGO controller / select COM port)\n- Info         (Information about SwitchBoard and the connected TANGO)\n"
+      },
+      {
+        "pdf_page": 4,
+        "text": "TANGO is connected must be selected, and also the Baudrate (usually 57600 Baud). Then the\n[Connect] button can be pressed. In case of a true serial (RS232) connection with unknown\nBaudrate, the [Baud Auto Detect] button can be pressed instead. SwitchBoard shows available\nCOM ports in the range of COM1 to COM16."
+      },
+      {
+        "pdf_page": 4,
+        "text": "Baudrate, the [Baud Auto Detect] button can be pressed instead. SwitchBoard shows available\nCOM ports in the range of COM1 to COM16.\n\nTANGO controller Setup"
+      },
+      {
+        "pdf_page": 5,
+        "text": "\nRemarks: COM ports higher than COM16 are not detected by SwitchBoard. In order to access\nhigher COM port numbers, e.g. COM25, the number can be entered in the [Serial Port] selection\nmanually."
+      },
+      {
+        "pdf_page": 5,
+        "text": "Remarks: COM ports higher than COM16 are not detected by SwitchBoard. In order to access\nhigher COM port numbers, e.g. COM25, the number can be entered in the [Serial Port] selection\nmanually.\n"
+      },
+      {
+        "pdf_page": 6,
+        "text": "\nSerial Port:                                COM port to which the TANGO controller is connected\n                                            Select by drop-down or enter COM number manually\n"
+      },
+      {
+        "pdf_page": 6,
+        "text": "\nBaudrate:                                   COM port data rate (typ. 57600 baud, PCI: don\u2019t care)\n\n[Connect]                                   SwitchBoard connects to the controller at the selected"
+      },
+      {
+        "pdf_page": 6,
+        "text": "[Connect]                                   SwitchBoard connects to the controller at the selected\n                                            COM port.\n\n[Baud Auto Detect]                          SwitchBoard connects to the controller at the selected"
+      },
+      {
+        "pdf_page": 6,
+        "text": "[Baud Auto Detect]                          SwitchBoard connects to the controller at the selected\n                                            COM port and detects the correct Baudrate automatically.\n\nAutomatically connect at                    When SwitchBoard is started, it automatically connects to"
+      },
+      {
+        "pdf_page": 6,
+        "text": "Automatically connect at                    When SwitchBoard is started, it automatically connects to\nprogram start:                              the recent COM port and baud rate.\n\nShow protocol window:                       Opens an additional window which shows the"
+      },
+      {
+        "pdf_page": 13,
+        "text": "\n                                    RS232 communication at low data rates.\n\nUse m-command (fast): Can be activated in order to increase performance, mainly with true"
+      },
+      {
+        "pdf_page": 13,
+        "text": "Use m-command (fast): Can be activated in order to increase performance, mainly with true\n                                    RS232 communication at low data rates. If the performance impact\n\n                                    is not noticeable it is recommended not to use the m-command."
+      }
+    ]
+  }
+]

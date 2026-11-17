@@ -1,0 +1,96 @@
+                                                             Märzhäuser Wetzlar GmbH & Co. KG
+                                                             In der Murch 15 | 35579 Wetzlar | Germany
+                                                             Tel.: +49 6441 9116-0 | Fax: +49 6441 9116-40
+                                                             info@marzhauser.com | www.marzhauser.com
+
+                                                             LED 100
+                                                             mit TANGO Desktop
+
+                                                             LED 100 mit DSU-1
+
+LED 100
+
+LED-Beleuchtung für die Mikroskopie
+
+Spezifikationen                                              Produktmerkmale
+
+System-          Steuereinheit DSU-1 oder                        manuelle und programmierte/automatisierte
+anforderungen    TANGO-Steuerung mit Option AUX/IO               Helligkeitsänderung
+
+Farben           cool white, warm white, blue                    Einsatz als elektronische Shuttereinheit1:
+                                                                 kein mechanischer Shutter notwendig,
+Helligkeit       0–100 %, stufenlos regelbar                     keine Aufwärmzeit, kein Nachleuchten
+
+Lichtstrom-      > 70 % nach 50.000 Stunden                      geringes Photobleaching der Präparate durch flexibel
+stabilität                                                       programmierbare Lichtpulse (z. B. Blitz-Funktion)2
+
+Abstrahlwinkel   ca. 5°                                          konstante Farbtemperatur
+Pulsintervall1   n*40 µs                                         unabhängig von der Helligkeit
+Material         Aluminium
+                                                                 konstante Helligkeit: keine Interferenz
+Oberfläche       schwarz eloxiert                                im Videosignal der Kamera
+
+Abmessungen      Außendurchmesser: 70 mm                         kein Infrarotanteil: kein IR-Sperrfilter notwendig,
+                 Länge (ohne Adaption): 35 mm                    kontrastreiche und scharfe Bilder
+
+Gewicht          ca. 0,5 kg                                      nahezu keine Wärmeentwicklung
+
+Lieferumfang     LED 100 inkl. Anschlusskabel,                   hohe Lebensdauer, keine Wartung notwendig
+                 Innensechskantschlüssel,
+                 Betriebsanleitung                               geringe Betriebskosten (ca. 3 W Leistungsaufnahme)
+
+                                                                 RoHS-konform, halogenfrei
+
+                                                             Zubehör
+
+                                                             Steuereinheit DSU-1
+                                                             Bestell-Nr.: 00-76-110-6841
+
+                                                             Option AUX/IO für TANGO-Steuerungen
+                                                             Bestell-Nr.: 00-76-801-0801 (Desktop/PCI-S)
+                                                             Bestell-Nr.: 00-76-801-0802 (Desktop/PCI-E)
+
+        1 TANGO-Steuerung mit Option AUX I/O oder DSU-1                         Änderungen vorbehalten!
+          mit zus. externem Triggersignalgeber erforderlich                               Stand: April 2014
+
+        2 TANGO-Steuerung mit Option AUX I/O erforderlich
+                                                Märzhäuser Wetzlar GmbH & Co. KG
+                                                In der Murch 15 | 35579 Wetzlar | Germany
+                                                Tel.: +49 6441 9116-0 | Fax: +49 6441 9116-40
+                                                info@marzhauser.com | www.marzhauser.com
+
+Abmessungen                     Abmessungen
+31-59-110-68X0                  45-59-110-68X0 (Abb. kann vom Produkt abweichen)
+
+Abmessungen                     Abmessungen
+48-59-110-68X0                  90-59-110-68X0
+
+Farbtemperatur                  Bestellinformationen
+cool white
+warm white      5.000–10.000 K  Leica (ab DM R-Serie)               31-59-110-6800
+                2.600–3.700 K                                       31-59-110-6810
+                                cool white                          31-59-110-6820
+                                warm white
+                                blue
+
+Wellenlänge     465–485 nm      Nikon (bitte Mikroskoptyp angeben)  45-59-110-6800
+blue                                                                45-59-110-6810
+                                cool white                          45-59-110-6820
+                                warm white
+                                blue
+
+                                Olympus (BX1-/BX2-/IX-Serie)        48-59-110-6800
+                                                                    48-59-110-6810
+                                cool white                          48-59-110-6820
+                                warm white
+                                blue
+
+                                Zeiss (ab Axio-Serie)               90-59-110-6800
+                                                                    90-59-110-6810
+                                cool white                          90-59-110-6820
+                                warm white
+                                blue
+
+                                                              Änderungen vorbehalten!
+                                                                        Stand: April 2014
+

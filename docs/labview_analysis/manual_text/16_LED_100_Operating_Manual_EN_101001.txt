@@ -1,0 +1,169 @@
+Operating Manual                                          LED100
+
+                   LED100
+            Operating Manual
+
+In der Murch 15                                           Page 1 of 9
+35579 Wetzlar
+Germany
+Tel.: +49/6441/9116-0
+www.marzhauser.com
+
+ LED100_Operating_Manual_101001.odt, 01/10/2010 08:36:13
+Operating Manual                                         LED100
+
+Table of Contents
+
+1. Safety Instructions...........................................................................................................3
+2. Introduction......................................................................................................................4
+3. Installation........................................................................................................................4
+4. Example 1.........................................................................................................................5
+5. Example 2.........................................................................................................................6
+6. Example 3.........................................................................................................................7
+7. Inspection and Service....................................................................................................9
+7.1. Maintenance..................................................................................................................9
+7.2. Service Address............................................................................................................9
+7.3. Disposal.........................................................................................................................9
+8. Warranty............................................................................................................................9
+
+LED100_Operating_Manual_101001.odt, 01/10/2010 08:36:13  Page 2 of 9
+              Operating Manual                           LED100
+
+1. Safety Instructions
+
+Vision Advisory Claim
+Users should be cautioned not to stare at the light of this LED product. The bright light can damage the eye.
+
+Electronic Advisory Claim
+LED100 is intentioned to be used in combination with the Tango controller only.
+Do not connect to other electronics, since this may damage either the LED100 or other parts or may cause
+dangerous situations.
+Do not open the LED100 plug or housing. There are no serviceable parts inside.
+
+LED100_Operating_Manual_101001.odt, 01/10/2010 08:36:13  Page 3 of 9
+Operating Manual                                         LED100
+
+2. Introduction
+
+The LED100 has been designed to operate only with the option "AUX/IO" of the Tango controller. Please
+check first that connector "AUX/IO" is present at the back of Tango.
+If your Tango is not yet equipped with this option, please contact our service department.
+
+3. Installation
+
+     1. Assumption: Tango and SwitchBoard program are already installed according to installation CD.
+     2. Switch off your microscope and Tango.
+     3. To uninstall lamp house please follow the manual of the microscope manufacturer. Danger: The
+
+          lamp house might be hot. Replace the lamp house with the LED100.
+     4. Remove the black dummy plug labeled AUX/IO from back of Tango and replace with LED100 plug.
+     5. Switch on again your microscope and Tango.
+
+LED100_Operating_Manual_101001.odt, 01/10/2010 08:36:13  Page 4 of 9
+Operating Manual                                         LED100
+
+4. Example 1
+
+Start SwitchBoard program and select menu "commands I/O".
+Adjust brightness from 0 to 100 percent with slider "Analog out 0". (marked in red)
+
+Please note:
+Light may not switch off completely even when slider is at zero.
+
+LED100 provides also an high speed digital input.
+Switch light off and on with check box "OUT 0" in the bottom right part of this menu. (marked with red circle)
+
+Tip:
+To trace communication between SwitchBoard and Tango, e.g. your actions in above menu, please select
+check box "show protocol window" in menu "Connect" first.
+
+LED100_Operating_Manual_101001.odt, 01/10/2010 08:36:13  Page 5 of 9
+Operating Manual                                         LED100
+
+5. Example 2
+
+Open SwitchBoard menu "commands / command terminal" and type some LED100 commands similar to the
+following screen shot.
+
+Please refer to Tango instruction set manual for detailed explanation of anaout command syntax. The legal
+range is from 0.0 to 100.0 percent. With 0.0 the LED100 is dimmed as much as possible.
+
+Please note:
+LED100 may not switch off completely even after sending 0.0 value. To solve this, please use additional
+command below.
+
+LED100 provides a high speed digital on/off signal, which is controllable from the Switchboard as well as
+from your application. This is useful as shutter.
+In case your application requires a complete shut off, please send !adigout 0 1 (or !adigout 1) as a
+command line.
+To switch on again send !adigout 0 0 (or !adigout 0) as command.
+Please refer to Tango instruction set manual for detailed syntax description.
+
+LED100_Operating_Manual_101001.odt, 01/10/2010 08:36:13  Page 6 of 9
+Operating Manual                                         LED100
+
+6. Example 3
+
+The Tango can also pulse the LED100 when axes passes certain positions. To explain the use of possible
+parameters please switch to command menu "Trigger".
+
+Please enter your required parameters before pressing button "Trigger Enable".
+Modified parameters are transmitted to the Tango whenever Trigger Enable changes from "Trigger OFF" to
+"Trigger ON".
+
+In this example, the LED100 is triggered with an 100µs pulse, whenever Y axis crosses a periodical distance
+of 0.48mm.
+This happens bidirectional and the LED flashes with a 100µs pulse and the brightness value given in menu
+I/O.
+
+Please note: This mechanism is independent from moving axis manually or automatically.
+
+LED100_Operating_Manual_101001.odt, 01/10/2010 08:36:13  Page 7 of 9
+              Operating Manual                                 LED100
+The above example parameters lead to following communication:
+
+In case you are programming your own application please refer to Tango Instruction Set Manual which
+contains detailed information about all available Tango Trigger functions. This manual is published on Tango
+CD and the latest version is always available at service download area of our homepage.
+
+LED100_Operating_Manual_101001.odt, 01/10/2010 08:36:13        Page 8 of 9
+Operating Manual                                         LED100
+
+7. Inspection and Service
+
+7.1. Maintenance
+
+The LED100 is free of maintenance. Clean the cover with a soft, slightly moist, cloth. Avoid direct contact
+with liquids or solvents.
+
+7.2. Service Address
+
+Should any problem or malfunction appear during operation, please check all external connections first
+(voltage supply, cabling, etc.). If the malfunction or problem can’t be solved, please return the LED100 to the
+manufacturer together with a brief description of the error:
+
+Märzhäuser Wetzlar GmbH & Co. KG
+- Service -
+In der Murch 15
+D-35579 Wetzlar
+Email: service@marzhauser.com
+Tel.: +49/6441/9116-0
+
+7.3. Disposal
+
+Don't dispose electronic equipment to the normal waste.
+The LED100 is registered with the registration number DE 25271278.
+The LED100 should be returned to the manufacturer free of charge for purpose of disposal.
+Please send the indicator to the service address mentioned above.
+
+8. Warranty
+
+Märzhäuser Wetzlar GmbH & Co. KG grants a warranty of 24 months for the LED100.
+Within this warranty, Märzhäuser Wetzlar GmbH & Co. KG will repair or replace this device, if in any way it
+is defective in material or workmanship.
+Other claims of guarantee or claims of damage in result of defectives, are excluded from this warranty.
+This warranty doesn’t cover any defectives, which result from abnormal use or incorrect handling. Changes
+or interventions without our approval, void this warranty.
+
+LED100_Operating_Manual_101001.odt, 01/10/2010 08:36:13  Page 9 of 9
+

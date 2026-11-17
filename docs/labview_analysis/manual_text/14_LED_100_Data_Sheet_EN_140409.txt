@@ -1,0 +1,96 @@
+                                                                   Märzhäuser Wetzlar GmbH & Co. KG
+                                                                   In der Murch 15 | 35579 Wetzlar | Germany
+                                                                   Tel.: +49 6441 9116-0 | Fax: +49 6441 9116-40
+                                                                   info@marzhauser.com | www.marzhauser.com
+
+                                                                   LED 100
+                                                                   with TANGO Desktop
+
+                                                                   LED 100 with DSU-1
+
+LED 100
+
+LED Illumination for Microscopy
+
+Specifications                                                     Product Features
+
+System           control unit DSU-1 or                                 manual and programmed/automated
+requirements     TANGO controller with AUX I/O option                  change of brightness
+
+Colours          cool white, warm white, blue                          use as an electronic shutter unit1:
+                                                                       no mechanical shutter required,
+Brightness       0–100 %, infinitely adjustable                        no warm-up time, no afterglow
+
+Lumen            > 70 % after 50,000 hours                             low photobleaching of preparations by flexible
+maintenance                                                            programmable light pulses (e.g. flash function)2
+
+Angle            approx. 5°                                            constant colour temperature
+of radiation                                                           regardless of brightness
+Pulse interval1  n*40 µs
+                 aluminium                                             constant brightness: no interference
+Material         black anodic coating                                  with the camera’s video signal
+
+Surface                                                                no infrared component: no IR cut filter required,
+                                                                       contrasty and sharp images
+Dimensions       outer diameter: 70 mm
+Weight           length (without adaption): 35 mm                      low heat production
+
+                 approx. 0.5 kg                                        long service life, no maintenance required
+
+Delivery         LED 100 incl. connection cable,                       low operating costs (power input of approx. 3 W)
+contents         Allen key, operating manual
+                                                                       RoHS compliant, halogen-free
+
+                                                                   Accessories
+
+                                                                   Control unit DSU-1
+                                                                   Order No.: 00-76-110-6841
+
+                                                                   AUX I/O option for TANGO controllers
+                                                                   Order No.: 00-76-801-0801 (Desktop/PCI-S)
+                                                                   Order No.: 00-76-801-0802 (Desktop/PCI-E)
+
+         1 TANGO controller with AUX I/O option or DSU-1           Specifications are subject to change without notice!
+           with additional ext. trigger signal generator required                                               Issue: April 2014
+
+         2 TANGO controller with AUX I/O option required
+                                                    Märzhäuser Wetzlar GmbH & Co. KG
+                                                    In der Murch 15 | 35579 Wetzlar | Germany
+                                                    Tel.: +49 6441 9116-0 | Fax: +49 6441 9116-40
+                                                    info@marzhauser.com | www.marzhauser.com
+
+Dimensions                          Dimensions
+31-59-110-68X0                      45-59-110-68X0 (figure may differ from product)
+
+Dimensions                          Dimensions
+48-59-110-68X0                      90-59-110-68X0
+
+Colour Temperature                  Order Information
+
+cool white          5.000–10.000 K  Leica (beginning with DM R series)
+
+warm white          2.600–3.700 K   cool white                                       31-59-110-6800
+                                    warm white                                       31-59-110-6810
+                                    blue                                             31-59-110-6820
+
+Wavelength                          Nikon (please indicate microscope type)
+blue
+                    465–485 nm      cool white                                       45-59-110-6800
+                                    warm white                                       45-59-110-6810
+                                    blue                                             45-59-110-6820
+
+                                    Olympus (BX1/BX2/IX series)                      48-59-110-6800
+                                                                                     48-59-110-6810
+                                    cool white                                       48-59-110-6820
+                                    warm white
+                                    blue
+
+                                    Zeiss (beginning with Axio series)               90-59-110-6800
+                                                                                     90-59-110-6810
+                                    cool white                                       90-59-110-6820
+                                    warm white
+                                    blue
+
+                                                Specifications are subject to change without notice!
+                                                                                             Issue: April 2014
+

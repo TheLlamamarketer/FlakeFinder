@@ -1,0 +1,43 @@
+{
+  "utc": "2026-11-17T14:09:53.138392+00:00",
+  "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "executable": "C:\\Users\\localadmin\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+  "platform": "Windows-10-10.0.17763-SP0",
+  "logical_cpus": 6,
+  "physical_cpus": 6,
+  "total_ram_bytes": 34123063296,
+  "packages": {
+    "numpy": "2.4.6",
+    "opencv-python": "5.0.0.93",
+    "tifffile": "2026.3.3",
+    "psutil": "7.2.2",
+    "pywin32": "312",
+    "pyserial": "3.5"
+  },
+  "source_and_default_dll_sha256": {
+    "calibration/__init__.py": "ffc61e07f7a8f69d0d1f6848de55c9af3e08d8f211b1eb23883939e88d91aad3",
+    "calibration/__main__.py": "795ecc820a11eeaff8f5246c87fd0b6a2a95d1728fbbc5ebfddcc65b81d37913",
+    "calibration/acquisition.py": "f639086145e58fbfc5e0b47ffbad9d822a1584b5f7fbb9af48f3abbc516d6b90",
+    "calibration/analysis.py": "0b0f885c155318284388310c93c64ed74de6c8c03bd2dbb45c51b0f5d10a82a4",
+    "calibration/camera.py": "78c02ec59a6910fc6e47c78cfc1ee53413258990a3b39c148e221fbc975c703f",
+    "calibration/cli.py": "2f366dc587fdf79257d3e6f4b119cca93250ec198b498272de400e9fce3865af",
+    "calibration/config.py": "8b4c10171861eb1592ca464e7c3d979f4b7a96f3732e01d9897179ff3da62bf8",
+    "calibration/crosses.py": "aa38201dc1d2175d27d999f880244267e5167217bd30e60015b617c332dd8c28",
+    "calibration/diagnostics.py": "51fc241ed0267606122633263662988acc81644c466c57e800d5fc42bc38f4a8",
+    "calibration/focus.py": "e7a52788af9dbaaf5badbb4ce9f15b3b85a22a6cb99986043e7aaa341474e6b4",
+    "calibration/geometry.py": "b45fe8cdbb3299500baabdb389285ad6789434dd097306df7cc004a07d2d55f1",
+    "calibration/images.py": "adcb2787f84e04aa905a9160ba04bf1e4ee1ce7fb39b5d26eba48f0d90065bd5",
+    "calibration/lab_commission.py": "701075da644c58a8e987808b390c4d57887d8fc29390c6d28211b78c8ef13496",
+    "calibration/lab_support.py": "d7491473da34bc89bcc87a0a16e637e6e3b879e7941a4b85c672783c51203697",
+    "calibration/live_cv_view.py": "f8b1aa641747017408543ae949b3383384d936bfe737e2e8729b3128c2bf8d4a",
+    "calibration/live_view.py": "7b8bc6c05447a6cefca4585383c1fcc31d5431cac132c49e83e7ca0adfa33e4a",
+    "calibration/manual_stack.py": "f88781a7f6e40cb70105c48f22d75e995f9f0efb5540f3f0dfb182d07db88860",
+    "calibration/metadata.py": "0024c57dc2650a7ec766299faf0d1a23677f2e97d9f0a966876a2d86c6c989e8",
+    "calibration/motion.py": "194283d3556e435a541bde2bc75a6f0f58260bc3e192611654fe4d5172939f59",
+    "calibration/report.py": "aedb3f18129474e97b44b295bda4b35de4f40a0d1eb2dbb54f467a8fa74132e8",
+    "calibration/retention.py": "fbd847a649a237affa550bcfdb9d4284ef1e7367782109dd16c7ce0868cb5314",
+    "calibration/z_diagnostics.py": "1235e390fdda215928636a916ceff4067147997524a68c6c67b6f6b19d32038f",
+    "probing.py": "889e7d4f37cf7b24dad27c93d3a897f1b0560b1ff8f066b3ea532d8b35a17784",
+    "DSCam.dll": "e80682749425d870cb696e638709f5bbbe8fe0ca2708420acdc0f35f93565e29"
+  }
+}

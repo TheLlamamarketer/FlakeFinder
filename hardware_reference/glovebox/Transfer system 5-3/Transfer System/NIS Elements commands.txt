@@ -1,0 +1,4 @@
+Stg_SetNosepiecePosition(0) ; 0-4 position
+
+CameraSet_ToggleAE(1, 0);
+CameraCmd_AutoExposure();

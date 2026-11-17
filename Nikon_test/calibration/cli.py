@@ -22,11 +22,26 @@ def parser():
     p = commands.add_parser("view",help="Live DS-Fi3 viewer with selectable focus ROI and explicit TIFF snapshots; no motion")
     p.add_argument("--backend",choices=("auto","tk","opencv"),default="auto",help="Auto tries Tk and falls back to OpenCV")
     p.add_argument("--output",type=Path,help="New snapshot/log directory; defaults to a new local folder")
+    p.add_argument("--output-root",type=Path,help="Root for automatically named runs")
+    p.add_argument("--stability-seconds",type=int,default=0,help="Measure startup on a stationary scene for 6..60 s after first frame")
+    p.add_argument("--xyz",action="store_true",help="Display Nikon Z and Tango XY readback")
+    p.add_argument("--xy-port",default="COM7")
+    p.add_argument("--xy-baud",type=int,default=9600)
+    p.add_argument("--allow-jog",action="store_true",help="Enable jog buttons after approval and clearance checks")
+    p.add_argument("--xy-bounds",type=float,nargs=4,metavar=("XMIN","XMAX","YMIN","YMAX"),help="Approved XY bounds in verified mm")
+    p.add_argument("--z-bounds",type=float,nargs=2,metavar=("ZMIN","ZMAX"),help="Approved Nikon Z bounds in um")
+    p.add_argument("--xy-step-mm",type=float,default=.01)
+    p.add_argument("--z-step-um",type=float,default=.25)
+    p.add_argument("--z-command-units-per-um",type=float,help="Verified Nikon movement command scaling")
     p.add_argument("--dll",type=Path)
     p.add_argument("--index",type=int)
     p.add_argument("--timeout",type=float,default=10)
     p.add_argument("--roi-size",type=int,default=256)
     p.add_argument("--metric",choices=("tenengrad","laplacian","brenner"),default="tenengrad")
+    p = commands.add_parser("cross-height", help="Compare focus heights from saved cross stacks offline")
+    p.add_argument("--site", action="append", nargs=2, required=True, metavar=("LABEL", "STACK"),
+                   help="Cross label and run folder or stack.json. Repeat for other crosses.")
+    p.add_argument("--output", type=Path, help="Optional new report directory")
     p = commands.add_parser("lab-check",help="Follow-up: diagnose Z/XY, intermittent camera errors, freshness and storage; bounded image retention")
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--only",choices=("all","z","xy","camera"),default="all")
@@ -224,6 +239,9 @@ def main(argv=None):
     args = parser().parse_args(argv)
     if args.command == "view":
         from .live_view import run
+        return run(args)
+    if args.command == "cross-height":
+        from .cross_height import run
         return run(args)
     if args.command == "prune-benchmarks":
         from .retention import prune_benchmarks

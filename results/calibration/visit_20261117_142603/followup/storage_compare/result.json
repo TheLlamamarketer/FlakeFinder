@@ -1,0 +1,76 @@
+{
+  "status": "complete",
+  "targets": {
+    "local_temp": {
+      "target": "C:\\Users\\LOCALA~1\\AppData\\Local\\Temp",
+      "writes": [
+        {
+          "fsync": false,
+          "seconds": 0.0,
+          "identical": true
+        },
+        {
+          "fsync": false,
+          "seconds": 0.01600000000325963,
+          "identical": true
+        },
+        {
+          "fsync": false,
+          "seconds": 0.015000000013969839,
+          "identical": true
+        },
+        {
+          "fsync": true,
+          "seconds": 0.030999999988125637,
+          "identical": true
+        },
+        {
+          "fsync": true,
+          "seconds": 0.046999999991385266,
+          "identical": true
+        },
+        {
+          "fsync": true,
+          "seconds": 0.031000000017229468,
+          "identical": true
+        }
+      ]
+    },
+    "comparison": {
+      "target": "\\\\grouphome.physik.fu-berlin.de\\ag-bolotin\\PO BOX\\Alexander\\flakefinder",
+      "writes": [
+        {
+          "fsync": false,
+          "seconds": 0.48399999999674037,
+          "identical": true
+        },
+        {
+          "fsync": false,
+          "seconds": 0.5,
+          "identical": true
+        },
+        {
+          "fsync": false,
+          "seconds": 0.4840000000258442,
+          "identical": true
+        },
+        {
+          "fsync": true,
+          "seconds": 0.625,
+          "identical": true
+        },
+        {
+          "fsync": true,
+          "seconds": 0.6720000000204891,
+          "identical": true
+        },
+        {
+          "fsync": true,
+          "seconds": 0.6870000000053551,
+          "identical": true
+        }
+      ]
+    }
+  },
+  "retained_test_TIFFs": 0
+}

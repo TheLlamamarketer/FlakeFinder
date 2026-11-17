@@ -1,17 +1,15 @@
 """Direct DS-Fi3 viewer: Tk UI, isolated acquisition, one shared latest frame.
 
-No camera settings or motion are changed. Original pixels are saved only on an
-explicit snapshot request. Shared memory is bounded to one RGB48-sized frame.
+The camera and optional stage controls run in separate processes. Original
+pixels are saved on request. Shared memory holds one RGB48-sized frame.
 """
 
 from collections import deque
 from datetime import datetime
 import json
 import multiprocessing as mp
-import os
 from pathlib import Path
 import queue
-import tempfile
 import threading
 import time
 
@@ -21,6 +19,18 @@ from .camera import Frame, NikonCamera
 from .focus import METRICS, score
 from .images import new_run_directory, validate_pixels, write_json, write_tiff
 from .lab_support import Evidence, error_detail
+from .local_output import local_run_path
+
+
+def camera_options(args):
+    return {"dll":args.dll, "index":args.index, "timeout":args.timeout,
+            "stability_seconds":getattr(args,"stability_seconds",0), "roi_size":args.roi_size}
+
+
+def open_stage(context,args,evidence):
+    from .viewer_stage import StageMonitor, options
+    config = options(args)
+    return StageMonitor(context,config,evidence) if config else None
 
 
 MAX_PIXELS_BYTES = 2880 * 2048 * 6
@@ -78,8 +88,15 @@ def acquire(slot,stop,options,directory):
     evidence = Evidence(directory)
     camera = None
     result = {"status":"failed"}
+    stability = None
+    if options.get("stability_seconds"):
+        from .camera_stability import StartupStability
+        stability = StartupStability(options["stability_seconds"],min(options["roi_size"],512))
+    stability_result = None
+    stability_export_attempted = False
     try:
         evidence.log("Opening physical DS-Fi3; close NIS and other camera consumers")
+        open_started = time.monotonic()
         with NikonCamera(options["dll"],options["index"],access_retries=3,
                          diagnostic_sink=evidence.log) as camera:
             start = last_progress = time.monotonic()
@@ -98,6 +115,12 @@ def acquire(slot,stop,options,directory):
                 previous = number
                 statistics = {"acquired":count,"skipped":skipped,"fps":count/max(now-start,1e-9),
                               "recovered_errors":camera.recovered_access_errors,"published_monotonic_s":now}
+                if stability and not stability_result and stability.add(now-open_started,frame):
+                    stability_export_attempted = True
+                    stability_result = stability.save(Path(directory),completed=True)
+                    evidence.log("CAMERA STARTUP MEASUREMENT",**stability_result)
+                if stability:
+                    statistics["startup_stability"] = stability_result or {"status":"measuring"}
                 slot.publish(frame,statistics)
                 if count == 1:
                     evidence.log("First live frame",metadata=frame.metadata)
@@ -111,7 +134,30 @@ def acquire(slot,stop,options,directory):
                   "snapshot":camera.snapshot() if camera is not None else None}
         evidence.log("LIVE ACQUISITION FAILED",**result)
     finally:
+        if stability and not stability_export_attempted:
+            try:
+                stability_result = stability.save(Path(directory),completed=False)
+            except OSError as exc:
+                result['stability_export_error'] = str(exc)
+        if stability_result:
+            result["startup_stability"] = stability_result
         write_json(Path(directory)/"result.json",result)
+
+
+def stability_text(statistics):
+    data = statistics.get("startup_stability")
+    if not data:
+        return ""
+    if data["status"] == "measuring":
+        return " | Measuring startup: keep scene fixed"
+    first = f"first frame {data['first_frame_s']:.2f}s"
+    stable = data["stable_from_s"]
+    return f" | {first}, stable from ~{stable:.1f}s" if stable is not None else f" | {first}, no plateau"
+
+
+def preview_ready(statistics):
+    return (time.monotonic()-statistics['published_monotonic_s'] < 2.
+            and statistics.get('startup_stability',{}).get('status') != 'measuring')
 
 
 def roi_bounds(shape,center,size):
@@ -133,8 +179,10 @@ def save_snapshot(path,frame,context):
     # Drawings, display resize, 16-bit preview conversion and ROI crop never
     # modify the original array passed here.
     metadata = {**frame.metadata,"viewer_snapshot":context}
+    start = time.perf_counter()
     write_tiff(path,frame.pixels,metadata)
-    return {"path":str(path),"bytes":Path(path).stat().st_size,"metadata":metadata}
+    return {"path":str(path),"bytes":Path(path).stat().st_size,
+            "write_s":time.perf_counter()-start,"metadata":metadata}
 
 
 class Viewer:
@@ -145,6 +193,8 @@ class Viewer:
         self.directory = directory
         self.evidence = Evidence(directory)
         self.context = mp.get_context("spawn")
+        self.stage = None
+        self.jog_buttons = []
         self.process = self.slot = self.stop = self.frame = None
         self.last_sequence = self.session = self.snapshot_number = self.saved_count = 0
         self.had_error = False
@@ -189,6 +239,18 @@ class Viewer:
         combo.bind("<<ComboboxSelected>>",lambda event:self.reset_focus())
         ttk.Button(controls,text="Reset graph",command=self.reset_focus).pack(side="right")
         ttk.Label(outer,textvariable=self.information).pack(anchor="w")
+        self.stage_text = tk.StringVar()
+        if getattr(args,"xyz",False) or getattr(args,"allow_jog",False):
+            ttk.Label(outer,textvariable=self.stage_text).pack(anchor="w")
+        if getattr(args,"allow_jog",False):
+            jog = ttk.Frame(outer)
+            jog.pack(anchor="w",pady=4)
+            for axis in 'xyz':
+                for sign in (-1,1):
+                    button = ttk.Button(jog,text=axis.upper()+('−' if sign<0 else '+'),state="disabled",
+                                        command=lambda a=axis,s=sign:self.stage.jog(a,s,self.camera_live()))
+                    button.pack(side="left",padx=3)
+                    self.jog_buttons.append((axis,button))
         ttk.Label(outer,textvariable=self.focus_text,font=("Segoe UI",11,"bold")).pack(anchor="w",pady=(6,0))
         self.graph = tk.Canvas(outer,height=90,bg="#17232e",highlightthickness=0)
         self.graph.pack(fill="x",pady=5)
@@ -201,7 +263,12 @@ class Viewer:
         root.protocol("WM_DELETE_WINDOW",self.close)
         root.report_callback_exception = self.callback_error
         self.reconnect()
+        self.stage = open_stage(self.context,args,self.evidence)
         root.after(40,self.tick)
+
+    def camera_live(self):
+        return (self.frame is not None and not (self.paused or self.closing or self.restarting)
+                and self.process.is_alive() and preview_ready(self.statistics))
 
     def reconnect(self):
         if self.process is not None and self.process.is_alive():
@@ -228,7 +295,7 @@ class Viewer:
         self.pause_button.config(text="Pause preview")
         self.status.set("Opening camera...")
         self.open_started = time.monotonic()
-        options = {"dll":self.args.dll,"index":self.args.index,"timeout":self.args.timeout}
+        options = camera_options(self.args)
         self.process = self.context.Process(target=acquire,args=(self.slot,self.stop,options,self.session_dir))
         self.process.start()
         self.evidence.log("Live camera process started",session=self.session,pid=self.process.pid)
@@ -322,6 +389,8 @@ class Viewer:
         context = {"paused":self.paused,"metric":self.metric.get(),
                    "roi_xyxy":roi_bounds(frame.pixels.shape,self.center,self.args.roi_size),
                    "saved_at":datetime.now().astimezone().isoformat()}
+        if self.stage:
+            context['stage_at_snapshot_request'] = self.stage.snapshot()
         self.save_button.config(state="disabled")
         self.message.set("Saving one full-resolution original TIFF...")
         def save():
@@ -348,7 +417,7 @@ class Viewer:
             self.evidence.log("SNAPSHOT RESULT",**saved)
             self.saved_count += int(saved["ok"])
             self.had_error |= not saved["ok"]
-            self.message.set("Saved "+saved["path"] if saved["ok"] else "Snapshot failed: "+saved["error"]["message"])
+            self.message.set(f"Saved in {saved['write_s']:.3f}s to {saved['path']}" if saved["ok"] else "Snapshot failed: "+saved["error"]["message"])
             self.save_button.config(state="normal" if self.frame is not None else "disabled")
         except queue.Empty:
             pass
@@ -358,7 +427,7 @@ class Viewer:
             age = max(0,now-s["published_monotonic_s"])
             displayed = (len(self.display_times)-1)/(self.display_times[-1]-self.display_times[0]) if len(self.display_times)>1 else 0
             state = "PAUSED" if self.paused else "STALE" if age>2 else "LIVE"
-            self.status.set(f"{state}  |  frame {m['frame_number']}  |  displayed frame age {age:.2f} s")
+            self.status.set(f"{state}  |  frame {m['frame_number']}  |  displayed frame age {age:.2f} s"+stability_text(s))
             self.information.set(f"{m['width']} x {m['height']}  {m['color_format']}  |  exposure {m['exposure_us']/1000:.2f} ms (mode {m['exposure_mode']})  |  gain code {m['gain']}  |  camera delivery {s['fps']:.1f} fps / display {displayed:.1f} fps  |  skipped {s['skipped']}  |  recovered errors {s['recovered_errors']}")
         last_publish = self.slot.heartbeat.value or self.open_started
         if alive and now-last_publish>self.args.timeout+3:
@@ -372,6 +441,12 @@ class Viewer:
             self.message.set("Camera stopped: "+str(result.get("error",{}).get("message",result["status"]))+". See camera log; Reconnect retries.")
         if not alive:
             self.status.set("CAMERA STOPPED — displayed frame is stale")
+        if self.stage and not self.closing:
+            live = self.camera_live()
+            self.stage_text.set(self.stage.tick(live))
+            for axis,button in self.jog_buttons:
+                enabled = live and self.stage.ready(axis) and not isinstance(self.stage.pending,tuple)
+                button.config(state="normal" if enabled else "disabled")
         if self.restarting and not self.closing:
             if alive and now-self.restart_started>2:
                 self.evidence.log("Forced termination for reconnect; SDK cleanup could not finish")
@@ -416,6 +491,8 @@ class Viewer:
     def shutdown(self):
         if self.stop is not None:
             self.stop.set()
+        if self.stage:
+            self.stage.close()
         if self.process is not None:
             self.process.join(2)
             if self.process.is_alive():
@@ -435,6 +512,13 @@ class Viewer:
 
 
 def run(args):
+    from .viewer_stage import options
+    options(args)
+    if getattr(args,"output",None) is not None and getattr(args,"output_root",None) is not None:
+        raise ValueError("Choose --output or --output-root")
+    seconds = getattr(args,"stability_seconds",0)
+    if seconds and not 6 <= seconds <= 60:
+        raise ValueError("Startup measurement must be 6..60 seconds")
     if not 0 < args.timeout <= 120 or not np.isfinite(args.timeout):
         raise ValueError("Viewer timeout must be in (0,120] seconds")
     if not 16 <= args.roi_size <= 2048:
@@ -457,7 +541,7 @@ def run(args):
     root.withdraw()
     viewer = None
     try:
-        output = args.output or Path(os.environ.get("LOCALAPPDATA",tempfile.gettempdir()))/"FlakeFinder"/datetime.now().strftime("viewer_%Y%m%d_%H%M%S")
+        output = args.output or local_run_path("viewer",getattr(args,"output_root",None))
         directory = new_run_directory(output).resolve()
         print(f"Live viewer output: {directory}\nClose NIS and other camera tests first. No images are saved automatically.",flush=True)
         viewer = Viewer(root,args,directory)

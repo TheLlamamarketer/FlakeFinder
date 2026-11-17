@@ -1,0 +1,215 @@
+{
+  "owner": {
+    "VersionOfSDK": {
+      "ok": true,
+      "value": "2.3.2.63"
+    },
+    "SystemName": {
+      "ok": true,
+      "value": ""
+    },
+    "IsLocked": {
+      "ok": true,
+      "value": 0
+    }
+  },
+  "devices": [
+    {
+      "Address": {
+        "ok": true,
+        "value": "LV100DA(Sim)"
+      },
+      "Connected": {
+        "ok": true,
+        "value": 0
+      },
+      "IsAvailable": {
+        "ok": true,
+        "value": 1
+      },
+      "IsSimulation": {
+        "ok": true,
+        "value": 1
+      },
+      "Index": {
+        "ok": true,
+        "value": 0
+      },
+      "DeviceIndex": {
+        "ok": true,
+        "value": -1
+      },
+      "LvDeviceType": {
+        "ok": true,
+        "value": 1
+      },
+      "LastResponse": {
+        "ok": true,
+        "value": "aNMR0:LV100DA(Sim)"
+      }
+    },
+    {
+      "Address": {
+        "ok": true,
+        "value": ""
+      },
+      "Connected": {
+        "ok": true,
+        "value": 0
+      },
+      "IsAvailable": {
+        "ok": true,
+        "value": 1
+      },
+      "IsSimulation": {
+        "ok": true,
+        "value": 0
+      },
+      "Index": {
+        "ok": true,
+        "value": 1
+      },
+      "DeviceIndex": {
+        "ok": true,
+        "value": 0
+      },
+      "LvDeviceType": {
+        "ok": true,
+        "value": 2
+      },
+      "LastResponse": {
+        "ok": true,
+        "value": "aNMR2:"
+      }
+    }
+  ],
+  "z": {
+    "IsMounted": {
+      "ok": true,
+      "value": 1
+    },
+    "_IsMounted": {
+      "ok": true,
+      "value": 1
+    },
+    "Position": {
+      "ok": true,
+      "value": 66.65
+    },
+    "_Position": {
+      "ok": true,
+      "value": 66.65
+    },
+    "Name": {
+      "ok": true,
+      "value": "Z Drive"
+    },
+    "Type": {
+      "ok": true,
+      "value": 8
+    },
+    "ZDriveType": {
+      "ok": true,
+      "value": 1
+    },
+    "Unit": {
+      "ok": true,
+      "value": "um"
+    },
+    "ValuePerUnit": {
+      "ok": true,
+      "value": 20
+    },
+    "LowerLimit": {
+      "ok": true,
+      "value": -20000
+    },
+    "UpperLimit": {
+      "ok": true,
+      "value": 380000
+    },
+    "SoftwareLowerLimit": {
+      "ok": true,
+      "value": 0
+    },
+    "SoftwareUpperLimit": {
+      "ok": true,
+      "value": 380000
+    },
+    "Tolerance": {
+      "ok": true,
+      "value": -1
+    },
+    "Speed": {
+      "ok": true,
+      "value": 1
+    }
+  },
+  "default_device": {
+    "Address": {
+      "ok": true,
+      "value": ""
+    },
+    "Connected": {
+      "ok": true,
+      "value": 0
+    },
+    "IsAvailable": {
+      "ok": true,
+      "value": 1
+    },
+    "IsSimulation": {
+      "ok": true,
+      "value": 0
+    },
+    "Index": {
+      "ok": true,
+      "value": 1
+    },
+    "DeviceIndex": {
+      "ok": true,
+      "value": 0
+    },
+    "LvDeviceType": {
+      "ok": true,
+      "value": 2
+    },
+    "LastResponse": {
+      "ok": true,
+      "value": "aNMR2:"
+    },
+    "after_connect_Connected": {
+      "ok": true,
+      "value": 1
+    },
+    "after_connect_IsAvailable": {
+      "ok": true,
+      "value": 1
+    },
+    "after_connect_LastResponse": {
+      "ok": true,
+      "value": "aVEN2:V3.20"
+    }
+  },
+  "connect": {
+    "ok": true,
+    "value": null
+  },
+  "z_backing_device": {
+    "Address": {
+      "ok": true,
+      "value": ""
+    },
+    "Connected": {
+      "ok": true,
+      "value": 1
+    },
+    "LastResponse": {
+      "ok": true,
+      "value": "aNMR2:"
+    }
+  },
+  "position_readable": true,
+  "position_source": "Position",
+  "interpretation": "Position readable. Verify it follows a manual height change before trusting units or freshness."
+}

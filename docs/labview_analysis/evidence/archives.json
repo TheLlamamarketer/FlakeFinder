@@ -1,0 +1,51 @@
+{
+  "Transfer system 5-3/Transfer System/LinLab 2 v. 1.0.18.0 CD-20180119T134831Z-001.zip": [
+    {
+      "path": "LinLab 2 v. 1.0.18.0 CD/Scientifica.ico",
+      "bytes": 56776,
+      "compressed_bytes": 46408
+    },
+    {
+      "path": "LinLab 2 v. 1.0.18.0 CD/LinLab 1/Linlab Manual.pdf",
+      "bytes": 1494277,
+      "compressed_bytes": 1386540
+    },
+    {
+      "path": "LinLab 2 v. 1.0.18.0 CD/Setup.exe",
+      "bytes": 6091256,
+      "compressed_bytes": 5818567
+    },
+    {
+      "path": "LinLab 2 v. 1.0.18.0 CD/LinLab 1/LinLab setup Ver 1_6_78.exe",
+      "bytes": 6104899,
+      "compressed_bytes": 5662868
+    },
+    {
+      "path": "LinLab 2 v. 1.0.18.0 CD/redist/dotNetFx40_Full_x86_x64.exe",
+      "bytes": 50449456,
+      "compressed_bytes": 50365428
+    }
+  ],
+  "Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Software/SwitchBoard.zip": [
+    {
+      "path": "SwitchBoard/Documentation/",
+      "bytes": 0,
+      "compressed_bytes": 0
+    },
+    {
+      "path": "SwitchBoard/Documentation/SwitchBoard_Bedienungsanleitung_DE_130626.pdf",
+      "bytes": 1089285,
+      "compressed_bytes": 919657
+    },
+    {
+      "path": "SwitchBoard/Documentation/SwitchBoard_Operating_Manual_EN_130626.pdf",
+      "bytes": 1076781,
+      "compressed_bytes": 909069
+    },
+    {
+      "path": "SwitchBoard/SwitchBoard_172_Setup.exe",
+      "bytes": 2013536,
+      "compressed_bytes": 2006355
+    }
+  ]
+}

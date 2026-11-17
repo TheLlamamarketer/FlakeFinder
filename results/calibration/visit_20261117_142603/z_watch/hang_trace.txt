@@ -1,0 +1,14 @@
+Timeout (0:00:30)!
+Thread 0x0000283c (most recent call first):
+  File "Z:\PO BOX\Alexander\flakefinder\Nikon_test\calibration\z_diagnostics.py", line 202 in watch
+  File "Z:\PO BOX\Alexander\flakefinder\Nikon_test\calibration\lab_commission.py", line 203 in worker
+  File "Z:\PO BOX\Alexander\flakefinder\Nikon_test\calibration\lab_commission.py", line 298 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+Timeout (0:00:30)!
+Thread 0x0000283c (most recent call first):
+  File "Z:\PO BOX\Alexander\flakefinder\Nikon_test\calibration\z_diagnostics.py", line 202 in watch
+  File "Z:\PO BOX\Alexander\flakefinder\Nikon_test\calibration\lab_commission.py", line 203 in worker
+  File "Z:\PO BOX\Alexander\flakefinder\Nikon_test\calibration\lab_commission.py", line 298 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main

@@ -1,0 +1,11 @@
+Timeout (0:00:30)!
+Thread 0x00003dd4 (most recent call first):
+  File "\\grouphome.physik.fu-berlin.de\ag-bolotin\PO BOX\Alexander\flakefinder\Nikon_test\calibration\images.py"Windows fatal exception: access violation
+
+Thread 0x00003dd4 (most recent call first):
+  File "\\grouphome.physik.fu-berlin.de\ag-bolotin\PO BOX\Alexander\flakefinder\Nikon_test\calibration\camera.py", line 206 in next_frame
+  File "\\grouphome.physik.fu-berlin.de\ag-bolotin\PO BOX\Alexander\flakefinder\Nikon_test\calibration\lab_commission.py", line 83 in camera_soak
+  File "\\grouphome.physik.fu-berlin.de\ag-bolotin\PO BOX\Alexander\flakefinder\Nikon_test\calibration\lab_commission.py", line 206 in worker
+  File "\\grouphome.physik.fu-berlin.de\ag-bolotin\PO BOX\Alexander\flakefinder\Nikon_test\calibration\lab_commission.py", line 298 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main

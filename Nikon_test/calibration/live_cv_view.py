@@ -1,12 +1,8 @@
 """OpenCV fallback UI sharing the same isolated camera and bounded frame slot."""
 
 from collections import deque
-from datetime import datetime
 import json
 import multiprocessing as mp
-import os
-from pathlib import Path
-import tempfile
 import time
 
 import cv2
@@ -15,7 +11,9 @@ import numpy as np
 from .focus import METRICS,score
 from .images import new_run_directory,write_json
 from .lab_support import Evidence
-from .live_view import LatestFrame,acquire,preview_pixels,roi_bounds,save_snapshot
+from .live_view import (LatestFrame, acquire, camera_options, open_stage, preview_pixels, preview_ready,
+                        roi_bounds, save_snapshot, stability_text)
+from .local_output import local_run_path
 
 
 def run(args):
@@ -23,6 +21,9 @@ def run(args):
     # Prove a GUI can be created before opening hardware.
     cv2.namedWindow(title,cv2.WINDOW_AUTOSIZE)
     process = stop = None
+    stage = None
+    jog_buttons = []
+    pressed = released = None
     evidence = None
     frame = None
     count = 0
@@ -34,21 +35,31 @@ def run(args):
     mapping = None
     context = mp.get_context("spawn")
     try:
-        output = args.output or Path(os.environ.get("LOCALAPPDATA",tempfile.gettempdir()))/"FlakeFinder"/datetime.now().strftime("viewer_%Y%m%d_%H%M%S")
+        output = args.output or local_run_path("viewer",getattr(args,"output_root",None))
         directory = new_run_directory(output).resolve()
         evidence = Evidence(directory)
         evidence.log("OpenCV live viewer",output=str(directory),automatic_image_saving=False)
         slot = LatestFrame(context)
         stop = context.Event()
         session_dir = directory/"camera_01"
-        process = context.Process(target=acquire,args=(slot,stop,
-                    {"dll":args.dll,"index":args.index,"timeout":args.timeout},session_dir))
+        process = context.Process(target=acquire,args=(slot,stop,camera_options(args),session_dir))
         process.start()
+        stage = open_stage(context,args,evidence)
+        if getattr(args,"allow_jog",False):
+            jog_buttons = [(axis,sign,12+i*68) for i,(axis,sign) in
+                           enumerate((a,s) for a in 'xyz' for s in (-1,1))]
         started = time.monotonic()
         message = "Click image: move focus ROI. S: save original TIFF. No automatic image saving."
         ended = False
         def mouse(event,x,y,flags,unused):
-            nonlocal center
+            nonlocal center,pressed,released
+            hit = next(((axis,sign) for axis,sign,left in jog_buttons
+                        if 842<=y<=873 and left<=x<=left+57),None)
+            if event==cv2.EVENT_LBUTTONDOWN:
+                pressed = hit
+            elif event==cv2.EVENT_LBUTTONUP:
+                released = hit if pressed == hit else None
+                pressed = None
             if event==cv2.EVENT_LBUTTONDOWN and mapping is not None:
                 dx,dy,width,height,vx,vy,sx,sy = mapping
                 if dx<=x<dx+width and dy<=y<dy+height:
@@ -62,7 +73,7 @@ def run(args):
                 sequence,frame,statistics = update
                 x0,y0,x1,y1 = roi_bounds(frame.pixels.shape,center,args.roi_size)
                 history.append(score(frame.pixels[y0:y1,x0:x1],metric))
-            panel = np.full((840,1280,3),(30,23,16),np.uint8)
+            panel = np.full((881 if jog_buttons else 840,1280,3),(30,23,16),np.uint8)
             def text(line,x,y,color=(230,230,230)):
                 # Metadata/path strings may contain Unicode; keep full text in logs.
                 cv2.putText(panel,line,(x,y),cv2.FONT_HERSHEY_SIMPLEX,0.5,color,1,cv2.LINE_AA)
@@ -93,7 +104,7 @@ def run(args):
                 m,s = frame.metadata,statistics
                 age = max(0,now-s["published_monotonic_s"])
                 state = "CAMERA STOPPED" if not process.is_alive() else "PAUSED" if paused else "STALE" if age>2 else "LIVE"
-                text(f"{state} | Frame {m['frame_number']} | Age {age:.2f}s | Camera delivery {s['fps']:.1f} fps | Skipped {s['skipped']} | Recovered errors {s['recovered_errors']}",12,22)
+                text(f"{state} | Frame {m['frame_number']} | Age {age:.2f}s | Camera delivery {s['fps']:.1f} fps | Skipped {s['skipped']} | Recovered errors {s['recovered_errors']}"+stability_text(s),12,22)
                 text(f"{m['width']}x{m['height']} {m['color_format']} | Exposure {m['exposure_us']/1000:.2f}ms | Gain code {m['gain']} | {metric}: {history[-1] if history else 0:.2f}",12,45)
             else:
                 text("Opening physical DS-Fi3. Close NIS and other camera consumers.",12,30)
@@ -107,6 +118,17 @@ def run(args):
             text("Space: pause/resume | S: save TIFF | M: change metric | Z: native pixels | C: clear graph | Q/Esc: close",12,806)
             text("Output: "+str(directory),12,829)
             alive = process.is_alive()
+            if stage:
+                live = bool(alive and not paused and frame is not None and preview_ready(statistics))
+                if released:
+                    stage.jog(*released,live)
+                    released = None
+                text(stage.tick(live),12,724)
+                for axis,sign,left in jog_buttons:
+                    enabled = live and stage.ready(axis) and not isinstance(stage.pending,tuple)
+                    color = (180,220,80) if enabled else (100,100,100)
+                    cv2.rectangle(panel,(left,842),(left+57,873),color,1)
+                    text(axis.upper()+('+' if sign>0 else '-'),left+17,864,color)
             if not alive and not ended:
                 ended = True
                 path = session_dir/"result.json"
@@ -137,10 +159,12 @@ def run(args):
             elif key==ord("s") and frame is not None:
                 count+=1
                 try:
-                    saved = save_snapshot(directory/f"snapshot_{count:04d}.tif",frame,
-                              {"paused":paused,"metric":metric,"roi_xyxy":roi_bounds(frame.pixels.shape,center,args.roi_size)})
+                    metadata = {"paused":paused,"metric":metric,"roi_xyxy":roi_bounds(frame.pixels.shape,center,args.roi_size)}
+                    if stage:
+                        metadata['stage_at_snapshot_request'] = stage.snapshot()
+                    saved = save_snapshot(directory/f"snapshot_{count:04d}.tif",frame,metadata)
                     evidence.log("SNAPSHOT SAVED",**saved)
-                    message="Saved "+saved["path"]
+                    message=f"Saved in {saved['write_s']:.3f}s to {saved['path']}"
                 except Exception as exc:
                     from .lab_support import error_detail
                     evidence.log("SNAPSHOT FAILED",error=error_detail(exc))
@@ -155,6 +179,8 @@ def run(args):
     finally:
         if stop is not None:
             stop.set()
+        if stage:
+            stage.close()
         if process is not None:
             process.join(2)
             if process.is_alive():

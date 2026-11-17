@@ -1,0 +1,4 @@
+43.270	25.603	76.000	50.800	385.00	61.556	0
+CentreX CentreY FullX   FullY    FullR    R0     Z0
+
+Berlin

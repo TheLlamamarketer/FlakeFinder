@@ -1,0 +1,23 @@
+Starting the system
+
+- Power up all controllers and the light source (if not running) 
+- Open labview scripts "Transfer system" and "Temperature control"
+- Run both scripts by pressing white arrow symbol in the top left corner
+- In the "Transfer system" window find yellow "Microscope VI" indicator. Turn it on (should turn bright yellow) if its not running.    
+
+
+Finishing work
+
+Software:
+- In the main program press yellow "Microscope VI" indicator. 
+- This will bring up another window named "Nikon Main v5". Find and press "EXIT" button to shut down this VI. 
+- Go back to main trasfer system window and press "EXIT" in the bottom left corner.
+- Go to temperature control program. If the heating is enabled, switch it off by pressing "OFF" button. 
+- Press "EXIT" in the bottom left corner.
+
+Hardware: 
+- Make sure that heated stage power supply indicates "00.00" volts (current keeps showing 1.6A limit)
+- Make sure ALL switches on the vacuum box are off (UP)
+- If nobody will use the system for over one hour switch off light source
+- Check the loadlock is evacuated
+

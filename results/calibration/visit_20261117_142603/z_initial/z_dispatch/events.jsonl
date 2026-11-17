@@ -1,0 +1,99 @@
+{"utc": "2026-11-17T13:27:09.806700+00:00", "elapsed_s": 0.25, "action": "POSSIBLE CAMERA/CONTROLLER PROCESSES", "processes": [{"name": "nisvcloc.exe", "pid": 5788}, {"name": "nisds.exe", "pid": 6000}, {"name": "NisSrv.exe", "pid": 10292}], "note": "Names are clues only; no process is closed by this suite."}
+{"utc": "2026-11-17T13:27:09.912367+00:00", "elapsed_s": 0.0159999999741558, "action": "Z backend", "backend": "dispatch", "generated_file": "\\\\grouphome.physik.fu-berlin.de\\ag-bolotin\\PO BOX\\Alexander\\flakefinder\\2d-finder\\shared\\hardware\\NikonLV.py", "connect": false}
+{"utc": "2026-11-17T13:27:09.930356+00:00", "elapsed_s": 0.030999999988125637, "action": "COM registry 64bit START"}
+{"utc": "2026-11-17T13:27:09.948304+00:00", "elapsed_s": 0.046999999991385266, "action": "COM registry 64bit OK", "value": {"CLSID": "{FF503DBE-D320-4074-9816-F97F9F1C6215}", "InprocServer32": "C:\\Program Files\\Nikon\\Shared\\Bin\\NikonLv.dll"}}
+{"utc": "2026-11-17T13:27:09.976181+00:00", "elapsed_s": 0.0779999999795109, "action": "COM registry 32bit START"}
+{"utc": "2026-11-17T13:27:09.995366+00:00", "elapsed_s": 0.09399999998277053, "action": "COM registry 32bit OK", "value": {"CLSID": "{FF503DBE-D320-4074-9816-F97F9F1C6215}"}}
+{"utc": "2026-11-17T13:27:10.419227+00:00", "elapsed_s": 0.5159999999741558, "action": "NikonLv.VersionOfSDK START"}
+{"utc": "2026-11-17T13:27:10.477082+00:00", "elapsed_s": 0.5779999999795109, "action": "NikonLv.VersionOfSDK OK", "value": "2.3.2.63"}
+{"utc": "2026-11-17T13:27:10.513307+00:00", "elapsed_s": 0.6099999999860302, "action": "NikonLv.SystemName START"}
+{"utc": "2026-11-17T13:27:10.623188+00:00", "elapsed_s": 0.7189999999827705, "action": "NikonLv.SystemName OK", "value": ""}
+{"utc": "2026-11-17T13:27:10.647296+00:00", "elapsed_s": 0.75, "action": "NikonLv.IsLocked START"}
+{"utc": "2026-11-17T13:27:10.671839+00:00", "elapsed_s": 0.7659999999741558, "action": "NikonLv.IsLocked OK", "value": 0}
+{"utc": "2026-11-17T13:27:10.696350+00:00", "elapsed_s": 0.7969999999913853, "action": "Devices.Count", "value": 2}
+{"utc": "2026-11-17T13:27:10.725352+00:00", "elapsed_s": 0.8279999999795109, "action": "Devices[0].Address START"}
+{"utc": "2026-11-17T13:27:10.771983+00:00", "elapsed_s": 0.875, "action": "Devices[0].Address OK", "value": "LV100DA(Sim)"}
+{"utc": "2026-11-17T13:27:10.797276+00:00", "elapsed_s": 0.8909999999741558, "action": "Devices[0].Connected START"}
+{"utc": "2026-11-17T13:27:10.822062+00:00", "elapsed_s": 0.9219999999913853, "action": "Devices[0].Connected OK", "value": 0}
+{"utc": "2026-11-17T13:27:10.877992+00:00", "elapsed_s": 0.9849999999860302, "action": "Devices[0].IsAvailable START"}
+{"utc": "2026-11-17T13:27:10.909502+00:00", "elapsed_s": 1.0159999999741558, "action": "Devices[0].IsAvailable OK", "value": 1}
+{"utc": "2026-11-17T13:27:10.940010+00:00", "elapsed_s": 1.0469999999913853, "action": "Devices[0].IsSimulation START"}
+{"utc": "2026-11-17T13:27:10.985649+00:00", "elapsed_s": 1.077999999979511, "action": "Devices[0].IsSimulation OK", "value": 1}
+{"utc": "2026-11-17T13:27:11.045998+00:00", "elapsed_s": 1.1409999999741558, "action": "Devices[0].Index START"}
+{"utc": "2026-11-17T13:27:11.069177+00:00", "elapsed_s": 1.1719999999913853, "action": "Devices[0].Index OK", "value": 0}
+{"utc": "2026-11-17T13:27:11.092339+00:00", "elapsed_s": 1.187999999994645, "action": "Devices[0].DeviceIndex START"}
+{"utc": "2026-11-17T13:27:11.113326+00:00", "elapsed_s": 1.2189999999827705, "action": "Devices[0].DeviceIndex OK", "value": -1}
+{"utc": "2026-11-17T13:27:11.138267+00:00", "elapsed_s": 1.2349999999860302, "action": "Devices[0].LvDeviceType START"}
+{"utc": "2026-11-17T13:27:11.163198+00:00", "elapsed_s": 1.2659999999741558, "action": "Devices[0].LvDeviceType OK", "value": 1}
+{"utc": "2026-11-17T13:27:11.188132+00:00", "elapsed_s": 1.2809999999881256, "action": "Devices[0].LastResponse START"}
+{"utc": "2026-11-17T13:27:11.213229+00:00", "elapsed_s": 1.312999999994645, "action": "Devices[0].LastResponse OK", "value": "aNMR0:LV100DA(Sim)"}
+{"utc": "2026-11-17T13:27:11.236209+00:00", "elapsed_s": 1.327999999979511, "action": "Devices[1].Address START"}
+{"utc": "2026-11-17T13:27:11.354189+00:00", "elapsed_s": 1.452999999979511, "action": "Devices[1].Address OK", "value": ""}
+{"utc": "2026-11-17T13:27:11.381117+00:00", "elapsed_s": 1.4849999999860302, "action": "Devices[1].Connected START"}
+{"utc": "2026-11-17T13:27:11.407221+00:00", "elapsed_s": 1.5, "action": "Devices[1].Connected OK", "value": 0}
+{"utc": "2026-11-17T13:27:11.431154+00:00", "elapsed_s": 1.5309999999881256, "action": "Devices[1].IsAvailable START"}
+{"utc": "2026-11-17T13:27:11.465276+00:00", "elapsed_s": 1.562999999994645, "action": "Devices[1].IsAvailable OK", "value": 1}
+{"utc": "2026-11-17T13:27:11.497132+00:00", "elapsed_s": 1.5939999999827705, "action": "Devices[1].IsSimulation START"}
+{"utc": "2026-11-17T13:27:11.549204+00:00", "elapsed_s": 1.6409999999741558, "action": "Devices[1].IsSimulation OK", "value": 0}
+{"utc": "2026-11-17T13:27:11.593329+00:00", "elapsed_s": 1.687999999994645, "action": "Devices[1].Index START"}
+{"utc": "2026-11-17T13:27:11.617305+00:00", "elapsed_s": 1.7189999999827705, "action": "Devices[1].Index OK", "value": 1}
+{"utc": "2026-11-17T13:27:11.646207+00:00", "elapsed_s": 1.75, "action": "Devices[1].DeviceIndex START"}
+{"utc": "2026-11-17T13:27:11.685264+00:00", "elapsed_s": 1.7809999999881256, "action": "Devices[1].DeviceIndex OK", "value": 0}
+{"utc": "2026-11-17T13:27:11.735185+00:00", "elapsed_s": 1.827999999979511, "action": "Devices[1].LvDeviceType START"}
+{"utc": "2026-11-17T13:27:11.781135+00:00", "elapsed_s": 1.875, "action": "Devices[1].LvDeviceType OK", "value": 2}
+{"utc": "2026-11-17T13:27:11.806111+00:00", "elapsed_s": 1.9059999999881256, "action": "Devices[1].LastResponse START"}
+{"utc": "2026-11-17T13:27:11.858201+00:00", "elapsed_s": 1.952999999979511, "action": "Devices[1].LastResponse OK", "value": "aNMR2:"}
+{"utc": "2026-11-17T13:27:11.882318+00:00", "elapsed_s": 1.9849999999860302, "action": "Device.Address START"}
+{"utc": "2026-11-17T13:27:11.999895+00:00", "elapsed_s": 2.0939999999827705, "action": "Device.Address OK", "value": ""}
+{"utc": "2026-11-17T13:27:12.024245+00:00", "elapsed_s": 2.125, "action": "Device.Connected START"}
+{"utc": "2026-11-17T13:27:12.049898+00:00", "elapsed_s": 2.1559999999881256, "action": "Device.Connected OK", "value": 0}
+{"utc": "2026-11-17T13:27:12.076998+00:00", "elapsed_s": 2.1719999999913853, "action": "Device.IsAvailable START"}
+{"utc": "2026-11-17T13:27:12.137318+00:00", "elapsed_s": 2.23499999998603, "action": "Device.IsAvailable OK", "value": 1}
+{"utc": "2026-11-17T13:27:12.179269+00:00", "elapsed_s": 2.2809999999881256, "action": "Device.IsSimulation START"}
+{"utc": "2026-11-17T13:27:12.232078+00:00", "elapsed_s": 2.327999999979511, "action": "Device.IsSimulation OK", "value": 0}
+{"utc": "2026-11-17T13:27:12.289341+00:00", "elapsed_s": 2.390999999974156, "action": "Device.Index START"}
+{"utc": "2026-11-17T13:27:12.312303+00:00", "elapsed_s": 2.4059999999881256, "action": "Device.Index OK", "value": 1}
+{"utc": "2026-11-17T13:27:12.338821+00:00", "elapsed_s": 2.437999999994645, "action": "Device.DeviceIndex START"}
+{"utc": "2026-11-17T13:27:12.363724+00:00", "elapsed_s": 2.4689999999827705, "action": "Device.DeviceIndex OK", "value": 0}
+{"utc": "2026-11-17T13:27:12.405630+00:00", "elapsed_s": 2.5, "action": "Device.LvDeviceType START"}
+{"utc": "2026-11-17T13:27:12.446575+00:00", "elapsed_s": 2.5469999999913853, "action": "Device.LvDeviceType OK", "value": 2}
+{"utc": "2026-11-17T13:27:12.483581+00:00", "elapsed_s": 2.577999999979511, "action": "Device.LastResponse START"}
+{"utc": "2026-11-17T13:27:12.509659+00:00", "elapsed_s": 2.60999999998603, "action": "Device.LastResponse OK", "value": "aNMR2:"}
+{"utc": "2026-11-17T13:27:12.821340+00:00", "elapsed_s": 2.9219999999913853, "action": "ZDrive.IsMounted START"}
+{"utc": "2026-11-17T13:27:12.874234+00:00", "elapsed_s": 2.9689999999827705, "action": "ZDrive.IsMounted OK", "value": 1}
+{"utc": "2026-11-17T13:27:12.894369+00:00", "elapsed_s": 3.0, "action": "ZDrive._IsMounted START"}
+{"utc": "2026-11-17T13:27:13.006274+00:00", "elapsed_s": 3.10999999998603, "action": "ZDrive._IsMounted OK", "value": 1}
+{"utc": "2026-11-17T13:27:13.024323+00:00", "elapsed_s": 3.125, "action": "ZDrive.Position START"}
+{"utc": "2026-11-17T13:27:13.141252+00:00", "elapsed_s": 3.23499999998603, "action": "ZDrive.Position OK", "value": 1549.1}
+{"utc": "2026-11-17T13:27:13.159276+00:00", "elapsed_s": 3.265999999974156, "action": "ZDrive._Position START"}
+{"utc": "2026-11-17T13:27:13.271326+00:00", "elapsed_s": 3.375, "action": "ZDrive._Position OK", "value": 1549.1}
+{"utc": "2026-11-17T13:27:13.292273+00:00", "elapsed_s": 3.390999999974156, "action": "ZDrive.Name START"}
+{"utc": "2026-11-17T13:27:13.316353+00:00", "elapsed_s": 3.4219999999913853, "action": "ZDrive.Name OK", "value": "Z Drive"}
+{"utc": "2026-11-17T13:27:13.351198+00:00", "elapsed_s": 3.452999999979511, "action": "ZDrive.Type START"}
+{"utc": "2026-11-17T13:27:13.374219+00:00", "elapsed_s": 3.4689999999827705, "action": "ZDrive.Type OK", "value": 8}
+{"utc": "2026-11-17T13:27:13.405184+00:00", "elapsed_s": 3.5, "action": "ZDrive.ZDriveType START"}
+{"utc": "2026-11-17T13:27:13.426132+00:00", "elapsed_s": 3.5309999999881256, "action": "ZDrive.ZDriveType OK", "value": 1}
+{"utc": "2026-11-17T13:27:13.454057+00:00", "elapsed_s": 3.5469999999913853, "action": "ZDrive.Unit START"}
+{"utc": "2026-11-17T13:27:13.472010+00:00", "elapsed_s": 3.577999999979511, "action": "ZDrive.Unit OK", "value": "um"}
+{"utc": "2026-11-17T13:27:13.490962+00:00", "elapsed_s": 3.5939999999827705, "action": "ZDrive.ValuePerUnit START"}
+{"utc": "2026-11-17T13:27:13.506955+00:00", "elapsed_s": 3.60999999998603, "action": "ZDrive.ValuePerUnit OK", "value": 20}
+{"utc": "2026-11-17T13:27:13.525143+00:00", "elapsed_s": 3.625, "action": "ZDrive.LowerLimit START"}
+{"utc": "2026-11-17T13:27:13.550277+00:00", "elapsed_s": 3.6559999999881256, "action": "ZDrive.LowerLimit OK", "value": -20000}
+{"utc": "2026-11-17T13:27:13.566260+00:00", "elapsed_s": 3.6719999999913853, "action": "ZDrive.UpperLimit START"}
+{"utc": "2026-11-17T13:27:13.582540+00:00", "elapsed_s": 3.687999999994645, "action": "ZDrive.UpperLimit OK", "value": 380000}
+{"utc": "2026-11-17T13:27:13.601536+00:00", "elapsed_s": 3.702999999979511, "action": "ZDrive.SoftwareLowerLimit START"}
+{"utc": "2026-11-17T13:27:13.703067+00:00", "elapsed_s": 3.7969999999913853, "action": "ZDrive.SoftwareLowerLimit OK", "value": 0}
+{"utc": "2026-11-17T13:27:13.720042+00:00", "elapsed_s": 3.812999999994645, "action": "ZDrive.SoftwareUpperLimit START"}
+{"utc": "2026-11-17T13:27:13.819922+00:00", "elapsed_s": 3.9219999999913853, "action": "ZDrive.SoftwareUpperLimit OK", "value": 380000}
+{"utc": "2026-11-17T13:27:13.836900+00:00", "elapsed_s": 3.937999999994645, "action": "ZDrive.Tolerance START"}
+{"utc": "2026-11-17T13:27:13.855517+00:00", "elapsed_s": 3.952999999979511, "action": "ZDrive.Tolerance OK", "value": -1}
+{"utc": "2026-11-17T13:27:13.880226+00:00", "elapsed_s": 3.98499999998603, "action": "ZDrive.Speed START"}
+{"utc": "2026-11-17T13:27:13.897205+00:00", "elapsed_s": 4.0, "action": "ZDrive.Speed OK", "value": 1}
+{"utc": "2026-11-17T13:27:13.929165+00:00", "elapsed_s": 4.030999999988126, "action": "ZDrive._Device.Address START"}
+{"utc": "2026-11-17T13:27:14.041843+00:00", "elapsed_s": 4.140999999974156, "action": "ZDrive._Device.Address OK", "value": ""}
+{"utc": "2026-11-17T13:27:14.059863+00:00", "elapsed_s": 4.155999999988126, "action": "ZDrive._Device.Connected START"}
+{"utc": "2026-11-17T13:27:14.076072+00:00", "elapsed_s": 4.171999999991385, "action": "ZDrive._Device.Connected OK", "value": 0}
+{"utc": "2026-11-17T13:27:14.093562+00:00", "elapsed_s": 4.187999999994645, "action": "ZDrive._Device.LastResponse START"}
+{"utc": "2026-11-17T13:27:14.114055+00:00", "elapsed_s": 4.2189999999827705, "action": "ZDrive._Device.LastResponse OK", "value": "aNMR2:"}
+{"utc": "2026-11-17T13:27:14.130743+00:00", "elapsed_s": 4.23499999998603, "action": "Z DIAGNOSIS", "position_readable": true, "mounted": 1, "interpretation": "Position readable. Verify it follows a manual height change before trusting units or freshness."}
+{"utc": "2026-11-17T13:27:14.225942+00:00", "elapsed_s": 4.671999999991385, "action": "PHASE RESULT", "status": "complete", "report": "z_report.json"}

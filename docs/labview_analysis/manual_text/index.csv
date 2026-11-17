@@ -1,0 +1,24 @@
+source_pdf,text_file,physical_pages
+hardware_reference/glovebox/Transfer system 5-3/System manuals/ERGODRIVE operating manual.pdf,01_ERGODRIVE operating manual.txt,25
+"hardware_reference/glovebox/Transfer system 5-3/System manuals/Hotplate power supply manual, EL302P-USB.pdf","02_Hotplate power supply manual, EL302P-USB.txt",40
+"hardware_reference/glovebox/Transfer system 5-3/System manuals/Light source manual, Intensilight-C-HGFI.pdf","03_Light source manual, Intensilight-C-HGFI.txt",33
+"hardware_reference/glovebox/Transfer system 5-3/System manuals/Microscope controller manual, LV-ECON-E.pdf","04_Microscope controller manual, LV-ECON-E.txt",59
+hardware_reference/glovebox/Transfer system 5-3/System manuals/PatchStar User Manual 6.0.pdf,05_PatchStar User Manual 6.0.txt,34
+"hardware_reference/glovebox/Transfer system 5-3/System manuals/XY stage controller manual, TANGO Desktop.pdf","06_XY stage controller manual, TANGO Desktop.txt",17
+"hardware_reference/glovebox/Transfer system 5-3/System manuals/XY stage datasheet, SCANplus 75x50.pdf","07_XY stage datasheet, SCANplus 75x50.txt",1
+hardware_reference/glovebox/Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PSU Drivers and Software/EL302P-USB _ EX355P-USB Power Supplies - Iss 3/EL302P-USB Instruction Manual Iss 3.pdf,08_EL302P-USB Instruction Manual Iss 3.txt,42
+hardware_reference/glovebox/Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PSU Drivers and Software/EL302P-USB _ EX355P-USB Power Supplies - Iss 3/EX355P-USB Instruction Manual Iss 3.pdf,09_EX355P-USB Instruction Manual Iss 3.txt,46
+hardware_reference/glovebox/Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PSU Drivers and Software/EL302P-USB _ EX355P-USB Power Supplies - Iss 3/PSU Sequencer/read_me.pdf,10_read_me.txt,3
+hardware_reference/glovebox/Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PSU Drivers and Software/EL302P-USB _ EX355P-USB Power Supplies - Iss 3/USB Driver/USB readme.pdf,11_USB readme.txt,1
+hardware_reference/glovebox/Transfer system 5-3/Transfer System/LinLab 2 v. 1.0.18.0 CD/LinLab 1/Linlab Manual.pdf,12_Linlab Manual.txt,43
+hardware_reference/glovebox/Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Accessories/ERGODRIVE/ERGODRIVE_Operating_Manual_DE-EN_130227.pdf,13_ERGODRIVE_Operating_Manual_DE-EN_130227.txt,25
+hardware_reference/glovebox/Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Accessories/LED 100/LED_100_Data_Sheet_EN_140409.pdf,14_LED_100_Data_Sheet_EN_140409.txt,2
+hardware_reference/glovebox/Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Accessories/LED 100/LED_100_Datenblatt_DE_140409.pdf,15_LED_100_Datenblatt_DE_140409.txt,2
+hardware_reference/glovebox/Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Accessories/LED 100/LED_100_Operating_Manual_EN_101001.pdf,16_LED_100_Operating_Manual_EN_101001.txt,9
+hardware_reference/glovebox/Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Instruction Sets/Emulated Instruction sets/Ludl _ ASI/TANGO_Instruction_Set_ASI_LEP_EN_090907.pdf,17_TANGO_Instruction_Set_ASI_LEP_EN_090907.txt,13
+hardware_reference/glovebox/Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Instruction Sets/Emulated Instruction sets/Venus 1 _ 2/TANGO_Instruction_Set_Venus_EN_131022.pdf,18_TANGO_Instruction_Set_Venus_EN_131022.txt,60
+hardware_reference/glovebox/Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Instruction Sets/TANGO native/TANGO_Instruction_Set_141020.pdf,19_TANGO_Instruction_Set_141020.txt,156
+hardware_reference/glovebox/Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/TANGO Desktop/Documentation/TANGO_Desktop_Betriebsanleitung_DE_130409.pdf,20_TANGO_Desktop_Betriebsanleitung_DE_130409.txt,17
+hardware_reference/glovebox/Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/TANGO Desktop/Documentation/TANGO_Desktop_Operating_Manual_EN_130409.pdf,21_TANGO_Desktop_Operating_Manual_EN_130409.txt,17
+hardware_reference/glovebox/Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Software/SwitchBoard/Documentation/SwitchBoard_Bedienungsanleitung_DE_130626.pdf,22_SwitchBoard_Bedienungsanleitung_DE_130626.txt,41
+hardware_reference/glovebox/Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Software/SwitchBoard/Documentation/SwitchBoard_Operating_Manual_EN_130626.pdf,23_SwitchBoard_Operating_Manual_EN_130626.txt,40

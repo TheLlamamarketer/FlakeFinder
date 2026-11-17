@@ -1,0 +1,154 @@
+"""Offline behavior tests only; no native libraries or COM objects are opened."""
+from contextlib import redirect_stdout
+import io
+import json
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+import cv2
+import numpy as np
+
+from Nikon_test.calibration.camera import Frame
+from Nikon_test.calibration.cli import main
+from Nikon_test.calibration.cross_height import compare
+from Nikon_test.calibration.focus_experiment import RelativeZ, collect, log_energy, report, save_png, validate
+
+
+def options(**changes):
+    data = dict(allow_motion=True, half_range=1., step=.5, command_units_per_um=20.,
+                settle=.001, tolerance=.02, timeout=1., sigma=1., z_min=77., z_max=80.,
+                repeats=2, roi=[0,0,64,64], objective=20)
+    data.update(changes)
+    return SimpleNamespace(**data)
+
+
+class Drive:
+    def __init__(self):
+        self.Position = 78.15
+        self.calls = []
+        self.aborts = 0
+
+    def MoveRelative(self, raw):
+        self.calls.append(raw)
+        self.Position += raw/20  # deliberately DIFFERENT command/readback units
+
+    def AbortZ(self):
+        self.aborts += 1
+
+
+class Camera:
+    def __init__(self, drive, auto=False):
+        self.drive, self.auto, self.number = drive, auto, 0
+
+    def next_frame(self, timeout):
+        self.number += 1
+        data = np.full((64,64,3),30,np.uint8)
+        data[10:54,29:35] = 180
+        data[29:35,10:54] = 180
+        data = cv2.GaussianBlur(data,(0,0),.4+abs(self.drive.Position-78.15)*2)
+        return Frame(data,dict(frame_number=self.number, exposure_mode=1 if self.auto else 2,
+                              trigger_mode=0, sdk_image_info_hex='00'*256, exposure_us=40000))
+
+    fresh_frame = next_frame
+
+
+class FocusExperimentTests(unittest.TestCase):
+    def test_asymmetric_units_match_reported_relative_motion(self):
+        drive = Drive()
+        z = RelativeZ(drive,options())
+        self.assertAlmostEqual(z.position(),78.15)
+        self.assertAlmostEqual(z.move(79.15),79.15)
+        self.assertAlmostEqual(z.move(78.15),78.15)
+        self.assertEqual(drive.calls,[20,-20])
+
+    def test_wrong_command_scale_times_out_instead_of_continuing(self):
+        drive = Drive()
+        z = RelativeZ(drive,options(command_units_per_um=1,timeout=.04))
+        with self.assertRaises(TimeoutError):
+            z.move(79.15)
+        self.assertEqual(drive.calls,[1])
+
+    def test_validation_rejects_motion_and_bad_sampling(self):
+        for change in [dict(allow_motion=False),dict(step=.3),dict(tolerance=.25),dict(sigma=float('nan'))]:
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                validate(options(**change))
+
+    def test_full_stack_retains_samples_and_returns_then_reports(self):
+        args = options(full_frames=True)
+        drive = Drive()
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)
+            result = collect(Camera(drive),RelativeZ(drive,args),args,out)
+            self.assertEqual(result['status'],'complete')
+            self.assertEqual(len(result['frames']),20)
+            self.assertAlmostEqual(drive.Position,78.15)
+            self.assertEqual(len(list(out.glob('roi_*.png'))),20)
+            self.assertEqual(len(list(out.glob('full_*.png'))),10)
+            self.assertTrue((out/'best_sample.png').exists())
+            self.assertTrue(result['focus']['log_energy']['forward']['accepted'])
+            self.assertAlmostEqual(result['focus']['log_energy']['direction_difference_um'],0)
+            comparison = compare([('cross A',out)])
+            self.assertAlmostEqual(comparison['sites'][0]['height_um'],78.15)
+            self.assertEqual(comparison['sites'][0]['relative_um'],0)
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(main(['cross-height','--site','A',str(out),'--output',str(out/'heights')]),0)
+            self.assertTrue((out/'heights'/'cross_heights.json').exists())
+            report(out,result)
+            self.assertTrue((out/'focus_curves.png').exists())
+
+    def test_height_check_flags_disagreement_and_blocks_mixed_objectives(self):
+        fit = dict(accepted=True, z_um=78., z_positions_um=[77.,77.5,78.,78.5,79.], flags=[])
+        stack = dict(status='complete', objective=20, settings={'sigma':1.},
+                     readback_units='um, no division by command scale',
+                     focus={'log_energy':{'forward':fit,'reverse':dict(fit)}})
+        with tempfile.TemporaryDirectory() as temp:
+            a,b = Path(temp)/'a.json',Path(temp)/'b.json'
+            a.write_text(json.dumps(stack),encoding='utf8')
+            stack['focus']['log_energy']['reverse']['z_um'] = 78.75
+            b.write_text(json.dumps(stack),encoding='utf8')
+            result = compare([('A',a),('B',b)])['sites'][1]
+            self.assertIsNone(result['height_um'])
+            self.assertIn('direction_gap_exceeds_one_sample_spacing',result['flags'])
+            stack['objective'] = 50
+            stack['focus']['log_energy']['reverse']['z_um'] = 78.
+            b.write_text(json.dumps(stack),encoding='utf8')
+            result = compare([('A',a),('B',b)])['sites'][1]
+            self.assertEqual(result['height_um'],78.)
+            self.assertIsNone(result['relative_um'])
+            self.assertIn('objective_or_sigma_differs_from_reference',result['flags'])
+
+    def test_invalid_roi_or_bounds_or_exposure_never_moves(self):
+        for changes,auto in [(dict(roi=[40,40,40,40]),False),(dict(z_min=78),False),({},True)]:
+            args = options(**changes)
+            drive = Drive()
+            with tempfile.TemporaryDirectory() as temp, self.assertRaises((ValueError,RuntimeError)):
+                collect(Camera(drive,auto),RelativeZ(drive,args),args,temp)
+            self.assertEqual(drive.calls,[])
+            self.assertEqual(drive.aborts,0)
+
+    def test_save_failure_aborts_without_return_or_more_moves(self):
+        args,drive = options(),Drive()
+        with tempfile.TemporaryDirectory() as temp:
+            with patch('Nikon_test.calibration.focus_experiment.save_png',side_effect=OSError('disk full')):
+                with self.assertRaises(OSError):
+                    collect(Camera(drive),RelativeZ(drive,args),args,temp)
+            self.assertEqual(drive.calls,[-20])
+            self.assertEqual(drive.aborts,1)
+            self.assertEqual(json.loads((Path(temp)/'stack.json').read_text())['status'],'failed')
+
+    def test_png_preserves_rgb_16_bit_and_refuses_overwrite(self):
+        data=np.arange(16*16*3,dtype=np.uint16).reshape(16,16,3)*70
+        with tempfile.TemporaryDirectory() as temp:
+            p=Path(temp)/'test.png'
+            save_png(p,data)
+            read=cv2.cvtColor(cv2.imdecode(np.fromfile(p,np.uint8),cv2.IMREAD_UNCHANGED),cv2.COLOR_BGR2RGB)
+            np.testing.assert_array_equal(data,read)
+            with self.assertRaises(FileExistsError):save_png(p,data)
+
+    def test_log_rejects_dc_and_scores_blur_lower(self):
+        self.assertLess(log_energy(np.full((64,64),100,np.uint8),1),1e-8)
+        image=Camera(Drive()).next_frame(1).pixels
+        self.assertGreater(log_energy(image,1),log_energy(cv2.GaussianBlur(image,(0,0),3),1))

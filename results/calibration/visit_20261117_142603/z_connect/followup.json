@@ -1,0 +1,23 @@
+{
+  "phases": {
+    "z_generated": {
+      "status": "complete",
+      "report": "z_report.json"
+    },
+    "z_dispatch": {
+      "status": "complete",
+      "report": "z_report.json"
+    },
+    "z_active": {
+      "status": "failed",
+      "error": {
+        "type": "com_error",
+        "message": "(-2147221021, 'Operation unavailable', None, None)",
+        "args": "(-2147221021, 'Operation unavailable', None, None)",
+        "traceback": "Traceback (most recent call last):\n  File \"\\\\grouphome.physik.fu-berlin.de\\ag-bolotin\\PO BOX\\Alexander\\flakefinder\\Nikon_test\\calibration\\lab_commission.py\", line 199, in worker\n    code = diagnose(args)\n           ^^^^^^^^^^^^^^\n  File \"\\\\grouphome.physik.fu-berlin.de\\ag-bolotin\\PO BOX\\Alexander\\flakefinder\\Nikon_test\\calibration\\z_diagnostics.py\", line 177, in diagnose\n    owner = open_owner(args.backend)\n            ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"\\\\grouphome.physik.fu-berlin.de\\ag-bolotin\\PO BOX\\Alexander\\flakefinder\\Nikon_test\\calibration\\z_diagnostics.py\", line 50, in open_owner\n    return GetActiveObject(PROGID)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\localadmin\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\win32com\\client\\__init__.py\", line 94, in GetActiveObject\n    dispatch = pythoncom.GetActiveObject(resultCLSID)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npywintypes.com_error: (-2147221021, 'Operation unavailable', None, None)\n",
+        "hresult": -2147221021,
+        "hresult_hex": "0x800401E3"
+      }
+    }
+  }
+}

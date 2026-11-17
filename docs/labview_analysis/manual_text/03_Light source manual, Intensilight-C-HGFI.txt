@@ -1,0 +1,1581 @@
+                                                                                M349 E 06.8.NF.1
+
+                                                                                                                                                                                *M349EN01*
+
+          INTENSILIGHT
+        C-HGFI / C-HGFIE
+Precentered Fiber Illuminator
+
+                Instructions
+Introduction
+
+    Thank you for purchasing the Nikon product.
+    This instruction manual is written for the users of the Nikon "C-HGFI Intensilight (Precentered Fiber Illuminator),"
+    manual operation type, or the "C-HGFIE Intensilight (Precentered Fiber Illuminator)," motorized operation type.
+    To ensure correct usage, read this manual carefully before operating the product.
+• Copyright laws prohibit the copying of this manual, in whole or in part, without written permission from Nikon.
+• The contents of this manual are subject to change without notice.
+• Although every effort has been made to ensure the accuracy of this manual, errors or inconsistencies may remain. If
+    you note any points that are unclear or incorrect, please contact your nearest Nikon representative.
+• Some of the products described in this manual may not be included in the set you have purchased.
+• Be sure to read the manuals for any other products that you are using with this system (the microscope, epi-fl
+    illuminator, or so on).
+• If the products are used in a manner not specified by the manufacturer, the protection provided in the products may be
+    impaired.
+
+                                                          1
+Safety Precautions
+
+WARNING and CAUTION symbols used in this manual
+
+Although Nikon products are designed to provide the utmost safety during use, incorrect usage or failure to follow the
+safety instructions provided may cause personal injury or property damage. Damage or injury that may occur due to
+mishandling is unwarranted. To ensure correct usage, read the instruction manual carefully and thoroughly before using
+the product. Do not discard the manual; keep it handy for easy reference.
+
+Safety instructions within this manual are described with the following symbols to highlight their importance. For your
+safety, always follow the instructions accompanied by these symbols.
+
+Symbol              Meaning
+
+                          Disregarding instructions accompanying this symbol may lead to serious injury or
+
+WARNING death.
+
+                          Disregarding instructions accompanying this symbol may lead to injury or property
+
+CAUTION damage.
+
+Meaning of the symbol used on the product
+
+The symbol appearing on the product indicates the need for caution at all times during use.
+Always refer to the instruction manual and read the relevant instructions before manipulating any part to which
+the symbol has been affixed.
+
+Symbol Meaning
+
+              Caution for heat
+              The symbols are labeled near the lamp replace cover on the top of the product and above the air vents
+              on the back of the product. The symbols indicate that the lamp and the surrounding parts become
+              extremely hot while the lamp is lit and immediately after it is turned off and that extremely hot air flows
+              from the air vents while the lamp is lit. Follow the cautions below to avoid burn injury and to prevent
+              fire.
+              • Never touch the lamp and the surrounding parts while the lamp is lit or within 30 minutes after
+
+                  the lamp is turned off.
+              • Keep hands away from the air vents when the lamp is lit. Do not block the airflow from the air
+
+                  vents.
+              • Allow the lamp and surrounding parts to cool sufficiently before replacing the lamp.
+              • Do not allow walls, curtains, or papers to contact the product.
+              • Do not allow cloth, paper, or highly flammable volatile materials, such as gasoline, benzine, paint
+
+                  thinner or alcohol, to come near the lamp or the surrounding area while the lamp is lit or within 30
+                  minutes after switching off the power.
+              • Do not draw any power cord on the product body.
+
+              CAUTION
+              The symbol is labeled near the lamp replace cover on the top of the product and above the air vents on
+              the back of the product. The symbol indicates the following cautions:
+              • Before changing the lamp, turn off the product and pull out the power cord from the wall outlet.
+
+                  Before opening the lamp replace cover, check that the power switch is set to the "0" side (the "|"
+                  side is Off and the "0" side is On) and that the power cord is disconnected with the wall outlet.
+              • Before changing the lamp, read the instruction manual carefully.
+                  When replacing the lamp, refer to page 14, "Installing/replacing the mercury lamp" and be careful
+                  for safety.
+
+                                                     2
+                               Safety Precautions
+
+WARNING
+
+1. Intended application
+
+       This product must be used only for microscopic observation. Do not use this product for other purpose.
+
+2. Do not disassemble
+
+       Disassembling this product may result in electric shock or other hazards. Malfunctions and damage due to
+       disassembling are unwarranted. Never attempt to disassemble any part other than the parts described in this
+       manual. If you experience problems with this product or the microscope system, contact your nearest Nikon
+       representative.
+
+3. Power supply ratings and power supply cords
+
+       The power supply circuit in this product is designed for AC power of 100 to 240 VAC and 50/60 Hz. Before
+       connecting the power cord, check that the AC power supply to be used conforms to the voltage and frequency
+       described above.
+       Always use power cords that satisfy local safety regulations. Always use three-pole grounded outlets.
+       For specifications of the power cord, refer to "VII. Specifications."
+
+4. Use the specified mercury lamp
+
+       Use the specified mercury lamp. If a wrong lamp is used, it may cause a malfunction, a fire, or an electric
+       shock.
+
+       • Mercury lamp: Nikon C-LHGFI HG lamp
+       For details about the lamp handling, refer to page 7, "3. When handling mercury lamp" and follow the
+       instructions.
+
+5. Turn off the power before assembling and connecting the illuminator or replacing
+      lamps.
+
+       To prevent an electric shock and fire, turn off the power by pressing down the "0" side of the power switch and
+       disconnect the power cable from the outlet before operations such as assembling the illuminator or replacing
+       lamps.
+
+6. Heat from the light source
+
+The symbol of  is attached near the lamp replace cover on the top of the product and above the air vents
+
+on the back of the product. The symbol indicate that the lamp and the surrounding parts become extremely hot
+
+while the lamp is lit and immediately after it is turned off and that extremely hot air flows from the air vents
+
+while the lamp is lit. Follow the cautions below to avoid burn injury and to prevent fire.
+
+• Never touch the lamp, its surrounding parts, and the air vents while the lamp is lit or within 30 minutes after
+    the lamp is turned off.
+
+• Keep hands away from the air vents when the lamp is lit. Do not block the airflow from the air vents.
+
+• Allow the lamp and surrounding parts to cool sufficiently before replacing the lamp.
+
+• Do not allow walls, curtains, or papers to contact the product.
+
+• Do not allow cloths, papers, or highly flammable volatile materials, such as gasoline, benzine, thinner or
+    alcohol, to come near the lamp, its surrounding parts, or the air vents while the lamp is lit or within 30
+    minutes after the lamp is turned off.
+
+• Do not draw any power cord on the product body.
+
+                               3
+Safety Precautions
+
+       WARNING
+
+7. Ultraviolet light
+
+       A mercury lamp radiates ultraviolet light that is harmful to the eyes and skin when the lamp is turned on. Direct
+       viewing of light from the lamp may result in snow blindness at a light case or blindness at the worst case. To
+       prevent injury, follow the guidelines below:
+       • Use a filter or a collector lens with UV cut specification in the optical path of the microscope or the
+
+             illuminator unless UV excitation light is necessary for epi-fl microscopy.
+       • When performing the epi-fl microscopy by using the UV excitation light, attach the filter cube dedicated to
+
+             the UV excitation light. And then, if you must see the objective or its surroundings, be sure to see through
+             the ultraviolet light shield.
+
+8. For safety
+
+       While the mercury lamp is lit, it emits the very strong light beam, which includes ultraviolet light and is harmful to
+       human eyes and skin, through the light guide fiber connected to the product. The beam is so intense that there
+       are possibilities of danger, such as fire or burn, and especially, leading to blindness if one sees the beam directly.
+       In order to avoid an accident, the following instructions must be always observed:
+       • Attach the light guide fiber to the microscope before turning on the lamp.
+
+            While the mercury lamp is lit, it is strictly prohibited that removing the light guide fiber from the microscope
+            or looking into the light guide fiber tip.
+       • Before removing the light guide fiber from the product, turn off the lamp.
+            Also, before removing the light guide fiber from the microscope, turn off the lamp.
+       • Before turning on the power of the product, connect the light guide fiber correctly.
+            If the light guide fiber is not connected correctly and the power of the product is turned on, the connection
+            part of the light guide fiber becomes hot and it may cause a burn injury.
+
+                    INCTE-NHSIGLIGFHIT
+
+                                        SHUTTER
+
+                                               ND
+                                            84
+                                        16
+
+                                                       2
+
+                                        32
+                                                      1
+
+                    RUN TIME hrs.        LAMP
+                                        POWER
+
+4
+                                                                           Safety Precautions
+
+       WARNING
+
+9. Mercury lamp (HG lamp) burst and gas leak
+
+       If the lamp is scratched or used over the life, the lamp may burst or gas may leak from the lamp.
+       If the lamp bursts, the broken glass may be scattered and hurt human beings and/or the product. Besides, the
+       gas inside the lamp (vaporized mercury and Ar inert gas) is released into the air bringing about the danger of
+       inhaling the gas. To avoid these dangers and to cope effectively with these abnormal situations, please read
+       the articles below before using the product. For details about the lamp handling, refer to page 7, "3. When
+       handling mercury lamp" and follow the instructions.
+       • The inorganic mercury is said to be less harmful and less absorbed by human beings than the organic
+
+            mercury (methyl mercury), but sill is harmful and an utmost care is needed in handling them.
+       • If the lamp bursts or the gas leaks, all the personnel must immediately leave the room so as not to inhale
+
+            the mercury vapor. Further, thoroughly ventilate the room for at least 30 minutes.
+       • If you happen to inhale the mercury vapor, immediately rinse your mouth and throat with a plenty amount
+
+            of water. If mercury or mercury vapor contacts on your skin or gets into your eyes, wash it off with a plenty
+            amount of water likewise. If you feel sick, or notice any sign of illness, please at once consult your doctor.
+       • Before cleaning up the mess, wait till the lamp and the surrounding parts cool down.
+       • To gather the scattered liquid mercury, use a special material for absorbing the mercury (available from vendors
+            handling experimental materials). Dispose of them as the special industrial waste or dispose of them according
+            to the laws or rules of your local waste system.
+       • Pick up the broken pieces of glass with the greatest care so as not to cut your fingers. Put the broken
+            pieces of glass in a hard container and dispose of them as the special industrial waste or dispose of them
+            according to the laws or rules of your local waste system.
+       • Because safety is a top priority in the design of Nikon products, the hazards described above should not
+            pose any danger as long as you heed all of the warnings and cautions in the manuals and use the system
+            only for its intended purpose. However, the hazards described above could lead to an accident if you fail to
+            heed all of the warnings and cautions in the manuals, if you strike the system, or if you attempt to
+            disassemble the system. Therefore, always be sure to heed all of the warnings and cautions.
+       • If the lamp bursts, contact your nearest Nikon representative immediately. Never continue to use the
+            product in "as is" condition, because some glass shreds may remain in the product.
+
+                                                       5
+         Safety Precautions
+
+CAUTION
+
+1. Do not wet the product or allow foreign matter to get inside
+
+       If the product gets wet, a short circuit may cause malfunction or abnormal heating of the product. Similarly, if
+       foreign matter gets inside, a short circuit may occur. If you accidentally spill water on the product, immediately
+       turn off the power switch (flip it to the "0" side) and unplug the power cord from the wall outlet. (Take care not
+       to touch the cord with wet hands at this time.) And then, wipe off the water with a dry cloth.
+
+       Check the connectors such as AC inlet on the back of the product. If you find any moisture, wipe them away.
+       If any liquid or foreign matter gets inside, do not use the equipment, but contact your nearest Nikon
+       representative.
+
+2. Mercury lamp life expectancy                                         INTENSILIGHT       SHUTTER
+                                                                         C-HGFI
+       The average life expectancy of a Nikon HG lamp C-LHGFI is 2000
+       hours. Exceeding 2000 hours of use may lead to an accident such                        ND
+       as burst of the lamp. Always replace with a new lamp once the                       84
+       RUN TIME counter reading exceeds "2000.0." (Hour meter reads
+       2000.0 which equals 2000 hours.)                                                16           2
+
+                                                                                       32           1
+
+After replacing a lamp, be sure to reset the RUN TIME counter                              LAMP
+display to "000.0" by pressing the reset button. The RUN TIME
+counter shows the total accumulated time that the lamp has been         RUN TIME hrs.      POWER
+lit. Do not press the reset button except when replacing with a new
+lamp. Doing so will cause you to lose track of the accumulated time     RUN TIME Hrs. Reset button
+of operation.                                                                counter
+
+* If the lamp bulb becomes noticeably blackened, replace with a                     Front view (C-HGFI)
+    new lamp regardless of the accumulated time of operation.
+
+         6
+                                                                         Safety Precautions
+
+       CAUTION
+
+3. When handling mercury lamp
+
+       When handling the mercury lamp, follow the guidelines given below and take enough care in order to avoid
+       accidents and injury caused by the lamp burst.
+       • Do not subject the lamp to shock or vibration.
+       • Do not allow dirt or fingerprints to get on the inner surface of the reflector.
+       • Do not scratch the inner surface of the reflector.
+       • Do not exert excessive force on the electrode or the reflector. (Particularly when installing the lamp into
+
+            the socket.)
+       • When attaching the lamp into the lamp holder, insert the lamp as far as it goes and fix the lamp with the
+
+            wire form hooked.
+       • When connecting the lamp cord, securely insert the connector.
+       • Take care not to cut your hands when cleaning up the glass shreds of the burst lamp.
+       • Do not use a lamp beyond its life expectancy.
+       • Store lamps in a proper storage environment. Storage of the lamp in an inappropriate environment may
+
+            cause the lamp to burst.
+            <Storage conditions>
+            Temperature: -20 to +60ºC
+            Humidity: relative humidity 90% maximum (no condensation)
+            Miscellaneous: Do not subject the lamp to vibration or shock as these may cause the lamp to burst or
+            shorten its life expectancy.
+       • Do not break the used up lamps, but dispose of them as the special industrial waste or dispose of them
+            according to the laws or rules of your local waste system.
+
+      <Supplemental notes>
+
+       • If fingerprints or dirt stuck on the reflector surface, wipe them with a piece of soft, clean cotton cloth or
+            gauze lightly dampened with absolute alcohol.
+
+       • The glass shards should be placed in a hard container for disposal.
+       • If you notice an abnormality while using a lamp, immediately stop operation and contact your nearest
+
+            Nikon representative.
+       • The product is designed to keep the glass shreds within the product even if the lamp bursts during
+
+            illumination (when a burst occurs inside the product).
+       • If the lamp bursts during illumination, wait till the periphery of the lamp cools sufficiently before cleaning
+
+            up.
+       • For details on installing a lamp, see page 14, "Installing/replacing the mercury lamp."
+
+4. Ozone
+
+       It is assumed that a small amount of ozone is produced during mercury lamp illumination. Since ozone can
+       irritate the mucous membranes of the eyes and nose upon contact, be sure to provide sufficient ventilation
+       while the lamp is illuminated. Never inhale the air exhausted from the mercury lamp directly, or never let the
+       same air hit your face.
+
+                                                      7
+                                                                              Safety Precautions
+
+Notes on handling the product
+
+1. Handle with care
+
+       This product is a precision optical instrument. Make sure that the product is not subject to shock; handle the
+       product gently. Also be sure to handle cables with care. Light guide fiber, in particular, must not be bent or pulled
+       with excessive force, to prevent failure, malfunction, or broken wires.
+
+2. Installation conditions
+
+       If this product is used or stored under unsuitable conditions, it may get damaged or loose accuracy. Consider the
+       following factors when arranging an installation location or storing the product:
+       • Use the product at ambient temperatures of between 0 and +35ºC and in conditions of relative humidity 85% or
+
+            less (no condensation) in a room. Store the product at ambient temperatures of between -20 to +60ºC and in
+            conditions of relative humidity 90% or less (no condensation). Using or storing the product in hot, humid
+            locations may result in mold formation or condensation on lenses, performance degradation, or malfunctions.
+       • Install the product in a surrounding clear area of 10 cm or more (20 cm or more for the rear). In particular, do
+            not block the airflow form the cooling fan and the air vents on the back of the product. Do not place any
+            obstacle near the cooling fan and the air vents.
+       • Do not place anything on the product.
+       • Do not install or use the product in a closed place such as a shelf or a locker.
+       • Install the product in a place with little dust and dirt.
+       • Install the product in a place with little vibration.
+       • Install or store the product on a sturdy horizontal desk or table that is able to bear the weight of the system.
+       • During storage, cover the product so that it does not gather dust.
+       • Arrange a layout that allows easy removal of the power cord from the inlet of the product in the event of an
+            emergency.
+
+                                                         8
+Contents
+
+Introduction ......................................................................................................................................................................... 1
+
+Safety Precautions .............................................................................................................................................................. 2
+            WARNING and CAUTION symbols used in this manual ....................................................................................... 2
+            Notes on handling the product ............................................................................................................................... 8
+
+I Names of Component Parts ....................................................................................................................................... 10
+            C-HGFI Precentered fiber illuminator (manual operation type) ......................................................................... 10
+            C-HGFIF15/C-HGFIF30 HG fiber...................................................................................................................... 10
+            C-HGFIE Precentered fiber illuminator (motorized operation type) ................................................................... 11
+            C-HGFIE-C HG controller ................................................................................................................................. 11
+
+II Connecting the Equipment ......................................................................................................................................... 12
+            Connecting the light guide fiber ........................................................................................................................... 12
+            Power code connection ....................................................................................................................................... 13
+            Connecting the HG controller (only for the C-HGFIE).......................................................................................... 13
+            Affxing the luminous sticker (only for the C-HGFIE) ............................................................................................ 13
+            Connecting the RS-232C cable (only for the C-HGFIE)....................................................................................... 13
+            Connecting the external shutter control signal I/O cable (only for the C-HGFIE)................................................. 13
+
+III Instructions for Use..................................................................................................................................................... 14
+            Installing/replacing the mercury lamp .................................................................................................................. 14
+            Turning on/off the lamp........................................................................................................................................ 16
+            Opening/closing the shutter ................................................................................................................................. 17
+            Controlling the lamp............................................................................................................................................. 17
+            Operating the HG controller (only for the C-HGFIE) ............................................................................................ 18
+            Operating the RUN TIME hrs. counter................................................................................................................. 18
+
+IV Troubleshooting.......................................................................................................................................................... 19
+            Safety protection circuit ....................................................................................................................................... 20
+
+V Care and Maintenance ............................................................................................................................................... 21
+            Cleaning optical parts .......................................................................................................................................... 21
+            Cleaning painted components ............................................................................................................................. 21
+            Cleaning the fan................................................................................................................................................... 21
+            Battery for the RUN TIME hrs. counter ................................................................................................................ 21
+            Storage ................................................................................................................................................................ 21
+            Periodical inspection (charged)............................................................................................................................ 21
+
+VI Controlling by External Equipment (C-HGFIE) ........................................................................................................... 22
+            RS-232C interface ............................................................................................................................................... 22
+                    Overview..................................................................................................................................................... 22
+                    Command format ........................................................................................................................................ 23
+                    Communication sequence .......................................................................................................................... 24
+                    Communication buffer................................................................................................................................. 24
+                    Communication command .......................................................................................................................... 25
+            Shutter control by external signal......................................................................................................................... 28
+
+VII Specifications ............................................................................................................................................................. 29
+
+VIII Connection to a Microscope ....................................................................................................................................... 31
+
+                                                          9
+I Names of Component Parts
+
+For connecting this equipment to the microscope and illumination system, refer to "II. Connecting the Equipment" on
+page 12.
+For attaching and replacing lamps, refer to "Installing/replacing the mercury lamp" on page 14.
+
+C-HGFI Precentered fiber illuminator (manual operation type)
+
+The knobs on the front panel enable the shutter open/close control and the six step light control.
+
+                     Lamp replace cover plate                                                                                                                                                                 <Rear view>
+
+SHUTTER knob (shutter                                                                                                                                                                                                                                                                         Air vents
+
+open/close control knob) INCTE-NHSIGLIGFHIT                                                                                                                                                                                                                                                   Light guide fiber
+                                                                                                                                                                                                                                                                                              connection port
+                                                                                                                                                                  SHUTTER
+
+                                                                                                                                                                                                                    TÜV       geprüfte         4N75   This device complies with Part 15
+                                                                                                                                                                                                                 Rheinland    Sicherheit  INSPECTION  of the FCC Rules. Operation is subject
+                                                                                                                                                                                                              Product Safety              EQUIPMENT   to the following two conditions :
+                                                                                                                                                                                                                                                      (1) This device may not cause harmful
+                                                                                                                                                                                                                              AC-IN 100-240~          interference, and (2) this device must
+                                                                                                                                                                                                                              50/60Hz 2.0A            accept any interference received,
+                                                                                                                                                                                                                                                      including interference that may
+                                                                                                                                                                                                                                                      cause undesired operation.
+
+                                                                                                                                                                                                                                                      This Class A digital apparatus
+                                                                                                                                                                                                                                                      complies with Canadian ICES-003.
+                                                                                                                                                                                                                                                      Cet appareil numérique de la
+                                                                                                                                                                                                                                                      classe A est confirme à la norme
+                                                                                                                                                                                                                                                      NMB-003 du Canada.
+
+                                                                                                                                                                                                                                                                                C-HGFI
+
+                                                                                                                                                                                                                                                               JAPAN 8 7 0 0 0 1
+
+ND select knob (six step                        ND
+                                             84
+light control knob)                      16
+
+                                                        2
+
+                                         32
+
+                                                                                                                                                                           1
+
+                                                                                                                                                                                                                                                                                              Cooling fan
+
+                          RUN TIME hrs.       LAMP
+                                             POWER
+      RUN TIME hrs.                                                                                                                                                                                                                                                                           AC inlet
+counter (hour meter
+                                                                                                                                                                                     LAMP indicator (yellow)
+               of lamp)                                                                                                                                                       POWER indicator (green)
+
+          Reset button
+
+                          Power switch
+
+C-HGFIF15/C-HGFIF30 HG fiber
+
+ Source side connector (to be                                                                                                                                                                                                                                                                 Cable length  1.5 m
+connected to the light source)                                                                                                                                                                                                                                                                              3.0 m
+                                                                                                                                                                                                                                                                                              ・C-HGFIF15：
+                                                            Emission side tip (to be connected                                                                                                                                                                                                ・C-HGFIF30：
+                                                          to the microscope)
+
+                                                                                                                                                                              10
+                                                                       I Names of Component Parts
+
+C-HGFIE Precentered fiber illuminator (motorized operation type)
+
+       This type of illuminator has motorized shutter open/close function and light control function. You can operate the
+       shutter open/close control and the light control by using the C-HGFIE-C HG controller. Also, you can operate them
+       by external equipment through RS-232C interface and shutter control signal I/O connector.
+
+Lamp replace cover plate                                                                                      <Rear view>
+
+                            ICNT-EHNSGILFIGIHET                                                                                                                                                                  Air vents
+
+                                                                                                                     TÜV       geprüfte         4N75             This device complies with Part 15               Light guide fiber
+                                                                                                                  Rheinland    Sicherheit  INSPECTION            of the FCC Rules. Operation is subject          connection port
+                                                                                                               Product Safety              EQUIPMENT             to the following two conditions :
+                                                                                                                                                                 (1) This device may not cause harmful
+                                                                                                                                            RS-232C              interference, and (2) this device must
+                                                                                                                                                                 accept any interference received,
+                                                                                                                                                                 including interference that may
+                                                                                                                                                                 cause undesired operation.
+
+                                                                                                                                                                 This Class A digital apparatus
+                                                                                                                                                                 complies with Canadian ICES-003.
+                                                                                                                                                                 Cet appareil numérique de la
+                                                                                                                                                                 classe A est confirme à la norme
+                                                                                                                                                                 NMB-003 du Canada.
+
+                                                                                                              AC-IN 100-240~                   SHUTTER                            C-HGFIE
+                                                                                                              50/60Hz 2.0A                 REMOTE                    JAPAN 8 7 0 0 0 1
+
+                                                                                                                                                                                                                 Cooling fan
+
+      RUN TIME hrs.         RUN TIME hrs.               LAMP                                                                                                                                                     RS-232C connector
+counter (hour meter                                    POWER
+
+               of lamp)
+
+                                                                       LAMP indicator (yellow)      AC inlet                                                                                        Remote controller connector
+
+Reset button
+
+                            Power switch POWER indicator (green)                                    Shutter control signal I/O connector
+
+C-HGFIE-C HG controller
+
+       This is the specially-designed remote controller for the C-HGFIE.
+
+OPEN indicator (lit when the                                           Indicator brightness select
+                  shutter opens)                                       switch (changes indicator
+                                                                       brightness in three steps)
+
+LAMP indicator (lit when                                                                            Connector
+        the lamp turns on)
+                                                 LAMP  OPEN POWER      POWER indicator (lit
+         SHUTTER button                                                when the power is on)
+  (toggles between open                                SHUTTER
+and close when pushed)                                                 ND indicator
+                                                 32 16 8      4  2  1
+
+                                                                                                                                                                                              LAMP  OPEN
+
+                                                                                                                                                                 32  16       SH4UTTER                    POWER
+                                                                                                                                                                       ND                  2
+                                                                                                                                                                           8
+
+                                                                                                                                                                                              1
+
+                                                          ND                                                                               HG CONCT-RHOGLFLIEER
+
+   ND select buttons
+(six steps, up/down)
+
+                                                       C-HGFIE
+                                                 HG CONTROLLER
+
+                                                                       11
+II Connecting the Equipment
+
+Before connecting the illuminator, read all precautions written in "Safety Precautions" found at the beginning of this
+instruction manual.
+For attaching and replacing lamps, refer to "Installing/replacing the mercury lamp" on page 14.
+• Required tool: M2.5 Hex driver (or hex key)
+
+Connecting the light guide fiber
+
+       WARNING
+
+When the lamp is lit, illumination light including ultraviolet light harmful to skin and eyes is emitted from the
+tip of the light guide fiber.
+The light guide fiber must be connected to the microscope or illuminator whenever the lamp is lit. And if the
+light guide fiber is removed from the microscope, be sure the lamp is turned off.
+Do not remove the light guide fiber when the lamp is lit. Do not take a look at the light guide fiber tip while
+the lamp is lit.
+
+1 Attach the bayonet mount of the fiber adapter to the                                      Bayonet
+         connection port of the microscope or illuminator to be
+         used.                                                           3                  ring     Fiber adapter
+
+         Rotate the bayonet ring to the ( ) direction. Align the                                     (C-HGFIA, option)
+         positioning pin to the groove and connect them ( ). Then,
+         rotate the bayonet ring to the ( ) direction up to the limited                  2
+         position.                                                       1
+
+2 Insert the emission side tip of the light guide fiber into the                                     Clamp screw
+         fiber adapter C-HGFIA connection port up to the limited                                       Emission side tip
+         position. And then, tighten the clamp screw.
+
+         Use a hex driver to tighten the clamp screw.
+
+3 Insert the source side connector of the light guide fiber                                          Source side
+         into the light guide fiber connection port of the illuminator                               connector
+         up to the limited position. And then, tighten the clamp
+         screw.
+
+Use a hex driver to tighten the clamp screw.                             Clamp screw
+                                                                                        Light guide fiber connection port
+* For safety, this illuminator has a mechanical shutter in the
+    light guide fiber connection port. When the source side
+    connector of the light guide fiber is detached, the
+    mechanical shutter closes together.
+
+ Connection to a microscope                                              An example of other connection
+                                                                                                 Fiber adapter clamp screw
+Some microscope systems connect the light guide fiber to an epi-fl                                                Fiber clamp screw
+attachment or epi illuminator. Some microscope systems connect
+the light guide fiber directly to the microscope. And most industrial       DCL1A2VMP50W          Emission side tip
+microscope and metallographic microscope must use an adapter to
+connect the light guide fiber. For information about adapters, refer
+to "VIII. Connection to a Microscope." For information about
+connecting devices other than those described in the list, contact
+your nearest Nikon representative.
+
+12
+II Connecting the Equipment
+
+Power code connection
+
+This equipment is powered by 100 to 240 VAC, and 50 or 60 Hz. Before connecting the power cord to an outlet, check
+that the input voltage and frequency meet requirements of this equipment.
+
+1 Check that the power switch of the equipment is off. (The "0" side is pressed.)
+2 Insert the power cord into the AC inlet on the back of the equipment.
+3 Insert the other end of the power cord into a wall outlet.
+
+Connecting the HG controller (only for the C-HGFIE)                                                                                                                                       Remote controller
+                                                                                                                                                                                               connector
+To use the C-HGFIE (motorized type illuminator) with the C-HGFIE-C
+HG controller, connect the remote controller cable to the remote
+controller connector on the back of the equipment.
+At this time, check the direction of the connector beforehand.
+
+                                                                                                              Remote controller cable
+
+Affxing the luminous sticker (only for the C-HGFIE)
+
+The C-HGFIE-C HG controller is provided with a luminous sticker.                                                                                                                       Luminous sticker
+
+Affix the luminous sticker above the ND indicator on the HG controller     Location to affix                                                                                   32 16
+as shown in the figure in case the ND indicator markings are difficult to         the sticker                                                                                           8
+read in the dark place such as a dark room.                                                                                                                                                  4
+                                                                                                                                                         HG CONCT-RHOGLFLIEER                    2
+                                                                                                                                                                                                      1
+
+                                                                                                                                                                                                  LAMP
+
+                                                                                                                                                                                                         OPEN
+
+                                                                                                                                                                               32                              POWER
+
+                                                                                                                                                                                   16  8 SHUTTER
+
+                                                                                                                                                                                       4
+
+                                                                                                                                                                                   ND     2
+
+                                                                                                                                                                                                  1
+
+Connecting the RS-232C cable (only for the C-HGFIE)
+
+The C-HGFIE (motorized type illuminator) has a RS-232C interface that can be used to control the illuminator by
+external equipment such as a PC. To utilize the RS-232C connector, see "RS-232C interface" in "VI. Controlling by
+External Equipment (C-HGFIE)."
+
+Connecting the external shutter control signal I/O cable (only for the
+C-HGFIE)
+
+The C-HGFIE (motorized type illuminator) has a shutter control interface that can be used to control the shutter by
+external equipment. To utilize the shutter control signal I/O connector, see "Shutter control by external signal" in "VI.
+Controlling by External Equipment (C-HGFIE)."
+
+                                                        13
+III Instructions for Use
+
+Installing/replacing the mercury lamp
+
+Before installing or replacing a lamp, read all precautions written in          Lamp with reflector
+"Safety Precautions" found at the beginning of this instruction manual  Bulb
+and observe them.
+                                                                                                     Lamp cable connector
+Use the Nikon C-LHGFI HG lamp for the mercury lamp.                                   C-LHGFI HG lamp
+
+* Do not touch the inner surface of the reflector and the surface of
+    the bulb with bare hands.
+
+The mercury lamp is installed to the appropriate position when the
+lamp is attached into the lamp holder. There is no need of centering
+or focusing the lamp.
+
+• Required tool: M2.5 Hex driver (or hex key)
+
+1 Turn off the power switch (push down the "0" side). And then, disconnect the power cord from the
+         equipment main body.
+
+2 Wait for 30 minutes or more to allow the lamp and its
+         surroundings to cool.
+
+3 Loosen the clamp screw of the lamp replace cover plate,               Lamp replace    Clamp screw
+         and then remove the lamp replace cover plate.                     cover plate
+
+There is a clamping latch on the back of the lamp replace
+cover plate. Slide the cover plate up, and then remove it.
+
+                                                                                                            SHUTTER
+
+                                                                                        INCTE-NHSIGLIGFHIT
+
+                                                                              Latch                               ND
+                                                                                                                84
+
+                                                                                                                           2
+                                                                                                            16
+
+                                                                                                                          1
+                                                                                                            32
+
+4 Unhook the wire form of the lamp holder.                              Hook                                    Wire form
+         Remove the old lamp when replacing lamps.
+                                                                                        Unhook the wire
+         (1) Disconnect the lamp cable connector from the                                      form.
+                 connector on the equipment.
+
+         (2) Unhook the wire form and move it to the innermost.
+
+         (3) Pull out the old lamp from the lamp holder.
+
+         Do not break the used up lamps, but dispose of them as the
+         special industrial waste or dispose of them according to the
+         laws or rules of your local waste system.
+
+14
+III Instructions for Use
+
+5 Attach a new lamp.                                                           Flat springs  "TOP"
+         Set the new lamp with its "TOP" label side up. (See the right
+         figure.)
+
+(1) Align the lamp with the socket and insert the lamp. Flat springs
+       (See the arrow symbol in the right figure.)
+       Temporarily fix the lamp with the flat springs of the lamp
+       holder.
+
+(2) While pushing the lamp against the lamp holder,                      Hook
+       hook the wire form.
+       Check that the lamp is fixed firmly.
+
+(3) Connect the lamp cable connector to the connector                          Hook the wire form.
+       on the equipment.
+       Be careful about the direction of the connector.                                                          Lamp cable
+                                                                                                                 connector
+
+6 Put the lamp replace cover plate to its original position,             Lamp replace        Clamp screw
+         and then fix it by tightening the clamping screw.                  cover plate
+
+         Slide down the lamp replace cover plate to insert the latch on
+         the back of the plate into the panel.
+
+                                                                                                                 SHUTTER
+
+                                                                                             INCTE-NHSIGLIGFHIT
+
+                                                                               Latch                                   ND
+                                                                                                                     84
+
+                                                                                                                                2
+                                                                                                                 16
+
+                                                                                                                               1
+                                                                                                                 32
+
+15
+III Instructions for Use
+
+Turning on/off the lamp
+
+The mercury lamp turns on/off with the equipment power on/off.
+
+1 Before turning on the power supply
+         • Always follow all precautions written in "Safety Precautions" found at the beginning of this instruction
+              manual.
+         • Check that 10 minutes or more elapse after turning off the lamp before turning it on again.
+         • Check that the total accumulated lit time of the lamp with RUN TIME hrs. counter. If the indicator of the
+              counter exceeds the average life expectancy, 2,000 hours or "2000.0" in the indication of the counter, replace
+              lamp.
+
+2 Turn on the power by pressing down the power switch to                             LAMP           LAMP indicator
+         "|" side.
+                                                                                                    POWER indicator
+         • The power of the equipment turns on, and the mercury lamp
+              turns on too.
+
+• The POWER indicator on the front panel is lit. And the              RUN TIME hrs.  POWER
+    LAMP indicator flashes. When the mercury lamp is lit
+    correctly, the LAMP indicator becomes lit.                                                      POWER switch
+                                                                                                    "|" side: ON
+• The arc of the lamp will stabilize in about 10 minutes after                                      "0" side: OFF
+    being turned on.
+
+• For C-HGFIE (motorized type illuminator), indicators on the
+    HG controller display the equipment status.
+    (See "HG controller operation for C-HGFIE" on P. 18.)
+
+3 Open the shutter.
+         Only when the shutter is opened, Illumination is emitted from the equipment.
+         For details about the shutter operation, see the next page "Opening/closing the shutter."
+
+4 To turn off the lamp, turn off the power by pressing down the power switch to "0" side.
+         To turn on the lamp again, wait for 10 minutes or more to cool down the lamp.
+
+16
+                               III Instructions for Use
+
+Opening/closing the shutter
+
+This equipment has a mechanical shutter. You can control the light transmit/shield by operating the illuminator by the
+following operations:
+
+ For C-HGFI (manual operation type illuminator)                                                            SHUTTER                                  SHUTTER
+
+Rotate the shutter knob on the front side of the equipment to                       INCTE-NHSIGLIGFHIT
+open/close the shutter.
+The shutter closes when "●" is selected. And the shutter opens when                                                                                   ND
+"ο" is selected.                                                                                                                                    84
+
+ For C-HGFIE (motorized type illuminator)                                                                                                                     2
+                                                                                                                                               16
+Push the shutter button on the HG controller to open/close the
+shutter.                                                                                                                                                      1
+The shutter open/close state toggles when the shutter button is                                                                                32
+pressed. The OPEN indicator turns on when the shutter opens.
+                                                                                                            ○: Shutter opens.
+                                                                                                            ●: Shutter closes.
+
+                                                                               SHUTTER (shutter open/close) knob
+
+                                                                                                                          LAMP  OPEN POWER          OPEN indicator
+
+                                                                                                                                SHUTTER             SHUTTER button
+
+                                                                                                                          32 16 8      4  2  1
+
+                                                                                                                                   ND
+
+                                                                                                                                C-HGFIE
+                                                                                                                          HG CONTROLLER
+
+                                                                               SHUTTER (shutter open/close) button
+
+Controlling the lamp
+
+You can control the light in six steps by the optical system inside the equipment.
+
+   ND scale      32      16       8                                       4                             2                                           1
+
+Transmittance   3%     6.25%   12.5%                                    25%                             50%                                    100%
+ (Brightness)  (1/32)  (1/16)   (1/8)                                   (1/4)                           (1/2)                             (Not reduced)
+
+                                                                                                                          ND：Neutral Density
+
+ For C-HGFI (manual operation type illuminator)                                                            SHUTTER                                        ND
+                                                                                                                                                       84
+Rotate the ND select knob on the front of the equipment to control the              INCTE-NHSIGLIGFHIT
+light.
+Be sure to stop the knob at its click stop positions.                                                                                           16            2
+
+                                                                                                               ND                               32            1
+                                                                                                            84
+
+                                                                                                                       2
+                                                                                                        16
+
+                                                                                                                       1
+                                                                                                        32
+
+                                                                                                        ND select knob
+
+ For C-HGFIE (motorized type illuminator)                                                                                 LAMP  OPEN POWER
+
+Push the ND select button on the HG controller to control the light.                                                            SHUTTER                ND indicator
+                                                                                                                                                       ND select button
+There are two buttons for controlling the light. The right button is                                                      32 16 8      4  2  1
+used to increase the amount of light, and the left button to decrease
+the amount of light. The current brightness is displayed on the ND                                                                 ND
+indicator.
+                                                                                                                                C-HGFIE
+                                                                                                                          HG CONTROLLER
+
+                                                                                                        ND select button
+
+                               17
+                                            III Instructions for Use
+
+Operating the HG controller (only for the C-HGFIE)
+
+For the C-HGFIE, you can control operations of shutter open/close and lamp light control from the HG controller.
+Operation parts and indicators of the HG controller are described below.
+
+POWER indicator (green)                                                        Indicator brightness select switch
+It is lit when the power turns on.
+If the safety interlock activates, this                                        It changes indicator (LED) brightness in three
+indicator flashes.                                                             steps (bright/dark/off).
+
+OPEN indicator (green)                      LAMP  OPEN POWER
+It is lit when the shutter opens.
+The shutter opens/closes with the shutter         SHUTTER                      SHUTTER button
+button.                                                                        It toggles the shutter open/close status.
+                                                                               When the shutter opens, the OPEN indicator is
+LAMP indicator (yellow)                                                        lit.
+It is lit when the mercury lamp lights up.
+Before the lamp lights up correctly, it     32 16 8      4  2   1
+flashes after power on. When the lamp
+turns off, this indicator turns off too.             ND
+
+ND select buttons                                                              ND indicator
+
+It switches the light of the equipment in                                      It displays the current light amount. To control
+six steps. The selected amount of light                                        the light, use the right/left ND select buttons.
+(brightness) is displayed on the ND
+indicator.                                                                     ND scale 32 16  8        4               2  1
+
+The right button is used to increase the                              C-HGFIE  Transmittance 3% 6.25% 12.5% 25%         50% 100%
+amount of light, and the left button to                        HG CONTROLLER    (brightness) (1/32) (1/16) (1/8) (1/4)  (1/2) (not
+decrease the amount of light.
+                                            C-HGFIE-C HG controller                                                              reduced)
+
+Operating the RUN TIME hrs. counter                                                               LAMP
+
+The RUN TIME hrs. counter on the front panel is an hour meter of the           RUN TIME hrs.      POWER
+lamp to check the total accumulated lit time.
+                                                                               RUN TIME hrs.  Reset button
+The counter is incremented in 0.1 hour step (6 minutes) while the                   counter
+power is on (the power switch is the "|" side) and displays the total
+accumulated lit time of the lamp.                                              RUN TIME hrs. counter
+
+When a new lamp begins its life time, push the reset button of the
+counter to set the display as "0.0." When the counter displays "2000.0
+(2,000 hours)," the average life expectancy, replace the lamp with new
+one.
+
+Do not push the reset button except when the lamp replacing. That will
+confuse the replacement period.
+
+                                                            18
+IV Troubleshooting
+
+Even though it is not an equipment failure, this product performance itself can be adversely affected by misuse. If any of
+the following symptoms arise, be sure to first check the following table for possible causes before requesting service.
+
+Contact your nearest Nikon representative if the problem cannot be resolved using the following table.
+
+Problem                             Cause                                       Countermeasure
+
+The equipment does not work         The power cord is not connected to the      Connect the power cord securely.
+even though the power is turned     wall outlet, or connected incompletely.
+on (the power switch is "|" side).                                              Check the power ratings, voltage and
+                                    A power rating such as voltage does not     frequency, of the wall outlet with the
+                                    meet the requirements.                      input range of this equipment.
+
+                                    The fuse in the equipment is blown.         Contact your nearest Nikon
+                                                                                representative.
+
+The power is on. But the            The used lamp is not the specified type.    Use the specified lamp (Nikon C-LHGFI
+mercury lamp does not light up      The lamp life is over.                      HG lamp).
+and the LAMP indicator flashes.
+                                                                                Replace the lamp with a new.(P.14)
+
+                                    The lamp cable connector is not             Connect the lamp cable connector
+                                    connected correctly.                        properly.(P.14)
+
+The LAMP indicator is lit. But no The source side connector of the light        Push in the light guide fiber up to the
+illumination light is emitted from guide fiber is not connected correctly.      limited position, and tighten the clamp
+the light guide fiber.                                                          screw.
+
+                                    The shutter in the optical path is closed.  Operate the shutter open/close knob or
+                                                                                shutter button on the remote controller to
+                                                                                open the shutter.
+
+                                    The ND select knob stops at an              Rotate the knob to the click stop position.
+                                    intermediate position.
+
+The illumination from the light     The light guide fiber is not connected      Connect the light guide fiber correctly.
+guide fiber is dark.                correctly.
+
+                                    The light guide fiber is broken.            Replace the light guide fiber with a new
+                                                                                one.
+
+                                    An ND filter with low transmittance is in   Adjust the brightness with the ND select
+                                    the optical path.                           knob (for the manual operation type) or
+                                                                                the ND select button on the HG
+                                                                                controller.
+
+The mercury lamp turns off, the     The safety protection circuit was           Turn off the power and wait for 10
+POWER indicator flashes.            activated.                                  minutes or more to cool down the lamp.
+(For the C-HGFIE, an electronic                                                 Take measures to the cause of
+sound beeps too.)                                                               protection circuit activation. Then, turn
+                                                                                on the power again.(P.20)
+
+                                                                                For C-HGFIE (motorized type
+                                                                                illuminator), the ND indicator of the HG
+                                                                                controller displays the cause.(P.20).
+                                                                                Check it before turning off the power.
+
+Indicators on the HG controller     The indicator brightness select button is   Press the indicator brightness select
+do not light up. (Only for the      pressed to select "OFF" status.             button to change to "bright" or "dark"
+C-HGFIE)                                                                        status. (The status changes each time
+                                                                                the button is pressed.)
+
+The RUN TIME hrs. counter           The internal lithium battery for the RUN Change the battery. Contact your
+
+display disappeared. Or, the        TIME hrs. counter is just about dead. nearest Nikon representative.
+
+counter does not work correctly.
+
+                                    19
+                           IV Troubleshooting
+
+Safety protection circuit
+
+This equipment is provided with a safety protection circuit. The safety protection circuit is activated in the following cases:
+
+• The lamp replace cover plate is opened.
+• The temperature around the lamp rises abnormally.
+• The number of revolutions of the cooling fan for the lamp mounted in the equipment drops below a predetermined
+
+    level.
+• The number of revolutions of the cooling fan mounted on the rear panel drops below the predetermined level.
+
+If the safety protection circuit is activates, the following procedures are performed: the mercury lamp turns off, the lamp
+indicator turns off, and the power indicator flashes. For C-HGFIE (motorized type illuminator), an electronic sound beeps
+and the ND indicator on the HG controller displays the detected problem. (See the followings.)
+
+ Indication of detected abnormality (only for C-HGFIE)
+
+In case of C-HGFIE (motorized type illuminator), when the safety protection circuit is activated, one of 1, 2, 4, or 8 ND
+indicators on the HG controller lights up to indicate the cause of the problem.
+
+Indicator                                          Cause of problem
+     1                     The lamp replace cover plate is opened.
+     2                     Abnormal temperature around lamp
+     4                     Abnormal rotation of lamp cooling fan
+     8                     Abnormal rotation of rear cooling fan
+
+ Resetting the protection circuit
+
+Power off the equipment by turning off the power switch (the "0" side), and remove the problem that caused the
+activation of the protection circuit. Then, after waiting for 10 minutes or more until the lamp cools down, power on the
+equipment by turning on the power switch (the "|" side).
+
+If the safety protection circuit is activated again after the above procedure, the equipment may be broken. In such cases,
+contact your nearest Nikon representative.
+
+                           20
+ V Care and Maintenance
+
+Cleaning optical parts
+
+Do not let dust, fingerprint, and such get on the tip of the light guide fiber. Dirt will adversely affect the view of image. If
+the tip of the light guide fiber gets dirty, clean it as described below.
+• Brush away dust with a soft brush, or else gently wipe it off with gauze.
+• Only if there are fingerprints or grease, dampen lightly a piece of soft, clean cotton cloth, lens tissue, or gauze with
+
+   absolute alcohol (ethyl or methyl) and gently wipe off the dirt.
+• Do not use any organic solvent other than absolute alcohol. The light guide fiber joint surface may be degraded.
+• Absolute alcohol is highly flammable. Be careful when handling around open flames and when turning the power
+
+   switch on/off, and so on.
+• Follow the instructions provided by the manufacturer when using absolute alcohol.
+
+Cleaning painted components
+
+• Do not use organic solvents such as alcohol, ether, or paint thinner. Doing so may result in discoloration of painted
+   components or plastic components or in peeling of printed letters.
+
+• We recommend that you use a piece of silicon cloth to clean the equipment.
+• For persistent dirt, dampen a piece of gauze with neutral detergent and wipe gently.
+
+Cleaning the fan
+
+The filter for the cooling fan on the back of the equipment may be clogged with dust and dirt. (See the figures on P. 10
+and 11.) Clean the filter with a vacuum cleaner periodically.
+
+Battery for the RUN TIME hrs. counter
+
+The RUN TIME hrs. counter is equipped with a lithium battery. The life of the battery is approximately 7 years. When the
+battery goes dead, the counter display disappears or the counter does not work correctly. In such cases, contact your
+nearest Nikon representative.
+
+Storage
+
+• Store this equipment in a dry place where mold is not likely to form.
+• Put the dust-proof cover over this equipment to protect it from dust.
+• Before putting on the dust-proof cover, turn off the power switch of the equipment (flip it to the "0" position) and wait
+
+   until the lamp gets cool sufficiently
+• Store the light guide fiber and fiber adapter in a container or desiccator, with a drying agent.
+
+Periodical inspection (charged)
+
+Periodical inspections (expenses charged) of this equipment are recommended in order to maintain peak performance.
+Contact your nearest Nikon representative for details.
+
+                                                        21
+VI Controlling by External Equipment (C-HGFIE)
+
+C-HGFIE (motorized type illuminator) has a RS-232C interface and a shutter control signal I/O connector. You can
+control the illuminator with external equipment such as PCs through these interfaces.
+For programming and creating control hardware, follow the descriptions of this chapter.
+
+RS-232C interface
+
+Overview
+
+The C-HGFIE (motorized type illuminator) has a RS-232C interface. You can connect the illuminator with a PC or other
+equipment. Read the followings to use the RS-232C interface.
+
+Communication parameters
+
+Baud rate     9600 bps (fixed)
+Data length   8 bits (fixed)
+Parity bit    None
+Stop bit      1 bit (fixed)
+Flow control  None
+
+Connector pin assignments and cable specifications
+
+     Use a crossed type cable with D-sub 9 pin connectors.
+
+              (Reference) Crossed type cable on the market
+
+                                22
+                                    VI Controlling by External Equipment (C-HGFIE)
+
+Command format
+
+The data format used when this illuminator receives data from external equipment is referred to as "command format,"
+while that used when the system sends data is called "response format." In the following description, [ ] indicates a
+delimiter for explanation purpose and not data (characters) that is actually sent or received.
+
+ Command format
+      [A] [BBB] [C...C] [CR]
+
+[A]                     Command identifier (following three types)
+
+[BBB]                   Identifier                                              Description
+[C...C]
+                             f      Command with response when received
+                            c       Command without response when received
+                             r      Data request command
+
+                        Command name
+                        Parameter (if required)
+
+Response Format
+     [D] [BBB] [E...E] [CR] [LF]
+
+[D]                     Response identifier (following four types)
+
+[BBB]                   Identifier                                              Description
+[E...E]
+                            q       Response to f command
+                            o       Response when [f] or [c] command processing is normally terminated
+                            n       Response if an error occurs during [f], [c], or [r] command processing
+                            a       Response to [r] command (requested data)
+
+                        Command name
+                        Data ("A", error code, or requested data)
+
+Error Code                              Type                                                Description
+
+                  Code  Command error             Command identifier or command name is bad.
+                        Parameter error           Parameter is bad.
+                  1     Process timeout           Timeout error occurred in the motorized mechanism control.
+                  2     Receive buffer overflow   Received data exceeds the limit.
+                  3     Command overflow          Number of commands exceeds the limit for the drive table.
+                  4     Processing inhibit error  Processing is disabled in the software. Limit error or such.
+                  6     Initialization error      This illuminator has not initialized.
+                  7
+                  8                                                     * Code number 5 does not occur on this illuminator.
+
+                                                  23
+                        VI Controlling by External Equipment (C-HGFIE)
+
+Communication sequence
+
+[f] command
+
+                        [C-HGFIE]            [External equipment such as PC]
+                                   [f] command
+
+                                   [q] response
+
+             Command processing
+                                           [o] response
+
+                                   * If an error occurs in the command processing, [n] response is issued.
+
+[c] command
+
+                        [C-HGFIE]            [External equipment such as PC]
+                                   [c] command
+
+             Command processing
+                                           [o] response
+
+                                   * If an error occurs in the command processing, [n] response is issued.
+
+[r] command
+
+                        [C-HGFIE]             [External equipment such as PC]
+                                   [r] command
+
+             Command processing
+                                           [a] response
+
+                                                                   * If an error occurs in the command processing, [n] response is issued.
+
+Communication buffer
+
+Communication commands can be sent up to 100 commands (or 2048 characters) in a row without waiting for
+responses.
+However, the process sequence may be differ from the sent command order when multiple commands are sent.
+Normally, the sent order will be kept when drive commands for the same equipment are sent in a row.
+
+                                   24
+                          VI Controlling by External Equipment (C-HGFIE)
+
+Communication command
+
+ND control                                                                   Command                Response
+
+     1. Command list                                                     fNCW         qNCWA
+                                                                         cNCW         oNCW
+                                       Description of operation                       nNCW(2) (error response)
+                                                                         fNCC
+        ND forward rotation                                              cNCC         qNCCA
+        Rotate the ND to the next stop in the forward direction.                      oNCC
+        (address increment)                                              fNDM(1)      nNDD(2) (error response)
+        ND reverse rotation                                              cNDM(1)
+        Rotate the ND to the next stop in the reverse direction.                      qNDMA
+        (address decrement)                                              rNAR         oNDM
+        ND position specification                                                     nNDM(2) (error response)
+        Move the ND to the specified position.
+                                                                                      aNAR(1)
+        ND position read                                                              nNAR(2) (error response)
+        Read the ND position.
+
+2. Parameter              Position (address): 1 = ND1, 2 = ND2, 3 = ND4, 4 = ND8, 5 = ND16, and 6 = ND32
+                          Error code (See P.23.)
+                 (1)
+                 (2)
+
+Shutter control                                                              Command                Response
+     1. Command list
+                                                                         fSXC(1)      qSXCA
+                                       Description of operation          cSXC(1)      oSXC
+                                                                                      nSXC(3) (error response)
+        Shutter control
+        Control the shutter to the specified status.                                  aSXR(1)
+                                                                                      nSXR(3) (error response)
+hutter status read                                                       rSXR
+Read the shutter status.                                                              qSXTA
+                                                                                      oSXT
+Shutter control by schedule                                              fSXT(1):(2)  nSXT(3) (error response)
+Control the shutter to the specified status and reverse its              cSXT(1):(2)
+status at the specified time.
+
+                                       * See the note on the next page.
+
+2. Parameter              Status: 0 = reverse, 1 = open, or 2 = close
+                          Open time (4 bytes fixed): 0000 to 1000
+                 (1)      * 0001 denotes 0.1 second. Up to 100.0 seconds can be set in 0.1 second step.
+                 (2)
+                             However, 0000 denotes continuous open status.
+                 (3)      Error code (See P.23.)
+
+                                                                 25
+                            VI Controlling by External Equipment (C-HGFIE)
+
+3. Note for the shutter control by schedule (SXT command)
+      <Protocol>
+
+                            [C-HGFIE]                         [PC or so on]
+
+                                       cSXT1:0010
+
+           Shutter opens.                   oSXT
+            1 sec.                     (No response)
+           Shutter closes.
+
+<NOTE>
+
+The following limitations must be noted about this command.
+
+When a shutter control by schedule command is sent to this illuminator and the shutter open/close schedule is
+set, the following cases occur.
+
+(A) If a communication command other than shutter control commands is issued, that communication
+       command is processed.
+
+(B) If a shutter control command is issued, the shutter control command is processed.
+       The new shutter control command is processed, and the shutter control by schedule command is
+       disabled.
+
+(C) If another shutter control by schedule command is issued, the new command is processed.
+       The new schedule is enabled.
+
+The items of (A) and (B) are applied for shutter controls by the remote controller or external signals.
+
+<Example>                   [C-HGFIE]  [External equipment such as PC]
+
+           Shutter opens.                    cSXT1:0020       (1) Setting to close the
+                                                 oSXT             shutter after 2.0 sec.
+           (1.5 sec.)
+                                             cSXT2:0040                      Before 2.0 sec. time-lapse
+           Shutter opens.                        oSXT
+                                                              (2) Setting to close the
+           (1.0 sec.)                  cSXC1 (shutter close)      shutter after 4.0 sec.
+                                                 oSXC                         Before 4.0 sec. time-lapse
+           Shutter closes.
+                                                              (3) Shutter close command
+
+                                                              (4) Close the shutter and
+                                                                   return a response.
+                                                                   Specified schedule is
+                                                                   disabled.
+
+                                       26
+                      VI Controlling by External Equipment (C-HGFIE)
+
+Remote controller                                                        Command                Response
+
+     1. Command list                                                 cREM(1)      oREM
+                                                                     rREN         nREM(3) (error response)
+                                       Description of operation      cRIL(2)
+                                                                     rRIR         aREN(1)
+        Remote controller enable set                                              nREN(3) (error response)
+        Set the remote controller enabled.
+        Remote controller enable read                                             oRIL
+        Read the remote controller validity.                                      nRIL (3) (error response)
+        Remote controller LED brightness change
+        Change the remote controller LED brightness.                              aRIR(2)
+        Remote controller LED brightness read                                     nRIR(3) (error response)
+        Read the remote controller LED brightness.
+
+2. Parameter          Validity: 0 = disabled (initial condition), 1 = enabled
+
+                 (1)  * When the validity is disabled, the button operation on the remote controller is
+                         disabled. (No reaction even if a button is pressed.)
+                 (2)
+                 (3)  LED brightness: 0 = off, 1 = dark, 2 = bright, 9 = toggle (off → dark →bright → off
+                      →...)
+
+                      Error code (See P.23.)
+
+Program version read                                                     Command                Response
+     1. Command list
+                                                                     rVEN         aVEN(1)
+                                       Description of operation                   nVEN(2) (error response)
+
+        Version read *
+        Read the program version number.
+
+2. Parameter          Program version (5 bytes fixed): "V*.**"
+                      Error code (See P.23.)
+                 (1)
+                 (2)
+
+Program checksum read                                                    Command                Response
+     1. Command list
+                                                                     rSUM         aSUM(1)
+                                       Description of operation                   nSUM(2) (error response)
+
+        Checksum read *
+        Read the checksum of the program.
+
+2. Parameter          Program checksum (4 bytes fixed): "0000" to "FFFF" (hex)
+                      Error code (See P.23.)
+                 (1)
+                 (2)
+
+                                                                 27
+                   VI Controlling by External Equipment (C-HGFIE)
+
+Shutter control by external signal
+
+C-HGFIE (motorized type illuminator) has a connector to control opening/closing of the shutter by external equipment.
+You can use an external switch box, PC and so on, to control the shutter and to read the shutter status.
+To use the shutter control signal I/O connector, connect signals according to the description below.
+
+ Connector pin configuration
+
+       For the equipment side connector, a 3.5 mm diameter audio mini-stereo jack is adopted. Follow the instruction
+       below to make the connection.
+
+                   1: GND             Ground
+                   2: EX-SHT-IN       Shutter control signal input
+                   3: EX-SHT-OUT      Shutter control signal output
+
+Connector circuit
+      diagram
+
+ Usage                                                                       Signal                         Control
+                                                                              input                         signal
+1. Opening/closing of the shutter
+       Making a short circuit between the pin No. 2 (EXT-SHT-IN) and         The input signal terminal is configured to
+       No.1 (GND) performs switching of the shutter opening/closing.         feed the signal to the Schmidt trigger inverter
+       By connecting a momentary type switch, the shutter status can         through a 10 kΩ resistor.
+       be switched every time the switch is pressed.
+       Or, the shutter opening/closing is also possible by TTL level         Input terminal condition:
+       logical input. In this case, the shutter status is switched at every  High level threshold value: 2.31 V (min.)
+       fall edge (from high to low) of a signal.                             Low level threshold value: 0.3 V (max.)
+
+2. Shutter status read-out                                                                                  Signal
+       The pin No.3 (EXT-SHT-OUT) outputs the open collector output                                         output
+       of the transistor. The transistor is ON when the shutter is open,
+       and OFF when it is closed.
+
+                                                                             Control
+                                                                              signal
+
+                                                                             Pull-up condition
+                                                                             I: 30 mA (max.)
+                                                                             Pull-up voltage: +12 V (max.)
+
+                                  28
+VII Specifications
+
+Model                        C-HGFI Intensilight (Precentered Fiber Illuminator) (manual operation type)
+Shutter                      C-HGFIE Intensilight (Precentered Fiber Illuminator) (motorized type)
+Light control function
+Available mercury lamp       Shutter system:  light shield plate insertion/removal type
+                             Drive system:    manual operation type (C-HGFI) or motorized type (C-HGFIE)
+Available light guide fiber
+Input ratings                Light control system:punching metal rotation
+Power cord
+                             Light control range: ND1, ND2, ND3, ND4, ND8, ND16, and ND32 (6 steps)
+Dimensions and weight
+Remote controller            Wavelength range: 380 to 600 nm
+(only for C-HGFIE)
+                             Drive system:    manual operation type (C-HGFI) or motorized type (C-HGFIE)
+
+                             Model name:      Nikon C-LHGFI HG lamp
+
+                             Ratings:         130 W DC
+
+                             Lighting system: DC lighting
+
+                             Average service life*:2,000 hrs.
+
+                                              * The average service life is defined as the hours at which 50% or more
+                                                  normally working lamps still light up with the brightness of 50% or more of
+                                                  the initial optical characteristics after the usage of lifetime lighting (lighting
+                                                  cycle: repetition of 3.5 hours on, and then 0.5 hour off).
+
+                             Model name:      Nikon HG fiber 15 C-HGFIF15 (cable length 1.5 m)
+                             Core diameter:   Nikon HG fiber 30 C-HGFIF30 (cable length 3.0 m)
+                                              3 mm
+
+                             100 to 240 VAC (±10%), 50/60 Hz, 2.0 A
+
+                             For Japan:
+                                                         Detachable cord set with a PSE mark, 3 conductor type
+                                                         (3 conductor grounding Type HVCTF, 1.25 mm2, 3 m long
+                                                         maximum, rated at 125 VAC minimum.)
+
+                             For countries excluding Japan where the power supply is 100 to 120 VAC:
+                                                         UL Listed detachable cord set, 3 conductor grounding Type
+                                                         SVT, No.18 AWG, 3 m long maximum, rated at 125 VAC
+                                                         minimum.
+
+                             For countries where the power supply is 220 to 240 VAC:
+                                                         Approved according to EU/EN standards, 3 conductor
+                                                         grounding Type HO5VV-F, 3 m long maximum, rated at 250
+                                                         VAC minimum.
+
+                             Dimensions:      110 (W) x 283 (H) x 258 (D) mm
+                             Weight:          (C-HGFI/C-HGFIE main body excluding protruding portion)
+                                              approximately 6.0 kg (C-HGFI)
+                                              approximately 6.0 kg (C-HGFIE)
+
+                             Model name:      C-HGFIE-C HG controller
+                             Connector:       mini DIN 8 pin
+                             Cable length:    2.8 m
+                             Dimensions:      67 (W) x 122 (H) x 20 (D) mm (excluding protruding portion)
+                             Weight:          Approximately 0.2 kg
+
+                                              29
+                                      VII Specifications
+
+Communication function  Communication type:RS-232C compliance serial interface
+(only for C-HGFIE)
+Shutter control signal  Connector:    D-sub 9 pin
+(only for C-HGFIE)
+Operating environment   Connector:    3.5 mm diameter type stereo mini jack
+
+Storage environment     Temperature:  0 to +35°C
+Safety standard
+compliance              Relative humidity: 85% relative humidity maximum (no condensation)
+
+Acoustic Noise          Altitude:     2000 m maximum
+
+                        Pollution degree: Degree 2
+
+                        Installation category:Category II
+
+                        Electric shock protection class: Class I, indoor use only
+
+                        Temperature:  -20 to +60°C
+
+                        Relative humidity: 90% relative humidity maximum (no condensation)
+
+                        • CE marking
+                           • This product meets EU Low Voltage Directive requirements.
+                           • This product has obtained GS mark. (EN61010-1:2001)
+                           • This product meets EU EMC Directive requirements. (EN61326)
+
+                        • This is the UL-listed product.(UL61010-1 (Second Edition))
+
+                        • This product meets FCC Part 15B Class A requirements.
+
+                            This equipment has been tested and found to comply with the limits for a Class A digital
+                            device, pursuant to Part 15 of the FCC Rules.
+
+                            These limits are designed to provide reasonable protection against harmful interference when
+                            the equipment is operated in a commercial environment.
+
+                            This equipment generates, uses, and can radiate radio frequency energy and, if not installed
+                            and used in accordance with the instruction manual, may cause harmful interference to radio
+                            communications.
+
+                            Operation of this equipment in a residential area is likely to cause harmful interference in
+                            which case the user will be required to correct the interference at his own expense.
+
+                        • This Class A digital apparatus complies with Canadian ICES-003.
+
+                            Cet appreil numérique de classe A est conforme à la norme NMB-003 du Canada.
+
+                        • This product complies with Australian EMC. (AS/NZS C1SPR11 Group1 Class B)
+
+                        Less than 70 dB
+                        Maschinenlärminformations-Verordnung - 3. GPSGV, 06.01.2004:
+                        Der höchste Schalldruckpegel beträgt 70 dB(A) oder weniger gemäß EN ISO 7779
+
+                                      30
+VIII Connection to a Microscope
+
+Microscope  Epi illumination  Adapter                         HG fiber          Fiber illuminator
+main body   attachment
+
+TE2000-E    T-FL              FL Adapter T-FLA    HG Adapter  HG Fiber (1.5 m)  Precentered Fiber Illuminator
+TE2000-U    T-FL-E            FL Zoom Adapter     C-HGFIA     C-HGFIF 15        (manual operation type)
+TE2000-S                      T-FLZA                                            Intensilight C-HGFI
+                                                              HG Fiber (3 m)
+                                                              C-HGFIF 30        Precentered Fiber Illuminator
+                                                                                (motorized type)
+90i         D-FL              HG Adapter C-HGFIB                                Intensilight C-HGFIE
+
+            U-EPI-FL
+
+80i         D-DH-E DIH E
+
+            D-DH-E DIH M
+
+55i         J-FL              HG Adapter T1-HGFIA
+50i                           HG Fiber Adapter LV-HGFA
+TS-100      T1-FM
+LV100D      LV-UEPI2          Double Light Source Adapter
+LV100DA     LV-UEPI2A         LVUEPI2-DLS
+LV150
+LV150A
+
+                                                  31
+

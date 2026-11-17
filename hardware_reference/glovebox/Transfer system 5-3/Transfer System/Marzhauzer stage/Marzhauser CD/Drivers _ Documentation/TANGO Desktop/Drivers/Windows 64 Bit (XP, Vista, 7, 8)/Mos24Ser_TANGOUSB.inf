@@ -1,0 +1,173 @@
+;;/*********************************************************************
+;;
+;;  Tango USB High-Speed Serial Port Driver (MCS7820/40 chipset)
+;;
+;;  Ms24Ser_TANGOUSB.inf: Installation Script for Tango USB Devices
+;;
+;;  Target OS : 64-Bit Windows
+;;
+;;*********************************************************************/
+
+[version]
+Signature="$WINDOWS NT$"
+Class=Ports
+ClassGuid={4D36E978-E325-11CE-BFC1-08002BE10318}
+Provider=%ProviderName%
+DriverVer=02/06/2012,1.4.1.0
+CatalogFile=mos24ser_tangousb_x64.cat
+
+[DestinationDirs]
+DefaultDestDir  = 11        ;LDID_SYS
+CoClass.CoInstallers_CopyFiles=12       ;DIRID_DRIVERS
+
+[SourceDisksNames]
+2=%MosQuadPort.DiskName%,,,
+
+[SourceDisksFiles]
+;; NOTHING 
+
+;===============================
+; Driver Installation
+;===============================
+[Manufacturer]
+%MfgName%=MosQuadPortsList,NTamd64
+
+;
+; Manufacturer Name Section
+;
+[MosQuadPortsList.NTamd64]
+%MosQuadPort.ComPortName%=ComPort.NT,TANGOUSB\QUAD_SERIAL_INTERFACE
+
+
+;----------------------------------------
+; COM Port Install
+;----------------------------------------
+
+[ComPort.NT]
+AddReg=ComPort.NT.AddReg
+
+[ComPort.NT.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,mos24ser_TANGOUSB.sys
+
+;RegMaxTxPacketSize is valid 32 - 512K
+HKR,, "RegMaxTxPacketSize", 0x10001, 512
+
+;RegMaxTxPacketSize is valid 64 - 512K
+HKR,, "RegMaxRxPacketSize", 0x10001, 1024
+
+;RegUsbReadMaxPolls is valid 1 - 10
+HKR,, "RegUsbReadMaxPolls", 0x10001, 1
+
+;RegUsbStatusMaxPolls is valid 1 - 10
+HKR,, "RegUsbStatusMaxPolls", 0x10001, 1
+
+;RegEnableHwFlowControl is valid 0 - 1
+HKR,, "RegEnableHwFlowControl", 0x10001, 0
+
+HKR,, "DeviceControlReg0",	 0x10001, 01
+HKR,, "DeviceControlReg1",	 0x10001, 05
+HKR,, "DeviceControlReg2",	 0x10001, 36
+HKR,, "MaskBaudsLowToHigh",	 0x10001, 1
+HKR,, "WriteDCR",			 0x10001, 1
+HKR,, "ControlReg",			 0x10001, 0
+HKR,, "RS485EN",			 0x10001, 0
+HKR,, "IrDA",				 0x10001, 0
+HKR,, "DLL"	,				 0x10001, 1
+HKR,, "DLM"	,				 0x10001, 0
+HKR,, "CLK_SEL_REG",		 0x10001, 4
+HKR,, "RxSAMP",				 0x10001, 7
+HKR,, "ZLP",				 0x10001, 255
+HKR,, "ZLP_ENABLE",			 0x10001, 1
+HKR,, "THR1",				 0x10001, 0
+HKR,, "THR2",				 0x10001, 1
+HKR,, "ICG",				 0x10001, 0
+HKR,, "EN450MODE",			 0x10001, 0
+HKR,, "CUSTNAME", , %CUSTNAME%
+HKR,, "VID_PID_CUSTOMER", , %VID%"_"%PID%"_"%CUSTNAME%
+
+HKR,,EnumPropPages32,,"MsPorts.dll,SerialPortPropPageProvider"
+HKR,,EnumPropPages32,,"Mos24SerPropPage_TANGOUSB.dll,MosUSBSerPropPageProvider"
+HKR,,PortSubClass,1,01
+
+[ComPort.NT.HW]
+AddReg=ComPort.NT.HW.AddReg
+
+[ComPort.NT.Service.AddReg]
+;DebugLevel is valid 0 - 3
+HKR,"Parameters", "DebugLevel"       , 0x10001, 0
+HKR,"Parameters", "EXT_INTERRUPT_VAR", 0x10001, 0
+HKR,"Parameters", "WaitCount"        , 0x10001, 0
+HKR,"Parameters", "ClockStartReg"    , 0x10001, 0
+HKR,"Parameters", "ClockMultiReg"    , 0x10001, 64
+HKR,"Parameters", "PLL_N_REGs"       , 0x10001, 2
+HKR,"Parameters", "PLL_M_REGs"       , 0x10001, 1
+HKR,"Parameters", "CLK_MUX_REGs"     , 0x10001, 1
+HKR,"Parameters", "EXTERNAL_CLOCK"   , 0x00010000 , "33.0"
+HKR,"Parameters", "SafeRemovalIcon"  , 0x10001, 1
+
+[ComPort.NT.HW.AddReg]
+HKR,,"UpperFilters",0x00010000,"serenum"
+HKR,,"VID_PID_CUSTOMER", , %VID%"_"%PID%"_"%CUSTNAME%
+
+[ComPort.NT.Services]
+AddService=mos24ser_TANGOUSB,2,ComPort.NT.AddService
+AddService= Serenum,,Serenum_Service_Inst
+
+[ComPort.NT.CoInstallers]
+CopyFiles=CoClass.CoInstallers_CopyFiles
+AddReg = CoClass.CoInstallers_AddReg
+
+[CoClass.CoInstallers_AddReg]
+HKR,,CoInstallers32,0x00010000,"QuadCoInst_TANGOUSB.dll,CoInstaller"
+
+[CoClass.CoInstallers_CopyFiles]
+;; NOTHING TO COPY
+
+[ComPort.NT.AddService]
+DisplayName    = %CUSTNAME%%mos24ser.ServiceName%
+ServiceType    = 1           ; SERVICE_KERNEL_DRIVER
+StartType      = 3           ; SERVICE_DEMAND_START
+ErrorControl   = 0           ; SERVICE_ERROR_IGNORE
+ServiceBinary  = %12%\mos24ser_TANGOUSB.sys
+;LoadOrderGroup = Base
+;AddReg=ComPort.NT.Service.AddReg
+
+; -------------- Serenum Driver install section
+[Serenum_Service_Inst]
+DisplayName    = %Serenum.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\serenum.sys
+LoadOrderGroup = PNP Filter
+
+; -------------- USBSER Event Viewer Log Section
+[USBSER_Event_Log_AddService]
+AddReg = USBSER_Event_Log_AddReg
+
+[USBSER_Event_Log_AddReg]
+HKR,,EventMessageFile,0x00020000,"%%SystemRoot%%\System32\IoLogMsg.dll;%%SystemRoot%%\System32\drivers\mos24ser_QUADPORT.sys"
+HKR,,TypesSupported,0x00010001,7 
+
+;----------------------------------------------
+; User readable strings
+;----------------------------------------------
+[Strings]
+ProviderName="Maerzhaeuser Wetzlar GmbH & Co. KG"
+MfgName="Maerzhaeuser Wetzlar GmbH & Co. KG"
+DiskName="MW Tango USB Driver"
+MosQuadComp.DevName="Tango USB-Port"
+mos24ser.ServiceName="Tango USB-Port Driver"
+PortsClassName = "Ports (COM)"
+MosQuadPort.ComPortName="Tango USB-Port"
+Serenum.SVCDESC = "Serenum Filter Driver"
+Enumerator = "Serial Enumerator"
+MosQuadComp.DiskName = "CD Tango"
+CUSTNAME = "TANGOUSB"
+VID = "1C94"
+PID = "0076" ;7840
+
+;-----------------------
+; END OF FILE
+;-----------------------

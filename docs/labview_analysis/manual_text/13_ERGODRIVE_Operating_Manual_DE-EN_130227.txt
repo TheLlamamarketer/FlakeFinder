@@ -1,0 +1,763 @@
+                                                 Märzhäuser Wetzlar GmbH & Co. KG
+                                                 In der Murch 15  D-35579 Wetzlar
+
+                                                 Tel.: +49 6441 9116-0
+                                                 Fax: +49 6441 9116-40
+
+                                                 info@marzhauser.com
+                                                 www.marzhauser.com
+
+Betriebsanleitung
+Operating Manual
+
+       ERGODRIVE
+
+        Bestell-Nr. / Order No.
+ 00-27-322-1600 (ERGODRIVE 2)
+ 00-27-322-1500 (ERGODRIVE 3)
+
+Abb. zeigt ERGODRIVE 3 / Fig. shows ERGODRIVE 3
+Betriebsanleitung / Operating Manual
+ERGODRIVE
+Version: 27.02.2013
+
+Bestellinformation / Order Information:
+Bestell-Nr. / Order-No.
+00-27-322-1600 (ERGODRIVE 2)
+00-27-322-1500 (ERGODRIVE 3)
+
+Ansprechpartner / Contact:
+Kunden Service Center / Customer Service Center
+Tel.: +49 6441 9116-36
+service@marzhauser.com
+
+Information zur Entsorgung / Disposal Information:
+WEEE Reg.-Nr. DE 46025750 / WEEE Reg. No. DE 46025750
+
+© 2013 Märzhäuser Wetzlar GmbH & Co. KG
+          In der Murch 15
+          35579 Wetzlar
+         Germany
+
+Alle Rechte vorbehalten. Der Nachdruck, auch auszugsweise, ist nur mit schriftlicher
+Genehmigung von Märzhäuser Wetzlar GmbH & Co. KG gestattet.
+
+All rights reserved. Any complete or partial copy requires written authorization from
+Märzhäuser Wetzlar GmbH & Co. KG.
+       Betriebsanleitung ERGODRIVE         Seite
+      Operating Manual ERGODRIVE
+                                                2
+   Inhaltsverzeichnis / Index of contents       3
+                                                4
+Titel                                           5
+                                                6
+   1. Vorwort                                   6
+   2. Sicherheitshinweise                       7
+   3. Technische Daten                          9
+   4. Lieferumfang                            11
+   5. Bedienelemente                          11
+   6. Anschlüsse                              12
+   7. Koaxialtrieb
+   8. Funktionen                           Page
+   9. Wartung
+ 10. Gewährleistung und Transportschäden      13
+ 11. Entsorgung                               14
+                                              15
+Title                                         16
+                                              17
+   1. Preface                                 17
+   2. Safety Instructions                     18
+   3. Technical Data                          20
+   4. Scope of Supply                         22
+   5. Operating elements                      22
+   6. Connections                             23
+   7. Coaxial drive
+   8. Functions
+   9. Maintenance
+ 10. Guarantee and Damages in Transit
+ 11. Disposal
+
+00-27-322-1500 / 00-27-322-1600            Seite / Page 1 - 21
+        Betriebsanleitung ERGODRIVE
+        Operating Manual ERGODRIVE
+
+    1. Vorwort
+
+Sehr geehrter Kunde,
+
+vielen Dank, dass Sie sich für das Bedienelement ERGODRIVE aus unserem Hause
+entschieden haben.
+Nachfolgend wird das Gerät kurz “ERGODRIVE” genannt.
+
+Lesen Sie diese Betriebsanleitung sorgfältig und in Ruhe durch. Achten Sie insbesondere
+auf die Warnhinweise im Text und auf das Kapitel „Sicherheitshinweise“.
+
+Dies ist die Voraussetzung für
+    sichere Handhabung,
+    gute Arbeitsergebnisse und
+    möglichst störungsfreien Betrieb.
+
+Sollten Sie Fragen haben, auf die Sie in dieser Betriebsanleitung keine Antwort finden,
+schreiben Sie uns eine E-Mail an:
+service@marzhauser.com
+
+Wir helfen Ihnen gerne so schnell wie möglich weiter.
+
+Ihr Team von Märzhäuser Wetzlar
+
+00-27-322-1500 / 00-27-322-1600  Seite / Page 2 - 21
+   Betriebsanleitung ERGODRIVE
+  Operating Manual ERGODRIVE
+
+2. Sicherheitshinweise
+
+                                            WICHTIGE HINWEISE
+        ► Lesen Sie diese Betriebsanleitung vor der Inbetriebnahme vollständig
+
+           durch. Beachten Sie insbesondere die Warnhinweise im Text.
+        ► Bewahren Sie alle mit diesem Gerät gelieferten Unterlagen auf, damit Sie
+
+           sich bei Bedarf informieren können.
+        ► Bewahren Sie den Kaufbeleg für eventuelle Garantiefälle auf.
+        ► Wenn Sie das Gerät verleihen oder verkaufen, geben Sie alle mit-
+
+           gelieferten Geräteunterlagen mit.
+        ► Für Schäden, die entstehen, weil diese Betriebsanleitung nicht beachtet
+
+           wurde, übernimmt der Hersteller keine Haftung.
+
+                                                    WARNUNG
+        Bei sicherheitsrelevanten Änderungen des Gerätes oder seines Betriebs-
+        verhaltens Gerät sofort stillsetzen.
+
+                                                    VORSICHT
+        Veränderungen, An- und Umbauten am Gerät, die die Sicherheit beeinträchti-
+        gen können, sind nicht ohne Genehmigung des Herstellers vorzunehmen!
+
+                                                     HINWEIS
+        Ersatzteile müssen den vom Hersteller festgelegten technischen Anforderungen
+        entsprechen. Dies ist bei Originalersatzteilen immer gewährleistet.
+
+00-27-322-1500 / 00-27-322-1600  Seite / Page 3 - 21
+Betriebsanleitung ERGODRIVE
+Operating Manual ERGODRIVE
+
+3. Technische Daten
+
+                                 ERGODRIVE 2                ERGODRIVE 3
+
+Bestellnummer                    00-27-322-1600             00-27-322-1500
+Anzahl der Achsen
+Auflösung XY                     2 (XY)                     3 (XYZ)
+Auflösung Z
+Versorgungsspannung              100.000 Schritte / Umdrehung
+Stromaufnahme
+Schnittstelle                    —                     480 Schritte / Umdrehung
+Abmessungen
+Material                                         +5 V
+Gewicht inkl. Kabel
+Oberfläche                                       70 mA
+
+                                 HD D-Sub 15 Pol Stecker (Anschluss an TANGO HDI)
+
+                                 ca. 138 x 165 x 188 mm (L x B x H)
+
+                                                 Aluminium
+
+                                 ca. 1,8 kg                 ca. 1,9 kg
+
+                                 Eloxalschicht, schwarz lackiert
+
+00-27-322-1500 / 00-27-322-1600                             Seite / Page 4 - 21
+      Betriebsanleitung ERGODRIVE
+     Operating Manual ERGODRIVE
+
+   4. Lieferumfang
+
+     1
+                                                                  2
+
+                                                    3
+
+Abb. 1: Lieferumfang
+
+Nr. Bezeichnung                             Anzahl
+                                                1
+1 ERGODRIVE (Abb. zeigt ERGODRIVE 3)            1
+
+2 Verbindungskabel                              1
+
+3  Innensechskantschlüssel SW 3,0
+   (an Unterseite des ERGODRIVE befestigt)
+
+00-27-322-1500 / 00-27-322-1600                                      Seite / Page 5 - 21
+Betriebsanleitung ERGODRIVE
+Operating Manual ERGODRIVE
+
+5. Bedienelemente
+
+                                          Bedienelemente:
+
+                                          1. Verstellbarer Koaxialtrieb
+
+                                          2. Z-Rad (nur bei ERGODRIVE 3)
+
+1                                         3. F1-Taste
+
+                                 2        4. Z-Taste (nur bei ERGODRIVE 3)
+                                          5. XY-Taste
+
+                                 34       Die Tasten 3-5 sind rechts und links vorhanden und
+                                       5  parallel geschaltet. Somit ist eine Rechts- und
+                                          Linkshandbedienung möglich.
+
+                                          Anmerkung:
+                                          Die XY-Taste sitzt beim ERGODRIVE 2 an der Position
+                                          der Z-Taste.
+
+Abb. 2: Bedienelemente                    ERGODRIVE anschließen:
+
+    6. Anschlüsse                         Schalten Sie Ihre TANGO-Steuerung aus.
+                                          Verbinden Sie die Buchse A am ERGODRIVE und die
+                     A                    HDI-Buchse der TANGO-Steuerung mit dem
+                                          Verbindungskabel (2).
+                                          Schalten Sie Ihre TANGO-Steuerung ein.
+                                          Der ERGODRIVE ist nun betriebsbereit.
+
+                                          Anmerkung:
+
+                                          An der Buchse B können Sie weitere Geräte
+
+                                 B        anschließen, wie z. B. ein externes Z-Rad oder eine
+                                          Z-Taste.
+
+Abb. 3: Anschlüsse                                                       Seite / Page 6 - 21
+
+00-27-322-1500 / 00-27-322-1600
+Betriebsanleitung ERGODRIVE
+Operating Manual ERGODRIVE
+
+7. Koaxialtrieb
+
+                                              Verstellbarer Koaxialtrieb:
+
+                                              Der Koaxialtrieb kann in der vertikalen und in der
+                                              horizontalen Position angepasst werden.
+
+                                              Um die vertikale Position der Triebknöpfe zu
+                                              verändern, verschieben Sie diese entlang der
+                                              Triebachse in die gewünschte Position.
+
+Abb. 4: Verstellen des Koaxialtriebs in vertikaler Position
+
+                                                           Verstellbarer Koaxialtrieb:
+
+                                                           Um die horizontale Position der Triebknöpfe zu
+                                                           verändern, lösen Sie die gekennzeichneten Schrauben
+                                                           mit dem Innensechskantschlüssel SW 3,0 (3).
+                                                           Verschieben Sie den Trieb in die gewünschte Position.
+                                                           Ziehen Sie die gekennzeichneten Schrauben mit dem
+                                                           Innensechskantschlüssel SW 3,0 (3) fest.
+
+Abb. 5: Verstellen der horizontalen Position  Seite / Page 7 - 21
+
+00-27-322-1500 / 00-27-322-1600
+Betriebsanleitung ERGODRIVE
+Operating Manual ERGODRIVE
+
+       B                          Torsionseinstellung:
+      A
+                                  Y-Achse:
+                               D  Halten Sie den Triebknopf A fest.
+                              C   Verstellen Sie den Rändelknopf B im Uhrzeigersinn für
+                                  ein kleineres bzw. gegen den Uhrzeigersinn für ein
+Abb. 6: Torsion einstellen        größeres Drehmoment des Y-Triebes.
+
+                                  X-Achse:
+                                  Verschieben Sie den Triebknopf C ganz nach unten.
+                                  Halten Sie den Triebknopf C fest.
+                                  Verstellen Sie den Rändelknopf D im Uhrzeigersinn für
+                                  ein größeres bzw. gegen den Uhrzeigersinn für ein
+                                  kleineres Drehmoment des X-Triebes.
+
+00-27-322-1500 / 00-27-322-1600   Seite / Page 8 - 21
+Betriebsanleitung ERGODRIVE
+Operating Manual ERGODRIVE
+
+8. Funktionen
+
+                                            Z-Rad (nur bei ERGODRIVE 3):
+
+                                            Das Z-Rad (2) steuert die Z-Verstellung Ihres Systems.
+
+                                            Einstellungen für die Z-Achse können Sie in der
+                                            Software Ihrer Steuerung vornehmen.
+
+                                     2
+
+Abb. 7: Z-Rad (nur bei ERGODRIVE 3)
+
+                                           F1-Taste:
+                                           Die F1-Taste (3) kann frei mit Funktionen belegt
+                                           werden (z. B. Snapshot-Funktion).
+                                           Weitere Informationen entnehmen Sie bitte der Bedien-
+                                           ungsanleitung Ihrer Steuerungssoftware.
+
+                                     3
+
+Abb. 8: F1-Taste                     Seite / Page 9 - 21
+
+00-27-322-1500 / 00-27-322-1600
+Betriebsanleitung ERGODRIVE
+Operating Manual ERGODRIVE
+
+                                                 XY-Taste:
+
+                                                 Durch Drücken und Halten der XY-Taste (5) kann auf
+                                                 eine zuvor programmierte 2. Verfahrgeschwindigkeit
+                                                 für die X- und Y-Achse umgeschaltet werden.
+
+                                                 Werksseitig sind 14 mm/Umdrehung und beim Be-
+                                                 tätigen der XY-Taste 1,4 mm/Umdrehung eingestellt.
+
+                                                 Anmerkung:
+                                                 Die XY-Taste sitzt beim ERGODRIVE 2 an der Position
+                                                 der Z-Taste.
+
+                                 5
+
+Abb. 9: XY-Taste
+
+                                              Z-Taste (nur bei ERGODRIVE 3):
+                                              Durch Drücken und Halten der Z-Taste (4) kann auf
+                                              eine zuvor programmierte 2. Verfahrgeschwindigkeit
+                                              für die Z-Achse umgeschaltet werden.
+                                              Werksseitig sind 0,1 mm/Umdrehung und beim Be-
+                                              tätigen der Z-Taste 1,0 mm/Umdrehung eingestellt.
+
+                                         4
+
+Abb. 10: Z-Taste (nur 3-Achsen Version)  Seite / Page 10 - 21
+
+00-27-322-1500 / 00-27-322-1600
+Betriebsanleitung ERGODRIVE
+Operating Manual ERGODRIVE
+
+9. Wartung
+
+Eine Wartung an Ihrem ERGODRIVE ist nicht notwendig. Kontaktieren Sie bei Unregel-
+mäßigkeiten, wie z. B. Störgeräuschen oder Fehlverhalten, unser Kunden Service Center
+unter der Rufnummer +49 6441 9116-36 oder per E-Mail an service@marzhauser.com.
+
+10. Gewährleistung und Transportschäden
+
+Märzhäuser Wetzlar GmbH & Co. KG übernimmt für den ERGODRIVE eine Gewähr-
+leistung von 24 Monaten, beginnend ab dem Tag der Auslieferung.
+
+Innerhalb dieser Gewährleistungszeit                       HINWEIS
+beseitigt die Märzhäuser Wetzlar GmbH &
+Co. KG kostenfrei alle Mängel, die nach-  Bewahren Sie die Verpackung für eine
+weislich auf Material- oder Fertigungs-   eventuelle Rücksendung auf.
+fehler zurückzuführen sind.
+
+Um Ihnen schnell helfen zu können, bitten wir Sie, folgende Informationen bereitzuhalten:
+
+1. Gerätetyp       Type:
+2. Artikel-Nummer  Article-No:
+3. Serien-Nummer   Serial-No:
+
+Wir empfehlen Ihnen, diese Daten von dem Typenschild des ERGODRIVE in
+obenstehende Tabelle zu übertragen. Somit haben Sie sie schnell zur Hand.
+
+Darüber hinausgehende Gewährleistungsansprüche sowie Ansprüche wegen
+Mangelfolgeschäden an der Kaufsache selbst sind ausgeschlossen.
+
+Mängel, die auf unüblichen oder außergewöhnlichen Gebrauch sowie unsachgemäßer
+Behandlung beruhen, sind von der Gewährleistung nicht gedeckt.
+Änderungen oder Eingriffe, die ohne unsere Genehmigung vorgenommen wurden, sind
+aus dieser Gewährleistung ausgeschlossen.
+
+Falls Sie eine Lieferung nicht korrekt oder mit Transportschäden erhalten haben, wenden
+Sie sich bitte innerhalb von 24 Stunden an unser Kunden Service Center unter der
+Rufnummer +49 6441 9116-36 oder per E-Mail an service@marzhauser.com.
+Dokumentieren Sie den Zustand sofort, am besten mit Bildern, so dass eine schnelle
+Abwicklung möglich ist. Zu spät gemeldete Reklamationen können nicht anerkannt
+werden.
+
+00-27-322-1500 / 00-27-322-1600           Seite / Page 11 - 21
+        Betriebsanleitung ERGODRIVE
+        Operating Manual ERGODRIVE
+
+    11. Entsorgung
+
+Der ERGODRIVE wird vom Hersteller kostenfrei zurückgenommen und fachgerecht
+entsorgt.
+
+Bitte senden Sie zu diesem Zweck den ERGODRIVE an folgende Adresse:
+
+Märzhäuser Wetzlar GmbH & Co. KG
+Kunden Service Center
+In der Murch 15
+D-35579 Wetzlar
+
+Entsorgen Sie Elektronikschrott nicht mit dem normalen Hausmüll.
+
+Richtlinie 2002/96/EG (WEEE)
+
+Die folgenden Informationen sind für Sie als Endverbraucher relevant,
+wenn auf Ihrem Gerät das nebenstehende Symbol aufgebracht ist.
+
+Dieses Symbol bedeutet, dass das Produkt aufgrund der bestehenden
+Vorschriften als Elektro- oder Elektronikgerät eingestuft ist und der EU-
+Richtlinie 2002/96/EG (WEEE) entspricht. Daher darf das Gerät nach
+seinem Lebensende nicht mit normalem Haushaltsmüll entsorgt werden.
+Das Gerät ist kostenfrei entweder an eine für Elektro- oder Elektronikgeräte
+zuständige Sammelstelle oder an einen Wiederverkäufer beim Kauf eines
+Neuproduktes zu übergeben.
+
+Der Endverbraucher ist für die Übergabe des Altgerätes an eine geeignete Sammelstelle
+verantwortlich. Anderenfalls macht er sich aufgrund der geltenden Gesetze über die
+Müllentsorgung strafbar.
+
+Eine ordnungsgemäße getrennte Müllsammlung der Altgeräte zu Recyclingzwecken und
+eine umweltgerechte Entsorgung vermeiden Umwelt- und Gesundheitsschäden und er-
+möglichen die Wiederverwendung der Gerätebestandteile.
+
+Für weitere Informationen über die vorhandenen Sammelstellen wenden Sie sich bitte an
+Ihre Gemeinde oder an die Verkaufsstelle, wo Sie das Gerät gekauft haben.
+
+Die Hersteller und Importeure werden Ihre Verantwortung für das Produktrecycling und
+die umweltgerechte Entsorgung sowohl direkt als auch durch Teilnahme an einem Kol-
+lektivsystem gerecht.
+
+00-27-322-1500 / 00-27-322-1600  Seite / Page 12 - 21
+        Betriebsanleitung ERGODRIVE
+        Operating Manual ERGODRIVE
+
+     1. Preface
+
+Dear customer!
+
+We congratulate you to purchasing this operating device ERGODRIVE made by
+Märzhäuser Wetzlar and in the following briefly referred to as "ERGODRIVE".
+
+Please read these instructions carefully and thoroughly, especially those chapters and
+sections containing safety information as well as the chapter “Safety Instructions”.
+
+This is an essential requirement for:
+    safe use,
+    good working results, and
+    operation without interference.
+
+In case of any remaining questions after having studied these instructions please write an
+E-mail to service@marzhauser.com, briefly stating the problem.
+
+We will come back to you as soon as possible.
+
+Your Märzhäuser Wetzlar Team
+
+00-27-322-1500 / 00-27-322-1600  Seite / Page 13 - 21
+   Betriebsanleitung ERGODRIVE
+   Operating Manual ERGODRIVE
+
+2. Safety Instructions
+
+                                        IMPORTANT INFORMATION
+        ► Before operating, study instructions completely, especially the passages
+
+            concerning safety.
+        ► Keep all documents, provided with this device in case needed later.
+        ► Keep sales receipt in case of any guarantee claims.
+        ► When lending out or selling the device, make sure to provide all
+
+            documents, which belong to the device.
+        ► The manufacturer cannot be held responsible for any damage originating
+
+            from not complying with this Operating Manual.
+
+                                                    WARNING
+        In case of any safety relevant change in the device’s usual operation or
+        behavior shut down the device immediately.
+
+                                                   ATTENTION
+        For safety reasons do not carry out any alteration of the device, including
+        adding parts, unless this has been expressly stated by manufacturer!
+
+                                                 PLEASE NOTE
+        All spare parts must correspond with manufacturer’s technical requirements.
+        This is always guaranteed when using original spare parts.
+
+00-27-322-1500 / 00-27-322-1600  Seite / Page 14 - 21
+Betriebsanleitung ERGODRIVE
+Operating Manual ERGODRIVE
+
+3. Technical Data
+
+                                 ERGODRIVE 2                ERGODRIVE 3
+
+Order number                     00-27-322-1600             00-27-322-1500
+Number of axes
+Resolution XY                    2 (XY)                     3 (XYZ)
+Resolution Z
+Supply voltage                      100,000 steps/revolution
+Current consumption
+Interface                        —                          480 steps/revolution
+Dimensions
+Material                                         +5 V
+Weight incl. cable
+Surface                                          70 mA
+
+                                 HD D-Sub 15-pin plug (connection toTANGO HDI)
+
+                                 approx. 138 x 165 x 188 mm (L x B x H)
+
+                                                 aluminium
+
+                                 approx. 1.8 kg             approx. 1.9 kg
+
+                                 anodic coating, black lacquered
+
+00-27-322-1500 / 00-27-322-1600                               Seite / Page 15 - 21
+   Betriebsanleitung ERGODRIVE
+  Operating Manual ERGODRIVE
+
+4. Scope of Supply
+
+  1
+                                                               2
+
+                                                3
+
+Fig. 1: Scope of supply
+
+No. Description                          Units
+ 1 ERGODRIVE (figure shows ERGODRIVE 3)    1
+ 2 Connecting cable                        1
+ 3 Allen key 3.0 (attached underneath)     1
+
+00-27-322-1500 / 00-27-322-1600                                   Seite / Page 16 - 21
+Betriebsanleitung ERGODRIVE
+Operating Manual ERGODRIVE
+
+5. Operating elements
+
+                                          Operating elements:
+
+                                          1. Adjustable coaxial drive
+
+                                          2. Z-wheel (only with ERGODRIVE 3)
+
+1                                         3. F1-key
+
+                                 2        4. Z-key (only with ERGODRIVE 3)
+                                          5. XY-key
+
+                                 34       Keys 3-5 are positioned both left and right and are
+                                       5  switched parallel. This enables both right-handed and
+                                          left-handed operation.
+
+                                          Important notice for ERGODRIVE 2:
+                                          XY-key is located at Z-key.
+
+Fig. 2: Operating elements                Connecting the ERGODRIVE:
+
+    6. Connections                        Turn off your TANGO controller.
+                                          First connect cable (2) to interface A of ERGODRIVE,
+                     A                    then to the HDI interface of TANGO controller.
+                                          Turn on your TANGO controller.
+                                          ERGODRIVE is ready for use now.
+
+                                          Notice:
+                                          Interface B is for connecting further components, e.g.
+                                          external Z-wheel or Z-key.
+
+                                 B
+
+Fig. 3: Connections                                                    Seite / Page 17 - 21
+
+00-27-322-1500 / 00-27-322-1600
+Betriebsanleitung ERGODRIVE
+Operating Manual ERGODRIVE
+
+7. Coaxial drive
+
+                                                           Adjustable coaxial drive:
+
+                                                           The coaxial drive is adjustable in both vertical and
+                                                           horizontal position.
+
+                                                           To adjust the vertical position of the drive wheels, slide
+                                                           them along the drive axis into designated position.
+
+Fig. 4: Adjusting the coaxial drive's vertical position
+
+                                                           Adjustable coaxial drive:
+
+                                                           To adjust the horizontal position of the drive wheels,
+                                                           loosen marked screws with Allen key 3.0 (3).
+                                                           Shift drive into designated position.
+                                                           Retighten marked screws with Allen key 3.0 (3).
+
+Fig. 5: Adjusting the coaxial drive's horizontal position  Seite / Page 18 - 21
+
+00-27-322-1500 / 00-27-322-1600
+Betriebsanleitung ERGODRIVE
+Operating Manual ERGODRIVE
+
+       B                          Adjusting the torque:
+      A
+                                  Y-axis:
+                               D  Firmly hold drive wheel A and adjust knurled bar B
+                              C   clockwise to reduce torque of the Y-drive; adjust anti-
+                                  clockwise to increase.
+Fig. 6: Adjusting the torque
+                                  X-axis:
+                                  Shift drive wheel C down as far as it will go.
+                                  Firmly hold drive wheel C and adjust knurled bar D
+                                  clockwise to increase torque of the X-drive; adjust anti-
+                                  clockwise to reduce.
+
+00-27-322-1500 / 00-27-322-1600   Seite / Page 19 - 21
+Betriebsanleitung ERGODRIVE
+Operating Manual ERGODRIVE
+
+8. Functions
+
+                                               Z-wheel (only with ERGODRIVE 3):
+
+                                               The Z-wheel (2) adjusts your system’s Z-axis.
+
+                                               To adjust the Z-axis, follow the instructions of your
+                                               controller’s software.
+
+                                         2
+
+Fig. 7: Z-wheel (only with ERGODRIVE 3)
+
+                                            F1-key:
+
+                                            The F1-key (3) can be allocated with functions
+                                            individually, e.g. snapshot function.
+
+                                            For further information, please study the operating
+                                            manual of your controller’s software.
+
+                                         3
+
+Fig. 8: F1-key                              Seite / Page 20 - 21
+
+00-27-322-1500 / 00-27-322-1600
+Betriebsanleitung ERGODRIVE
+Operating Manual ERGODRIVE
+
+                                                 XY-key:
+                                                 To switch to a second, pre-programmed travel speed
+                                                 of the X-axis and Y-axis, press and hold XY-key (5).
+                                                 Ex-works settings are 14 mm/rev. and 1.4 mm/rev.
+                                                 when pressing XY-key.
+                                                 Important notice for ERGODRIVE 2:
+                                                 XY-key is located at Z-key.
+
+                                 5
+
+Fig. 9: XY-key
+
+                                             Z-key (only with ERGODRIVE 3):
+                                             To switch to a second, pre-programmed travel speed
+                                             of the Z-axis, press and hold Z-key (4).
+                                             Ex-works settings are 0.1 mm/rev. and 1.0 mm/rev.
+                                             when pressing Z-key.
+
+                                        4
+
+Fig. 10: Z-key (only with ERGODRIVE 3)  Seite / Page 21 - 21
+
+00-27-322-1500 / 00-27-322-1600
+Betriebsanleitung ERGODRIVE
+Operating Manual ERGODRIVE
+
+    9. Maintenance
+
+Your ERGODRIVE requires no maintenance. Should irregularities such as internal noise
+or malfunction occur please contact our Customer Service Center on +49 6441 9116-36
+or via E-mail to service@marzhauser.com.
+
+10. Guarantee and Damages in Transit
+
+Märzhäuser Wetzlar GmbH & Co. KG issues a guarantee of 24 months for the
+ERGODRIVE, beginning on the date of delivery.
+
+Within this warranty period Märzhäuser              PLEASE NOTE
+Wetzlar GmbH & Co. KG will remedy any
+faults which have been proved to        Please retain the packaging for a
+originate from material defect or from  possible return consignment.
+manufacturing fault free of charge.
+
+Please keep following information ready so that we can help you quickly:
+
+1. Device Model   Type:
+2. Item Number    Article-No:
+3. Serial Number  Serial-No:
+
+We recommend you to transfer this data to the above-mentioned table so that you have
+the information at hand in case required.
+
+Any further guarantee claims or claims due to consequential harm caused by a defect are
+excluded.
+
+Any defects based on untypical or unusual use or on improper treatment are not covered
+by the guarantee. Any claims are excluded from this guarantee if alteration or
+modifications have been carried out without our previous authorisation.
+
+Should you receive any faulty delivery or with damages in transit, please contact the
+Customer Service Center within 24 hours by phone on +49 6441 9116-36 or by E-mail at
+service@marzhauser.com.
+
+Please document the state of delivery immediately, best of all with images, so that quick
+transaction is possible. We cannot accept any complaints reported too late.
+
+00-27-322-1500 / 00-27-322-1600         Seite / Page 22 - 21
+        Betriebsanleitung ERGODRIVE
+        Operating Manual ERGODRIVE
+
+    11. Disposal
+
+The ERGODRIVE can be returned to the manufacturer cost-free for appropriate disposal.
+
+To do so please send the ERGODRIVE to the following address:
+
+Märzhäuser Wetzlar GmbH & Co. KG
+Customer Service Center
+In der Murch 15
+D-35579 Wetzlar
+
+Do not dispose electronic waste as part of your normal domestic waste.
+
+Directive 2002/96/EC (WEEE)
+
+The following consumer information is relevant for you if you find this icon
+on your device.
+
+This icon means that on account of existing regulations the product has
+been classified as an electric device or electronics device and corresponds
+to the EU directive in 2002/96/EC (WEEE). Such a device may not be
+decontaminated with normal consumer waste. The device must either be
+brought to a disposal place appropriate for electrical appliances or
+electronics devices or handed over to a reseller when purchasing a new
+product.
+
+The end consumer is responsible for bringing the old device to a suitable disposal site.
+Otherwise he incurs a penalty on account of applying laws concerning waste disposal.
+
+A correctly separated waste collection of old devices for recycling purposes and an
+environmentally friendly disposal avoid environmental damage and prevent health defects
+and enable recycling of device components.
+
+For further information on available collecting sites please contact your local authorities or
+the point of sale where you purchased the device.
+
+The manufacturers and importers will meet their responsibility for product recycling and
+for environmental friendly disposal directly as well as by participating in a group system.
+
+00-27-322-1500 / 00-27-322-1600  Seite / Page 23 - 21
+

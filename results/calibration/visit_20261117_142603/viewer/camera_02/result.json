@@ -1,0 +1,432 @@
+{
+  "status": "complete",
+  "frames": 783,
+  "skipped": 0,
+  "snapshot": {
+    "dll": "\\\\grouphome.physik.fu-berlin.de\\ag-bolotin\\PO BOX\\Alexander\\flakefinder\\Nikon_test\\DSCam.dll",
+    "device_index": 0,
+    "handle": 1,
+    "callback_generation": 783,
+    "consumed_generation": 783,
+    "callback_error": null,
+    "recent_events": [
+      {
+        "host_monotonic_s": 255563.953,
+        "type": 0,
+        "frame_number": 35817,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255564.046,
+        "type": 0,
+        "frame_number": 35818,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255564.156,
+        "type": 0,
+        "frame_number": 35819,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255564.25,
+        "type": 0,
+        "frame_number": 35820,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255564.343,
+        "type": 0,
+        "frame_number": 35821,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255564.453,
+        "type": 0,
+        "frame_number": 35822,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255564.546,
+        "type": 0,
+        "frame_number": 35823,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255564.656,
+        "type": 0,
+        "frame_number": 35824,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255564.75,
+        "type": 0,
+        "frame_number": 35825,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255564.843,
+        "type": 0,
+        "frame_number": 35826,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255564.953,
+        "type": 0,
+        "frame_number": 35827,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255565.046,
+        "type": 0,
+        "frame_number": 35828,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255565.156,
+        "type": 0,
+        "frame_number": 35829,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255565.25,
+        "type": 0,
+        "frame_number": 35830,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255565.343,
+        "type": 0,
+        "frame_number": 35831,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255565.453,
+        "type": 0,
+        "frame_number": 35832,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255565.546,
+        "type": 0,
+        "frame_number": 35833,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255565.656,
+        "type": 0,
+        "frame_number": 35834,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255565.75,
+        "type": 0,
+        "frame_number": 35835,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255565.843,
+        "type": 0,
+        "frame_number": 35836,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255565.953,
+        "type": 0,
+        "frame_number": 35837,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255566.046,
+        "type": 0,
+        "frame_number": 35838,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255566.156,
+        "type": 0,
+        "frame_number": 35839,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255566.25,
+        "type": 0,
+        "frame_number": 35840,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255566.359,
+        "type": 0,
+        "frame_number": 35841,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255566.453,
+        "type": 0,
+        "frame_number": 35842,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255566.546,
+        "type": 0,
+        "frame_number": 35843,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255566.656,
+        "type": 0,
+        "frame_number": 35844,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255566.75,
+        "type": 0,
+        "frame_number": 35845,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255566.843,
+        "type": 0,
+        "frame_number": 35846,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255566.953,
+        "type": 0,
+        "frame_number": 35847,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255567.046,
+        "type": 0,
+        "frame_number": 35848,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255567.156,
+        "type": 0,
+        "frame_number": 35849,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255567.25,
+        "type": 0,
+        "frame_number": 35850,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255567.359,
+        "type": 0,
+        "frame_number": 35851,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255567.453,
+        "type": 0,
+        "frame_number": 35852,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255567.546,
+        "type": 0,
+        "frame_number": 35853,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255567.656,
+        "type": 0,
+        "frame_number": 35854,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255567.75,
+        "type": 0,
+        "frame_number": 35855,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255567.859,
+        "type": 0,
+        "frame_number": 35856,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255567.953,
+        "type": 0,
+        "frame_number": 35857,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255568.046,
+        "type": 0,
+        "frame_number": 35858,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255568.156,
+        "type": 0,
+        "frame_number": 35859,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255568.25,
+        "type": 0,
+        "frame_number": 35860,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255568.359,
+        "type": 0,
+        "frame_number": 35861,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255568.453,
+        "type": 0,
+        "frame_number": 35862,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255568.546,
+        "type": 0,
+        "frame_number": 35863,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255568.656,
+        "type": 0,
+        "frame_number": 35864,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255568.75,
+        "type": 0,
+        "frame_number": 35865,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255568.859,
+        "type": 0,
+        "frame_number": 35866,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255568.953,
+        "type": 0,
+        "frame_number": 35867,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255569.046,
+        "type": 0,
+        "frame_number": 35868,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255569.156,
+        "type": 0,
+        "frame_number": 35869,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255569.25,
+        "type": 0,
+        "frame_number": 35870,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255569.359,
+        "type": 0,
+        "frame_number": 35871,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255569.453,
+        "type": 0,
+        "frame_number": 35872,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255569.546,
+        "type": 0,
+        "frame_number": 35873,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255569.656,
+        "type": 0,
+        "frame_number": 35874,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255569.75,
+        "type": 0,
+        "frame_number": 35875,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255569.859,
+        "type": 0,
+        "frame_number": 35876,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255569.953,
+        "type": 0,
+        "frame_number": 35877,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255570.062,
+        "type": 0,
+        "frame_number": 35878,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255570.156,
+        "type": 0,
+        "frame_number": 35879,
+        "remaining": 1
+      },
+      {
+        "host_monotonic_s": 255570.25,
+        "type": 0,
+        "frame_number": 35880,
+        "remaining": 1
+      }
+    ],
+    "last_frame": {
+      "width": 2880,
+      "height": 2048,
+      "serial": 0,
+      "frame_number": 35880,
+      "exposure_us": 87100,
+      "gain": 200,
+      "exposure_mode": 2,
+      "trigger_mode": 0,
+      "roi_left": 1,
+      "roi_top": 1,
+      "mode": 1,
+      "color": 1,
+      "color_format": "RGB24",
+      "image_bytes": 17694720,
+      "frame_buffer_bytes": 17703360,
+      "source": "physical Nikon DS-Fi3",
+      "channel_order": "RGB",
+      "orientation": "top-left",
+      "sdk_image_info_hex": "288c0000000000003c540100c9380000385c0000c35d0000434400000000000000000000000000000000000000000000000000000000000010f10000114a000003010100000000000400010107000703090e0000400b000801000100c0210e010203031000000000c80000000000010001000100400b0008000000002f0157000000640090006600b00a98070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "device_index": 0,
+      "device_name": "DS-Fi3",
+      "sdk_end_time64": 255570203,
+      "received_monotonic_s": 255570.296,
+      "frame_interval_unverified_units": 99,
+      "shutter_delay_us": 22933,
+      "remaining_frames": 0,
+      "device_serial": 120040,
+      "serial_match": false,
+      "access_errors_recovered_this_call": 0
+    },
+    "recent_sdk_failures": [],
+    "recovered_access_errors": 0
+  }
+}

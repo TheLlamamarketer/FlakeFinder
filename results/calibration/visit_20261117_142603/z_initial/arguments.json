@@ -1,0 +1,14 @@
+{
+  "command": "lab-check",
+  "output": "Z:\\PO BOX\\Alexander\\flakefinder\\results\\calibration\\visit_20261117_142603\\z_initial",
+  "only": "z",
+  "seconds": 300,
+  "timeout": 10,
+  "connect": false,
+  "device_index": null,
+  "compare_path": null,
+  "xy_port": "COM7",
+  "xy_baud": 9600,
+  "dll": null,
+  "index": null
+}
