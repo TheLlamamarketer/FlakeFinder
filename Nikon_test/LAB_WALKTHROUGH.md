@@ -1,464 +1,282 @@
-# Offline microscope visit: instructions and evidence to bring home
+# Follow-up visit: Z access, camera reliability and actual focus data
 
-This file is designed for use without Codex or internet access. Read it before
-the visit and keep the repository, dependencies and this guide on the lab PC.
-The detailed implementation reference is [CALIBRATION.md](CALIBRATION.md).
+This replaces the first-visit checklist. On 16 November, RGB24 capture, lossless
+saving and about 16.4 delivered images/s were established. The unresolved questions
+are Z access, intermittent SDK error -10, local storage speed, real focus curves,
+and exposure freshness. Do not run the old `lab-tests` or `run_camera_lab.ps1` tomorrow.
 
-**Status:** software prototype, tested offline with artificial fixtures. Physical
-DS-Fi3 retrieval, controller conversions, timing and focus precision still need
-lab verification. Start with camera-only experiments. Automated motion is a later
-step after units, limits, image acquisition and a small stack have been verified.
+New tests print progress and save detailed JSON/JSONL evidence. A failed test does
+not stop independent tests. Native-call timeouts run in isolated processes. The
+automated diagnostic suite sends no stage/Z movement. Optional manual experiments
+and the prerequisites for automated movement are described separately below.
 
-**Read this as a sequence of checkpoints, not a script to execute blindly from
-top to bottom.** Some steps require editing configuration, choosing a physical
-range, or inspecting images. If a checkpoint fails, preserve the evidence and
-postpone dependent steps. Camera diagnostics alone are a useful first visit.
+## 1. Start in the repository on the microscope PC
 
-| Before continuing to… | Required checkpoint |
-| --- | --- |
-| Camera commands | Dependencies installed, physical camera connected, NIS closed. |
-| Camera suite | A real saved frame has been opened and visually checked. |
-| Cross detection | Correct objective selected and its template or pixel cross size configured. |
-| Z stack | Manual exposure/trigger OFF confirmed in SDK metadata; Z units, absolute position and safe limits verified and configured. |
-| Automated focus | Useful bracketing stack, reliable detections, coarse/fine settings configured, starting position returned near approximate focus. |
-| XY grid | Single-site focus repeatable, XY units/limits/matrix and a small taught route verified. |
-
-The examples use objective **20x**. Select it manually and keep it selected for
-those examples, or consistently change the objective argument, template and
-profile. The program does not verify or change the physical objective.
-
-## 1. Prepare before leaving home
-
-- Copy the complete repository, including `Nikon_test`, SDK headers/examples,
-  `DSCam.dll`, configuration and any templates. Preserve the working lab drivers.
-- Install dependencies while internet is available in the actual lab Python
-  environment, or arrange an offline package installation for that environment.
-  Copying a virtual environment from a different computer is unreliable.
-- Bring enough storage: default camera tests save roughly 2.0 GB in full-frame
-  RGB24, more for RGB48, plus about 35 MB for the first capture with raw buffer.
-  Leave at least 4 GB free for these tests alone. The program checks a disk
-  reserve; custom very long runs may require more than its estimate. Keep several
-  GB free for stacks. A full RGB24 frame is about 17.7 MB; 15 fps is 265 MB/s.
-- Choose a session folder per visit. Put all experiments, notes, configs, NIS
-  exports and console logs inside it. Copy failures home as well as successes.
-
-All commands below run from the repository root, the folder containing
-`Nikon_test` and `KsCamExample`. Use VS Code's PowerShell terminal.
+Use the same working 64-bit Python and PowerShell as last visit. The new runner
+is Python, so the previous PowerShell script-policy restriction does not apply.
+No driver or software upgrade is requested.
 
 ```powershell
-python --version
+python -m Nikon_test.calibration doctor
+$visit = Join-Path $env:LOCALAPPDATA ("FlakeFinder\visit_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
+Write-Host "LOCAL results: $visit"
+```
+
+If doctor reports missing dependencies, install them in this Python:
+
+```powershell
 python -m pip install -r Nikon_test/requirements-calibration.txt
-python -m Nikon_test.calibration doctor
-python -m unittest discover -s Nikon_test/tests -t . -v
 ```
 
-Use 64-bit Python 3.10+. Doctor prints package versions and SDK structure sizes,
-without opening hardware. `pywin32` is needed for Z; `pyserial` for XY; `psutil`
-records RAM and CPU diagnostics. Offline tests must finish with `OK`.
-Doctor prints information; a zero exit status does not certify that every listed
-dependency is installed or the hardware is usable. Check its output. PowerShell
-also does not automatically stop a pasted sequence after a Python error: check
-the message and `$LASTEXITCODE` (0 means the command returned normally).
+Record the printed local path. `$visit` is a terminal variable: set it again if
+you open another terminal. Each command below requires a NEW output subfolder;
+append `_02` when repeating. Keep at least 1 GB free locally. The follow-up camera
+run normally saves about 53 MB plus logs; its maximum camera-image allowance is
+about 319 MB in RGB24. A nine-position manual stack adds about 159 MB.
 
-## 2. Start a visit and record context
+## 2. Diagnose Z before changing the current microscope-software state
 
-Create a new folder, using a different suffix on each visit:
+If NIS is already running, leave it running for this Z-only comparison:
 
 ```powershell
-$session = "results/calibration/visit_01"
-New-Item -ItemType Directory -Path $session
-Start-Transcript -Path "$session/console.txt"
-python -m Nikon_test.calibration doctor
+python Nikon_test/run_followup.py --only z --output "$visit/z_initial"
 ```
 
-Create `notes.md` in that folder. Write down:
+This opens no DS-Fi3 camera and issues no stage movement. Separate processes try:
 
-```text
-Date/time and operator:
-Objective and camera adapter:
-Sample/chip and physical cross identity (if known):
-Approximate location on chip:
-NIS version and camera mode/full frame/ROI:
-Exposure, gain, illumination, white balance:
-Storage device/path used (local disk or external drive):
-What changed between experiments:
-Image/color/orientation observations:
-Raw Z readings before/after a known manual displacement:
-XY readings and direction observations:
-Unexpected behavior and exact command:
-```
+1. The exact generated `NikonLv()` class in `2d-finder/shared/hardware/NikonLV.py`,
+   constructed as in the old NikonFocus code. The file is loaded directly, avoiding
+   the old `hardware`/relative-import failures and Tango import side effects.
+2. `Dispatch("Nikon.LvMic.NikonLv.1")`, used by the previous prototype.
+3. `GetActiveObject` for an already running LV object. This route can legitimately
+   fail if no active object is registered.
 
-You can use NIS to choose the objective, position the sample and establish
-approximate focus. Set manual exposure, fixed gain/white balance/processing and
-trigger OFF for focus/stability measurements. Export NIS TIFFs with original
-metadata for each objective if possible. Close NIS before direct SDK commands.
-Do not assume it and the SDK can own the camera simultaneously.
+Read the console and `z_*/z_report.json`:
 
-## 3. First image: the essential milestone, NO motion
-
-```powershell
-python Nikon_test/probing.py
-python Nikon_test/probing.py --open
-python -m Nikon_test.calibration capture --output "$session/first_frame" --raw
-```
-
-Open `first_frame/frame.tif`. Check the actual scene, recognizable colors,
-top/bottom orientation, intact rows, and dimensions. Full DS-Fi3 resolution is
-2880 x 2048; an active ROI may be smaller. `frame.json` records identity, exposure,
-format and timing metadata; `frame.bin` preserves the entire original SDK buffer.
-
-Do not proceed on the strength of a success message alone. Save a second image
-of a deliberately changed static scene if identity/freshness is in doubt.
-Do not move a motor solely to perform this check.
-
-Inspect `frame.json`: automated stack/focus commands require `exposure_mode` = 2
-(manual) and `trigger_mode` = 0. They also check that exposure, gain and relevant
-image settings remain fixed. Setting these in NIS does not prove they persist
-after NIS closes and the SDK opens. This app currently has no camera-setting
-command. If they do not persist, preserve metadata and postpone automated stacks
-until a verified SDK configuration method is added.
-
-If this fails: preserve console output, JSON and raw files. Check NIS is closed,
-camera connected and not in trigger mode. For long exposure try `--timeout 30`.
-If the main decoder refuses a format, the original probe can preserve it:
-
-```powershell
-python Nikon_test/probing.py --capture "$session/probe_frame" --timeout 30
-```
-
-No command silently substitutes a simulator or generated image. If image transfer
-cannot be established, keep the evidence and stop the hardware progression here.
-
-## 4. Extensive camera-only suite: NO XY or Z motion
-
-Leave a sharp, stationary scene with useful detail in the center. Run:
-
-```powershell
-python -m Nikon_test.calibration lab-tests --output "$session/camera_tests"
-```
-
-No profile, stage units or controller access is needed. Defaults are 300-frame
-stream/stability phases, 60 frames saving every exposure, and an eight-frame RAM
-burst. Each phase uses an independent camera open/close session. Ordinary phase
-errors are recorded and the next phase is attempted; Ctrl+C stops the suite.
-A first-camera/open/preflight failure stops the suite and records the failure.
-Read `suite.json` or `SESSION_SUMMARY.md` after it finishes. The current command
-can return exit code 0 with `status: completed_with_failures`, because it finished
-collecting the suite's evidence. Check every phase status and settings warning;
-the end of the suite alone is not a pass. Reopening the camera for each phase can
-also reset settings; compare the per-phase metadata.
-
-| Phase | Experiment and evidence |
+| Output | Meaning / next action |
 | --- | --- |
-| `stream` | Receive/decode 300 frames, no image writes. Baseline delivered FPS, frame gaps, CPU and process RAM. |
-| `save_all` | Save 60 newly acquired frames synchronously. Compare with baseline to identify write overhead. |
-| `save_selected` | Receive 300 frames but save every fifteenth. Tests the intended selective-saving approach. |
-| `stability` | Receive 300 frames, measure the central 256 x 256 ROI, save about five sampled images. Brightness, saturation, Tenengrad, mean absolute pixel change and memory. |
-| `fresh_latency` | Ten calls using the conservative exposure guard and frame flush used after motion. No motion occurs here; this measures latency only. |
-| `ram_burst` | Retain eight decoded real frames in RAM, then export them AFTER acquisition timing and verify one TIFF's pixels. Measures a short burst, not sustained unlimited buffering. |
-| `disk_cached` | Write five copies of ONE real acquired image. Separates TIFF/storage work from acquisition. These are explicitly repeated copies, not independent camera frames. |
-| `disk_fsync` | Repeat the disk test with an OS flush after each file. Helps expose Windows write-cache effects. |
+| Numeric `Position OK` | A coordinate is readable. Check tracking in step 5. |
+| Generated succeeds, Dispatch fails | Construction/binding difference is demonstrated. Use `generated`. |
+| `IsMounted=-1` | Unknown status. Diagnostic position reads still run; automated movement remains gated. |
+| `Devices.Count=0` | This LV object sees no instrument entries. Compare with NIS closed and step 4. |
+| Device exists, `Connected=0` | Test the declared connection call in step 4. |
+| `IsSimulation=1` | Simulator; do not interpret its coordinates as physical evidence. Explicit selection refuses it. |
+| `0x80040154` / class not registered | Compare saved 32/64-bit COM registration. Camera SDK installation alone does not establish LV COM access. |
+| `No available instruments` | Inspect device address, availability, connection state and selection. COM construction alone is insufficient. |
+| Timeout | Inspect the last `START` in events.jsonl and hang_trace.txt. The worker was terminated; other tests continue. |
 
-The suite writes `environment.json`, arguments, a real reference TIFF/metadata,
-`suite.json`, `SESSION_SUMMARY.md`, per-phase JSON, `frames.csv`, and
-`telemetry.png`. Individual rows are flushed to CSV so earlier evidence survives
-a later error. Timings include diagnostic overhead. Native driver/COM hangs
-cannot be forcibly interrupted by a Python event timeout.
+Every property is attempted independently: missing `IsMounted` or `Unit` no longer
+hides `Position`. Raw getter values, HRESULT, nested EXCEPINFO and tracebacks are
+printed and saved. `Position`, `_Position`, `Unit`, `ValuePerUnit`, limits and
+controller address are native readbacks; no micrometre conversion is assumed.
 
-For longer stability/RAM observation, after the short suite works:
+## 3. Close NIS and run the follow-up suite
 
-```powershell
-python -m Nikon_test.calibration lab-tests --frames 1500 --save-frames 60 --ram-frames 16 --ram-budget-mb 512 --output "$session/camera_long"
-```
+Close NIS-Elements and other camera-acquisition applications. Keep the camera,
+microscope, light and specimen fixed. Center a recognizable textured feature or
+cross, preferably reasonably focused. Confirm manual exposure and trigger OFF.
+The suite prints actual frame metadata but does not change camera settings.
 
-At 15 fps, 1500 frames span roughly 100 seconds per ordinary streaming phase;
-at a slower rate they take longer. The RAM budget applies to retained decoded
-pixels, not total process memory. Bursts are additionally limited to 25% of
-available RAM. Reduce `--ram-frames` for RGB48 or budget errors; `0` disables it.
-`--fsync` flushes live TIFF writes too, for a separate durable-write comparison:
+To inspect and manually focus the field first, open the live viewer:
 
 ```powershell
-python -m Nikon_test.calibration lab-tests --frames 150 --save-frames 30 --ram-frames 0 --fsync --output "$session/camera_flush"
+python -m Nikon_test.calibration view --output "$visit/viewer"
 ```
 
-Alternative convenience script (creates its own NEW session folder and console
-transcript; do not run it inside an existing transcript):
+The viewer acquires directly from the DS-Fi3. Click the image to move the cyan
+256-pixel focus region; its sharpness graph updates as you use the hand focus
+control. Choose Tenengrad, Laplacian or Brenner. `Focus region at 1:1` shows native
+pixels around the region; ordinary view fits the image to the window. Exposure,
+gain code, image dimensions, delivered/display FPS, skipped counters and frame age
+are visible. A higher score is useful for comparison within the same region and
+settings, not a calibrated height or absolute focus guarantee.
+
+Space pauses/resumes the displayed image while acquisition continues. S or
+`Save original TIFF` saves exactly that displayed frame at original dimensions
+and bit depth, including while paused. Preview resizing, ROI drawings and 16-bit
+display conversion do not affect saved pixels. No images are saved automatically;
+small session/error logs are retained. Reconnect closes the old camera process
+before opening another; closing the window attempts SDK cleanup and bounds a
+stuck camera process. The viewer issues no stage/Z or camera-setting changes.
+
+Close the viewer before the camera suite, manual-stack or NIS: each owns its own
+camera connection. A frozen/stale image is explicitly labelled. If Tk cannot open,
+the command automatically tries the OpenCV window supplied by opencv-python. You
+can select it directly with `view --backend opencv`. Its keys are Space to pause,
+S to save, M to change metric, Z for native pixels, C to clear the graph and Q/Esc
+to close. Click to move its ROI. Its snapshot write briefly blocks the preview;
+camera acquisition remains in its separate process. Reopen that window to retry
+a failed camera session. Both window types check GUI creation before opening the
+camera. For Tk setup, `python -m tkinter` checks the matching Python's optional
+Tcl/Tk component; installing tkinter through pip is not the setup method.
 
 ```powershell
-.\Nikon_test\run_camera_lab.ps1 -SessionRoot results/calibration/camera_visit_02
+python Nikon_test/run_followup.py --compare-path . --output "$visit/followup"
 ```
 
-If PowerShell blocks scripts, use the explicit Python commands; no execution
-policy changes are required.
+Normally allow 6–10 minutes; timeouts can extend this. The ordinary evidence and
+first storage test are LOCAL. `--compare-path .` adds the current repository
+destination, which is the Z: network workspace if run there as last time.
 
-### How to interpret the camera results
+| Phase | Question answered | Images retained |
+| --- | --- | --- |
+| Three Z routes | Does closing NIS change Z access? Which binding works? | None |
+| Independent Tango `?pos` | Does COM7 answer even when Nikon Z fails? Ports and raw position are printed. | None |
+| 300-second camera run | Does -10 recur? Are settings, brightness and RAM stable for longer? | One reference, up to two anomaly before/after pairs and one pre-error frame |
+| Two 5-second reopen runs | Does another session work after closing or a failure? | Same six-image cap each; usually one reference each |
+| Twenty fresh-frame calls | What is flush latency without image writing? | None |
+| Local vs comparison writes | Was slow storage mainly the destination? Compare normal and fsync writes with exact readback checks. | None: one temporary TIFF at a time, deleted after verification |
 
-- Delivered FPS measures Python frame delivery, not guaranteed sensor exposure
-  rate. Compare matching modes/exposure settings. Long exposure itself limits FPS.
-- Skipped frame numbers mean the newest-frame consumer passed over camera frames.
-  More skips with writes/processing points to consumer overhead; not every gap is
-  a USB failure. Explicit SDK transfer errors are recorded separately as failures.
-- `rss_bytes` is process resident memory. After initial allocation, a plateau is
-  reassuring. Increasing memory during the intentional RAM burst is expected;
-  persistent growth in ordinary streaming merits investigation. Sampled RSS is
-  not an exact peak allocation measurement and excludes some driver/OS memory.
-- CPU seconds / wall second is approximate CPU-core consumption: near 1 means
-  roughly one core fully occupied, not 1% total CPU. Other processes affect speed.
-- Central ROI mean should remain fairly stable for a static scene. Changes can
-  reflect illumination drift/flicker or settings changes. Sharpness variations can
-  indicate vibration or focus drift. Pixel differences also include sensor noise;
-  they do not uniquely diagnose motion. Sampled images help interpretation.
-- `constant_settings_issue` flags auto exposure or changing relevant settings.
-  Diagnostics continue to collect evidence, but such data are not a controlled
-  constant-exposure focus calibration. Examine exposure/gain columns.
-- A fast cached-write result may only measure Windows buffering. `fsync` requests
-  flushing through the OS, but cannot certify every storage device's power-loss
-  durability. Neither a short RAM burst nor cached writes proves sustained FPS.
-- `fresh_latency` cannot prove frames are uncontaminated by movement because this
-  test never moves. Check real stack images separately for that effect.
+No save-all, selective-save or RAM-export benchmark is repeated. The camera prints
+progress every five seconds: frame count, delivered rate, skipped counters,
+brightness, process RAM and recovered SDK errors. Numeric rows stream to CSV;
+full image history is not queued. Recent SDK events and errors use bounded buffers.
 
-## 5. Where frames live and when they are saved
+For SDK -10 only, this diagnostic allows three retries, awaiting new callbacks
+within the frame timeout. Each error logs recent SDK events and last metadata.
+A recovered error produces `needs_review`, not a clean pass. Other SDK errors or
+USB/bus-reset callbacks stop the phase. Existing automated calibration acquisition
+keeps zero retries by default. If a native call hangs, the parent terminates that
+worker after its deadline. Forced termination cannot finish SDK cleanup; preserve
+any following ownership failures as evidence.
 
-Normal acquisition uses three SDK driver buffers, one reusable application SDK
-buffer, and temporary raw/decoded copies. It does not retain an unlimited stream.
-The newest frame is consumed; slow consumers can skip earlier frames.
+Read `followup/FOLLOWUP.md`, each `result.json` and relevant `events.jsonl`.
+Exit code 0 means clean completion of all requested phases. Code 2 means a failure,
+timeout or result needing review. PowerShell does not automatically stop on code 2;
+continue independent tests below. Each lab-check run archives exact deployed
+Python sources, including NikonLV.py and probing.py, in `deployed_source.zip`.
 
-`capture` writes its returned frame. Ordinary benchmarks save only according to
-their option. `stack` saves every measured frame. `focus` normally retains a
-reference, best cross crops, curves/reports and final verification image;
-`--save-stack` also retains intermediate full-frame TIFFs. Cross analysis retains
-best ROIs and measurement records, not an entire full-frame stack in RAM.
+## 4. If Z still fails, test connection and explicit selection
 
-`lab-tests/ram_burst` is a deliberate exception: a bounded number of decoded
-images are held and drained to TIFF after timing. Windows may separately hold
-written data in its file cache; that is not an application image queue.
-
-## 6. Profiles and Nikon metadata: NO motion
-
-Create once, then edit in VS Code:
+With NIS closed:
 
 ```powershell
-python -m Nikon_test.calibration init-config Nikon_test/configs/my_microscope.json
-$cfg = "Nikon_test/configs/my_microscope.json"
+python Nikon_test/run_followup.py --only z --connect --output "$visit/z_connect"
 ```
 
-Each objective has its own template/scale and search settings. Unknown quantities
-start as `null`. Do not fill them with guesses from nominal magnification.
-If your config already exists, skip `init-config` and set `$cfg` to that file;
-creation refuses to overwrite it. `$session` and `$cfg` are terminal variables:
-set them again if you open a new terminal. Each experiment's `--output` must be
-a NEW folder; use `_02`, `_03`, etc. for retries. Do not delete failed evidence.
-Inspect NIS-exported images from this actual microscope:
+This tests the generated interface's `Devices.Refresh()` and `Device.Connect()`,
+then reads properties again. It does not move, home, reset origins or alter limits.
+It leaves the Nikon connection in its resulting state.
+
+If real devices were enumerated but the default was unavailable, select the
+**enumerated Nikon LV list index** printed by that backend. Only if index 0 is
+the intended nonsimulator controller, for example:
 
 ```powershell
-python -m Nikon_test.calibration inspect-image "$session/nis_20x.tif" --output "$session/nis_metadata_20x.json"
+python Nikon_test/run_followup.py --only z --device-index 0 --connect --output "$visit/z_selected"
 ```
 
-Tag 65326 is a possible um/pixel calibration. Confirm camera/adapter/mode and
-objective. Existing repository WSe2 images identify DS-Ri2, not this DS-Fi3, and
-one stored scale is known stale. No candidate is applied automatically.
-The `nis_20x.tif` path above is a file YOU must first export and place there;
-skip this optional command if it does not exist. `um_per_pixel` may stay null
-for detection and Z-height estimation: image XY remains in pixels.
+This index is unrelated to the DS-Fi3 camera index. Check `Address`, `IsAvailable`
+and `IsSimulation` first. Save all results. If there are still no devices or a
+connection fails, record controller model, powered state, cable/interface and
+Nikon control software's existing connection settings. Check whether that software
+can display a changing Z coordinate. Do not install drivers, guess a device
+address or change communication settings to force a pass.
 
-## 7. Cross detection: NO motion
+## 5. Verify readable Z coordinates against the hand control
 
-Crop a clean, complete cross with background margin from a sharp native image.
-No resizing; exclude letters/numbers. Save for example as
-`Nikon_test/configs/templates/cross_20x.tif`. In objective `20`, set:
-
-```json
-"template": "templates/cross_20x.tif"
-```
-
-Alternatively enter measured `cross_length_px` for an analytical matching kernel.
-This does not require knowing physical cross size. Then:
+Choose the backend that actually worked; `generated` is the default:
 
 ```powershell
-python -m Nikon_test.calibration detect "$session/first_frame/frame.tif" --config $cfg --objective 20 --output "$session/detect_20x"
+python -m Nikon_test.calibration z-watch --seconds 60 --backend generated --output "$visit/z_watch"
 ```
 
-Inspect the overlay. Centers should land on crosses, with no duplicates or false
-letter/dirt matches. Higher correlation threshold is stricter; it can lose damaged
-markers. Keep both the original image and template so detection can be retuned at
-home. Template scale/rotation need real-image tuning. Grid IDs are local, not OCR.
-Image-plane grid rotation and out-of-plane focus tilt are different quantities.
+Every half second it prints raw IsMounted, Position and _Position. Observe stationary
+readings, then use the normal hand control for a small safe change and stop. Python
+sends no movement. The watch has a native-call watchdog and preserves its attempts.
 
-## 8. Controller properties: read only
+Record two or more known manual/display displacements and before/after raw readings
+in a note in `$visit`. Candidate units per micrometre are
+`(raw_after - raw_before) / independently_known_displacement_um`. Compare directions
+and sizes. Factor 20 in old code is a clue, not a verified conversion. An unknown
+hand-knob displacement establishes tracking only. Record hardware/software limits
+too; readable coordinates alone do not establish safe automated travel.
+
+For a known Tango port/baud retry independent of Z:
 
 ```powershell
-python -m Nikon_test.calibration motion-status --config $cfg --objective 20
-python -m Nikon_test.calibration motion-status --config $cfg --objective 20 --xy
+python Nikon_test/run_followup.py --only xy --xy-port COM7 --xy-baud 9600 --output "$visit/xy_retry"
 ```
 
-These read raw properties/positions without movement. Save the output in the
-transcript and note readings before/after known manual displacements. The old Z
-wrapper multiplied commands by 20 and did not invert that conversion on readback.
-Verify `z_units_per_um`; 20 is a clue, not a default. Tango's old wrapper describes
-mm; verify configuration before using `xy_units_per_um = 0.001`.
+Only the repository's existing `?pos` command is sent. Do not guess unit-setting
+or movement commands. Preserve invalid/timeout responses.
 
-For Z, establish safe `z_min_um`, `z_max_um`, tolerance and settling. For XY,
-establish safe `xy_limits_um`. Check both axis directions. Do not reset/homing/
-zero stage coordinates merely for these tests. If units remain unclear, collect
-camera/readback evidence and postpone automated movement.
+## 6. Collect actual focus data even if COM remains unavailable
 
-Before `stack`, edit these fields under the config's top-level `motion` object:
-
-| Field | Requirement |
-| --- | --- |
-| `z_units_per_um` | Verified shared conversion for native commands and position readback. |
-| `z_min_um`, `z_max_um` | Verified safe absolute bounds, in that converted coordinate system. |
-| `z_tolerance_um` | At least half a native controller unit; strictly less than half the scan step. |
-| `settle_s`, `timeout_s` | Settling time shorter than motion timeout; verify adequate physical settling. |
-| `backlash_um` | Leave at zero until measured; any configured approach must also stay within bounds. |
-
-These are configuration prerequisites, not values automatically obtained from
-`motion-status`. The COM status command itself may fail if the Nikon LV COM
-server/controller connection is unavailable; do not assume installing pywin32
-establishes that connection. Keep that error and continue only independent tests.
-The combined `--xy` command reads Z first, so a Z connection error can prevent
-it reaching the XY readout.
-
-## 9. First saved Z-stack: MOVES Z
-
-Manually position near the focus of a recognizable cross. Choose a small safe
-absolute range that brackets focus, after confirming Z conversion and limits.
-The start must be below the stop. At least five heights are needed for useful
-focus analysis. If the requested step does not divide the range, the program
-uses evenly spaced positions including both endpoints, with an adjusted step;
-actual/requested positions are recorded. Use a divisible range for clarity.
+Start with one objective and center a real cross within the central 256 × 256
+pixels. This fixed ROI is scored with Tenengrad, Laplacian variance and Brenner.
+Three fresh frames are measured per stopped position; only the middle full image
+is saved. Nine positions occupy about 159 MB in RGB24.
 
 ```powershell
-$zStart = [double](Read-Host "Verified absolute start in um")
-$zStop = [double](Read-Host "Verified absolute stop in um")
-$zStep = [double](Read-Host "Chosen step in um")
-python -m Nikon_test.calibration stack --config $cfg --objective 20 --z-start $zStart --z-stop $zStop --z-step $zStep --repeats 3 --allow-motion --output "$session/stack_20x_01"
+python -m Nikon_test.calibration manual-stack --objective 20 --positions 9 --output "$visit/manual_20x_01"
 ```
 
-At each height: move, wait for stable readback, allow exposure/rolling-shutter
-time, discard additional fresh frames, then collect repeats. Saves original
-TIFFs and `stack.json`. Frame metadata includes requested/actual Z,
-`move_and_settle_s`, `frame_wait_decode_s`, `elapsed_sweep_s`; manifest metadata
-also includes `tiff_write_s`. This separates movement overhead, acquisition wait
-and saving. JSON/progress work adds overhead too.
+If COM calls timed out, append `--no-z` to skip COM entirely. Manual height entry
+and camera scoring still work. This interactive command uses the normal camera
+timeout/cleanup; unlike automated lab-check workers, its native calls are not
+terminated by a parent watchdog. If a camera-native hang was observed, resolve
+that before starting an interactive stack.
 
-Inspect first/middle/last images: blurry -> sharp -> blurry is the desired
-progression. Look for delayed previous-height images or motion blur. Stack ends
-at the last height, without automatic return. On failure it keeps partial evidence
-and attempts Z abort; incomplete stacks are not silently analysed as complete.
+Select the objective physically; the argument is a label. Using the hand control,
+start visibly blurred on one side, pass through best focus and finish blurred
+on the other. Stop and allow settling at each prompt. Enter micrometres only from
+an independently calibrated display. Otherwise press Enter: the axis is explicitly
+an uncalibrated position index. Raw Nikon Z is recorded separately if available.
 
-## 10. Analyse and compare focus metrics: NO motion
+Scores, timing and metadata print after each position. `manual_stack.json` updates
+immediately. Type `q` to stop with partial evidence. `focus_metrics.png` compares
+curves; a boundary peak means that metric's best sampled focus was not bracketed.
+Flat/noisy/multiple peaks need investigation. A maximum alone does not establish
+height accuracy. These are real-image tests; the Learning Gaussian-derivative
+experiments are not integrated here.
+
+If the first sweep brackets focus, repeat the same site with a NEW output folder,
+ideally approaching from the opposite direction. Try another objective only after
+checking the first images. Record exposure, objective, specimen and illumination.
+Keep these small complete stacks: they allow useful metric/repeatability analysis.
+They do not prove automated settling or exposure-to-position synchronization.
+
+Only after verified Z conversion, physical mounted status and safe travel limits,
+the existing bounded `stack` command can test automated positioning/freshness.
+Configuration and syntax remain in [CALIBRATION.md](CALIBRATION.md). Start with one
+short site sweep and a repeat, not a grid run. Do not invent blank limits or units.
+
+## 7. Record image calibration when Nikon provides it
+
+Outside direct-camera testing, export one original NIS TIFF for an objective/mode
+actually used. Note the physical objective and displayed scale. Then inspect it:
 
 ```powershell
-python -m Nikon_test.calibration analyze "$session/stack_20x_01/stack.json" --config $cfg --objective 20 --output "$session/analysis_tenengrad"
+python -m Nikon_test.calibration inspect-image "PATH_TO_YOUR_EXPORTED_NIS_FILE.tif" --output "$visit/nis_metadata.json"
 ```
 
-Open detections and focus plots, `heights.csv`, `focus_samples.csv`, original best
-ROI crops and `analysis.json`. Each cross should have a distinct internal focus
-maximum. Boundary peaks need a better range; flat or multiple peaks are unreliable.
-Tracking loss, saturation and unstable fits are flagged. Errors remain available.
+Replace the uppercase path with a real file. Tag 65326 is a candidate, not an
+automatically trusted scale. Check camera, adapter and mode. Keep the original
+NIS export. Close NIS before further DS-Fi3 SDK acquisition.
 
-Make separate copies of the config, change only objective `20`'s `metric` to
-`laplacian` or `brenner`, and rerun analysis into new folders. No hardware is needed
-to compare metrics. Keep each exact config used; record it with your session.
+## 8. Bring home a compact session
 
-The reported sigma is a heuristic estimate with a sampling floor, not verified
-absolute accuracy. Repeated actual Z readbacks are grouped by requested position,
-so tiny readback jitter does not pretend to provide finer sampling.
-
-## 11. Coarse/fine autofocus: MOVES Z
-
-Only after a useful saved stack, configure the objective's coarse/fine half ranges
-and steps. Both need at least five distinct positions; fine step is smaller and
-must exceed controller-resolution/tolerance constraints. Start where the cross is
-already identifiable and near the center.
-The preceding stack leaves Z at its END, not automatically near best focus.
-Return near the observed best focus using your verified manual controls before
-starting `focus`; it searches about the CURRENT height.
-
-Set all four fields in objective `20`: `coarse_half_range_um`, `coarse_step_um`,
-`fine_half_range_um`, `fine_step_um`. Each half range must be at least twice its
-step. Both steps must exceed twice `z_tolerance_um`, and positions must resolve
-to distinct native controller units. The potential coarse-plus-fine extent and
-any backlash approach must remain inside the configured Z limits. Null values
-intentionally cause an error rather than selecting an arbitrary physical range.
+Put operator notes, microscope config and important NIS exports in `$visit`.
+JSONL errors, CSV measurements, hang traces and deployed sources are essential.
 
 ```powershell
-python -m Nikon_test.calibration focus --config $cfg --objective 20 --repeats 3 --save-stack --allow-motion --output "$session/focus_20x_01"
+python -m Nikon_test.calibration bundle $visit --output "$visit-reports.zip"
 ```
 
-It measures visible crosses, refines the central one, returns to its estimated
-height, checks repeated sharpness and saves a new real `site/focused.tif` if
-accepted. A verification ratio below 0.8 rejects the return and saves
-`verification_failed.tif`. This threshold still needs real-image validation.
-Check `site/site.json`, coarse/fine curves and the final image yourself.
-
-Repeat with `_02`, `_03`, etc., staying on the SAME physical cross. Compare:
+Reports include JSON/JSONL, CSV, text, plots and deployed-source ZIPs, omitting TIFF/raw.
+With bounded image retention, a complete archive is practical as well:
 
 ```powershell
-python -m Nikon_test.calibration repeatability "$session/focus_20x_01/site/site.json" "$session/focus_20x_02/site/site.json" --output "$session/repeatability_20x.json"
+python -m Nikon_test.calibration bundle $visit --include-images --output "$visit-complete.zip"
 ```
 
-Prefer at least five repeat runs. Mean, standard deviation and range help quantify
-return repeatability. Save stacks initially; later omit `--save-stack` to compare
-workflow duration without writing intermediate full images.
-Only accepted `site.json` results are supported by `repeatability`; inspect and
-retain rejected/skipped runs separately. The example compares two runs; add the
-other accepted files to the command when you have more.
+These archives sit outside `$visit`, by appending a suffix to its name. Open the
+chosen archive before leaving. Check that the complete version contains manual
+stack images and failed reports. Copy only the archive you need; creating both
+also consumes local space. Originals remain; nothing is uploaded automatically.
 
-The production calibration scores here are Tenengrad, Laplacian variance and
-Brenner. The Gaussian-derivative edge-width experiments in `Learning/` are
-separate experiments and are not yet integrated into these calibration commands.
-
-## 12. XY/grid experiments: MOVES XY AND Z, later milestone
-
-See [CALIBRATION.md](CALIBRATION.md) for `plan` and `run`. Use taught row/column
-vectors and a measured pixel-to-stage centering matrix, not assumed 200 um pitch.
-Start with a small supervised grid. A wrong matrix can move the wrong way.
-Provide approximate Z seeds at each site; a badly defocused cross can be reported
-as missing. The program does not yet recover arbitrary lost grids.
-
-Four noncollinear accepted heights are the minimum for a fitted plane. Keep
-all residuals: a plane is something to test, not force on the data. Centered
-measurements at several sites help separate sample tilt from field curvature.
-Repeat each objective separately using its own template, scales, Z ranges and
-manual objective selection. At 100x one cross gives one height, not a plane.
-
-Ctrl+C requests cleanup; it cannot guarantee interruption of a hung native call.
-No verified Tango abort command is present in this repository. On an XY timeout,
-no further commands are issued; use the controller stop if motion continues.
-Never rely solely on coordinate bounds for collision clearance.
-
-## 13. Finish and bring the evidence home
-
-Copy the exact microscope config, templates and any plan into the session folder.
-Include notes, NIS TIFFs/calibration exports, all JSON/CSV/plots, failed runs, a raw
-camera frame, representative fixed-position images and at least one full debug
-stack. Do not retain only the best-looking pictures: failures explain limitations.
-
-```powershell
-python -m Nikon_test.calibration session-summary $session
-Stop-Transcript
-python -m Nikon_test.calibration bundle $session --output results/calibration/visit_01_reports.zip
-```
-
-The reports archive includes JSON, CSV, Markdown, text/logs and PNG plots, plus
-an inventory with SHA-256 checksums. **It omits TIFF/raw images by default.**
-For analysis of image quality and focus, copy the original session directory too,
-or create the complete archive:
-
-```powershell
-python -m Nikon_test.calibration bundle $session --include-images --output results/calibration/visit_01_complete.zip
-```
-
-Archives are uncompressed ZIP64 containers to avoid slow TIFF recompression.
-They do not delete originals and must be outside the session directory. Make
-sure there is enough space for the additional archive. Check that the archive
-opens and contains images before leaving; a reports-only bundle cannot replace
-a real Z-stack. The software does not upload or send anything automatically.
-
-At home, provide the summary/reports first and retain the original images for
-follow-up analysis. Useful questions will then be answerable from recorded data:
-which FPS is sustainable, how much writing costs, whether RAM plateaus, how stable
-illumination/focus is, what movement/settling adds, which metric is repeatable,
-and how strongly measured heights support a plane.
+Historical cleanup is recorded in `results/calibration/BENCHMARK_IMAGE_CLEANUP.json`:
+364 redundant TIFFs deleted, 6.441 GB recovered. Raw/first captures, references,
+all stability samples and all logs remain. Do not prune manual stacks/failures.
+The previous guide is archived at `reports/2026-11-16/LEGACY_LAB_WALKTHROUGH.md`.

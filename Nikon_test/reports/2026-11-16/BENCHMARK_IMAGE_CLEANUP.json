@@ -1,0 +1,1828 @@
+{
+  "status": "complete",
+  "policy": "completed benchmark TIFFs only",
+  "files": [
+    {
+      "path": "visit_02/camera_flush/disk_cached/copy_000.tif",
+      "bytes": 17696080,
+      "sha256": "0d51103eed66cc53a687c53b7afefee5e0c522d70f07e74a4737dd1e32f0c08e"
+    },
+    {
+      "path": "visit_02/camera_flush/disk_cached/copy_001.tif",
+      "bytes": 17696080,
+      "sha256": "0d51103eed66cc53a687c53b7afefee5e0c522d70f07e74a4737dd1e32f0c08e"
+    },
+    {
+      "path": "visit_02/camera_flush/disk_cached/copy_002.tif",
+      "bytes": 17696080,
+      "sha256": "0d51103eed66cc53a687c53b7afefee5e0c522d70f07e74a4737dd1e32f0c08e"
+    },
+    {
+      "path": "visit_02/camera_flush/disk_cached/copy_003.tif",
+      "bytes": 17696080,
+      "sha256": "0d51103eed66cc53a687c53b7afefee5e0c522d70f07e74a4737dd1e32f0c08e"
+    },
+    {
+      "path": "visit_02/camera_flush/disk_cached/copy_004.tif",
+      "bytes": 17696080,
+      "sha256": "0d51103eed66cc53a687c53b7afefee5e0c522d70f07e74a4737dd1e32f0c08e"
+    },
+    {
+      "path": "visit_02/camera_flush/disk_fsync/copy_000.tif",
+      "bytes": 17696080,
+      "sha256": "0d51103eed66cc53a687c53b7afefee5e0c522d70f07e74a4737dd1e32f0c08e"
+    },
+    {
+      "path": "visit_02/camera_flush/disk_fsync/copy_001.tif",
+      "bytes": 17696080,
+      "sha256": "0d51103eed66cc53a687c53b7afefee5e0c522d70f07e74a4737dd1e32f0c08e"
+    },
+    {
+      "path": "visit_02/camera_flush/disk_fsync/copy_002.tif",
+      "bytes": 17696080,
+      "sha256": "0d51103eed66cc53a687c53b7afefee5e0c522d70f07e74a4737dd1e32f0c08e"
+    },
+    {
+      "path": "visit_02/camera_flush/disk_fsync/copy_003.tif",
+      "bytes": 17696080,
+      "sha256": "0d51103eed66cc53a687c53b7afefee5e0c522d70f07e74a4737dd1e32f0c08e"
+    },
+    {
+      "path": "visit_02/camera_flush/disk_fsync/copy_004.tif",
+      "bytes": 17696080,
+      "sha256": "0d51103eed66cc53a687c53b7afefee5e0c522d70f07e74a4737dd1e32f0c08e"
+    },
+    {
+      "path": "visit_02/camera_flush/fresh_latency/frame_00000.tif",
+      "bytes": 17696048,
+      "sha256": "ed6add4a92281b311fe7c1eabb4a6f2e3f7085f13e5cb18deeac26ee35cf7312"
+    },
+    {
+      "path": "visit_02/camera_flush/fresh_latency/frame_00001.tif",
+      "bytes": 17696048,
+      "sha256": "390d4c87959501420637d6665c7055feaa78b488de20c584e222f847a8c873c7"
+    },
+    {
+      "path": "visit_02/camera_flush/fresh_latency/frame_00002.tif",
+      "bytes": 17696048,
+      "sha256": "7483e4998a9729c085544b7fe3000648dc6c3d20e44c4030a780fdff5407b60b"
+    },
+    {
+      "path": "visit_02/camera_flush/fresh_latency/frame_00003.tif",
+      "bytes": 17696048,
+      "sha256": "2deab71dc61e30eaef3ebf6eaffb7a530f89277203f8d6b223f04080f9cf707d"
+    },
+    {
+      "path": "visit_02/camera_flush/fresh_latency/frame_00004.tif",
+      "bytes": 17696048,
+      "sha256": "553a99129d752407e8470cc675dc1673a69b0fabba07d86185966e1c92761ae2"
+    },
+    {
+      "path": "visit_02/camera_flush/fresh_latency/frame_00005.tif",
+      "bytes": 17696048,
+      "sha256": "30331fa73b33ea137c5f5ed402b8bae961a8f8e6925975bcbe639e6d779f2adc"
+    },
+    {
+      "path": "visit_02/camera_flush/fresh_latency/frame_00006.tif",
+      "bytes": 17696048,
+      "sha256": "6ec7aa6db6d260c17139d0c4134ef3ff985ebc4ebd9e4eecab4a6bd4af641bd2"
+    },
+    {
+      "path": "visit_02/camera_flush/fresh_latency/frame_00007.tif",
+      "bytes": 17696048,
+      "sha256": "36cc8781f045514f7ae938acb05233836f069495b8d75bf28e7610c18bd9326f"
+    },
+    {
+      "path": "visit_02/camera_flush/fresh_latency/frame_00008.tif",
+      "bytes": 17696048,
+      "sha256": "535ef8f2da2bb20db011ef633bf29507b6b2ecc513b25cf560d7279f749a8946"
+    },
+    {
+      "path": "visit_02/camera_flush/fresh_latency/frame_00009.tif",
+      "bytes": 17696048,
+      "sha256": "1c98fc845aede5579bf00801d3a944d95a5425f01d1ccc37139b82d4f2206e39"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00000.tif",
+      "bytes": 17696048,
+      "sha256": "9458e085674c99207b85530f3047937ef07db934d82c04e29251b1b9bf084155"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00001.tif",
+      "bytes": 17696048,
+      "sha256": "be26da323a0015d4dc670b41834010757faa86c0a78c722c88c7f04017d04ff3"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00002.tif",
+      "bytes": 17696048,
+      "sha256": "9839c948ac51a84d9b44491d661522ec7fce27b49803c6f099c2480c88b03a93"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00003.tif",
+      "bytes": 17696048,
+      "sha256": "e79d4cd3b13e0a8de5dd78f24829f0fb77e2f437a9f47f08e238019ce0f92c4a"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00004.tif",
+      "bytes": 17696048,
+      "sha256": "93d3bcdc5108929193fabf09b03012c13aec4e184a425829fa5b56d61c65cd7a"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00005.tif",
+      "bytes": 17696048,
+      "sha256": "2dfd9ae57ae1d73b4de3a14ace861666cbaa137a330697843e851fa0fc3af321"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00006.tif",
+      "bytes": 17696048,
+      "sha256": "4182e6342bb69157e6ef8f84f7785f1fd4ba4e6aa3e5839d4774caf69ac031a6"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00007.tif",
+      "bytes": 17696048,
+      "sha256": "fa01f2ba4b10640783482f37314e19a0e15b279d334d619fdb76d9d8ca7be6df"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00008.tif",
+      "bytes": 17696048,
+      "sha256": "3d9e035cd62fc70da9966e96e69bbde1e02efb672928458161d4320ca462c5da"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00009.tif",
+      "bytes": 17696048,
+      "sha256": "abf1f365d0cc6ba155b928c3827f69084031ed2cd660d6058024836c86cb2767"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00010.tif",
+      "bytes": 17696048,
+      "sha256": "25f4c7cbbf66befaed79d2a2ee55fbac85753d65637bb5567cf810c9f0635c6e"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00011.tif",
+      "bytes": 17696048,
+      "sha256": "aca785fa9f3004cf71dc0b63dc3b71aab6188cabd8ade930eba770674fab3f15"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00012.tif",
+      "bytes": 17696048,
+      "sha256": "a244b939bbfc099c8c5c814b8f326e7cd70cad298216cd93bd22b8854ef8670c"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00013.tif",
+      "bytes": 17696048,
+      "sha256": "af7ec2f4abe8855d3e13c3af5d9632163996ca2ebdf389e4c408e84b4c423dea"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00014.tif",
+      "bytes": 17696048,
+      "sha256": "52b8009a5d7779b0f8c8735c810ac2e35eb8ec1bacd9123b97968d9c4b2f3843"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00015.tif",
+      "bytes": 17696048,
+      "sha256": "580bb2ddaf90c8b07b477aeb1d631c2928608bf44f18d61e1aaee38e6a23993d"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00016.tif",
+      "bytes": 17696048,
+      "sha256": "c33d08ccddc732a6b7027fc3e33ec7b64d625f99cce3376264e545268a6f3553"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00017.tif",
+      "bytes": 17696048,
+      "sha256": "4cad8f438ac8be39961e72d040798ceabea1c6f5b7a93a08426fea727ac5cd75"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00018.tif",
+      "bytes": 17696048,
+      "sha256": "a02465875d3bd36d6bab2de668a69d318e7a7bffdb4bb1d73ec04c4377916c76"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00019.tif",
+      "bytes": 17696048,
+      "sha256": "cff879827ca80617abbfbf1bda62860762e77d6f908283eab0cdc7d630b655a3"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00020.tif",
+      "bytes": 17696048,
+      "sha256": "6350379eee421ed1caff64202a86578a843d6566f7cc5f58d759b42653709a2d"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00021.tif",
+      "bytes": 17696048,
+      "sha256": "27765d3b76812c9d476b13b7d6018f93595403ebaa43f5b1f6df09ce11fa73d6"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00022.tif",
+      "bytes": 17696048,
+      "sha256": "f00e2e627ccb24e93358a087ea033c270b14adec3548f0edbd6e369569f50913"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00023.tif",
+      "bytes": 17696048,
+      "sha256": "3085718913af5ffde246e10e61fb094cc5dcad4c0ad72a4fe04e7b7f8e04b263"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00024.tif",
+      "bytes": 17696048,
+      "sha256": "d4a33d3143cb58c57a8087a56fc8a03f64f7a6d32dfb26755b25921e43a899cf"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00025.tif",
+      "bytes": 17696048,
+      "sha256": "b8ed3297a0674c6e3c02e0de09a83cdf9ae31a67a9f5b90bb43a5d5028ccb84a"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00026.tif",
+      "bytes": 17696048,
+      "sha256": "f47d0e92da6f801db24b012b9f2c8795df0fd510b6cb2c4dee6c7f0ee7368225"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00027.tif",
+      "bytes": 17696048,
+      "sha256": "59aa6a280e55a01972ad3ad076f7557625fee1b1176a599e94746592453029bf"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00028.tif",
+      "bytes": 17696048,
+      "sha256": "51e034d641ca0a841e29873ad4bc97ba8038bbc84da4ae3b5574911a0acc65a9"
+    },
+    {
+      "path": "visit_02/camera_flush/save_all/frame_00029.tif",
+      "bytes": 17696048,
+      "sha256": "7048fb1e158865ae2bec70f84e95646403d1df88b3388c5425a6f9deea725f4c"
+    },
+    {
+      "path": "visit_02/camera_flush/save_selected/frame_00000.tif",
+      "bytes": 17696048,
+      "sha256": "0460ddf3cb3880c10c00e7759e5301cc6a21478e21ccad4d12949c2f3df22c8a"
+    },
+    {
+      "path": "visit_02/camera_flush/save_selected/frame_00015.tif",
+      "bytes": 17696048,
+      "sha256": "229d0400f5f3d81e83a2976a816083553b67ed72e3053a3c058cda3f1360ae3a"
+    },
+    {
+      "path": "visit_02/camera_flush/save_selected/frame_00030.tif",
+      "bytes": 17696048,
+      "sha256": "02f7f568df05722106249b5142e8b01c2250861fe625212da20f82f9703d96cb"
+    },
+    {
+      "path": "visit_02/camera_flush/save_selected/frame_00045.tif",
+      "bytes": 17696048,
+      "sha256": "0c8752eda20586a7515f932210179cf7832cc7e3fbc276e092709685716ddc6d"
+    },
+    {
+      "path": "visit_02/camera_flush/save_selected/frame_00060.tif",
+      "bytes": 17696048,
+      "sha256": "1d69bfa3849c5acf45376810dd2793ad2d46f49d5bcfd4301d685b8bbcbbc1ce"
+    },
+    {
+      "path": "visit_02/camera_flush/save_selected/frame_00075.tif",
+      "bytes": 17696048,
+      "sha256": "9e94db84d3a15791a84971a453bfaabb1a4c4337704ee245aad4b743438c973f"
+    },
+    {
+      "path": "visit_02/camera_flush/save_selected/frame_00090.tif",
+      "bytes": 17696048,
+      "sha256": "79095ce3d6b20abcd4b103a785a777eddb5910739ef19af80100f0c9b0da7425"
+    },
+    {
+      "path": "visit_02/camera_flush/save_selected/frame_00105.tif",
+      "bytes": 17696048,
+      "sha256": "361fc01a54e906d56f7cf38683a0957a4b61d99b6b7cd8ee2267a8f4a9ee4ffe"
+    },
+    {
+      "path": "visit_02/camera_flush/save_selected/frame_00120.tif",
+      "bytes": 17696048,
+      "sha256": "e29e5aae864540aad15aff495d25f77ffb5571cc6e10c94c5855675e523749f2"
+    },
+    {
+      "path": "visit_02/camera_flush/save_selected/frame_00135.tif",
+      "bytes": 17696048,
+      "sha256": "a3351402a19486d8551bbb48af6658923ea92f2dafa9f8c75d9e1f5d726721b4"
+    },
+    {
+      "path": "visit_02/camera_long/disk_cached/copy_000.tif",
+      "bytes": 17696080,
+      "sha256": "8ffcf0306234f3f7f6f8ff6748df30b3a2b923bb7df51da0a5c6989e976e37ce"
+    },
+    {
+      "path": "visit_02/camera_long/disk_cached/copy_001.tif",
+      "bytes": 17696080,
+      "sha256": "8ffcf0306234f3f7f6f8ff6748df30b3a2b923bb7df51da0a5c6989e976e37ce"
+    },
+    {
+      "path": "visit_02/camera_long/disk_cached/copy_002.tif",
+      "bytes": 17696080,
+      "sha256": "8ffcf0306234f3f7f6f8ff6748df30b3a2b923bb7df51da0a5c6989e976e37ce"
+    },
+    {
+      "path": "visit_02/camera_long/disk_cached/copy_003.tif",
+      "bytes": 17696080,
+      "sha256": "8ffcf0306234f3f7f6f8ff6748df30b3a2b923bb7df51da0a5c6989e976e37ce"
+    },
+    {
+      "path": "visit_02/camera_long/disk_cached/copy_004.tif",
+      "bytes": 17696080,
+      "sha256": "8ffcf0306234f3f7f6f8ff6748df30b3a2b923bb7df51da0a5c6989e976e37ce"
+    },
+    {
+      "path": "visit_02/camera_long/disk_fsync/copy_000.tif",
+      "bytes": 17696080,
+      "sha256": "8ffcf0306234f3f7f6f8ff6748df30b3a2b923bb7df51da0a5c6989e976e37ce"
+    },
+    {
+      "path": "visit_02/camera_long/disk_fsync/copy_001.tif",
+      "bytes": 17696080,
+      "sha256": "8ffcf0306234f3f7f6f8ff6748df30b3a2b923bb7df51da0a5c6989e976e37ce"
+    },
+    {
+      "path": "visit_02/camera_long/disk_fsync/copy_002.tif",
+      "bytes": 17696080,
+      "sha256": "8ffcf0306234f3f7f6f8ff6748df30b3a2b923bb7df51da0a5c6989e976e37ce"
+    },
+    {
+      "path": "visit_02/camera_long/disk_fsync/copy_003.tif",
+      "bytes": 17696080,
+      "sha256": "8ffcf0306234f3f7f6f8ff6748df30b3a2b923bb7df51da0a5c6989e976e37ce"
+    },
+    {
+      "path": "visit_02/camera_long/disk_fsync/copy_004.tif",
+      "bytes": 17696080,
+      "sha256": "8ffcf0306234f3f7f6f8ff6748df30b3a2b923bb7df51da0a5c6989e976e37ce"
+    },
+    {
+      "path": "visit_02/camera_long/fresh_latency/frame_00000.tif",
+      "bytes": 17696048,
+      "sha256": "67e34b4f2c41342c6c981c949dae8c1c2d1b4c1e1941d8ad2385f5eb024d2f28"
+    },
+    {
+      "path": "visit_02/camera_long/fresh_latency/frame_00001.tif",
+      "bytes": 17696048,
+      "sha256": "f329671453b173c8156a98a7b6320d4e348537753adc7f1d0e38c8f8bd526e7b"
+    },
+    {
+      "path": "visit_02/camera_long/fresh_latency/frame_00002.tif",
+      "bytes": 17696048,
+      "sha256": "e38da180c0cac8d5b55037e997c3828a3914adca83b592059e318cfcda68e263"
+    },
+    {
+      "path": "visit_02/camera_long/fresh_latency/frame_00003.tif",
+      "bytes": 17696048,
+      "sha256": "4ba59102e99d0ce31f5e54c97177bcffe353a01c2e817de1d5778d6fefe1bb7b"
+    },
+    {
+      "path": "visit_02/camera_long/fresh_latency/frame_00004.tif",
+      "bytes": 17696048,
+      "sha256": "dba3f29132294fb25261342d9e2a31f5ca2bdae260ccc1c24f374d33f5bad8cf"
+    },
+    {
+      "path": "visit_02/camera_long/fresh_latency/frame_00005.tif",
+      "bytes": 17696048,
+      "sha256": "643d4f51ff03ad3f974107280ee4dc2332ac6b19b7e96a560de664f83b169a37"
+    },
+    {
+      "path": "visit_02/camera_long/fresh_latency/frame_00006.tif",
+      "bytes": 17696048,
+      "sha256": "e2ae69d2db1d20f0c9c54432ad2a9630cee913b9054fe956d6668589315777b2"
+    },
+    {
+      "path": "visit_02/camera_long/fresh_latency/frame_00007.tif",
+      "bytes": 17696048,
+      "sha256": "6eda38500dfb18a7b8fcf9c39179d786264137b4668598d66a8140da0a0b9aef"
+    },
+    {
+      "path": "visit_02/camera_long/fresh_latency/frame_00008.tif",
+      "bytes": 17696048,
+      "sha256": "b9fd30bf7230011dee0d7e4da2d2ff05cea25a119076e24590241e96b532a594"
+    },
+    {
+      "path": "visit_02/camera_long/fresh_latency/frame_00009.tif",
+      "bytes": 17696048,
+      "sha256": "0f424a7a0162d8c6e31bf5095139a9d6ec785a19ebc234519ef4f8d89543d8de"
+    },
+    {
+      "path": "visit_02/camera_long/ram_burst/ram_00000.tif",
+      "bytes": 17696048,
+      "sha256": "9dbac99964bd864a4a6f521ab4195be5ad7ec9e3b9df15c5294fd31fa639ebc3"
+    },
+    {
+      "path": "visit_02/camera_long/ram_burst/ram_00001.tif",
+      "bytes": 17696048,
+      "sha256": "63df1467f82a838cf010047c1b79a2851514630531c36e03e89a3ca901226370"
+    },
+    {
+      "path": "visit_02/camera_long/ram_burst/ram_00002.tif",
+      "bytes": 17696048,
+      "sha256": "f85a5fe753995b6b4bba5fbcb6dc1636d123c1d1ab173e98a6d7a1aa342c87ac"
+    },
+    {
+      "path": "visit_02/camera_long/ram_burst/ram_00003.tif",
+      "bytes": 17696048,
+      "sha256": "04ca00d511871a897ee0fa8b0af3dffee448c68fcceae9df8236cadf0a51e363"
+    },
+    {
+      "path": "visit_02/camera_long/ram_burst/ram_00004.tif",
+      "bytes": 17696048,
+      "sha256": "a2839aa689131feb000d0e571cf4d6cbe83c9df05699f54e0588ede5626459af"
+    },
+    {
+      "path": "visit_02/camera_long/ram_burst/ram_00005.tif",
+      "bytes": 17696048,
+      "sha256": "45e195004e99944252324625305bd9474a1dafc3b32081b7aaadad9aa340d5f5"
+    },
+    {
+      "path": "visit_02/camera_long/ram_burst/ram_00006.tif",
+      "bytes": 17696048,
+      "sha256": "783e8943f0bb0bab7564c7230f52c8cc37ef996b9495a3855478a43ad9c2336b"
+    },
+    {
+      "path": "visit_02/camera_long/ram_burst/ram_00007.tif",
+      "bytes": 17696048,
+      "sha256": "242d783fabd8de36a43396fe3738ac44528bf7d96f97ab8e7566431d0883a334"
+    },
+    {
+      "path": "visit_02/camera_long/ram_burst/ram_00008.tif",
+      "bytes": 17696048,
+      "sha256": "d6497c119725c77806b73afb7b0e7339d8db1341ebdc42ab98950a0ea2ce8e68"
+    },
+    {
+      "path": "visit_02/camera_long/ram_burst/ram_00009.tif",
+      "bytes": 17696048,
+      "sha256": "00752a83cf74f0de62535c3c9baccb6543673d424ab469fd74a5c5121a3a273c"
+    },
+    {
+      "path": "visit_02/camera_long/ram_burst/ram_00010.tif",
+      "bytes": 17696048,
+      "sha256": "b6184ea6e6ff903b613535a22b4b45eaa2907c0323cc44c609c8d61f36eab73b"
+    },
+    {
+      "path": "visit_02/camera_long/ram_burst/ram_00011.tif",
+      "bytes": 17696048,
+      "sha256": "2d9356a7de643d36c5329e8ea37b95a62caa5cf7035020dfbcac2aa71f65f1b7"
+    },
+    {
+      "path": "visit_02/camera_long/ram_burst/ram_00012.tif",
+      "bytes": 17696048,
+      "sha256": "0b93d1478aa02fa712d425629fb0adf8037b5ab005b9d68154ade61eed3cc93c"
+    },
+    {
+      "path": "visit_02/camera_long/ram_burst/ram_00013.tif",
+      "bytes": 17696048,
+      "sha256": "c40845e1371f63160c8a790df8548bca4e7f4834c70044b8e6c41be9ecc5ed1d"
+    },
+    {
+      "path": "visit_02/camera_long/ram_burst/ram_00014.tif",
+      "bytes": 17696048,
+      "sha256": "43e88b7838e646ab6e5990258b208d790290dfce172fb805b2834af1f6e4937f"
+    },
+    {
+      "path": "visit_02/camera_long/ram_burst/ram_00015.tif",
+      "bytes": 17696048,
+      "sha256": "573d65eee59dc4fe9e9a6ec99dad7c5c1a16461b376fe57641bcd0b6788216d3"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00000.tif",
+      "bytes": 17696048,
+      "sha256": "c29fc51fb1a2d87e8bca1c3b6b26ba953d38eba65e73f614f3b8612a3eb9f545"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00001.tif",
+      "bytes": 17696048,
+      "sha256": "a7f6ad96915a92e6910e5a6833f1cc630b6f8dea84a2cde6ad8a042da481b108"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00002.tif",
+      "bytes": 17696048,
+      "sha256": "87229c015b097a047ccbbb7e5ce9c0e089fac95e143a2847be2de669fdb50931"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00003.tif",
+      "bytes": 17696048,
+      "sha256": "692e3c985c7c0a042b63e098d067a7b8ddf405cec31aa578a4c0afd57d371911"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00004.tif",
+      "bytes": 17696048,
+      "sha256": "81955a2ebec2f7a055b44eefbef0651b88341897d95fe277087a32f6635c9f0b"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00005.tif",
+      "bytes": 17696048,
+      "sha256": "e8cc7218f8dcac3b0cd9c169c10c259287aea1a0119807739618cde27a76bf96"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00006.tif",
+      "bytes": 17696048,
+      "sha256": "83796e2ef7bae0f18d4e873b4f75487b6c90a3b6ac45a206477a8aab584e66b0"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00007.tif",
+      "bytes": 17696048,
+      "sha256": "72f281730b6ace8851f94a00b130a3d3624a9938ac428327cb8279cfca5dc1b8"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00008.tif",
+      "bytes": 17696048,
+      "sha256": "27d60f1923e5d66f042ef4b67b982448c239e27403cf55b45bf8886662d96023"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00009.tif",
+      "bytes": 17696048,
+      "sha256": "4033ef98bd10e1d579b6e9be438c479812e923352dd7645a9a4d882b4271534d"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00010.tif",
+      "bytes": 17696048,
+      "sha256": "1590d31b84eebea63134e643053a2df2b43136cf43eca3d36babe9c1bb987099"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00011.tif",
+      "bytes": 17696048,
+      "sha256": "97fee525a7d1d680ee106b42ad826694c516bea9ea60acd3421cef1cebce5fe8"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00012.tif",
+      "bytes": 17696048,
+      "sha256": "cab011cde420dd3754a5deb626cb4db2f97d1863a578b2be7dd3a87ea05177ec"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00013.tif",
+      "bytes": 17696048,
+      "sha256": "abb9a1c40eb7f8136801a5ed37633938035a06ee34c9f7c6f6a702ee9b6077f9"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00014.tif",
+      "bytes": 17696048,
+      "sha256": "1dda8d27634ab8c45f73068561dc65047057daa3898dced82c271f4b6bdbf82b"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00015.tif",
+      "bytes": 17696048,
+      "sha256": "f4b6116aaf4bf3be5af15cb0ad0cd6eff6676f5e775356878ddc4e9637057c49"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00016.tif",
+      "bytes": 17696048,
+      "sha256": "21bf4c6cae85937acb065aada52728e863778dac4c9d271f2288ca03ab33bd81"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00017.tif",
+      "bytes": 17696048,
+      "sha256": "a18701cfb438c1610229471c950c1915c9c44548407c42e2d3a2d1960d694ddd"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00018.tif",
+      "bytes": 17696048,
+      "sha256": "0f28ff65b83180ca12e2ef902ba02636df9cf75e3cd9d804936a972e10c80538"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00019.tif",
+      "bytes": 17696048,
+      "sha256": "272440fd3b9584613d8ee68210a4a0fdfaa72b316a3e09ccba1298d80e0c46be"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00020.tif",
+      "bytes": 17696048,
+      "sha256": "6fdd4fa6f074103898c4aa52e9b674caf2e75176279ab18d3a699063401c4618"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00021.tif",
+      "bytes": 17696048,
+      "sha256": "7c851f8fd3561a1206599ea9704a83bac9d772b1d74a28d338cbb564fc344171"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00022.tif",
+      "bytes": 17696048,
+      "sha256": "0544b5a39c174df60b4eab626e59cb1627ba26c4217292908f5adbdcf9ade1cb"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00023.tif",
+      "bytes": 17696048,
+      "sha256": "1cb744f5d0f6dfc648998732ee9f6db51db363a831970190b18a6e8845eec094"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00024.tif",
+      "bytes": 17696048,
+      "sha256": "d02efb8bd85bf276c2fb9a5a7da2e9d3953f800e1d52355cac6ebb5ba44956a3"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00025.tif",
+      "bytes": 17696048,
+      "sha256": "fa20e96df8630cfc80f06d28cf80cdda77589840466093a9cad2bdce9bf32148"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00026.tif",
+      "bytes": 17696048,
+      "sha256": "2237d24833095f98800de8736655493a26c961e92bb798c39aa3466074df0442"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00027.tif",
+      "bytes": 17696048,
+      "sha256": "75035591d31b628db006bb6059d2901f5ae1b081ef712466ea5026ade25b5c6f"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00028.tif",
+      "bytes": 17696048,
+      "sha256": "8faff5ab10cedb1f406bafe9544ed4fca77011bdad99f555a708ace19754edcb"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00029.tif",
+      "bytes": 17696048,
+      "sha256": "74f18778bb26682bfef1aab89fcd573b47b7faf92a75677671fba2d0a0a33946"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00030.tif",
+      "bytes": 17696048,
+      "sha256": "2a9a22eb35749f7f88e44d386167451069782a74449a12f1751eeebd873d328a"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00031.tif",
+      "bytes": 17696048,
+      "sha256": "1058b84dd64922782960d8979d92273dd543171aab3ef90e338bca174e4ddeae"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00032.tif",
+      "bytes": 17696048,
+      "sha256": "6f9ebf9c69f34a7a68e1ba9a905f9c3246f93f6d68e3e36bc4c31ec2e650ca87"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00033.tif",
+      "bytes": 17696048,
+      "sha256": "b75bf0e98b7b09f36f887b678bb832149643c0a7d18702253e9967425e756ce1"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00034.tif",
+      "bytes": 17696048,
+      "sha256": "58e87f77e157f8b09d6a10cca9185b74cf1e916a8a3d24293481e48d5b05ecba"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00035.tif",
+      "bytes": 17696048,
+      "sha256": "30c0e634b0c2362639c679f495e2e4a3e17b4cae7917e8801683b3eacf4abeb8"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00036.tif",
+      "bytes": 17696048,
+      "sha256": "2e3de62c3563817ea36fe11950d3212c7d197e3bcdb222085696cf53d0a3570f"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00037.tif",
+      "bytes": 17696048,
+      "sha256": "865180b935c5c0e4bb62c161fddd1e27c1e1716079a10eb4e50603138f3913cc"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00038.tif",
+      "bytes": 17696048,
+      "sha256": "e243ccc45f056237bd35b0bbbc8a6fca999d81012851f5b27900985c9d561eee"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00039.tif",
+      "bytes": 17696048,
+      "sha256": "f6068a3d78b7ebe407d564b58e4b578072bfc0918df1e1ae757a2872301c9bc8"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00040.tif",
+      "bytes": 17696048,
+      "sha256": "d9860f3531ab935245712784923f641a521a49f645e38f03d0e645cd57dd5234"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00041.tif",
+      "bytes": 17696048,
+      "sha256": "606c8e527a5ae604faf0c22d8b2d17c314d2b242b8eb727ecd0d9bf3827a6ff8"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00042.tif",
+      "bytes": 17696048,
+      "sha256": "fd7a637a5d2df3ae5d26989e1d7805b4cc9ee31e3db8917739b22df9ed994102"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00043.tif",
+      "bytes": 17696048,
+      "sha256": "91f09fb321e4932d1b9b8db601a08e770f58e935a5afa881ccf39d8317b6b524"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00044.tif",
+      "bytes": 17696048,
+      "sha256": "8a163238473c1a247f408e92417f8c05686f793210719c1f59badc3b3ec575e8"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00045.tif",
+      "bytes": 17696048,
+      "sha256": "aa910ddc24fad529244ed186216bdc3a948031666b3b7778c1951dee1ead101d"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00046.tif",
+      "bytes": 17696048,
+      "sha256": "7f7adcd177bdbd47a7b71725db6de23061a8b54a4f40ce47e5666232829760c6"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00047.tif",
+      "bytes": 17696048,
+      "sha256": "62a140cdcd2063de0490cc3fe014c68fda5d9c47c85d386b8a76dc6958f430d8"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00048.tif",
+      "bytes": 17696048,
+      "sha256": "696fa7b8450a3229630f75fb7a2449986a8c13f28d442612b7b63ad7065c2e4c"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00049.tif",
+      "bytes": 17696048,
+      "sha256": "451765e09943e100458844ad82149e0e8971b41c5c0df9713acc0ad50bc1c11c"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00050.tif",
+      "bytes": 17696048,
+      "sha256": "911dd1f96721e2b192f4e5542a0d097d6569fa6f3a82df1904008c84b420c7ca"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00051.tif",
+      "bytes": 17696048,
+      "sha256": "51849466aff935c60f05e02f5ac8674e2d3dd3428bfc0df65ef4008239223c25"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00052.tif",
+      "bytes": 17696048,
+      "sha256": "71e3b4f0c3c8b27dcdb3090bba99bfd0f0621b562c2e16e78030024c8950b5b9"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00053.tif",
+      "bytes": 17696048,
+      "sha256": "2f0f2dddf2d2f0373ee835ffede245a078f3aac1d2d5ae9b256c18b5f9673f09"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00054.tif",
+      "bytes": 17696048,
+      "sha256": "ec28fe1027ba24365bda038c7f4c8fdfb8be1beed4df62cfc9d2f2803a4aeb30"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00055.tif",
+      "bytes": 17696048,
+      "sha256": "83d9e2dc131b1ddef2d4959cea82fc98ef642a830d57f447bb68d24e388def96"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00056.tif",
+      "bytes": 17696048,
+      "sha256": "3114d30bf44386e4b4a6f0bbe37b4272c7a8f17eb5a58a60ce344514a1f8aff4"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00057.tif",
+      "bytes": 17696048,
+      "sha256": "67fcb7c68f8c82b56c5190bedd2a6b76860df3786d09e5b90794555895ceceda"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00058.tif",
+      "bytes": 17696048,
+      "sha256": "2445853d3cd6dd6c646db80ae754568bb86fbeaf8018bbb425e53abd81e857e0"
+    },
+    {
+      "path": "visit_02/camera_long/save_all/frame_00059.tif",
+      "bytes": 17696048,
+      "sha256": "936b1a508a875df1d5d4062896e4c7c169f368eeb767e7e4a44f24eda88e7df0"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00000.tif",
+      "bytes": 17696048,
+      "sha256": "98c8b35c2af0ed0d28aa8d368a66b0c42c40451cd0d994b7bc939eef0d2ecbec"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00015.tif",
+      "bytes": 17696048,
+      "sha256": "2078b16e515bdcf298c4bfdbf03e6757fd29bf15c82a8667ab6f0d9c64f250cf"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00030.tif",
+      "bytes": 17696048,
+      "sha256": "756d408c0338401c6072b344f2b20fb895072f5aed9ab523f30d6a476f743533"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00045.tif",
+      "bytes": 17696048,
+      "sha256": "6c30d286a722938b62e0676e421e4b3d0fc7e8d5950a25899693a39fff3b4ed4"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00060.tif",
+      "bytes": 17696048,
+      "sha256": "e23dde4d1a48b4a1647ac6b07b794b2b14eb789242159c7d9a6f17e8ebeafa85"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00075.tif",
+      "bytes": 17696048,
+      "sha256": "9c6b2b2be015c4ae4ebf2ff14f266ad19781789641d2a5bf9fb273f7e9f3d46f"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00090.tif",
+      "bytes": 17696048,
+      "sha256": "7a2ae045056607a7d1adb9e609f7c19ddd5948946c269ad124fa656dd3cd92b5"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00105.tif",
+      "bytes": 17696048,
+      "sha256": "107a4f1832dc8d451cc1b0d26cddcabd5e7e76e24d47e519d6247ea6bd206d7d"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00120.tif",
+      "bytes": 17696048,
+      "sha256": "d84afe9a0fdb2d363bfcf5e984fa395ad767831d7d884306e9ebf88e57cab6c5"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00135.tif",
+      "bytes": 17696048,
+      "sha256": "8af86009283e0378c279eebf1e6873c98f25fdacb613cb3ccb21d67f80e6bcc5"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00150.tif",
+      "bytes": 17696048,
+      "sha256": "fcc7941bb109daa7f4a0d330809cda4b247f25a274078343d6400b9e8b6cb99d"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00165.tif",
+      "bytes": 17696048,
+      "sha256": "ea91e5f2536764f24513aae4f0b21e9c2a77a2df990ed78b84e835878560499c"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00180.tif",
+      "bytes": 17696048,
+      "sha256": "c7e696c4de7cbea6e54acd929de8f6e962ccb8dcb844e3a79e88e6916f9ce549"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00195.tif",
+      "bytes": 17696048,
+      "sha256": "1611947aceb85c37d2952aaa801812225e46f666b0eceb010832c2074e6c5400"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00210.tif",
+      "bytes": 17696048,
+      "sha256": "1901dac072481431a49fb89d946d02950b7621716ccd0977ac5a299e2190d6e7"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00225.tif",
+      "bytes": 17696048,
+      "sha256": "3c037a462dfba3ecfc2c2273ee4540b1c0f269898a3f1497dffeda2a7778dfcb"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00240.tif",
+      "bytes": 17696048,
+      "sha256": "98c1b4d17e7e7e460d662caf0818fd24cde08098b03875e0cb3fac37dda212cb"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00255.tif",
+      "bytes": 17696048,
+      "sha256": "523a5bdbaaf43d2911665f83c1dbd6539c675699cfc422a251a9bf0fec6b5f0d"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00270.tif",
+      "bytes": 17696048,
+      "sha256": "b73aaaaf16ff776d023d3f97048f5e8c1340bd69252812caf5eab30265a72d2b"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00285.tif",
+      "bytes": 17696048,
+      "sha256": "954c8c782bddb4478f55bab1040c1093112d271052abb26bb4106550a156aa3f"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00300.tif",
+      "bytes": 17696048,
+      "sha256": "4b8725d2115e51c9fd4a5167dc1c09bb3a6186b2f5a97e902264c3b5344cacc8"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00315.tif",
+      "bytes": 17696048,
+      "sha256": "2d4a2ed07af4c9cbc1b718b73e586d4166947dd50848432af8547557211f85de"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00330.tif",
+      "bytes": 17696048,
+      "sha256": "d1f97bb4bd51324719d5abb0f6e540368c4adc5bf3c6ae117f32eb60d0d4c7c1"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00345.tif",
+      "bytes": 17696048,
+      "sha256": "023d91f9c13494e7f7b1dca44816f13455706a3a4a5d5f6a671fb0436d04f473"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00360.tif",
+      "bytes": 17696048,
+      "sha256": "ef396e7b5a75beabe1cdcd8909e3a82706d129b367d292cc318df231543e4850"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00375.tif",
+      "bytes": 17696048,
+      "sha256": "e56d8cd66415a64459af05ede02a7d0eedf20caf894109c04e29e206be3ae197"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00390.tif",
+      "bytes": 17696048,
+      "sha256": "5661ff021a305350be40b19e55e0cd2e766c1eacb481917438477984945e6739"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00405.tif",
+      "bytes": 17696048,
+      "sha256": "69c57c7fb276b5cb2b2ffc3aadad54ef2efba8413726472e5841b06ceeac9818"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00420.tif",
+      "bytes": 17696048,
+      "sha256": "6a8894f4c5175a12ee94baa37f00c4ae2717cc573968361dc0d5e6e1799f3c41"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00435.tif",
+      "bytes": 17696048,
+      "sha256": "11d21db53ea5f1e3d404ed1791207a055fbbf32dd8e524f5070902fb55686874"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00450.tif",
+      "bytes": 17696048,
+      "sha256": "0bedaa52d656fcaa5e56a37cb054ce20ef2379d25d1e038caabc198a8a514ff2"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00465.tif",
+      "bytes": 17696048,
+      "sha256": "a8c324b5135f42980e01e6d5c7e74fe060ef302bb30af9f26fe5755b2816cd0c"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00480.tif",
+      "bytes": 17696048,
+      "sha256": "db88607232bae615e302761dbf0df47b286bec8d9c2b682f9a917e94f95a93fc"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00495.tif",
+      "bytes": 17696048,
+      "sha256": "373e3491faebd8c7e2db0f7ba0374e279ca573fa68d49d4a36337213322915c6"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00510.tif",
+      "bytes": 17696048,
+      "sha256": "eacfde27a866780374b59ec0709c62c527f42d24f9114a475fae479fbdcd724f"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00525.tif",
+      "bytes": 17696048,
+      "sha256": "a25a4e9c74ac8e9415e8c789290e3960606a0559b7623372efacd674bb4c696e"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00540.tif",
+      "bytes": 17696048,
+      "sha256": "faf9070f1185576bda42ba2d68ff50936e92785daba3349175f4c1134a8b3abd"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00555.tif",
+      "bytes": 17696048,
+      "sha256": "7878e372fb3463e8318070cd18d842b6f3fe6678bc132dd659f22a9ae0dea02e"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00570.tif",
+      "bytes": 17696048,
+      "sha256": "08ebf1cbd035e1b42b9a6fee670f1a7d253906d7ba4941a469a11a8c68fffb05"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00585.tif",
+      "bytes": 17696048,
+      "sha256": "38472d72522f119fe76c699ee393141d1a7c6853beeeae82992cb46b267d1dfc"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00600.tif",
+      "bytes": 17696048,
+      "sha256": "cb110da9cce063cbd198e55730d281246c7b913047b6da5860cf8b3c9ddca589"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00615.tif",
+      "bytes": 17696048,
+      "sha256": "12a7482ae8e72adb2107e2e10fdea189fc8ebf14a817be1f2a3c966f0782ced6"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00630.tif",
+      "bytes": 17696048,
+      "sha256": "655c5510b9a9b925b5de05d9d52a9c40e2fd706ce11e3eef43d3f54e489f48ca"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00645.tif",
+      "bytes": 17696048,
+      "sha256": "eddd22a203d1bbe1dc79a9d1527c8f582d4743ba7cdd40c7be458054e03fa390"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00660.tif",
+      "bytes": 17696048,
+      "sha256": "842783e444a9909f34798560144279e992d418c0f9b7feedb35f4f541826db17"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00675.tif",
+      "bytes": 17696048,
+      "sha256": "daf4f987c6afff37eaab2a15a271cece6f21cafa0b25b5cd70fee7b47379a144"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00690.tif",
+      "bytes": 17696048,
+      "sha256": "1f781c97e0a5b2ff677a9f3c7eac8b8b78596e24c49e50cca62c364c71672f80"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00705.tif",
+      "bytes": 17696048,
+      "sha256": "355374196b965840e09bd4f1972ef5bfb8bf50aff67993ef8ab8930028411ac4"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00720.tif",
+      "bytes": 17696048,
+      "sha256": "f0ee76b628553a60ea9778eb13a3529e0ab788ae7552918cb8560144cd89c7df"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00735.tif",
+      "bytes": 17696048,
+      "sha256": "044768bf86d7c93e25f2cdc5786adb35fc6f2a7a72cad49549bbe7b9e456c947"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00750.tif",
+      "bytes": 17696048,
+      "sha256": "954c05df5dddee9ba11b1e27edf702acef73e82a4199a8e7f623b8bb9b7ac0d7"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00765.tif",
+      "bytes": 17696048,
+      "sha256": "8f6ed1b63472f96b6ed1c4917271f5b553b89bb71806ac3032620e26461f1065"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00780.tif",
+      "bytes": 17696048,
+      "sha256": "65b0beeb4a4d2d759420aa7337af2104640355e983e330e6431eaffcf1608cd8"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00795.tif",
+      "bytes": 17696048,
+      "sha256": "93c5448952c5f785ef3418a02ffe2bc6625aaaf693eaf8f9ede7d0b08cb6751d"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00810.tif",
+      "bytes": 17696048,
+      "sha256": "cd9751fd7e6c247599980a6afb98e1b19084fa7c712e649fc7630d51b9095243"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00825.tif",
+      "bytes": 17696048,
+      "sha256": "7ac7b6786f850c2878ee879b78063205852eba14b8b2efc1b18ca8a37c4c6f53"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00840.tif",
+      "bytes": 17696048,
+      "sha256": "438ef2f4b815d4c15629882c389b53866d137b86c88004eae108a6475cf01732"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00855.tif",
+      "bytes": 17696048,
+      "sha256": "d6693df6e1bc0d78ccd8dbdc92e4caf775be8d57912885b71f30775e113dcd35"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00870.tif",
+      "bytes": 17696048,
+      "sha256": "f9095ebcde6c78de66bdcbe1d5d9e3c99b4ab10fe51a3f4d4b7597e05ba7d995"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00885.tif",
+      "bytes": 17696048,
+      "sha256": "3e144d674ef62a130f264fc6291e4d234d6999d4c2f3daa79d02696a17bd0b69"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00900.tif",
+      "bytes": 17696048,
+      "sha256": "973fa511457b34205a7d7dcc0cd874d3d8e53c9ca71a657dd758c0e7a50f5139"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00915.tif",
+      "bytes": 17696048,
+      "sha256": "df31cc09ef651c992c4bd738da122a9d0c2dc0948cb6c4c7e4761481de6d8445"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00930.tif",
+      "bytes": 17696048,
+      "sha256": "f4da8f08717b556df3edc9e6045ae197491d1453ea1b1b62537f4656a1a97795"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00945.tif",
+      "bytes": 17696048,
+      "sha256": "2cd4aff2af4cb2d72c8ed4340524eebfc9cd52a3aa5926e8e2784172bcf01568"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00960.tif",
+      "bytes": 17696048,
+      "sha256": "d1e8ae9c8623bd3d77c722efdac713bc180118b1e0c9ab858a14c83b66680828"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00975.tif",
+      "bytes": 17696048,
+      "sha256": "d4c29d0f89a3cdc06abfe98301cd4b8db73925c6bc5e317bb23958a0fc03221c"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_00990.tif",
+      "bytes": 17696048,
+      "sha256": "981ca408d66f2533d07ce9e474def351bac9fa615b31c10ab39c9e9e14913cb9"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01005.tif",
+      "bytes": 17696048,
+      "sha256": "069de5fe8ea3afc5659a9c23b6073af3ed5184bd92678dd4e7123f22f7e65042"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01020.tif",
+      "bytes": 17696048,
+      "sha256": "dd14c813e948caf60ef2fe20c1cc2edbbc6fa95dc1a37e2092ac8a7580873252"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01035.tif",
+      "bytes": 17696048,
+      "sha256": "37f193726c83908e53561feedbebd93a961331761dca87a0b3940a84041cdf7e"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01050.tif",
+      "bytes": 17696048,
+      "sha256": "29bccdc543bdec9962bfcc1b24e5ee1025bc452a29219c44bfa47e5edd1e03a9"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01065.tif",
+      "bytes": 17696048,
+      "sha256": "b8c9f42e9df35aca298d268eb9170d86ea7f078aac3d04f6a7097ba4b6af07a0"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01080.tif",
+      "bytes": 17696048,
+      "sha256": "ed99cc54691f3beb83e693ed51668e83f83cd25c303ec2e9e2c093784c1fccf5"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01095.tif",
+      "bytes": 17696048,
+      "sha256": "23047e44997885d696d1c6336ab7f5fc9a30a2dafd1f7531d4d75447ac2ae519"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01110.tif",
+      "bytes": 17696048,
+      "sha256": "0e8d45aa2d9a1d9da73414270988312d03b2f6a73a28aa4acfb746a487d57437"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01125.tif",
+      "bytes": 17696048,
+      "sha256": "0a9f987003217da3a139636ec355cd6c9d410a31ee096b1a79498d6a5b5560f1"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01140.tif",
+      "bytes": 17696048,
+      "sha256": "b7a5ee32d5246ebc2fbcac90d05cd1df55bec8be38a06713fbaa69ec723b96de"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01155.tif",
+      "bytes": 17696048,
+      "sha256": "5a04d4c5f6fb3f0445994a71e7c3b9f18a40490c712d75edc508c4e7184dba18"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01170.tif",
+      "bytes": 17696048,
+      "sha256": "9df7b22d962e971c6e4c3bd07aaeb55884ea1b2385f5662c442b6640ac3e8740"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01185.tif",
+      "bytes": 17696048,
+      "sha256": "c495e801e02b9a19fbe6ed860f533dd01b4abc872d91520485078993af324fd2"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01200.tif",
+      "bytes": 17696048,
+      "sha256": "420fb21db9a402c9642911ca7a958ce1e8cfabff47c84abe3e65303cf7bbb490"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01215.tif",
+      "bytes": 17696048,
+      "sha256": "135b85adfee3bea66f6490c3fa1b6d8f03789e5fcd62575122d39487dbef9bf2"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01230.tif",
+      "bytes": 17696048,
+      "sha256": "584297fb65328d68a7db3dc963bcef7e4c24a24fbc6a74c45a436334bf3bb08c"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01245.tif",
+      "bytes": 17696048,
+      "sha256": "78e8b6c45846d367cdf1fc3627b5080751267a5d7b3110d51a60a50ffd7b3c7c"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01260.tif",
+      "bytes": 17696048,
+      "sha256": "543e0ccc3f381743f255425cf0e05d0c2d0b84646a808a25ee3b5706621ef479"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01275.tif",
+      "bytes": 17696048,
+      "sha256": "59b49d789ddafd007a24e2d8a0169f7064f98df45569cd00fa7ee326d4f41635"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01290.tif",
+      "bytes": 17696048,
+      "sha256": "8130ea4ce1022b1053375215e7800444578d11bd69c391875095a46709921803"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01305.tif",
+      "bytes": 17696048,
+      "sha256": "96456fa3e78e774a1394bde8df47fd2335e94f36a25ef5177b9f5ed477c24120"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01320.tif",
+      "bytes": 17696048,
+      "sha256": "1399f6b02b9319846630c46a48e6e6bc2f094a9bc37d655bcbf55eb78ad2c787"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01335.tif",
+      "bytes": 17696048,
+      "sha256": "72032363f4c289e7960c4944069a50d3a2ea314ca1b22794d0be13efd6008c32"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01350.tif",
+      "bytes": 17696048,
+      "sha256": "29bbe616b8453ca7f202af3af81a402dba3dfb7612fc9582de0f2402fad5e970"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01365.tif",
+      "bytes": 17696048,
+      "sha256": "ee93419fba38c5f261b0207163e8106f173ca269365e145d9eec84de16636d48"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01380.tif",
+      "bytes": 17696048,
+      "sha256": "58588c528f34a90c900ae6598c1aefe40540145e9c34a00a5a05f06d0defc4b4"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01395.tif",
+      "bytes": 17696048,
+      "sha256": "a54a477732dc75ba454bb10fd7a954770267cc6d9409101686bcd869ed18daf7"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01410.tif",
+      "bytes": 17696048,
+      "sha256": "b546108f9cb9d12e60d71f53ad983bd0bef304de6f16753a29b5b80d8f6dafe9"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01425.tif",
+      "bytes": 17696048,
+      "sha256": "8e84bee9a943a40dbfe56f6d1c61877ddfc5f5619239a9130130e5c2a267eabc"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01440.tif",
+      "bytes": 17696048,
+      "sha256": "6ec73fafcc051f35e40d9fcbf6387637f83f5fcb2bd950c2cee08f8c405da240"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01455.tif",
+      "bytes": 17696048,
+      "sha256": "20b1b41f89c9a28f7c6672b53a24f7aad71426d00d2b316bde062c8ef249c449"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01470.tif",
+      "bytes": 17696048,
+      "sha256": "a7ec97daa305d18dc5aafdd456a0070f8c9516a31650ff90d3213b49d23fd042"
+    },
+    {
+      "path": "visit_02/camera_long/save_selected/frame_01485.tif",
+      "bytes": 17696048,
+      "sha256": "e96c03402d7a1cd6e894a53874d7181bf4f27beb5b31243d7dbba9bb77f581c6"
+    },
+    {
+      "path": "visit_02/camera_tests/disk_cached/copy_000.tif",
+      "bytes": 17696080,
+      "sha256": "d68da8b1a214b4e6463af0e49b96a8e57a379ab5a9ded41a263ed678a73b4cc4"
+    },
+    {
+      "path": "visit_02/camera_tests/disk_cached/copy_001.tif",
+      "bytes": 17696080,
+      "sha256": "d68da8b1a214b4e6463af0e49b96a8e57a379ab5a9ded41a263ed678a73b4cc4"
+    },
+    {
+      "path": "visit_02/camera_tests/disk_cached/copy_002.tif",
+      "bytes": 17696080,
+      "sha256": "d68da8b1a214b4e6463af0e49b96a8e57a379ab5a9ded41a263ed678a73b4cc4"
+    },
+    {
+      "path": "visit_02/camera_tests/disk_cached/copy_003.tif",
+      "bytes": 17696080,
+      "sha256": "d68da8b1a214b4e6463af0e49b96a8e57a379ab5a9ded41a263ed678a73b4cc4"
+    },
+    {
+      "path": "visit_02/camera_tests/disk_cached/copy_004.tif",
+      "bytes": 17696080,
+      "sha256": "d68da8b1a214b4e6463af0e49b96a8e57a379ab5a9ded41a263ed678a73b4cc4"
+    },
+    {
+      "path": "visit_02/camera_tests/disk_fsync/copy_000.tif",
+      "bytes": 17696080,
+      "sha256": "d68da8b1a214b4e6463af0e49b96a8e57a379ab5a9ded41a263ed678a73b4cc4"
+    },
+    {
+      "path": "visit_02/camera_tests/disk_fsync/copy_001.tif",
+      "bytes": 17696080,
+      "sha256": "d68da8b1a214b4e6463af0e49b96a8e57a379ab5a9ded41a263ed678a73b4cc4"
+    },
+    {
+      "path": "visit_02/camera_tests/disk_fsync/copy_002.tif",
+      "bytes": 17696080,
+      "sha256": "d68da8b1a214b4e6463af0e49b96a8e57a379ab5a9ded41a263ed678a73b4cc4"
+    },
+    {
+      "path": "visit_02/camera_tests/disk_fsync/copy_003.tif",
+      "bytes": 17696080,
+      "sha256": "d68da8b1a214b4e6463af0e49b96a8e57a379ab5a9ded41a263ed678a73b4cc4"
+    },
+    {
+      "path": "visit_02/camera_tests/disk_fsync/copy_004.tif",
+      "bytes": 17696080,
+      "sha256": "d68da8b1a214b4e6463af0e49b96a8e57a379ab5a9ded41a263ed678a73b4cc4"
+    },
+    {
+      "path": "visit_02/camera_tests/fresh_latency/frame_00000.tif",
+      "bytes": 17696048,
+      "sha256": "239e941b1248e865650646cc298814a1b3a2b8bd96cd2636386ad8c7ec251bff"
+    },
+    {
+      "path": "visit_02/camera_tests/fresh_latency/frame_00001.tif",
+      "bytes": 17696048,
+      "sha256": "5fc638678d2c9333836c087355f4e64e274089550ce0cf098442ac291f558fe0"
+    },
+    {
+      "path": "visit_02/camera_tests/fresh_latency/frame_00002.tif",
+      "bytes": 17696048,
+      "sha256": "91f6abeca290ebbfb7f47c3abb33c694d421deb6ba60950d7847244123ade36b"
+    },
+    {
+      "path": "visit_02/camera_tests/fresh_latency/frame_00003.tif",
+      "bytes": 17696048,
+      "sha256": "8963ea9174f8aff6fccce70f34f460c10780b8818259be4be03e02ebba5aa2f7"
+    },
+    {
+      "path": "visit_02/camera_tests/fresh_latency/frame_00004.tif",
+      "bytes": 17696048,
+      "sha256": "9f90f190aa9f924c45eaa0b3a25bfdba69b7545648850ef52dc4b63878dffbec"
+    },
+    {
+      "path": "visit_02/camera_tests/fresh_latency/frame_00005.tif",
+      "bytes": 17696048,
+      "sha256": "6b81a660a27b1d01d5c9637d834a732908d02a8e59118e1e000c51701520e48a"
+    },
+    {
+      "path": "visit_02/camera_tests/fresh_latency/frame_00006.tif",
+      "bytes": 17696048,
+      "sha256": "b95ce8994cbb7252a23a28e47bdebaa2eb368bec60eb561b9d5132e8b6630122"
+    },
+    {
+      "path": "visit_02/camera_tests/fresh_latency/frame_00007.tif",
+      "bytes": 17696048,
+      "sha256": "5831233d64896d1a5bf24ddbe4d4af5e654ec3f49c7341706588dc4f677cb22d"
+    },
+    {
+      "path": "visit_02/camera_tests/fresh_latency/frame_00008.tif",
+      "bytes": 17696048,
+      "sha256": "0ef543434afe2fb3504a5b072160d8f8470a7c0c6a1d8ae44c8f30bdc6b9a321"
+    },
+    {
+      "path": "visit_02/camera_tests/fresh_latency/frame_00009.tif",
+      "bytes": 17696048,
+      "sha256": "44896d7967eb944de582ffb75333d878d999b8ecaf861e64ff5fdb797c0b969b"
+    },
+    {
+      "path": "visit_02/camera_tests/ram_burst/ram_00000.tif",
+      "bytes": 17696048,
+      "sha256": "2aeb7242f72b858caa9e9d3176edd256b1dec17d230a2be156f83a6532f5fae8"
+    },
+    {
+      "path": "visit_02/camera_tests/ram_burst/ram_00001.tif",
+      "bytes": 17696048,
+      "sha256": "6860f280560c996a52740934e667d276e7d5664eacbeaa878615c2e471ed47c2"
+    },
+    {
+      "path": "visit_02/camera_tests/ram_burst/ram_00002.tif",
+      "bytes": 17696048,
+      "sha256": "412111d3449d6240ca083a9c7879ee8b62607cfd4719658e2c2fdcf7845b2c5f"
+    },
+    {
+      "path": "visit_02/camera_tests/ram_burst/ram_00003.tif",
+      "bytes": 17696048,
+      "sha256": "5e7bb7c43afa5ef0e538b2f387483c0f5f7cd4cc33ec7f092f64143b635e4ca0"
+    },
+    {
+      "path": "visit_02/camera_tests/ram_burst/ram_00004.tif",
+      "bytes": 17696048,
+      "sha256": "a4f418014ee6561a007c7614e774fa0105ca14f653a411a80a685fa670e789e3"
+    },
+    {
+      "path": "visit_02/camera_tests/ram_burst/ram_00005.tif",
+      "bytes": 17696048,
+      "sha256": "a44480a590bf08ae814cb3dbb0392ef8f7049b3b41c46f5b629cb92a914eaed6"
+    },
+    {
+      "path": "visit_02/camera_tests/ram_burst/ram_00006.tif",
+      "bytes": 17696048,
+      "sha256": "017fa4e30fa3b5734267e131f807f56246f08b9d58ea309adf84ab098d481625"
+    },
+    {
+      "path": "visit_02/camera_tests/ram_burst/ram_00007.tif",
+      "bytes": 17696048,
+      "sha256": "404c9e96461fc6369095628f4f7d5d6761616115444726507ca7af8406a67ca7"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00000.tif",
+      "bytes": 17696048,
+      "sha256": "ce60a4eb99ff50230858ebb8cab7f0590071153897a036be50cb9fb689243f68"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00001.tif",
+      "bytes": 17696048,
+      "sha256": "fcab18a94919b23f52e1561738bfff707e4267c8034a4dfd61a032e8f2b53f09"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00002.tif",
+      "bytes": 17696048,
+      "sha256": "a99bdd34fc90410441c626468cd25cf31d18a6ec69e455ec41c128f2292b51fb"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00003.tif",
+      "bytes": 17696048,
+      "sha256": "3c50e1666b2fb6daf40c02fb612d9a6165307dd9f882057b4f6ec22bc7190718"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00004.tif",
+      "bytes": 17696048,
+      "sha256": "ffd7dc5790f62e7f2448447a512e943c7ee8637cea14c7ec1e241cf44e17002d"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00005.tif",
+      "bytes": 17696048,
+      "sha256": "ceb3c38ddd5af300919793789ec0f6171dad6749cf8ee7e22874a65b0f4fefa8"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00006.tif",
+      "bytes": 17696048,
+      "sha256": "c048b26e87fcf8266074776538f5bb40f841dfa709ce4bdc72f2d646c69e60b5"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00007.tif",
+      "bytes": 17696048,
+      "sha256": "897bc1073a1e987c75c022b3a11d3b31ad733fad9f609bdc84b8374919a82ad7"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00008.tif",
+      "bytes": 17696048,
+      "sha256": "3e5c5b242d8695d4414187986e3556f1886d940566bea33a9d4ac32533203609"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00009.tif",
+      "bytes": 17696048,
+      "sha256": "b463844086f0e512d74beb0cc7dc0d9dab878d4409e7a94507f3a1c3a0d35a4f"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00010.tif",
+      "bytes": 17696048,
+      "sha256": "110681dfa0211c88439548fcc426e2960f02faa6729145cc71a38471d1679319"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00011.tif",
+      "bytes": 17696048,
+      "sha256": "5124c20409d8a18849bcc63b82f6f7e450cc18d4aa27983d2eb677042dc1d8ce"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00012.tif",
+      "bytes": 17696048,
+      "sha256": "d757275b75494ac0cc1de758190d210dd8c8c498a494a892124de3e0a1d4d1dc"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00013.tif",
+      "bytes": 17696048,
+      "sha256": "b7134113ecc20671232bc44bfe6a266f7895503b45976a8ad66e03e5092895d3"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00014.tif",
+      "bytes": 17696048,
+      "sha256": "4809025d6d7f16fc976b9e223cdc144584e0e94f63f76fabe35dc71778a1d238"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00015.tif",
+      "bytes": 17696048,
+      "sha256": "e74e3643434d89b79fbdc0a351b2c9f565155df50fcf45f8ebceb1df5530b203"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00016.tif",
+      "bytes": 17696048,
+      "sha256": "2c104152f253946686715a312b4ec46961d693ff5a1b4814552fe6e7da2468b6"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00017.tif",
+      "bytes": 17696048,
+      "sha256": "c4d76dfde10b3565e961cea4efeaa621d86a968519d57ce4e2d88a87e24c1c52"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00018.tif",
+      "bytes": 17696048,
+      "sha256": "27834ce1dabf819b901916ca228e739f557bfabc6692dbe15a92c89e9d643944"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00019.tif",
+      "bytes": 17696048,
+      "sha256": "a77bfc0700c7f7fe6a2950073046a70860e52545e20d3f646e6f315e1710dab7"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00020.tif",
+      "bytes": 17696048,
+      "sha256": "31c689ba1f068ba69392575c51f65bc433a23f66db3725315cb73ed9c7054d39"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00021.tif",
+      "bytes": 17696048,
+      "sha256": "5e23a75eae95c8c7e07b487ab41eede06b97a5f3f91891ddee677057ce6229bc"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00022.tif",
+      "bytes": 17696048,
+      "sha256": "eb24e4affc0eff263da234d5442db1c9c20220473ee0c747bc651790c5e6a3b1"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00023.tif",
+      "bytes": 17696048,
+      "sha256": "5bb47b01d46f3c0a3f9edae6d166867486fd884020228a8a7c11bf148ea4c06f"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00024.tif",
+      "bytes": 17696048,
+      "sha256": "96d3bc161597d82dde346d5fdadfed5424fc643a5caf647a8f12bee3a23f7c16"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00025.tif",
+      "bytes": 17696048,
+      "sha256": "435799070a6b86a0965807d126f2c66ceb23324f817524d18acfd929581044a4"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00026.tif",
+      "bytes": 17696048,
+      "sha256": "5cecabca6b9385e92ccef4f00eb509e1300fb2ce02627b453159b4f0a6ebe849"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00027.tif",
+      "bytes": 17696048,
+      "sha256": "d3c66532762f54e1471bb3b9106910e660061d3dce277498df87048a79e20ff0"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00028.tif",
+      "bytes": 17696048,
+      "sha256": "dc7de740d239e47554923c316e26607f81aedf8d44a4bc7e11a7221a9c71595e"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00029.tif",
+      "bytes": 17696048,
+      "sha256": "3542b39cc1cf633a6690d8bc6432838c532d0a14d6bcf700f6f50387fe036bc9"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00030.tif",
+      "bytes": 17696048,
+      "sha256": "db458566b0c96d4969981b0f992e700c718fc5ea67ff2374fbc6b89b8da7c09e"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00031.tif",
+      "bytes": 17696048,
+      "sha256": "126b165ff96e28db939d2c746c3fd6e892d0516d9a479d8f9496b461efa09e12"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00032.tif",
+      "bytes": 17696048,
+      "sha256": "f913413a9aa921f8e7e7c0b66ed287ca40f3c0a8fb5b6030fd2cd86ad6876890"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00033.tif",
+      "bytes": 17696048,
+      "sha256": "c6240dfa7b6c6190c4609f5e3e2300a82df43b85e61c192e73cd675c4c16e5b3"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00034.tif",
+      "bytes": 17696048,
+      "sha256": "7349fea23b6ffcc27f4c84055781bc709d6d4be452641785bd6a22d3255448bf"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00035.tif",
+      "bytes": 17696048,
+      "sha256": "0235d0997c622babf0371f9cdce4bd7c1eed3957fe1da24faf79ed7a227525c3"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00036.tif",
+      "bytes": 17696048,
+      "sha256": "df36455f4c0f6b4408c9ec0bf3754911b6b9660bd643c19a3c1c9f269f31b795"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00037.tif",
+      "bytes": 17696048,
+      "sha256": "8109529d5df3c127b1f96efb189c4410e16c81424679e38904272e2db444aa6d"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00038.tif",
+      "bytes": 17696048,
+      "sha256": "700ca3962e3d2375809e7910e08834effc33a2013a6a7e5a798918d43e2208bd"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00039.tif",
+      "bytes": 17696048,
+      "sha256": "66b1976380ca2ed250d9e5b0f76dec6f936aca821c3a344bb040c27b6b73d4bd"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00040.tif",
+      "bytes": 17696048,
+      "sha256": "8d5c10b8392d823dc73a99d5adc20830a0779041ca9dc983c3b08963d8a03d37"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00041.tif",
+      "bytes": 17696048,
+      "sha256": "11ec60ae6ae63fb5622fdec93cc7f117a242857a62a911580d737c5568d45a24"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00042.tif",
+      "bytes": 17696048,
+      "sha256": "cec96be02165a45b43339e354652cfe003324acc7f540e5ce58a24d61587c73b"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00043.tif",
+      "bytes": 17696048,
+      "sha256": "7dfece61010754dc315f03620686ac0ba9977256560758d95d46b15f05806389"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00044.tif",
+      "bytes": 17696048,
+      "sha256": "24872961add53b7b46b0311aa5be1d9fc08521bbe37a3c5e8226a3c22ab4640b"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00045.tif",
+      "bytes": 17696048,
+      "sha256": "a5f35d076f2037927d58df03d3d15555daf4a59f432f070b00fb78d02bc65122"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00046.tif",
+      "bytes": 17696048,
+      "sha256": "2c2450dada3f9b791accfb1391fa4d5df18d7c6771947e6624ae9b9e7fe700f1"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00047.tif",
+      "bytes": 17696048,
+      "sha256": "807742c41b81af15bd3926f15d76a3afffa39ad86f2cc8e518ad72889bf3c996"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00048.tif",
+      "bytes": 17696048,
+      "sha256": "5cedb586f65af770dec84bb644a04a2b4b1d58a58290d4fcf0e6bd78ce57ce2b"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00049.tif",
+      "bytes": 17696048,
+      "sha256": "7ec3a7c71d5eb7a53284a27b9cdb1a6e67434a002bfa42851c34ab5e55e7aea1"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00050.tif",
+      "bytes": 17696048,
+      "sha256": "01ee8307f0774213e1c7cbad295670d7fdf933bb416b4b8ca476a6b1f2e87f3f"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00051.tif",
+      "bytes": 17696048,
+      "sha256": "9857b5d35e7864c3a65c63348f4c99b9ed5947a885c5e921cce4469bdf89bce9"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00052.tif",
+      "bytes": 17696048,
+      "sha256": "68759ef47e96562b3d153ba41776eafa936df643babb4357a5408b0c9ea94b27"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00053.tif",
+      "bytes": 17696048,
+      "sha256": "48a5ad95f56190605b0bc0066746fe387e382b427896ea409f614b99f765bbbb"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00054.tif",
+      "bytes": 17696048,
+      "sha256": "03020a266196a280e753c72a1681b1572a91265e579d6b504b066dc543b05784"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00055.tif",
+      "bytes": 17696048,
+      "sha256": "67f47a6c1e2e02e682c798c8e2c65e904de74f7fc300c1c81c658f99351a46d3"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00056.tif",
+      "bytes": 17696048,
+      "sha256": "edcc373f853fd604271db0d5cb5c75b08cef4f82f23fcb6140f8df7905a1928b"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00057.tif",
+      "bytes": 17696048,
+      "sha256": "f3831f3615e0c86e5b097781679572a4b9152ee8a07cff8a98ee637bfbba7aa2"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00058.tif",
+      "bytes": 17696048,
+      "sha256": "f286ef9521873747c03f3ccfa47a7f74023a629d3436bb937132a98f805e7e66"
+    },
+    {
+      "path": "visit_02/camera_tests/save_all/frame_00059.tif",
+      "bytes": 17696048,
+      "sha256": "c90ae92df5e442918a1720be258483c2f0e41a6daea8702f17a1b848d56a40a8"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00000.tif",
+      "bytes": 17696048,
+      "sha256": "fc44e33b86aecb3c2ca042c7fc32746aa759d16ff7d58d250138ca392c254de6"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00015.tif",
+      "bytes": 17696048,
+      "sha256": "95ded34420ee2b0ebf1e2ac811e5f49aa2d103f7aad712af38b43384201befd7"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00030.tif",
+      "bytes": 17696048,
+      "sha256": "c54a70d3d4f2acdecda33a19455f338ecb5b340750fcbebe929f9933f993e778"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00045.tif",
+      "bytes": 17696048,
+      "sha256": "abe3253d7907551ed4452058eff84ec05d307bae0e9679dba8d16108a13fd46f"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00060.tif",
+      "bytes": 17696048,
+      "sha256": "2f79792df62b89872ada78deee920cc957608c570f5b3c4111decf88b89ba9c7"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00075.tif",
+      "bytes": 17696048,
+      "sha256": "771f4d25e51d4f0f0ba8e30339dd7f2a49b10b7d46d74c5298f8b88fb3f4171d"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00090.tif",
+      "bytes": 17696048,
+      "sha256": "2d7381a4a4def6c29174dc1344cab455d757ba6535481a5ff7d71553c628e8a2"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00105.tif",
+      "bytes": 17696048,
+      "sha256": "9a19590475fae4bcb3832fa0cf7b7ed8bfe8f678a2af35751c44ad65da6b8ad7"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00120.tif",
+      "bytes": 17696048,
+      "sha256": "011e0ffefe022ac6dee341a96339b8ac5d06f994c3a77088d7dc217a8afa58df"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00135.tif",
+      "bytes": 17696048,
+      "sha256": "72dfb001611c3cc7cceb5f8a3dd8eebcad84ab67b23064c3eaec6506bcfa0023"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00150.tif",
+      "bytes": 17696048,
+      "sha256": "b69dd5e0d91e1834aa7fb9ef1845913327ee89a780e4791afd1b5a758ccb0747"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00165.tif",
+      "bytes": 17696048,
+      "sha256": "926bfea67df71e5e6e8c382286fa59e35238d4a9651013cdac59a26dd47cf90a"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00180.tif",
+      "bytes": 17696048,
+      "sha256": "375efc913bc81991afe22162c20ee077600bf714e0f17e4f09897a20e63c3b45"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00195.tif",
+      "bytes": 17696048,
+      "sha256": "79166232a2d783dec9c6285ea1eac77d4945502a031ff8fab55d48389f2a11b9"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00210.tif",
+      "bytes": 17696048,
+      "sha256": "6f67271c7434a9810e693e9cd5b7b14b5baff6d2f31bf60c7391ed1ed7fbb9ea"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00225.tif",
+      "bytes": 17696048,
+      "sha256": "a71987977c89feb55c6fa7df5d1a59cda759c1d3e7557d40bab6025149d49d3a"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00240.tif",
+      "bytes": 17696048,
+      "sha256": "1738a45f53b707f7cebf95ec267fa1181cef392633546d9e30797629adcfe803"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00255.tif",
+      "bytes": 17696048,
+      "sha256": "e920f6dc3330c45bfa674240ba81551e8ceffb117fe2f4e4c0ff21dc56ca6452"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00270.tif",
+      "bytes": 17696048,
+      "sha256": "c6a36ba553f3faf8127396abdf2c3bd94ef9cf3b26c6b4fc87d2d6688ebc7d88"
+    },
+    {
+      "path": "visit_02/camera_tests/save_selected/frame_00285.tif",
+      "bytes": 17696048,
+      "sha256": "9fbc6baecd6d6efdbc4ca1fd3a2875198793b2084918fd4a61f6414a035807e9"
+    }
+  ],
+  "bytes_to_remove": 6441362432,
+  "removed_files": 364
+}

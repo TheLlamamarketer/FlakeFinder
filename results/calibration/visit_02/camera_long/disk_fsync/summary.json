@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "copies": 5,
+  "durable_fsync": true,
+  "write_p50_s": 0.5925071999954525,
+  "write_p95_s": 0.6099812000058591,
+  "pixel_MB_per_s": 29.764876129717162,
+  "readback_identical": true,
+  "note": "Repeated copies of ONE real acquired frame, not new camera exposures. Non-fsync writes may finish in OS cache."
+}

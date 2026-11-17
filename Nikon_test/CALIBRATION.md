@@ -1,9 +1,12 @@
 # Cross-grid focus calibration prototype
 
 For an offline microscope visit, start with [LAB_WALKTHROUGH.md](LAB_WALKTHROUGH.md).
-The `lab-tests` command adds camera-only throughput, RAM burst, disk-flush and
-fixed-position stability experiments with per-frame CSVs, graphs and a session
-summary. `bundle` packages reports or a complete session for later analysis.
+Use `python Nikon_test/run_followup.py` for the next visit: detailed Nikon Z
+connection comparisons, independent XY, camera error/recovery tests and local
+storage comparisons with bounded image retention. `manual-stack` obtains small
+real focus datasets even if COM remains unavailable. The old `lab-tests` suite
+is retained for explicit regression work and discards successful bulk TIFFs by
+default. `bundle` includes JSONL error logs and deployed-source archives.
 
 Run from the repository root with `python -m Nikon_test.calibration ...`.
 This is a command-line application with separate acquisition, motion, detection,
@@ -13,8 +16,10 @@ preserved. The implementation uses the current probe's reviewed ctypes layouts;
 do not replace them with the incomplete `KsCamExample/SDK/Cam.py` definitions.
 
 **Hardware status:** device enumeration, opening and frame-buffer querying were
-previously verified on the physical DS-Fi3. Image retrieval, streaming, this new
-calibration application and motion adapters still need lab validation. Offline
+previously verified on the physical DS-Fi3. On 16 November, RGB24 image retrieval,
+pixel-exact TIFF saving and about 16.4 delivered frames/s were demonstrated. An
+intermittent SDK -10 and failed Z connection still need investigation; automated
+calibration and motion adapters still need lab validation. Offline
 tests use explicitly artificial fixtures and test doubles. No production command
 substitutes a test image or Nikon simulator for a physical camera.
 
@@ -56,8 +61,10 @@ also needs confirmation against a real camera frame.
 
 The callback wakes the consumer; `CAM_GetImage(..., true, ...)` retrieves the
 newest available frame. Three driver buffers and one reusable application buffer
-are allocated. Every decoded frame is validated against the device serial,
-metadata, pixel layout and exact queried buffer size. Transfer errors and bus
+are allocated. Every decoded frame is checked for Fi3 image type,
+metadata, pixel layout and exact queried buffer size. Image serial 0 was observed
+on hardware: serial equality is no longer required, and both serials are logged.
+Transfer errors and bus
 resets abort the run. Callback objects remain pinned until successful camera
 close. Failed starts also attempt STOP, and cleanup attempts camera and device
 list closure even if an earlier cleanup step fails.
@@ -68,7 +75,9 @@ an exception means a physically disconnected controller has stopped moving.
 
 ## Camera throughput and disk tests
 
-Only do these after the single frame has been verified:
+Historical benchmark commands below are not part of the next-visit checklist.
+They can retain substantial data when `--save-every` is used; use the bounded
+follow-up suite in LAB_WALKTHROUGH.md for tomorrow instead.
 
 ```powershell
 python -m Nikon_test.calibration benchmark --frames 150 --output results/calibration/stream_only
@@ -227,11 +236,15 @@ python -m Nikon_test.calibration motion-status --config Nikon_test/configs/my_mi
 These commands connect to the controllers and **only read** properties/positions.
 They do not send movement, zeroing, homing, speed or limit-setting commands.
 
-The old `NikonFocus.py` multiplies commands by 20 but returns position without
-the inverse conversion. It also calls properties as functions and uses `Abort`
-where the generated interface declares `AbortZ`. The new adapter uses
-`Nikon.LvMic.NikonLv.1`, `ZDrive.Position`, `ZDrive.IsMounted`, `MoveAbsolute` and
-`AbortZ`, as declared in `NikonLV.py`. It does not import the old wrapper.
+The old `NikonFocus.py` multiplies commands by 20 but returns raw position without
+the inverse conversion. It constructs the generated `NikonLv()` class and calls
+readback getters; the adapter now uses that same construction by default through
+`motion.z_backend="generated"`. `dispatch` and `active` are explicit alternatives.
+Scalar getters support plain values or callable wrappers. `Position` can fall
+back to the declared typed `_Position`. `MoveAbsolute` and `AbortZ` follow the
+generated interface. The old wrapper is not imported, avoiding its Tango side
+effects. `lab-check --only z` diagnoses readbacks even when mount status is unknown;
+automated movement still requires confirmed mounted status and calibrated limits.
 
 Record `Unit`, `ValuePerUnit`, raw `Position`, and software/hardware limits. Compare
 readbacks before and after a known manual displacement. Set `z_units_per_um` only
@@ -434,6 +447,5 @@ Use this sequence for physical validation, preserving output folders for each:
 | Small grid including a damaged/missing site | Correct skips, reasonable centered heights and plane residuals. |
 | Repeat for each objective | Own template, pixel calibration, Z range/step, uncertainty and measured throughput. |
 
-Do not treat the microscope milestone as complete until a real DS-Fi3 image has
-been saved and inspected. The calibration milestone additionally needs a real
+The RGB24 camera-capture milestone has been demonstrated on hardware. The calibration milestone additionally needs a real
 Z-stack, repeatable centered cross estimates and a measured multi-site residual map.

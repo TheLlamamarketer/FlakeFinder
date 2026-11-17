@@ -6,6 +6,7 @@ No feature API, simulator fallback, image queue or movement is used here.
 """
 
 import ctypes as C
+from collections import deque
 from dataclasses import dataclass
 from pathlib import Path
 import threading
@@ -55,7 +56,7 @@ class NikonCamera:
     on the lab PC. The callback is pinned until a successful camera close.
     """
 
-    def __init__(self, dll=None, index=None, buffers=3, sdk=None):
+    def __init__(self, dll=None, index=None, buffers=3, sdk=None, access_retries=0, diagnostic_sink=None):
         if not isinstance(buffers, int) or not 1 <= buffers <= 128:
             raise ValueError("Driver buffers must be in [1,128]")
         if index is not None and (not isinstance(index, int) or index < 0):
@@ -70,6 +71,22 @@ class NikonCamera:
         self.last_identity = None
         self.last_frame = None
         self.callback = None
+        if not isinstance(access_retries,int) or not 0 <= access_retries <= 10:
+            raise ValueError("access_retries must be 0..10")
+        self.access_retries = access_retries
+        self.diagnostic_sink = diagnostic_sink
+        self.events = deque(maxlen=64)
+        self.sdk_failures = deque(maxlen=32)
+        self.recovered_access_errors = 0
+
+    def snapshot(self):
+        with self.condition:
+            events = list(self.events)
+        return {"dll":str(self.dll.resolve()),"device_index":self.index,"handle":self.handle,
+                "callback_generation":self.generation,"consumed_generation":self.consumed,
+                "callback_error":self.error,"recent_events":events,"last_frame":self.last_frame,
+                "recent_sdk_failures":list(self.sdk_failures),
+                "recovered_access_errors":self.recovered_access_errors}
 
     def command(self, name, parameter=None):
         abi.ok(self.sdk.CAM_Command(self.handle, C.c_wchar_p(name), parameter), name)
@@ -105,6 +122,16 @@ class NikonCamera:
                 try:
                     event = event_ptr.contents
                     with self.condition:
+                        detail = {"host_monotonic_s":time.monotonic(),"type":int(event.type)}
+                        if event.type == 0:
+                            detail.update(frame_number=int(event.data.image.frame_number),
+                                          remaining=int(event.data.image.remaining))
+                        elif event.type == 8:
+                            e = event.data.error
+                            detail.update(usb=int(e.usb),driver=int(e.driver),received=int(e.received),expected=int(e.expected))
+                        elif event.type == 9:
+                            detail["code"] = int(event.data.bus_reset.code)
+                        self.events.append(detail)
                         if event.type == 0:
                             self.generation += 1
                         elif event.type == 8:
@@ -141,6 +168,7 @@ class NikonCamera:
         if not self.handle or not self.start_attempted:
             raise RuntimeError("Camera stream is not open")
         deadline = time.monotonic() + timeout
+        access_errors = 0
         while True:
             with self.condition:
                 while self.generation <= self.consumed and self.error is None:
@@ -155,7 +183,21 @@ class NikonCamera:
             image.buffer = C.addressof(self.storage)
             image.capacity = self.frame_size.size
             remaining = C.c_uint32()
-            abi.ok(self.sdk.CAM_GetImage(self.handle, True, C.byref(image), C.byref(remaining)), "CAM_GetImage")
+            code = self.sdk.CAM_GetImage(self.handle, True, C.byref(image), C.byref(remaining))
+            if code:
+                detail = {"code":int(code),"name":"LX_ERR_ACCESSDENIED" if code == -10 else "SDK_ERROR",
+                          "host_monotonic_s":time.monotonic(),"attempt":access_errors+1}
+                self.sdk_failures.append(detail)
+                if self.diagnostic_sink:
+                    self.diagnostic_sink("CAM_GetImage FAILED", **detail, camera=self.snapshot())
+                if code == -10 and access_errors < self.access_retries and time.monotonic() < deadline:
+                    access_errors += 1
+                    # Wait for another callback; never re-use the failed buffer.
+                    continue
+                raise RuntimeError(f"CAM_GetImage: SDK error {code} ({detail['name']}); "
+                                   f"access retries={access_errors}; device={self.index}, "
+                                   f"callbacks={self.generation}, callback_error={self.error!r}. "
+                                   "See events.jsonl / camera failure snapshot for SDK events and last metadata.")
             with self.condition:
                 if self.error:
                     raise RuntimeError(self.error)
@@ -168,12 +210,16 @@ class NikonCamera:
                     raise TimeoutError("SDK repeatedly returned the same frame")
                 continue
             self.last_identity = identity
+            self.recovered_access_errors += access_errors
             frame.metadata.update(device_index=self.index, device_name=self.device.name,
                                   sdk_end_time64=int(image.end_time64),
                                   received_monotonic_s=time.monotonic(),
                                   frame_interval_unverified_units=int(self.frame_size.interval),
                                   shutter_delay_us=int(self.frame_size.shutter_delay),
                                   remaining_frames=remaining.value)
+            frame.metadata.update(device_serial=int(self.device.serial),
+                                  serial_match=frame.metadata["serial"] == self.device.serial,
+                                  access_errors_recovered_this_call=access_errors)
             # Retain metadata only, not a full frame history.
             self.last_frame = dict(frame.metadata)
             return frame

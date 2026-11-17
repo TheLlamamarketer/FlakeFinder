@@ -1,0 +1,12 @@
+{
+  "command": "lab-tests",
+  "output": "results\\calibration\\visit_02\\camera_long",
+  "dll": null,
+  "index": null,
+  "timeout": 15,
+  "frames": 1500,
+  "save_frames": 60,
+  "ram_frames": 16,
+  "ram_budget_mb": 512.0,
+  "fsync": false
+}

@@ -239,6 +239,30 @@ def lab_tests(args):
         except Exception as exc:
             results["phases"][name] = {"status":"failed","error":str(exc),"traceback":traceback.format_exc()}
         write_json(directory/"suite.json",results)
+    # Historical throughput experiments still remain available, but their
+    # successful bulk TIFFs are disposable by default. Reference/stability and
+    # failed-phase images survive. Opt in explicitly to retaining bulk outputs.
+    if not getattr(args,"keep_benchmark_images",False):
+        from .retention import prune_benchmarks
+        try:
+            results["image_cleanup"] = prune_benchmarks(directory,apply=True)
+        except ValueError:
+            # prune-benchmarks deliberately restricts historical cleanup to the
+            # repository. New lab outputs can live anywhere; select only exact
+            # files created by this invocation's completed diagnostic phases.
+            from .retention import DISPOSABLE_PHASES
+            removed = []
+            for name in DISPOSABLE_PHASES:
+                if results["phases"].get(name,{}).get("status") != "complete":
+                    continue
+                for path in (directory/name).glob("*.tif"):
+                    if path.is_symlink() or directory.resolve() not in path.resolve().parents:
+                        raise ValueError(f"Unsafe diagnostic cleanup target {path}")
+                    removed.append({"path":path.relative_to(directory).as_posix(),"bytes":path.stat().st_size})
+                    path.unlink()
+            write_json(directory/"BENCHMARK_IMAGE_CLEANUP.json",{"files":removed,"status":"complete"})
+            results["image_cleanup"] = {"files":len(removed),"bytes":sum(r["bytes"] for r in removed)}
+        print(f"Discarded {results['image_cleanup']['files']} successful bulk benchmark TIFFs; reference/stability and failed evidence retained.",flush=True)
     results["status"] = "complete" if all(p["status"] == "complete" for p in results["phases"].values()) else "completed_with_failures"
     write_json(directory/"suite.json",results)
     session_summary(directory)
@@ -251,7 +275,7 @@ def session_summary(directory):
     lines = ["# Microscope session results", "", "Generated offline from saved reports. Hardware not accessed.", "",
              "| Report | Status | Delivered FPS | Detail |", "| --- | --- | --- | --- |"]
     for path in sorted(directory.rglob("*.json")):
-        if path.name not in ("suite.json","summary.json","benchmark.json","site.json","run.json","failure.json","suite_failure.json","stack.json"):
+        if path.name not in ("suite.json","summary.json","benchmark.json","site.json","run.json","failure.json","suite_failure.json","stack.json","result.json","z_report.json","manual_stack.json","followup.json"):
             continue
         try:
             report = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -280,7 +304,8 @@ def plot_telemetry(path):
     fig, axes = plt.subplots(2,2,figsize=(12,8))
     elapsed = [float(r["elapsed_s"]) for r in rows]
     for name in ("get_decode_s","write_s","processing_s"):
-        axes[0,0].plot(elapsed,[float(r[name]) for r in rows],label=name)
+        if name in rows[0]:
+            axes[0,0].plot(elapsed,[float(r[name]) for r in rows],label=name)
     axes[0,0].set(ylabel="Seconds / frame",xlabel="Elapsed [s]")
     axes[0,0].legend()
     axes[0,1].plot(elapsed,[float(r["rss_bytes"])/1e6 for r in rows])
@@ -310,7 +335,7 @@ def bundle(source, output, include_images=False):
     for path in sorted(source.rglob("*")):
         if path.is_symlink() or not path.is_file():
             continue
-        if include_images or path.suffix.lower() in (".json",".csv",".md",".txt",".log",".png"):
+        if include_images or path.suffix.lower() in (".json",".jsonl",".csv",".md",".txt",".log",".png",".zip"):
             selected.append(path)
     inventory = []
     output.parent.mkdir(parents=True,exist_ok=True)

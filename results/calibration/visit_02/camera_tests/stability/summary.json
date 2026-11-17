@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "frames": 300,
+  "elapsed_acquisition_s": 20.536366499989526,
+  "delivered_fps": 14.608231694742738,
+  "skipped_frame_numbers": 314,
+  "get_decode_p50_s": 0.05123539999476634,
+  "get_decode_p95_s": 0.05444479999714531,
+  "write_p95_s": 1.1999814887531103e-06,
+  "memory_before": {
+    "rss_bytes": 103030784,
+    "process_cpu_s": 33.078125,
+    "available_ram_bytes": 25218330624
+  },
+  "memory_after_acquisition": {
+    "rss_bytes": 141287424,
+    "process_cpu_s": 47.84375,
+    "available_ram_bytes": 25157545984
+  },
+  "sampled_peak_rss_bytes": 141680640,
+  "cpu_seconds_per_wall_second": 0.7189989037256191,
+  "save_every": 60,
+  "durable_fsync": false,
+  "fresh_frame_flush": false,
+  "ram_retained_frames": 0,
+  "ram_retained_pixel_bytes": 0,
+  "ram_drain_s": 7.00005330145359e-07,
+  "constant_settings_issue": null,
+  "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+  "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+}

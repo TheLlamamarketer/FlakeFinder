@@ -1,0 +1,140 @@
+[
+  {
+    "name": "refocus.tif",
+    "size": [
+      4908,
+      3264
+    ],
+    "um_per_pixel_tag": 0.029339853300734,
+    "exposure_metadata": 173.0,
+    "clipped_fraction_rgb": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "registration": {
+      "matrix_reference_to_target": [
+        [
+          1.0000051681285371,
+          3.975239910939114e-05,
+          4.435564029600018
+        ],
+        [
+          -3.975239910939114e-05,
+          1.0000051681285371,
+          -5.055080580746266
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 1.0000051689186598,
+      "rotation_degrees": -0.002277632922188283,
+      "matches": 367,
+      "inliers": 287,
+      "inlier_rmse_target_px": 0.8734745383262634,
+      "inlier_reference_coverage": 1.375947723979868,
+      "reference_prescale": 1.0
+    },
+    "original_name": "WSe2 test03.tif"
+  },
+  {
+    "name": "survey_04.tif",
+    "size": [
+      4908,
+      3264
+    ],
+    "um_per_pixel_tag": 0.029339853300734,
+    "exposure_metadata": 173.0,
+    "clipped_fraction_rgb": [
+      0.0,
+      0.04688330227160139,
+      0.047886940788948014
+    ],
+    "registration": {
+      "method": "edge_template_scale_bracket",
+      "template_score": 0.8239304423332214,
+      "expected_scale_bracket_center": 0.2,
+      "matrix_reference_to_target": [
+        [
+          0.2,
+          0.0,
+          1884.8
+        ],
+        [
+          0.0,
+          0.2,
+          1668.0
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 0.2,
+      "rotation_degrees": 0
+    },
+    "original_name": "WSe2 test04.tif"
+  },
+  {
+    "name": "survey_05.tif",
+    "size": [
+      4908,
+      3264
+    ],
+    "um_per_pixel_tag": 0.293398533007335,
+    "exposure_metadata": 173.0,
+    "clipped_fraction_rgb": [
+      0.0001828996676095051,
+      0.01894241294724899,
+      0.0122094579478083
+    ],
+    "registration": {
+      "method": "edge_template_scale_bracket",
+      "template_score": 0.8476356267929077,
+      "expected_scale_bracket_center": 0.1,
+      "matrix_reference_to_target": [
+        [
+          0.1,
+          0.0,
+          2154.4
+        ],
+        [
+          0.0,
+          0.1,
+          1776.0
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 0.1,
+      "rotation_degrees": 0
+    },
+    "original_name": "WSe2 test05.tif"
+  },
+  {
+    "name": "survey_06.tif",
+    "size": [
+      4908,
+      3264
+    ],
+    "um_per_pixel_tag": 0.58679706601467,
+    "exposure_metadata": 173.0,
+    "clipped_fraction_rgb": [
+      0.0002184184085207025,
+      0.010601251757834348,
+      0.008599280686194609
+    ],
+    "registration": {
+      "method": "edge_template_scale_bracket",
+      "template_score": 0.8155491948127747,
+      "expected_scale_bracket_center": 0.05,
+      "matrix_reference_to_target": [
+        [
+          0.05,
+          0.0,
+          2248.2
+        ],
+        [
+          0.0,
+          0.05,
+          1811.0
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 0.05,
+      "rotation_degrees": 0
+    },
+    "original_name": "WSe2 test06.tif"
+  }
+]

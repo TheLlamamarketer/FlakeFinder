@@ -1,0 +1,2226 @@
+{
+  "source": "visit_01 and visit_02 only; original evidence unchanged",
+  "total_bytes": 6745430161,
+  "extensions": {
+    ".txt": {
+      "files": 2,
+      "bytes": 6931
+    },
+    ".json": {
+      "files": 57,
+      "bytes": 84176
+    },
+    ".tif": {
+      "files": 380,
+      "bytes": 6724499200
+    },
+    ".md": {
+      "files": 3,
+      "bytes": 4252
+    },
+    ".bin": {
+      "files": 1,
+      "bytes": 17703360
+    },
+    ".csv": {
+      "files": 17,
+      "bytes": 889970
+    },
+    ".png": {
+      "files": 17,
+      "bytes": 2242272
+    }
+  },
+  "tiffs_read_successfully": 380,
+  "distinct_pixel_arrays": 350,
+  "raw_BGR_to_saved_RGB_identical": true,
+  "raw_metadata_matches_json": true,
+  "all_disk_copies_match_reference": {
+    "camera_tests": true,
+    "camera_long": true,
+    "camera_flush": true
+  },
+  "phases": {
+    "camera_flush/fresh_latency": {
+      "recorded_frames": 10,
+      "last_logged_elapsed_s": 8.530494000006001,
+      "summary": {
+        "status": "complete",
+        "frames": 10,
+        "elapsed_acquisition_s": 8.5441739000089,
+        "delivered_fps": 1.1703881635636633,
+        "skipped_frame_numbers": 221,
+        "get_decode_p50_s": 0.24040550000790972,
+        "get_decode_p95_s": 0.29221534499520196,
+        "write_p95_s": 0.6302679050015285,
+        "memory_before": {
+          "rss_bytes": 104091648,
+          "process_cpu_s": 24.578125,
+          "available_ram_bytes": 25219854336
+        },
+        "memory_after_acquisition": {
+          "rss_bytes": 139845632,
+          "process_cpu_s": 26.125,
+          "available_ram_bytes": 25206587392
+        },
+        "sampled_peak_rss_bytes": 139845632,
+        "cpu_seconds_per_wall_second": 0.18104441905125418,
+        "save_every": 1,
+        "durable_fsync": true,
+        "fresh_frame_flush": true,
+        "ram_retained_frames": 0,
+        "ram_retained_pixel_bytes": 0,
+        "ram_drain_s": 5.00003807246685e-07,
+        "constant_settings_issue": null,
+        "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+        "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+      },
+      "failure": null,
+      "get_decode_s": {
+        "n": 10,
+        "min": 0.20178500001202337,
+        "median": 0.24040550000790972,
+        "mean": 0.24373926000262144,
+        "std": 0.03224091283974346,
+        "p95": 0.29221534499520196,
+        "max": 0.31655489999684505
+      },
+      "delivery_interval_s": {
+        "n": 9,
+        "min": 0.7928573999961372,
+        "median": 0.8545847999921534,
+        "mean": 0.8542338111114481,
+        "std": 0.04047769795906599,
+        "p95": 0.9148501000134275,
+        "max": 0.9171149000176229
+      },
+      "processing_s": {
+        "n": 10,
+        "min": 2.00001522898674e-07,
+        "median": 2.500019036233425e-07,
+        "mean": 3.1999952625483276e-07,
+        "std": 1.7776393236315703e-07,
+        "p95": 6.20004720985889e-07,
+        "max": 8.00006091594696e-07
+      },
+      "write_s": {
+        "n": 10,
+        "min": 0.5723140999907628,
+        "median": 0.5932993499882286,
+        "mean": 0.5986382799950661,
+        "std": 0.018797828405295036,
+        "p95": 0.6302679050015285,
+        "max": 0.6454783999943174
+      },
+      "actual_saved_frames": 10,
+      "saved_writes_only_s": {
+        "n": 10,
+        "min": 0.5723140999907628,
+        "median": 0.5932993499882286,
+        "mean": 0.5986382799950661,
+        "std": 0.018797828405295036,
+        "p95": 0.6302679050015285,
+        "max": 0.6454783999943174
+      },
+      "rss_MB": {
+        "first": 139.841536,
+        "last": 139.845632,
+        "peak": 139.845632
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "26": 2,
+        "25": 3,
+        "23": 2,
+        "24": 2
+      },
+      "skipped_counter_values": 221,
+      "counter_increments_per_host_second": 29.91634751884275,
+      "fraction_counter_values_not_delivered": 0.9608695652173913,
+      "sdk_timestamp_units_per_host_second": 999.986433586361
+    },
+    "camera_flush/save_all": {
+      "recorded_frames": 30,
+      "last_logged_elapsed_s": 19.785742399981245,
+      "summary": {
+        "status": "complete",
+        "frames": 30,
+        "elapsed_acquisition_s": 19.796892499987734,
+        "delivered_fps": 1.5153893470916502,
+        "skipped_frame_numbers": 544,
+        "get_decode_p50_s": 0.043078199989395216,
+        "get_decode_p95_s": 0.046398890001000836,
+        "write_p95_s": 0.6666885949904098,
+        "memory_before": {
+          "rss_bytes": 102821888,
+          "process_cpu_s": 7.6875,
+          "available_ram_bytes": 25201668096
+        },
+        "memory_after_acquisition": {
+          "rss_bytes": 138764288,
+          "process_cpu_s": 9.578125,
+          "available_ram_bytes": 25207869440
+        },
+        "sampled_peak_rss_bytes": 138764288,
+        "cpu_seconds_per_wall_second": 0.0955010994781717,
+        "save_every": 1,
+        "durable_fsync": true,
+        "fresh_frame_flush": false,
+        "ram_retained_frames": 0,
+        "ram_retained_pixel_bytes": 0,
+        "ram_drain_s": 6.00004568696022e-07,
+        "constant_settings_issue": null,
+        "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+        "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+      },
+      "failure": null,
+      "get_decode_s": {
+        "n": 30,
+        "min": 0.04242000001249835,
+        "median": 0.043078199989395216,
+        "mean": 0.043635516666108744,
+        "std": 0.0014967624928082298,
+        "p95": 0.046398890001000836,
+        "max": 0.04930219997186214
+      },
+      "delivery_interval_s": {
+        "n": 29,
+        "min": 0.6246075999806635,
+        "median": 0.643764199980069,
+        "mean": 0.6598993068970419,
+        "std": 0.06461255741095744,
+        "p95": 0.7185250799986532,
+        "max": 0.979200400004629
+      },
+      "processing_s": {
+        "n": 30,
+        "min": 2.00001522898674e-07,
+        "median": 3.00002284348011e-07,
+        "mean": 3.4333109700431426e-07,
+        "std": 1.745116201773628e-07,
+        "p95": 7.099923095665866e-07,
+        "max": 8.999777492135763e-07
+      },
+      "write_s": {
+        "n": 30,
+        "min": 0.5756975999975111,
+        "median": 0.5920047499821521,
+        "mean": 0.6084184733316458,
+        "std": 0.06376901517057824,
+        "p95": 0.6666885949904098,
+        "max": 0.931924300006358
+      },
+      "actual_saved_frames": 30,
+      "saved_writes_only_s": {
+        "n": 30,
+        "min": 0.5756975999975111,
+        "median": 0.5920047499821521,
+        "mean": 0.6084184733316458,
+        "std": 0.06376901517057824,
+        "p95": 0.6666885949904098,
+        "max": 0.931924300006358
+      },
+      "rss_MB": {
+        "first": 138.596352,
+        "last": 138.764288,
+        "peak": 138.764288
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "19": 13,
+        "29": 1,
+        "17": 9,
+        "20": 2,
+        "18": 3,
+        "21": 1
+      },
+      "skipped_counter_values": 544,
+      "counter_increments_per_host_second": 29.941872166169635,
+      "fraction_counter_values_not_delivered": 0.9493891797556719,
+      "sdk_timestamp_units_per_host_second": 997.7488780817505
+    },
+    "camera_flush/save_selected": {
+      "recorded_frames": 150,
+      "last_logged_elapsed_s": 15.016678899992257,
+      "summary": {
+        "status": "complete",
+        "frames": 150,
+        "elapsed_acquisition_s": 15.026085599994985,
+        "delivered_fps": 9.982639790102757,
+        "skipped_frame_numbers": 299,
+        "get_decode_p50_s": 0.05412459999206476,
+        "get_decode_p95_s": 0.05717286498256726,
+        "write_p95_s": 0.5927004050070537,
+        "memory_before": {
+          "rss_bytes": 102821888,
+          "process_cpu_s": 9.625,
+          "available_ram_bytes": 25254318080
+        },
+        "memory_after_acquisition": {
+          "rss_bytes": 138620928,
+          "process_cpu_s": 16.9375,
+          "available_ram_bytes": 25167560704
+        },
+        "sampled_peak_rss_bytes": 138620928,
+        "cpu_seconds_per_wall_second": 0.4866536897675094,
+        "save_every": 15,
+        "durable_fsync": true,
+        "fresh_frame_flush": false,
+        "ram_retained_frames": 0,
+        "ram_retained_pixel_bytes": 0,
+        "ram_drain_s": 5.00003807246685e-07,
+        "constant_settings_issue": null,
+        "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+        "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+      },
+      "failure": null,
+      "get_decode_s": {
+        "n": 150,
+        "min": 0.042871100013144314,
+        "median": 0.05412459999206476,
+        "mean": 0.05216546333375542,
+        "std": 0.0052274433208874035,
+        "p95": 0.05717286498256726,
+        "max": 0.07363699999405071
+      },
+      "delivery_interval_s": {
+        "n": 149,
+        "min": 0.04893999997875653,
+        "median": 0.060804300010204315,
+        "mean": 0.1003806570469833,
+        "std": 0.15371108473164335,
+        "p95": 0.6416553599876351,
+        "max": 0.7926452000101563
+      },
+      "processing_s": {
+        "n": 150,
+        "min": 1.9997241906821728e-07,
+        "median": 3.00002284348011e-07,
+        "mean": 3.126657490308086e-07,
+        "std": 1.6745121974973698e-07,
+        "p95": 7.00005330145359e-07,
+        "max": 1.200009137392044e-06
+      },
+      "write_s": {
+        "n": 150,
+        "min": 1.9997241906821728e-07,
+        "median": 4.00003045797348e-07,
+        "mean": 0.041146789331493586,
+        "std": 0.15438802420195857,
+        "p95": 0.5927004050070537,
+        "max": 0.7433359999849927
+      },
+      "actual_saved_frames": 10,
+      "saved_writes_only_s": {
+        "n": 10,
+        "min": 0.5796829999890178,
+        "median": 0.6022723000205588,
+        "mean": 0.6171955800004071,
+        "std": 0.04472605911130619,
+        "p95": 0.693650734995026,
+        "max": 0.7433359999849927
+      },
+      "rss_MB": {
+        "first": 138.579968,
+        "last": 138.620928,
+        "peak": 138.620928
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "19": 3,
+        "1": 116,
+        "0": 23,
+        "17": 5,
+        "23": 1,
+        "18": 1
+      },
+      "skipped_counter_values": 299,
+      "counter_increments_per_host_second": 29.95309552505397,
+      "fraction_counter_values_not_delivered": 0.6674107142857143,
+      "sdk_timestamp_units_per_host_second": 999.7514227369019
+    },
+    "camera_flush/stability": {
+      "recorded_frames": 150,
+      "last_logged_elapsed_s": 12.094665800017538,
+      "summary": {
+        "status": "complete",
+        "frames": 150,
+        "elapsed_acquisition_s": 12.104589800001122,
+        "delivered_fps": 12.391993655165919,
+        "skipped_frame_numbers": 212,
+        "get_decode_p50_s": 0.051147900012438186,
+        "get_decode_p95_s": 0.05526269499969203,
+        "write_p95_s": 1.6649966710247048e-06,
+        "memory_before": {
+          "rss_bytes": 102879232,
+          "process_cpu_s": 16.984375,
+          "available_ram_bytes": 25205383168
+        },
+        "memory_after_acquisition": {
+          "rss_bytes": 140840960,
+          "process_cpu_s": 24.515625,
+          "available_ram_bytes": 25183305728
+        },
+        "sampled_peak_rss_bytes": 141414400,
+        "cpu_seconds_per_wall_second": 0.6221813481031222,
+        "save_every": 30,
+        "durable_fsync": true,
+        "fresh_frame_flush": false,
+        "ram_retained_frames": 0,
+        "ram_retained_pixel_bytes": 0,
+        "ram_drain_s": 4.00003045797348e-07,
+        "constant_settings_issue": null,
+        "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+        "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+      },
+      "failure": null,
+      "get_decode_s": {
+        "n": 150,
+        "min": 0.04103289998602122,
+        "median": 0.051147900012438186,
+        "mean": 0.05034957400154478,
+        "std": 0.005994906817105635,
+        "p95": 0.05526269499969203,
+        "max": 0.0928004999877885
+      },
+      "delivery_interval_s": {
+        "n": 149,
+        "min": 0.05008459999226034,
+        "median": 0.06081429999903776,
+        "mean": 0.0807325838925942,
+        "std": 0.109668576493471,
+        "p95": 0.07938521999749347,
+        "max": 0.729466799995862
+      },
+      "processing_s": {
+        "n": 150,
+        "min": 0.003245600004447624,
+        "median": 0.0035136499936925247,
+        "mean": 0.003855453999325012,
+        "std": 0.00104618689793783,
+        "p95": 0.0050187549975817085,
+        "max": 0.01445449999300763
+      },
+      "write_s": {
+        "n": 150,
+        "min": 3.00002284348011e-07,
+        "median": 6.00004568696022e-07,
+        "mean": 0.020137211999002223,
+        "std": 0.10845411503045246,
+        "p95": 1.6649966710247048e-06,
+        "max": 0.6166903999983333
+      },
+      "roi_mean": {
+        "n": 150,
+        "min": 103.00492858886719,
+        "median": 103.28560638427734,
+        "mean": 103.28912134806315,
+        "std": 0.14702342626958972,
+        "p95": 103.53005752563476,
+        "max": 103.6185073852539
+      },
+      "roi_std": {
+        "n": 150,
+        "min": 16.97240447998047,
+        "median": 17.073689460754395,
+        "mean": 17.07430903116862,
+        "std": 0.0355278787952423,
+        "p95": 17.129865455627442,
+        "max": 17.166276931762695
+      },
+      "roi_tenengrad": {
+        "n": 150,
+        "min": 602.2890625,
+        "median": 622.8019409179688,
+        "mean": 622.1339904785157,
+        "std": 6.454726000161926,
+        "p95": 631.3463684082031,
+        "max": 638.542724609375
+      },
+      "roi_saturated_fraction": {
+        "n": 150,
+        "min": 0.0,
+        "median": 0.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "roi_mean_abs_difference_reference": {
+        "n": 150,
+        "min": 0.0,
+        "median": 4.183292865753174,
+        "mean": 4.155263395309448,
+        "std": 0.340900746727505,
+        "p95": 4.212671184539795,
+        "max": 4.224037170410156
+      },
+      "roi_mean_abs_difference_previous": {
+        "n": 150,
+        "min": 0.0,
+        "median": 4.172552585601807,
+        "mean": 4.144743827184041,
+        "std": 0.3402523888691031,
+        "p95": 4.206257009506226,
+        "max": 4.231268882751465
+      },
+      "actual_saved_frames": 5,
+      "saved_writes_only_s": {
+        "n": 5,
+        "min": 0.5879780999966897,
+        "median": 0.6073105999967083,
+        "mean": 0.6040962399973069,
+        "std": 0.010089798050780143,
+        "p95": 0.6154692799958866,
+        "max": 0.6166903999983333
+      },
+      "rss_MB": {
+        "first": 140.627968,
+        "last": 140.84096,
+        "peak": 141.4144
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "19": 2,
+        "1": 119,
+        "2": 1,
+        "0": 24,
+        "18": 2,
+        "17": 1
+      },
+      "skipped_counter_values": 212,
+      "counter_increments_per_host_second": 30.01042051583041,
+      "fraction_counter_values_not_delivered": 0.5872576177285319,
+      "sdk_timestamp_units_per_host_second": 1000.2365087159876,
+      "brightest_row": {
+        "index": "135",
+        "elapsed_s": "11.23808910002117",
+        "frame_number": "23312",
+        "sdk_end_time64": "172130593",
+        "get_decode_s": "0.0504001000081189",
+        "delivery_interval_s": "0.0608465000113938",
+        "processing_s": "0.003393899998627603",
+        "write_s": "6.00004568696022e-07",
+        "gap_frames": "1",
+        "exposure_us": "5000",
+        "gain": "794",
+        "exposure_mode": "2",
+        "saved_path": "",
+        "rss_bytes": "140840960",
+        "process_cpu_s": "23.84375",
+        "available_ram_bytes": "25197789184",
+        "roi_mean": "103.6185073852539",
+        "roi_std": "17.139062881469727",
+        "roi_tenengrad": "618.58837890625",
+        "roi_saturated_fraction": "0.0",
+        "roi_mean_abs_difference_reference": "4.162785530090332",
+        "roi_mean_abs_difference_previous": "4.177814483642578"
+      },
+      "first_and_last_rows": [
+        {
+          "index": "0",
+          "elapsed_s": "0.691874900017865",
+          "frame_number": "22977",
+          "sdk_end_time64": "172119421",
+          "get_decode_s": "0.04970040000625886",
+          "delivery_interval_s": "",
+          "processing_s": "0.01445449999300763",
+          "write_s": "0.6166903999983333",
+          "gap_frames": "0",
+          "exposure_us": "5000",
+          "gain": "794",
+          "exposure_mode": "2",
+          "saved_path": "frame_00000.tif",
+          "rss_bytes": "140627968",
+          "process_cpu_s": "17.109375",
+          "available_ram_bytes": "25167511552",
+          "roi_mean": "103.27729797363281",
+          "roi_std": "17.11301612854004",
+          "roi_tenengrad": "625.9005737304688",
+          "roi_saturated_fraction": "0.0",
+          "roi_mean_abs_difference_reference": "0.0",
+          "roi_mean_abs_difference_previous": "0.0"
+        },
+        {
+          "index": "149",
+          "elapsed_s": "12.094665800017538",
+          "frame_number": "23338",
+          "sdk_end_time64": "172131453",
+          "get_decode_s": "0.05250479999813251",
+          "delivery_interval_s": "0.06102709998958744",
+          "processing_s": "0.004617099999450147",
+          "write_s": "5.00003807246685e-07",
+          "gap_frames": "1",
+          "exposure_us": "5000",
+          "gain": "794",
+          "exposure_mode": "2",
+          "saved_path": "",
+          "rss_bytes": "140840960",
+          "process_cpu_s": "24.515625",
+          "available_ram_bytes": "25184391168",
+          "roi_mean": "103.26780700683594",
+          "roi_std": "17.033369064331055",
+          "roi_tenengrad": "623.5255126953125",
+          "roi_saturated_fraction": "0.0",
+          "roi_mean_abs_difference_reference": "4.183252334594727",
+          "roi_mean_abs_difference_previous": "4.185927391052246"
+        }
+      ],
+      "brightness_CV_percent": 0.14234163709666087,
+      "sharpness_CV_percent": 1.0375137991089767
+    },
+    "camera_flush/stream": {
+      "recorded_frames": 150,
+      "last_logged_elapsed_s": 9.163441700016847,
+      "summary": {
+        "status": "complete",
+        "frames": 150,
+        "elapsed_acquisition_s": 9.17385479999939,
+        "delivered_fps": 16.35081470877542,
+        "skipped_frame_numbers": 124,
+        "get_decode_p50_s": 0.054715699996449985,
+        "get_decode_p95_s": 0.059546920008142434,
+        "write_p95_s": 8.00006091594696e-07,
+        "memory_before": {
+          "rss_bytes": 101117952,
+          "process_cpu_s": 0.453125,
+          "available_ram_bytes": 25187991552
+        },
+        "memory_after_acquisition": {
+          "rss_bytes": 137162752,
+          "process_cpu_s": 7.640625,
+          "available_ram_bytes": 25152954368
+        },
+        "sampled_peak_rss_bytes": 137162752,
+        "cpu_seconds_per_wall_second": 0.7834765381288221,
+        "save_every": 0,
+        "durable_fsync": true,
+        "fresh_frame_flush": false,
+        "ram_retained_frames": 0,
+        "ram_retained_pixel_bytes": 0,
+        "ram_drain_s": 1.00000761449337e-06,
+        "constant_settings_issue": null,
+        "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+        "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+      },
+      "failure": null,
+      "get_decode_s": {
+        "n": 150,
+        "min": 0.04289819998666644,
+        "median": 0.054715699996449985,
+        "mean": 0.0542901286672956,
+        "std": 0.004479429346059215,
+        "p95": 0.059546920008142434,
+        "max": 0.0777333999867551
+      },
+      "delivery_interval_s": {
+        "n": 149,
+        "min": 0.04907859998638742,
+        "median": 0.06096110001089983,
+        "mean": 0.0610933006712198,
+        "std": 0.0059754308901729955,
+        "p95": 0.06661176000488922,
+        "max": 0.10822210001060739
+      },
+      "processing_s": {
+        "n": 150,
+        "min": 1.9997241906821728e-07,
+        "median": 3.00002284348011e-07,
+        "mean": 3.1733361538499594e-07,
+        "std": 1.495537576984515e-07,
+        "p95": 7.00005330145359e-07,
+        "max": 8.00006091594696e-07
+      },
+      "write_s": {
+        "n": 150,
+        "min": 1.00000761449337e-07,
+        "median": 2.00001522898674e-07,
+        "mean": 2.8666749130934476e-07,
+        "std": 1.787618863192992e-07,
+        "p95": 8.00006091594696e-07,
+        "max": 9.00006853044033e-07
+      },
+      "actual_saved_frames": 0,
+      "rss_MB": {
+        "first": 136.880128,
+        "last": 137.162752,
+        "peak": 137.162752
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "1": 124,
+        "0": 25
+      },
+      "skipped_counter_values": 124,
+      "counter_increments_per_host_second": 29.99043667587929,
+      "fraction_counter_values_not_delivered": 0.4542124542124542,
+      "sdk_timestamp_units_per_host_second": 1000.779773323298
+    },
+    "camera_long/fresh_latency": {
+      "recorded_frames": 10,
+      "last_logged_elapsed_s": 7.407026100001531,
+      "summary": {
+        "status": "complete",
+        "frames": 10,
+        "elapsed_acquisition_s": 7.414924799988512,
+        "delivered_fps": 1.3486313441797135,
+        "skipped_frame_numbers": 191,
+        "get_decode_p50_s": 0.2430910500115715,
+        "get_decode_p95_s": 0.2530322350023198,
+        "write_p95_s": 0.49336244999140033,
+        "memory_before": {
+          "rss_bytes": 106053632,
+          "process_cpu_s": 162.09375,
+          "available_ram_bytes": 25185763328
+        },
+        "memory_after_acquisition": {
+          "rss_bytes": 141971456,
+          "process_cpu_s": 163.625,
+          "available_ram_bytes": 25154953216
+        },
+        "sampled_peak_rss_bytes": 141971456,
+        "cpu_seconds_per_wall_second": 0.20650917457751863,
+        "save_every": 1,
+        "durable_fsync": false,
+        "fresh_frame_flush": true,
+        "ram_retained_frames": 0,
+        "ram_retained_pixel_bytes": 0,
+        "ram_drain_s": 4.00003045797348e-07,
+        "constant_settings_issue": null,
+        "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+        "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+      },
+      "failure": null,
+      "get_decode_s": {
+        "n": 10,
+        "min": 0.23240240002633072,
+        "median": 0.2430910500115715,
+        "mean": 0.24324918000202161,
+        "std": 0.006412421753712877,
+        "p95": 0.2530322350023198,
+        "max": 0.2563963000138756
+      },
+      "delivery_interval_s": {
+        "n": 9,
+        "min": 0.7313831000064965,
+        "median": 0.735409199987771,
+        "mean": 0.7416430444443702,
+        "std": 0.019141137395514863,
+        "p95": 0.77277330000652,
+        "max": 0.7953857000102289
+      },
+      "processing_s": {
+        "n": 10,
+        "min": 2.00001522898674e-07,
+        "median": 3.00002284348011e-07,
+        "mean": 3.1999952625483276e-07,
+        "std": 1.5362067483191818e-07,
+        "p95": 6.0999154811725e-07,
+        "max": 7.00005330145359e-07
+      },
+      "write_s": {
+        "n": 10,
+        "min": 0.4816755999927409,
+        "median": 0.4858203999901889,
+        "mean": 0.48705378999293314,
+        "std": 0.003935250178989953,
+        "p95": 0.49336244999140033,
+        "max": 0.49538249999750406
+      },
+      "actual_saved_frames": 10,
+      "saved_writes_only_s": {
+        "n": 10,
+        "min": 0.4816755999927409,
+        "median": 0.4858203999901889,
+        "mean": 0.48705378999293314,
+        "std": 0.003935250178989953,
+        "p95": 0.49336244999140033,
+        "max": 0.49538249999750406
+      },
+      "rss_MB": {
+        "first": 141.807616,
+        "last": 141.971456,
+        "peak": 141.971456
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "23": 1,
+        "21": 8
+      },
+      "skipped_counter_values": 191,
+      "counter_increments_per_host_second": 29.963501159605478,
+      "fraction_counter_values_not_delivered": 0.955,
+      "sdk_timestamp_units_per_host_second": 999.5823986844387
+    },
+    "camera_long/ram_burst": {
+      "recorded_frames": 16,
+      "last_logged_elapsed_s": 0.9779130999813788,
+      "summary": {
+        "status": "complete",
+        "frames": 16,
+        "elapsed_acquisition_s": 0.9869926999963354,
+        "delivered_fps": 16.210859513002887,
+        "skipped_frame_numbers": 13,
+        "get_decode_p50_s": 0.05523150000954047,
+        "get_decode_p95_s": 0.05640309999580495,
+        "write_p95_s": 3.9999576983973384e-07,
+        "memory_before": {
+          "rss_bytes": 106094592,
+          "process_cpu_s": 163.6875,
+          "available_ram_bytes": 25189052416
+        },
+        "memory_after_acquisition": {
+          "rss_bytes": 407543808,
+          "process_cpu_s": 164.453125,
+          "available_ram_bytes": 24876945408
+        },
+        "sampled_peak_rss_bytes": 407543808,
+        "cpu_seconds_per_wall_second": 0.7757149571651772,
+        "save_every": 0,
+        "durable_fsync": false,
+        "fresh_frame_flush": false,
+        "ram_retained_frames": 16,
+        "ram_retained_pixel_bytes": 283115520,
+        "ram_drain_s": 8.606760800001211,
+        "constant_settings_issue": null,
+        "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+        "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+      },
+      "failure": null,
+      "get_decode_s": {
+        "n": 16,
+        "min": 0.04200469999341294,
+        "median": 0.05523150000954047,
+        "mean": 0.05230996875070559,
+        "std": 0.005181560977041217,
+        "p95": 0.05640309999580495,
+        "max": 0.05694099998800084
+      },
+      "delivery_interval_s": {
+        "n": 15,
+        "min": 0.04976600001100451,
+        "median": 0.06080560002010316,
+        "mean": 0.06119035999872722,
+        "std": 0.010463569847957405,
+        "p95": 0.07225571998278607,
+        "max": 0.09687009998015128
+      },
+      "processing_s": {
+        "n": 16,
+        "min": 3.00002284348011e-07,
+        "median": 4.00003045797348e-07,
+        "mean": 5.250003596302122e-07,
+        "std": 2.6809208525309393e-07,
+        "p95": 1.0250005288980901e-06,
+        "max": 1.3999815564602613e-06
+      },
+      "write_s": {
+        "n": 16,
+        "min": 2.00001522898674e-07,
+        "median": 3.00002284348011e-07,
+        "mean": 2.937504177680239e-07,
+        "std": 1.1438819386551295e-07,
+        "p95": 3.9999576983973384e-07,
+        "max": 6.999762263149023e-07
+      },
+      "actual_saved_frames": 0,
+      "rss_MB": {
+        "first": 141.848576,
+        "last": 407.543808,
+        "peak": 407.543808
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "1": 13,
+        "0": 2
+      },
+      "skipped_counter_values": 13,
+      "counter_increments_per_host_second": 30.50589450209958,
+      "fraction_counter_values_not_delivered": 0.4642857142857143,
+      "sdk_timestamp_units_per_host_second": 1004.5155261048504
+    },
+    "camera_long/save_all": {
+      "recorded_frames": 60,
+      "last_logged_elapsed_s": 32.39171999998507,
+      "summary": {
+        "status": "complete",
+        "frames": 60,
+        "elapsed_acquisition_s": 32.40114649999305,
+        "delivered_fps": 1.8517863249071411,
+        "skipped_frame_numbers": 894,
+        "get_decode_p50_s": 0.04289289998996537,
+        "get_decode_p95_s": 0.05249389500531833,
+        "write_p95_s": 0.4953141199905076,
+        "memory_before": {
+          "rss_bytes": 104714240,
+          "process_cpu_s": 71.125,
+          "available_ram_bytes": 25184333824
+        },
+        "memory_after_acquisition": {
+          "rss_bytes": 140537856,
+          "process_cpu_s": 74.765625,
+          "available_ram_bytes": 25189982208
+        },
+        "sampled_peak_rss_bytes": 140537856,
+        "cpu_seconds_per_wall_second": 0.11236099315191768,
+        "save_every": 1,
+        "durable_fsync": false,
+        "fresh_frame_flush": false,
+        "ram_retained_frames": 0,
+        "ram_retained_pixel_bytes": 0,
+        "ram_drain_s": 3.00002284348011e-07,
+        "constant_settings_issue": null,
+        "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+        "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+      },
+      "failure": null,
+      "get_decode_s": {
+        "n": 60,
+        "min": 0.0422217000159435,
+        "median": 0.04289289998996537,
+        "mean": 0.044629754999186845,
+        "std": 0.006547794349503298,
+        "p95": 0.05249389500531833,
+        "max": 0.07999929998186417
+      },
+      "delivery_interval_s": {
+        "n": 59,
+        "min": 0.5167575000086799,
+        "median": 0.536892700009048,
+        "mean": 0.539630944067632,
+        "std": 0.011959019746748002,
+        "p95": 0.553215340009774,
+        "max": 0.5983744999975897
+      },
+      "processing_s": {
+        "n": 60,
+        "min": 1.9997241906821728e-07,
+        "median": 3.00002284348011e-07,
+        "mean": 3.4166684296603006e-07,
+        "std": 1.7915592666684412e-07,
+        "p95": 8.00006091594696e-07,
+        "max": 1.0999792721122503e-06
+      },
+      "write_s": {
+        "n": 60,
+        "min": 0.4687584000057541,
+        "median": 0.4894520999951055,
+        "mean": 0.48930234166570397,
+        "std": 0.005181686640625449,
+        "p95": 0.4953141199905076,
+        "max": 0.5113485000038054
+      },
+      "actual_saved_frames": 60,
+      "saved_writes_only_s": {
+        "n": 60,
+        "min": 0.4687584000057541,
+        "median": 0.4894520999951055,
+        "mean": 0.48930234166570397,
+        "std": 0.005181686640625449,
+        "p95": 0.4953141199905076,
+        "max": 0.5113485000038054
+      },
+      "rss_MB": {
+        "first": 140.488704,
+        "last": 140.537856,
+        "peak": 140.537856
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "16": 18,
+        "15": 29,
+        "14": 10,
+        "18": 1,
+        "13": 1
+      },
+      "skipped_counter_values": 894,
+      "counter_increments_per_host_second": 29.932572530267937,
+      "fraction_counter_values_not_delivered": 0.938090241343127,
+      "sdk_timestamp_units_per_host_second": 998.7051508341339
+    },
+    "camera_long/save_selected": {
+      "recorded_frames": 1500,
+      "last_logged_elapsed_s": 135.461341599992,
+      "summary": {
+        "status": "complete",
+        "frames": 1500,
+        "elapsed_acquisition_s": 135.47059119999176,
+        "delivered_fps": 11.07251386971205,
+        "skipped_frame_numbers": 2559,
+        "get_decode_p50_s": 0.05332000000635162,
+        "get_decode_p95_s": 0.05703291001555044,
+        "write_p95_s": 0.48531448500871194,
+        "memory_before": {
+          "rss_bytes": 104660992,
+          "process_cpu_s": 74.78125,
+          "available_ram_bytes": 25224249344
+        },
+        "memory_after_acquisition": {
+          "rss_bytes": 140500992,
+          "process_cpu_s": 147.265625,
+          "available_ram_bytes": 25124200448
+        },
+        "sampled_peak_rss_bytes": 140500992,
+        "cpu_seconds_per_wall_second": 0.5350561650166062,
+        "save_every": 15,
+        "durable_fsync": false,
+        "fresh_frame_flush": false,
+        "ram_retained_frames": 0,
+        "ram_retained_pixel_bytes": 0,
+        "ram_drain_s": 4.999747034162283e-07,
+        "constant_settings_issue": null,
+        "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+        "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+      },
+      "failure": null,
+      "get_decode_s": {
+        "n": 1500,
+        "min": 0.041900700016412884,
+        "median": 0.05332000000635162,
+        "mean": 0.05117452273352925,
+        "std": 0.006902697673271428,
+        "p95": 0.05703291001555044,
+        "max": 0.11170920002041385
+      },
+      "delivery_interval_s": {
+        "n": 1499,
+        "min": 0.04807069999515079,
+        "median": 0.06031329999677837,
+        "mean": 0.09032684349567704,
+        "std": 0.12066544840522912,
+        "p95": 0.5342167500028153,
+        "max": 0.585202800022671
+      },
+      "processing_s": {
+        "n": 1500,
+        "min": 1.9997241906821728e-07,
+        "median": 3.00002284348011e-07,
+        "mean": 3.423999878577888e-07,
+        "std": 2.12231708996239e-07,
+        "p95": 8.00006091594696e-07,
+        "max": 2.3999891709536314e-06
+      },
+      "write_s": {
+        "n": 1500,
+        "min": 2.00001522898674e-07,
+        "median": 4.00003045797348e-07,
+        "mean": 0.03261799206670063,
+        "std": 0.12205712821487576,
+        "p95": 0.48531448500871194,
+        "max": 0.5315381000109483
+      },
+      "actual_saved_frames": 100,
+      "saved_writes_only_s": {
+        "n": 100,
+        "min": 0.4795835000113584,
+        "median": 0.48789215000579134,
+        "mean": 0.4892636789992684,
+        "std": 0.007013681372582279,
+        "p95": 0.4980013199863606,
+        "max": 0.5315381000109483
+      },
+      "rss_MB": {
+        "first": 140.41088,
+        "last": 140.500992,
+        "peak": 140.500992
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "16": 6,
+        "1": 1159,
+        "0": 237,
+        "14": 55,
+        "13": 34,
+        "15": 5,
+        "3": 1,
+        "12": 1,
+        "2": 1
+      },
+      "skipped_counter_values": 2559,
+      "counter_increments_per_host_second": 29.970471537521792,
+      "fraction_counter_values_not_delivered": 0.6306062099556432,
+      "sdk_timestamp_units_per_host_second": 999.933985198771
+    },
+    "camera_long/stability": {
+      "recorded_frames": 302,
+      "last_logged_elapsed_s": 19.43226020000293,
+      "summary": null,
+      "failure": {
+        "error": "CAM_GetImage: SDK error -10",
+        "traceback": "Traceback (most recent call last):\n  File \"Z:\\PO BOX\\Alexander\\flakefinder\\Nikon_test\\calibration\\diagnostics.py\", line 82, in acquisition_phase\n    frame = camera.fresh_frame(timeout) if fresh else camera.next_frame(timeout)\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"Z:\\PO BOX\\Alexander\\flakefinder\\Nikon_test\\calibration\\camera.py\", line 158, in next_frame\n    abi.ok(self.sdk.CAM_GetImage(self.handle, True, C.byref(image), C.byref(remaining)), \"CAM_GetImage\")\n  File \"Z:\\PO BOX\\Alexander\\flakefinder\\Nikon_test\\probing.py\", line 122, in ok\n    raise RuntimeError(f\"{action}: SDK error {code}\")\nRuntimeError: CAM_GetImage: SDK error -10\n",
+        "completed_frames": 302
+      },
+      "get_decode_s": {
+        "n": 302,
+        "min": 0.040894400008255616,
+        "median": 0.05123414999980014,
+        "mean": 0.05088502185404554,
+        "std": 0.0038177534416511923,
+        "p95": 0.05396872999408515,
+        "max": 0.08027979999314994
+      },
+      "delivery_interval_s": {
+        "n": 301,
+        "min": 0.051394800015259534,
+        "median": 0.06102279998594895,
+        "mean": 0.06433903156146191,
+        "std": 0.042077337546458496,
+        "p95": 0.06433289998676628,
+        "max": 0.5990602000092622
+      },
+      "processing_s": {
+        "n": 302,
+        "min": 0.0034397999988868833,
+        "median": 0.003885349986376241,
+        "mean": 0.004136799006365912,
+        "std": 0.0011960225695893888,
+        "p95": 0.005107435007812454,
+        "max": 0.017946099978871644
+      },
+      "write_s": {
+        "n": 302,
+        "min": 3.999739419668913e-07,
+        "median": 7.00005330145359e-07,
+        "mean": 0.0032676129143365926,
+        "std": 0.04001926829315965,
+        "p95": 1.200009137392044e-06,
+        "max": 0.5032518000225537
+      },
+      "roi_mean": {
+        "n": 302,
+        "min": 94.35276794433594,
+        "median": 94.84465408325195,
+        "mean": 94.86857640348524,
+        "std": 0.5464214973114736,
+        "p95": 95.2222671508789,
+        "max": 103.38006591796875
+      },
+      "roi_std": {
+        "n": 302,
+        "min": 16.044178009033203,
+        "median": 16.155959129333496,
+        "mean": 16.15749643338437,
+        "std": 0.0721429695313552,
+        "p95": 16.240102577209473,
+        "max": 17.03120231628418
+      },
+      "roi_tenengrad": {
+        "n": 302,
+        "min": 583.7802734375,
+        "median": 605.1278686523438,
+        "mean": 605.0305074729666,
+        "std": 6.224349785183642,
+        "p95": 615.8200378417969,
+        "max": 625.9315795898438
+      },
+      "roi_saturated_fraction": {
+        "n": 302,
+        "min": 0.0,
+        "median": 0.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "roi_mean_abs_difference_reference": {
+        "n": 302,
+        "min": 0.0,
+        "median": 4.126349925994873,
+        "mean": 4.129584945590291,
+        "std": 0.3634387190980083,
+        "p95": 4.159614849090576,
+        "max": 8.897944450378418
+      },
+      "roi_mean_abs_difference_previous": {
+        "n": 302,
+        "min": 0.0,
+        "median": 4.135271310806274,
+        "mean": 4.1369959629134625,
+        "std": 0.35594038954627266,
+        "p95": 4.173468661308289,
+        "max": 8.720359802246094
+      },
+      "actual_saved_frames": 2,
+      "saved_writes_only_s": {
+        "n": 2,
+        "min": 0.48335059999953955,
+        "median": 0.4933012000110466,
+        "mean": 0.4933012000110466,
+        "std": 0.00995060001150705,
+        "p95": 0.502256740021403,
+        "max": 0.5032518000225537
+      },
+      "rss_MB": {
+        "first": 142.56128,
+        "last": 143.097856,
+        "peak": 143.171584
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "16": 2,
+        "1": 248,
+        "0": 51
+      },
+      "skipped_counter_values": 280,
+      "counter_increments_per_host_second": 30.000957603715545,
+      "fraction_counter_values_not_delivered": 0.4819277108433735,
+      "sdk_timestamp_units_per_host_second": 999.6876750566831,
+      "brightest_row": {
+        "index": "301",
+        "elapsed_s": "19.43226020000293",
+        "frame_number": "21089",
+        "sdk_end_time64": "171910453",
+        "get_decode_s": "0.040894400008255616",
+        "delivery_interval_s": "0.5528166999865789",
+        "processing_s": "0.004801600007340312",
+        "write_s": "1.2999807950109243e-06",
+        "gap_frames": "16",
+        "exposure_us": "5000",
+        "gain": "794",
+        "exposure_mode": "2",
+        "saved_path": "",
+        "rss_bytes": "143097856",
+        "process_cpu_s": "162.046875",
+        "available_ram_bytes": "25151647744",
+        "roi_mean": "103.38006591796875",
+        "roi_std": "17.03120231628418",
+        "roi_tenengrad": "623.2889404296875",
+        "roi_saturated_fraction": "0.0",
+        "roi_mean_abs_difference_reference": "8.897944450378418",
+        "roi_mean_abs_difference_previous": "8.720359802246094"
+      },
+      "first_and_last_rows": [
+        {
+          "index": "0",
+          "elapsed_s": "0.5610825000039767",
+          "frame_number": "20508",
+          "sdk_end_time64": "171891093",
+          "get_decode_s": "0.050053899991326034",
+          "delivery_interval_s": "",
+          "processing_s": "0.016793400020105764",
+          "write_s": "0.48335059999953955",
+          "gap_frames": "0",
+          "exposure_us": "5000",
+          "gain": "794",
+          "exposure_mode": "2",
+          "saved_path": "frame_00000.tif",
+          "rss_bytes": "142561280",
+          "process_cpu_s": "147.390625",
+          "available_ram_bytes": "25121464320",
+          "roi_mean": "94.75382995605469",
+          "roi_std": "16.225677490234375",
+          "roi_tenengrad": "608.47021484375",
+          "roi_saturated_fraction": "0.0",
+          "roi_mean_abs_difference_reference": "0.0",
+          "roi_mean_abs_difference_previous": "0.0"
+        },
+        {
+          "index": "301",
+          "elapsed_s": "19.43226020000293",
+          "frame_number": "21089",
+          "sdk_end_time64": "171910453",
+          "get_decode_s": "0.040894400008255616",
+          "delivery_interval_s": "0.5528166999865789",
+          "processing_s": "0.004801600007340312",
+          "write_s": "1.2999807950109243e-06",
+          "gap_frames": "16",
+          "exposure_us": "5000",
+          "gain": "794",
+          "exposure_mode": "2",
+          "saved_path": "",
+          "rss_bytes": "143097856",
+          "process_cpu_s": "162.046875",
+          "available_ram_bytes": "25151647744",
+          "roi_mean": "103.38006591796875",
+          "roi_std": "17.03120231628418",
+          "roi_tenengrad": "623.2889404296875",
+          "roi_saturated_fraction": "0.0",
+          "roi_mean_abs_difference_reference": "8.897944450378418",
+          "roi_mean_abs_difference_previous": "8.720359802246094"
+        }
+      ],
+      "brightness_CV_percent": 0.5759773341464408,
+      "sharpness_CV_percent": 1.0287662701804756,
+      "brightness_before_last_row": {
+        "n": 301,
+        "min": 94.35276794433594,
+        "median": 94.83566284179688,
+        "mean": 94.84029902968295,
+        "std": 0.2410108308514801,
+        "p95": 95.22154235839844,
+        "max": 95.33657836914062
+      }
+    },
+    "camera_long/stream": {
+      "recorded_frames": 1500,
+      "last_logged_elapsed_s": 91.58702889998676,
+      "summary": {
+        "status": "complete",
+        "frames": 1500,
+        "elapsed_acquisition_s": 91.59701209998457,
+        "delivered_fps": 16.376080022813895,
+        "skipped_frame_numbers": 1244,
+        "get_decode_p50_s": 0.054843200006871484,
+        "get_decode_p95_s": 0.05839279499050462,
+        "write_p95_s": 4.00003045797348e-07,
+        "memory_before": {
+          "rss_bytes": 101052416,
+          "process_cpu_s": 0.484375,
+          "available_ram_bytes": 25163513856
+        },
+        "memory_after_acquisition": {
+          "rss_bytes": 138678272,
+          "process_cpu_s": 71.078125,
+          "available_ram_bytes": 25150623744
+        },
+        "sampled_peak_rss_bytes": 138678272,
+        "cpu_seconds_per_wall_second": 0.770699266073679,
+        "save_every": 0,
+        "durable_fsync": false,
+        "fresh_frame_flush": false,
+        "ram_retained_frames": 0,
+        "ram_retained_pixel_bytes": 0,
+        "ram_drain_s": 5.00003807246685e-07,
+        "constant_settings_issue": null,
+        "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+        "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+      },
+      "failure": null,
+      "get_decode_s": {
+        "n": 1500,
+        "min": 0.04273379998630844,
+        "median": 0.054843200006871484,
+        "mean": 0.05470613500031565,
+        "std": 0.004482653630598899,
+        "p95": 0.05839279499050462,
+        "max": 0.10796220001066104
+      },
+      "delivery_interval_s": {
+        "n": 1499,
+        "min": 0.04857110002194531,
+        "median": 0.061050399992382154,
+        "mean": 0.061058413408946875,
+        "std": 0.004984170018098837,
+        "p95": 0.06480689998716115,
+        "max": 0.11763419999624602
+      },
+      "processing_s": {
+        "n": 1500,
+        "min": 1.9997241906821728e-07,
+        "median": 3.00002284348011e-07,
+        "mean": 3.0753330793231723e-07,
+        "std": 1.6642293556063942e-07,
+        "p95": 7.00005330145359e-07,
+        "max": 1.400010660290718e-06
+      },
+      "write_s": {
+        "n": 1500,
+        "min": 9.997165761888027e-08,
+        "median": 2.00001522898674e-07,
+        "mean": 2.2493326105177403e-07,
+        "std": 1.2973685137939197e-07,
+        "p95": 4.00003045797348e-07,
+        "max": 1.7999846022576094e-06
+      },
+      "actual_saved_frames": 0,
+      "rss_MB": {
+        "first": 136.810496,
+        "last": 138.678272,
+        "peak": 138.678272
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "1": 1244,
+        "0": 255
+      },
+      "skipped_counter_values": 1244,
+      "counter_increments_per_host_second": 29.969442193081523,
+      "fraction_counter_values_not_delivered": 0.4535180459351075,
+      "sdk_timestamp_units_per_host_second": 1000.0484919339938
+    },
+    "camera_tests/fresh_latency": {
+      "recorded_frames": 10,
+      "last_logged_elapsed_s": 7.381604499998502,
+      "summary": {
+        "status": "complete",
+        "frames": 10,
+        "elapsed_acquisition_s": 7.390592999989167,
+        "delivered_fps": 1.3530713976557305,
+        "skipped_frame_numbers": 190,
+        "get_decode_p50_s": 0.2440853000007337,
+        "get_decode_p95_s": 0.25629076999030076,
+        "write_p95_s": 0.4912753199969302,
+        "memory_before": {
+          "rss_bytes": 104476672,
+          "process_cpu_s": 47.90625,
+          "available_ram_bytes": 25239801856
+        },
+        "memory_after_acquisition": {
+          "rss_bytes": 140578816,
+          "process_cpu_s": 49.5,
+          "available_ram_bytes": 25193705472
+        },
+        "sampled_peak_rss_bytes": 140578816,
+        "cpu_seconds_per_wall_second": 0.21564575400138206,
+        "save_every": 1,
+        "durable_fsync": false,
+        "fresh_frame_flush": true,
+        "ram_retained_frames": 0,
+        "ram_retained_pixel_bytes": 0,
+        "ram_drain_s": 4.00003045797348e-07,
+        "constant_settings_issue": null,
+        "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+        "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+      },
+      "failure": null,
+      "get_decode_s": {
+        "n": 10,
+        "min": 0.23456919999443926,
+        "median": 0.2440853000007337,
+        "mean": 0.2451114899944514,
+        "std": 0.006786863084577817,
+        "p95": 0.25629076999030076,
+        "max": 0.26228089997312054
+      },
+      "delivery_interval_s": {
+        "n": 9,
+        "min": 0.731743300013477,
+        "median": 0.7324781999923289,
+        "mean": 0.7396138777775276,
+        "std": 0.02015708426671014,
+        "p95": 0.7715180599945597,
+        "max": 0.7966003000037745
+      },
+      "processing_s": {
+        "n": 10,
+        "min": 3.00002284348011e-07,
+        "median": 3.500026650726795e-07,
+        "mean": 4.900037311017514e-07,
+        "std": 2.5865231261887417e-07,
+        "p95": 9.550072718411683e-07,
+        "max": 1.00000761449337e-06
+      },
+      "write_s": {
+        "n": 10,
+        "min": 0.4646708999935072,
+        "median": 0.48258055000042077,
+        "mean": 0.4819424299959792,
+        "std": 0.007271407895021711,
+        "p95": 0.4912753199969302,
+        "max": 0.4950933000072837
+      },
+      "actual_saved_frames": 10,
+      "saved_writes_only_s": {
+        "n": 10,
+        "min": 0.4646708999935072,
+        "median": 0.48258055000042077,
+        "mean": 0.4819424299959792,
+        "std": 0.007271407895021711,
+        "p95": 0.4912753199969302,
+        "max": 0.4950933000072837
+      },
+      "rss_MB": {
+        "first": 140.238848,
+        "last": 140.578816,
+        "peak": 140.578816
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "23": 1,
+        "21": 7,
+        "20": 1
+      },
+      "skipped_counter_values": 190,
+      "counter_increments_per_host_second": 29.89547894578856,
+      "fraction_counter_values_not_delivered": 0.9547738693467337,
+      "sdk_timestamp_units_per_host_second": 999.9211450410486
+    },
+    "camera_tests/ram_burst": {
+      "recorded_frames": 8,
+      "last_logged_elapsed_s": 0.489664199994877,
+      "summary": {
+        "status": "complete",
+        "frames": 8,
+        "elapsed_acquisition_s": 0.5002361999941058,
+        "delivered_fps": 15.992445169090646,
+        "skipped_frame_numbers": 6,
+        "get_decode_p50_s": 0.04666799999540672,
+        "get_decode_p95_s": 0.05645736000005854,
+        "write_p95_s": 3.6500277929008e-07,
+        "memory_before": {
+          "rss_bytes": 104468480,
+          "process_cpu_s": 49.5625,
+          "available_ram_bytes": 25236774912
+        },
+        "memory_after_acquisition": {
+          "rss_bytes": 264454144,
+          "process_cpu_s": 49.96875,
+          "available_ram_bytes": 25068199936
+        },
+        "sampled_peak_rss_bytes": 264454144,
+        "cpu_seconds_per_wall_second": 0.8121163562428844,
+        "save_every": 0,
+        "durable_fsync": false,
+        "fresh_frame_flush": false,
+        "ram_retained_frames": 8,
+        "ram_retained_pixel_bytes": 141557760,
+        "ram_drain_s": 4.677065900003072,
+        "constant_settings_issue": null,
+        "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+        "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+      },
+      "failure": null,
+      "get_decode_s": {
+        "n": 8,
+        "min": 0.041725499992026016,
+        "median": 0.04666799999540672,
+        "mean": 0.04813369999828865,
+        "std": 0.006251123000313575,
+        "p95": 0.05645736000005854,
+        "max": 0.05760480000753887
+      },
+      "delivery_interval_s": {
+        "n": 7,
+        "min": 0.048244899982819334,
+        "median": 0.05959729998721741,
+        "mean": 0.061154928569781726,
+        "std": 0.016376655690758343,
+        "p95": 0.08808243000530636,
+        "max": 0.09874650000710972
+      },
+      "processing_s": {
+        "n": 8,
+        "min": 3.00002284348011e-07,
+        "median": 4.500034265220165e-07,
+        "mean": 6.250047590583563e-07,
+        "std": 3.8649356377377764e-07,
+        "p95": 1.3250100892037151e-06,
+        "max": 1.500011421740055e-06
+      },
+      "write_s": {
+        "n": 8,
+        "min": 2.00001522898674e-07,
+        "median": 3.00002284348011e-07,
+        "mean": 2.875021891668439e-07,
+        "std": 5.994835051425072e-08,
+        "p95": 3.6500277929008e-07,
+        "max": 4.00003045797348e-07
+      },
+      "actual_saved_frames": 0,
+      "rss_MB": {
+        "first": 140.222464,
+        "last": 264.454144,
+        "peak": 264.454144
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "1": 6,
+        "0": 1
+      },
+      "skipped_counter_values": 6,
+      "counter_increments_per_host_second": 30.367836257444683,
+      "fraction_counter_values_not_delivered": 0.46153846153846156,
+      "sdk_timestamp_units_per_host_second": 985.7866846647428
+    },
+    "camera_tests/save_all": {
+      "recorded_frames": 60,
+      "last_logged_elapsed_s": 34.15457569999853,
+      "summary": {
+        "status": "complete",
+        "frames": 60,
+        "elapsed_acquisition_s": 34.18051679999917,
+        "delivered_fps": 1.755385980588844,
+        "skipped_frame_numbers": 947,
+        "get_decode_p50_s": 0.04449430000386201,
+        "get_decode_p95_s": 0.055219120006950104,
+        "write_p95_s": 0.6518679650049307,
+        "memory_before": {
+          "rss_bytes": 103034880,
+          "process_cpu_s": 14.625,
+          "available_ram_bytes": 25217699840
+        },
+        "memory_after_acquisition": {
+          "rss_bytes": 138956800,
+          "process_cpu_s": 18.3125,
+          "available_ram_bytes": 25162936320
+        },
+        "sampled_peak_rss_bytes": 138956800,
+        "cpu_seconds_per_wall_second": 0.10788309672368938,
+        "save_every": 1,
+        "durable_fsync": false,
+        "fresh_frame_flush": false,
+        "ram_retained_frames": 0,
+        "ram_retained_pixel_bytes": 0,
+        "ram_drain_s": 1.00000761449337e-06,
+        "constant_settings_issue": null,
+        "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+        "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+      },
+      "failure": null,
+      "get_decode_s": {
+        "n": 60,
+        "min": 0.04236520000267774,
+        "median": 0.04449430000386201,
+        "mean": 0.046249576666741635,
+        "std": 0.005856460207538403,
+        "p95": 0.055219120006950104,
+        "max": 0.08226500000455417
+      },
+      "delivery_interval_s": {
+        "n": 59,
+        "min": 0.5251726999995299,
+        "median": 0.5394613999815192,
+        "mean": 0.5691295881357076,
+        "std": 0.0684440535259032,
+        "p95": 0.7445592299976851,
+        "max": 0.809175000002142
+      },
+      "processing_s": {
+        "n": 60,
+        "min": 2.999731805175543e-07,
+        "median": 4.00003045797348e-07,
+        "mean": 4.883331712335348e-07,
+        "std": 2.6210133692649377e-07,
+        "p95": 9.050068911164997e-07,
+        "max": 1.8999853637069464e-06
+      },
+      "write_s": {
+        "n": 60,
+        "min": 0.4735907000140287,
+        "median": 0.4882882499950938,
+        "mean": 0.510254126668345,
+        "std": 0.05449160678013925,
+        "p95": 0.6518679650049307,
+        "max": 0.7170447999960743
+      },
+      "actual_saved_frames": 60,
+      "saved_writes_only_s": {
+        "n": 60,
+        "min": 0.4735907000140287,
+        "median": 0.4882882499950938,
+        "mean": 0.510254126668345,
+        "std": 0.05449160678013925,
+        "p95": 0.6518679650049307,
+        "max": 0.7170447999960743
+      },
+      "rss_MB": {
+        "first": 138.81344,
+        "last": 138.9568,
+        "peak": 138.9568
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "16": 14,
+        "15": 20,
+        "14": 9,
+        "18": 4,
+        "17": 1,
+        "21": 3,
+        "22": 2,
+        "19": 1,
+        "23": 1,
+        "13": 3,
+        "20": 1
+      },
+      "skipped_counter_values": 947,
+      "counter_increments_per_host_second": 29.959516800875562,
+      "fraction_counter_values_not_delivered": 0.941351888667992,
+      "sdk_timestamp_units_per_host_second": 999.0575647305889
+    },
+    "camera_tests/save_selected": {
+      "recorded_frames": 300,
+      "last_logged_elapsed_s": 27.542549899982987,
+      "summary": {
+        "status": "complete",
+        "frames": 300,
+        "elapsed_acquisition_s": 27.552294499997515,
+        "delivered_fps": 10.88838535752538,
+        "skipped_frame_numbers": 525,
+        "get_decode_p50_s": 0.05278734999592416,
+        "get_decode_p95_s": 0.05703888002608437,
+        "write_p95_s": 0.4789889249848784,
+        "memory_before": {
+          "rss_bytes": 103096320,
+          "process_cpu_s": 18.34375,
+          "available_ram_bytes": 25200246784
+        },
+        "memory_after_acquisition": {
+          "rss_bytes": 139063296,
+          "process_cpu_s": 33.0,
+          "available_ram_bytes": 25181536256
+        },
+        "sampled_peak_rss_bytes": 139063296,
+        "cpu_seconds_per_wall_second": 0.5319429929874379,
+        "save_every": 15,
+        "durable_fsync": false,
+        "fresh_frame_flush": false,
+        "ram_retained_frames": 0,
+        "ram_retained_pixel_bytes": 0,
+        "ram_drain_s": 5.00003807246685e-07,
+        "constant_settings_issue": null,
+        "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+        "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+      },
+      "failure": null,
+      "get_decode_s": {
+        "n": 300,
+        "min": 0.042156799987424165,
+        "median": 0.05278734999592416,
+        "mean": 0.05119819133280543,
+        "std": 0.00731133838954627,
+        "p95": 0.05703888002608437,
+        "max": 0.10342749999836087
+      },
+      "delivery_interval_s": {
+        "n": 299,
+        "min": 0.04897099998197518,
+        "median": 0.06041700000059791,
+        "mean": 0.09172285317720139,
+        "std": 0.12221189477381378,
+        "p95": 0.5268349399964791,
+        "max": 0.6570800999761559
+      },
+      "processing_s": {
+        "n": 300,
+        "min": 2.00001522898674e-07,
+        "median": 3.9998849388211966e-07,
+        "mean": 4.3300058071811994e-07,
+        "std": 2.0803397906471935e-07,
+        "p95": 9.999785106629133e-07,
+        "max": 1.500011421740055e-06
+      },
+      "write_s": {
+        "n": 300,
+        "min": 2.00001522898674e-07,
+        "median": 4.00003045797348e-07,
+        "mean": 0.03274521200025144,
+        "std": 0.12270307364917699,
+        "p95": 0.4789889249848784,
+        "max": 0.5876054000109434
+      },
+      "actual_saved_frames": 20,
+      "saved_writes_only_s": {
+        "n": 20,
+        "min": 0.46831629998632707,
+        "median": 0.4820130000007339,
+        "mean": 0.4911714849979035,
+        "std": 0.02598018859618368,
+        "p95": 0.5240436550098821,
+        "max": 0.5876054000109434
+      },
+      "rss_MB": {
+        "first": 138.862592,
+        "last": 139.063296,
+        "peak": 139.063296
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "19": 1,
+        "1": 229,
+        "0": 48,
+        "14": 12,
+        "13": 4,
+        "18": 1,
+        "6": 1,
+        "15": 2,
+        "3": 1
+      },
+      "skipped_counter_values": 525,
+      "counter_increments_per_host_second": 30.04543303385114,
+      "fraction_counter_values_not_delivered": 0.6371359223300971,
+      "sdk_timestamp_units_per_host_second": 1001.5630516672611
+    },
+    "camera_tests/stability": {
+      "recorded_frames": 300,
+      "last_logged_elapsed_s": 20.525511999992887,
+      "summary": {
+        "status": "complete",
+        "frames": 300,
+        "elapsed_acquisition_s": 20.536366499989526,
+        "delivered_fps": 14.608231694742738,
+        "skipped_frame_numbers": 314,
+        "get_decode_p50_s": 0.05123539999476634,
+        "get_decode_p95_s": 0.05444479999714531,
+        "write_p95_s": 1.1999814887531103e-06,
+        "memory_before": {
+          "rss_bytes": 103030784,
+          "process_cpu_s": 33.078125,
+          "available_ram_bytes": 25218330624
+        },
+        "memory_after_acquisition": {
+          "rss_bytes": 141287424,
+          "process_cpu_s": 47.84375,
+          "available_ram_bytes": 25157545984
+        },
+        "sampled_peak_rss_bytes": 141680640,
+        "cpu_seconds_per_wall_second": 0.7189989037256191,
+        "save_every": 60,
+        "durable_fsync": false,
+        "fresh_frame_flush": false,
+        "ram_retained_frames": 0,
+        "ram_retained_pixel_bytes": 0,
+        "ram_drain_s": 7.00005330145359e-07,
+        "constant_settings_issue": null,
+        "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+        "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+      },
+      "failure": null,
+      "get_decode_s": {
+        "n": 300,
+        "min": 0.040906600013840944,
+        "median": 0.05123539999476634,
+        "mean": 0.050522878666912824,
+        "std": 0.0046997877918704845,
+        "p95": 0.05444479999714531,
+        "max": 0.07934120000572875
+      },
+      "delivery_interval_s": {
+        "n": 299,
+        "min": 0.050127800001064315,
+        "median": 0.060970400023506954,
+        "mean": 0.06842500535108578,
+        "std": 0.0631485999299304,
+        "p95": 0.06460993001819587,
+        "max": 0.6083417999907397
+      },
+      "processing_s": {
+        "n": 300,
+        "min": 0.003220300015527755,
+        "median": 0.003454649995546788,
+        "mean": 0.0036824503332415284,
+        "std": 0.0008080023608339704,
+        "p95": 0.004600164985458832,
+        "max": 0.014394199999514967
+      },
+      "write_s": {
+        "n": 300,
+        "min": 3.999739419668913e-07,
+        "median": 6.00004568696022e-07,
+        "mean": 0.008105708667135331,
+        "std": 0.06225761250636516,
+        "p95": 1.1999814887531103e-06,
+        "max": 0.4920970000093803
+      },
+      "roi_mean": {
+        "n": 300,
+        "min": 100.39456176757812,
+        "median": 100.7426528930664,
+        "mean": 100.74736577351888,
+        "std": 0.18166973503054248,
+        "p95": 101.04758911132812,
+        "max": 101.15823364257812
+      },
+      "roi_std": {
+        "n": 300,
+        "min": 16.69169044494629,
+        "median": 16.80703067779541,
+        "mean": 16.806111017862957,
+        "std": 0.04133005237861921,
+        "p95": 16.87281713485718,
+        "max": 16.9296817779541
+      },
+      "roi_tenengrad": {
+        "n": 300,
+        "min": 597.1708984375,
+        "median": 617.6366271972656,
+        "mean": 617.9241235351562,
+        "std": 6.932474079248557,
+        "p95": 630.0113403320313,
+        "max": 641.76025390625
+      },
+      "roi_saturated_fraction": {
+        "n": 300,
+        "min": 0.0,
+        "median": 0.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "roi_mean_abs_difference_reference": {
+        "n": 300,
+        "min": 0.0,
+        "median": 4.143402338027954,
+        "mean": 4.129593628247579,
+        "std": 0.23955276731597186,
+        "p95": 4.174397301673889,
+        "max": 4.1967034339904785
+      },
+      "roi_mean_abs_difference_previous": {
+        "n": 300,
+        "min": 0.0,
+        "median": 4.165175199508667,
+        "mean": 4.1505692052841185,
+        "std": 0.24097358423148665,
+        "p95": 4.198073625564575,
+        "max": 4.217055320739746
+      },
+      "actual_saved_frames": 5,
+      "saved_writes_only_s": {
+        "n": 5,
+        "min": 0.4831677000038326,
+        "median": 0.48447769999620505,
+        "mean": 0.4863033799978439,
+        "std": 0.0034339847882554884,
+        "p95": 0.49134256000397725,
+        "max": 0.4920970000093803
+      },
+      "rss_MB": {
+        "first": 140.795904,
+        "last": 141.279232,
+        "peak": 141.68064
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "16": 1,
+        "1": 244,
+        "0": 50,
+        "13": 2,
+        "14": 2
+      },
+      "skipped_counter_values": 314,
+      "counter_increments_per_host_second": 29.962251571058662,
+      "fraction_counter_values_not_delivered": 0.5122349102773246,
+      "sdk_timestamp_units_per_host_second": 1000.4850365546489,
+      "brightest_row": {
+        "index": "94",
+        "elapsed_s": "6.721422200003872",
+        "frame_number": "11883",
+        "sdk_end_time64": "171538578",
+        "get_decode_s": "0.042499099974520504",
+        "delivery_interval_s": "0.051212299993494526",
+        "processing_s": "0.0035887999983970076",
+        "write_s": "7.00005330145359e-07",
+        "gap_frames": "1",
+        "exposure_us": "5000",
+        "gain": "794",
+        "exposure_mode": "2",
+        "saved_path": "",
+        "rss_bytes": "141672448",
+        "process_cpu_s": "37.859375",
+        "available_ram_bytes": "25181683712",
+        "roi_mean": "101.15823364257812",
+        "roi_std": "16.87613296508789",
+        "roi_tenengrad": "616.70166015625",
+        "roi_saturated_fraction": "0.0",
+        "roi_mean_abs_difference_reference": "4.142453670501709",
+        "roi_mean_abs_difference_previous": "4.164892673492432"
+      },
+      "first_and_last_rows": [
+        {
+          "index": "0",
+          "elapsed_s": "0.56303679998382",
+          "frame_number": "11683",
+          "sdk_end_time64": "171531921",
+          "get_decode_s": "0.04762370002572425",
+          "delivery_interval_s": "",
+          "processing_s": "0.014394199999514967",
+          "write_s": "0.4883247999823652",
+          "gap_frames": "0",
+          "exposure_us": "5000",
+          "gain": "794",
+          "exposure_mode": "2",
+          "saved_path": "frame_00000.tif",
+          "rss_bytes": "140795904",
+          "process_cpu_s": "33.203125",
+          "available_ram_bytes": "25181102080",
+          "roi_mean": "100.94392395019531",
+          "roi_std": "16.865089416503906",
+          "roi_tenengrad": "607.5069580078125",
+          "roi_saturated_fraction": "0.0",
+          "roi_mean_abs_difference_reference": "0.0",
+          "roi_mean_abs_difference_previous": "0.0"
+        },
+        {
+          "index": "299",
+          "elapsed_s": "20.525511999992887",
+          "frame_number": "12296",
+          "sdk_end_time64": "171552390",
+          "get_decode_s": "0.05232399998931214",
+          "delivery_interval_s": "0.06172539998078719",
+          "processing_s": "0.005871300003491342",
+          "write_s": "6.00004568696022e-07",
+          "gap_frames": "0",
+          "exposure_us": "5000",
+          "gain": "794",
+          "exposure_mode": "2",
+          "saved_path": "",
+          "rss_bytes": "141279232",
+          "process_cpu_s": "47.84375",
+          "available_ram_bytes": "25160663040",
+          "roi_mean": "100.87032318115234",
+          "roi_std": "16.78777313232422",
+          "roi_tenengrad": "612.6636962890625",
+          "roi_saturated_fraction": "0.0",
+          "roi_mean_abs_difference_reference": "4.155900955200195",
+          "roi_mean_abs_difference_previous": "4.136634349822998"
+        }
+      ],
+      "brightness_CV_percent": 0.18032206960024932,
+      "sharpness_CV_percent": 1.1218973034403859
+    },
+    "camera_tests/stream": {
+      "recorded_frames": 300,
+      "last_logged_elapsed_s": 18.323788499983493,
+      "summary": {
+        "status": "complete",
+        "frames": 300,
+        "elapsed_acquisition_s": 18.333298399986234,
+        "delivered_fps": 16.36366754387335,
+        "skipped_frame_numbers": 249,
+        "get_decode_p50_s": 0.054832799985888414,
+        "get_decode_p95_s": 0.059838329984631865,
+        "write_p95_s": 4.999761586077511e-07,
+        "memory_before": {
+          "rss_bytes": 100978688,
+          "process_cpu_s": 0.484375,
+          "available_ram_bytes": 25184301056
+        },
+        "memory_after_acquisition": {
+          "rss_bytes": 137236480,
+          "process_cpu_s": 14.609375,
+          "available_ram_bytes": 25179750400
+        },
+        "sampled_peak_rss_bytes": 137236480,
+        "cpu_seconds_per_wall_second": 0.770456013524037,
+        "save_every": 0,
+        "durable_fsync": false,
+        "fresh_frame_flush": false,
+        "ram_retained_frames": 0,
+        "ram_retained_pixel_bytes": 0,
+        "ram_drain_s": 5.00003807246685e-07,
+        "constant_settings_issue": null,
+        "memory_model": "One SDK application buffer + transient raw/decoded copies; bounded decoded RAM burst only when requested. Three driver buffers. OS file cache is separate.",
+        "timing_note": "Includes CSV telemetry, resource sampling and selected processing/writes. Host timing; not exposure timestamps. RAM drain excluded from delivered FPS."
+      },
+      "failure": null,
+      "get_decode_s": {
+        "n": 300,
+        "min": 0.04294099999242462,
+        "median": 0.054832799985888414,
+        "mean": 0.05465544733432277,
+        "std": 0.005426658930210934,
+        "p95": 0.059838329984631865,
+        "max": 0.09290940000209957
+      },
+      "delivery_interval_s": {
+        "n": 299,
+        "min": 0.04864439999801107,
+        "median": 0.0610733000212349,
+        "mean": 0.06108111772572553,
+        "std": 0.005671797868277059,
+        "p95": 0.06657597000594247,
+        "max": 0.09939079999458045
+      },
+      "processing_s": {
+        "n": 300,
+        "min": 1.9997241906821728e-07,
+        "median": 3.00002284348011e-07,
+        "mean": 3.953335302261015e-07,
+        "std": 1.6241346030473362e-07,
+        "p95": 8.00006091594696e-07,
+        "max": 1.200009137392044e-06
+      },
+      "write_s": {
+        "n": 300,
+        "min": 1.00000761449337e-07,
+        "median": 2.00001522898674e-07,
+        "mean": 2.69666100696971e-07,
+        "std": 1.2157291859796256e-07,
+        "p95": 4.999761586077511e-07,
+        "max": 1.100008375942707e-06
+      },
+      "actual_saved_frames": 0,
+      "rss_MB": {
+        "first": 136.736768,
+        "last": 137.23648,
+        "peak": 137.23648
+      },
+      "exposure_us_values": [
+        5000
+      ],
+      "gain_values": [
+        794
+      ],
+      "exposure_mode_values": [
+        2
+      ],
+      "gap_counts": {
+        "1": 249,
+        "0": 50
+      },
+      "skipped_counter_values": 249,
+      "counter_increments_per_host_second": 30.005605463249918,
+      "fraction_counter_values_not_delivered": 0.4543795620437956,
+      "sdk_timestamp_units_per_host_second": 1000.095590850839
+    }
+  },
+  "source_provenance": {
+    "visit_01": {
+      "calibration/__init__.py": "text matches; laboratory copy used CRLF",
+      "calibration/__main__.py": "text matches; laboratory copy used CRLF",
+      "calibration/acquisition.py": "text matches; laboratory copy used CRLF",
+      "calibration/analysis.py": "text matches; laboratory copy used CRLF",
+      "calibration/camera.py": "text matches; laboratory copy used CRLF",
+      "calibration/cli.py": "text matches; laboratory copy used CRLF",
+      "calibration/config.py": "text matches; laboratory copy used CRLF",
+      "calibration/crosses.py": "text matches; laboratory copy used CRLF",
+      "calibration/diagnostics.py": "text matches; laboratory copy used CRLF",
+      "calibration/focus.py": "text matches; laboratory copy used CRLF",
+      "calibration/geometry.py": "text matches; laboratory copy used CRLF",
+      "calibration/images.py": "text matches; laboratory copy used CRLF",
+      "calibration/metadata.py": "text matches; laboratory copy used CRLF",
+      "calibration/motion.py": "text matches; laboratory copy used CRLF",
+      "calibration/report.py": "text matches; laboratory copy used CRLF",
+      "probing.py": "text matches; laboratory copy used CRLF",
+      "DSCam.dll": "exact bytes match"
+    },
+    "visit_02": {
+      "calibration/__init__.py": "text matches; laboratory copy used CRLF",
+      "calibration/__main__.py": "text matches; laboratory copy used CRLF",
+      "calibration/acquisition.py": "text matches; laboratory copy used CRLF",
+      "calibration/analysis.py": "text matches; laboratory copy used CRLF",
+      "calibration/camera.py": "text matches; laboratory copy used CRLF",
+      "calibration/cli.py": "text matches; laboratory copy used CRLF",
+      "calibration/config.py": "text matches; laboratory copy used CRLF",
+      "calibration/crosses.py": "text matches; laboratory copy used CRLF",
+      "calibration/diagnostics.py": "text matches; laboratory copy used CRLF",
+      "calibration/focus.py": "text matches; laboratory copy used CRLF",
+      "calibration/geometry.py": "text matches; laboratory copy used CRLF",
+      "calibration/images.py": "text matches; laboratory copy used CRLF",
+      "calibration/metadata.py": "text matches; laboratory copy used CRLF",
+      "calibration/motion.py": "text matches; laboratory copy used CRLF",
+      "calibration/report.py": "text matches; laboratory copy used CRLF",
+      "probing.py": "CONTENT MISMATCH; working source must be recovered",
+      "DSCam.dll": "exact bytes match"
+    }
+  }
+}

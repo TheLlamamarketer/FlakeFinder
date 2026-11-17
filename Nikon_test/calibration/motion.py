@@ -37,11 +37,11 @@ class NikonZ:
     def __enter__(self):
         if self.drive is None:
             import pythoncom
-            from win32com.client import Dispatch
+            from .z_diagnostics import open_owner
             self.com = pythoncom
             self.com.CoInitialize()
             try:
-                self.owner = Dispatch("Nikon.LvMic.NikonLv.1")
+                self.owner = open_owner(self.settings.z_backend)
                 self.drive = self.owner.ZDrive
             except BaseException:
                 self.com.CoUninitialize()
@@ -50,8 +50,12 @@ class NikonZ:
         try:
             # Nikon EnumStatus: True=1, False=0, Unknown=-1. Unknown is truthy
             # in Python and must never be mistaken for a mounted controller.
-            if self.drive.IsMounted != 1:
-                raise RuntimeError("Nikon Z drive is not confirmed mounted")
+            from .z_diagnostics import read_property
+            mounted = read_property(self.drive,"IsMounted")
+            if mounted != 1:
+                raise RuntimeError(f"Nikon Z drive is not confirmed mounted: raw IsMounted={mounted!r}, "
+                                   f"backend={self.settings.z_backend}. Run lab-check --only z for "
+                                   "Position readback, available devices, connection states and full COM errors.")
             return self
         except BaseException:
             self.__exit__(None, None, None)
@@ -61,7 +65,11 @@ class NikonZ:
         values = {}
         for name in ("IsMounted", "Position", "Unit", "ValuePerUnit", "LowerLimit", "UpperLimit",
                      "SoftwareLowerLimit", "SoftwareUpperLimit", "Tolerance", "Speed"):
-            values[name] = getattr(self.drive, name)
+            from .z_diagnostics import read_property
+            try:
+                values[name] = read_property(self.drive, name)
+            except Exception as exc:
+                values[name] = {"error":str(exc),"type":type(exc).__name__}
         values["configured_units_per_um"] = self.settings.z_units_per_um
         return values
 
@@ -69,7 +77,14 @@ class NikonZ:
         factor = self.settings.z_units_per_um
         if factor is None or not math.isfinite(factor) or factor <= 0:
             raise ValueError("Verify z_units_per_um before interpreting Z readback")
-        position = float(self.drive.Position)/factor
+        from .z_diagnostics import read_property
+        try:
+            raw = read_property(self.drive,"Position")
+            position = float(raw)/factor
+        except Exception:
+            # Both scalar properties are declared in NikonLV.py. Loggable
+            # diagnostics compare them; do not substitute a constant/zero.
+            position = float(read_property(self.drive,"_Position"))/factor
         if not math.isfinite(position):
             raise RuntimeError("Nonfinite Z position")
         return position

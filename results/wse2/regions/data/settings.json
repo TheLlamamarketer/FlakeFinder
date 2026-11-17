@@ -1,0 +1,39 @@
+{
+  "training_image": "C:\\Users\\Alexander\\Documents\\Coding\\FlakeFinder\\data\\wse2\\images\\reference.tif",
+  "target_image": "C:\\Users\\Alexander\\Documents\\Coding\\FlakeFinder\\data\\wse2\\images\\reference.tif",
+  "um_per_pixel": 0.02932551319648094,
+  "min_region_area_um2": 2.0,
+  "min_region_width_um": 0.3,
+  "max_filled_hole_um2": 0.05,
+  "min_area_px": 2326,
+  "min_width_px": 10,
+  "max_hole_px": 58,
+  "background_fit": {
+    "tile_size_px": 96,
+    "tiles_used": 1426,
+    "tiles_total": 1768,
+    "tile_residual_sigma_rgb": [
+      0.8,
+      0.8,
+      1.2572433558688916
+    ]
+  },
+  "uses_mask_locations_at_inference": false,
+  "regions": 28,
+  "edge_regions": 27,
+  "boundary_evidence": {
+    "sigma_px": 1.2,
+    "gradient_threshold": 0.024111627601087093,
+    "substrate_gradient_median": 0.006961476989090443,
+    "substrate_gradient_robust_sigma": 0.002858358435332775,
+    "substrate_gradient_samples": 3079735,
+    "noise_multiplier": 6,
+    "gradient_floor": 0.01,
+    "transition_padding_px": 1,
+    "transition_pixels": 421035,
+    "clipped_pixels": 0,
+    "uncertain_pixels": 421035
+  },
+  "edge_regions_are_experimental": true,
+  "interior_margin_px": 3
+}

@@ -1,0 +1,940 @@
+{
+  "source_layer_statistics": [
+    {
+      "layer": 1,
+      "name": "Monolayer",
+      "native_core_pixels": 677564,
+      "rgb_median": [
+        65.0,
+        66.0,
+        107.0
+      ],
+      "background_rgb_median": [
+        86.84913635253906,
+        80.46321105957031,
+        108.78096008300781
+      ],
+      "contrast_median": [
+        -0.2507728934288025,
+        -0.17946381866931915,
+        -0.007078342139720917
+      ],
+      "clipped_fraction": 0.0
+    },
+    {
+      "layer": 2,
+      "name": "Bilayer",
+      "native_core_pixels": 511321,
+      "rgb_median": [
+        51.0,
+        62.0,
+        113.0
+      ],
+      "background_rgb_median": [
+        84.92719268798828,
+        78.59950256347656,
+        106.33529663085938
+      ],
+      "contrast_median": [
+        -0.40529024600982666,
+        -0.21474426984786987,
+        0.061051156371831894
+      ],
+      "clipped_fraction": 0.0
+    },
+    {
+      "layer": 3,
+      "name": "Trilayer",
+      "native_core_pixels": 1993,
+      "rgb_median": [
+        52.0,
+        68.0,
+        116.0
+      ],
+      "background_rgb_median": [
+        81.74024200439453,
+        75.76759338378906,
+        102.75426483154297
+      ],
+      "contrast_median": [
+        -0.3677242696285248,
+        -0.10767065733671188,
+        0.13135144114494324
+      ],
+      "clipped_fraction": 0.0
+    },
+    {
+      "layer": 4,
+      "name": "Quadlayer",
+      "native_core_pixels": 10922,
+      "rgb_median": [
+        65.0,
+        86.0,
+        133.0
+      ],
+      "background_rgb_median": [
+        84.72682189941406,
+        78.35243225097656,
+        106.13858032226562
+      ],
+      "contrast_median": [
+        -0.2395653873682022,
+        0.08548606187105179,
+        0.258322536945343
+      ],
+      "clipped_fraction": 0.0
+    },
+    {
+      "layer": 5,
+      "name": "Pentalayer",
+      "native_core_pixels": 98052,
+      "rgb_median": [
+        71.0,
+        88.0,
+        130.0
+      ],
+      "background_rgb_median": [
+        74.1070785522461,
+        68.8914794921875,
+        94.4872817993164
+      ],
+      "contrast_median": [
+        -0.039664849638938904,
+        0.2846032977104187,
+        0.3771058917045593
+      ],
+      "clipped_fraction": 0.0
+    }
+  ],
+  "views": [
+    {
+      "name": "refocus.tif",
+      "size": [
+        4908,
+        3264
+      ],
+      "um_per_pixel_tag": 0.029339853300734,
+      "exposure_metadata": 173.0,
+      "clipped_fraction_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "registration": {
+        "matrix_reference_to_target": [
+          [
+            1.0000051681285371,
+            3.975239910939114e-05,
+            4.435564029600018
+          ],
+          [
+            -3.975239910939114e-05,
+            1.0000051681285371,
+            -5.055080580746266
+          ]
+        ],
+        "pixel_scale_relative_to_reference": 1.0000051689186598,
+        "rotation_degrees": -0.002277632922188283,
+        "matches": 367,
+        "inliers": 287,
+        "inlier_rmse_target_px": 0.8734745383262634,
+        "inlier_reference_coverage": 1.375947723979868,
+        "reference_prescale": 1.0
+      },
+      "original_name": "WSe2 test03.tif",
+      "any_channel_clipped_fraction": 0.0,
+      "background_fit": {
+        "tile_size_px": 96,
+        "tiles_used": 1424,
+        "tiles_total": 1768,
+        "tile_residual_sigma_rgb": [
+          0.8,
+          0.8,
+          1.2574593473765723
+        ]
+      },
+      "effective_um_per_pixel": 0.029339701646202688,
+      "stored_to_effective_calibration_ratio": 1.0000051689186598,
+      "background_fit_check_on_registered_substrate": {
+        "native_pixels": 11830234,
+        "median_contrast_error_rgb": [
+          -5.20183266417007e-06,
+          -0.00014127246686257422,
+          -0.0007313750684261322
+        ],
+        "robust_sigma_rgb": [
+          0.013545108959078789,
+          0.01463678851723671,
+          0.018941713497042656
+        ]
+      },
+      "layer_evaluation": [
+        {
+          "layer": 1,
+          "name": "Monolayer",
+          "native_core_pixels": 677564,
+          "rgb_median": [
+            65.0,
+            66.0,
+            107.0
+          ],
+          "background_rgb_median": [
+            86.86041259765625,
+            80.48269653320312,
+            108.81743621826172
+          ],
+          "contrast_median": [
+            -0.25085997581481934,
+            -0.1795976310968399,
+            -0.007284018211066723
+          ],
+          "clipped_fraction": 0.0,
+          "prediction_histogram_0_to_5": [
+            4999,
+            672521,
+            44,
+            0,
+            0,
+            0
+          ],
+          "correct_fraction": 0.9925571606519827,
+          "unknown_fraction": 0.007377900832984043
+        },
+        {
+          "layer": 2,
+          "name": "Bilayer",
+          "native_core_pixels": 511321,
+          "rgb_median": [
+            51.0,
+            62.0,
+            114.0
+          ],
+          "background_rgb_median": [
+            84.94102478027344,
+            78.61474609375,
+            106.37959289550781
+          ],
+          "contrast_median": [
+            -0.40513357520103455,
+            -0.21468926966190338,
+            0.06091317534446716
+          ],
+          "clipped_fraction": 0.0,
+          "prediction_histogram_0_to_5": [
+            4428,
+            0,
+            505971,
+            922,
+            0,
+            0
+          ],
+          "correct_fraction": 0.9895369053882004,
+          "unknown_fraction": 0.008659922045055845
+        },
+        {
+          "layer": 3,
+          "name": "Trilayer",
+          "native_core_pixels": 1993,
+          "rgb_median": [
+            52.0,
+            68.0,
+            117.0
+          ],
+          "background_rgb_median": [
+            81.74004364013672,
+            75.767822265625,
+            102.77944946289062
+          ],
+          "contrast_median": [
+            -0.3622690439224243,
+            -0.10189133137464523,
+            0.13313524425029755
+          ],
+          "clipped_fraction": 0.0,
+          "prediction_histogram_0_to_5": [
+            0,
+            0,
+            0,
+            1993,
+            0,
+            0
+          ],
+          "correct_fraction": 1.0,
+          "unknown_fraction": 0.0
+        },
+        {
+          "layer": 4,
+          "name": "Quadlayer",
+          "native_core_pixels": 10922,
+          "rgb_median": [
+            65.0,
+            86.0,
+            134.0
+          ],
+          "background_rgb_median": [
+            84.7457275390625,
+            78.36927795410156,
+            106.19039154052734
+          ],
+          "contrast_median": [
+            -0.23598958551883698,
+            0.08579415082931519,
+            0.2614520788192749
+          ],
+          "clipped_fraction": 0.0,
+          "prediction_histogram_0_to_5": [
+            78,
+            0,
+            0,
+            0,
+            10844,
+            0
+          ],
+          "correct_fraction": 0.9928584508331807,
+          "unknown_fraction": 0.007141549166819264
+        },
+        {
+          "layer": 5,
+          "name": "Pentalayer",
+          "native_core_pixels": 98052,
+          "rgb_median": [
+            71.0,
+            88.0,
+            130.0
+          ],
+          "background_rgb_median": [
+            74.05754089355469,
+            68.84768676757812,
+            94.44911193847656
+          ],
+          "contrast_median": [
+            -0.03929165005683899,
+            0.28495943546295166,
+            0.3772367238998413
+          ],
+          "clipped_fraction": 0.0,
+          "prediction_histogram_0_to_5": [
+            69,
+            0,
+            0,
+            0,
+            0,
+            97983
+          ],
+          "correct_fraction": 0.9992962917635541,
+          "unknown_fraction": 0.0007037082364459675
+        }
+      ],
+      "refocus_background_difference": {
+        "median_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "robust_sigma_rgb": [
+          1.4825999736785889,
+          1.4825999736785889,
+          1.4825999736785889
+        ],
+        "note": "Aligned-frame difference, not an isolated camera-noise estimate"
+      },
+      "known_flake_prediction_repeatability": 0.984990220817344,
+      "region_count": 24,
+      "region_iou_by_layer": [
+        0.9683702612589685,
+        0.972012286432241,
+        0.643376572327044,
+        0.9041452210969063,
+        0.9609467665126489
+      ]
+    },
+    {
+      "name": "survey_04.tif",
+      "size": [
+        4908,
+        3264
+      ],
+      "um_per_pixel_tag": 0.029339853300734,
+      "exposure_metadata": 173.0,
+      "clipped_fraction_rgb": [
+        0.0,
+        0.04688330227160139,
+        0.047886940788948014
+      ],
+      "registration": {
+        "method": "edge_template_scale_bracket",
+        "template_score": 0.8239304423332214,
+        "expected_scale_bracket_center": 0.2,
+        "matrix_reference_to_target": [
+          [
+            0.2,
+            0.0,
+            1884.8
+          ],
+          [
+            0.0,
+            0.2,
+            1668.0
+          ]
+        ],
+        "pixel_scale_relative_to_reference": 0.2,
+        "rotation_degrees": 0
+      },
+      "original_name": "WSe2 test04.tif",
+      "any_channel_clipped_fraction": 0.048602309454751746,
+      "background_fit": {
+        "tile_size_px": 96,
+        "tiles_used": 1330,
+        "tiles_total": 1768,
+        "tile_residual_sigma_rgb": [
+          1.4807970990276165,
+          1.399989889264479,
+          1.4729446170228848
+        ]
+      },
+      "effective_um_per_pixel": 0.14669926650367,
+      "stored_to_effective_calibration_ratio": 0.2,
+      "background_fit_check_on_registered_substrate": {
+        "native_pixels": 403170,
+        "median_contrast_error_rgb": [
+          -0.009272255003452301,
+          -0.00634356215596199,
+          -0.00342392735183239
+        ],
+        "robust_sigma_rgb": [
+          0.011788572184741497,
+          0.00924499798566103,
+          0.008043811656534672
+        ]
+      },
+      "layer_evaluation": [
+        {
+          "layer": 1,
+          "name": "Monolayer",
+          "native_core_pixels": 23312,
+          "rgb_median": [
+            135.0,
+            167.0,
+            228.0
+          ],
+          "background_rgb_median": [
+            158.59304809570312,
+            167.923828125,
+            226.139404296875
+          ],
+          "contrast_median": [
+            -0.14626063406467438,
+            -0.00492824288085103,
+            0.009483259171247482
+          ],
+          "clipped_fraction": 0.0,
+          "prediction_histogram_0_to_5": [
+            23312,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct_fraction": 0.0,
+          "unknown_fraction": 1.0
+        },
+        {
+          "layer": 2,
+          "name": "Bilayer",
+          "native_core_pixels": 16941,
+          "rgb_median": [
+            136.0,
+            171.0,
+            233.0
+          ],
+          "background_rgb_median": [
+            157.34121704101562,
+            166.6094512939453,
+            225.082275390625
+          ],
+          "contrast_median": [
+            -0.14101023972034454,
+            0.0242900587618351,
+            0.03488510102033615
+          ],
+          "clipped_fraction": 0.0,
+          "prediction_histogram_0_to_5": [
+            16941,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct_fraction": 0.0,
+          "unknown_fraction": 1.0
+        },
+        {
+          "layer": 3,
+          "name": "Trilayer",
+          "native_core_pixels": 0
+        },
+        {
+          "layer": 4,
+          "name": "Quadlayer",
+          "native_core_pixels": 108,
+          "rgb_median": [
+            166.0,
+            197.0,
+            239.0
+          ],
+          "background_rgb_median": [
+            157.63943481445312,
+            166.89794921875,
+            225.33424377441406
+          ],
+          "contrast_median": [
+            0.05235133320093155,
+            0.18386298418045044,
+            0.06109640747308731
+          ],
+          "clipped_fraction": 0.0,
+          "prediction_histogram_0_to_5": [
+            108,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct_fraction": 0.0,
+          "unknown_fraction": 1.0
+        },
+        {
+          "layer": 5,
+          "name": "Pentalayer",
+          "native_core_pixels": 3329,
+          "rgb_median": [
+            195.0,
+            213.0,
+            242.0
+          ],
+          "background_rgb_median": [
+            152.46337890625,
+            161.7085723876953,
+            220.86273193359375
+          ],
+          "contrast_median": [
+            0.28053900599479675,
+            0.3188841938972473,
+            0.09556051343679428
+          ],
+          "clipped_fraction": 0.0,
+          "prediction_histogram_0_to_5": [
+            3329,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct_fraction": 0.0,
+          "unknown_fraction": 1.0
+        }
+      ],
+      "per_view_calibrated_candidates": {
+        "method": "per_view_calibration_from_registered_training_regions",
+        "available_layer_codes": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "anchor_pixels": {
+          "Monolayer": 23312,
+          "Bilayer": 16941,
+          "Trilayer": 0,
+          "Quadlayer": 108,
+          "Pentalayer": 3329
+        },
+        "minimum_region_area_native_px": 93,
+        "minimum_width_native_px": 3,
+        "effective_minimum_area_um2": 2.001422755722476,
+        "effective_minimum_width_um": 0.44009779951100997,
+        "regions": 24,
+        "note": "Candidates outside the reference field have no independent layer labels",
+        "outside_reference_field": 5
+      }
+    },
+    {
+      "name": "survey_05.tif",
+      "size": [
+        4908,
+        3264
+      ],
+      "um_per_pixel_tag": 0.293398533007335,
+      "exposure_metadata": 173.0,
+      "clipped_fraction_rgb": [
+        0.0001828996676095051,
+        0.01894241294724899,
+        0.0122094579478083
+      ],
+      "registration": {
+        "method": "edge_template_scale_bracket",
+        "template_score": 0.8476356267929077,
+        "expected_scale_bracket_center": 0.1,
+        "matrix_reference_to_target": [
+          [
+            0.1,
+            0.0,
+            2154.4
+          ],
+          [
+            0.0,
+            0.1,
+            1776.0
+          ]
+        ],
+        "pixel_scale_relative_to_reference": 0.1,
+        "rotation_degrees": 0
+      },
+      "original_name": "WSe2 test05.tif",
+      "any_channel_clipped_fraction": 0.019149283083241448,
+      "background_fit": {
+        "tile_size_px": 96,
+        "tiles_used": 1350,
+        "tiles_total": 1768,
+        "tile_residual_sigma_rgb": [
+          0.9123519337391636,
+          0.8970337267588194,
+          2.9439965958302925
+        ]
+      },
+      "effective_um_per_pixel": 0.29339853300734,
+      "stored_to_effective_calibration_ratio": 0.999999999999983,
+      "background_fit_check_on_registered_substrate": {
+        "native_pixels": 93829,
+        "median_contrast_error_rgb": [
+          -0.01250588707625866,
+          -0.01192435808479786,
+          -0.01216497179120779
+        ],
+        "robust_sigma_rgb": [
+          0.006681707687675953,
+          0.0075247143395245075,
+          0.01712196320295334
+        ]
+      },
+      "layer_evaluation": [
+        {
+          "layer": 1,
+          "name": "Monolayer",
+          "native_core_pixels": 5015,
+          "rgb_median": [
+            125.0,
+            140.0,
+            195.0
+          ],
+          "background_rgb_median": [
+            149.48863220214844,
+            142.04852294921875,
+            181.9925537109375
+          ],
+          "contrast_median": [
+            -0.15811684727668762,
+            -0.01225518248975277,
+            0.07320988923311234
+          ],
+          "clipped_fraction": 0.0,
+          "prediction_histogram_0_to_5": [
+            5015,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct_fraction": 0.0,
+          "unknown_fraction": 1.0
+        },
+        {
+          "layer": 2,
+          "name": "Bilayer",
+          "native_core_pixels": 3493,
+          "rgb_median": [
+            126.0,
+            146.0,
+            202.0
+          ],
+          "background_rgb_median": [
+            148.6324462890625,
+            141.19894409179688,
+            181.0972442626953
+          ],
+          "contrast_median": [
+            -0.15760160982608795,
+            0.03394272178411484,
+            0.11474815011024475
+          ],
+          "clipped_fraction": 0.0,
+          "prediction_histogram_0_to_5": [
+            3493,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct_fraction": 0.0,
+          "unknown_fraction": 1.0
+        },
+        {
+          "layer": 3,
+          "name": "Trilayer",
+          "native_core_pixels": 0
+        },
+        {
+          "layer": 4,
+          "name": "Quadlayer",
+          "native_core_pixels": 0
+        },
+        {
+          "layer": 5,
+          "name": "Pentalayer",
+          "native_core_pixels": 704,
+          "rgb_median": [
+            190.0,
+            194.0,
+            221.0
+          ],
+          "background_rgb_median": [
+            146.02415466308594,
+            138.609375,
+            178.2204132080078
+          ],
+          "contrast_median": [
+            0.30389970541000366,
+            0.40220415592193604,
+            0.23687435686588287
+          ],
+          "clipped_fraction": 0.0,
+          "prediction_histogram_0_to_5": [
+            704,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct_fraction": 0.0,
+          "unknown_fraction": 1.0
+        }
+      ],
+      "per_view_calibrated_candidates": {
+        "method": "per_view_calibration_from_registered_training_regions",
+        "available_layer_codes": [
+          1,
+          2,
+          5
+        ],
+        "anchor_pixels": {
+          "Monolayer": 5015,
+          "Bilayer": 3493,
+          "Trilayer": 0,
+          "Quadlayer": 0,
+          "Pentalayer": 704
+        },
+        "minimum_region_area_native_px": 25,
+        "minimum_width_native_px": 3,
+        "effective_minimum_area_um2": 2.152067479271479,
+        "effective_minimum_width_um": 0.8801955990220199,
+        "regions": 16,
+        "note": "Candidates outside the reference field have no independent layer labels",
+        "outside_reference_field": 4
+      }
+    },
+    {
+      "name": "survey_06.tif",
+      "size": [
+        4908,
+        3264
+      ],
+      "um_per_pixel_tag": 0.58679706601467,
+      "exposure_metadata": 173.0,
+      "clipped_fraction_rgb": [
+        0.0002184184085207025,
+        0.010601251757834348,
+        0.008599280686194609
+      ],
+      "registration": {
+        "method": "edge_template_scale_bracket",
+        "template_score": 0.8155491948127747,
+        "expected_scale_bracket_center": 0.05,
+        "matrix_reference_to_target": [
+          [
+            0.05,
+            0.0,
+            2248.2
+          ],
+          [
+            0.0,
+            0.05,
+            1811.0
+          ]
+        ],
+        "pixel_scale_relative_to_reference": 0.05,
+        "rotation_degrees": 0
+      },
+      "original_name": "WSe2 test06.tif",
+      "any_channel_clipped_fraction": 0.011252012520574652,
+      "background_fit": {
+        "tile_size_px": 96,
+        "tiles_used": 1298,
+        "tiles_total": 1768,
+        "tile_residual_sigma_rgb": [
+          0.8,
+          0.8,
+          1.1621090159763114
+        ]
+      },
+      "effective_um_per_pixel": 0.58679706601468,
+      "stored_to_effective_calibration_ratio": 0.999999999999983,
+      "background_fit_check_on_registered_substrate": {
+        "native_pixels": 22621,
+        "median_contrast_error_rgb": [
+          -0.014896733686327934,
+          -0.018824812024831772,
+          -0.008791275322437286
+        ],
+        "robust_sigma_rgb": [
+          0.005667434073984623,
+          0.008271738886833191,
+          0.006666841451078653
+        ]
+      },
+      "layer_evaluation": [
+        {
+          "layer": 1,
+          "name": "Monolayer",
+          "native_core_pixels": 944,
+          "rgb_median": [
+            150.0,
+            162.0,
+            216.0
+          ],
+          "background_rgb_median": [
+            173.43563842773438,
+            165.38980102539062,
+            202.96432495117188
+          ],
+          "contrast_median": [
+            -0.13548630475997925,
+            -0.01748001202940941,
+            0.06325693428516388
+          ],
+          "clipped_fraction": 0.0,
+          "prediction_histogram_0_to_5": [
+            944,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct_fraction": 0.0,
+          "unknown_fraction": 1.0
+        },
+        {
+          "layer": 2,
+          "name": "Bilayer",
+          "native_core_pixels": 582,
+          "rgb_median": [
+            149.0,
+            170.0,
+            222.0
+          ],
+          "background_rgb_median": [
+            172.9517822265625,
+            164.9056396484375,
+            202.52972412109375
+          ],
+          "contrast_median": [
+            -0.1358611285686493,
+            0.030552342534065247,
+            0.09635474532842636
+          ],
+          "clipped_fraction": 0.0,
+          "prediction_histogram_0_to_5": [
+            581,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct_fraction": 0.0,
+          "unknown_fraction": 0.9982817869415808
+        },
+        {
+          "layer": 3,
+          "name": "Trilayer",
+          "native_core_pixels": 0
+        },
+        {
+          "layer": 4,
+          "name": "Quadlayer",
+          "native_core_pixels": 0
+        },
+        {
+          "layer": 5,
+          "name": "Pentalayer",
+          "native_core_pixels": 118,
+          "rgb_median": [
+            200.0,
+            217.0,
+            236.0
+          ],
+          "background_rgb_median": [
+            171.64613342285156,
+            163.59051513671875,
+            201.2767333984375
+          ],
+          "contrast_median": [
+            0.1649547964334488,
+            0.32583510875701904,
+            0.1716979742050171
+          ],
+          "clipped_fraction": 0.0,
+          "prediction_histogram_0_to_5": [
+            118,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct_fraction": 0.0,
+          "unknown_fraction": 1.0
+        }
+      ],
+      "per_view_calibrated_candidates": {
+        "method": "per_view_calibration_from_registered_training_regions",
+        "available_layer_codes": [
+          1,
+          2,
+          5
+        ],
+        "anchor_pixels": {
+          "Monolayer": 944,
+          "Bilayer": 582,
+          "Trilayer": 0,
+          "Quadlayer": 0,
+          "Pentalayer": 118
+        },
+        "minimum_region_area_native_px": 25,
+        "minimum_width_native_px": 3,
+        "effective_minimum_area_um2": 8.608269917085916,
+        "effective_minimum_width_um": 1.7603911980440399,
+        "regions": 252,
+        "note": "Candidates outside the reference field have no independent layer labels",
+        "outside_reference_field": 247
+      }
+    }
+  ]
+}

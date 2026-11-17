@@ -19,7 +19,43 @@ def parser():
     root = argparse.ArgumentParser(description="Nikon cross-grid focus calibration prototype")
     commands = root.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor", help="Check Python/dependencies without loading a DLL or moving hardware")
-    p = commands.add_parser("lab-tests", help="Export camera throughput, RAM, disk and fixed-position stability tests; NO motion")
+    p = commands.add_parser("view",help="Live DS-Fi3 viewer with selectable focus ROI and explicit TIFF snapshots; no motion")
+    p.add_argument("--backend",choices=("auto","tk","opencv"),default="auto",help="Auto tries Tk and falls back to OpenCV")
+    p.add_argument("--output",type=Path,help="New snapshot/log directory; defaults to a new local folder")
+    p.add_argument("--dll",type=Path)
+    p.add_argument("--index",type=int)
+    p.add_argument("--timeout",type=float,default=10)
+    p.add_argument("--roi-size",type=int,default=256)
+    p.add_argument("--metric",choices=("tenengrad","laplacian","brenner"),default="tenengrad")
+    p = commands.add_parser("lab-check",help="Follow-up: diagnose Z/XY, intermittent camera errors, freshness and storage; bounded image retention")
+    p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--only",choices=("all","z","xy","camera"),default="all")
+    p.add_argument("--seconds",type=float,default=300,help="Uninterrupted camera reliability run duration")
+    p.add_argument("--timeout",type=float,default=10)
+    p.add_argument("--connect",action="store_true",help="Also test documented Nikon Device.Connect; no movement")
+    p.add_argument("--device-index",type=int,help="Explicitly select an enumerated nonsimulator Nikon LV device (not the camera index)")
+    p.add_argument("--compare-path",type=Path,help="Compare local TEMP writes with this destination, e.g. the Z: network workspace")
+    p.add_argument("--xy-port",default="COM7")
+    p.add_argument("--xy-baud",type=int,default=9600)
+    p.add_argument("--dll",type=Path)
+    p.add_argument("--index",type=int)
+    p = commands.add_parser("z-watch",help="Print raw Z readings while you optionally use the hand control; no software motion")
+    p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--backend",choices=("generated","dispatch","active"),default="generated")
+    p.add_argument("--seconds",type=float,default=60)
+    p = commands.add_parser("prune-benchmarks",help="Preview or delete completed benchmark TIFFs, preserving informative evidence")
+    p.add_argument("source",type=Path)
+    p.add_argument("--apply",action="store_true")
+    p = commands.add_parser("manual-stack",help="Collect a small focus stack using manual focus controls and entered heights; no software motion")
+    p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--objective",type=int,choices=(5,10,20,50,100),required=True)
+    p.add_argument("--positions",type=int,default=9)
+    p.add_argument("--no-z",action="store_true",help="Skip Nikon COM entirely; useful after a Z timeout or for camera-only manual stacks")
+    p.add_argument("--timeout",type=float,default=10)
+    p.add_argument("--dll",type=Path)
+    p.add_argument("--index",type=int)
+    p.add_argument("--backend",choices=("generated","dispatch","active"),default="generated")
+    p = commands.add_parser("lab-tests", help="Legacy throughput suite; prefer lab-check for the next visit")
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--dll",type=Path)
     p.add_argument("--index",type=int)
@@ -29,6 +65,7 @@ def parser():
     p.add_argument("--ram-frames",type=int,default=8)
     p.add_argument("--ram-budget-mb",type=float,default=256)
     p.add_argument("--fsync",action="store_true",help="Flush each live TIFF write through the OS; slower")
+    p.add_argument("--keep-benchmark-images",action="store_true",help="Retain bulk legacy benchmark TIFFs; default deletes successful bulk outputs after measurements")
     p = commands.add_parser("session-summary",help="Summarise a session's saved reports offline")
     p.add_argument("source",type=Path)
     p = commands.add_parser("bundle",help="Package saved session evidence offline, without deleting originals")
@@ -73,6 +110,7 @@ def parser():
     p = commands.add_parser("motion-status", help="Read COM Z properties and optionally XY; no movement")
     add_profile(p)
     p.add_argument("--xy", action="store_true")
+    p.add_argument("--output",type=Path,help="Optional new directory for complete read-only diagnostics")
     for name in ("detect", "analyze"):
         p = commands.add_parser(name)
         add_profile(p)
@@ -104,6 +142,12 @@ def doctor():
               "sdk_abi_sizes": {name: C.sizeof(getattr(abi, name)) for name in ("Device", "Image", "Event", "ImageInfo")},
               "hardware_accessed": False}
     result["dependencies"] = {}
+    try:
+        import tkinter
+        result["live_viewer"] = {"tkinter_importable":True,"Tk_version":tkinter.TkVersion,
+                                 "note":"Window creation is checked by python -m tkinter or the view command."}
+    except ImportError as exc:
+        result["live_viewer"] = {"tkinter_importable":False,"error":str(exc)}
     for name in ("numpy", "opencv-python", "tifffile", "matplotlib", "pywin32", "pyserial", "psutil"):
         try:
             result["dependencies"][name] = importlib.metadata.version(name)
@@ -178,6 +222,34 @@ def camera_test(args):
 
 def main(argv=None):
     args = parser().parse_args(argv)
+    if args.command == "view":
+        from .live_view import run
+        return run(args)
+    if args.command == "prune-benchmarks":
+        from .retention import prune_benchmarks
+        prune_benchmarks(args.source,args.apply)
+        return 0
+    if args.command in ("lab-check","z-watch","manual-stack"):
+        if not np.isfinite(getattr(args,"seconds",1)) or not 0 < getattr(args,"seconds",1) <= 3600:
+            raise ValueError("seconds must be in (0,3600]")
+        if not np.isfinite(getattr(args,"timeout",1)) or getattr(args,"timeout",1) <= 0:
+            raise ValueError("timeout must be positive")
+        if args.command == "lab-check":
+            from .lab_commission import lab_check
+            return lab_check(args)
+        if args.command == "z-watch":
+            import subprocess
+            if args.output.exists():
+                raise FileExistsError(args.output)
+            cmd = [sys.executable,"-u","-m","Nikon_test.calibration.lab_commission","--worker","watch",
+                   "--output",str(args.output.resolve()),"--backend",args.backend,"--seconds",str(args.seconds)]
+            try:
+                return subprocess.run(cmd,timeout=args.seconds+45).returncode
+            except subprocess.TimeoutExpired:
+                print("Z watch native call hung; worker terminated. Inspect events.jsonl and hang_trace.txt.",flush=True)
+                return 2
+        from .manual_stack import collect
+        return collect(args)
     if args.command == "doctor":
         doctor()
         return 0
@@ -187,13 +259,14 @@ def main(argv=None):
             if args.output.exists():
                 raise FileExistsError(args.output)
             try:
-                lab_tests(args)
+                result = lab_tests(args)
             except BaseException as exc:
                 import traceback
                 # Preserve preflight/open/cleanup failures as well as phase errors.
                 if args.output.is_dir():
                     write_json(args.output/"suite_failure.json",{"error":str(exc),"traceback":traceback.format_exc()})
                 raise
+            return 0 if result["status"]=="complete" else 2
         elif args.command == "session-summary":
             session_summary(args.source)
         else:
@@ -241,12 +314,24 @@ def main(argv=None):
     objective, settings = load_config(args.config, args.objective)
     if args.command == "motion-status":
         from .motion import NikonZ, TangoXY
-        with NikonZ(settings) as z:
-            print(json.dumps(z.status(), indent=2))
+        from .lab_support import error_detail
+        results = {}
+        try:
+            with NikonZ(settings) as z:
+                results["z"] = z.status()
+        except Exception as exc:
+            results["z"] = {"error":error_detail(exc)}
         if args.xy:
-            with TangoXY(settings) as xy:
-                print(json.dumps({"xy_native": xy.position_native(), "configured_units_per_um": settings.xy_units_per_um}))
-        return 0
+            try:
+                with TangoXY(settings) as xy:
+                    results["xy"] = {"xy_native":xy.position_native(),"configured_units_per_um":settings.xy_units_per_um}
+            except Exception as exc:
+                results["xy"] = {"error":error_detail(exc)}
+        if args.output:
+            new_run_directory(args.output)
+            write_json(args.output/"motion_status.json",results)
+        print(json.dumps(results,indent=2,default=str),flush=True)
+        return 2 if any("error" in r for r in results.values()) else 0
     if args.command in ("detect", "analyze"):
         from .crosses import detect_crosses, load_template
         from .images import read_image
@@ -309,6 +394,8 @@ def entrypoint():
     except KeyboardInterrupt:
         print("Interrupted; camera cleanup attempted. Inspect the run's failure.json.", file=sys.stderr)
         return 130
-    except (OSError, RuntimeError, ValueError, KeyError, TypeError, ImportError) as exc:
-        print(f"Error: {exc}", file=sys.stderr)
+    except Exception as exc:
+        from .lab_support import error_detail
+        detail = error_detail(exc)
+        print(json.dumps(detail,indent=2,default=str),file=sys.stderr,flush=True)
         return 1

@@ -1,0 +1,12 @@
+{
+  "command": "lab-tests",
+  "output": "results\\calibration\\visit_02\\camera_flush",
+  "dll": null,
+  "index": null,
+  "timeout": 15,
+  "frames": 150,
+  "save_frames": 30,
+  "ram_frames": 0,
+  "ram_budget_mb": 256,
+  "fsync": true
+}

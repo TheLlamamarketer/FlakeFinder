@@ -1,0 +1,90 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261116151405
+Username: BOLOTIN18\localadmin
+RunAs User: BOLOTIN18\localadmin
+Configuration Name: 
+Machine: BOLOTIN18 (Microsoft Windows NT 10.0.17763.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 12796
+PSVersion: 5.1.17763.9479
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.17763.9479
+BuildVersion: 10.0.17763.9479
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is results/calibration/visit_02/console.txt
+
+
+
+PS Z:\PO BOX\Alexander\flakefinder> python Nikon_test/probing.py
+python Nikon_test/probing.py --open
+python -m Nikon_test.calibration capture --output "$session/first_frame" --raw
+
+
+
+PS Z:\PO BOX\Alexander\flakefinder> python -m Nikon_test.calibration lab-tests --output "$session/camera_tests"
+Results: results\calibration\visit_02\camera_tests\SESSION_SUMMARY.md
+PS Z:\PO BOX\Alexander\flakefinder> python -m Nikon_test.calibration lab-tests --frames 1500 --save-frames 60 --ram-frames 16 --ram-budget-mb 512 --output "$session/camera_long"
+
+
+PS Z:\PO BOX\Alexander\flakefinder> python -m Nikon_test.calibration lab-tests --frames 150 --save-frames 30 --ram-frames 0 --fsync --output "$session/camera_flush"
+
+
+PS Z:\PO BOX\Alexander\flakefinder> python -m Nikon_test.calibration init-config Nikon_test/configs/my_microscope.json
+$cfg = "Nikon_test/configs/my_microscope.json"
+
+PS Z:\PO BOX\Alexander\flakefinder> python -m Nikon_test.calibration inspect-image "$session/nis_20x.tif" --output "$session/nis_metadata_20x.json"
+
+
+PS Z:\PO BOX\Alexander\flakefinder> python -m Nikon_test.calibration motion-status --config $cfg --objective 20
+python -m Nikon_test.calibration motion-status --config $cfg --objective 20 --xy
+
+
+PS Z:\PO BOX\Alexander\flakefinder> .\Nikon_test\run_camera_lab.ps1 -SessionRoot results/calibration/camera_visit_03
+.\Nikon_test\run_camera_lab.ps1 : File Z:\PO BOX\Alexander\flakefinder\Nikon_test\run_camera_lab.ps1 cannot be loaded 
+because running scripts is disabled on this system. For more information, see about_Execution_Policies at 
+https:/go.microsoft.com/fwlink/?LinkID=135170.
+At line:1 char:1
++ .\Nikon_test\run_camera_lab.ps1 -SessionRoot results/calibration/came ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+.\Nikon_test\run_camera_lab.ps1 : File Z:\PO BOX\Alexander\flakefinder\Nikon_test\run_camera_lab.ps1 cannot be loaded because running scripts is disabled on this system.
+For more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
+At line:1 char:1
++ .\Nikon_test\run_camera_lab.ps1 -SessionRoot results/calibration/came ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+PS Z:\PO BOX\Alexander\flakefinder> python -m Nikon_test.calibration motion-status --config $cfg --objective 20
+python -m Nikon_test.calibration motion-status --config $cfg --objective 20 --xy
+Error: Nikon Z drive is not confirmed mounted
+Error: Nikon Z drive is not confirmed mounted
+PS Z:\PO BOX\Alexander\flakefinder> python -m Nikon_test.calibration motion-status --config $cfg --objective 20
+python -m Nikon_test.calibration motion-status --config $cfg --objective 20 --xy
+
+
+PS Z:\PO BOX\Alexander\flakefinder> & 'C:\Users\localadmin\AppData\Local\Programs\Python\Python311\python.exe' '"z:/PO BOX/Alexander/flakefinder/test_nikon.py"'
+
+PS Z:\PO BOX\Alexander\flakefinder> & 'C:\Users\localadmin\AppData\Local\Programs\Python\Python311\python.exe' '"z:/PO BOX/Alexander/flakefinder/test_nikon.py"'
+
+PS Z:\PO BOX\Alexander\flakefinder> & 'C:\Users\localadmin\AppData\Local\Programs\Python\Python311\python.exe' '"z:/PO BOX/Alexander/flakefinder/test_nikon.py"'
+Traceback (most recent call last):
+  File "z:\PO BOX\Alexander\flakefinder\test_nikon.py", line 6, in <module>
+    import NikonFocus as NF
+  File "\\grouphome.physik.fu-berlin.de\ag-bolotin\PO BOX\Alexander\flakefinder\2d-finder\shared\hardware\NikonFocus.py", line 3, in <module>
+    from .NikonLV import NikonLv
+ImportError: attempted relative import with no known parent package
+PS Z:\PO BOX\Alexander\flakefinder> & 'C:\Users\localadmin\AppData\Local\Programs\Python\Python311\python.exe' '"z:/PO BOX/Alexander/flakefinder/test_nikon.py"'
+Traceback (most recent call last):
+  File "z:\PO BOX\Alexander\flakefinder\test_nikon.py", line 6, in <module>
+    from hardware import NikonFocus as NF
+ModuleNotFoundError: No module named 'hardware'
+PS Z:\PO BOX\Alexander\flakefinder> & 'C:\Users\localadmin\AppData\Local\Programs\Python\Python311\python.exe' '"z:/PO BOX/Alexander/flakefinder/test_nikon.py"'
+pywintypes.com_error: (-2147352567, 'Exception occurred.', (0, 'Nikon.LvMic.ZDrive.1', 'No available instruments.', None, 0, -2147352567), None)
+PS Z:\PO BOX\Alexander\flakefinder> & 'C:\Users\localadmin\AppData\Local\Programs\Python\Python311\python.exe' '"z:/PO BOX/Alexander/flakefinder/test_nikon.py"'
+

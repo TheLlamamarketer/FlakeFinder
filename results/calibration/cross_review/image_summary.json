@@ -1,0 +1,106 @@
+[
+  {
+    "path": "cross_100x1.tif",
+    "shape": [
+      2048,
+      2880,
+      3
+    ],
+    "dtype": "uint8",
+    "photometric": 2,
+    "compression": 5,
+    "mean": 178.930825692636,
+    "saturation": 0.006099164044415509
+  },
+  {
+    "path": "cross_100x2.tif",
+    "shape": [
+      2048,
+      2880,
+      3
+    ],
+    "dtype": "uint8",
+    "photometric": 2,
+    "compression": 5,
+    "mean": 180.84399560998986,
+    "saturation": 0.00611866138599537
+  },
+  {
+    "path": "cross_10x00.tif",
+    "shape": [
+      2048,
+      2880,
+      3
+    ],
+    "dtype": "uint8",
+    "photometric": 2,
+    "compression": 5,
+    "mean": 135.68708535653573,
+    "saturation": 0.0004168475115740741
+  },
+  {
+    "path": "cross_20x01.tif",
+    "shape": [
+      2048,
+      2880,
+      3
+    ],
+    "dtype": "uint8",
+    "photometric": 2,
+    "compression": 5,
+    "mean": 209.04137019404658,
+    "saturation": 0.0029370908383969906
+  },
+  {
+    "path": "cross_50x02.tif",
+    "shape": [
+      2048,
+      2880,
+      3
+    ],
+    "dtype": "uint8",
+    "photometric": 2,
+    "compression": 5,
+    "mean": 181.5708722149884,
+    "saturation": 0.0012751826533564815
+  },
+  {
+    "path": "cross_5x00.tif",
+    "shape": [
+      2048,
+      2880,
+      3
+    ],
+    "dtype": "uint8",
+    "photometric": 2,
+    "compression": 5,
+    "mean": 134.34187186912254,
+    "saturation": 0.0005557024920428241
+  },
+  {
+    "path": "cross_5x02.tif",
+    "shape": [
+      2048,
+      2880,
+      3
+    ],
+    "dtype": "uint8",
+    "photometric": 2,
+    "compression": 5,
+    "mean": 134.8226473207827,
+    "saturation": 0.0006959138093171296
+  },
+  {
+    "path": "cross_5x03.tif",
+    "shape": [
+      2048,
+      2880,
+      3
+    ],
+    "dtype": "uint8",
+    "photometric": 2,
+    "compression": 5,
+    "mean": 135.00924224853514,
+    "saturation": 0.0007080078125
+  }
+]

@@ -1,16 +1,25 @@
 # Nikon camera diagnostic and capture
 
 For a visit without Codex access, follow [LAB_WALKTHROUGH.md](LAB_WALKTHROUGH.md).
-It includes an extensive camera-only `lab-tests` suite, RAM/disk/stability
-measurements, motion prerequisites, Z-stack experiments and evidence packaging.
+It now targets unresolved issues using `python Nikon_test/run_followup.py`:
+Nikon Z binding/connection comparisons, independent XY readback, camera error
+recovery, local/network storage comparison and small manual focus stacks.
+Image retention is bounded; the large original benchmarks need not be repeated.
+
+For a direct live image, close NIS and run `python -m Nikon_test.calibration view`.
+It shows exposure/gain, frame rates, frame age, a clickable focus region and a
+sharpness graph. Space pauses the preview; S saves one full-resolution original
+TIFF. Nothing is saved as an image automatically. Close the viewer before other
+camera tests. The output defaults to a new local folder.
 
 The modular cross-grid focus application is documented in
 [CALIBRATION.md](CALIBRATION.md). Start with
 `python -m Nikon_test.calibration doctor`, then the camera-only `capture`
 command. It includes TIFF acquisition, saved-stack analysis, cross detection,
 coarse/fine focus, per-objective profiles, plane/uncertainty reports and an
-offline test suite under `Nikon_test/tests`. Physical image retrieval and the
-new calibration/motion workflows still require microscope validation.
+offline test suite under `Nikon_test/tests`. RGB24 image retrieval and pixel-exact
+TIFF saving succeeded on 16 November 2026. Z access and automated calibration
+still require microscope validation. See [the results review](reports/2026-11-16/RESULTS.md).
 
 The original standalone diagnostic below remains available.
 
@@ -63,7 +72,7 @@ listing, then open/close, then capture. Keep the console output and the
 `.json` file if capture fails or the PNG does not match Nikon's software.
 
 Device enumeration, opening and frame-size querying have already succeeded on
-the physical DS-Fi3. Image retrieval/export remains unverified on hardware.
+the physical DS-Fi3. RGB24 image retrieval/export also succeeded on hardware.
 The header does not state units for `uiFrameInterval`, so its value is recorded
 without assigning units. Close NIS-Elements before the direct acquisition test.
 

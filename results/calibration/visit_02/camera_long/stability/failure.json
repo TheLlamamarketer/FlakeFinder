@@ -1,0 +1,5 @@
+{
+  "error": "CAM_GetImage: SDK error -10",
+  "traceback": "Traceback (most recent call last):\n  File \"Z:\\PO BOX\\Alexander\\flakefinder\\Nikon_test\\calibration\\diagnostics.py\", line 82, in acquisition_phase\n    frame = camera.fresh_frame(timeout) if fresh else camera.next_frame(timeout)\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"Z:\\PO BOX\\Alexander\\flakefinder\\Nikon_test\\calibration\\camera.py\", line 158, in next_frame\n    abi.ok(self.sdk.CAM_GetImage(self.handle, True, C.byref(image), C.byref(remaining)), \"CAM_GetImage\")\n  File \"Z:\\PO BOX\\Alexander\\flakefinder\\Nikon_test\\probing.py\", line 122, in ok\n    raise RuntimeError(f\"{action}: SDK error {code}\")\nRuntimeError: CAM_GetImage: SDK error -10\n",
+  "completed_frames": 302
+}

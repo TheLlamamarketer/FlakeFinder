@@ -187,8 +187,12 @@ def validate_frame(raw, image_size, frame_size, device):
     if len(raw) < image_size + INFO_SIZE:
         raise RuntimeError("Truncated image information")
     info = ImageInfo.from_buffer_copy(raw[image_size:image_size + INFO_SIZE])
-    if info.camera_type != 3 or info.serial != device.serial:
-        raise RuntimeError("Frame identity does not match the physical DS-Fi3")
+    # Physical device enumeration and image headers use different type codes.
+    # Lab Fi3 frames report serial 0; serial equality rejected valid images.
+    # Preserve both serials in diagnostics, without using equality as a gate.
+    if info.camera_type != 3:
+        raise RuntimeError(f"Frame identity is not DS-Fi3: image camera_type={info.camera_type} (expected 3), "
+                           f"image_serial={info.serial}, device_serial={device.serial}")
     if not (0 < info.width <= 2880 and 0 < info.height <= 2048):
         raise RuntimeError(f"Invalid DS-Fi3 dimensions: {info.width}x{info.height}")
     bytes_per_pixel = {1: 3, 2: 3, 3: 2, 4: 6, 5: 2, 6: 2}.get(info.color)
