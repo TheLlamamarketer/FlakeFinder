@@ -172,11 +172,19 @@ class StageMonitor:
         self.queued_jog = (axis, value)
         self.queued_at = time.monotonic()
 
+    def z_bounds_notice(self):
+        bounds = self.config['z_bounds']
+        z = self.latest['z'] if self.latest else None
+        if bounds and z is not None and not bounds[0] <= z <= bounds[1]:
+            return f'Z controls disabled: current Z is outside {bounds[0]:g}?{bounds[1]:g} um'
+        return None
+
     def ready(self, axis):
         name = 'z' if axis in ('z', 'z_target') else 'xy'
         return bool(self.latest and self.config[f'{name}_bounds'] and self.latest[name] is not None
                     and not self.latest['motion_fault'] and self.process.is_alive()
-                    and time.monotonic()-self.latest['sampled_monotonic_s'] < 2.)
+                    and time.monotonic()-self.latest['sampled_monotonic_s'] < 2.
+                    and (name != 'z' or self.z_bounds_notice() is None))
 
     def tick(self, camera_live):
         if not self.process.is_alive():
@@ -208,12 +216,13 @@ class StageMonitor:
         z_text = f'Z {z:.4f} um' if z is not None else 'Z unavailable'
         state = ('Jog locked after fault' if self.latest['motion_fault'] else
                  'Jog in progress' if isinstance(self.pending, tuple) else
-                 'Jog armed' if self.config['xy_bounds'] or self.config['z_bounds'] else 'Read only')
+                 'Jog armed' if self.ready('x') or self.ready('z') else
+                 'Jog unavailable' if self.config['xy_bounds'] or self.config['z_bounds'] else 'Read only')
         steps = []
         if self.config['xy_bounds']:
             steps.append(f"XY step {self.config['xy_step']:g} mm")
         if self.config['z_bounds']:
-            steps.append(f"Z step {self.config['z_step']:g} um")
+            steps.append(self.z_bounds_notice() or f"Z step {self.config['z_step']:g} um")
         if self.latest['move'] and 'error' in self.latest['move']:
             return f"{xy_text}  |  {z_text}  |  Jog stopped: {self.latest['move']['error']}"
         return '  |  '.join([xy_text,z_text,state,*steps])

@@ -49,11 +49,20 @@ class TransferError(C.Structure):
 class VariantData(C.Union):
     # Largest native member is wchar_t[256]; uint64 enforces native alignment.
     # Opaque: no feature API reads or writes these values.
-    _fields_ = [("text", C.c_wchar * 256), ("alignment", C.c_uint64)]
+    _fields_ = [("text", C.c_wchar * 256), ("alignment", C.c_uint64), ("uint32", C.c_uint32)]
 
 
 class Variant(C.Structure):
     _fields_ = [("type", C.c_int32), ("data", VariantData)]
+
+
+class FeatureValue(C.Structure):
+    _fields_ = [("id", C.c_uint32), ("variant", Variant), ("transfer_size", C.c_uint8)]
+
+
+class FeatureVector(C.Structure):
+    _fields_ = [("count", C.c_uint32), ("capacity", C.c_uint32),
+                ("pause_transfer", C.c_uint32), ("values", C.POINTER(FeatureValue))]
 
 
 class FeatureEvent(C.Structure):

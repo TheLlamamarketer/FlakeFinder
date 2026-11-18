@@ -91,6 +91,34 @@ class NikonCamera:
     def command(self, name, parameter=None):
         abi.ok(self.sdk.CAM_Command(self.handle, C.c_wchar_p(name), parameter), name)
 
+    def set_exposure(self, exposure_us=None):
+        """Select auto exposure or apply a manual exposure in microseconds."""
+        if exposure_us is not None and (type(exposure_us) is not int or not 100 <= exposure_us <= 1_000_000):
+            raise ValueError("Viewer exposure must be 0.1 to 1000 ms")
+        if (C.sizeof(abi.Variant), C.sizeof(abi.FeatureValue),
+                abi.FeatureValue.variant.offset, abi.FeatureValue.transfer_size.offset,
+                C.sizeof(abi.FeatureVector), abi.FeatureVector.values.offset) != (520, 536, 8, 528, 24, 16):
+            raise RuntimeError("Nikon feature binding requires the Windows x64 SDK layout")
+        settings = [(1, 0)] if exposure_us is None else [(1, 2), (3, exposure_us)]
+        values = (abi.FeatureValue * len(settings))()
+        for feature, (feature_id, _) in zip(values, settings):
+            feature.id = feature_id
+        vector = abi.FeatureVector(len(values), len(values), 0, values)
+        get_features = self.sdk.CAM_GetFeatures
+        set_features = self.sdk.CAM_SetFeatures
+        for function in (get_features, set_features):
+            function.argtypes = [C.c_uint32, C.POINTER(abi.FeatureVector)]
+            function.restype = C.c_int32
+        abi.ok(get_features(self.handle, C.byref(vector)), "read exposure features")
+        if (vector.count, vector.capacity, C.cast(vector.values, C.c_void_p).value) != (
+                len(values), len(values), C.addressof(values)):
+            raise RuntimeError("SDK returned an unexpected exposure feature vector")
+        for feature, (feature_id, value) in zip(values, settings):
+            if feature.id != feature_id or feature.variant.type not in (1, 2):
+                raise RuntimeError(f"Unexpected exposure feature representation: {feature_id}")
+            feature.variant.data.uint32 = value
+        abi.ok(set_features(self.handle, C.byref(vector)), "set camera exposure")
+
     def __enter__(self):
         try:
             if self.sdk is None:

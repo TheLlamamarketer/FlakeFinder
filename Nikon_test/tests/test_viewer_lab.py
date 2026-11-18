@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import tempfile
+import time
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock
@@ -11,7 +12,7 @@ import numpy as np
 from Nikon_test.calibration.camera import Frame
 from Nikon_test.calibration.camera_stability import StartupStability
 from Nikon_test.calibration.cli import parser
-from Nikon_test.calibration.viewer_stage import jog_xy, options
+from Nikon_test.calibration.viewer_stage import StageMonitor, jog_xy, options
 
 
 class ViewerLabTests(unittest.TestCase):
@@ -40,6 +41,23 @@ class ViewerLabTests(unittest.TestCase):
         for args in (['--allow-jog'], ['--allow-jog', '--z-bounds', '77', '80']):
             with self.assertRaises(ValueError):
                 options(command.parse_args(['view', *args]))
+
+    def test_z_controls_reject_a_start_outside_the_viewer_bounds(self):
+        context = Mock()
+        context.Pipe.return_value = (Mock(), Mock())
+        monitor = StageMonitor(context, {'z_bounds': [60, 120]}, Mock())
+        monitor.latest = {'z': 181.3, 'motion_fault': False,
+                          'sampled_monotonic_s': time.monotonic()}
+        self.assertFalse(monitor.ready('z'))
+        self.assertIn('outside 60', monitor.z_bounds_notice())
+        monitor.jog_to_z(75.4, camera_live=True)
+        self.assertIsNone(monitor.queued_jog)
+
+        monitor.latest['z'] = 80
+        self.assertTrue(monitor.ready('z'))
+        self.assertIsNone(monitor.z_bounds_notice())
+        monitor.jog_to_z(75.4, camera_live=True)
+        self.assertEqual(monitor.queued_jog, ('z_target', 75.4))
 
     def test_xy_jog_moves_one_axis_and_checks_both_bounds(self):
         position = [55., 27.]

@@ -11,7 +11,7 @@ import numpy as np
 from .focus import METRICS,score
 from .images import new_run_directory,write_json
 from .lab_support import Evidence
-from .live_view import (LatestFrame, acquire, camera_options, open_stage, preview_pixels, preview_ready,
+from .live_view import (LatestFrame, acquire, camera_options, exposure_label, open_stage, preview_pixels, preview_ready,
                         roi_bounds, save_snapshot, stability_text)
 from .local_output import local_run_path
 
@@ -105,7 +105,7 @@ def run(args):
                 age = max(0,now-s["published_monotonic_s"])
                 state = "CAMERA STOPPED" if not process.is_alive() else "PAUSED" if paused else "STALE" if age>2 else "LIVE"
                 text(f"{state} | Frame {m['frame_number']} | Age {age:.2f}s | Camera delivery {s['fps']:.1f} fps | Skipped {s['skipped']} | Recovered errors {s['recovered_errors']}"+stability_text(s),12,22)
-                text(f"{m['width']}x{m['height']} {m['color_format']} | Exposure {m['exposure_us']/1000:.2f}ms | Gain code {m['gain']} | {metric}: {history[-1] if history else 0:.2f}",12,45)
+                text(f"{m['width']}x{m['height']} {m['color_format']} | Exposure {exposure_label(m)} | Gain code {m['gain']} | {metric}: {history[-1] if history else 0:.2f}",12,45)
             else:
                 text("Opening physical DS-Fi3. Close NIS and other camera consumers.",12,30)
             if history:

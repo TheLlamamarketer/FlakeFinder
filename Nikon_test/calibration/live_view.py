@@ -22,6 +22,21 @@ from .lab_support import Evidence, error_detail
 from .local_output import local_run_path
 
 
+def recent_fps(times, now):
+    while times and now-times[0] > 2.:
+        times.popleft()
+    if len(times) < 2 or times[-1] <= times[0]:
+        return 0.
+    return (len(times)-1)/(times[-1]-times[0])
+
+
+def exposure_label(metadata):
+    # CAM_ImageInfo.ucExposureMode in DSCamImage.h.
+    mode = metadata.get("exposure_mode")
+    name = {0: "auto", 1: "one-push auto", 2: "manual", 3: "multi"}.get(mode, f"mode {mode}")
+    return f"{metadata['exposure_us']/1000:.2f} ms ({name})"
+
+
 def camera_options(args):
     return {"dll":args.dll, "index":args.index, "timeout":args.timeout,
             "stability_seconds":getattr(args,"stability_seconds",0), "roi_size":args.roi_size}
@@ -83,7 +98,7 @@ class LatestFrame:
             self.lock.release()
 
 
-def acquire(slot,stop,options,directory):
+def acquire(slot,stop,options,directory,controls=None):
     """Child process owns all SDK calls and callback lifetime."""
     evidence = Evidence(directory)
     camera = None
@@ -99,10 +114,30 @@ def acquire(slot,stop,options,directory):
         open_started = time.monotonic()
         with NikonCamera(options["dll"],options["index"],access_retries=3,
                          diagnostic_sink=evidence.log) as camera:
-            start = last_progress = time.monotonic()
+            last_progress = time.monotonic()
+            frame_times = deque()
             count = skipped = 0
             previous = None
+            control_result = None
             while not stop.is_set():
+                if controls is not None:
+                    try:
+                        request_id, action, value = controls.get_nowait()
+                    except queue.Empty:
+                        pass
+                    else:
+                        try:
+                            if action == "exposure":
+                                camera.set_exposure(value)
+                            elif action == "white_balance":
+                                camera.command("CAM_CMD_ONEPUSH_WHITEBALANCE")
+                            else:
+                                raise ValueError("Unknown camera control")
+                            frame_times.clear()
+                            control_result = {"id": request_id, "message": "Camera accepted the setting."}
+                        except Exception as exc:
+                            control_result = {"id": request_id, "message": f"Camera setting failed: {exc}"}
+                        evidence.log("Camera control", action_name=action, value=value, **control_result)
                 frame = camera.next_frame(options["timeout"])
                 now = time.monotonic()
                 count += 1
@@ -113,8 +148,11 @@ def acquire(slot,stop,options,directory):
                         raise RuntimeError(f"Frame number discontinuity: {previous} -> {number}")
                     skipped += gap-1
                 previous = number
-                statistics = {"acquired":count,"skipped":skipped,"fps":count/max(now-start,1e-9),
+                frame_times.append(now)
+                statistics = {"acquired":count,"skipped":skipped,"fps":recent_fps(frame_times,now),
                               "recovered_errors":camera.recovered_access_errors,"published_monotonic_s":now}
+                if control_result is not None:
+                    statistics["control_result"] = control_result
                 if stability and not stability_result and stability.add(now-open_started,frame):
                     stability_export_attempted = True
                     stability_result = stability.save(Path(directory),completed=True)
@@ -125,7 +163,8 @@ def acquire(slot,stop,options,directory):
                 if count == 1:
                     evidence.log("First live frame",metadata=frame.metadata)
                 if now-last_progress >= 5:
-                    evidence.log("Live camera",**statistics)
+                    evidence.log("Live camera", exposure_us=frame.metadata["exposure_us"],
+                                 exposure_mode=frame.metadata["exposure_mode"], **statistics)
                     last_progress = now
             result = {"status":"complete" if not camera.recovered_access_errors else "needs_review",
                       "frames":count,"skipped":skipped,"snapshot":camera.snapshot()}
@@ -206,6 +245,9 @@ class Viewer:
         self.display_times = deque(maxlen=60)
         self.save_results = queue.Queue(maxsize=1)
         self.save_thread = None
+        self.camera_controls = None
+        self.control_id = 0
+        self.control_pending = False
         self.mapping = None
         self.image_ref = None
         self.metric = tk.StringVar(value=args.metric)
@@ -241,6 +283,22 @@ class Viewer:
         combo.bind("<<ComboboxSelected>>",lambda event:self.reset_focus())
         ttk.Button(controls,text="Reset graph",command=self.reset_focus).pack(side="right")
         ttk.Label(outer,textvariable=self.information).pack(anchor="w")
+        exposure_controls = ttk.Frame(outer)
+        exposure_controls.pack(anchor="w", pady=4)
+        ttk.Label(exposure_controls, text="Exposure").pack(side="left")
+        self.exposure_mode = tk.StringVar(value="Manual")
+        ttk.Combobox(exposure_controls, textvariable=self.exposure_mode, values=("Manual", "Auto"),
+                     state="readonly", width=8).pack(side="left", padx=4)
+        self.exposure_ms = tk.StringVar(value="40")
+        ttk.Entry(exposure_controls, textvariable=self.exposure_ms, width=7).pack(side="left")
+        ttk.Label(exposure_controls, text="ms").pack(side="left", padx=4)
+        self.exposure_button = ttk.Button(exposure_controls, text="Apply exposure",
+                                          command=self.apply_exposure, state="disabled")
+        self.exposure_button.pack(side="left", padx=4)
+        self.white_button = ttk.Button(exposure_controls, text="White balance once",
+                                       command=lambda: self.request_camera_control("white_balance"),
+                                       state="disabled")
+        self.white_button.pack(side="left", padx=4)
         self.stage_text = tk.StringVar()
         if getattr(args,"xyz",False) or getattr(args,"allow_jog",False):
             ttk.Label(outer,textvariable=self.stage_text).pack(anchor="w")
@@ -277,6 +335,27 @@ class Viewer:
         self.reconnect()
         self.stage = open_stage(self.context,args,self.evidence)
         root.after(40,self.tick)
+
+    def apply_exposure(self):
+        try:
+            value = None if self.exposure_mode.get() == "Auto" else round(float(self.exposure_ms.get())*1000)
+            if value is not None and not 100 <= value <= 1_000_000:
+                raise ValueError
+        except (ValueError, OverflowError):
+            self.message.set("Enter a manual exposure from 0.1 to 1000 ms.")
+            return
+        self.request_camera_control("exposure", value)
+
+    def request_camera_control(self, action, value=None):
+        if self.control_pending or not self.camera_live():
+            return
+        self.control_id += 1
+        try:
+            self.camera_controls.put_nowait((self.control_id, action, value))
+        except queue.Full:
+            return
+        self.control_pending = True
+        self.message.set("Applying camera setting?")
 
     def begin_z_drag(self, event):
         self.z_dragging = str(self.z_slider.cget("state")) == "normal"
@@ -318,7 +397,12 @@ class Viewer:
         self.status.set("Opening camera...")
         self.open_started = time.monotonic()
         options = camera_options(self.args)
-        self.process = self.context.Process(target=acquire,args=(self.slot,self.stop,options,self.session_dir))
+        if self.camera_controls is not None:
+            self.camera_controls.close()
+        self.camera_controls = self.context.Queue(maxsize=1)
+        self.control_pending = False
+        self.process = self.context.Process(
+            target=acquire,args=(self.slot,self.stop,options,self.session_dir,self.camera_controls))
         self.process.start()
         self.evidence.log("Live camera process started",session=self.session,pid=self.process.pid)
 
@@ -425,14 +509,20 @@ class Viewer:
         self.save_thread.start()
 
     def tick(self):
+        tick_started = time.perf_counter()
         now = time.monotonic()
         if not self.paused and not self.closing and not self.restarting:
             update = self.slot.read(self.last_sequence)
             if update is not None:
                 self.last_sequence,self.frame,self.statistics = update
-                self.display_times.append(now)
+                reply = self.statistics.get("control_result")
+                if self.control_pending and reply and reply["id"] == self.control_id:
+                    self.control_pending = False
+                    self.message.set(reply["message"])
+                    self.history.clear()
                 self.measure()
                 self.render()
+                self.display_times.append(time.monotonic())
                 self.save_button.config(state="normal" if self.save_thread is None or not self.save_thread.is_alive() else "disabled")
         try:
             saved = self.save_results.get_nowait()
@@ -447,10 +537,10 @@ class Viewer:
         if self.frame is not None:
             m,s = self.frame.metadata,self.statistics
             age = max(0,now-s["published_monotonic_s"])
-            displayed = (len(self.display_times)-1)/(self.display_times[-1]-self.display_times[0]) if len(self.display_times)>1 else 0
+            displayed = recent_fps(self.display_times, time.monotonic())
             state = "PAUSED" if self.paused else "STALE" if age>2 else "LIVE"
             self.status.set(f"{state}  |  frame {m['frame_number']}  |  displayed frame age {age:.2f} s"+stability_text(s))
-            self.information.set(f"{m['width']} x {m['height']}  {m['color_format']}  |  exposure {m['exposure_us']/1000:.2f} ms (mode {m['exposure_mode']})  |  gain code {m['gain']}  |  camera delivery {s['fps']:.1f} fps / display {displayed:.1f} fps  |  skipped {s['skipped']}  |  recovered errors {s['recovered_errors']}")
+            self.information.set(f"{m['width']} x {m['height']}  {m['color_format']}  |  exposure {exposure_label(m)}  |  gain code {m['gain']}  |  camera delivery {s['fps']:.1f} fps / display {displayed:.1f} fps  |  skipped {s['skipped']}  |  recovered errors {s['recovered_errors']}")
         last_publish = self.slot.heartbeat.value or self.open_started
         if alive and now-last_publish>self.args.timeout+3:
             self.status.set("Camera stopped responding. Reconnect or close the viewer to stop this session.")
@@ -463,6 +553,9 @@ class Viewer:
             self.message.set("Camera stopped: "+str(result.get("error",{}).get("message",result["status"]))+". See camera log; Reconnect retries.")
         if not alive:
             self.status.set("CAMERA STOPPED — displayed frame is stale")
+        control_state = "normal" if self.camera_live() and not self.control_pending else "disabled"
+        self.exposure_button.config(state=control_state)
+        self.white_button.config(state=control_state)
         if self.stage and not self.closing:
             live = self.camera_live()
             self.stage_text.set(self.stage.tick(live))
@@ -499,7 +592,9 @@ class Viewer:
                 self.root.destroy()
                 return
             self.status.set("Closing camera..." if not saving else "Finishing the requested snapshot write...")
-        self.root.after(40,self.tick)
+        # Poll the latest frame on a 25 ms budget, including redraw time.
+        spent_ms = round((time.perf_counter()-tick_started)*1000)
+        self.root.after(max(1,25-spent_ms),self.tick)
 
     def close(self):
         if not self.closing:
