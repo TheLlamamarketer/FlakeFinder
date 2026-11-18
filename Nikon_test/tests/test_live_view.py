@@ -175,6 +175,16 @@ class LiveViewTests(unittest.TestCase):
             np.testing.assert_array_equal(tifffile.imread(images[0]),fixture_frame(32100).pixels)
             self.assertFalse(json.loads((args.output/"viewer.json").read_text())["automatic_image_saving"])
 
+    def test_z_setup_suggests_bounds_around_live_height(self):
+        viewer = SimpleNamespace(
+            args=SimpleNamespace(z_bounds=None, z_command_units_per_um=None),
+            stage=SimpleNamespace(snapshot=lambda: {"z_um":668.1}),
+            root=None,
+        )
+        with patch("tkinter.simpledialog.askstring", return_value=None) as dialog:
+            live.Viewer.configure_z(viewer)
+        self.assertEqual(dialog.call_args.kwargs["initialvalue"], "666.1 670.1 20")
+
     def test_hidden_tk_viewer_pause_roi_and_snapshot(self):
         import tkinter as tk
         try:
@@ -193,8 +203,9 @@ class LiveViewTests(unittest.TestCase):
         viewer = None
         try:
             with tempfile.TemporaryDirectory() as folder,redirect_stdout(io.StringIO()):
-                args = SimpleNamespace(metric="tenengrad",roi_size=256,timeout=1)
-                with patch.object(live.Viewer,"reconnect",reconnect):
+                from Nikon_test.calibration.cli import parser
+                args = parser().parse_args(["view", "--timeout", "1"])
+                with patch.object(live.Viewer,"reconnect",reconnect), patch.object(live,"open_stage",return_value=None):
                     viewer = live.Viewer(root,args,Path(folder))
                 root.update_idletasks()
                 stats = {"fps":15,"acquired":1,"skipped":0,"recovered_errors":0,

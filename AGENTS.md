@@ -66,7 +66,7 @@ The buffer size is consistent with 2880 × 2048 RGB24 image data plus Nikon's fr
 
 The `ctypes` binding for `CAM_Command` and the way the command string is passed must be checked carefully against the header. A working test used an explicit `ctypes.c_wchar_p(...)` command argument.
 
-Subsequent hardware runs confirmed direct DS-Fi3 image transfer with `CAM_GetImage()` and lossless saving. The [testing review](TESTING_REVIEW.md) records later acquisition evidence and the outstanding native crash. The existing `NikonFocus` route also performed a reported ±1 µm relative movement and return. The integrated Z-stack still needs its first hardware validation.
+Subsequent hardware runs confirmed direct DS-Fi3 image transfer with `CAM_GetImage()` and lossless saving. The [crash investigation](Nikon_test/reports/2026-11-18_CAMERA_CRASH.md) identified the periodic traceback sampler as the immediate fault path and records two completed ten-minute soaks. On BOLOTIN18, a one-unit Nikon Z command changed the readback by 0.05 um and returned successfully. Bounded 50x single-site stacks completed on the microscope. Explicit-endpoint mode has been verified offline.
 
 ## Important SDK considerations
 
@@ -115,7 +115,7 @@ Keep the script simple enough to debug on the laboratory PC.
 
 Identify artificial fixtures clearly and keep them separate from hardware results.
 
-The next experiment is a bounded, single-site cross Z-stack after the prerequisites and motion approval described above. See [the focus-stack walkthrough](Nikon_test/FOCUS_STACK_WALKTHROUGH.md).
+Use bounded single-site cross stacks to evaluate focus peaks after the prerequisites and motion approval described above. See [the focus-stack walkthrough](Nikon_test/FOCUS_STACK_WALKTHROUGH.md).
 
 ## Longer-term architecture — not the current task
 

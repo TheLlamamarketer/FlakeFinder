@@ -11,32 +11,37 @@ from .motion import TangoXY, wait_at
 from .z_diagnostics import read_property
 
 
-def options(args):
+def options(args, *, default_z=False):
     jog = getattr(args, 'allow_jog', False)
-    if not jog and not getattr(args, 'xyz', False):
+    objective_switch = getattr(args, 'allow_objective_switch', False)
+    if objective_switch and getattr(args, 'backend', 'auto') == 'opencv':
+        raise ValueError('Objective selection requires the Tk viewer')
+    xyz = getattr(args, 'xyz', False)
+    xy_bounds = args.xy_bounds if jog else None
+    z_bounds = getattr(args, 'z_bounds', None)
+    if not (default_z or jog or objective_switch or xyz or z_bounds):
         return None
-    xy_bounds = args.xy_bounds
-    z_bounds = args.z_bounds
     if jog and not (xy_bounds or z_bounds):
         raise ValueError('--allow-jog requires approved --xy-bounds or --z-bounds')
     if jog and xy_bounds and (not all(map(math.isfinite, xy_bounds)) or
                               not (xy_bounds[0] < xy_bounds[1] and xy_bounds[2] < xy_bounds[3])):
         raise ValueError('XY bounds must be finite XMIN XMAX YMIN YMAX in verified mm')
-    if jog and z_bounds and (not all(map(math.isfinite, z_bounds)) or
+    if z_bounds and (not all(map(math.isfinite, z_bounds)) or
                              not z_bounds[0] < z_bounds[1]):
         raise ValueError('Z bounds must be finite ZMIN ZMAX in um')
     if jog and xy_bounds and not 0.001 < args.xy_step_mm <= 0.05:
         raise ValueError('XY jog step must be >0.001 and <=0.05 mm')
-    if jog and z_bounds:
+    if z_bounds:
         scale = args.z_command_units_per_um
         if scale is None or not math.isfinite(scale) or scale <= 0:
             raise ValueError('Z jog requires a verified --z-command-units-per-um')
         if not .05 <= args.z_step_um <= 1 or abs(round(args.z_step_um*scale)/scale-args.z_step_um) > .02:
             raise ValueError('Z jog must be 0.05..1 um and representable at the verified command scale')
     return {'xy_port': args.xy_port, 'xy_baud': args.xy_baud,
-            'xy_bounds': xy_bounds if jog else None, 'z_bounds': z_bounds if jog else None,
+            'xy_bounds': xy_bounds, 'z_bounds': z_bounds,
             'xy_step': args.xy_step_mm, 'z_step': args.z_step_um,
-            'scale': args.z_command_units_per_um}
+            'scale': args.z_command_units_per_um, 'objective_switch': objective_switch,
+            'read_xy': xyz or jog or objective_switch, 'default_z': default_z}
 
 
 def jog_xy(xy, axis, delta, bounds):
@@ -59,10 +64,43 @@ def jog_xy(xy, axis, delta, bounds):
     return start, target, actual
 
 
+def switch_objective(nose, z, slots, source, target, confirmed_z):
+    if target not in slots or source not in slots or target == source:
+        raise ValueError('Select a different configured objective')
+    if read_property(nose, 'Position') != source or abs(z.position()-confirmed_z) > .02:
+        raise RuntimeError('Objective or Z changed since confirmation')
+    if (read_property(nose, 'IsMounted') != 1 or read_property(nose, 'IsInterlockEnabled') != 1
+            or read_property(nose, 'IsNosepieceControlError') != 0
+            or read_property(nose._Device, 'Connected') != 1
+            or read_property(z.owner, 'IsLocked') != 0
+            or not read_property(nose, 'LowerLimit') <= target <= read_property(nose, 'UpperLimit')):
+        raise RuntimeError('Nosepiece connection, interlock, or slot limits failed the switch check')
+    nose.Position = target
+    deadline = time.monotonic()+10.
+    stable_since = None
+    reference_z = None
+    while time.monotonic() < deadline:
+        actual_slot = read_property(nose, 'Position')
+        actual_z = z.position()
+        if read_property(nose, 'IsNosepieceControlError') != 0 or read_property(nose, 'IsInterlockEnabled') != 1:
+            raise RuntimeError('Nikon reported an objective-switch fault')
+        now = time.monotonic()
+        if actual_slot != target:
+            stable_since = reference_z = None
+        elif reference_z is None or abs(actual_z-reference_z) > .02:
+            stable_since, reference_z = now, actual_z
+        elif now-stable_since >= .5:
+            return {'start':source,'target':target,'actual':actual_slot,
+                    'initial_z_um':confirmed_z,'final_z_um':actual_z}
+        time.sleep(.05)
+    raise TimeoutError('Objective slot and Z did not settle. Check the instrument before moving again.')
+
+
 def worker(connection, config):
     errors = {}
     with connection, ExitStack() as stack:
-        xy = z = None
+        xy = z = nose = None
+        slots = {}
         try:
             if config['xy_bounds']:
                 from serial.tools.list_ports import comports
@@ -70,15 +108,26 @@ def worker(connection, config):
                            'tango' in ((p.description or '')+(p.hwid or '')).casefold()
                            for p in comports()):
                     raise RuntimeError('Selected port does not identify as Tango USB')
-            xy = stack.enter_context(TangoXY(MotionSettings(xy_port=config['xy_port'], xy_baud=config['xy_baud'])))
+            if config.get('read_xy', True):
+                xy = stack.enter_context(TangoXY(MotionSettings(xy_port=config['xy_port'], xy_baud=config['xy_baud'])))
         except Exception as exc:
             errors['xy'] = str(exc)
         try:
             lo, hi = config['z_bounds'] or (None, None)
-            z = stack.enter_context(real_z(SimpleNamespace(z_min=lo, z_max=hi, tolerance=.02,
-                                                            settle=.25, timeout=4., command_units_per_um=config['scale'])))
+            args = SimpleNamespace(z_min=lo, z_max=hi, tolerance=.02,
+                                   settle=.25, timeout=4., command_units_per_um=config['scale'])
+            connect = config.get('objective_switch') or config.get('default_z') or config['z_bounds'] is not None
+            z = stack.enter_context(real_z(args, connect=True) if connect else real_z(args))
         except Exception as exc:
             errors['z'] = str(exc)
+        if z is not None and config.get('objective_switch'):
+            try:
+                nose = z.owner.Nosepiece
+                slots = {read_property(lens,'Position'): read_property(lens,'Magnification')
+                         for lens in nose.Objectives}
+            except Exception as exc:
+                errors['objective'] = str(exc)
+                nose = None
         motion_fault = False
         while True:
             try:
@@ -87,15 +136,20 @@ def worker(connection, config):
                 break
             if action is None:
                 break
-            result = {'xy': None, 'z': None, 'errors': dict(errors), 'move': None}
+            result = {'xy': None, 'z': None, 'objective_slot': None, 'objective_slots': slots,
+                      'errors': dict(errors), 'move': None}
             if action != 'read':
                 axis, value = action
                 try:
-                    if motion_fault or axis not in ('x','y','z','z_target'):
+                    if motion_fault or axis not in ('x','y','z','z_target','objective'):
                         raise RuntimeError('Jog disabled after a fault or invalid request')
-                    if axis != 'z_target' and value not in (-1, 1):
+                    if axis not in ('z_target','objective') and value not in (-1, 1):
                         raise RuntimeError('Jog disabled after a fault or invalid request')
-                    if axis in ('z', 'z_target'):
+                    if axis == 'objective':
+                        if nose is None:
+                            raise RuntimeError('Objective selection unavailable')
+                        result['move'] = {'axis':axis, **switch_objective(nose,z,slots,*value)}
+                    elif axis in ('z', 'z_target'):
                         if z is None or not config['z_bounds']:
                             raise RuntimeError('Z jog unavailable')
                         if read_property(z.drive,'IsMounted') != 1:
@@ -121,7 +175,8 @@ def worker(connection, config):
                         if xy is None or not config['xy_bounds']:
                             raise RuntimeError('XY jog unavailable')
                         start, target, actual = jog_xy(xy, 'xy'.index(axis), value*config['xy_step'], config['xy_bounds'])
-                    result['move'] = {'axis': axis, 'start': start, 'target': target, 'actual': actual}
+                    if axis != 'objective':
+                        result['move'] = {'axis': axis, 'start': start, 'target': target, 'actual': actual}
                 except Exception as exc:
                     motion_fault = True
                     result['move'] = {'axis': axis, 'error': str(exc)}
@@ -133,12 +188,19 @@ def worker(connection, config):
                         result['errors'][name] = str(exc)
                         if config[f'{name}_bounds']:
                             motion_fault = True
+            if nose is not None:
+                try:
+                    result['objective_slot'] = read_property(nose,'Position')
+                except Exception as exc:
+                    result['errors']['objective'] = str(exc)
+                    motion_fault = True
             result['sampled_monotonic_s'] = time.monotonic()
             result['motion_fault'] = motion_fault
             try:
                 connection.send(result)
             except (BrokenPipeError, EOFError, OSError):
                 break
+        nose = None  # Release the COM proxy before real_z uninitializes COM.
 
 
 class StageMonitor:
@@ -164,6 +226,9 @@ class StageMonitor:
     def jog_to_z(self, target, camera_live):
         self.queue_move('z_target', target, camera_live)
 
+    def select_objective(self, source, target, confirmed_z, camera_live):
+        self.queue_move('objective', (source, target, confirmed_z), camera_live)
+
     def queue_move(self, axis, value, camera_live):
         if not camera_live or self.queued_jog or isinstance(self.pending, tuple):
             return
@@ -180,6 +245,11 @@ class StageMonitor:
         return None
 
     def ready(self, axis):
+        if axis == 'objective':
+            return bool(self.config.get('objective_switch') and self.latest and self.latest['z'] is not None
+                        and self.latest.get('objective_slot') in self.latest.get('objective_slots', {})
+                        and not self.latest['motion_fault'] and self.process.is_alive()
+                        and time.monotonic()-self.latest['sampled_monotonic_s'] < 2.)
         name = 'z' if axis in ('z', 'z_target') else 'xy'
         return bool(self.latest and self.config[f'{name}_bounds'] and self.latest[name] is not None
                     and not self.latest['motion_fault'] and self.process.is_alive()
@@ -214,9 +284,12 @@ class StageMonitor:
         xy, z = self.latest['xy'], self.latest['z']
         xy_text = f'X {xy[0]:.4f}  Y {xy[1]:.4f} (Tango native)' if xy is not None else 'XY unavailable'
         z_text = f'Z {z:.4f} um' if z is not None else 'Z unavailable'
+        if self.config.get('default_z') and not self.config['z_bounds'] and z is not None:
+            z_text += ' (set Z bounds to adjust)'
         state = ('Jog locked after fault' if self.latest['motion_fault'] else
                  'Jog in progress' if isinstance(self.pending, tuple) else
                  'Jog armed' if self.ready('x') or self.ready('z') else
+                 'Objective control enabled' if self.ready('objective') else
                  'Jog unavailable' if self.config['xy_bounds'] or self.config['z_bounds'] else 'Read only')
         steps = []
         if self.config['xy_bounds']:
@@ -230,7 +303,10 @@ class StageMonitor:
     def send(self, action, now):
         if isinstance(action,tuple):
             axis, value = action
-            details = {'target_um': value} if axis == 'z_target' else {'direction': value}
+            if axis == 'objective':
+                details = dict(zip(('source_slot','target_slot','confirmed_z_um'),value))
+            else:
+                details = {'target_um': value} if axis == 'z_target' else {'direction': value}
             self.evidence.log('Stage jog requested', axis=axis, prior_readback=self.latest, **details)
         try:
             self.connection.send(action)
@@ -242,7 +318,10 @@ class StageMonitor:
         if self.latest and self.process.is_alive() and self.pending in (None, 'read'):
             age = time.monotonic()-self.latest['sampled_monotonic_s']
             if age < 2.:
-                return {'xy_native': self.latest['xy'], 'z_um': self.latest['z'], 'age_s': age,
+                slot = self.latest.get('objective_slot')
+                slots = self.latest.get('objective_slots', {})
+                objective = {'objective_slot':slot,'objective_magnification':slots[slot]} if slot in slots else {}
+                return {'xy_native': self.latest['xy'], 'z_um': self.latest['z'], 'age_s': age, **objective,
                         'sampled_monotonic_s': self.latest['sampled_monotonic_s'],
                         'association': 'separate readback at snapshot request'}
         return None

@@ -6,11 +6,12 @@ Nikon Z binding/connection comparisons, independent XY readback, camera error
 recovery, local/network storage comparison and small manual focus stacks.
 Image retention is bounded; the large original benchmarks need not be repeated.
 
-For a direct live image, close NIS and run `python -m Nikon_test.calibration view`.
+For a direct live image, close NIS and run `python -m Nikon_test.calibration view --output-root 'C:\src\flakefinder'`.
 It shows exposure/gain, frame rates, frame age, a clickable focus region and a
-sharpness graph. Space pauses the preview; S saves one full-resolution original
+sharpness graph. Tk also provides exposure, white balance and an opt-in Z slider.
+See [viewer setup](VIEWER_LAB.md). Space pauses the preview, and S saves one full-resolution original
 TIFF. Nothing is saved as an image automatically. Close the viewer before other
-camera tests. The output defaults to a new local folder.
+camera tests. Pass `--output-root 'C:\src\flakefinder'` to use the lab data folder.
 
 The modular cross-grid focus application is documented in
 [CALIBRATION.md](CALIBRATION.md). Start with
@@ -18,8 +19,9 @@ The modular cross-grid focus application is documented in
 command. It includes TIFF acquisition, saved-stack analysis, cross detection,
 coarse/fine focus, per-objective profiles, plane/uncertainty reports and an
 offline test suite under `Nikon_test/tests`. RGB24 image retrieval and pixel-exact
-TIFF saving succeeded on 16 November 2026. Z access and automated calibration
-still require microscope validation. See [the results review](reports/2026-11-16/RESULTS.md).
+TIFF saving succeeded on 16 November 2026. On 18 November, bounded 50x stacks
+completed on the microscope. Use the [focus-stack walkthrough](FOCUS_STACK_WALKTHROUGH.md)
+for explicit start, end and step values. The grid calibration is a separate workflow.
 
 The original standalone diagnostic below remains available.
 

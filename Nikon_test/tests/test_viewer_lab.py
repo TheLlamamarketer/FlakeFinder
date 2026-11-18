@@ -5,14 +5,14 @@ import tempfile
 import time
 from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import numpy as np
 
 from Nikon_test.calibration.camera import Frame
 from Nikon_test.calibration.camera_stability import StartupStability
 from Nikon_test.calibration.cli import parser
-from Nikon_test.calibration.viewer_stage import StageMonitor, jog_xy, options
+from Nikon_test.calibration.viewer_stage import StageMonitor, jog_xy, options, switch_objective
 
 
 class ViewerLabTests(unittest.TestCase):
@@ -41,6 +41,42 @@ class ViewerLabTests(unittest.TestCase):
         for args in (['--allow-jog'], ['--allow-jog', '--z-bounds', '77', '80']):
             with self.assertRaises(ValueError):
                 options(command.parse_args(['view', *args]))
+
+    def test_default_tk_z_controls_wait_for_bounds_and_launch_bounds_enable_z(self):
+        command = parser()
+        initial = options(command.parse_args(['view']), default_z=True)
+        self.assertTrue(initial['default_z'])
+        self.assertIsNone(initial['z_bounds'])
+        self.assertFalse(initial['read_xy'])
+        configured = options(command.parse_args([
+            'view', '--z-bounds', '60', '120', '--z-command-units-per-um', '20',
+        ]))
+        self.assertEqual(configured['z_bounds'], [60, 120])
+        self.assertIsNone(configured['xy_bounds'])
+
+    def test_objective_selection_opts_in_and_requires_tk(self):
+        command = parser()
+        self.assertTrue(options(command.parse_args(['view', '--allow-objective-switch']))['objective_switch'])
+        with self.assertRaises(ValueError):
+            options(command.parse_args(['view', '--backend', 'opencv', '--allow-objective-switch']))
+
+    def test_objective_switch_checks_interlock_and_reads_final_z(self):
+        heights = Mock(side_effect=[677.1, 667.1, 667.1])
+        z = SimpleNamespace(position=heights, owner=SimpleNamespace(IsLocked=0))
+        nose = SimpleNamespace(Position=1, IsMounted=1, IsInterlockEnabled=0,
+                               IsNosepieceControlError=0, LowerLimit=1, UpperLimit=5,
+                               _Device=SimpleNamespace(Connected=1))
+        with self.assertRaisesRegex(RuntimeError, 'interlock'):
+            switch_objective(nose, SimpleNamespace(position=lambda:677.1, owner=z.owner),
+                             {1:5,2:10}, 1,2,677.1)
+        self.assertEqual(nose.Position,1)
+        nose.IsInterlockEnabled = 1
+        with patch('Nikon_test.calibration.viewer_stage.time.monotonic', side_effect=[0,0,.1,.6,.7]), patch(
+            'Nikon_test.calibration.viewer_stage.time.sleep'
+        ):
+            result = switch_objective(nose,z,{1:5,2:10},1,2,677.1)
+        self.assertEqual(nose.Position,2)
+        self.assertEqual((result['initial_z_um'],result['final_z_um']), (677.1,667.1))
 
     def test_z_controls_reject_a_start_outside_the_viewer_bounds(self):
         context = Mock()

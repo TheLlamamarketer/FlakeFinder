@@ -1,7 +1,7 @@
 # Cross-grid focus calibration prototype
 
 For an offline microscope visit, start with [LAB_WALKTHROUGH.md](LAB_WALKTHROUGH.md).
-Use `python Nikon_test/run_followup.py` for the next visit: detailed Nikon Z
+Use `python Nikon_test/run_followup.py` for targeted diagnostics: detailed Nikon Z
 connection comparisons, independent XY, camera error/recovery tests and local
 storage comparisons with bounded image retention. `manual-stack` obtains small
 real focus datasets even if COM remains unavailable. The old `lab-tests` suite
@@ -18,8 +18,10 @@ do not replace them with the incomplete `KsCamExample/SDK/Cam.py` definitions.
 **Hardware status:** device enumeration, opening and frame-buffer querying were
 previously verified on the physical DS-Fi3. On 16 November, RGB24 image retrieval,
 pixel-exact TIFF saving and about 16.4 delivered frames/s were demonstrated. An
-intermittent SDK -10 and failed Z connection still need investigation; automated
-calibration and motion adapters still need lab validation. Offline
+intermittent SDK -10 remains open. The direct single-site stack completed on the
+microscope. Use the [focus-stack walkthrough](FOCUS_STACK_WALKTHROUGH.md) for that
+workflow, including explicit endpoints. The grid calibration and its motion
+adapters still need lab validation. Offline
 tests use explicitly artificial fixtures and test doubles. No production command
 substitutes a test image or Nikon simulator for a physical camera.
 

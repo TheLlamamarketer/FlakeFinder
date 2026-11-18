@@ -1,4 +1,4 @@
-"""One real cross, two small Z sweeps. See FOCUS_STACK_WALKTHROUGH.md."""
+"""One site, forward and reverse Z sweeps. See FOCUS_STACK_WALKTHROUGH.md."""
 import argparse
 from pathlib import Path
 import sys
@@ -8,16 +8,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--objective', type=int, choices=(5, 10, 20, 50, 100), required=True)
-    p.add_argument('--half-range', type=float, required=True, help='Sweep +/- this many um from current Z')
+    p.add_argument('--objective', type=float, metavar='EXPECTED',
+                   help='Optional magnification check; the active objective is read from Nikon')
+    sweep = p.add_mutually_exclusive_group(required=True)
+    sweep.add_argument('--start-z', type=float, help='First sampled Z height in um')
+    sweep.add_argument('--half-range', type=float, help='Sweep +/- this many um from current Z')
+    p.add_argument('--end-z', type=float, help='Last sampled Z height in um (requires --start-z)')
     p.add_argument('--step', type=float, required=True, help='Z spacing in um')
-    p.add_argument('--z-min', type=float, required=True, help='Operator-approved safe lower height in um')
-    p.add_argument('--z-max', type=float, required=True, help='Operator-approved safe upper height in um')
+    p.add_argument('--z-min', type=float, help='Approved lower limit in um (defaults to the lower endpoint)')
+    p.add_argument('--z-max', type=float, help='Approved upper limit in um (defaults to the upper endpoint)')
     p.add_argument('--command-units-per-um', type=float, required=True,
                    help='Verified command scale; old NikonFocus uses 20. Readback stays in um.')
     p.add_argument('--allow-motion', action='store_true')
     p.add_argument('--repeats', type=int, default=3)
-    p.add_argument('--settle', type=float, default=0.4, help='Stable readback duration in seconds')
+    p.add_argument('--settle', type=float, default=0.1, help='Stable readback duration in seconds (default: 0.1)')
     p.add_argument('--tolerance', type=float, default=0.02, help='Readback tolerance in um')
     p.add_argument('--timeout', type=float, default=10)
     p.add_argument('--sigma', type=float, default=1.0, help='Gaussian derivative sigma in pixels')

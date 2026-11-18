@@ -14,7 +14,8 @@ import numpy as np
 from Nikon_test.calibration.camera import Frame
 from Nikon_test.calibration.cli import main
 from Nikon_test.calibration.cross_height import compare
-from Nikon_test.calibration.focus_experiment import RelativeZ, collect, log_energy, report, save_png, validate
+from Nikon_test.calibration.focus_experiment import RelativeZ, collect, log_energy, read_active_objective, report, save_png, validate
+from Nikon_test.run_focus_stack import parser as stack_parser
 
 
 def options(**changes):
@@ -56,6 +57,22 @@ class Camera:
 
 
 class FocusExperimentTests(unittest.TestCase):
+    def test_objective_argument_is_optional_and_nikon_slot_sets_magnification(self):
+        cli = stack_parser().parse_args([
+            '--start-z','63','--end-z','67','--step','1','--command-units-per-um','20','--allow-motion'
+        ])
+        self.assertIsNone(cli.objective)
+        self.assertEqual(cli.settle, .1)
+        validate(cli)
+        nose = SimpleNamespace(IsMounted=1, Position=2,
+                               Objectives=[SimpleNamespace(Position=1,Magnification=5),
+                                           SimpleNamespace(Position=2,Magnification=10)])
+        owner = SimpleNamespace(Nosepiece=nose)
+        self.assertEqual(read_active_objective(owner), (2,10.))
+        nose.Position = 3
+        with self.assertRaisesRegex(RuntimeError, 'active magnification'):
+            read_active_objective(owner)
+
     def test_asymmetric_units_match_reported_relative_motion(self):
         drive = Drive()
         z = RelativeZ(drive,options())
@@ -75,6 +92,32 @@ class FocusExperimentTests(unittest.TestCase):
         for change in [dict(allow_motion=False),dict(step=.3),dict(tolerance=.25),dict(sigma=float('nan'))]:
             with self.subTest(change=change),self.assertRaises(ValueError):
                 validate(options(**change))
+
+    def test_explicit_sweep_validates_wide_span(self):
+        args = options(half_range=None, start_z=0., end_z=200., step=10., z_min=None, z_max=None)
+        validate(args)
+        self.assertEqual((args.z_min, args.z_max), (0., 200.))
+        for changes in ({'end_z': None}, {'step': 9.}, {'z_max': 150.}, {'half_range': 10.}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                validate(SimpleNamespace(**(vars(args) | changes)))
+
+    def test_explicit_sweep_honors_order_and_returns_to_live_height(self):
+        args = options(half_range=None, start_z=80., end_z=76., step=2., z_min=None, z_max=None,
+                       repeats=1)
+        validate(args)
+        drive = Drive()
+        with tempfile.TemporaryDirectory() as temp:
+            result = collect(Camera(drive), RelativeZ(drive,args), args, Path(temp))
+        self.assertEqual([frame['target_um'] for frame in result['frames']], [80.,78.,76.,76.,78.,80.])
+        self.assertAlmostEqual(drive.Position, 78.15)
+
+    def test_explicit_sweep_rejects_live_start_outside_bounds(self):
+        args = options(half_range=None, start_z=80., end_z=84., step=2., z_min=None, z_max=None)
+        validate(args)
+        drive = Drive()
+        with tempfile.TemporaryDirectory() as temp, self.assertRaises(ValueError):
+            collect(Camera(drive), RelativeZ(drive,args), args, Path(temp))
+        self.assertEqual(drive.calls, [])
 
     def test_full_stack_retains_samples_and_returns_then_reports(self):
         args = options(full_frames=True)

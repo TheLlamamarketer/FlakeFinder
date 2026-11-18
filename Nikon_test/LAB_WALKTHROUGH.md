@@ -9,7 +9,7 @@ Use the diagnostic checklist below for targeted troubleshooting if needed.
 This replaces the first-visit checklist. On 16 November, RGB24 capture, lossless
 saving and about 16.4 delivered images/s were established. The unresolved questions
 are Z access, intermittent SDK error -10, local storage speed, real focus curves,
-and exposure freshness. Do not run the old `lab-tests` or `run_camera_lab.ps1` tomorrow.
+and exposure freshness. See the [camera crash investigation](reports/2026-11-18_CAMERA_CRASH.md) for the ten-minute test results.
 
 New tests print progress and save detailed JSON/JSONL evidence. A failed test does
 not stop independent tests. Native-call timeouts run in isolated processes. The
@@ -107,7 +107,8 @@ and bit depth, including while paused. Preview resizing, ROI drawings and 16-bit
 display conversion do not affect saved pixels. No images are saved automatically;
 small session/error logs are retained. Reconnect closes the old camera process
 before opening another; closing the window attempts SDK cleanup and bounds a
-stuck camera process. The viewer issues no stage/Z or camera-setting changes.
+stuck camera process. The Tk viewer can apply exposure and one-push white
+balance. See [viewer setup](VIEWER_LAB.md) to enable bounded jogs and the Z slider.
 
 Close the viewer before the camera suite, manual-stack or NIS: each owns its own
 camera connection. A frozen/stale image is explicitly labelled. If Tk cannot open,
@@ -125,7 +126,7 @@ python Nikon_test/run_followup.py --compare-path . --output "$visit/followup"
 ```
 
 Normally allow 6–10 minutes; timeouts can extend this. The ordinary evidence and
-first storage test use the local results folder. From the checkout root, `--compare-path .`
+first storage test use local disk. The storage benchmark writes a scratch TIFF in Windows Temp. From the checkout root, `--compare-path .`
 adds a storage comparison against the network share.
 
 | Phase | Question answered | Images retained |
@@ -166,14 +167,15 @@ python Nikon_test/run_followup.py --only z --connect --output "$visit/z_connect"
 
 This tests the generated interface's `Devices.Refresh()` and `Device.Connect()`,
 then reads properties again. It does not move, home, reset origins or alter limits.
-It leaves the Nikon connection in its resulting state.
+It leaves the Nikon connection in its resulting state. If the default controller connects and reads Z, skip explicit selection.
 
 If real devices were enumerated but the default was unavailable, select the
-**enumerated Nikon LV list index** printed by that backend. Only if index 0 is
-the intended nonsimulator controller, for example:
+**enumerated Nikon LV list index** printed by that backend. On 18 November,
+entry 0 was a simulator and entry 1 was physical. Use this example only if
+entry 1 still identifies the intended physical controller:
 
 ```powershell
-python Nikon_test/run_followup.py --only z --device-index 0 --connect --output "$visit/z_selected"
+python Nikon_test/run_followup.py --only z --device-index 1 --connect --output "$visit/z_selected"
 ```
 
 This index is unrelated to the DS-Fi3 camera index. Check `Address`, `IsAvailable`
@@ -183,7 +185,7 @@ Nikon control software's existing connection settings. Check whether that softwa
 can display a changing Z coordinate. Do not install drivers, guess a device
 address or change communication settings to force a pass.
 
-## 5. Check stationary Z readback
+## 5. Optional stationary Z readback
 
 Choose the backend that actually worked; `generated` is the default:
 

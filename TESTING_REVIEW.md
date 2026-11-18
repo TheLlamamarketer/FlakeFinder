@@ -63,7 +63,7 @@ Repeated identical errors did not add 135 independent pieces of information. Aft
 
 ### “Timeout” traces are not automatically hangs
 
-[lab_commission.py](Nikon_test/calibration/lab_commission.py), `worker`, installs `faulthandler.dump_traceback_later(30, repeat=True)` unconditionally. It dumps a traceback every 30 seconds regardless of progress. The successful first Z watch contains two such “Timeout” messages, pointing at the watch's ordinary sleep. Its final result is complete.
+In the reviewed version, [lab_commission.py](Nikon_test/calibration/lab_commission.py), `worker`, installed `faulthandler.dump_traceback_later(30, repeat=True)` unconditionally. That version dumped a traceback every 30 seconds regardless of progress. The successful first Z watch contains two such “Timeout” messages, pointing at the watch's ordinary sleep. Its final result is complete. The [18 November investigation](Nikon_test/reports/2026-11-18_CAMERA_CRASH.md) identified Python traceback routines in the Windows crash records and removed periodic sampling. Fatal logging and the parent timeout are still enabled.
 
 A periodic trace is a debugging sample, not a proof of a stalled operation. Calling the file `hang_trace.txt` and describing last-START/timeout inspection without this distinction makes the evidence misleading. The parent subprocess deadline is a different mechanism and does enforce a duration bound.
 

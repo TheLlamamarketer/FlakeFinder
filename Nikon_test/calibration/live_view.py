@@ -5,6 +5,7 @@ pixels are saved on request. Shared memory holds one RGB48-sized frame.
 """
 
 from collections import deque
+from copy import copy
 from datetime import datetime
 import json
 import multiprocessing as mp
@@ -42,9 +43,9 @@ def camera_options(args):
             "stability_seconds":getattr(args,"stability_seconds",0), "roi_size":args.roi_size}
 
 
-def open_stage(context,args,evidence):
+def open_stage(context,args,evidence, *, default_z=False):
     from .viewer_stage import StageMonitor, options
-    config = options(args)
+    config = options(args, default_z=default_z)
     return StageMonitor(context,config,evidence) if config else None
 
 
@@ -236,6 +237,9 @@ class Viewer:
         self.jog_buttons = []
         self.z_slider = None
         self.z_dragging = False
+        self.objective_slot = None
+        self.objective_choices = {}
+        self.objective_selector = None
         self.process = self.slot = self.stop = self.frame = None
         self.last_sequence = self.session = self.snapshot_number = self.saved_count = 0
         self.had_error = False
@@ -300,27 +304,42 @@ class Viewer:
                                        state="disabled")
         self.white_button.pack(side="left", padx=4)
         self.stage_text = tk.StringVar()
-        if getattr(args,"xyz",False) or getattr(args,"allow_jog",False):
-            ttk.Label(outer,textvariable=self.stage_text).pack(anchor="w")
-        if getattr(args,"allow_jog",False):
-            jog = ttk.Frame(outer)
-            jog.pack(anchor="w",pady=4)
-            for axis in 'xyz':
-                for sign in (-1,1):
-                    button = ttk.Button(jog,text=axis.upper()+('−' if sign<0 else '+'),state="disabled",
-                                        command=lambda a=axis,s=sign:self.stage.jog(a,s,self.camera_live()))
-                    button.pack(side="left",padx=3)
-                    self.jog_buttons.append((axis,button))
-        if getattr(args, "allow_jog", False) and args.z_bounds:
-            lo, hi = args.z_bounds
-            self.z_slider = tk.Scale(
-                outer, from_=lo, to=hi, resolution=1/args.z_command_units_per_um,
-                orient="horizontal", label="Z target (?m)", state="disabled",
-                takefocus=False, highlightthickness=0,
+        ttk.Label(outer,textvariable=self.stage_text).pack(anchor="w")
+        if getattr(args, "allow_objective_switch", False):
+            objectives = ttk.Frame(outer)
+            objectives.pack(anchor="w", pady=4)
+            self.active_objective = tk.StringVar(value="Objective unavailable")
+            ttk.Label(objectives, textvariable=self.active_objective).pack(side="left")
+            self.objective_target = tk.StringVar()
+            self.objective_selector = ttk.Combobox(
+                objectives, textvariable=self.objective_target, state="disabled", width=14,
             )
-            self.z_slider.pack(fill="x")
-            self.z_slider.bind("<ButtonPress-1>", self.begin_z_drag)
-            self.z_slider.bind("<ButtonRelease-1>", self.commit_z_drag)
+            self.objective_selector.pack(side="left", padx=4)
+            self.objective_button = ttk.Button(
+                objectives, text="Switch objective", command=self.confirm_objective, state="disabled",
+            )
+            self.objective_button.pack(side="left")
+        jog = ttk.Frame(outer)
+        jog.pack(anchor="w",pady=4)
+        axes = "xyz" if getattr(args, "allow_jog", False) and args.xy_bounds else "z"
+        for axis in axes:
+            for sign in (-1,1):
+                button = ttk.Button(jog,text=axis.upper()+("-" if sign<0 else "+"),state="disabled",
+                                    command=lambda a=axis,s=sign:self.stage.jog(a,s,self.camera_live()))
+                button.pack(side="left",padx=3)
+                self.jog_buttons.append((axis,button))
+        self.z_setup_button = ttk.Button(jog, text="Set Z bounds", command=self.configure_z)
+        self.z_setup_button.pack(side="left", padx=6)
+        lo, hi = args.z_bounds or (0, 1)
+        step = 1/args.z_command_units_per_um if args.z_bounds else .05
+        self.z_slider = tk.Scale(
+            outer, from_=lo, to=hi, resolution=step,
+            orient="horizontal", label="Z target (um)", state="disabled",
+            takefocus=False, highlightthickness=0,
+        )
+        self.z_slider.pack(fill="x")
+        self.z_slider.bind("<ButtonPress-1>", self.begin_z_drag)
+        self.z_slider.bind("<ButtonRelease-1>", self.commit_z_drag)
         ttk.Label(outer,textvariable=self.focus_text,font=("Segoe UI",11,"bold")).pack(anchor="w",pady=(6,0))
         self.graph = tk.Canvas(outer,height=90,bg="#17232e",highlightthickness=0)
         self.graph.pack(fill="x",pady=5)
@@ -333,8 +352,49 @@ class Viewer:
         root.protocol("WM_DELETE_WINDOW",self.close)
         root.report_callback_exception = self.callback_error
         self.reconnect()
-        self.stage = open_stage(self.context,args,self.evidence)
+        self.stage = open_stage(self.context,args,self.evidence,default_z=True)
         root.after(40,self.tick)
+
+    def confirm_objective(self):
+        from tkinter import messagebox
+
+        if not self.camera_live() or not self.stage.ready("objective"):
+            return
+        latest = self.stage.latest
+        source, height = latest["objective_slot"], latest["z"]
+        target = self.objective_choices.get(self.objective_target.get())
+        if target is None or target == source:
+            return
+        slots = latest["objective_slots"]
+        if messagebox.askyesno(
+            "Confirm objective switch",
+            f"Switch from {slots[source]:g}x to {slots[target]:g}x at Z {height:.2f} um?\n\n"
+            "Nikon may also move Z automatically. Confirm clearance for the full switch "
+            "and any configured jog bounds with the incoming objective.",
+            parent=self.root,
+        ):
+            self.stage.select_objective(source, target, height, self.camera_live())
+
+    def update_objective_controls(self, live):
+        latest = self.stage.latest or {}
+        slot, slots = latest.get("objective_slot"), latest.get("objective_slots", {})
+        if slot in slots:
+            self.active_objective.set(f"Objective {slots[slot]:g}x (slot {slot})")
+            if self.objective_slot is not None and self.objective_slot != slot:
+                self.history.clear()
+            self.objective_slot = slot
+        else:
+            self.active_objective.set("Objective unavailable")
+        choices = {f"{power:g}x (slot {index})": index for index,power in sorted(slots.items()) if index != slot}
+        if choices != self.objective_choices:
+            self.objective_choices = choices
+            self.objective_selector.configure(values=list(choices))
+            self.objective_target.set("")
+        ready = live and self.stage.ready("objective") and not (
+            self.stage.queued_jog or isinstance(self.stage.pending, tuple)
+        )
+        self.objective_selector.config(state="readonly" if ready else "disabled")
+        self.objective_button.config(state="normal" if ready and self.objective_target.get() in choices else "disabled")
 
     def apply_exposure(self):
         try:
@@ -356,6 +416,46 @@ class Viewer:
             return
         self.control_pending = True
         self.message.set("Applying camera setting?")
+
+    def configure_z(self):
+        from tkinter import simpledialog
+        from .viewer_stage import options
+
+        current = self.args.z_bounds
+        readback = self.stage.snapshot()
+        height = readback["z_um"] if readback else None
+        if current is None and height is not None:
+            current = (height-2., height+2.)
+        scale = self.args.z_command_units_per_um or 20.
+        initial = "" if current is None else f"{current[0]:g} {current[1]:g} {scale:g}"
+        value = simpledialog.askstring(
+            "Z jog settings",
+            "Minimum Z, maximum Z (um), and controller units per um. "
+            "Accept or edit the suggested values for the current sample and objective.",
+            initialvalue=initial, parent=self.root,
+        )
+        if value is None or self.closing or not self.z_setup_available():
+            return
+        new_args = copy(self.args)
+        try:
+            lo, hi, scale = map(float, value.split())
+            new_args.z_bounds = [lo, hi]
+            new_args.z_command_units_per_um = scale
+            options(new_args, default_z=True)
+        except ValueError as exc:
+            self.message.set(f"Z bounds not set: {exc}")
+            return
+        self.stage.close()
+        self.stage = open_stage(self.context,new_args,self.evidence,default_z=True)
+        self.args = new_args
+        self.z_dragging = False
+        self.z_slider.config(from_=lo, to=hi, resolution=1/scale, state="disabled")
+        self.message.set("Checking live Z against the new bounds.")
+
+    def z_setup_available(self):
+        stage = self.stage
+        return bool(stage and not stage.queued_jog and not isinstance(stage.pending, tuple)
+                    and not (stage.latest and stage.latest["motion_fault"]))
 
     def begin_z_drag(self, event):
         self.z_dragging = str(self.z_slider.cget("state")) == "normal"
@@ -559,6 +659,9 @@ class Viewer:
         if self.stage and not self.closing:
             live = self.camera_live()
             self.stage_text.set(self.stage.tick(live))
+            self.z_setup_button.config(state="normal" if self.z_setup_available() else "disabled")
+            if self.objective_selector is not None:
+                self.update_objective_controls(live)
             for axis,button in self.jog_buttons:
                 enabled = live and self.stage.ready(axis) and not isinstance(self.stage.pending,tuple)
                 button.config(state="normal" if enabled else "disabled")
@@ -656,7 +759,7 @@ def run(args):
         from PIL import ImageTk
         root = tk.Tk()
     except Exception as exc:
-        if args.backend == "tk":
+        if args.backend == "tk" or getattr(args, "allow_objective_switch", False):
             raise RuntimeError("Tk could not create the viewer window. Check with 'python -m tkinter' "
                                f"or select --backend opencv. Camera was not opened. Original error: {exc}") from exc
         print(f"Tk window unavailable ({exc}); using the OpenCV viewer. Camera has not been opened yet.",flush=True)

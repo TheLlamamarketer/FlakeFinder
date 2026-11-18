@@ -21,16 +21,37 @@ from .z_diagnostics import open_owner, read_property
 def validate(args):
     if not args.allow_motion:
         raise ValueError('This experiment moves Z; explicitly supply --allow-motion at the microscope.')
-    for name in ('half_range', 'step', 'command_units_per_um', 'settle', 'tolerance', 'timeout', 'sigma'):
+    for name in ('step', 'command_units_per_um', 'settle', 'tolerance', 'timeout', 'sigma'):
         if not math.isfinite(getattr(args, name)) or getattr(args, name) <= 0:
             raise ValueError(f'{name} must be positive and finite')
-    if not (math.isfinite(args.z_min) and math.isfinite(args.z_max) and args.z_min < args.z_max):
-        raise ValueError('Supply a finite, operator-approved Z interval')
-    intervals = 2*args.half_range/args.step
-    if not math.isclose(intervals, round(intervals), abs_tol=1e-8) or not 4 <= round(intervals) <= 40:
-        raise ValueError('Choose half-range/step giving 5..41 evenly spaced heights')
-    if args.half_range > 20 or not 1 <= args.repeats <= 5:
-        raise ValueError('This small experiment allows half-range <=20 um and 1..5 repeats')
+    start_z = getattr(args, 'start_z', None)
+    end_z = getattr(args, 'end_z', None)
+    if start_z is None and end_z is None:
+        if args.half_range is None or not math.isfinite(args.half_range) or not 0 < args.half_range <= 20:
+            raise ValueError('Half-range mode requires 0 < --half-range <= 20 um')
+        span = 2*args.half_range
+        minimum_intervals = 4
+    else:
+        if args.half_range is not None or start_z is None or end_z is None:
+            raise ValueError('Supply --start-z and --end-z together, without --half-range')
+        if not math.isfinite(start_z) or not math.isfinite(end_z) or start_z == end_z:
+            raise ValueError('Supply two distinct finite Z endpoints')
+        lower, upper = sorted((start_z, end_z))
+        span = upper-lower
+        minimum_intervals = 1
+        if args.z_min is None and args.z_max is None:
+            args.z_min, args.z_max = lower, upper
+        if args.z_min is not None and args.z_max is not None and not args.z_min <= lower < upper <= args.z_max:
+            raise ValueError('Sweep endpoints must be inside the approved Z bounds')
+    if (args.z_min is None or args.z_max is None or not math.isfinite(args.z_min)
+            or not math.isfinite(args.z_max) or args.z_min >= args.z_max):
+        raise ValueError('Supply both --z-min and --z-max for a finite, approved Z interval')
+    intervals = span/args.step
+    if (not math.isfinite(intervals) or not math.isclose(intervals, round(intervals), rel_tol=0, abs_tol=1e-8)
+            or not minimum_intervals <= round(intervals) <= 40):
+        raise ValueError(f'--step must divide the sweep span evenly and produce {minimum_intervals+1}..41 heights')
+    if not 1 <= args.repeats <= 5:
+        raise ValueError('Use 1..5 repeats per height')
     if args.tolerance*2 >= args.step or args.settle >= args.timeout:
         raise ValueError('Tolerance must be below half a step, and settle shorter than timeout')
     if args.sigma > 10:
@@ -65,7 +86,7 @@ class RelativeZ:
         if not -(2**31) <= raw < 2**31:
             raise ValueError('Relative command exceeds signed 32-bit range')
         predicted = current + raw/self.args.command_units_per_um
-        self.check(predicted)
+        self.check(target if math.isclose(predicted, target, rel_tol=0, abs_tol=1e-10) else predicted)
         if abs(predicted-target) > self.args.tolerance:
             raise ValueError('Requested height cannot be represented within tolerance')
         if raw:
@@ -78,24 +99,54 @@ class RelativeZ:
 
 
 @contextmanager
-def real_z(args):
+def real_z(args, *, connect=False):
     import pythoncom
     pythoncom.CoInitialize()
-    owner = drive = None
+    owner = drive = controller = None
     try:
         owner = open_owner('generated')
+        device = owner.Device
+        if read_property(device, 'IsSimulation') != 0:
+            raise RuntimeError('Selected Nikon instrument is not confirmed physical')
+        if connect:
+            if read_property(device, 'IsAvailable') != 1 or read_property(owner, 'IsLocked') != 0:
+                raise RuntimeError('Physical Nikon controller is unavailable or locked')
+            if read_property(device, 'Connected') != 1:
+                device.Connect()
+            if read_property(device, 'Connected') != 1:
+                raise RuntimeError('Physical Nikon controller did not connect')
         drive = owner.ZDrive
         if read_property(drive, 'IsMounted') != 1:
             raise RuntimeError('Z not mounted in this session. Use the known working Nikon software startup state.')
-        if read_property(owner.Device, 'IsSimulation') != 0:
-            raise RuntimeError('Selected Nikon instrument is not confirmed physical')
         unit = str(read_property(drive, 'Unit')).strip().lower()
         if unit not in ('um', 'µm', 'μm'):
             raise RuntimeError(f'Expected Position in um, got Unit={unit!r}; no guessed conversion applied')
-        yield RelativeZ(drive, args)
+        controller = RelativeZ(drive, args)
+        if connect:
+            controller.owner = owner
+        yield controller
     finally:
-        drive = owner = None
+        if controller is not None:
+            if connect:
+                controller.owner = None
+            controller.drive = None
+        device = drive = owner = None
         pythoncom.CoUninitialize()
+
+
+def read_active_objective(owner):
+    nose = owner.Nosepiece
+    if read_property(nose, 'IsMounted') != 1:
+        raise RuntimeError('Nikon nosepiece is not available')
+    slot = read_property(nose, 'Position')
+    for objective in nose.Objectives:
+        if read_property(objective, 'Position') == slot:
+            magnification = float(read_property(objective, 'Magnification'))
+            if (math.isfinite(magnification) and magnification > 0
+                    and read_property(nose, 'Position') == slot):
+                return int(slot), magnification
+            break
+    raise RuntimeError(f'Cannot confirm an active magnification for Nikon slot {slot!r}')
 
 
 def log_energy(pixels, sigma):
@@ -147,17 +198,33 @@ def collect(camera, z, args, directory):
                'note': 'Step-and-settle association; optical exposure timing is not independently verified.'}
     write_json(out/'stack.json', journal)
     (out/'SUMMARY.md').write_text('# Focus stack\n\nINCOMPLETE: acquisition started. If no final summary appears, inspect stack.json for the last operation. No automatic return is guaranteed after a native crash.\n')
+    objective_slot = getattr(args, 'objective_slot', None)
+    if objective_slot is not None:
+        journal['objective_slot'] = objective_slot
+
+    def check_objective():
+        if objective_slot is not None and read_active_objective(z.owner) != (objective_slot, args.objective):
+            raise RuntimeError('Active objective changed during the focus stack')
+
     best = None
     motion_attempted = False
     start_time = time.perf_counter()
     try:
         initial = z.position()
         z.check(initial)
-        positions = initial + np.linspace(-args.half_range, args.half_range, round(2*args.half_range/args.step)+1)
+        start_z = getattr(args, 'start_z', None)
+        if start_z is None:
+            positions = initial + np.linspace(-args.half_range, args.half_range,
+                                              round(2*args.half_range/args.step)+1)
+        else:
+            positions = np.linspace(start_z, args.end_z, round(abs(args.end_z-start_z)/args.step)+1)
         for target in positions:
             z.check(float(target))
             raw = round((float(target)-initial)*args.command_units_per_um)
-            if abs(initial+raw/args.command_units_per_um-target) > args.tolerance:
+            predicted = initial+raw/args.command_units_per_um
+            # Round only numerical noise so representable endpoints stay in bounds.
+            z.check(float(target) if math.isclose(predicted, target, rel_tol=0, abs_tol=1e-10) else predicted)
+            if abs(predicted-target) > args.tolerance:
                 raise ValueError('Sweep contains unrepresentable heights for the declared command scale')
         guard = ConstantSettings()
         reference = camera.next_frame(args.timeout)
@@ -173,6 +240,7 @@ def collect(camera, z, args, directory):
         with (out/'measurements.csv').open('x', newline='', encoding='utf8') as stream:
             writer = None
             for direction, targets in [('forward', positions), ('reverse', positions[::-1])]:
+                check_objective()
                 for target in targets:
                     journal['operation'] = {'action':'move', 'target_um':float(target), 'direction':direction}
                     write_json(out/'stack.json', journal)
@@ -217,6 +285,7 @@ def collect(camera, z, args, directory):
                         if best is None or row['log_energy'] > best[0]:
                             best = (row['log_energy'], frame.pixels.copy(), dict(row), frame.metadata)
                     print(f'{direction:7s} Z={after_z:.4f} um  LoG={row["log_energy"]:.5g}  move/settle={move_s:.3f}s', flush=True)
+        check_objective()
         journal['operation'] = {'action':'return_to_start', 'target_um':initial}
         write_json(out/'stack.json', journal)
         journal['final_z_um'] = z.move(initial)
@@ -245,6 +314,8 @@ def report(out, journal):
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     lines = ['# Focus stack', '', f'Acquisition complete: {len(journal["frames"])} samples; returned to {journal["final_z_um"]:.4f} um.', '',
              'Peak uncertainty is heuristic, not calibrated accuracy. Forward/reverse difference includes backlash, drift and metric variation.', '']
+    if 'objective_slot' in journal:
+        lines[2:2] = [f'Objective: {journal["objective"]:g}x (Nikon slot {journal["objective_slot"]}).', '']
     for ax, metric in zip(axes, ('log_energy','tenengrad')):
         fits = journal['focus'][metric]
         lines.append(f'## {metric}')
@@ -278,8 +349,16 @@ def main(args):
     write_json(out/'run.json', {'utc':datetime.now(timezone.utc).isoformat(),
                'source_sha256':{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}})
     try:
-        with real_z(args) as z, NikonCamera(args.dll) as camera:
-            journal = collect(camera, z, args, out)
+        with real_z(args, connect=True) as z:
+            expected = args.objective
+            slot, magnification = read_active_objective(z.owner)
+            if expected is not None and not math.isclose(expected, magnification):
+                raise ValueError(f'Expected {expected:g}x but Nikon reports {magnification:g}x in slot {slot}')
+            args.objective = magnification
+            args.objective_slot = slot
+            print(f'Objective: {magnification:g}x (Nikon slot {slot})', flush=True)
+            with NikonCamera(args.dll) as camera:
+                journal = collect(camera, z, args, out)
     except BaseException as exc:
         if not (out/'SUMMARY.md').exists():
             (out/'SUMMARY.md').write_text(f'Prerequisite failed before stack acquisition: {type(exc).__name__}: {exc}\n',encoding='utf8')

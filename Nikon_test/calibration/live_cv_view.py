@@ -45,7 +45,7 @@ def run(args):
         process = context.Process(target=acquire,args=(slot,stop,camera_options(args),session_dir))
         process.start()
         stage = open_stage(context,args,evidence)
-        if getattr(args,"allow_jog",False):
+        if getattr(args,"allow_jog",False) or getattr(args,"z_bounds",None):
             jog_buttons = [(axis,sign,12+i*68) for i,(axis,sign) in
                            enumerate((a,s) for a in 'xyz' for s in (-1,1))]
         started = time.monotonic()

@@ -2,36 +2,55 @@
 
 This is the next lab workflow. You do **not** need to rerun `lab-check`, three COM routes, storage benchmarks or Z-watch first. The experiment uses the existing camera acquisition code and generated NikonLV interface, reads Z in micrometres, and sends bounded relative moves. It does not use the older automated stack/grid wrapper with its unresolved shared command/readback conversion.
 
-The workflow is implemented and tested offline, including failure paths. It has **not yet been run on the microscope**. Previous native camera/Z-watch crashes remain unresolved; this experiment removes the unconditional periodic traceback dumping but does not claim to fix those crashes.
+Bounded 50x stacks completed on the microscope, including acquisition at each
+height and return to the starting Z. The explicit-endpoint interface passed
+offline tests. See the [pre-cross lab notes](reports/2026-11-18_PRE_CROSS_CHECKS.md)
+and the [crash investigation](reports/2026-11-18_CAMERA_CRASH.md).
 
 ## 1. Prepare one site
 
-Use your working Python environment at the microscope. Use the Nikon software startup sequence that previously enabled Z control. Center one identifiable cross, select one objective physically and focus it approximately by hand. Keep XY and objective fixed during the run. Set manual exposure and trigger off; avoid bright clipped cross edges.
+Use your working Python environment at the microscope. Use the Nikon software startup sequence that previously enabled Z control. Center one identifiable cross, select one objective physically and bring the feature approximately into focus using the established Z control. Keep XY and objective fixed during the run. Set manual exposure and trigger off; avoid bright clipped cross edges.
 
 Close the live viewer and NIS camera acquisition before the direct-camera experiment. Do not assume Nikon's camera and DSCam can share the camera. If closing NIS makes Z unavailable, preserve that concise prerequisite result; do not run all the old diagnostics or force camera sharing. We then need the exact working controller-only startup sequence.
 
-The default crop is the central **512×512 original pixels**. It must contain useful cross edges, not just the uniform middle of a large arm. You can inspect the field with the existing viewer (`python -m Nikon_test.calibration view --roi-size 512`), then close it. For an off-center cross or a different crop, supply `--roi X Y WIDTH HEIGHT`; these are full-image pixel coordinates, not resized preview coordinates. No cross template or measured µm/pixel is required for this fixed-site experiment.
+The default crop is the central **512×512 original pixels**. It must contain useful cross edges, not just the uniform middle of a large arm. You can inspect the field with the existing viewer (`python -m Nikon_test.calibration view --roi-size 512 --output-root 'C:\src\flakefinder'`), then close it. For an off-center cross or a different crop, supply `--roi X Y WIDTH HEIGHT`; these are full-image pixel coordinates, not resized preview coordinates. No cross template or measured µm/pixel is required for this fixed-site experiment.
 
-## 2. Choose a small safe interval
+## 2. Choose the sweep and safe travel interval
 
 Use the known working Z readout. Choose limits with actual clearance for the present sample/objective. Saved controller travel limits are not specimen clearance.
 
-The existing NikonFocus.MoveZRelative function multiplies its argument by 20 and reads Position unchanged. The command below explicitly uses that convention. The user reported passing `1` and `-1`, but has not yet identified the exact called function. **Use scale 20 only if those were calls to NikonFocus.MoveZRelative, or you otherwise verified 20 raw command units produce 1 µm.** Do not silently substitute another scale. The experiment checks readback after each movement and stops on mismatch, but that check is not a substitute for establishing the command scale before moving.
+The existing NikonFocus.MoveZRelative function multiplies its argument by 20 and reads Position unchanged. The command below explicitly uses that convention. A live test on BOLOTIN18 moved the readback from 78.15 to 78.20 um with one raw unit and back with minus one, verifying scale 20 for this controller. The experiment checks readback after each movement and stops on mismatch, but that check is not a substitute for establishing the command scale before moving.
 
 Example only: if your actual starting height is **78.15 µm** and you approve **77.5–78.8 µm** as clear, this samples **77.65–78.65 µm** in 0.1 µm steps, forward and reverse:
 
 ```powershell
-python Nikon_test/run_focus_stack.py --objective 20 --half-range 0.5 --step 0.1 --z-min 77.5 --z-max 78.8 --command-units-per-um 20 --allow-motion
+python Nikon_test/run_focus_stack.py --half-range 0.5 --step 0.1 --z-min 77.5 --z-max 78.8 --command-units-per-um 20 --allow-motion --output-root 'C:\src\flakefinder'
 ```
 
-Replace the objective and safe limits with your actual values. Select the objective physically before starting. The range is centered on the Z read at startup. The program validates the complete interval, camera settings and ROI before the first move. Every run gets a unique folder under `%LOCALAPPDATA%\FlakeFinder` by default, with system temp as a fallback. Use `--output-root` to choose another local directory.
+Select the objective before starting and use the actual safe Z limits. The stack reads the active slot and magnification from Nikon and records both. If supplied, `--objective` checks an expected magnification and stops on a mismatch. In half-range mode, the range is centered on the Z read at startup and is limited to 20 um on either side. The program validates the complete interval, camera settings and ROI before the first move. Every run gets a unique folder under `%LOCALAPPDATA%\FlakeFinder` by default, with system temp as a fallback. Use `--output-root` to choose another local directory.
 
 A 1 µm total range is an example for a small first excursion, not a claim that it brackets focus at every magnification. Low-magnification focus curves may need a wider range after examining the first data. Increase only within operator-approved clearance.
 
+For an explicit sweep, specify the first height, last height and step in micrometres.
+For example, after approving the entire interval for the mounted objective and
+sample, this sweeps from 50 to 150 um in 10 um steps and back:
+
+```powershell
+python Nikon_test/run_focus_stack.py --start-z 50 --end-z 150 --step 10 --command-units-per-um 20 --allow-motion --output-root 'C:\src\flakefinder'
+```
+
+The step must divide the span evenly. Explicit sweeps support 2 to 41 heights per
+pass, including both endpoints. The endpoints are also the default travel
+bounds. If the live starting height lies outside those endpoints, supply both
+`--z-min` and `--z-max` for an approved interval that includes the
+starting height, the whole sweep and the return. The script returns to the live
+starting height on success. Keep using the centered half-range option for
+small sweeps around the current focus.
+
 ## 3. What runs
 
-1. Read the initial height, verify physical Nikon instrument/mounted state and the reported `um` unit, then start the real camera. No optional COM routes or automatic Connect calls.
-2. At each height send a relative move, require readback within 0.02 µm continuously for 0.4 seconds, and use the existing fresh-frame helper. These defaults are configurable with `--tolerance` and `--settle`; tolerance must remain below half a step.
+1. Read the initial height, verify the physical Nikon instrument and read the active objective and Z units, then start the real camera. The stack checks the objective again before each pass and before returning. The stack uses the generated Nikon interface and connects to the selected physical controller before checking the nosepiece.
+2. At each height send a relative move, require readback within 0.02 µm continuously for 0.1 seconds, and use the existing fresh-frame helper. The 0.1-second setting was compared against 0.4 seconds at 5x. Use --settle 0.4 to reproduce the longer delay for a higher-magnification comparison. These defaults are configurable with `--tolerance` and `--settle`; tolerance must remain below half a step.
 3. Measure three real frames at each position. Record Z immediately before and after each acquisition. Check that exposure/camera settings stayed fixed.
 4. Save the original RGB/gray crop from **each** measurement as lossless PNG, together with metadata, timing and sharpness. No deliberate degradation blur is applied to the real image. Gaussian-derivative convolution includes its own smoothing.
 5. Repeat the same heights in reverse, then return to the initial height after a successful acquisition. This is not a backlash-compensated sweep: direction dependence is part of what we want to learn.
