@@ -143,15 +143,16 @@ def storage(args,evidence):
             for durable in (False,True):
                 for i in range(3):
                     try:
-                        start = time.monotonic()
+                        start = time.perf_counter()
                         write_tiff(path,frame.pixels,frame.metadata)
                         if durable:
                             with path.open("r+b") as stream:
                                 os.fsync(stream.fileno())
-                        dt = time.monotonic()-start
+                        dt = time.perf_counter()-start
                         identical = bool(np.array_equal(read_image(path),frame.pixels))
                         evidence.log("STORAGE",label=label,path=str(target),fsync=durable,seconds=dt,
-                                     MB_per_s=frame.pixels.nbytes/dt/1e6,readback_identical=identical)
+                                     MB_per_s=frame.pixels.nbytes/dt/1e6 if dt > 0 else None,
+                                     readback_identical=identical)
                         rows.append({"fsync":durable,"seconds":dt,"identical":identical})
                         if not identical:
                             raise RuntimeError("Storage TIFF readback differs from the acquired pixels")
@@ -191,7 +192,8 @@ def worker(args):
     result = {"status":"failed"}
     with (out/"hang_trace.txt").open("w") as trace:
         faulthandler.enable(trace)
-        faulthandler.dump_traceback_later(30,repeat=True,file=trace)
+        # The parent enforces the deadline. Keep crash-only logging here because
+        # the periodic traceback sampler faulted in lab runs on Python 3.11.5.
         try:
             processes(evidence)
             if args.worker == "z":
@@ -209,7 +211,6 @@ def worker(args):
             result = {"status":"failed","error":error_detail(exc)}
             evidence.log("PHASE FAILED",**result)
         finally:
-            faulthandler.cancel_dump_traceback_later()
             faulthandler.disable()
             write_json(out/"result.json",result)
     return 0 if result["status"]=="complete" else 2

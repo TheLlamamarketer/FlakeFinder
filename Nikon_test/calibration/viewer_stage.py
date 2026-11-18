@@ -89,17 +89,23 @@ def worker(connection, config):
                 break
             result = {'xy': None, 'z': None, 'errors': dict(errors), 'move': None}
             if action != 'read':
-                axis, sign = action
+                axis, value = action
                 try:
-                    if motion_fault or axis not in ('x','y','z') or sign not in (-1, 1):
+                    if motion_fault or axis not in ('x','y','z','z_target'):
                         raise RuntimeError('Jog disabled after a fault or invalid request')
-                    if axis == 'z':
+                    if axis != 'z_target' and value not in (-1, 1):
+                        raise RuntimeError('Jog disabled after a fault or invalid request')
+                    if axis in ('z', 'z_target'):
                         if z is None or not config['z_bounds']:
                             raise RuntimeError('Z jog unavailable')
                         if read_property(z.drive,'IsMounted') != 1:
                             raise RuntimeError('Nikon Z drive is no longer confirmed mounted')
                         start = z.position()
-                        target = start + sign*config['z_step']
+                        target = float(value) if axis == 'z_target' else start + value*config['z_step']
+                        if axis == 'z_target':
+                            z.check(target)
+                            scale = config['scale']
+                            target = start + round((target-start)*scale)/scale
                         z.check(start)
                         z.check(target)
                         try:
@@ -114,7 +120,7 @@ def worker(connection, config):
                     else:
                         if xy is None or not config['xy_bounds']:
                             raise RuntimeError('XY jog unavailable')
-                        start, target, actual = jog_xy(xy, 'xy'.index(axis), sign*config['xy_step'], config['xy_bounds'])
+                        start, target, actual = jog_xy(xy, 'xy'.index(axis), value*config['xy_step'], config['xy_bounds'])
                     result['move'] = {'axis': axis, 'start': start, 'target': target, 'actual': actual}
                 except Exception as exc:
                     motion_fault = True
@@ -153,15 +159,21 @@ class StageMonitor:
         self.last_errors = None
 
     def jog(self, axis, sign, camera_live):
+        self.queue_move(axis, sign, camera_live)
+
+    def jog_to_z(self, target, camera_live):
+        self.queue_move('z_target', target, camera_live)
+
+    def queue_move(self, axis, value, camera_live):
         if not camera_live or self.queued_jog or isinstance(self.pending, tuple):
             return
         if not self.ready(axis):
             return
-        self.queued_jog = (axis, sign)
+        self.queued_jog = (axis, value)
         self.queued_at = time.monotonic()
 
     def ready(self, axis):
-        name = 'z' if axis == 'z' else 'xy'
+        name = 'z' if axis in ('z', 'z_target') else 'xy'
         return bool(self.latest and self.config[f'{name}_bounds'] and self.latest[name] is not None
                     and not self.latest['motion_fault'] and self.process.is_alive()
                     and time.monotonic()-self.latest['sampled_monotonic_s'] < 2.)
@@ -208,7 +220,9 @@ class StageMonitor:
 
     def send(self, action, now):
         if isinstance(action,tuple):
-            self.evidence.log('Stage jog requested', axis=action[0], direction=action[1], prior_readback=self.latest)
+            axis, value = action
+            details = {'target_um': value} if axis == 'z_target' else {'direction': value}
+            self.evidence.log('Stage jog requested', axis=axis, prior_readback=self.latest, **details)
         try:
             self.connection.send(action)
         except (BrokenPipeError, EOFError, OSError):

@@ -195,6 +195,8 @@ class Viewer:
         self.context = mp.get_context("spawn")
         self.stage = None
         self.jog_buttons = []
+        self.z_slider = None
+        self.z_dragging = False
         self.process = self.slot = self.stop = self.frame = None
         self.last_sequence = self.session = self.snapshot_number = self.saved_count = 0
         self.had_error = False
@@ -251,6 +253,16 @@ class Viewer:
                                         command=lambda a=axis,s=sign:self.stage.jog(a,s,self.camera_live()))
                     button.pack(side="left",padx=3)
                     self.jog_buttons.append((axis,button))
+        if getattr(args, "allow_jog", False) and args.z_bounds:
+            lo, hi = args.z_bounds
+            self.z_slider = tk.Scale(
+                outer, from_=lo, to=hi, resolution=1/args.z_command_units_per_um,
+                orient="horizontal", label="Z target (?m)", state="disabled",
+                takefocus=False, highlightthickness=0,
+            )
+            self.z_slider.pack(fill="x")
+            self.z_slider.bind("<ButtonPress-1>", self.begin_z_drag)
+            self.z_slider.bind("<ButtonRelease-1>", self.commit_z_drag)
         ttk.Label(outer,textvariable=self.focus_text,font=("Segoe UI",11,"bold")).pack(anchor="w",pady=(6,0))
         self.graph = tk.Canvas(outer,height=90,bg="#17232e",highlightthickness=0)
         self.graph.pack(fill="x",pady=5)
@@ -265,6 +277,16 @@ class Viewer:
         self.reconnect()
         self.stage = open_stage(self.context,args,self.evidence)
         root.after(40,self.tick)
+
+    def begin_z_drag(self, event):
+        self.z_dragging = str(self.z_slider.cget("state")) == "normal"
+
+    def commit_z_drag(self, event):
+        if self.z_dragging:
+            self.z_dragging = False
+            target = self.z_slider.get()
+            if abs(target - self.stage.latest["z"]) >= 0.5/self.args.z_command_units_per_um:
+                self.stage.jog_to_z(target, self.camera_live())
 
     def camera_live(self):
         return (self.frame is not None and not (self.paused or self.closing or self.restarting)
@@ -447,6 +469,13 @@ class Viewer:
             for axis,button in self.jog_buttons:
                 enabled = live and self.stage.ready(axis) and not isinstance(self.stage.pending,tuple)
                 button.config(state="normal" if enabled else "disabled")
+            if self.z_slider is not None:
+                ready = live and self.stage.ready("z") and not (
+                    self.stage.queued_jog or isinstance(self.stage.pending, tuple)
+                )
+                self.z_slider.config(state="normal" if ready else "disabled")
+                if ready and not self.z_dragging:
+                    self.z_slider.set(self.stage.latest["z"])
         if self.restarting and not self.closing:
             if alive and now-self.restart_started>2:
                 self.evidence.log("Forced termination for reconnect; SDK cleanup could not finish")

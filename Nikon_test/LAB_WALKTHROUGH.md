@@ -16,15 +16,18 @@ not stop independent tests. Native-call timeouts run in isolated processes. The
 automated diagnostic suite sends no stage/Z movement. Optional manual experiments
 and the prerequisites for automated movement are described separately below.
 
-## 1. Start in the repository on the microscope PC
+## 1. Start in the network checkout on the microscope PC
 
 Use the same working 64-bit Python and PowerShell as last visit. The new runner
 is Python, so the previous PowerShell script-policy restriction does not apply.
 No driver or software upgrade is requested.
 
+Run the commands from `Z:\PO BOX\Alexander\flakefinder`. The local folder
+`C:\src\flakefinder` stores experiment results in timestamped visit folders.
+
 ```powershell
 python -m Nikon_test.calibration doctor
-$visit = Join-Path $env:LOCALAPPDATA ("FlakeFinder\visit_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
+$visit = Join-Path 'C:\src\flakefinder' ("visit_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
 Write-Host "LOCAL results: $visit"
 ```
 
@@ -40,9 +43,10 @@ append `_02` when repeating. Keep at least 1 GB free locally. The follow-up came
 run normally saves about 53 MB plus logs; its maximum camera-image allowance is
 about 319 MB in RGB24. A nine-position manual stack adds about 159 MB.
 
-## 2. Diagnose Z before changing the current microscope-software state
+## 2. Check Z readback with NIS and LabVIEW closed
 
-If NIS is already running, leave it running for this Z-only comparison:
+Leave NIS-Elements and the LabVIEW Z-control program closed for this readback check. The hand controls operate XY only.
+For software-controlled Z movement, see the [focus-stack walkthrough](FOCUS_STACK_WALKTHROUGH.md).
 
 ```powershell
 python Nikon_test/run_followup.py --only z --output "$visit/z_initial"
@@ -55,16 +59,17 @@ This opens no DS-Fi3 camera and issues no stage movement. Separate processes try
    the old `hardware`/relative-import failures and Tango import side effects.
 2. `Dispatch("Nikon.LvMic.NikonLv.1")`, used by the previous prototype.
 3. `GetActiveObject` for an already running LV object. This route can legitimately
-   fail if no active object is registered.
+   fail with `0x800401E3` when no active object is available to the probe.
+   Use the generated and Dispatch reports to assess those independent routes.
 
 Read the console and `z_*/z_report.json`:
 
 | Output | Meaning / next action |
 | --- | --- |
-| Numeric `Position OK` | A coordinate is readable. Check tracking in step 5. |
+| Numeric `Position OK` | A coordinate is readable. Check stationary readback in step 5. |
 | Generated succeeds, Dispatch fails | Construction/binding difference is demonstrated. Use `generated`. |
 | `IsMounted=-1` | Unknown status. Diagnostic position reads still run; automated movement remains gated. |
-| `Devices.Count=0` | This LV object sees no instrument entries. Compare with NIS closed and step 4. |
+| `Devices.Count=0` | This LV object sees no instrument entries. See the connection check in step 4. |
 | Device exists, `Connected=0` | Test the declared connection call in step 4. |
 | `IsSimulation=1` | Simulator; do not interpret its coordinates as physical evidence. Explicit selection refuses it. |
 | `0x80040154` / class not registered | Compare saved 32/64-bit COM registration. Camera SDK installation alone does not establish LV COM access. |
@@ -76,7 +81,7 @@ hides `Position`. Raw getter values, HRESULT, nested EXCEPINFO and tracebacks ar
 printed and saved. `Position`, `_Position`, `Unit`, `ValuePerUnit`, limits and
 controller address are native readbacks; no micrometre conversion is assumed.
 
-## 3. Close NIS and run the follow-up suite
+## 3. Run the follow-up suite with NIS closed
 
 Close NIS-Elements and other camera-acquisition applications. Keep the camera,
 microscope, light and specimen fixed. Center a recognizable textured feature or
@@ -90,8 +95,7 @@ python -m Nikon_test.calibration view --output "$visit/viewer"
 ```
 
 The viewer acquires directly from the DS-Fi3. Click the image to move the cyan
-256-pixel focus region; its sharpness graph updates as you use the hand focus
-control. Choose Tenengrad, Laplacian or Brenner. `Focus region at 1:1` shows native
+256-pixel focus region. Its sharpness graph shows the score at the current Z. Choose Tenengrad, Laplacian or Brenner. `Focus region at 1:1` shows native
 pixels around the region; ordinary view fits the image to the window. Exposure,
 gain code, image dimensions, delivered/display FPS, skipped counters and frame age
 are visible. A higher score is useful for comparison within the same region and
@@ -121,12 +125,12 @@ python Nikon_test/run_followup.py --compare-path . --output "$visit/followup"
 ```
 
 Normally allow 6–10 minutes; timeouts can extend this. The ordinary evidence and
-first storage test are LOCAL. `--compare-path .` adds the current repository
-destination, which is the Z: network workspace if run there as last time.
+first storage test use the local results folder. From the checkout root, `--compare-path .`
+adds a storage comparison against the network share.
 
 | Phase | Question answered | Images retained |
 | --- | --- | --- |
-| Three Z routes | Does closing NIS change Z access? Which binding works? | None |
+| Three Z routes | Which binding reads Z with NIS closed? | None |
 | Independent Tango `?pos` | Does COM7 answer even when Nikon Z fails? Ports and raw position are printed. | None |
 | 300-second camera run | Does -10 recur? Are settings, brightness and RAM stable for longer? | One reference, up to two anomaly before/after pairs and one pre-error frame |
 | Two 5-second reopen runs | Does another session work after closing or a failure? | Same six-image cap each; usually one reference each |
@@ -179,7 +183,7 @@ Nikon control software's existing connection settings. Check whether that softwa
 can display a changing Z coordinate. Do not install drivers, guess a device
 address or change communication settings to force a pass.
 
-## 5. Verify readable Z coordinates against the hand control
+## 5. Check stationary Z readback
 
 Choose the backend that actually worked; `generated` is the default:
 
@@ -187,16 +191,9 @@ Choose the backend that actually worked; `generated` is the default:
 python -m Nikon_test.calibration z-watch --seconds 60 --backend generated --output "$visit/z_watch"
 ```
 
-Every half second it prints raw IsMounted, Position and _Position. Observe stationary
-readings, then use the normal hand control for a small safe change and stop. Python
-sends no movement. The watch has a native-call watchdog and preserves its attempts.
-
-Record two or more known manual/display displacements and before/after raw readings
-in a note in `$visit`. Candidate units per micrometre are
-`(raw_after - raw_before) / independently_known_displacement_um`. Compare directions
-and sizes. Factor 20 in old code is a clue, not a verified conversion. An unknown
-hand-knob displacement establishes tracking only. Record hardware/software limits
-too; readable coordinates alone do not establish safe automated travel.
+The command prints raw IsMounted, Position and _Position every half second.
+Use it to check whether stationary readback stays stable. The watch has a
+native-call watchdog and preserves its attempts.
 
 For a known Tango port/baud retry independent of Z:
 
@@ -207,7 +204,10 @@ python Nikon_test/run_followup.py --only xy --xy-port COM7 --xy-baud 9600 --outp
 Only the repository's existing `?pos` command is sent. Do not guess unit-setting
 or movement commands. Preserve invalid/timeout responses.
 
-## 6. Collect actual focus data even if COM remains unavailable
+## 6. Optional focus sweep when Z control is available
+
+The manual sweep below requires manual Z control. On this setup, use the
+[focus-stack walkthrough](FOCUS_STACK_WALKTHROUGH.md) for software-controlled Z.
 
 Start with one objective and center a real cross within the central 256 × 256
 pixels. This fixed ROI is scored with Tenengrad, Laplacian variance and Brenner.
