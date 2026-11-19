@@ -1,5 +1,7 @@
 # Cross-grid focus calibration prototype
 
+For physical multi-site mapping on BOLOTIN18, follow the [3D focus mapping walkthrough](RECOVER_MAP.md). Its runner uses the validated relative Nikon Z conversion and produces stage-registered mosaics, per-cross heights and 3D plots.
+
 For an offline microscope visit, start with [LAB_WALKTHROUGH.md](LAB_WALKTHROUGH.md).
 Use `python Nikon_test/run_followup.py` for targeted diagnostics: detailed Nikon Z
 connection comparisons, independent XY, camera error/recovery tests and local
