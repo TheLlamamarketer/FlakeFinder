@@ -29,7 +29,7 @@ Example only: if your actual starting height is **78.15 µm** and you approve **
 python Nikon_test/run_focus_stack.py --half-range 0.5 --step 0.1 --z-min 77.5 --z-max 78.8 --command-units-per-um 20 --allow-motion --output-root 'C:\src\flakefinder'
 ```
 
-Select the objective before starting and use the actual safe Z limits. The stack reads the active slot and magnification from Nikon and records both. If supplied, `--objective` checks an expected magnification and stops on a mismatch. In half-range mode, the range is centered on the Z read at startup and is limited to 20 um on either side. The program validates the complete interval, camera settings and ROI before the first move. Every run gets a unique folder under `%LOCALAPPDATA%\FlakeFinder` by default, with system temp as a fallback. Use `--output-root` to choose another local directory.
+Select the objective before starting and use the actual safe Z limits. The stack reads the active slot and magnification from Nikon and records both. If supplied, `--objective` checks an expected magnification and stops on a mismatch. In half-range mode, the range is centered on the Z read at startup and is limited to 20 um on either side. The program validates the complete interval, camera settings and ROI before the first move. Every run gets a unique folder under `C:\src\flakefinder` by default. Use `--output-root` to choose another local directory.
 
 A 1 µm total range is an example for a small first excursion, not a claim that it brackets focus at every magnification. Low-magnification focus curves may need a wider range after examining the first data. Increase only within operator-approved clearance.
 

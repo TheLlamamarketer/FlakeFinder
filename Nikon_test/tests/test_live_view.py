@@ -5,11 +5,12 @@ import io
 import json
 import multiprocessing as mp
 from pathlib import Path
+import sys
 import tempfile
 import time
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 import tifffile
@@ -28,13 +29,26 @@ def publish_fixture(slot):
     slot.publish(fixture_frame(),{"fixture":True})
 
 
+def qt_app():
+    from PyQt6.QtWidgets import QApplication
+    return QApplication.instance() or QApplication(["viewer-fixture", "-platform", "offscreen"])
+
+
 class LiveViewTests(unittest.TestCase):
-    def test_tk_startup_failure_uses_opencv_before_opening_hardware(self):
-        import tkinter as tk
+    def test_qt_startup_failure_uses_opencv_before_opening_hardware(self):
         args = SimpleNamespace(timeout=10,roi_size=256,backend="auto")
-        with patch.object(tk,"Tk",side_effect=tk.TclError("explicit fixture Tk failure")),patch("Nikon_test.calibration.live_cv_view.run",return_value=0) as fallback,patch.object(live,"NikonCamera",side_effect=AssertionError("Camera opened before GUI")),redirect_stdout(io.StringIO()):
+        qt = SimpleNamespace(create_application=Mock(side_effect=RuntimeError("fixture Qt failure")),
+                             run=Mock())
+        with (
+            patch.dict(sys.modules, {"Nikon_test.calibration.live_qt_view": qt}),
+            patch("Nikon_test.calibration.live_cv_view.run", return_value=0) as fallback,
+            redirect_stdout(io.StringIO()),
+        ):
             self.assertEqual(live.run(args),0)
-        fallback.assert_called_once_with(args)
+            fallback.assert_called_once_with(args)
+            with self.assertRaisesRegex(RuntimeError, "fixture Qt failure"):
+                live.run(SimpleNamespace(timeout=10, roi_size=256, backend="qt"))
+        qt.run.assert_not_called()
 
     def test_latest_slot_replaces_frames_and_reader_owns_its_copy(self):
         slot = live.LatestFrame(mp.get_context("spawn"),capacity=4096)
@@ -176,60 +190,115 @@ class LiveViewTests(unittest.TestCase):
             self.assertFalse(json.loads((args.output/"viewer.json").read_text())["automatic_image_saving"])
 
     def test_z_setup_suggests_bounds_around_live_height(self):
-        viewer = SimpleNamespace(
-            args=SimpleNamespace(z_bounds=None, z_command_units_per_um=None),
-            stage=SimpleNamespace(snapshot=lambda: {"z_um":668.1}),
-            root=None,
-        )
-        with patch("tkinter.simpledialog.askstring", return_value=None) as dialog:
-            live.Viewer.configure_z(viewer)
-        self.assertEqual(dialog.call_args.kwargs["initialvalue"], "666.1 670.1 20")
+        from Nikon_test.calibration.cli import parser
+        from Nikon_test.calibration import live_qt_view as qt
 
-    def test_hidden_tk_viewer_pause_roi_and_snapshot(self):
-        import tkinter as tk
-        try:
-            root = tk.Tk()
-            root.withdraw()
-        except tk.TclError as exc:
-            self.skipTest(f"No Tk display in this test host: {exc}")
+        app = qt_app()
+        with tempfile.TemporaryDirectory() as folder:
+            viewer = qt.Viewer(parser().parse_args(["view"]), Path(folder))
+            viewer.stage = SimpleNamespace(
+                snapshot=lambda: {"z_um": 668.1}, latest=None, queued_jog=None, pending=None,
+            )
+            with patch.object(qt.QInputDialog, "getText", return_value=("", False)) as dialog:
+                viewer.configure_z()
+            self.assertEqual(dialog.call_args.kwargs["text"], "666.1 670.1 20")
+            viewer.close()
+            app.processEvents()
+
+    def test_qt_viewer_pause_roi_and_snapshot(self):
+        from PyQt6.QtCore import QPoint, Qt
+        from PyQt6.QtTest import QTest
+        from Nikon_test.calibration import live_qt_view as qt
+        from Nikon_test.calibration.cli import parser
+
+        app = qt_app()
+
         class Process:
             def is_alive(self):
                 return True
+
         def reconnect(viewer):
             viewer.slot = live.LatestFrame(viewer.context,4096)
             viewer.stop = viewer.context.Event()
             viewer.process = Process()
             viewer.open_started = time.monotonic()
-        viewer = None
-        try:
-            with tempfile.TemporaryDirectory() as folder,redirect_stdout(io.StringIO()):
-                from Nikon_test.calibration.cli import parser
-                args = parser().parse_args(["view", "--timeout", "1"])
-                with patch.object(live.Viewer,"reconnect",reconnect), patch.object(live,"open_stage",return_value=None):
-                    viewer = live.Viewer(root,args,Path(folder))
-                root.update_idletasks()
+
+        with tempfile.TemporaryDirectory() as folder, redirect_stdout(io.StringIO()):
+            args = parser().parse_args(["view", "--timeout", "1"])
+            viewer = qt.Viewer(args, Path(folder))
+            with patch.object(qt.Viewer, "reconnect", reconnect), patch.object(qt, "open_stage", return_value=None):
+                viewer.start()
+            try:
+                viewer.show()
+                viewer.timer.stop()
+                app.processEvents()
                 stats = {"fps":15,"acquired":1,"skipped":0,"recovered_errors":0,
                          "published_monotonic_s":time.monotonic()}
-                viewer.slot.publish(fixture_frame(100),stats)
+                first = fixture_frame(100)
+                first.pixels[..., 1] = 32768
+                first.pixels[..., 2] = 65535
+                viewer.slot.publish(first, stats)
                 viewer.tick()
-                self.assertIsNotNone(viewer.image_ref)
-                viewer.toggle_pause()
+                self.assertEqual(viewer.state, "Live")
+                _, rect, _ = viewer.preview.image_rects()
+                QTest.mouseClick(viewer.preview, Qt.MouseButton.LeftButton,
+                                 pos=QPoint(int(rect.x())+3, int(rect.y())+4))
+                self.assertEqual(viewer.center, (3, 4))
+                # Draw both the image and overlay through the real Qt paint path.
+                preview = viewer.preview.grab()
+                dpr = preview.devicePixelRatio()
+                color = preview.toImage().pixelColor(int((rect.x()+3)*dpr), int((rect.y()+4)*dpr))
+                self.assertEqual(color.getRgb()[:3], (0, 128, 255))
+                viewer.pause_button.click()
                 viewer.slot.publish(fixture_frame(200),stats)
                 viewer.tick()
+                self.assertEqual(viewer.state, "Paused")
                 self.assertEqual(viewer.frame.pixels[0,0,0],100)
-                viewer.snapshot()
+                viewer.save_button.click()
                 viewer.save_thread.join(5)
                 self.assertFalse(viewer.save_thread.is_alive())
+                viewer.snapshot()
+                self.assertEqual(viewer.snapshot_number, 1)
                 viewer.tick()
-                np.testing.assert_array_equal(tifffile.imread(Path(folder)/"snapshot_0001.tif"),fixture_frame(100).pixels)
-                viewer.zoom.set(True)
-                viewer.render()
-                self.assertIsNotNone(viewer.mapping)
-                viewer.toggle_pause()
+                np.testing.assert_array_equal(tifffile.imread(Path(folder)/"snapshot_0001.tif"), first.pixels)
+                viewer.zoom.setChecked(True)
+                self.assertAlmostEqual(viewer.preview.image_rects()[2]*viewer.preview.devicePixelRatioF(), 1.)
+                viewer.pause_button.click()
                 viewer.tick()
                 self.assertEqual(viewer.frame.pixels[0,0,0],200)
-        finally:
-            root.destroy()
+                self.assertFalse(viewer.graph.grab().isNull())
+            finally:
+                viewer.timer.stop()
+                viewer.process = None
+                viewer.close()
+
+    def test_qt_z_target_requires_a_changed_live_drag(self):
+        from Nikon_test.calibration import live_qt_view as qt
+        from Nikon_test.calibration.cli import parser
+
+        app = qt_app()
+        args = parser().parse_args(["view", "--z-bounds", "77.5", "78.8", "--z-command-units-per-um", "20"])
+        with tempfile.TemporaryDirectory() as folder:
+            viewer = qt.Viewer(args, Path(folder))
+            viewer.stage = Mock(latest={"z": 78.0}, queued_jog=None, pending=None)
+            viewer.camera_live = Mock(return_value=True)
+            try:
+                viewer.z_slider.setEnabled(True)
+                viewer.z_slider.setValue(10)
+                viewer.begin_z_drag()
+                viewer.commit_z_drag(10)
+                viewer.stage.jog_to_z.assert_not_called()
+                viewer.begin_z_drag()
+                viewer.camera_live.return_value = False
+                viewer.commit_z_drag(11)
+                viewer.stage.jog_to_z.assert_not_called()
+                viewer.camera_live.return_value = True
+                viewer.begin_z_drag()
+                viewer.commit_z_drag(11)
+                viewer.stage.jog_to_z.assert_called_once_with(78.05, True)
+            finally:
+                viewer.close()
+                app.processEvents()
 
 
 if __name__ == "__main__":

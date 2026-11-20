@@ -26,7 +26,7 @@ from Nikon_test.calibration.z_diagnostics import read_property
 
 
 @contextmanager
-def devices(cfg, dll, moving):
+def devices(cfg, dll, moving, live=True):
     if socket.gethostname().casefold() != cfg["host"].casefold():
         raise ValueError(f'Configured microscope host {cfg["host"]}, current host {socket.gethostname()}')
     from serial.tools.list_ports import comports
@@ -51,7 +51,8 @@ def devices(cfg, dll, moving):
                 raise RuntimeError("Nikon objective slot, drive, connection, lock or interlock check failed")
 
         verify()
-        with NikonCamera(dll) as camera:
+        from Nikon_test.calibration.map_preview import MapPreview
+        with (MapPreview(dll) if live else NikonCamera(dll)) as camera:
             yield camera, xy, z, verify, slot
 
 
@@ -104,6 +105,9 @@ def parser():
         if name == "observe":
             cmd.add_argument("--save-frame", action="store_true")
         if name in ("pilot","scan"):
+            cmd.add_argument("--xy-settle", type=float, help="Override Tango stable-readback seconds")
+            cmd.add_argument("--z-settle", type=float, help="Override focus stable-readback seconds")
+            cmd.add_argument("--preview", action=argparse.BooleanOptionalAction, default=True, help="Live controls (default). Disable only for timing comparisons.")
             cmd.add_argument("--approve-motion", action="store_true",
                              help="Operator approves this exact path, exclusive control and sample clearance")
     rpt = sub.add_parser("report", help="Rebuild products from an existing or interrupted acquisition")
@@ -194,6 +198,9 @@ def main(argv=None):
         print(dest)
         return
     cfg = read_recipe(args.recipe)
+    for option,key in (("xy_settle","xy_settle_s"),("z_settle","settle_s")):
+        if getattr(args,option,None) is not None:
+            cfg[key] = getattr(args,option)
     if args.cmd != "observe":
         obj, sites, radius = prepare(cfg,args.recipe.parent,args.cmd=="pilot")
         print(f'{cfg["objective"]}x, {len(sites)} visits; first {sites[0]["id"]}, last {sites[-1]["id"]}. '
@@ -210,10 +217,13 @@ def main(argv=None):
     try:
         if args.cmd == "observe":
             return observe(cfg,args,out)
-        with devices(cfg,args.dll,True) as (camera,xy,z,verify,slot):
-            run = collect(cfg,obj,sites,radius,out,camera,xy,z,verify,slot,args.cmd=="pilot")
+        with devices(cfg,args.dll,True,args.preview) as (camera,xy,z,verify,slot):
+            run = collect(cfg,obj,sites,radius,out,camera,xy,z,verify,slot,args.cmd=="pilot",camera if args.preview else None)
         summary = render(out,run,out/"products")
         print(f'{summary["accepted"]}/{len(sites)} accepted. Timings and checks in {out/"products"/"summary.json"}')
+        if run["status"] == "stopped":
+            print("Stopped by operator. Partial results compiled.")
+            return 0
         if args.cmd == "pilot":
             check = summary["return_check"]
             print("A-B-A repeatability:",json.dumps(check))

@@ -43,7 +43,7 @@ class Stage:
         self.aborted = True
 
 
-def jog(stage,axis,delta,bounds):
+def jog(stage,axis,delta,bounds,settle=.2):
     start = stage.position_native()
     stage.xy[axis] += delta
     return start, stage.position_native(), stage.position_native()
@@ -109,6 +109,22 @@ class RecoveryTests(unittest.TestCase):
         self.assertTrue(0 < summary["mosaic"]["covered_fraction"] < 1)
         self.assertIn("xy_settled",summary["timing_s"])
 
+    def test_operator_stop_compiles_partial_map(self):
+        from Nikon_test.calibration.map_preview import OperatorStop
+        class Controls:
+            label = ""
+            def checkpoint(self):
+                if "r000_c001" in self.label:
+                    raise OperatorStop()
+        with patch("Nikon_test.calibration.recover_scan.jog_xy",jog):
+            run = collect(self.cfg,self.obj,self.sites,self.radius,self.out,self.camera,
+                          self.stage,self.stage,lambda: None,3,preview=Controls())
+        self.assertEqual(run["status"],"stopped")
+        summary = render(self.out,run,self.out/"products")
+        self.assertEqual(summary["accepted"],1)
+        self.assertEqual(run["sites"][-1]["status"],"stopped")
+        self.assertTrue((self.out/"products/mosaic.png").exists())
+
     def test_pilot_return(self):
         _,sites,_ = prepare(self.cfg,self.out,pilot=True)
         with patch("Nikon_test.calibration.recover_scan.jog_xy",jog):
@@ -118,7 +134,7 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(s["plane"]["status"],"need_at_least_four_points")
 
     def test_uncertain_motion_stops_without_retry_or_return(self):
-        def failed(stage,axis,delta,bounds):
+        def failed(stage,axis,delta,bounds,settle=.2):
             stage.xy[axis] += delta
             raise TimeoutError("uncertain XY result")
         with patch("Nikon_test.calibration.recover_scan.jog_xy", side_effect=failed) as move:

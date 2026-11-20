@@ -6,6 +6,7 @@ from time import perf_counter
 
 import numpy as np
 
+from .map_preview import OperatorStop
 from .camera import ConstantSettings
 from .crosses import CrossTracker, detect_crosses
 from .focus import estimate_focus
@@ -59,6 +60,7 @@ class Scan:
         self.matrix = np.asarray(objective.pixel_to_stage_um)
         self.site = {}
         self.motion_started = False
+        self.preview = None
 
     def event(self, kind, **data):
         row = dict(site=self.site.get("id"), elapsed_s=perf_counter()-self.started, kind=kind, **data)
@@ -66,6 +68,8 @@ class Scan:
         self.stream.flush()
 
     def position(self):
+        if self.preview:
+            self.preview.checkpoint()
         self.verify()
         actual = np.array(self.xy.position_native(), float)
         check_xy(actual, self.cfg)
@@ -85,7 +89,8 @@ class Scan:
             self.event("xy_command", axis=axis, from_mm=current.tolist(), delta_mm=delta)
             self.motion_started = True
             start = perf_counter()
-            _, requested, actual = jog_xy(self.xy, axis, delta, np.ravel(self.cfg["xy_bounds_mm"]))
+            _, requested, actual = jog_xy(self.xy, axis, delta, np.ravel(self.cfg["xy_bounds_mm"]),
+                                          self.cfg.get("xy_settle_s", .2))
             self.xy_mm = np.array(requested)
             self.event("xy_settled", actual_mm=actual, seconds=perf_counter()-start)
             self.position()
@@ -100,7 +105,9 @@ class Scan:
         self.z_um = target
         self.event("z_settled", actual_um=actual, seconds=perf_counter()-start)
 
-    def frame(self, fresh=True):
+    def frame(self, fresh=True, phase="centering"):
+        if self.preview:
+            self.preview.label = f'{self.site.get("id","startup")} {phase} {self.z_um:.2f} um'
         start = perf_counter()
         frame = self.camera.fresh_frame(10) if fresh else self.camera.next_frame(10)
         self.guard.check(frame)
@@ -146,7 +153,7 @@ class Scan:
             self.move_xy(xy + delta/1000)
 
     def sample(self, tracker, phase, target, fresh):
-        frame, xy, actual = self.frame(fresh)
+        frame, xy, actual = self.frame(fresh, phase)
         start = perf_counter()
         cross, roi, correlation, shift = next(tracker.extract(frame.pixels))
         if roi is None:
@@ -223,7 +230,7 @@ class Scan:
                     image_metadata=frame.metadata)
 
 
-def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=False):
+def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=False, preview=None):
     from .images import read_image
     template = out/"template.png"
     save_png(template, read_image(obj.template))
@@ -237,6 +244,7 @@ def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=Fal
     write_json(out/"run.json", run)
     with (out/"events.jsonl").open("x", encoding="utf8") as stream:
         scan = Scan(cfg, obj, radius, out, camera, xy, z, verify, stream)
+        scan.preview = preview
         try:
             initial_xy, initial_z = scan.position()
             initial, _, _ = scan.frame()
@@ -265,6 +273,12 @@ def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=Fal
                 write_json(out/"run.json", run)
             final_xy, final_z = scan.position()
             run.update(status="complete", final_xy_mm=final_xy.tolist(), final_z_um=final_z)
+        except (OperatorStop, KeyboardInterrupt) as exc:
+            if isinstance(exc, KeyboardInterrupt) and scan.motion_started:
+                z.abort()
+            run.update(status="stopped")
+            if scan.site.get("status") == "incomplete":
+                scan.site.update(status="stopped", reason="operator_stop")
         except BaseException as exc:
             run.update(status="failed", error=f"{type(exc).__name__}: {exc}")
             if scan.motion_started:

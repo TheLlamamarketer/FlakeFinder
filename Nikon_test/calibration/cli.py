@@ -20,14 +20,16 @@ def parser():
     commands = root.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor", help="Check Python/dependencies without loading a DLL or moving hardware")
     p = commands.add_parser("view",help="Live DS-Fi3 viewer with selectable focus ROI and explicit TIFF snapshots and opt-in stage controls")
-    p.add_argument("--backend",choices=("auto","tk","opencv"),default="auto",help="Auto tries Tk and falls back to OpenCV")
+    p.add_argument("--backend", choices=("auto", "qt", "opencv"), default="auto",
+                   type=lambda name: "qt" if name == "tk" else name,
+                   help="Auto tries PyQt6 and falls back to OpenCV")
     p.add_argument("--output",type=Path,help="New snapshot/log directory; defaults to a new local folder")
     p.add_argument("--output-root",type=Path,help="Root for automatically named runs")
     p.add_argument("--stability-seconds",type=int,default=0,help="Measure startup on a stationary scene for 6..60 s after first frame")
     p.add_argument("--xyz",action="store_true",help="Display Nikon Z and Tango XY readback")
     p.add_argument("--xy-port",default="COM7")
     p.add_argument("--xy-baud",type=int,default=9600)
-    p.add_argument("--allow-objective-switch",action="store_true",help="Enable confirmed objective switches in the Tk viewer")
+    p.add_argument("--allow-objective-switch",action="store_true",help="Enable confirmed objective switches in the PyQt6 viewer")
     p.add_argument("--allow-jog",action="store_true",help="Enable jog buttons after approval and clearance checks")
     p.add_argument("--xy-bounds",type=float,nargs=4,metavar=("XMIN","XMAX","YMIN","YMAX"),help="Approved XY bounds in verified mm")
     p.add_argument("--z-bounds",type=float,nargs=2,metavar=("ZMIN","ZMAX"),help="Approved Nikon Z bounds in um")
@@ -159,12 +161,12 @@ def doctor():
               "hardware_accessed": False}
     result["dependencies"] = {}
     try:
-        import tkinter
-        result["live_viewer"] = {"tkinter_importable":True,"Tk_version":tkinter.TkVersion,
-                                 "note":"Window creation is checked by python -m tkinter or the view command."}
+        from PyQt6 import QtWidgets
+        result["live_viewer"] = {"pyqt6_importable": hasattr(QtWidgets, "QApplication"),
+                                 "note": "The view command checks window creation before opening hardware."}
     except ImportError as exc:
-        result["live_viewer"] = {"tkinter_importable":False,"error":str(exc)}
-    for name in ("numpy", "opencv-python", "tifffile", "matplotlib", "pywin32", "pyserial", "psutil"):
+        result["live_viewer"] = {"pyqt6_importable": False, "error": str(exc)}
+    for name in ("numpy", "opencv-python", "tifffile", "matplotlib", "PyQt6", "pywin32", "pyserial", "psutil"):
         try:
             result["dependencies"][name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:

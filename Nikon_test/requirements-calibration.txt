@@ -3,6 +3,7 @@ opencv-python>=4.8
 tifffile>=2023.7.10
 matplotlib>=3.7
 Pillow>=10
+PyQt6>=6.5
 pywin32>=306; sys_platform == "win32"
 pyserial>=3.5
 psutil>=5.9

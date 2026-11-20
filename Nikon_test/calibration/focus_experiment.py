@@ -14,6 +14,7 @@ from .camera import ConstantSettings, NikonCamera
 from .focus import estimate_focus, tenengrad
 from .images import gray, write_json
 from .local_output import local_run_path
+from .map_preview import MapPreview, OperatorStop
 from .motion import wait_at
 from .z_diagnostics import open_owner, read_property
 
@@ -246,6 +247,10 @@ def collect(camera, z, args, directory):
                     write_json(out/'stack.json', journal)
                     t0 = time.perf_counter()
                     motion_attempted = True
+                    if isinstance(camera, MapPreview):
+                        camera.label = f'{direction} {target:.2f} um'
+                        camera.checkpoint()
+                        check_objective()
                     z.move(float(target))
                     move_s = time.perf_counter()-t0
                     for repeat in range(args.repeats):
@@ -288,6 +293,9 @@ def collect(camera, z, args, directory):
         check_objective()
         journal['operation'] = {'action':'return_to_start', 'target_um':initial}
         write_json(out/'stack.json', journal)
+        if isinstance(camera, MapPreview):
+            camera.checkpoint()
+            check_objective()
         journal['final_z_um'] = z.move(initial)
         journal['focus'] = summarize(rows)
         save_png(out/'best_sample.png', best[1])
@@ -295,6 +303,13 @@ def collect(camera, z, args, directory):
                                   'note':'Best observed single LoG sample; not a newly acquired fitted-focus image.'}
         journal.update(status='complete', operation={'action':'finished'}, elapsed_s=time.perf_counter()-start_time)
         write_json(out/'stack.json', journal)
+    except OperatorStop:
+        journal.update(status='stopped', elapsed_s=time.perf_counter()-start_time)
+        if best is not None:
+            save_png(out/'best_sample.png',best[1])
+        write_json(out/'stack.json',journal)
+        (out/'SUMMARY.md').write_text(f'Operator stopped the stack after {len(rows)} samples. See stack.json and measurements.csv.',encoding='utf8')
+        return journal
     except BaseException as exc:
         journal.update(status='failed', error=f'{type(exc).__name__}: {exc}')
         if motion_attempted:
@@ -357,7 +372,7 @@ def main(args):
             args.objective = magnification
             args.objective_slot = slot
             print(f'Objective: {magnification:g}x (Nikon slot {slot})', flush=True)
-            with NikonCamera(args.dll) as camera:
+            with MapPreview(args.dll) as camera:
                 journal = collect(camera, z, args, out)
     except BaseException as exc:
         if not (out/'SUMMARY.md').exists():
@@ -365,6 +380,8 @@ def main(args):
         print(f'Stack stopped: {exc}. Evidence: {out.resolve()}',flush=True)
         return 2
     try:
+        if journal['status'] == 'stopped':
+            return 0
         report(out,journal)
     except Exception as exc:
         (out/'SUMMARY.md').write_text(f'Acquisition COMPLETE and returned to start; plot/report generation failed: {exc}. All measurements are in stack.json and measurements.csv.\n',encoding='utf8')

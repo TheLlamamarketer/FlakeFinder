@@ -1,0 +1,862 @@
+"""PyQt6 desktop window for the isolated DS-Fi3 acquisition worker."""
+
+from collections import deque
+from copy import copy
+from datetime import datetime
+import json
+import math
+import multiprocessing as mp
+import queue
+import subprocess
+import sys
+import threading
+import time
+import traceback
+
+import numpy as np
+from PyQt6.QtCore import QRect, QRectF, Qt, QTimer, pyqtSignal
+from PyQt6.QtGui import QColor, QImage, QKeySequence, QPainter, QPainterPath, QPen, QShortcut
+from PyQt6.QtWidgets import (
+    QApplication, QCheckBox, QComboBox, QFrame, QGridLayout, QHBoxLayout, QInputDialog,
+    QLabel, QLineEdit, QMessageBox, QPushButton, QScrollArea, QSizePolicy, QSlider,
+    QVBoxLayout, QWidget,
+)
+
+from .focus import METRICS, score
+from .images import new_run_directory, write_json
+from .lab_support import Evidence, error_detail
+from .live_view import (
+    LatestFrame, acquire, camera_options, exposure_label, open_stage, preview_pixels,
+    preview_ready, recent_fps, roi_bounds, save_snapshot, stability_text,
+)
+from .local_output import local_run_path
+from .viewer_stage import options as stage_options
+
+
+STYLE = """
+QWidget { color: #e7eef3; font-size: 13px; }
+QWidget#viewer, QWidget#sidebar, QWidget#sidebarViewport, QScrollArea, QDialog { background: #10181f; }
+QFrame[panel="true"] { background: #19242c; border: 1px solid #2b3c47; border-radius: 10px; }
+QLabel[muted="true"] { color: #a8bbc7; }
+QLabel[heading="true"] { font-size: 15px; font-weight: 650; }
+QLabel#title { font-size: 26px; font-weight: 700; }
+QPushButton, QComboBox, QLineEdit {
+    background: #22313b; border: 1px solid #3b505c; border-radius: 6px;
+    padding: 5px 9px; min-height: 20px;
+}
+QPushButton:hover, QComboBox:hover { background: #30434e; }
+QPushButton:pressed { background: #3c515e; }
+QPushButton:focus, QComboBox:focus, QLineEdit:focus { border-color: #6ce0cf; }
+QPushButton#save { background: #7ce3d2; color: #102923; font-weight: 700; }
+QPushButton#save:hover { background: #a0f1e4; }
+QPushButton:disabled, QPushButton#save:disabled, QComboBox:disabled, QLineEdit:disabled {
+    color: #8397a3; background: #1c2830; border-color: #2b3c47;
+}
+QComboBox QAbstractItemView { background: #22313b; selection-background-color: #3c515e; }
+QScrollBar:vertical { background: #10181f; width: 10px; }
+QScrollBar::handle:vertical { background: #435965; min-height: 24px; border-radius: 5px; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: transparent; }
+QSlider::groove:horizontal { background: #3b505c; height: 4px; border-radius: 2px; }
+QSlider::handle:horizontal { background: #7ce3d2; width: 14px; margin: -5px 0; border-radius: 7px; }
+QSlider::handle:horizontal:disabled { background: #657987; }
+"""
+
+
+def create_application():
+    app = QApplication.instance()
+    if app is not None:
+        return app
+    # Qt can abort on platform plugin failure. Probe in an isolated process so
+    # the launcher can report the problem or fall back before opening hardware.
+    probe = subprocess.run(
+        [sys.executable, "-c",
+         "from PyQt6.QtWidgets import QApplication, QWidget; "
+         "app = QApplication([]); window = QWidget(); window.winId()"],
+        capture_output=True, text=True, errors="replace", timeout=15,
+    )
+    if probe.returncode:
+        raise RuntimeError(probe.stderr.strip() or f"Qt window probe exited with code {probe.returncode}")
+    return QApplication([])
+
+
+class Preview(QWidget):
+    selected = pyqtSignal(int, int)
+
+    def __init__(self):
+        super().__init__()
+        self.pixels = self.bounds = None
+        self.native_pixels = False
+        self.setMinimumSize(300, 220)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        self.setCursor(Qt.CursorShape.CrossCursor)
+        self.setAccessibleName("Camera preview")
+        self.setToolTip("Click the image to move the focus region")
+
+    def set_frame(self, pixels, bounds, native_pixels):
+        self.pixels, self.bounds, self.native_pixels = pixels, bounds, native_pixels
+        self.repaint()
+
+    def image_rects(self):
+        height, width = self.pixels.shape[:2]
+        source = QRect(0, 0, width, height)
+        dpr = self.devicePixelRatioF()
+        if self.native_pixels:
+            x0, y0, x1, y1 = self.bounds
+            w = min(width, max(1, int(self.width()*dpr)))
+            h = min(height, max(1, int(self.height()*dpr)))
+            x = max(0, min(width-w, (x0+x1)//2-w//2))
+            y = max(0, min(height-h, (y0+y1)//2-h//2))
+            source = QRect(x, y, w, h)
+        scale = min(self.width()/source.width(), self.height()/source.height(), 1/dpr)
+        w, h = source.width()*scale, source.height()*scale
+        # Align the image to physical pixels at 1:1, including on HiDPI displays.
+        x = math.floor((self.width()-w)*dpr/2)/dpr
+        y = math.floor((self.height()-h)*dpr/2)/dpr
+        return source, QRectF(x, y, w, h), scale
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.fillRect(self.rect(), QColor("#080e13"))
+        if self.pixels is None:
+            painter.setPen(QColor("#a8bbc7"))
+            painter.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, "Waiting for a camera frame")
+            return
+        source, target, scale = self.image_rects()
+        y, x = source.y(), source.x()
+        pixels = np.ascontiguousarray(preview_pixels(
+            self.pixels[y:y+source.height(), x:x+source.width()]
+        ))
+        image_format = QImage.Format.Format_RGB888 if pixels.ndim == 3 else QImage.Format.Format_Grayscale8
+        # QImage borrows the array through drawImage, within this paint event.
+        row_bytes = pixels.nbytes//source.height()
+        image = QImage(pixels.data, source.width(), source.height(), row_bytes, image_format)
+        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform, not self.native_pixels)
+        painter.drawImage(target, image)
+        x0, y0, x1, y1 = self.bounds
+        painter.setClipRect(target)
+        painter.setPen(QPen(QColor("#68efe0"), 1.5))
+        painter.drawRect(QRectF(target.x()+(x0-x)*scale, target.y()+(y0-y)*scale,
+                                (x1-x0)*scale, (y1-y0)*scale))
+
+    def mousePressEvent(self, event):
+        if event.button() != Qt.MouseButton.LeftButton or self.pixels is None:
+            return
+        source, target, scale = self.image_rects()
+        point = event.position()
+        if target.left() <= point.x() < target.right() and target.top() <= point.y() < target.bottom():
+            x = source.x()+int((point.x()-target.x())/scale)
+            y = source.y()+int((point.y()-target.y())/scale)
+            self.selected.emit(x, y)
+
+
+class FocusGraph(QWidget):
+    def __init__(self, history):
+        super().__init__()
+        self.history = history
+        self.setFixedHeight(86)
+        self.setAccessibleName("Recent focus score history")
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.fillRect(self.rect(), QColor("#121c24"))
+        painter.setPen(QColor("#a8bbc7"))
+        if not self.history:
+            painter.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, "Waiting for focus measurements")
+            return
+        lo, hi = min(self.history), max(self.history)
+        painter.drawText(10, 18, f"Recent frames    Min {lo:,.1f}    Max {hi:,.1f}")
+        bottom = self.height()-10
+        painter.setPen(QColor("#2b3c47"))
+        for y in (31, (31+bottom)//2, bottom):
+            painter.drawLine(10, y, self.width()-10, y)
+        if len(self.history) >= 2:
+            span = max(hi-lo, abs(hi)*.02, 1e-9)
+            step = (self.width()-20)/(len(self.history)-1)
+            path = QPainterPath()
+            path.moveTo(10, bottom-(self.history[0]-lo)*(bottom-31)/span)
+            for i in range(1, len(self.history)):
+                path.lineTo(10+i*step, bottom-(self.history[i]-lo)*(bottom-31)/span)
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            painter.setPen(QPen(QColor("#68efe0"), 2))
+            painter.drawPath(path)
+
+
+class ZSlider(QSlider):
+    """Submit one target on a left-button release after an enabled drag."""
+
+    target_released = pyqtSignal(int)
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.MouseButton.LeftButton:
+            super().mousePressEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        commit = event.button() == Qt.MouseButton.LeftButton and self.isSliderDown()
+        super().mouseReleaseEvent(event)
+        if commit and self.isEnabled():
+            self.target_released.emit(self.value())
+
+    def wheelEvent(self, event):
+        event.ignore()
+
+
+def label(text="", *, muted=False, heading=False, wrap=False):
+    widget = QLabel(text)
+    widget.setTextFormat(Qt.TextFormat.PlainText)
+    widget.setProperty("muted", muted)
+    widget.setProperty("heading", heading)
+    widget.setWordWrap(wrap)
+    return widget
+
+
+def button(text, callback, *, enabled=True):
+    widget = QPushButton(text)
+    widget.setEnabled(enabled)
+    widget.clicked.connect(callback)
+    return widget
+
+
+def panel(title):
+    frame = QFrame()
+    frame.setProperty("panel", True)
+    layout = QVBoxLayout(frame)
+    layout.setContentsMargins(12, 10, 12, 12)
+    layout.setSpacing(7)
+    layout.addWidget(label(title, heading=True))
+    return frame, layout
+
+
+class Viewer(QWidget):
+    def __init__(self, args, directory):
+        super().__init__()
+        self.args, self.directory = args, directory
+        self.evidence = Evidence(directory)
+        self.context = mp.get_context("spawn")
+        self.stage = None
+        self.jog_buttons = []
+        self.z_drag_start = None
+        self.objective_slot = None
+        self.objective_choices = {}
+        self.objective_selector = None
+        self.process = self.slot = self.stop = self.frame = None
+        self.last_sequence = self.session = self.snapshot_number = self.saved_count = 0
+        self.had_error = False
+        self.paused = self.closing = self.error_seen = self.restarting = False
+        self.center = None
+        self.history = deque(maxlen=180)
+        self.display_times = deque(maxlen=60)
+        self.save_results = queue.Queue(maxsize=1)
+        self.save_thread = None
+        self.camera_controls = None
+        self.control_id = 0
+        self.control_pending = False
+        self.state = None
+        self.build_window()
+        self.timer = QTimer(self, singleShot=True, timerType=Qt.TimerType.PreciseTimer)
+        self.timer.timeout.connect(self.tick)
+
+    def build_window(self):
+        self.setObjectName("viewer")
+        self.setWindowTitle("FlakeFinder | Nikon DS-Fi3")
+        self.setStyleSheet(STYLE)
+        self.resize(1280, 840)
+        self.setMinimumSize(850, 580)
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(20, 16, 20, 12)
+        outer.setSpacing(12)
+
+        header = QHBoxLayout()
+        heading = label("Nikon DS-Fi3")
+        heading.setObjectName("title")
+        header.addWidget(heading)
+        header.addWidget(label("Live viewer", muted=True))
+        header.addStretch()
+        self.state_label = label()
+        self.status = label(muted=True)
+        header.addWidget(self.state_label)
+        header.addWidget(self.status, 0)
+        outer.addLayout(header)
+        self.set_status("Opening", "Connecting to camera")
+
+        body = QHBoxLayout()
+        body.setSpacing(14)
+        outer.addLayout(body, 1)
+        left = QVBoxLayout()
+        left.setSpacing(8)
+        body.addLayout(left, 1)
+        self.preview = Preview()
+        self.preview.selected.connect(self.select_roi)
+        left.addWidget(self.preview, 1)
+        self.information = label("Waiting for image metadata", muted=True, wrap=True)
+        self.telemetry = label(muted=True, wrap=True)
+        left.addWidget(self.information)
+        left.addWidget(self.telemetry)
+        self.focus_text = label("Focus score pending", wrap=True)
+        left.addWidget(self.focus_text)
+        self.graph = FocusGraph(self.history)
+        left.addWidget(self.graph)
+
+        sidebar = QScrollArea()
+        sidebar.setWidgetResizable(True)
+        sidebar.setFrameShape(QFrame.Shape.NoFrame)
+        sidebar.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        sidebar.setFixedWidth(320)
+        sidebar.viewport().setObjectName("sidebarViewport")
+        controls = QWidget()
+        controls.setObjectName("sidebar")
+        sidebar.setWidget(controls)
+        stack = QVBoxLayout(controls)
+        stack.setContentsMargins(0, 0, 3, 0)
+        stack.setSpacing(10)
+        body.addWidget(sidebar)
+
+        frame, layout = panel("Preview")
+        stack.addWidget(frame)
+        self.save_button = button("Save original TIFF", self.snapshot, enabled=False)
+        self.save_button.setObjectName("save")
+        self.save_button.setToolTip("Save the displayed frame at its original resolution and bit depth (S)")
+        layout.addWidget(self.save_button)
+        actions = QHBoxLayout()
+        self.pause_button = button("Pause preview", self.toggle_pause, enabled=False)
+        self.pause_button.setToolTip("Pause or resume the preview (Space)")
+        self.reconnect_button = button("Reconnect", self.reconnect)
+        actions.addWidget(self.pause_button)
+        actions.addWidget(self.reconnect_button)
+        layout.addLayout(actions)
+        self.zoom = QCheckBox("Focus region at 1:1")
+        self.zoom.toggled.connect(self.render)
+        layout.addWidget(self.zoom)
+        focus_row = QHBoxLayout()
+        self.metric = QComboBox()
+        self.metric.addItems(list(METRICS))
+        self.metric.setCurrentText(self.args.metric)
+        self.metric.currentTextChanged.connect(self.reset_focus)
+        self.metric.setAccessibleName("Focus metric")
+        focus_row.addWidget(self.metric, 1)
+        focus_row.addWidget(button("Reset graph", self.reset_focus))
+        layout.addLayout(focus_row)
+
+        frame, layout = panel("Camera settings")
+        stack.addWidget(frame)
+        exposure = QGridLayout()
+        self.exposure_mode = QComboBox()
+        self.exposure_mode.addItems(["Manual", "Auto"])
+        self.exposure_mode.setAccessibleName("Exposure mode")
+        self.exposure_ms = QLineEdit("40")
+        self.exposure_ms.setAccessibleName("Manual exposure in milliseconds")
+        self.exposure_mode.currentTextChanged.connect(
+            lambda mode: self.exposure_ms.setEnabled(mode == "Manual")
+        )
+        exposure.addWidget(self.exposure_mode, 0, 0)
+        exposure.addWidget(self.exposure_ms, 0, 1)
+        exposure.addWidget(label("ms", muted=True), 0, 2)
+        self.exposure_button = button("Apply exposure", self.apply_exposure, enabled=False)
+        self.white_button = button("White balance once", lambda: self.request_camera_control("white_balance"),
+                                   enabled=False)
+        layout.addLayout(exposure)
+        layout.addWidget(self.exposure_button)
+        layout.addWidget(self.white_button)
+        self.build_stage_controls(stack)
+        stack.addStretch()
+
+        self.message = label("Click the preview to position the focus region.", wrap=True)
+        outer.addWidget(self.message)
+        output = label(f"Output  ·  {self.directory}", muted=True)
+        output.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        output.setToolTip(str(self.directory))
+        outer.addWidget(output)
+        for key, callback in (("Space", self.pause_shortcut), ("S", self.snapshot), ("Escape", self.close)):
+            shortcut = QShortcut(QKeySequence(key), self)
+            shortcut.setAutoRepeat(False)
+            shortcut.activated.connect(callback)
+
+    def build_stage_controls(self, stack):
+        frame, layout = panel("Stage")
+        stack.addWidget(frame)
+        self.stage_text = label("Reading stage position", muted=True, wrap=True)
+        layout.addWidget(self.stage_text)
+        if getattr(self.args, "allow_objective_switch", False):
+            self.active_objective = label("Objective unavailable", wrap=True)
+            self.objective_selector = QComboBox()
+            self.objective_selector.setAccessibleName("Target objective")
+            self.objective_selector.setEnabled(False)
+            self.objective_selector.currentIndexChanged.connect(self.update_objective_button)
+            self.objective_button = button("Switch objective", self.confirm_objective, enabled=False)
+            layout.addWidget(self.active_objective)
+            layout.addWidget(self.objective_selector)
+            layout.addWidget(self.objective_button)
+        axes = "xyz" if getattr(self.args, "allow_jog", False) and self.args.xy_bounds else "z"
+        jogs = QGridLayout()
+        for row, axis in enumerate(axes):
+            for col, sign in enumerate((-1, 1)):
+                control = button(
+                    axis.upper() + (" −" if sign < 0 else " +"),
+                    lambda checked=False, a=axis, s=sign: self.stage.jog(a, s, self.camera_live()),
+                    enabled=False,
+                )
+                jogs.addWidget(control, row, col)
+                self.jog_buttons.append((axis, control))
+        layout.addLayout(jogs)
+        self.z_setup_button = button("Set Z bounds", self.configure_z, enabled=False)
+        layout.addWidget(self.z_setup_button)
+        self.z_label = label("Z target", muted=True)
+        layout.addWidget(self.z_label)
+        self.z_slider = ZSlider(Qt.Orientation.Horizontal)
+        self.z_slider.setAccessibleName("Z target in micrometres")
+        self.z_slider.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.z_slider.setEnabled(False)
+        self.z_slider.sliderPressed.connect(self.begin_z_drag)
+        self.z_slider.sliderMoved.connect(self.update_z_label)
+        self.z_slider.target_released.connect(self.commit_z_drag)
+        self.set_z_slider_range(self.args)
+        layout.addWidget(self.z_slider)
+
+    def start(self):
+        self.reconnect()
+        self.stage = open_stage(self.context, self.args, self.evidence, default_z=True)
+        self.timer.start(25)
+
+    def set_status(self, state, detail=""):
+        if state != self.state:
+            background, color = {
+                "Live": ("#173d35", "#94eed9"),
+                "Paused": ("#41341d", "#f7d990"),
+                "Stale": ("#41341d", "#f7d990"),
+                "Stopped": ("#492a2b", "#ffb7b3"),
+            }.get(state, ("#243744", "#d5e7f1"))
+            self.state_label.setStyleSheet(
+                f"background: {background}; color: {color}; border-radius: 8px; "
+                "padding: 4px 10px; font-weight: 700;"
+            )
+            self.state_label.setText(state)
+            self.state = state
+        self.status.setText(detail)
+
+    def confirm_objective(self):
+        if not self.camera_live() or not self.stage or not self.stage.ready("objective"):
+            return
+        latest = self.stage.latest
+        source, height = latest["objective_slot"], latest["z"]
+        target = self.objective_selector.currentData()
+        slots = latest["objective_slots"]
+        if target not in slots or target == source:
+            return
+        answer = QMessageBox.question(
+            self, "Confirm objective switch",
+            f"Switch from {slots[source]:g}× to {slots[target]:g}× at Z {height:.2f} µm?\n\n"
+            "Nikon may also move Z automatically. Confirm clearance for the full switch "
+            "and any configured jog bounds with the incoming objective.",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if answer == QMessageBox.StandardButton.Yes:
+            self.stage.select_objective(source, target, height, self.camera_live())
+
+    def update_objective_button(self):
+        self.objective_button.setEnabled(
+            self.objective_selector.isEnabled() and self.objective_selector.currentIndex() >= 0
+        )
+
+    def update_objective_controls(self, live):
+        latest = self.stage.latest or {}
+        slot, slots = latest.get("objective_slot"), latest.get("objective_slots", {})
+        if slot in slots:
+            self.active_objective.setText(f"Objective {slots[slot]:g}× (slot {slot})")
+            if self.objective_slot is not None and self.objective_slot != slot:
+                self.history.clear()
+                self.graph.update()
+            self.objective_slot = slot
+        else:
+            self.active_objective.setText("Objective unavailable")
+        choices = {index: power for index, power in sorted(slots.items()) if index != slot}
+        if choices != self.objective_choices:
+            self.objective_choices = choices
+            self.objective_selector.clear()
+            for index, power in choices.items():
+                self.objective_selector.addItem(f"{power:g}× (slot {index})", index)
+            self.objective_selector.setCurrentIndex(-1)
+            self.objective_selector.setPlaceholderText("Select objective")
+        ready = live and self.stage.ready("objective") and not (
+            self.stage.queued_jog or isinstance(self.stage.pending, tuple)
+        )
+        self.objective_selector.setEnabled(ready)
+        self.update_objective_button()
+
+    def apply_exposure(self):
+        try:
+            value = None if self.exposure_mode.currentText() == "Auto" else round(float(self.exposure_ms.text())*1000)
+            if value is not None and not 100 <= value <= 1_000_000:
+                raise ValueError
+        except (ValueError, OverflowError):
+            self.message.setText("Enter a manual exposure from 0.1 to 1000 ms.")
+            return
+        self.request_camera_control("exposure", value)
+
+    def request_camera_control(self, action, value=None):
+        if self.control_pending or not self.camera_live():
+            return
+        self.control_id += 1
+        try:
+            self.camera_controls.put_nowait((self.control_id, action, value))
+        except queue.Full:
+            return
+        self.control_pending = True
+        self.message.setText("Applying camera setting…")
+
+    def configure_z(self):
+        if not self.z_setup_available():
+            return
+        current = self.args.z_bounds
+        readback = self.stage.snapshot()
+        height = readback["z_um"] if readback else None
+        if current is None and height is not None:
+            current = (height-2., height+2.)
+        scale = self.args.z_command_units_per_um or 20.
+        initial = "" if current is None else f"{current[0]:g} {current[1]:g} {scale:g}"
+        value, accepted = QInputDialog.getText(
+            self, "Z jog settings",
+            "Enter minimum Z, maximum Z (µm), and controller units per µm.\n"
+            "Confirm the bounds for the current sample and objective.",
+            text=initial,
+        )
+        if not accepted or self.closing or not self.z_setup_available():
+            return
+        new_args = copy(self.args)
+        try:
+            lo, hi, scale = map(float, value.split())
+            new_args.z_bounds = [lo, hi]
+            new_args.z_command_units_per_um = scale
+            stage_options(new_args, default_z=True)
+            self.set_z_slider_range(new_args)
+        except ValueError as exc:
+            self.message.setText(f"Z bounds not set: {exc}")
+            return
+        self.stage.close()
+        self.stage = None
+        self.stage = open_stage(self.context, new_args, self.evidence, default_z=True)
+        self.args = new_args
+        self.message.setText("Checking live Z against the new bounds.")
+
+    def set_z_slider_range(self, args):
+        lo, hi = args.z_bounds or (0, 1)
+        scale = args.z_command_units_per_um if args.z_bounds else 1
+        count = (hi-lo)*scale
+        if not 0 <= count <= 2_147_483_647:
+            raise ValueError("Z bounds exceed the slider range at the configured command scale")
+        self.z_origin, self.z_scale = lo, scale
+        self.z_drag_start = None
+        self.z_slider.setEnabled(False)
+        self.z_slider.setRange(0, math.floor(count + 1e-9))
+
+    def z_setup_available(self):
+        stage = self.stage
+        return bool(stage and not stage.queued_jog and not isinstance(stage.pending, tuple)
+                    and not (stage.latest and stage.latest["motion_fault"]))
+
+    def begin_z_drag(self):
+        self.z_drag_start = self.z_slider.value() if self.z_slider.isEnabled() else None
+
+    def update_z_label(self, value):
+        self.z_label.setText(f"Z target  {self.z_origin+value/self.z_scale:.3f} µm")
+
+    def commit_z_drag(self, value):
+        start, self.z_drag_start = self.z_drag_start, None
+        if start is None or start == value or not self.camera_live() or not self.stage.ready("z"):
+            return
+        lo, hi = self.args.z_bounds
+        target = min(hi, max(lo, self.z_origin+value/self.z_scale))
+        if abs(target-self.stage.latest["z"]) >= .5/self.z_scale:
+            self.stage.jog_to_z(target, self.camera_live())
+
+    def camera_live(self):
+        return (self.frame is not None and not (self.paused or self.closing or self.restarting)
+                and self.process.is_alive() and preview_ready(self.statistics))
+
+    def reconnect(self):
+        if self.closing or self.restarting:
+            return
+        if self.process is not None and self.process.is_alive():
+            self.restarting = True
+            self.restart_started = time.monotonic()
+            self.stop.set()
+            self.reconnect_button.setEnabled(False)
+            self.set_status("Reconnecting", "Waiting for camera session to close")
+            return
+        if self.process is not None:
+            self.process.join(0)
+            self.process.close()
+            self.process = None
+        self.session += 1
+        self.session_dir = self.directory/f"camera_{self.session:02d}"
+        self.slot = LatestFrame(self.context)
+        self.stop = self.context.Event()
+        self.last_sequence = 0
+        self.error_seen = self.paused = False
+        self.frame = None
+        self.history.clear()
+        self.graph.update()
+        self.render()
+        self.display_times.clear()
+        self.focus_text.setText("Focus score pending")
+        self.information.setText("Waiting for image metadata")
+        self.telemetry.clear()
+        self.save_button.setEnabled(False)
+        self.pause_button.setEnabled(False)
+        self.pause_button.setText("Pause preview")
+        self.reconnect_button.setEnabled(True)
+        self.set_status("Opening", "Connecting to camera")
+        self.open_started = time.monotonic()
+        if self.camera_controls is not None:
+            self.camera_controls.close()
+        self.camera_controls = self.context.Queue(maxsize=1)
+        self.control_pending = False
+        process = self.context.Process(
+            target=acquire, args=(self.slot, self.stop, camera_options(self.args), self.session_dir,
+                                  self.camera_controls)
+        )
+        process.start()
+        self.process = process
+        self.evidence.log("Live camera process started", session=self.session, pid=process.pid)
+
+    def reset_focus(self):
+        self.history.clear()
+        if self.frame is not None:
+            self.measure()
+        self.graph.update()
+
+    def pause_shortcut(self):
+        if QApplication.focusWidget() is not self.exposure_ms:
+            self.toggle_pause()
+
+    def toggle_pause(self):
+        if self.frame is None or self.closing or self.restarting:
+            return
+        self.paused = not self.paused
+        self.z_drag_start = None
+        self.pause_button.setText("Resume preview" if self.paused else "Pause preview")
+        self.message.setText("Preview paused. Save captures the displayed frame." if self.paused
+                             else "Live preview resumed.")
+        self.display_times.clear()
+
+    def measure(self):
+        x0, y0, x1, y1 = roi_bounds(self.frame.pixels.shape, self.center, self.args.roi_size)
+        roi = self.frame.pixels[y0:y1, x0:x1]
+        metric = self.metric.currentText()
+        value = score(roi, metric)
+        self.history.append(value)
+        saturated = float(np.mean(roi == np.iinfo(roi.dtype).max))*100
+        self.focus_text.setText(
+            f"{metric.capitalize()}  {value:,.2f}   ·   ROI {x1-x0} × {y1-y0} px   ·   Saturated {saturated:.2f}%"
+        )
+        self.graph.update()
+
+    def render(self):
+        pixels = None if self.frame is None else self.frame.pixels
+        bounds = None if pixels is None else roi_bounds(pixels.shape, self.center, self.args.roi_size)
+        self.preview.set_frame(pixels, bounds, self.zoom.isChecked())
+
+    def select_roi(self, x, y):
+        self.center = (x, y)
+        self.reset_focus()
+        self.render()
+
+    def snapshot(self):
+        if self.frame is None or self.closing or self.restarting or self.save_thread is not None:
+            return
+        self.snapshot_number += 1
+        path = self.directory/f"snapshot_{self.snapshot_number:04d}.tif"
+        frame = self.frame
+        context = {"paused": self.paused, "metric": self.metric.currentText(),
+                   "roi_xyxy": roi_bounds(frame.pixels.shape, self.center, self.args.roi_size),
+                   "saved_at": datetime.now().astimezone().isoformat()}
+        if self.stage:
+            context["stage_at_snapshot_request"] = self.stage.snapshot()
+        self.save_button.setEnabled(False)
+        self.message.setText("Saving full-resolution TIFF…")
+
+        def save():
+            try:
+                result = {"ok": True, **save_snapshot(path, frame, context)}
+            except Exception as exc:
+                result = {"ok": False, "error": error_detail(exc)}
+            self.save_results.put(result)
+
+        self.save_thread = threading.Thread(target=save, name="viewer-snapshot")
+        self.save_thread.start()
+
+    def collect_snapshot(self):
+        try:
+            saved = self.save_results.get_nowait()
+        except queue.Empty:
+            return
+        self.save_thread = None
+        self.evidence.log("SNAPSHOT RESULT", **saved)
+        self.saved_count += int(saved["ok"])
+        self.had_error |= not saved["ok"]
+        self.message.setText(f"Saved in {saved['write_s']:.3f} s to {saved['path']}" if saved["ok"]
+                             else "Snapshot failed: "+saved["error"]["message"])
+
+    def update_frame_status(self, now, alive):
+        if self.frame is not None:
+            m, s = self.frame.metadata, self.statistics
+            age = max(0, now-s["published_monotonic_s"])
+            displayed = recent_fps(self.display_times, time.monotonic())
+            state = "Paused" if self.paused else "Stale" if age >= 2 else "Live"
+            if alive and not (self.closing or self.restarting):
+                self.set_status(state, f"Frame {m['frame_number']}  ·  Age {age:.2f} s"+stability_text(s))
+            self.information.setText(
+                f"{m['width']} × {m['height']}  {m['color_format']}   ·   "
+                f"Exposure {exposure_label(m)}   ·   Gain code {m['gain']}"
+            )
+            self.telemetry.setText(
+                f"Camera {s['fps']:.1f} fps   ·   Display {displayed:.1f} fps   ·   "
+                f"Skipped {s['skipped']}   ·   Recovered errors {s['recovered_errors']}"
+            )
+        last_publish = self.slot.heartbeat.value or self.open_started
+        if alive and not (self.closing or self.restarting) and now-last_publish > self.args.timeout+3:
+            self.set_status("Stale", "Camera unresponsive. Reconnect or close the viewer.")
+        if not alive and not self.error_seen:
+            self.error_seen = True
+            path = self.session_dir/"result.json"
+            result = json.loads(path.read_text()) if path.exists() else {
+                "status": "failed", "error": {"message": f"Camera process ended with code {self.process.exitcode}"}
+            }
+            self.had_error |= result["status"] != "complete"
+            self.evidence.log("CAMERA PROCESS ENDED", result=result)
+            reason = result.get("error", {}).get("message", result["status"])
+            self.message.setText(f"Camera stopped: {reason}. See the camera log or click Reconnect.")
+        if not alive and not (self.closing or self.restarting):
+            self.set_status("Stopped", "Displayed frame is stale" if self.frame is not None else "Camera unavailable")
+
+    def update_stage(self, live):
+        self.stage_text.setText(self.stage.tick(live))
+        self.z_setup_button.setEnabled(self.z_setup_available())
+        if self.objective_selector is not None:
+            self.update_objective_controls(live)
+        idle = not (self.stage.queued_jog or isinstance(self.stage.pending, tuple))
+        for axis, control in self.jog_buttons:
+            control.setEnabled(live and idle and self.stage.ready(axis))
+        ready = live and idle and self.stage.ready("z")
+        if not ready:
+            self.z_drag_start = None
+            self.z_label.setText("Z target")
+        self.z_slider.setEnabled(ready)
+        if ready and self.z_drag_start is None:
+            value = round((self.stage.latest["z"]-self.z_origin)*self.z_scale)
+            self.z_slider.setValue(max(self.z_slider.minimum(), min(self.z_slider.maximum(), value)))
+            self.update_z_label(self.z_slider.value())
+
+    def tick(self):
+        tick_started = time.perf_counter()
+        now = time.monotonic()
+        if not (self.paused or self.closing or self.restarting):
+            update = self.slot.read(self.last_sequence)
+            if update is not None:
+                self.last_sequence, self.frame, self.statistics = update
+                reply = self.statistics.get("control_result")
+                if self.control_pending and reply and reply["id"] == self.control_id:
+                    self.control_pending = False
+                    self.message.setText(reply["message"])
+                    self.history.clear()
+                self.measure()
+                self.render()
+                self.display_times.append(time.monotonic())
+        self.collect_snapshot()
+        alive = self.process.is_alive()
+        self.update_frame_status(now, alive)
+        live = self.camera_live()
+        self.exposure_button.setEnabled(live and not self.control_pending)
+        self.white_button.setEnabled(live and not self.control_pending)
+        self.pause_button.setEnabled(self.frame is not None and not (self.closing or self.restarting))
+        self.save_button.setEnabled(self.pause_button.isEnabled() and self.save_thread is None)
+        if self.stage and not self.closing:
+            self.update_stage(live)
+        if self.restarting and not self.closing:
+            alive = self.stop_overdue_camera(alive, now, self.restart_started)
+            if not alive:
+                self.restarting = False
+                self.reconnect()
+            else:
+                self.set_status("Reconnecting", "Waiting for camera session to close")
+        if self.closing:
+            alive = self.stop_overdue_camera(alive, now, self.close_started)
+            if not alive and self.save_thread is None:
+                self.timer.stop()
+                super().close()
+                return
+            self.set_status("Closing", "Finishing TIFF write" if self.save_thread is not None else "Closing camera")
+        spent_ms = round((time.perf_counter()-tick_started)*1000)
+        self.timer.start(max(1, 25-spent_ms))
+
+    def stop_overdue_camera(self, alive, now, started):
+        if alive and now-started > 2:
+            self.evidence.log("Forced camera process termination; SDK cleanup could not finish")
+            self.had_error = True
+            self.process.terminate()
+            self.process.join(.1)
+            return self.process.is_alive()
+        return alive
+
+    def closeEvent(self, event):
+        if self.process is None or (self.closing and not self.process.is_alive() and self.save_thread is None):
+            event.accept()
+            return
+        event.ignore()
+        if not self.closing:
+            self.closing = True
+            self.close_started = time.monotonic()
+            self.stop.set()
+            self.setEnabled(False)
+
+    def callback_error(self, kind, exc, tb):
+        detail = error_detail(exc)
+        detail["traceback"] = "".join(traceback.format_exception(kind, exc, tb))
+        self.evidence.log("VIEWER UI FAILED", error=detail)
+        self.had_error = True
+        QApplication.quit()
+
+    def shutdown(self):
+        self.timer.stop()
+        if self.stop is not None:
+            self.stop.set()
+        if self.stage:
+            self.stage.close()
+        if self.process is not None:
+            self.process.join(2)
+            if self.process.is_alive():
+                self.had_error = True
+                self.process.terminate()
+                self.process.join(1)
+            self.process.close()
+        if self.camera_controls is not None:
+            self.camera_controls.close()
+        if self.save_thread is not None:
+            self.save_thread.join()
+            self.collect_snapshot()
+
+
+def run(args, app):
+    output = args.output or local_run_path("viewer", getattr(args, "output_root", None))
+    directory = new_run_directory(output).resolve()
+    print(f"Live viewer output: {directory}\nClose NIS and other camera tests first. No images are saved automatically.",
+          flush=True)
+    viewer = Viewer(args, directory)
+    old_hook = sys.excepthook
+    try:
+        sys.excepthook = viewer.callback_error
+        viewer.start()
+        viewer.show()
+        app.exec()
+    except BaseException:
+        viewer.had_error = True
+        raise
+    finally:
+        sys.excepthook = old_hook
+        viewer.shutdown()
+        write_json(directory/"viewer.json", {
+            "status": "needs_review" if viewer.had_error else "complete",
+            "camera_sessions": viewer.session, "requested_snapshots": viewer.snapshot_number,
+            "completed_snapshots": viewer.saved_count, "automatic_image_saving": False,
+        })
+    return 2 if viewer.had_error else 0
