@@ -15,7 +15,7 @@ def options(args, *, default_z=False):
     jog = getattr(args, 'allow_jog', False)
     objective_switch = getattr(args, 'allow_objective_switch', False)
     if objective_switch and getattr(args, 'backend', 'auto') == 'opencv':
-        raise ValueError('Objective selection requires the Tk viewer')
+        raise ValueError('Objective selection requires the PyQt6 viewer')
     xyz = getattr(args, 'xyz', False)
     xy_bounds = args.xy_bounds if jog else None
     z_bounds = getattr(args, 'z_bounds', None)
@@ -44,7 +44,7 @@ def options(args, *, default_z=False):
             'read_xy': xyz or jog or objective_switch, 'default_z': default_z}
 
 
-def jog_xy(xy, axis, delta, bounds):
+def jog_xy(xy, axis, delta, bounds, settle=.2):
     intervals = (bounds[:2], bounds[2:])
 
     def check(point):
@@ -60,7 +60,7 @@ def jog_xy(xy, axis, delta, bounds):
     increments = [0., 0.]
     increments[axis] = delta
     xy.serial.write(f'mor {increments[0]:.9f} {increments[1]:.9f}\r\n'.encode('ascii'))
-    actual = wait_at(lambda: check(xy.position_native()), target, .0005, 4., .2)
+    actual = wait_at(lambda: check(xy.position_native()), target, .0005, 4., settle)
     return start, target, actual
 
 

@@ -14,6 +14,7 @@ from .camera import ConstantSettings, NikonCamera
 from .focus import estimate_focus, tenengrad
 from .images import gray, write_json
 from .local_output import local_run_path
+from .map_preview import MapPreview, OperatorStop
 from .motion import wait_at
 from .z_diagnostics import open_owner, read_property
 
@@ -78,10 +79,12 @@ class RelativeZ:
         if not math.isfinite(target) or not self.args.z_min <= target <= self.args.z_max:
             raise ValueError(f'Z {target:g} um lies outside the approved interval')
 
-    def move(self, target):
+    def move(self, target, *, expected_z=None, dwell_s=None):
         self.check(target)
         current = self.position()
         self.check(current)
+        if expected_z is not None and abs(current-expected_z) > self.args.tolerance:
+            raise RuntimeError(f"Unexpected Z before move: expected {expected_z}, read {current}")
         raw = round((target-current)*self.args.command_units_per_um)
         if not -(2**31) <= raw < 2**31:
             raise ValueError('Relative command exceeds signed 32-bit range')
@@ -91,8 +94,9 @@ class RelativeZ:
             raise ValueError('Requested height cannot be represented within tolerance')
         if raw:
             self.drive.MoveRelative(raw)
+        dwell = self.args.settle if dwell_s is None else dwell_s
         return float(wait_at(self.position, target, self.args.tolerance,
-                             self.args.timeout, self.args.settle))
+                             self.args.timeout, dwell))
 
     def abort(self):
         self.drive.AbortZ()
@@ -207,6 +211,7 @@ def collect(camera, z, args, directory):
             raise RuntimeError('Active objective changed during the focus stack')
 
     best = None
+    crop_only = getattr(args,'crop_only',False)
     motion_attempted = False
     start_time = time.perf_counter()
     try:
@@ -246,6 +251,10 @@ def collect(camera, z, args, directory):
                     write_json(out/'stack.json', journal)
                     t0 = time.perf_counter()
                     motion_attempted = True
+                    if isinstance(camera, MapPreview):
+                        camera.label = f'{direction} {target:.2f} um'
+                        camera.checkpoint()
+                        check_objective()
                     z.move(float(target))
                     move_s = time.perf_counter()-t0
                     for repeat in range(args.repeats):
@@ -283,18 +292,30 @@ def collect(camera, z, args, directory):
                         rows.append({**row, 'metadata':frame.metadata})
                         write_json(out/'stack.json', journal)
                         if best is None or row['log_energy'] > best[0]:
-                            best = (row['log_energy'], frame.pixels.copy(), dict(row), frame.metadata)
+                            best_pixels = crop if crop_only else frame.pixels
+                            best = (row['log_energy'], best_pixels.copy(), dict(row), frame.metadata)
                     print(f'{direction:7s} Z={after_z:.4f} um  LoG={row["log_energy"]:.5g}  move/settle={move_s:.3f}s', flush=True)
         check_objective()
         journal['operation'] = {'action':'return_to_start', 'target_um':initial}
         write_json(out/'stack.json', journal)
+        if isinstance(camera, MapPreview):
+            camera.checkpoint()
+            check_objective()
         journal['final_z_um'] = z.move(initial)
         journal['focus'] = summarize(rows)
         save_png(out/'best_sample.png', best[1])
         journal['best_sample'] = {'measurement':best[2], 'metadata':best[3],
+                                  'image_region':'roi' if crop_only else 'full_frame',
                                   'note':'Best observed single LoG sample; not a newly acquired fitted-focus image.'}
         journal.update(status='complete', operation={'action':'finished'}, elapsed_s=time.perf_counter()-start_time)
         write_json(out/'stack.json', journal)
+    except OperatorStop:
+        journal.update(status='stopped', elapsed_s=time.perf_counter()-start_time)
+        if best is not None:
+            save_png(out/'best_sample.png',best[1])
+        write_json(out/'stack.json',journal)
+        (out/'SUMMARY.md').write_text(f'Operator stopped the stack after {len(rows)} samples. See stack.json and measurements.csv.',encoding='utf8')
+        return journal
     except BaseException as exc:
         journal.update(status='failed', error=f'{type(exc).__name__}: {exc}')
         if motion_attempted:
@@ -330,9 +351,10 @@ def report(out, journal):
         ax.set(xlabel='Measured Z [um]', ylabel=metric)
         ax.legend()
     clipped = max(r['clipped_channel_fraction'] for r in journal['frames'])
+    best_region = 'crop' if journal.get('settings', {}).get('crop_only') else 'full frame'
     lines += [f'Maximum clipped channel fraction: {clipped:.2%}. Inspect clipping before trusting focus/color comparisons.', '',
               'Boundary peak: change the operator-approved interval and repeat. Flat/multiple peaks: inspect the saved ROI and exposure before widening the sweep.', '',
-              'best_sample.png is the original full frame with highest single-sample LoG score; the stage returns to its starting height, not the fitted peak.']
+              f'best_sample.png saves the original {best_region} with the highest single-sample LoG score. The stage returned to its starting height.']
     fig.tight_layout()
     fig.savefig(out/'focus_curves.png')
     plt.close(fig)
@@ -357,7 +379,7 @@ def main(args):
             args.objective = magnification
             args.objective_slot = slot
             print(f'Objective: {magnification:g}x (Nikon slot {slot})', flush=True)
-            with NikonCamera(args.dll) as camera:
+            with MapPreview(args.dll) as camera:
                 journal = collect(camera, z, args, out)
     except BaseException as exc:
         if not (out/'SUMMARY.md').exists():
@@ -365,6 +387,8 @@ def main(args):
         print(f'Stack stopped: {exc}. Evidence: {out.resolve()}',flush=True)
         return 2
     try:
+        if journal['status'] == 'stopped':
+            return 0
         report(out,journal)
     except Exception as exc:
         (out/'SUMMARY.md').write_text(f'Acquisition COMPLETE and returned to start; plot/report generation failed: {exc}. All measurements are in stack.json and measurements.csv.\n',encoding='utf8')

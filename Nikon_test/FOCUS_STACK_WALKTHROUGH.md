@@ -1,5 +1,7 @@
 # One useful experiment: focus through a real cross
 
+For a grid of crosses, use the [3D focus mapping walkthrough](RECOVER_MAP.md). It covers teaching the grid, the A–B–A timing and repeatability pilot, the serpentine scan, and the stitched images for each objective.
+
 This is the next lab workflow. You do **not** need to rerun `lab-check`, three COM routes, storage benchmarks or Z-watch first. The experiment uses the existing camera acquisition code and generated NikonLV interface, reads Z in micrometres, and sends bounded relative moves. It does not use the older automated stack/grid wrapper with its unresolved shared command/readback conversion.
 
 Bounded 50x stacks completed on the microscope, including acquisition at each
@@ -27,7 +29,7 @@ Example only: if your actual starting height is **78.15 µm** and you approve **
 python Nikon_test/run_focus_stack.py --half-range 0.5 --step 0.1 --z-min 77.5 --z-max 78.8 --command-units-per-um 20 --allow-motion --output-root 'C:\src\flakefinder'
 ```
 
-Select the objective before starting and use the actual safe Z limits. The stack reads the active slot and magnification from Nikon and records both. If supplied, `--objective` checks an expected magnification and stops on a mismatch. In half-range mode, the range is centered on the Z read at startup and is limited to 20 um on either side. The program validates the complete interval, camera settings and ROI before the first move. Every run gets a unique folder under `%LOCALAPPDATA%\FlakeFinder` by default, with system temp as a fallback. Use `--output-root` to choose another local directory.
+Select the objective before starting and use the actual safe Z limits. The stack reads the active slot and magnification from Nikon and records both. If supplied, `--objective` checks an expected magnification and stops on a mismatch. In half-range mode, the range is centered on the Z read at startup and is limited to 20 um on either side. The program validates the complete interval, camera settings and ROI before the first move. Every run gets a unique folder under `C:\src\flakefinder` by default. Use `--output-root` to choose another local directory.
 
 A 1 µm total range is an example for a small first excursion, not a claim that it brackets focus at every magnification. Low-magnification focus curves may need a wider range after examining the first data. Increase only within operator-approved clearance.
 
@@ -71,7 +73,7 @@ Open the printed run folder:
 | `measurements.csv` | Requested and actual Z, each repeat's score, acquisition time, move/settle time, brightness and clipped channel fraction |
 | `roi_*.png` | Real cross appearance at every height/repeat; retains data for trying other metrics/sigmas at home |
 | `stack.json` | Complete settings, ROI coordinates, per-frame camera metadata, partial progress and errors |
-| `best_sample.png` | Best observed full frame according to a single LoG measurement; inspect it visually |
+| `best_sample.png` | Best observed full frame or crop by a single LoG measurement, according to the output option |
 | `run.json` | Source hashes and run timestamp |
 
 A clear interior peak in both sweeps is promising. A peak at the boundary means the interval did not bracket that metric's maximum. Flat curves call for inspecting ROI/exposure and then adjusting range. Multiple peaks can reflect sample structure, noise, clipping or metric behavior. Forward/reverse disagreement measures combined direction/history dependence; it is not automatically mechanical backlash or a calibrated uncertainty.
@@ -84,7 +86,7 @@ The LoG score is mean squared convolution with `Gxx + Gyy`, using sigma 1 pixel 
 
 The example produces 66 crops plus one full PNG, not 66 full TIFFs. At RGB8 the uncompressed pixel payload is approximately 52 MB of crops plus 17.7 MB for the best full frame; PNG size depends on image content. `--repeats 1` reduces storage but removes within-height repeat information. Crops up to 1024 pixels per side are supported; use a larger ROI only when needed.
 
-Acquisition defaults to local storage. Copy useful runs into `results/focus_stacks/` afterward. Add `--full-frames` to keep one full PNG per sampled height and direction alongside the crops. Timing columns distinguish move/settle and acquisition/readback from image encoding and writing. Total runtime includes writes.
+Acquisition defaults to local storage. Copy useful runs into `results/focus_stacks/` afterward. Add `--full-frames` to keep one full PNG per sampled height and direction alongside the crops. Use `--crop-only` to keep the same fixed ROI in every output image, including `best_sample.png`. Timing columns distinguish move/settle and acquisition/readback from image encoding and writing. Total runtime includes writes.
 
 For ordinary exceptions, a short failure summary and all completed measurements remain. For native termination, `stack.json` and the initial INCOMPLETE summary identify the last requested operation; absence of completion is not a pass. Do not infer that the microscope itself is defective. Bring the entire compact run folder home, including incomplete runs.
 

@@ -6,7 +6,7 @@ From the repository root, start the viewer with camera startup measurement and r
 python -m Nikon_test.calibration view --xyz --stability-seconds 15 --output-root 'C:\src\flakefinder'
 ```
 
-Use the established Nikon startup sequence, then close other camera consumers before opening the viewer. Keep a textured subject centered at fixed focus and illumination, with manual exposure and fixed gain. Leave it still until the startup measurement finishes. The viewer prints the run directory. It defaults to a unique folder under `%LOCALAPPDATA%\FlakeFinder` or the system temp directory. `--output-root` selects another root. Choose a local disk for acquisition and copy selected results into the repository afterward.
+Use the established Nikon startup sequence, then close other camera consumers before opening the viewer. Keep a textured subject centered at fixed focus and illumination, with manual exposure and fixed gain. Leave it still until the startup measurement finishes. The viewer prints the run directory. It defaults to a unique folder under `C:\src\flakefinder`. `--output-root` selects another root. Choose a local disk for acquisition and copy selected results into the repository afterward.
 
 | Question | Small experiment | Read the outcome |
 |---|---|---|
@@ -19,20 +19,20 @@ The startup estimate compares one-second bins against the median of the final th
 
 ## Exposure, white balance and frame rates
 
-In Tk, select **Auto** or **Manual** and click **Apply exposure**. The entry uses
+Under **Camera settings**, select **Auto** or **Manual** and click **Apply exposure**. The entry uses
 milliseconds. Enter 40 for 40 ms in Manual mode and check the exposure reported
 in the status line. With a neutral area in view, **White balance once** runs the
 DS-Fi3 one-push command. Set these before measuring and hold them fixed during
 the comparison.
 
-Camera delivery and Tk display FPS report the last two seconds. On BOLOTIN18,
-40 ms manual exposure yielded about 15 camera fps, and the updated Tk preview
+Camera delivery and display FPS report the last two seconds. On BOLOTIN18,
+40 ms manual exposure yielded about 15 camera fps, and the former Tk preview
 averaged 14.1 fps in a short comparison. Auto exposure at 147 to 194 ms yielded
 about 5 to 6 camera fps. OpenCV shows the exposure mode in its status line.
 
 ## Viewer jogs
 
-Tk shows live Z, a slider, and Z jog buttons by default. **Set Z bounds**
+The PyQt6 viewer shows live Z, a slider, and Z jog buttons in the **Stage** panel. **Set Z bounds**
 suggests a range 2 um below and above live Z and the verified lab command
 scale of 20 units per um. Accept or edit the three values for the current
 sample and objective. The bounds apply for that session. The controls
@@ -52,19 +52,19 @@ For example, **only if** the starting height and sample/objective clearance fit 
 python -m Nikon_test.calibration view --xyz --z-bounds 77.5 78.8 --z-command-units-per-um 20 --output-root 'C:\src\flakefinder'
 ```
 
-Click one axis button, then wait for the resulting position. In Tk, the Z
-target slider sends one move when released and selects in 0.05 um increments
+Click one axis button, then wait for the resulting position. In PyQt6, drag the
+Z target handle and release it to request one move. The slider selects in 0.05 um increments
 at scale 20. The Z controls are disabled if live Z is outside the configured
 bounds. The status line gives the reason. The viewer sends single-axis relative jogs using the repository's Tango and Nikon interfaces and waits for readback. It locks further jogs in that session on a rejected or failed move, or loss of feedback on a configured axis. Check the stage position at the instrument before reopening after a fault. For continuing or uncertain physical motion, use the verified controller stop. The viewer's close button closes the application.
 
-The XYZ readback and jog buttons are available in both Tk and OpenCV. Readback attached to snapshots is the most recent separate position sample when you press **S**. The sample age is recorded. Use the stack workflow for images with before-and-after Z readings.
+The XYZ readback and jog buttons are available in both PyQt6 and OpenCV. Readback attached to snapshots is the most recent separate position sample when you press **S**. The sample age is recorded. Use the stack workflow for images with before-and-after Z readings.
 
-## Objective selection in Tk
+## Objective selection in PyQt6
 
 Enable the selector explicitly:
 
 ```powershell
-python -m Nikon_test.calibration view --backend tk --allow-objective-switch --output-root 'C:\src\flakefinder'
+python -m Nikon_test.calibration view --backend qt --allow-objective-switch --output-root 'C:\src\flakefinder'
 ```
 
 The selector lists the configured objectives by slot. Select a different

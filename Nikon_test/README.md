@@ -1,14 +1,10 @@
 # Nikon camera diagnostic and capture
 
-For a visit without Codex access, follow [LAB_WALKTHROUGH.md](LAB_WALKTHROUGH.md).
-It now targets unresolved issues using `python Nikon_test/run_followup.py`:
-Nikon Z binding/connection comparisons, independent XY readback, camera error
-recovery, local/network storage comparison and small manual focus stacks.
-Image retention is bounded; the large original benchmarks need not be repeated.
+Start with [the lab walkthrough](LAB_WALKTHROUGH.md) to measure camera throughput and tune XY and Z settling before mapping the grid.
 
 For a direct live image, close NIS and run `python -m Nikon_test.calibration view --output-root 'C:\src\flakefinder'`.
 It shows exposure/gain, frame rates, frame age, a clickable focus region and a
-sharpness graph. Tk also provides exposure, white balance and an opt-in Z slider.
+sharpness graph. The PyQt6 viewer also provides exposure, white balance and an opt-in Z slider.
 See [viewer setup](VIEWER_LAB.md). Space pauses the preview, and S saves one full-resolution original
 TIFF. Nothing is saved as an image automatically. Close the viewer before other
 camera tests. Pass `--output-root 'C:\src\flakefinder'` to use the lab data folder.

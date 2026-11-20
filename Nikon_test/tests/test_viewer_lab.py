@@ -42,7 +42,7 @@ class ViewerLabTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 options(command.parse_args(['view', *args]))
 
-    def test_default_tk_z_controls_wait_for_bounds_and_launch_bounds_enable_z(self):
+    def test_default_qt_z_controls_wait_for_bounds_and_launch_bounds_enable_z(self):
         command = parser()
         initial = options(command.parse_args(['view']), default_z=True)
         self.assertTrue(initial['default_z'])
@@ -54,7 +54,7 @@ class ViewerLabTests(unittest.TestCase):
         self.assertEqual(configured['z_bounds'], [60, 120])
         self.assertIsNone(configured['xy_bounds'])
 
-    def test_objective_selection_opts_in_and_requires_tk(self):
+    def test_objective_selection_opts_in_and_requires_qt(self):
         command = parser()
         self.assertTrue(options(command.parse_args(['view', '--allow-objective-switch']))['objective_switch'])
         with self.assertRaises(ValueError):
