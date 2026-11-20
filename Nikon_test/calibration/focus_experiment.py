@@ -79,10 +79,12 @@ class RelativeZ:
         if not math.isfinite(target) or not self.args.z_min <= target <= self.args.z_max:
             raise ValueError(f'Z {target:g} um lies outside the approved interval')
 
-    def move(self, target):
+    def move(self, target, *, expected_z=None, dwell_s=None):
         self.check(target)
         current = self.position()
         self.check(current)
+        if expected_z is not None and abs(current-expected_z) > self.args.tolerance:
+            raise RuntimeError(f"Unexpected Z before move: expected {expected_z}, read {current}")
         raw = round((target-current)*self.args.command_units_per_um)
         if not -(2**31) <= raw < 2**31:
             raise ValueError('Relative command exceeds signed 32-bit range')
@@ -92,8 +94,9 @@ class RelativeZ:
             raise ValueError('Requested height cannot be represented within tolerance')
         if raw:
             self.drive.MoveRelative(raw)
+        dwell = self.args.settle if dwell_s is None else dwell_s
         return float(wait_at(self.position, target, self.args.tolerance,
-                             self.args.timeout, self.args.settle))
+                             self.args.timeout, dwell))
 
     def abort(self):
         self.drive.AbortZ()
@@ -208,6 +211,7 @@ def collect(camera, z, args, directory):
             raise RuntimeError('Active objective changed during the focus stack')
 
     best = None
+    crop_only = getattr(args,'crop_only',False)
     motion_attempted = False
     start_time = time.perf_counter()
     try:
@@ -288,7 +292,8 @@ def collect(camera, z, args, directory):
                         rows.append({**row, 'metadata':frame.metadata})
                         write_json(out/'stack.json', journal)
                         if best is None or row['log_energy'] > best[0]:
-                            best = (row['log_energy'], frame.pixels.copy(), dict(row), frame.metadata)
+                            best_pixels = crop if crop_only else frame.pixels
+                            best = (row['log_energy'], best_pixels.copy(), dict(row), frame.metadata)
                     print(f'{direction:7s} Z={after_z:.4f} um  LoG={row["log_energy"]:.5g}  move/settle={move_s:.3f}s', flush=True)
         check_objective()
         journal['operation'] = {'action':'return_to_start', 'target_um':initial}
@@ -300,6 +305,7 @@ def collect(camera, z, args, directory):
         journal['focus'] = summarize(rows)
         save_png(out/'best_sample.png', best[1])
         journal['best_sample'] = {'measurement':best[2], 'metadata':best[3],
+                                  'image_region':'roi' if crop_only else 'full_frame',
                                   'note':'Best observed single LoG sample; not a newly acquired fitted-focus image.'}
         journal.update(status='complete', operation={'action':'finished'}, elapsed_s=time.perf_counter()-start_time)
         write_json(out/'stack.json', journal)
@@ -345,9 +351,10 @@ def report(out, journal):
         ax.set(xlabel='Measured Z [um]', ylabel=metric)
         ax.legend()
     clipped = max(r['clipped_channel_fraction'] for r in journal['frames'])
+    best_region = 'crop' if journal.get('settings', {}).get('crop_only') else 'full frame'
     lines += [f'Maximum clipped channel fraction: {clipped:.2%}. Inspect clipping before trusting focus/color comparisons.', '',
               'Boundary peak: change the operator-approved interval and repeat. Flat/multiple peaks: inspect the saved ROI and exposure before widening the sweep.', '',
-              'best_sample.png is the original full frame with highest single-sample LoG score; the stage returns to its starting height, not the fitted peak.']
+              f'best_sample.png saves the original {best_region} with the highest single-sample LoG score. The stage returned to its starting height.']
     fig.tight_layout()
     fig.savefig(out/'focus_curves.png')
     plt.close(fig)

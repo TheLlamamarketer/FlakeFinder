@@ -10,10 +10,10 @@ from .geometry import centering_move
 from .motion import make_plan
 
 
-# Candidate spacings in um. Only the 50x coarse spacing has cross-stack replay evidence.
+# Candidate spacings in um. The 50x coarse and fine spacings have cross-stack replay evidence.
 # coarse half-width, coarse step, fine half-width, fine step
 PROFILES = {5: (12, 3, 4, 1), 10: (8, 2, 3, .5), 20: (4, 1, 1.5, .25),
-            50: (1.5, .3, .8, .1), 100: (1, .2, .5, .05)}
+            50: (1.5, .3, .8, .2), 100: (1, .2, .5, .05)}
 Z_SCALE = 20  # BOLOTIN18: MoveRelative raw units per um; Position already reports um
 Z_TOL = .02
 XY_TOL_MM = .0005
@@ -26,7 +26,7 @@ def example(mag):
                 origin_mm=None, column_neighbor_mm=None, row_neighbor_mm=None,
                 rows=2, columns=2, xy_bounds_mm=None, z_bounds_um=None,
                 seed_z_um=None, coarse_half_um=coarse, coarse_step_um=cs,
-                fine_half_um=fine, fine_step_um=fs, settle_s=.4, xy_settle_s=.2, repeats=2,
+                fine_half_um=fine, fine_step_um=fs, settle_s=.1 if mag == 50 else .4, xy_settle_s=.2, repeats=2,
                 match_threshold=.65, rotation_range_deg=0, rotation_step_deg=5)
 
 

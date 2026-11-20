@@ -17,6 +17,7 @@ from .map_recipe import XY_TOL_MM, Z_SCALE, Z_TOL, check_xy, snapped_z, window
 from .viewer_stage import jog_xy
 
 
+SHORT_DWELL_MAX_UM = 0.3
 class SiteRejected(Exception):
     """Optical rejection only. Instrument errors stop the whole scan."""
 
@@ -61,23 +62,31 @@ class Scan:
         self.site = {}
         self.motion_started = False
         self.preview = None
+        self.sweep_capture = "fresh"
+        self.short_dwell = False
 
     def event(self, kind, **data):
         row = dict(site=self.site.get("id"), elapsed_s=perf_counter()-self.started, kind=kind, **data)
         self.stream.write(json.dumps(row, allow_nan=False)+"\n")
         self.stream.flush()
 
-    def position(self):
+    def checked_xy(self):
         if self.preview:
             self.preview.checkpoint()
         self.verify()
         actual = np.array(self.xy.position_native(), float)
         check_xy(actual, self.cfg)
+        if max(abs(actual-self.xy_mm)) > XY_TOL_MM:
+            raise RuntimeError(f"Unexpected XY: expected {self.xy_mm} mm, read {actual}")
+        return actual
+
+    def position(self):
+        xy = self.checked_xy()
         z = self.z.position()
         self.z.check(z)
-        if max(abs(actual-self.xy_mm)) > XY_TOL_MM or abs(z-self.z_um) > Z_TOL:
-            raise RuntimeError(f"Unexpected position: expected {self.xy_mm} mm, {self.z_um} um; read {actual}, {z}")
-        return actual, z
+        if abs(z-self.z_um) > Z_TOL:
+            raise RuntimeError(f"Unexpected Z: expected {self.z_um} um, read {z}")
+        return xy, z
 
     def move_xy(self, target):
         check_xy(target, self.cfg)
@@ -95,28 +104,49 @@ class Scan:
             self.event("xy_settled", actual_mm=actual, seconds=perf_counter()-start)
             self.position()
 
-    def move_z(self, target):
-        self.position()
+    def move_z(self, target, *, short_dwell=False):
+        # The existing Nikon move already reads Z before issuing a command.
+        if short_dwell:
+            self.checked_xy()
+        else:
+            self.position()
         self.z.check(target)
         self.event("z_command", target_um=target)
         self.motion_started = True
         start = perf_counter()
-        actual = self.z.move(target)
+        if short_dwell:
+            actual = self.z.move(target, expected_z=self.z_um, dwell_s=0.)
+        else:
+            actual = self.z.move(target)
         self.z_um = target
-        self.event("z_settled", actual_um=actual, seconds=perf_counter()-start)
+        kind = "z_in_range" if short_dwell else "z_settled"
+        self.event(kind, actual_um=actual, seconds=perf_counter()-start)
 
-    def frame(self, fresh=True, phase="centering"):
+    def frames(self, captures, phase):
         if self.preview:
             self.preview.label = f'{self.site.get("id","startup")} {phase} {self.z_um:.2f} um'
-        start = perf_counter()
-        frame = self.camera.fresh_frame(10) if fresh else self.camera.next_frame(10)
-        self.guard.check(frame)
-        if list(frame.pixels.shape[1::-1]) != self.cfg["frame_wh"]:
-            raise RuntimeError("Frame dimensions differ from calibrated camera mode")
+        observed = []
+        batch_started = perf_counter()
+        for capture in captures:
+            start = perf_counter()
+            frame = self.camera.fresh_frame(10) if capture == "fresh" else self.camera.next_frame(10)
+            self.guard.check(frame)
+            if list(frame.pixels.shape[1::-1]) != self.cfg["frame_wh"]:
+                raise RuntimeError("Frame dimensions differ from calibrated camera mode")
+            observed.append((capture, frame, perf_counter()-start))
         xy, z = self.position()
-        self.event("frame", frame_number=frame.metadata["frame_number"], fresh=fresh,
-                   seconds=perf_counter()-start, xy_mm=xy.tolist(), z_um=z)
-        return frame, xy, z
+        batch_seconds = perf_counter()-batch_started
+        if len(observed) > 1:
+            self.event("frame_pair_readback", phase=phase, seconds=batch_seconds, xy_mm=xy.tolist(), z_um=z)
+        for capture, frame, frame_seconds in observed:
+            self.event("frame", frame_number=frame.metadata["frame_number"], phase=phase,
+                       fresh=capture != "repeat", capture=capture, shared_readback=len(observed)>1,
+                       seconds=batch_seconds if len(observed)==1 else frame_seconds,
+                       xy_mm=xy.tolist(), z_um=z)
+        return [(frame, xy, z) for _, frame, _ in observed]
+
+    def frame(self, capture="fresh", phase="centering"):
+        return self.frames((capture,), phase)[0]
 
     def center(self, nominal):
         previous = None
@@ -152,8 +182,8 @@ class Scan:
             previous = distance
             self.move_xy(xy + delta/1000)
 
-    def sample(self, tracker, phase, target, fresh):
-        frame, xy, actual = self.frame(fresh, phase)
+    def sample(self, tracker, phase, target, observation):
+        frame, xy, actual = observation
         start = perf_counter()
         cross, roi, correlation, shift = next(tracker.extract(frame.pixels))
         if roi is None:
@@ -167,9 +197,19 @@ class Scan:
     def sweep(self, tracker, phase, positions):
         targets, measured, scores = [], [], []
         for target in positions:
-            self.move_z(target)
-            for repeat in range(self.cfg["repeats"]):
-                score, actual, *_ = self.sample(tracker, phase, target, repeat == 0)
+            distance = abs(target-self.z_um)
+            short_dwell = self.short_dwell and distance <= SHORT_DWELL_MAX_UM + 1e-9
+            self.move_z(target, short_dwell=short_dwell)
+            if short_dwell:
+                captures = ("first_after_in_range",) + ("repeat",) * (self.cfg["repeats"]-1)
+                observations = self.frames(captures, phase)
+            else:
+                # The early-frame comparison after full settling included moves up to 2 um.
+                first_capture = self.sweep_capture if distance <= 2.0 else "fresh"
+                captures = [first_capture] + ["repeat"] * (self.cfg["repeats"]-1)
+                observations = (self.frame(capture, phase) for capture in captures)
+            for observation in observations:
+                score, actual, *_ = self.sample(tracker, phase, target, observation)
                 targets.append(target)
                 measured.append(actual)
                 scores.append(score)
@@ -211,7 +251,8 @@ class Scan:
         # The reverse sweep ended at fine[0]. Revisit the forward peak from below.
         target = snapped_z(forward["z_um"],cfg["z_bounds_um"])
         self.move_z(target)
-        score, actual, xy, shift, frame = self.sample(tracker, "verification", target, True)
+        observation = self.frame(phase="verification")
+        score, actual, xy, shift, frame = self.sample(tracker, "verification", target, observation)
         ratio = score/max(forward["scores"])
         site["verification_ratio"] = ratio
         if ratio < .8:
@@ -230,7 +271,8 @@ class Scan:
                     image_metadata=frame.metadata)
 
 
-def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=False, preview=None):
+def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=False, preview=None,
+            *, conservative_frames=False, explicit_z_settle=False):
     from .images import read_image
     template = out/"template.png"
     save_png(template, read_image(obj.template))
@@ -248,8 +290,16 @@ def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=Fal
         try:
             initial_xy, initial_z = scan.position()
             initial, _, _ = scan.frame()
+            # Early delivery was checked with the continuous 50x, 60 ms DS-Fi3 stream.
+            if (preview is camera and not conservative_frames and cfg["objective"] == 50
+                    and cfg["frame_wh"] == [2880, 2048] and cfg["settle_s"] >= .1
+                    and initial.metadata.get("exposure_us") == 60000
+                    and initial.metadata.get("shutter_delay_us") == 22933):
+                scan.sweep_capture = "first_after_settle"
+                scan.short_dwell = (not explicit_z_settle and cfg["settle_s"] == .1 and cfg["repeats"] in (1, 2))
             run.update(initial_xy_mm=initial_xy.tolist(), initial_z_um=initial_z,
-                       initial_camera=initial.metadata)
+                       initial_camera=initial.metadata, sweep_frame_selection=scan.sweep_capture,
+                       first_in_range_max_move_um=SHORT_DWELL_MAX_UM if scan.short_dwell else None)
             for planned in sites:
                 started = perf_counter()
                 site = {**planned, "status":"incomplete"}

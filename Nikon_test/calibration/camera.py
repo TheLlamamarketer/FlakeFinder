@@ -211,7 +211,7 @@ class NikonCamera:
             image.buffer = C.addressof(self.storage)
             image.capacity = self.frame_size.size
             remaining = C.c_uint32()
-            code = self.sdk.CAM_GetImage(self.handle, True, C.byref(image), C.byref(remaining))
+            code = self.sdk.CAM_GetImage(self.handle, False, C.byref(image), C.byref(remaining))
             if code:
                 detail = {"code":int(code),"name":"LX_ERR_ACCESSDENIED" if code == -10 else "SDK_ERROR",
                           "host_monotonic_s":time.monotonic(),"attempt":access_errors+1}

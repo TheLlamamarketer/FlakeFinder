@@ -28,7 +28,9 @@ def parser():
     p.add_argument('--roi', type=int, nargs=4, metavar=('X', 'Y', 'W', 'H'),
                    help='Fixed original-pixel crop; default is centered 512 x 512')
     p.add_argument('--output-root', type=Path, help='Defaults to a unique run under local FlakeFinder storage')
-    p.add_argument('--full-frames', action='store_true', help='Keep one full lossless PNG per sampled height and sweep')
+    images = p.add_mutually_exclusive_group()
+    images.add_argument('--full-frames', action='store_true', help='Keep one full lossless PNG per sampled height and sweep')
+    images.add_argument('--crop-only', action='store_true', help='Save only the fixed ROI, including in best_sample.png')
     p.add_argument('--dll', type=Path)
     return p
 

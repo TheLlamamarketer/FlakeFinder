@@ -90,7 +90,8 @@ def render(source, run, dest):
     residuals = dict(zip(plane.get("site_ids", []), plane.get("residuals_um", [])))
     fields = ("id row column status reason planned_x_um planned_y_um stage_x_um stage_y_um "
               "cross_x_um cross_y_um seed_z_um seed_source prediction_error_um height_um error_um reverse_um direction_gap_um "
-              "direction_gap_exceeds_step image_z_um correlation verification_ratio residual_um elapsed_s image").split()
+              "direction_gap_exceeds_step image_z_um correlation verification_ratio residual_um elapsed_s image "
+              "coarse_sample_max_um forward_sample_max_um reverse_sample_max_um").split()
     records = {s["id"]:s for s in run["sites"]}
     with (dest/"sites.csv").open("x", newline="", encoding="utf8") as f:
         writer = csv.DictWriter(f, fields, extrasaction="ignore")
@@ -99,20 +100,29 @@ def render(source, run, dest):
             s = records.get(planned["id"], {**planned, "status":"unvisited"})
             x, y = s.get("cross_xy_um", (None,None))
             sx, sy = s.get("stage_xy_um", (None,None))
+            coarse = s.get("coarse_shifted",s.get("coarse",{}))
             writer.writerow(dict(s, planned_x_um=s["x_um"], planned_y_um=s["y_um"],
                                  stage_x_um=sx, stage_y_um=sy, cross_x_um=x, cross_y_um=y,
-                                 reverse_um=s.get("reverse",{}).get("z_um"), residual_um=residuals.get(s["id"])))
-    stats = defaultdict(list)
-    with (source/"events.jsonl").open(encoding="utf8") as f:
+                                 reverse_um=s.get("reverse",{}).get("z_um"), residual_um=residuals.get(s["id"]),
+                                 coarse_sample_max_um=coarse.get("sampled_z_um"),
+                                 forward_sample_max_um=s.get("forward",{}).get("sampled_z_um"),
+                                 reverse_sample_max_um=s.get("reverse",{}).get("sampled_z_um")))
         for line in f:
             # A native crash can truncate just the final journal record.
             if not line.endswith("\n"):
                 break
             event = json.loads(line)
+            if event["kind"] == "score":
+                scores.writerow(event)
             if "seconds" in event:
                 key = event["kind"]
                 if key == "frame":
-                    key = "fresh_frame_readback" if event["fresh"] else "repeat_frame_readback"
+                    if event.get("shared_readback"):
+                        key = event["capture"] + "_frame_wait"
+                    elif event.get("capture") in ("first_after_in_range", "first_after_settle"):
+                        key = event["capture"] + "_readback"
+                    else:
+                        key = "fresh_frame_readback" if event["fresh"] else "repeat_frame_readback"
                 stats[key].append(event["seconds"])
     stats["site"] = [s["elapsed_s"] for s in run["sites"] if "elapsed_s" in s]
     stats["accepted_site"] = [s["elapsed_s"] for s in good if "elapsed_s" in s]

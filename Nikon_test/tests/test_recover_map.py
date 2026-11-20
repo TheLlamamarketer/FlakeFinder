@@ -34,8 +34,12 @@ class Stage:
         if not -6 <= target <= 6:
             raise AssertionError("Out of bounds")
 
-    def move(self,target):
+    def move(self, target, *, expected_z=None, dwell_s=None):
         self.check(target)
+        if expected_z is not None and self.height != expected_z:
+            raise RuntimeError("Unexpected mock Z")
+        if dwell_s is not None and dwell_s != 0:
+            raise AssertionError("Expected the in-range dwell")
         self.height = target
         return target
 
@@ -125,6 +129,52 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(run["sites"][-1]["status"],"stopped")
         self.assertTrue((self.out/"products/mosaic.png").exists())
 
+    def test_early_frames_for_validated_live_sweep(self):
+        self.cfg.update(objective=50, frame_wh=[2880,2048], settle_s=.1, repeats=2, fine_step_um=.2, fine_half_um=.6)
+        base_frame = self.camera.fresh_frame
+        requested = []
+
+        def acquire(capture):
+            requested.append(capture)
+            frame = base_frame()
+            pixels = cv2.copyMakeBorder(frame.pixels, 960, 960, 1376, 1376,
+                                        cv2.BORDER_CONSTANT, value=(30,30,30))
+            metadata = dict(frame.metadata, exposure_us=60000, shutter_delay_us=22933)
+            return Frame(pixels, metadata)
+
+        self.camera.checkpoint = lambda: None
+        self.camera.fresh_frame = lambda timeout: acquire("fresh")
+        self.camera.next_frame = lambda timeout: acquire("next")
+        with patch("Nikon_test.calibration.recover_scan.jog_xy", jog):
+            run = collect(self.cfg, self.obj, self.sites[:1], self.radius, self.out,
+                          self.camera, self.stage, self.stage, lambda: None, 4, preview=self.camera)
+        self.assertEqual(run["sites"][0]["status"], "accepted")
+        self.assertEqual(run["sweep_frame_selection"], "first_after_settle")
+
+        rows = [json.loads(line) for line in (self.out/"events.jsonl").read_text().splitlines()]
+        frames = [row for row in rows if row["kind"] == "frame"]
+        self.assertIn("first_after_settle", [row["capture"] for row in frames])
+        for index, row in enumerate(rows):
+            if row.get("capture") == "first_after_settle":
+                self.assertEqual(rows[index-1]["kind"], "z_settled")
+            if row["kind"] == "z_command" and row["target_um"] == -self.cfg["coarse_half_um"]:
+                self.assertEqual(rows[index+2]["capture"], "fresh")
+        self.assertEqual(frames[-1]["capture"], "fresh")
+        self.assertEqual(requested, ["fresh" if row["capture"] == "fresh" else "next" for row in frames])
+        summary = render(self.out, run, self.out/"products")
+        self.assertIn("first_after_settle_readback", summary["timing_s"])
+        self.assertIn("frame_pair_readback", summary["timing_s"])
+        self.assertIn("first_after_in_range_frame_wait", summary["timing_s"])
+        self.assertEqual(run["first_in_range_max_move_um"], .3)
+        for index, row in enumerate(rows):
+            if row["kind"] == "z_in_range":
+                self.assertEqual(rows[index+1]["kind"], "frame_pair_readback")
+                self.assertEqual(rows[index+2]["capture"], "first_after_in_range")
+                self.assertEqual(rows[index+3]["capture"], "repeat")
+                self.assertEqual(rows[index+2]["z_um"], rows[index+3]["z_um"])
+        counts = sum(row["kind"] == "score" for row in rows)
+        with (self.out/"products/focus_scores.csv").open() as stream:
+            self.assertEqual(len(stream.readlines()), counts+1)
     def test_pilot_return(self):
         _,sites,_ = prepare(self.cfg,self.out,pilot=True)
         with patch("Nikon_test.calibration.recover_scan.jog_xy",jog):

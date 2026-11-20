@@ -81,6 +81,15 @@ class FocusExperimentTests(unittest.TestCase):
         self.assertAlmostEqual(z.move(78.15),78.15)
         self.assertEqual(drive.calls,[20,-20])
 
+    def test_short_move_checks_expected_z_before_sending_a_command(self):
+        drive = Drive()
+        z = RelativeZ(drive, options())
+        with self.assertRaisesRegex(RuntimeError, "Unexpected Z before move"):
+            z.move(78.20, expected_z=78.00, dwell_s=0.)
+        self.assertEqual(drive.calls, [])
+        self.assertAlmostEqual(z.move(78.20, expected_z=78.15, dwell_s=0.), 78.20)
+        self.assertEqual(drive.calls, [1])
+
     def test_wrong_command_scale_times_out_instead_of_continuing(self):
         drive = Drive()
         z = RelativeZ(drive,options(command_units_per_um=1,timeout=.04))
@@ -109,6 +118,19 @@ class FocusExperimentTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             result = collect(Camera(drive), RelativeZ(drive,args), args, Path(temp))
         self.assertEqual([frame['target_um'] for frame in result['frames']], [80.,78.,76.,76.,78.,80.])
+        self.assertAlmostEqual(drive.Position, 78.15)
+
+    def test_crop_only_keeps_best_sample_at_roi_size(self):
+        args = options(half_range=None, start_z=77., end_z=79., step=1., repeats=1,
+                       roi=[8,8,48,48], crop_only=True)
+        validate(args)
+        drive = Drive()
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)
+            result = collect(Camera(drive), RelativeZ(drive,args), args, out)
+            self.assertEqual(result["best_sample"]["image_region"], "roi")
+            self.assertEqual(cv2.imread(str(out/"best_sample.png")).shape, (48,48,3))
+            self.assertFalse(list(out.glob("full_*.png")))
         self.assertAlmostEqual(drive.Position, 78.15)
 
     def test_explicit_sweep_rejects_live_start_outside_bounds(self):

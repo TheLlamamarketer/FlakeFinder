@@ -61,10 +61,10 @@ Each recipe has its own seed, coarse and fine half-widths, steps and template. T
 | 5× | 12 / 3 | 4 / 1 |
 | 10× | 8 / 2 | 3 / 0.5 |
 | 20× | 4 / 1 | 1.5 / 0.25 |
-| 50× | 1.5 / 0.3 | 0.8 / 0.1 |
+| 50× | 1.5 / 0.3 | 0.8 / 0.2 |
 | 100× | 1 / 0.2 | 0.5 / 0.05 |
 
-The verified Nikon command scale is 20 raw units/µm, giving 0.05 µm per unit. The mapper reads Z in µm and uses the established 0.02 µm readback tolerance. It defaults to 0.4 s stable Z readback and two exposures per height. Tango uses the viewer's ±0.0005 mm arrival tolerance per axis, 0.2 s stable, and 4 s timeout. The archived SCANplus 75 × 50 datasheet gives <1 µm bidirectional repeatability, ±1 µm accuracy and 0.05 µm XY resolution under its stated conditions. Those are model specifications. The A–B–A pilot measures the installed system with this mounting and template. [Original XY stage datasheet](<../hardware_reference/glovebox/Transfer system 5-3/System manuals/XY stage datasheet, SCANplus 75x50.pdf>)
+The verified Nikon command scale is 20 raw units/µm, giving 0.05 µm per unit. The mapper reads Z in µm and uses the established 0.02 µm readback tolerance. The default Z dwell is 0.1 s for a 50× recipe and 0.4 s for other objectives. Recipes default to two exposures per height. Tango uses the viewer's ±0.0005 mm arrival tolerance per axis, 0.2 s stable, and 4 s timeout. The archived SCANplus 75 × 50 datasheet gives <1 µm bidirectional repeatability, ±1 µm accuracy and 0.05 µm XY resolution under its stated conditions. Those are model specifications. The A–B–A pilot measures the installed system with this mounting and template.
 
 ## 3. Preview the plan, then run the pilot
 
@@ -82,7 +82,9 @@ python Nikon_test/recover_map.py pilot $recipe --approve-motion --preview
 
 **Read the pilot before increasing the grid size.** Look at A, B, and the return PNG side by side. Confirm B is a different physical cross and that the same A returned. Open `products/summary.json`. It reports the A-return lateral separation, signed forward-height difference, and whether the latter is within one fine step. If A moves in the wrong direction during centering, inspect the matrix sign, orientation and units. If B is absent, inspect the taught neighbor, search seed, image contrast and template. For a boundary result, inspect the sampled curve and adjust the seed or interval within actual clearance. An instrument fault stops the run and records the attempted command. Inspect physical position before any new movement.
 
-**Measure speed on useful work.** The summary has counts, medians and 95th percentiles for XY commands through settle, Z commands through settle, fresh and repeat frame waits including readback, template search, ROI tracking/scoring, final PNG writing, and total site time. In the archived 50× stack, median Z move/settle was 0.803 s and the first acquisition/readback took 0.641 s. Nominal 15 fps alone cannot predict scan time. To test a shorter settle, repeat the pilot with only `settle_s` changed and compare time, A-return error, directional gaps and verification scores. The earlier 5× settle trial had flat optical curves. [Settle comparison](reports/2026-11-18_Z_SETTLE_COMPARISON.md)
+**Measure speed on useful work.** For the tested live 50× DS-Fi3 stream at 2880 × 2048 and 60 ms, a recipe with a 0.1 s Z settle setting uses the first in-range Z read for sweep moves up to 0.3 µm. The camera streams continuously. Two successive frames can share one post-capture readback. Centering and final verification use the full capture wait. A command-line `--z-settle` override keeps the specified dwell. Add `--conservative-frames` to use the original full fresh-frame wait during sweeps. Headless runs and other camera settings keep the full wait. The products report the short cycles separately. [Physical short-cycle tests](reports/2026-11-20_FAST_Z_AND_GRID_REVIEW.md)
+
+**Review unstable fits using the saved scores.** The sites table reports sampled maxima even for skipped sites. The `focus_scores.csv` file includes every scored frame with its measured Z and tracking correlation. The 50× grid review includes provisional heights from both alternating 0.2 µm replays. A targeted repeat can acquire missing reverse curves and verification images. [Replayed grid values](reports/2026-11-20_FAST_Z_AND_GRID_REVIEW.md)
 
 ## 4. Scan and read the map
 
