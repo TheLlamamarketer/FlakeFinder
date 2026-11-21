@@ -239,7 +239,8 @@ def run(args):
         from .live_qt_view import create_application, run as qt_run
         app = create_application()
     except Exception as exc:
-        if args.backend != "auto" or getattr(args, "allow_objective_switch", False):
+        if (args.backend != "auto" or getattr(args, "allow_objective_switch", False)
+                or getattr(args, "rotation_bounds", None)):
             raise RuntimeError(
                 "Could not start the PyQt6 viewer. Install Nikon_test/requirements-calibration.txt "
                 f"into this Python environment and check Qt's window support. Qt error: {exc}"

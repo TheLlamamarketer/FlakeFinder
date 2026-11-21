@@ -38,6 +38,11 @@ def devices(cfg, dll, moving, live=True):
                            timeout=10, settle=cfg["settle_s"])
     settings = MotionSettings(xy_port=cfg["xy_port"], xy_baud=cfg["xy_baud"])
     with real_z(args, connect=True) as z, TangoXY(settings) as xy:
+        expected_angle = cfg.get("stage_rotation_deg")
+        if expected_angle is not None:
+            angle = xy.rotation_deg()
+            if not np.isfinite(expected_angle) or abs(angle-expected_angle) > .02 or xy.rotation_status() == "M":
+                raise RuntimeError(f"Map recipe requires stationary rotation at {expected_angle}°, read {angle}°")
         slot, mag = read_active_objective(z.owner)
         if mag != cfg["objective"]:
             raise ValueError(f'Expected {cfg["objective"]}x; Nikon reports {mag:g}x in slot {slot}')
@@ -70,6 +75,11 @@ def observe(cfg, args, out):
             raise ValueError("Frame dimensions differ from the recipe")
         record = dict(stage_mm=pos, z_um=height, objective=cfg["objective"], slot=slot,
                       frame_wh=cfg["frame_wh"], metadata=frame.metadata)
+        if cfg.get("stage_rotation_deg") is not None:
+            angle = xy.rotation_deg()
+            if abs(angle-cfg["stage_rotation_deg"]) > .02:
+                raise RuntimeError("Rotation changed during the observation")
+            record["stage_rotation_deg"] = angle
         if args.save_frame:
             save_png(out/"observation.png", frame.pixels)
         if cfg["template"] or cfg["objective"] == 50:

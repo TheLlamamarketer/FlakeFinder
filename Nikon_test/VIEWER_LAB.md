@@ -17,6 +17,42 @@ Use the established Nikon startup sequence, then close other camera consumers be
 
 The startup estimate compares one-second bins against the median of the final three bins. The tolerances are 1% for brightness, 5% for Tenengrad and 20% for frame count, with matching exposure/gain/mode/format. At least three consecutive bins must agree through the end of the measurement. “No plateau” means the selected window and scene did not meet that criterion. The clock starts at SDK acquisition startup. To study lamp or camera power-on warm-up, record the time since power-on separately. Illumination drift, focus movement, auto exposure and an untextured scene can affect the interpretation. Use a 30–60 second repeat with the same scene and settings if you need to distinguish later drift from startup settling.
 
+## Physical stage rotation
+
+The Qt viewer includes **Rotate stage…** in the Stage panel. On first use,
+enter the approved absolute limits for the installed sample and holder in
+degrees. You can also supply them at launch with `--rotation-bounds RMIN RMAX`.
+After bounds are set and readback is available, the control accepts an
+absolute target and asks for clearance confirmation.
+
+From the repository root,
+`python -m Nikon_test.calibration rotate-stage --xy-port PORT`
+reads the Tango XY and R values. To request movement, add
+`--target-deg ANGLE --rotation-bounds RMIN RMAX --confirm-clearance`
+after checking the full rotary path. Close other controller clients first.
+The viewer owns the serial session while open.
+
+The LabVIEW XYR archive and legacy Python `Rotation` function identify R as
+Tango axis 3. The Python implementation checks the native controller's
+`?dim`, `?pos` and `?statusaxis` replies before issuing the axis-only
+`moa z ANGLE` command. It requires XY in mm and the third axis in degree
+mode. Nikon focus is a separate drive. Native units, firmware, limits and
+interlocks are left as configured. Unexpected readback or a rotation timeout
+requests the documented axis abort and ends the attempt.
+
+The first physical check should determine whether the installed interface
+reports angle in degrees and whether a short, explicitly approved move has
+the expected sign. Start with readback, then choose one bounded move with
+objective and sample clearance. Success means reaching the target in
+readback, stationary XY, and visible rotation in the expected direction.
+A failed check applies to this interface and condition. Inspect the status
+and actual positions before another move. Extend to a 180° reversal only
+after confirming the larger path separately.
+
+After changing angle, re-teach A/B/C and take a current cross template. Use
+`stage_rotation_deg` in a map recipe to have the mapper check that angle
+before opening the camera or starting the scan.
+
 ## Exposure, white balance and frame rates
 
 Under **Camera settings**, select **Auto** or **Manual** and click **Apply exposure**. The entry uses
@@ -61,22 +97,20 @@ The XYZ readback and jog buttons are available in both PyQt6 and OpenCV. Readbac
 
 ## Objective selection in PyQt6
 
-Enable the selector explicitly:
+The default Qt viewer shows the configured objective slots. Choosing a
+different objective starts the change immediately. Check clearance for the
+sample and objective path before selecting. Keep NIS and LabVIEW closed
+during viewer control.
 
-```powershell
-python -m Nikon_test.calibration view --backend qt --allow-objective-switch --output-root 'C:\src\flakefinder'
-```
+The viewer requests one configured neighboring slot at a time and waits
+for stable slot and Z readback after each step. Between 5× and 50× on the
+five-slot configuration, it uses 10× and 20×. The 100× slot can be the
+starting or selected objective. Nikon's interlock remains enabled and may
+move Z. The viewer issues no separate focus-drive move.
 
-The selector lists the configured objectives by slot. Select a different
-objective, click **Switch objective**, and confirm that the full turret
-rotation and any automatic Z movement are clear with the sample mounted.
-If jogs are also enabled, verify their configured limits for the incoming
-objective. Keep NIS and LabVIEW closed during viewer control.
-
-Nikon's interlock stays enabled. The recorded direct 5x to 10x switch
-moved Z from 677.10 to 667.10 um. The viewer waits for the requested slot
-and stable Z, then shows the new objective and Z. Other transitions still
-need hardware validation. See the [objective switch report](reports/2026-11-18_OBJECTIVE_SWITCH.md).
+The recorded direct 5× to 10× switch moved Z from 677.10 to 667.10 µm.
+The new routes require physical validation. See the
+[objective switch report](reports/2026-11-18_OBJECTIVE_SWITCH.md).
 
 ## Z-stacks
 

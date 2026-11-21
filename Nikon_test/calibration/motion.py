@@ -145,19 +145,81 @@ class TangoXY:
         return self
 
     def position_native(self):
+        return self.axes_native()[:2]
+
+    def axes_native(self, count=2):
         self.serial.reset_input_buffer()
         self.serial.write(b"?pos\r\n")
         response = self.serial.read_until(b"\r").decode("ascii").strip()
         parts = response.split()
-        if len(parts) < 2:
+        if len(parts) < count:
             raise RuntimeError(f"Invalid Tango position response: {response!r}")
         try:
-            position = [float(parts[0]), float(parts[1])]
+            position = [float(part) for part in parts[:count]]
         except ValueError:
             raise RuntimeError(f"Invalid Tango position response: {response!r}") from None
         if not np.isfinite(position).all():
             raise RuntimeError("Nonfinite Tango position")
         return position
+
+    def rotation_deg(self):
+        return self.rotation_position()[2]
+
+    def rotation_position(self):
+        self.serial.reset_input_buffer()
+        self.serial.write(b"?dim\r\n")
+        units = self.serial.read_until(b"\r").decode("ascii").split()
+        if len(units) < 3 or units[2] != "3":
+            raise RuntimeError("Tango axis 3 did not report degree units (dim 3)")
+        if any(unit not in ("2", "9") for unit in units[:2]):
+            raise RuntimeError("Tango XY did not report millimetre units")
+        return self.axes_native(3)
+
+    def rotation_status(self):
+        self.serial.reset_input_buffer()
+        self.serial.write(b"?statusaxis\r\n")
+        status = self.serial.read_until(b"\r").decode("ascii").strip()
+        if len(status) != 6 or not status.endswith(".-") or any(c not in "@J" for c in status[:2]):
+            raise RuntimeError(f"Tango XY is not confirmed stationary: {status!r}")
+        if status[2] not in "@JM":
+            raise RuntimeError(f"Tango rotation axis is unavailable or faulted: {status!r}")
+        return status[2]
+
+    def rotate_deg(self, target, bounds, *, expected=None):
+        if not self.allow_motion:
+            raise PermissionError("Rotation requires explicit motion authorization")
+        lo, hi = bounds
+        if not all(map(math.isfinite, (lo, hi, target))) or not lo < hi or not lo <= target <= hi:
+            raise ValueError("Rotation target must be within the approved degree bounds")
+        start = self.rotation_position()
+        if not lo <= start[2] <= hi or self.rotation_status() == "M":
+            raise RuntimeError("Rotation must start stationary and within the approved bounds")
+        if expected is not None and (max(abs(a-b) for a,b in zip(start[:2], expected[:2])) > .0005
+                                     or abs(start[2]-expected[2]) > .02):
+            raise RuntimeError("Stage position changed since rotation was confirmed")
+        if abs(start[2]-target) <= .02:
+            return start, start
+        deadline = time.monotonic()+30.
+        try:
+            command = f"moa z {target:.9f}\r\n".encode("ascii")
+            if self.serial.write(command) != len(command):
+                raise OSError("Incomplete Tango rotation command")
+            while time.monotonic() < deadline:
+                state = self.rotation_status()
+                actual = self.axes_native(3)
+                if (max(abs(a-b) for a,b in zip(actual[:2], start[:2])) > .0005
+                        or not lo <= actual[2] <= hi):
+                    raise RuntimeError("Unexpected XY movement or rotation outside approved bounds")
+                if state != "M" and abs(actual[2]-target) <= .02:
+                    return start, actual
+                time.sleep(.05)
+            raise TimeoutError("Tango rotation target was not confirmed")
+        except BaseException as exc:
+            try:
+                self.serial.write(b"a z\r\n")
+            except Exception as stop_error:
+                exc.add_note(f"Tango rotary abort failed: {stop_error}. Check the physical stage.")
+            raise
 
     def position_um(self):
         factor = self.settings.xy_units_per_um

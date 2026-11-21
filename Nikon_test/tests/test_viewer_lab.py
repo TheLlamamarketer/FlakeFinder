@@ -12,7 +12,7 @@ import numpy as np
 from Nikon_test.calibration.camera import Frame
 from Nikon_test.calibration.camera_stability import StartupStability
 from Nikon_test.calibration.cli import parser
-from Nikon_test.calibration.viewer_stage import StageMonitor, jog_xy, options, switch_objective
+from Nikon_test.calibration.viewer_stage import StageMonitor, jog_xy, objective_route, options, switch_objective
 
 
 class ViewerLabTests(unittest.TestCase):
@@ -47,7 +47,9 @@ class ViewerLabTests(unittest.TestCase):
         initial = options(command.parse_args(['view']), default_z=True)
         self.assertTrue(initial['default_z'])
         self.assertIsNone(initial['z_bounds'])
-        self.assertFalse(initial['read_xy'])
+        self.assertTrue(initial['read_xy'])
+        self.assertTrue(initial['read_rotation'])
+        self.assertTrue(initial['objective_switch'])
         configured = options(command.parse_args([
             'view', '--z-bounds', '60', '120', '--z-command-units-per-um', '20',
         ]))
@@ -77,6 +79,15 @@ class ViewerLabTests(unittest.TestCase):
             result = switch_objective(nose,z,{1:5,2:10},1,2,677.1)
         self.assertEqual(nose.Position,2)
         self.assertEqual((result['initial_z_um'],result['final_z_um']), (677.1,667.1))
+
+    def test_objective_routes_skip_100x_unless_it_is_an_endpoint(self):
+        slots = {1:5, 2:10, 3:20, 4:50, 5:100}
+        self.assertEqual(objective_route(slots, 4, 1, 1, 5), [3, 2, 1])
+        self.assertEqual(objective_route(slots, 1, 4, 1, 5), [2, 3, 4])
+        self.assertEqual(objective_route(slots, 5, 1, 1, 5), [1])
+        self.assertEqual(objective_route(slots, 1, 5, 1, 5), [5])
+        with self.assertRaises(ValueError):
+            objective_route({1:5, 2:10, 4:50, 5:100}, 4, 1, 1, 5)
 
     def test_z_controls_reject_a_start_outside_the_viewer_bounds(self):
         context = Mock()

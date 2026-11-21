@@ -22,7 +22,7 @@ XY_TOL_MM = .0005
 def example(mag):
     coarse, cs, fine, fs = PROFILES[mag]
     return dict(host="BOLOTIN18", objective=mag, template=None, frame_wh=[2880, 2048],
-                pixel_to_stage_um=None, xy_port="COM7", xy_baud=9600,
+                pixel_to_stage_um=None, xy_port="COM7", xy_baud=9600, stage_rotation_deg=None,
                 origin_mm=None, column_neighbor_mm=None, row_neighbor_mm=None,
                 rows=2, columns=2, xy_bounds_mm=None, z_bounds_um=None,
                 seed_z_um=None, coarse_half_um=coarse, coarse_step_um=cs,

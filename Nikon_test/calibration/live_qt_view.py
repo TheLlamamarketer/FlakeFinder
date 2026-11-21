@@ -239,6 +239,7 @@ class Viewer(QWidget):
         self.objective_slot = None
         self.objective_choices = {}
         self.objective_selector = None
+        self.rotation_button = None
         self.process = self.slot = self.stop = self.frame = None
         self.last_sequence = self.session = self.snapshot_number = self.saved_count = 0
         self.had_error = False
@@ -376,16 +377,16 @@ class Viewer(QWidget):
         stack.addWidget(frame)
         self.stage_text = label("Reading stage position", muted=True, wrap=True)
         layout.addWidget(self.stage_text)
-        if getattr(self.args, "allow_objective_switch", False):
-            self.active_objective = label("Objective unavailable", wrap=True)
-            self.objective_selector = QComboBox()
-            self.objective_selector.setAccessibleName("Target objective")
-            self.objective_selector.setEnabled(False)
-            self.objective_selector.currentIndexChanged.connect(self.update_objective_button)
-            self.objective_button = button("Switch objective", self.confirm_objective, enabled=False)
-            layout.addWidget(self.active_objective)
-            layout.addWidget(self.objective_selector)
-            layout.addWidget(self.objective_button)
+        self.rotation_button = button("Rotate stage\u2026", self.confirm_rotation, enabled=False)
+        layout.addWidget(self.rotation_button)
+        self.active_objective = label("Objective unavailable", wrap=True)
+        self.objective_selector = QComboBox()
+        self.objective_selector.setAccessibleName("Objective")
+        self.objective_selector.setPlaceholderText("Select objective")
+        self.objective_selector.setEnabled(False)
+        self.objective_selector.activated.connect(self.select_objective)
+        layout.addWidget(self.active_objective)
+        layout.addWidget(self.objective_selector)
         axes = "xyz" if getattr(self.args, "allow_jog", False) and self.args.xy_bounds else "z"
         jogs = QGridLayout()
         for row, axis in enumerate(axes):
@@ -433,30 +434,57 @@ class Viewer(QWidget):
             self.state = state
         self.status.setText(detail)
 
-    def confirm_objective(self):
-        if not self.camera_live() or not self.stage or not self.stage.ready("objective"):
+    def confirm_rotation(self):
+        if not getattr(self.args, "rotation_bounds", None):
+            self.configure_rotation()
             return
-        latest = self.stage.latest
-        source, height = latest["objective_slot"], latest["z"]
-        target = self.objective_selector.currentData()
-        slots = latest["objective_slots"]
-        if target not in slots or target == source:
+        if not self.camera_live() or not self.stage.ready("rotation"):
+            return
+        reading = self.stage.latest
+        angle = reading["rotation_deg"]
+        lo, hi = self.args.rotation_bounds
+        target, chosen = QInputDialog.getDouble(
+            self, "Rotate stage", "Absolute stage angle (degrees)", angle, lo, hi, 3)
+        if not chosen or abs(target-angle) <= .02:
             return
         answer = QMessageBox.question(
-            self, "Confirm objective switch",
-            f"Switch from {slots[source]:g}× to {slots[target]:g}× at Z {height:.2f} µm?\n\n"
-            "Nikon may also move Z automatically. Confirm clearance for the full switch "
-            "and any configured jog bounds with the incoming objective.",
+            self, "Confirm stage rotation",
+            f"Rotate from {angle:.3f} to {target:.3f} degrees?\n\n"
+            "Confirm sample and objective clearance for the entire rotary move.",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No,
         )
         if answer == QMessageBox.StandardButton.Yes:
-            self.stage.select_objective(source, target, height, self.camera_live())
+            expected = [*reading["xy"], angle]
+            self.stage.queue_move("rotation", (target, expected, reading["z"]), self.camera_live())
 
-    def update_objective_button(self):
-        self.objective_button.setEnabled(
-            self.objective_selector.isEnabled() and self.objective_selector.currentIndex() >= 0
-        )
+    def configure_rotation(self):
+        if not self.z_setup_available():
+            return
+        value, accepted = QInputDialog.getText(
+            self, "Rotation bounds", "Enter the approved minimum and maximum angle in degrees.")
+        if not accepted or self.closing or not self.z_setup_available():
+            return
+        new_args = copy(self.args)
+        try:
+            lo, hi = map(float, value.split())
+            new_args.rotation_bounds = [lo, hi]
+            stage_options(new_args, default_z=True)
+        except ValueError as exc:
+            self.message.setText(f"Rotation bounds not set: {exc}")
+            return
+        self.stage.close()
+        self.stage = open_stage(self.context, new_args, self.evidence, default_z=True)
+        self.args = new_args
+        self.message.setText("Checking the Tango rotation readback.")
+
+    def select_objective(self, index):
+        if not self.camera_live() or not self.stage or not self.stage.ready("objective"):
+            return
+        latest = self.stage.latest
+        target = self.objective_selector.itemData(index)
+        if target in latest["objective_slots"] and target != latest["objective_slot"]:
+            self.stage.select_objective(latest["objective_slot"], target, latest["z"], self.camera_live())
 
     def update_objective_controls(self, live):
         latest = self.stage.latest or {}
@@ -469,19 +497,17 @@ class Viewer(QWidget):
             self.objective_slot = slot
         else:
             self.active_objective.setText("Objective unavailable")
-        choices = {index: power for index, power in sorted(slots.items()) if index != slot}
+        choices = dict(sorted(slots.items()))
         if choices != self.objective_choices:
             self.objective_choices = choices
             self.objective_selector.clear()
             for index, power in choices.items():
                 self.objective_selector.addItem(f"{power:g}× (slot {index})", index)
-            self.objective_selector.setCurrentIndex(-1)
-            self.objective_selector.setPlaceholderText("Select objective")
+        self.objective_selector.setCurrentIndex(self.objective_selector.findData(slot))
         ready = live and self.stage.ready("objective") and not (
             self.stage.queued_jog or isinstance(self.stage.pending, tuple)
         )
         self.objective_selector.setEnabled(ready)
-        self.update_objective_button()
 
     def apply_exposure(self):
         try:
@@ -735,6 +761,11 @@ class Viewer(QWidget):
         if self.objective_selector is not None:
             self.update_objective_controls(live)
         idle = not (self.stage.queued_jog or isinstance(self.stage.pending, tuple))
+        rotation_configured = bool(getattr(self.args, "rotation_bounds", None))
+        self.rotation_button.setEnabled(
+            live and idle and self.stage.ready("rotation") if rotation_configured else self.z_setup_available())
+        self.rotation_button.setToolTip(
+            "Enter an absolute angle" if rotation_configured else "Set approved rotation bounds")
         for axis, control in self.jog_buttons:
             control.setEnabled(live and idle and self.stage.ready(axis))
         ready = live and idle and self.stage.ready("z")

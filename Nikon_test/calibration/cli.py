@@ -29,6 +29,8 @@ def parser():
     p.add_argument("--xyz",action="store_true",help="Display Nikon Z and Tango XY readback")
     p.add_argument("--xy-port",default="COM7")
     p.add_argument("--xy-baud",type=int,default=9600)
+    p.add_argument("--rotation-bounds",type=float,nargs=2,metavar=("RMIN","RMAX"),
+                   help="Enable Qt rotation with approved absolute angle bounds in degrees")
     p.add_argument("--allow-objective-switch",action="store_true",help="Enable confirmed objective switches in the PyQt6 viewer")
     p.add_argument("--allow-jog",action="store_true",help="Enable jog buttons after approval and clearance checks")
     p.add_argument("--xy-bounds",type=float,nargs=4,metavar=("XMIN","XMAX","YMIN","YMAX"),help="Approved XY bounds in verified mm")
@@ -41,6 +43,13 @@ def parser():
     p.add_argument("--timeout",type=float,default=10)
     p.add_argument("--roi-size",type=int,default=256)
     p.add_argument("--metric",choices=("tenengrad","laplacian","brenner"),default="tenengrad")
+    p = commands.add_parser("rotate-stage", help="Read or move the Tango rotary axis")
+    p.add_argument("--xy-port",default="COM7")
+    p.add_argument("--xy-baud",type=int,default=9600)
+    p.add_argument("--target-deg",type=float,help="Absolute angle; omit to read position only")
+    p.add_argument("--rotation-bounds",type=float,nargs=2,metavar=("RMIN","RMAX"))
+    p.add_argument("--confirm-clearance",action="store_true",
+                   help="Confirm approved rotary travel and clearance for the full move")
     p = commands.add_parser("cross-height", help="Compare focus heights from saved cross stacks offline")
     p.add_argument("--site", action="append", nargs=2, required=True, metavar=("LABEL", "STACK"),
                    help="Cross label and run folder or stack.json. Repeat for other crosses.")
@@ -240,6 +249,22 @@ def camera_test(args):
 
 def main(argv=None):
     args = parser().parse_args(argv)
+    if args.command == "rotate-stage":
+        from .motion import TangoXY
+        from .viewer_stage import verify_tango_port
+        moving = args.target_deg is not None
+        if moving and (not args.confirm_clearance or args.rotation_bounds is None):
+            raise ValueError("A rotary move requires --rotation-bounds and --confirm-clearance")
+        verify_tango_port(args.xy_port)
+        settings = MotionSettings(xy_port=args.xy_port, xy_baud=args.xy_baud)
+        with TangoXY(settings, allow_motion=moving) as stage:
+            start = stage.rotation_position()
+            print(json.dumps({"initial_xy_native":start[:2], "initial_rotation_deg":start[2],
+                              "target_deg":args.target_deg}), flush=True)
+            if moving:
+                _, actual = stage.rotate_deg(args.target_deg, args.rotation_bounds, expected=start)
+                print(json.dumps({"final_xy_native":actual[:2], "final_rotation_deg":actual[2]}))
+        return 0
     if args.command == "view":
         from .live_view import run
         return run(args)

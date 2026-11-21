@@ -205,6 +205,26 @@ class LiveViewTests(unittest.TestCase):
             viewer.close()
             app.processEvents()
 
+    def test_objective_dropdown_activates_immediately_in_default_viewer(self):
+        from Nikon_test.calibration.cli import parser
+        from Nikon_test.calibration import live_qt_view as qt
+
+        app = qt_app()
+        with tempfile.TemporaryDirectory() as folder:
+            viewer = qt.Viewer(parser().parse_args(["view"]), Path(folder))
+            stage = Mock(latest={"objective_slot":4, "objective_slots":{1:5, 4:50}, "z":625.},
+                         queued_jog=None, pending=None)
+            viewer.stage = stage
+            self.assertEqual(viewer.rotation_button.text(), "Rotate stage…")
+            with patch.object(viewer, "camera_live", return_value=True), patch.object(
+                qt.QMessageBox, "question", side_effect=AssertionError("Unexpected objective dialog")
+            ):
+                viewer.update_objective_controls(True)
+                viewer.objective_selector.activated.emit(viewer.objective_selector.findData(1))
+            stage.select_objective.assert_called_once_with(4, 1, 625., True)
+            viewer.close()
+            app.processEvents()
+
     def test_qt_viewer_pause_roi_and_snapshot(self):
         from PyQt6.QtCore import QPoint, Qt
         from PyQt6.QtTest import QTest

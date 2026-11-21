@@ -112,6 +112,22 @@ not imply 15 independent settled focus heights per second.
 
 ## Objective profiles and measured quantities
 
+### Numerical aperture recorded in the cross images
+
+The original NIS-Elements TIFFs recorded the objective name and NA in Nikon
+private metadata. The PNG conversion preserved those tags as Base64 in
+[`cross_png_conversion.json`](../cross_png_conversion.json). Decode the
+private data as UTF-16LE at the matching byte offset to recover the objective
+name and the `Numerical Aperture:` field.
+
+| Magnification | Objective recorded by NIS-Elements | NA | Representative source TIFF |
+| --- | --- | ---: | --- |
+| 5× | TU Plan Fluor EPI 5x | 0.15 | `cross_5x00.tif` |
+| 10× | TU Plan Fluor EPI 10x | 0.30 | `cross_10x00.tif` |
+| 20× | TU Plan EPI ELWD 20x | 0.40 | `cross_20x01.tif` |
+| 50× | TU Plan EPI ELWD 50x | 0.60 | `cross_50x02.tif` |
+| 100× | TU Plan Fluor BD 100x | 0.90 | `cross_100x1.tif` |
+
 NIS-exported images can carry stored calibration. Inspect existing files without
 changing any profile:
 

@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 
@@ -75,6 +75,45 @@ class MotionTests(unittest.TestCase):
             self.assertEqual(xy.move_um([100,200]),[100,200])
         self.assertIn(b"moa 0.100000000 0.200000000\r\n",serial.commands)
         self.assertTrue(all(b"!pos" not in c for c in serial.commands))
+
+    def test_tango_rotation_uses_only_rotary_axis(self):
+        serial = Mock()
+        serial.write.side_effect = len
+        serial.read_until.side_effect = [
+            b"2 2 3\r", b"43.5 22.1 10\r", b"@@@-.-\r",
+            b"@@M-.-\r", b"43.5 22.1 11\r", b"@@@-.-\r", b"43.5 22.1 12\r",
+        ]
+        xy = TangoXY(settings(), True, serial)
+        self.assertEqual(xy.rotate_deg(12, (9, 13)), ([43.5, 22.1, 10.], [43.5, 22.1, 12.]))
+        moves = [cmd.args[0] for cmd in serial.write.call_args_list if not cmd.args[0].startswith(b"?")]
+        self.assertEqual(moves, [b"moa z 12.000000000\r\n"])
+
+    def test_tango_rotation_requires_degree_mode_and_approval(self):
+        serial = Mock()
+        xy = TangoXY(settings(), False, serial)
+        with self.assertRaises(PermissionError):
+            xy.rotate_deg(12, (9, 13))
+        serial.write.assert_not_called()
+        xy.allow_motion = True
+        with self.assertRaises(ValueError):
+            xy.rotate_deg(14, (9, 13))
+        serial.write.assert_not_called()
+        serial.read_until.return_value = b"2 2 2\r"
+        with self.assertRaisesRegex(RuntimeError, "degree units"):
+            xy.rotate_deg(12, (9, 13))
+        serial.write.assert_called_once_with(b"?dim\r\n")
+        with self.assertRaisesRegex(ValueError, "confirm-clearance"):
+            main(["rotate-stage", "--target-deg", "12", "--rotation-bounds", "9", "13"])
+
+    def test_tango_rotation_aborts_on_unexpected_motion(self):
+        serial = Mock()
+        serial.write.side_effect = len
+        serial.read_until.side_effect = [
+            b"2 2 3\r", b"43.5 22.1 10\r", b"@@@-.-\r", b"M@M-.-\r",
+        ]
+        with self.assertRaisesRegex(RuntimeError, "XY is not confirmed stationary"):
+            TangoXY(settings(), True, serial).rotate_deg(12, (9, 13))
+        self.assertEqual(serial.write.call_args.args[0], b"a z\r\n")
 
     def test_sweep_rejects_limits_resolution_and_backlash_overrun(self):
         z = FakeZ()
