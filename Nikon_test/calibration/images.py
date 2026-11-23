@@ -7,6 +7,8 @@ import cv2
 import numpy as np
 import tifffile
 
+from .latency_trace import span
+
 
 def validate_pixels(pixels):
     pixels = np.asarray(pixels)
@@ -63,8 +65,11 @@ def write_json(path, data):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + ".tmp")
-    temporary.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    temporary.replace(path)
+    with span("storage.json_encode"):
+        content = json.dumps(data, indent=2, allow_nan=False) + "\n"
+    with span("storage.json_write"):
+        temporary.write_text(content, encoding="utf-8")
+        temporary.replace(path)
 
 
 def new_run_directory(path):

@@ -11,6 +11,7 @@ import time
 
 from .images import write_json
 from .lab_support import Evidence
+from .latency_trace import span
 
 
 GENERATED = Path(__file__).resolve().parents[2] / "2d-finder/shared/hardware/NikonLV.py"
@@ -30,13 +31,14 @@ def generated_module():
 
 
 def read_property(obj, name):
-    value = getattr(obj, name)
-    # These names are explicitly scalar readbacks, never controller objects.
-    # The old NikonFocus code calls IsMounted()/Position(); exercise that path
-    # when a late-bound getter or a callable scalar wrapper is returned.
-    if callable(value):
-        value = value()
-    return value
+    with span("com.getter", member=name):
+        value = getattr(obj, name)
+        # These names are explicitly scalar readbacks, never controller objects.
+        # The old NikonFocus code calls IsMounted()/Position(); exercise that path
+        # when a late-bound getter or a callable scalar wrapper is returned.
+        if callable(value):
+            value = value()
+        return value
 
 
 def open_owner(backend):

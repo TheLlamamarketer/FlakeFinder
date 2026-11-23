@@ -1,7 +1,7 @@
 """DS-Fi3 streaming using the reviewed ABI in Nikon_test/probing.py.
 
 SDK sequence follows DlgCamera.cpp: open, callback, size query, start transfer,
-image event, CAM_GetImage(newest=True), stop, close, close device list.
+image event, CAM_GetImage, stop, close, close device list.
 No feature API, simulator fallback, image queue or movement is used here.
 """
 
@@ -16,6 +16,7 @@ import warnings
 import numpy as np
 
 from Nikon_test import probing as abi
+from .latency_trace import active_trace, span
 
 
 @dataclass
@@ -26,26 +27,29 @@ class Frame:
 
 
 def decode(raw, image_size, frame_size, device):
-    info = abi.validate_frame(raw, image_size, frame_size, device)
-    shape = (info.height, info.width)
-    if info.color == 1:
-        # DlgCamera.cpp uses a top-down BGR DIB (negative biHeight).
-        pixels = np.frombuffer(raw, np.uint8, count=image_size).reshape(*shape, 3)[..., ::-1].copy()
-    elif info.color == 4:
-        # Its RGB48 display path reads B,G,R uint16 words in this order.
-        pixels = np.frombuffer(raw, "<u2", count=image_size//2).reshape(*shape, 3)[..., ::-1].copy()
-    elif info.color in (3, 5):
-        pixels = np.frombuffer(raw, "<u2", count=image_size//2).reshape(shape).copy()
-    else:
-        raise RuntimeError(f"Unsupported calibration pixel format {abi.COLORS.get(info.color)}; "
-                           "use the original probe to preserve the binary frame")
-    metadata = {name: int(getattr(info, name)) for name in (
-        "width", "height", "serial", "frame_number", "exposure_us", "gain",
-        "exposure_mode", "trigger_mode", "roi_left", "roi_top", "mode", "color")}
-    metadata.update(color_format=abi.COLORS[info.color], image_bytes=image_size,
-                    frame_buffer_bytes=frame_size, source="physical Nikon DS-Fi3",
-                    channel_order="RGB" if pixels.ndim == 3 else "gray",
-                    orientation="top-left", sdk_image_info_hex=raw[image_size:image_size+256].hex())
+    with span("camera.frame_validation"):
+        info = abi.validate_frame(raw, image_size, frame_size, device)
+    with span("camera.pixel_conversion"):
+        shape = (info.height, info.width)
+        if info.color == 1:
+            # DlgCamera.cpp uses a top-down BGR DIB (negative biHeight).
+            pixels = np.frombuffer(raw, np.uint8, count=image_size).reshape(*shape, 3)[..., ::-1].copy()
+        elif info.color == 4:
+            # Its RGB48 display path reads B,G,R uint16 words in this order.
+            pixels = np.frombuffer(raw, "<u2", count=image_size//2).reshape(*shape, 3)[..., ::-1].copy()
+        elif info.color in (3, 5):
+            pixels = np.frombuffer(raw, "<u2", count=image_size//2).reshape(shape).copy()
+        else:
+            raise RuntimeError(f"Unsupported calibration pixel format {abi.COLORS.get(info.color)}; "
+                               "use the original probe to preserve the binary frame")
+    with span("camera.decode_metadata"):
+        metadata = {name: int(getattr(info, name)) for name in (
+            "width", "height", "serial", "frame_number", "exposure_us", "gain",
+            "exposure_mode", "trigger_mode", "roi_left", "roi_top", "mode", "color")}
+        metadata.update(color_format=abi.COLORS[info.color], image_bytes=image_size,
+                        frame_buffer_bytes=frame_size, source="physical Nikon DS-Fi3",
+                        channel_order="RGB" if pixels.ndim == 3 else "gray",
+                        orientation="top-left", sdk_image_info_hex=raw[image_size:image_size+256].hex())
     return Frame(pixels, metadata, raw)
 
 
@@ -56,13 +60,15 @@ class NikonCamera:
     on the lab PC. The callback is pinned until a successful camera close.
     """
 
-    def __init__(self, dll=None, index=None, buffers=3, sdk=None, access_retries=0, diagnostic_sink=None):
+    def __init__(self, dll=None, index=None, buffers=3, sdk=None, access_retries=0,
+                 diagnostic_sink=None, *, newest_required=False):
         if not isinstance(buffers, int) or not 1 <= buffers <= 128:
             raise ValueError("Driver buffers must be in [1,128]")
         if index is not None and (not isinstance(index, int) or index < 0):
             raise ValueError("Camera index must be a nonnegative integer")
         self.dll = Path(dll or Path(__file__).resolve().parents[1] / "DSCam.dll")
         self.sdk, self.index, self.buffers = sdk, index, buffers
+        self.newest_required = newest_required
         self.handle = 0
         self.devices_open = self.start_attempted = False
         self.condition = threading.Condition()
@@ -143,11 +149,14 @@ class NikonCamera:
             if code or not self.handle:
                 raise RuntimeError(f"CAM_Open failed ({code}): {message.value}")
 
+            trace = active_trace.get()
+
             @abi.CALLBACK
             def callback(camera, event_ptr, unused):
                 if camera != self.handle or not event_ptr:
                     return
                 try:
+                    entered_ns = time.perf_counter_ns() if trace else None
                     event = event_ptr.contents
                     with self.condition:
                         detail = {"host_monotonic_s":time.monotonic(),"type":int(event.type)}
@@ -168,6 +177,12 @@ class NikonCamera:
                         elif event.type == 9:
                             self.error = f"Camera bus reset: code={event.data.bus_reset.code}"
                         self.condition.notify_all()
+                    if trace:
+                        fields = dict(event_type=detail["type"])
+                        if event.type == 0:
+                            fields.update(frame_number=detail["frame_number"], remaining=detail["remaining"],
+                                          sdk_tick64=int(event.data.image.tick64))
+                        trace.mark("camera.callback", at_ns=entered_ns, **fields)
                 except Exception as exc:
                     with self.condition:
                         self.error = f"Callback failure: {exc}"
@@ -198,7 +213,7 @@ class NikonCamera:
         deadline = time.monotonic() + timeout
         access_errors = 0
         while True:
-            with self.condition:
+            with span("camera.event_wait"), self.condition:
                 while self.generation <= self.consumed and self.error is None:
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
@@ -211,7 +226,9 @@ class NikonCamera:
             image.buffer = C.addressof(self.storage)
             image.capacity = self.frame_size.size
             remaining = C.c_uint32()
-            code = self.sdk.CAM_GetImage(self.handle, False, C.byref(image), C.byref(remaining))
+            with span("camera.get_image", newest_required=self.newest_required) as timing:
+                code = self.sdk.CAM_GetImage(self.handle, self.newest_required, C.byref(image), C.byref(remaining))
+                timing.update(code=int(code), remaining=int(remaining.value))
             if code:
                 detail = {"code":int(code),"name":"LX_ERR_ACCESSDENIED" if code == -10 else "SDK_ERROR",
                           "host_monotonic_s":time.monotonic(),"attempt":access_errors+1}
@@ -231,25 +248,31 @@ class NikonCamera:
                     raise RuntimeError(self.error)
             if image.buffer != C.addressof(self.storage) or image.capacity != self.frame_size.size:
                 raise RuntimeError("SDK changed the supplied image buffer/capacity")
-            frame = decode(self.storage.raw, image.size, self.frame_size.size, self.device)
+            with span("camera.raw_copy"):
+                raw = self.storage.raw
+            frame = decode(raw, image.size, self.frame_size.size, self.device)
             identity = (frame.metadata["frame_number"], int(image.end_time64))
             if identity == self.last_identity:
+                trace = active_trace.get()
+                if trace:
+                    trace.mark("camera.duplicate", frame_number=identity[0], sdk_end_time64=identity[1])
                 if time.monotonic() >= deadline:
                     raise TimeoutError("SDK repeatedly returned the same frame")
                 continue
-            self.last_identity = identity
-            self.recovered_access_errors += access_errors
-            frame.metadata.update(device_index=self.index, device_name=self.device.name,
-                                  sdk_end_time64=int(image.end_time64),
-                                  received_monotonic_s=time.monotonic(),
-                                  frame_interval_unverified_units=int(self.frame_size.interval),
-                                  shutter_delay_us=int(self.frame_size.shutter_delay),
-                                  remaining_frames=remaining.value)
-            frame.metadata.update(device_serial=int(self.device.serial),
-                                  serial_match=frame.metadata["serial"] == self.device.serial,
-                                  access_errors_recovered_this_call=access_errors)
-            # Retain metadata only, not a full frame history.
-            self.last_frame = dict(frame.metadata)
+            with span("camera.frame_metadata", frame_number=identity[0], sdk_end_time64=identity[1]):
+                self.last_identity = identity
+                self.recovered_access_errors += access_errors
+                frame.metadata.update(device_index=self.index, device_name=self.device.name,
+                                      sdk_end_time64=identity[1],
+                                      received_monotonic_s=time.monotonic(),
+                                      frame_interval_unverified_units=int(self.frame_size.interval),
+                                      shutter_delay_us=int(self.frame_size.shutter_delay),
+                                      remaining_frames=remaining.value)
+                frame.metadata.update(device_serial=int(self.device.serial),
+                                      serial_match=frame.metadata["serial"] == self.device.serial,
+                                      access_errors_recovered_this_call=access_errors)
+                # Retain metadata only, not a full frame history.
+                self.last_frame = dict(frame.metadata)
             return frame
 
     def fresh_frame(self, timeout=10.0):
@@ -264,14 +287,16 @@ class NikonCamera:
         guard = (2*metadata["exposure_us"] + metadata["shutter_delay_us"]) / 1e6
         if guard >= deadline - time.monotonic():
             raise TimeoutError("Exposure needs a longer fresh-frame timeout")
-        time.sleep(guard)
+        with span("camera.explicit_guard", requested_s=guard):
+            time.sleep(guard)
         with self.condition:
             self.consumed = self.generation
-        for _ in range(3):
+        for index in range(3):
             left = deadline - time.monotonic()
             if left <= 0:
                 raise TimeoutError("Timed out flushing frames after movement")
-            frame = self.next_frame(left)
+            with span("camera.flush_frame", discard=index < 2):
+                frame = self.next_frame(left)
         return frame
 
     def close(self, suppress=False):

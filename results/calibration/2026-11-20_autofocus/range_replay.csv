@@ -1,0 +1,241 @@
+metric,direction,lower_um,upper_um,n_heights,sample_max_um,score_span_fraction,parabola3_um,parabola3_status,quadratic5_um,quadratic5_status,gaussian7_um,gaussian7_status
+LoG sigma 1,forward,622.5,627.5,3,625.0,0.3169812703505479,625.2745236317454,ok,,insufficient_bracket,,insufficient_bracket
+LoG sigma 1,forward,620.0,630.0,5,625.0,0.37622374444951745,625.2745236317454,ok,,poor_local_shape,,insufficient_bracket
+LoG sigma 1,forward,617.5,632.5,7,625.0,0.39603776709922384,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,615.0,635.0,9,625.0,0.40882903231243783,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,612.5,637.5,11,625.0,0.4146477408555823,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,610.0,640.0,13,625.0,0.42111315985609604,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,607.5,642.5,15,625.0,0.42394418993918015,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,605.0,645.0,17,625.0,0.4296564142288759,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,602.5,647.5,19,625.0,0.431671663536142,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,650.0,21,625.0,0.431671663536142,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,652.5,22,625.0,0.4370200238765105,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,655.0,23,625.0,0.4370200238765105,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,657.5,24,625.0,0.4370200238765105,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,660.0,25,625.0,0.4370200238765105,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,662.5,26,625.0,0.43710199403307093,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,665.0,27,625.0,0.43710199403307093,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,667.5,28,625.0,0.43710199403307093,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,670.0,29,625.0,0.44119584821340235,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,672.5,30,625.0,0.44119584821340235,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,675.0,31,625.0,0.44119584821340235,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,677.5,32,625.0,0.44119584821340235,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,680.0,33,625.0,0.4422420761571277,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,682.5,34,625.0,0.4440635578345808,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,685.0,35,625.0,0.4440635578345808,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,687.5,36,625.0,0.44492221079778177,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,690.0,37,625.0,0.44492221079778177,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,692.5,38,625.0,0.445556206170517,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,695.0,39,625.0,0.45319852167903607,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,697.5,40,625.0,0.4555617685620082,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,forward,600,700,41,625.0,0.4555617685620082,625.2745236317454,ok,,poor_local_shape,625.4975742007991,ok
+LoG sigma 1,reverse,622.5,627.5,3,625.0,0.3317865855305966,625.1875062110911,ok,,insufficient_bracket,,insufficient_bracket
+LoG sigma 1,reverse,620.0,630.0,5,625.0,0.401432944539132,625.1875062110911,ok,,poor_local_shape,,insufficient_bracket
+LoG sigma 1,reverse,617.5,632.5,7,625.0,0.4216625159574109,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,615.0,635.0,9,625.0,0.4310097382421744,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,612.5,637.5,11,625.0,0.4426937221237822,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,610.0,640.0,13,625.0,0.4439551526395302,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,607.5,642.5,15,625.0,0.446913887394152,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,605.0,645.0,17,625.0,0.4490829836024235,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,602.5,647.5,19,625.0,0.4544532363430455,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,650.0,21,625.0,0.4544532363430455,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,652.5,22,625.0,0.4574537291371628,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,655.0,23,625.0,0.46088840703949785,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,657.5,24,625.0,0.46088840703949785,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,660.0,25,625.0,0.46088840703949785,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,662.5,26,625.0,0.46088840703949785,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,665.0,27,625.0,0.46088840703949785,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,667.5,28,625.0,0.46088840703949785,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,670.0,29,625.0,0.4636532676949956,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,672.5,30,625.0,0.4636532676949956,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,675.0,31,625.0,0.4636532676949956,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,677.5,32,625.0,0.4636532676949956,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,680.0,33,625.0,0.4654978332256372,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,682.5,34,625.0,0.46613145079038437,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,685.0,35,625.0,0.46613145079038437,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,687.5,36,625.0,0.46613145079038437,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,690.0,37,625.0,0.46613145079038437,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,692.5,38,625.0,0.4705909068650076,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,695.0,39,625.0,0.47327401041537676,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,697.5,40,625.0,0.4754609074391367,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+LoG sigma 1,reverse,600,700,41,625.0,0.4767145632904125,625.1875062110911,ok,,poor_local_shape,625.3641078597021,ok
+Laplacian variance,forward,622.5,627.5,3,625.0,0.029421181874953694,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Laplacian variance,forward,620.0,630.0,5,625.0,0.04991587143658547,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Laplacian variance,forward,617.5,632.5,7,625.0,0.07469637356937969,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Laplacian variance,forward,615.0,635.0,9,625.0,0.09930232452645316,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,612.5,637.5,11,625.0,0.10758315704956158,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,610.0,640.0,13,625.0,0.12042689150344982,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,607.5,642.5,15,625.0,0.13218391021851122,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,605.0,645.0,17,625.0,0.13868464206707906,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,602.5,647.5,19,625.0,0.1436272660466115,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,650.0,21,625.0,0.1436272660466115,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,652.5,22,625.0,0.1511834324000248,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,655.0,23,625.0,0.1511834324000248,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,657.5,24,625.0,0.15412263982617083,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,660.0,25,625.0,0.15543834175816035,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,662.5,26,625.0,0.16255628732011873,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,665.0,27,625.0,0.16607348878563036,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,667.5,28,625.0,0.16607348878563036,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,670.0,29,625.0,0.17271002466208707,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,672.5,30,625.0,0.17271002466208707,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,675.0,31,625.0,0.17271002466208707,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,677.5,32,625.0,0.1775864004693508,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,680.0,33,625.0,0.17766663541693442,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,682.5,34,625.0,0.1826029275454797,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,685.0,35,625.0,0.18466663844110207,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,687.5,36,625.0,0.18466663844110207,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,690.0,37,625.0,0.18466663844110207,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,692.5,38,625.0,0.1853993375560794,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,695.0,39,625.0,0.18719881180453596,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,697.5,40,625.0,0.19355362756468317,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,forward,600,700,41,625.0,0.19355362756468317,626.1328469432742,ok,,poor_local_shape,625.6184720287764,ok
+Laplacian variance,reverse,622.5,627.5,3,625.0,0.01725973099593901,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Laplacian variance,reverse,620.0,630.0,5,625.0,0.05384887629171071,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Laplacian variance,reverse,617.5,632.5,7,625.0,0.07935882310392817,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Laplacian variance,reverse,615.0,635.0,9,625.0,0.0995509359467106,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,612.5,637.5,11,625.0,0.11449263675084462,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,610.0,640.0,13,625.0,0.1252000703303278,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,607.5,642.5,15,625.0,0.12676342815400077,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,605.0,645.0,17,625.0,0.14050834247243585,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,602.5,647.5,19,625.0,0.1432024812781385,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,650.0,21,625.0,0.14608037789520065,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,652.5,22,625.0,0.1516376824759448,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,655.0,23,625.0,0.15565863577672048,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,657.5,24,625.0,0.15565863577672048,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,660.0,25,625.0,0.1591574940420354,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,662.5,26,625.0,0.16541970718485488,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,665.0,27,625.0,0.16573056572287925,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,667.5,28,625.0,0.16573056572287925,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,670.0,29,625.0,0.1767730315298565,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,672.5,30,625.0,0.1767730315298565,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,675.0,31,625.0,0.1767730315298565,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,677.5,32,625.0,0.17684470274199515,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,680.0,33,625.0,0.18320455492743834,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,682.5,34,625.0,0.18320455492743834,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,685.0,35,625.0,0.18373307109916445,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,687.5,36,625.0,0.18373307109916445,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,690.0,37,625.0,0.18413165368999093,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,692.5,38,625.0,0.18413165368999093,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,695.0,39,625.0,0.1882345709066248,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,697.5,40,625.0,0.19362398165972397,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Laplacian variance,reverse,600,700,41,625.0,0.19362398165972397,625.5291606316871,ok,625.0710671644557,ok,625.0652072925644,ok
+Modified Laplacian,forward,622.5,627.5,3,627.5,0.008142073107942849,,boundary_peak,,boundary_peak,,boundary_peak
+Modified Laplacian,forward,620.0,630.0,5,627.5,0.01831740928312414,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,forward,617.5,632.5,7,627.5,0.03163080599494322,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,forward,615.0,635.0,9,627.5,0.04418049507385599,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,forward,612.5,637.5,11,627.5,0.04821655460118105,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,forward,610.0,640.0,13,627.5,0.054898187917692506,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,forward,607.5,642.5,15,627.5,0.06117933002399033,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,forward,605.0,645.0,17,627.5,0.06344339040574203,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,forward,602.5,647.5,19,627.5,0.06805797505993326,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,forward,600,650.0,21,627.5,0.06805797505993326,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,forward,600,652.5,22,627.5,0.07285893365172924,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,forward,600,655.0,23,627.5,0.07285893365172924,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,forward,600,657.5,24,627.5,0.07457621204758577,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,forward,600,660.0,25,627.5,0.07710221716903946,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,forward,600,662.5,26,627.5,0.07941597726748574,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,forward,600,665.0,27,627.5,0.08061140863804905,626.6340701666084,ok,625.6270985848009,ok,625.1624649850837,ok
+Modified Laplacian,forward,600,667.5,28,627.5,0.08061140863804905,626.6340701666084,ok,625.6270985848009,ok,625.1624649850837,ok
+Modified Laplacian,forward,600,670.0,29,627.5,0.08277232508720854,626.6340701666084,ok,625.6270985848009,ok,625.1624649850837,ok
+Modified Laplacian,forward,600,672.5,30,627.5,0.08277232508720854,626.6340701666084,ok,625.6270985848009,ok,625.1624649850837,ok
+Modified Laplacian,forward,600,675.0,31,627.5,0.08277232508720854,626.6340701666084,ok,625.6270985848009,ok,625.1624649850837,ok
+Modified Laplacian,forward,600,677.5,32,627.5,0.08287666045136534,626.6340701666084,ok,625.6270985848009,ok,625.1624649850837,ok
+Modified Laplacian,forward,600,680.0,33,627.5,0.08320183616624555,626.6340701666084,ok,625.6270985848009,ok,625.1624649850837,ok
+Modified Laplacian,forward,600,682.5,34,627.5,0.08547210901258408,626.6340701666084,ok,625.6270985848009,ok,625.1624649850837,ok
+Modified Laplacian,forward,600,685.0,35,627.5,0.08577754100439383,626.6340701666084,ok,625.6270985848009,ok,625.1624649850837,ok
+Modified Laplacian,forward,600,687.5,36,627.5,0.08577754100439383,626.6340701666084,ok,625.6270985848009,ok,625.1624649850837,ok
+Modified Laplacian,forward,600,690.0,37,627.5,0.08577754100439383,626.6340701666084,ok,625.6270985848009,ok,625.1624649850837,ok
+Modified Laplacian,forward,600,692.5,38,627.5,0.08646133762021757,626.6340701666084,ok,625.6270985848009,ok,625.1624649850837,ok
+Modified Laplacian,forward,600,695.0,39,627.5,0.08878896938616594,626.6340701666084,ok,625.6270985848009,ok,625.1624649850837,ok
+Modified Laplacian,forward,600,697.5,40,627.5,0.09162449140765086,626.6340701666084,ok,625.6270985848009,ok,625.1624649850837,ok
+Modified Laplacian,forward,600,700,41,627.5,0.09162449140765086,626.6340701666084,ok,625.6270985848009,ok,625.1624649850837,ok
+Modified Laplacian,reverse,622.5,627.5,3,627.5,0.0035590395251911336,,boundary_peak,,boundary_peak,,boundary_peak
+Modified Laplacian,reverse,620.0,630.0,5,627.5,0.019894391342410025,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,reverse,617.5,632.5,7,627.5,0.031200978465464525,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,reverse,615.0,635.0,9,627.5,0.04268241323132496,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,reverse,612.5,637.5,11,627.5,0.049807475967391636,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,reverse,610.0,640.0,13,627.5,0.05597986177582693,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,reverse,607.5,642.5,15,627.5,0.05788376779381366,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,reverse,605.0,645.0,17,627.5,0.06457098750422748,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,reverse,602.5,647.5,19,627.5,0.06699628527538419,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,reverse,600,650.0,21,627.5,0.07028491989755103,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,reverse,600,652.5,22,627.5,0.07320384501293728,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,reverse,600,655.0,23,627.5,0.07566925639333004,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,reverse,600,657.5,24,627.5,0.07566925639333004,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,reverse,600,660.0,25,627.5,0.0766123946283193,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,reverse,600,662.5,26,627.5,0.07871899786495101,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,reverse,600,665.0,27,627.5,0.07871899786495101,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,reverse,600,667.5,28,627.5,0.07871899786495101,,flat_or_unbracketed,,flat_or_unbracketed,,flat_or_unbracketed
+Modified Laplacian,reverse,600,670.0,29,627.5,0.08287105450502659,626.6293730163918,ok,,vertex_outside_neighbor_bracket,,vertex_outside_neighbor_bracket
+Modified Laplacian,reverse,600,672.5,30,627.5,0.08287105450502659,626.6293730163918,ok,,vertex_outside_neighbor_bracket,,vertex_outside_neighbor_bracket
+Modified Laplacian,reverse,600,675.0,31,627.5,0.08287105450502659,626.6293730163918,ok,,vertex_outside_neighbor_bracket,,vertex_outside_neighbor_bracket
+Modified Laplacian,reverse,600,677.5,32,627.5,0.08287105450502659,626.6293730163918,ok,,vertex_outside_neighbor_bracket,,vertex_outside_neighbor_bracket
+Modified Laplacian,reverse,600,680.0,33,627.5,0.084011865111644,626.6293730163918,ok,,vertex_outside_neighbor_bracket,,vertex_outside_neighbor_bracket
+Modified Laplacian,reverse,600,682.5,34,627.5,0.084011865111644,626.6293730163918,ok,,vertex_outside_neighbor_bracket,,vertex_outside_neighbor_bracket
+Modified Laplacian,reverse,600,685.0,35,627.5,0.08457243363816554,626.6293730163918,ok,,vertex_outside_neighbor_bracket,,vertex_outside_neighbor_bracket
+Modified Laplacian,reverse,600,687.5,36,627.5,0.08457243363816554,626.6293730163918,ok,,vertex_outside_neighbor_bracket,,vertex_outside_neighbor_bracket
+Modified Laplacian,reverse,600,690.0,37,627.5,0.08474659994578275,626.6293730163918,ok,,vertex_outside_neighbor_bracket,,vertex_outside_neighbor_bracket
+Modified Laplacian,reverse,600,692.5,38,627.5,0.08474659994578275,626.6293730163918,ok,,vertex_outside_neighbor_bracket,,vertex_outside_neighbor_bracket
+Modified Laplacian,reverse,600,695.0,39,627.5,0.08764099699437498,626.6293730163918,ok,,vertex_outside_neighbor_bracket,,vertex_outside_neighbor_bracket
+Modified Laplacian,reverse,600,697.5,40,627.5,0.0918763468612719,626.6293730163918,ok,,vertex_outside_neighbor_bracket,,vertex_outside_neighbor_bracket
+Modified Laplacian,reverse,600,700,41,627.5,0.09195504107556936,626.6293730163918,ok,,vertex_outside_neighbor_bracket,,vertex_outside_neighbor_bracket
+Normalized variance,forward,622.5,627.5,3,627.5,0.1313326724933555,,boundary_peak,,boundary_peak,,boundary_peak
+Normalized variance,forward,620.0,630.0,5,627.5,0.1367657098082407,628.5985107029464,ok,,insufficient_bracket,,insufficient_bracket
+Normalized variance,forward,617.5,632.5,7,627.5,0.20525499375777873,628.5985107029464,ok,,poor_local_shape,,insufficient_bracket
+Normalized variance,forward,615.0,635.0,9,627.5,0.3138423247920497,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,612.5,637.5,11,627.5,0.42672975864616713,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,610.0,640.0,13,627.5,0.5153565261436447,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,607.5,642.5,15,627.5,0.5771982272907313,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,605.0,645.0,17,627.5,0.6198244066965494,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,602.5,647.5,19,627.5,0.6529106804817673,,competing_peak,,competing_peak,,competing_peak
+Normalized variance,forward,600,650.0,21,627.5,0.676197978956292,,competing_peak,,competing_peak,,competing_peak
+Normalized variance,forward,600,652.5,22,627.5,0.6779379938071071,,competing_peak,,competing_peak,,competing_peak
+Normalized variance,forward,600,655.0,23,627.5,0.7008844384498052,,competing_peak,,competing_peak,,competing_peak
+Normalized variance,forward,600,657.5,24,627.5,0.7212923810578462,,competing_peak,,competing_peak,,competing_peak
+Normalized variance,forward,600,660.0,25,627.5,0.7382557318351284,,competing_peak,,competing_peak,,competing_peak
+Normalized variance,forward,600,662.5,26,627.5,0.7536292073621811,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,600,665.0,27,627.5,0.7674375294978911,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,600,667.5,28,627.5,0.7807607067965988,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,600,670.0,29,627.5,0.7922999278237153,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,600,672.5,30,627.5,0.8026498639085716,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,600,675.0,31,627.5,0.8123385816525098,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,600,677.5,32,627.5,0.8215674728211538,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,600,680.0,33,627.5,0.8285547551273905,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,600,682.5,34,627.5,0.8368007167299765,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,600,685.0,35,627.5,0.8456828573743823,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,600,687.5,36,627.5,0.8550817041083227,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,600,690.0,37,627.5,0.8640737944986726,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,600,692.5,38,627.5,0.8711988362372507,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,600,695.0,39,627.5,0.876887182056694,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,600,697.5,40,627.5,0.8826951643582286,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,forward,600,700,41,627.5,0.8869160129386322,628.5985107029464,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,622.5,627.5,3,627.5,0.12937341459687338,,boundary_peak,,boundary_peak,,boundary_peak
+Normalized variance,reverse,620.0,630.0,5,627.5,0.13853360240741897,628.4312235342009,ok,,insufficient_bracket,,insufficient_bracket
+Normalized variance,reverse,617.5,632.5,7,627.5,0.2043501757420443,628.4312235342009,ok,,poor_local_shape,,insufficient_bracket
+Normalized variance,reverse,615.0,635.0,9,627.5,0.3158679535138642,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,612.5,637.5,11,627.5,0.42788451926498194,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,610.0,640.0,13,627.5,0.5161459005587666,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,607.5,642.5,15,627.5,0.5774227870616168,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,605.0,645.0,17,627.5,0.6204233818690589,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,602.5,647.5,19,627.5,0.6523399525609467,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,650.0,21,627.5,0.6784659406670959,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,652.5,22,627.5,0.6849063494258174,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,655.0,23,627.5,0.7069633643810307,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,657.5,24,627.5,0.7251927762110728,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,660.0,25,627.5,0.7431797072995857,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,662.5,26,627.5,0.7580411799784674,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,665.0,27,627.5,0.7717636327912402,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,667.5,28,627.5,0.783016734656515,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,670.0,29,627.5,0.7947598345263315,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,672.5,30,627.5,0.8037741355663061,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,675.0,31,627.5,0.8141671029736925,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,677.5,32,627.5,0.823309595933095,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,680.0,33,627.5,0.8300746592496387,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,682.5,34,627.5,0.8375779080932496,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,685.0,35,627.5,0.8466445085255095,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,687.5,36,627.5,0.8569405947078607,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,690.0,37,627.5,0.864362579373089,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,692.5,38,627.5,0.8707990048752762,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,695.0,39,627.5,0.8772907363624212,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,697.5,40,627.5,0.8836065151522695,628.4312235342009,ok,,poor_local_shape,,poor_local_shape
+Normalized variance,reverse,600,700,41,627.5,0.8869691592532772,628.4312235342009,ok,,poor_local_shape,,poor_local_shape

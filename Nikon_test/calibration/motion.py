@@ -10,22 +10,35 @@ import warnings
 
 import numpy as np
 
+from .latency_trace import active_trace, span
+
 
 def wait_at(read, target, tolerance, timeout, settle):
     """Require readback inside tolerance continuously for the settling time."""
     deadline, stable_since = time.monotonic()+timeout, None
     target = np.asarray(target, float)
+    trace = active_trace.get()
+    hit = False
     while time.monotonic() < deadline:
-        actual = np.asarray(read(), float)
+        with span("motion.poll_read") as timing:
+            actual = np.asarray(read(), float)
+            timing["readback"] = actual.tolist() if trace else None
         if actual.shape != target.shape or not np.isfinite(actual).all():
             raise RuntimeError("Invalid position readback")
         if np.max(abs(actual-target)) <= tolerance:
+            if trace and not hit:
+                trace.mark("motion.first_in_tolerance", target=target.tolist(), readback=actual.tolist())
+                hit = True
             stable_since = stable_since if stable_since is not None else time.monotonic()
             if time.monotonic()-stable_since >= settle:
+                if trace:
+                    trace.mark("motion.confirmed_in_tolerance", required_dwell_s=settle,
+                               target=target.tolist(), readback=actual.tolist())
                 return actual.tolist()
         else:
             stable_since = None
-        time.sleep(0.02)
+        with span("motion.poll_sleep"):
+            time.sleep(0.02)
     raise TimeoutError(f"Motion did not settle at {target.tolist()}")
 
 

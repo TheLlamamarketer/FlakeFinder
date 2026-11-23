@@ -1,0 +1,7 @@
+{
+  "start_xy_mm": [null, null],
+  "xy_bounds_mm": [[null, null], [null, null]],
+  "start_z_um": null,
+  "z_bounds_um": [null, null],
+  "stage_rotation_deg": null
+}

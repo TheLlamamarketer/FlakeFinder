@@ -1,11 +1,14 @@
 ﻿"""Continuous camera reader and independent operator controls for optical runs."""
 from threading import Condition, Event, Thread
+from contextvars import copy_context
 from time import monotonic
 
 import cv2
 import numpy as np
 
 from .camera import NikonCamera
+from .focus_plot import draw
+from .latency_trace import active_trace, span
 
 
 class OperatorStop(Exception):
@@ -24,6 +27,7 @@ class MapPreview:
         self.sequence = 0
         self.error = None
         self.label = "Connecting camera"
+        self.focus_plot = None
 
     def worker(self, function):
         try:
@@ -41,6 +45,11 @@ class MapPreview:
                 with self.condition:
                     self.latest = frame
                     self.sequence += 1
+                    trace = active_trace.get()
+                    if trace:
+                        trace.mark("preview.publish", sequence=self.sequence,
+                                   frame_number=frame.metadata["frame_number"],
+                                   sdk_end_time64=frame.metadata["sdk_end_time64"])
                     self.condition.notify_all()
 
     def toggle(self):
@@ -61,24 +70,39 @@ class MapPreview:
         try:
             cv2.setMouseCallback(title,click)
             last = None
+            last_plot = plot_panel = None
             while not self.closed.is_set() and not self.stopped.is_set():
                 with self.condition:
                     frame, seq = self.latest,self.sequence
-                state = (seq,self.paused.is_set(),self.label)
+                plot = self.focus_plot
+                state = (seq,self.paused.is_set(),self.label, id(plot))
                 if state != last:
                     if frame is None:
                         view = np.zeros((455,640,3),np.uint8)
                     else:
                         h,w = frame.pixels.shape[:2]
-                        view = cv2.cvtColor(cv2.resize(frame.pixels,(640,max(1,round(640*h/w))),
-                                                       interpolation=cv2.INTER_AREA),cv2.COLOR_RGB2BGR)
+                        height = max(1, round(640*h/w))
+                        if plot is not None:
+                            height = min(height, 350)
+                        width = min(640, max(1, round(height*w/h)))
+                        picture = cv2.resize(frame.pixels, (width, height), interpolation=cv2.INTER_AREA)
+                        view = np.zeros((height, 640, 3), np.uint8)
+                        x = (640-width)//2
+                        view[:, x:x+width] = cv2.cvtColor(picture, cv2.COLOR_RGB2BGR)
                         cv2.drawMarker(view,(320,view.shape[0]//2),(0,200,0),cv2.MARKER_CROSS,12)
                     bar = np.zeros((36,640,3),np.uint8)
                     bar[:,:160] = (80,65,35)
                     bar[:,160:320] = (40,40,150)
                     for x,label in [(8,"Resume" if state[1] else "Pause"),(168,"Stop run"),(326,state[2])]:
                         cv2.putText(bar,label,(x,24),0,.52,(255,255,255),1,cv2.LINE_AA)
-                    cv2.imshow(title,np.vstack((bar,view)))
+                    if plot is not last_plot:
+                        if plot is None:
+                            plot_panel = None
+                        else:
+                            plot_panel = draw(plot)
+                        last_plot = plot
+                    sections = (bar, view) if plot_panel is None else (bar, view, plot_panel)
+                    cv2.imshow(title, np.vstack(sections))
                     last = state
                 key = cv2.waitKey(5) & 255
                 if key == 32:
@@ -100,7 +124,7 @@ class MapPreview:
             self.stopped.wait(.025)
 
     def _wait(self, count, deadline):
-        with self.condition:
+        with span("preview.frame_wait", publications=count) as timing, self.condition:
             target = self.sequence + count
             while self.sequence < target:
                 if self.error or self.stopped.is_set():
@@ -109,6 +133,7 @@ class MapPreview:
                 if left <= 0:
                     raise TimeoutError("Timed out waiting for live camera frame")
                 self.condition.wait(min(.05,left))
+            timing["sequence"] = self.sequence
             return self.latest
 
     def next_frame(self, timeout=10):
@@ -122,12 +147,14 @@ class MapPreview:
         delay = (2*m["exposure_us"]+m["shutter_delay_us"])/1e6
         if monotonic()+delay >= deadline:
             raise TimeoutError("Exposure exceeds fresh frame timeout")
-        self.stopped.wait(delay)
+        with span("camera.explicit_guard", requested_s=delay):
+            self.stopped.wait(delay)
         # One read may already be underway at the barrier. Discard it and two more.
         return self._wait(4,deadline)
 
     def __enter__(self):
-        self.threads = [Thread(target=self.worker,args=(fn,)) for fn in (self.display,self.capture)]
+        self.threads = [Thread(target=copy_context().run, args=(self.worker, fn))
+                        for fn in (self.display, self.capture)]
         for thread in self.threads:
             thread.start()
         try:

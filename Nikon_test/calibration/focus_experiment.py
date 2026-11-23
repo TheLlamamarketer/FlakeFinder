@@ -16,6 +16,7 @@ from .images import gray, write_json
 from .local_output import local_run_path
 from .map_preview import MapPreview, OperatorStop
 from .motion import wait_at
+from .latency_trace import span
 from .z_diagnostics import open_owner, read_property
 
 
@@ -81,7 +82,9 @@ class RelativeZ:
 
     def move(self, target, *, expected_z=None, dwell_s=None):
         self.check(target)
-        current = self.position()
+        with span("motion.initial_read") as timing:
+            current = self.position()
+            timing["z_um"] = current
         self.check(current)
         if expected_z is not None and abs(current-expected_z) > self.args.tolerance:
             raise RuntimeError(f"Unexpected Z before move: expected {expected_z}, read {current}")
@@ -93,10 +96,12 @@ class RelativeZ:
         if abs(predicted-target) > self.args.tolerance:
             raise ValueError('Requested height cannot be represented within tolerance')
         if raw:
-            self.drive.MoveRelative(raw)
+            with span("motion.relative_command", raw_delta=raw, target_um=target):
+                self.drive.MoveRelative(raw)
         dwell = self.args.settle if dwell_s is None else dwell_s
-        return float(wait_at(self.position, target, self.args.tolerance,
-                             self.args.timeout, dwell))
+        with span("motion.poll_and_settle", settle_s=dwell):
+            return float(wait_at(self.position, target, self.args.tolerance,
+                                 self.args.timeout, dwell))
 
     def abort(self):
         self.drive.AbortZ()
@@ -105,21 +110,26 @@ class RelativeZ:
 @contextmanager
 def real_z(args, *, connect=False):
     import pythoncom
-    pythoncom.CoInitialize()
+    with span("com.initialize"):
+        pythoncom.CoInitialize()
     owner = drive = controller = None
     try:
-        owner = open_owner('generated')
-        device = owner.Device
+        with span("com.open_owner"):
+            owner = open_owner('generated')
+        with span("com.get_device"):
+            device = owner.Device
         if read_property(device, 'IsSimulation') != 0:
             raise RuntimeError('Selected Nikon instrument is not confirmed physical')
         if connect:
             if read_property(device, 'IsAvailable') != 1 or read_property(owner, 'IsLocked') != 0:
                 raise RuntimeError('Physical Nikon controller is unavailable or locked')
             if read_property(device, 'Connected') != 1:
-                device.Connect()
+                with span("com.connect"):
+                    device.Connect()
             if read_property(device, 'Connected') != 1:
                 raise RuntimeError('Physical Nikon controller did not connect')
-        drive = owner.ZDrive
+        with span("com.get_drive"):
+            drive = owner.ZDrive
         if read_property(drive, 'IsMounted') != 1:
             raise RuntimeError('Z not mounted in this session. Use the known working Nikon software startup state.')
         unit = str(read_property(drive, 'Unit')).strip().lower()
@@ -170,12 +180,14 @@ def log_energy(pixels, sigma):
 
 
 def save_png(path, pixels):
-    data = cv2.cvtColor(pixels, cv2.COLOR_RGB2BGR) if pixels.ndim == 3 else pixels
-    ok, encoded = cv2.imencode('.png', data, [cv2.IMWRITE_PNG_COMPRESSION, 3])
+    with span("storage.png_encode"):
+        data = cv2.cvtColor(pixels, cv2.COLOR_RGB2BGR) if pixels.ndim == 3 else pixels
+        ok, encoded = cv2.imencode('.png', data, [cv2.IMWRITE_PNG_COMPRESSION, 3])
     if not ok:
         raise RuntimeError('PNG encoding failed')
-    with Path(path).open('xb') as stream:
-        stream.write(encoded.tobytes())
+    with span("storage.png_write"):
+        with Path(path).open('xb') as stream:
+            stream.write(encoded.tobytes())
 
 
 def summarize(rows):

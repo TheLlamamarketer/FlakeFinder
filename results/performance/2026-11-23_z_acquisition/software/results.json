@@ -1,0 +1,13 @@
+{
+  "source": "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder_2026-11-20\\take_home\\03_fast_3x3\\r002_c002.png",
+  "frame_wh": [
+    2880,
+    2048
+  ],
+  "roi_wh": [
+    336,
+    336
+  ],
+  "mock_getter_calls": 10000,
+  "traced_mock_getter_total_ms": 15.3399
+}

@@ -1,5 +1,8 @@
 # Proposed small testing plan
 
+This historical plan has been superseded for the next lab session by the
+[50× sample-wide focus-surface validation](Nikon_test/SAMPLE_SURFACE_PLAN.md).
+
 **Subsequent implementation:** at the user's request to proceed to useful Z-stacks,
 [FOCUS_STACK_WALKTHROUGH.md](Nikon_test/FOCUS_STACK_WALKTHROUGH.md) now documents
 an independently runnable compact forward/reverse experiment. The proposal below

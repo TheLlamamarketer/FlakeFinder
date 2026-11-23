@@ -13,6 +13,7 @@ from .focus import estimate_focus
 from .focus_experiment import log_energy, save_png
 from .geometry import fit_plane
 from .images import write_json
+from .latency_trace import span
 from .map_recipe import XY_TOL_MM, Z_SCALE, Z_TOL, check_xy, snapped_z, window
 from .viewer_stage import jog_xy
 
@@ -67,14 +68,19 @@ class Scan:
 
     def event(self, kind, **data):
         row = dict(site=self.site.get("id"), elapsed_s=perf_counter()-self.started, kind=kind, **data)
-        self.stream.write(json.dumps(row, allow_nan=False)+"\n")
-        self.stream.flush()
+        with span("journal.serialize", kind=kind):
+            line = json.dumps(row, allow_nan=False)+"\n"
+        with span("journal.write", kind=kind):
+            self.stream.write(line)
+            self.stream.flush()
 
     def checked_xy(self):
         if self.preview:
             self.preview.checkpoint()
-        self.verify()
-        actual = np.array(self.xy.position_native(), float)
+        with span("motion.controller_checks"):
+            self.verify()
+        with span("motion.xy_read"):
+            actual = np.array(self.xy.position_native(), float)
         check_xy(actual, self.cfg)
         if max(abs(actual-self.xy_mm)) > XY_TOL_MM:
             raise RuntimeError(f"Unexpected XY: expected {self.xy_mm} mm, read {actual}")
@@ -106,18 +112,20 @@ class Scan:
 
     def move_z(self, target, *, short_dwell=False):
         # The existing Nikon move already reads Z before issuing a command.
-        if short_dwell:
-            self.checked_xy()
-        else:
-            self.position()
+        with span("cycle.pre_move_verification"):
+            if short_dwell:
+                self.checked_xy()
+            else:
+                self.position()
         self.z.check(target)
         self.event("z_command", target_um=target)
         self.motion_started = True
         start = perf_counter()
-        if short_dwell:
-            actual = self.z.move(target, expected_z=self.z_um, dwell_s=0.)
-        else:
-            actual = self.z.move(target)
+        with span("cycle.z_move", short_dwell=short_dwell, target_um=target):
+            if short_dwell:
+                actual = self.z.move(target, expected_z=self.z_um, dwell_s=0.)
+            else:
+                actual = self.z.move(target)
         self.z_um = target
         kind = "z_in_range" if short_dwell else "z_settled"
         self.event(kind, actual_um=actual, seconds=perf_counter()-start)
@@ -129,12 +137,16 @@ class Scan:
         batch_started = perf_counter()
         for capture in captures:
             start = perf_counter()
-            frame = self.camera.fresh_frame(10) if capture == "fresh" else self.camera.next_frame(10)
-            self.guard.check(frame)
-            if list(frame.pixels.shape[1::-1]) != self.cfg["frame_wh"]:
-                raise RuntimeError("Frame dimensions differ from calibrated camera mode")
+            with span("cycle.frame_selection", capture=capture):
+                frame = self.camera.fresh_frame(10) if capture == "fresh" else self.camera.next_frame(10)
+            with span("cycle.frame_validation", frame_number=frame.metadata["frame_number"]):
+                self.guard.check(frame)
+                if list(frame.pixels.shape[1::-1]) != self.cfg["frame_wh"]:
+                    raise RuntimeError("Frame dimensions differ from calibrated camera mode")
             observed.append((capture, frame, perf_counter()-start))
-        xy, z = self.position()
+        with span("cycle.post_frame_verification") as timing:
+            xy, z = self.position()
+            timing["z_um"] = z
         batch_seconds = perf_counter()-batch_started
         if len(observed) > 1:
             self.event("frame_pair_readback", phase=phase, seconds=batch_seconds, xy_mm=xy.tolist(), z_um=z)
@@ -185,18 +197,20 @@ class Scan:
     def sample(self, tracker, phase, target, observation):
         frame, xy, actual = observation
         start = perf_counter()
-        cross, roi, correlation, shift = next(tracker.extract(frame.pixels))
+        with span("analysis.roi_track"):
+            cross, roi, correlation, shift = next(tracker.extract(frame.pixels))
         if roi is None:
             raise SiteRejected(f"cross_tracking_lost_during_{phase}")
-        score = log_energy(roi, 1.)
+        with span("analysis.log_energy"):
+            score = log_energy(roi, 1.)
         self.event("score", phase=phase, target_um=target, z_um=actual, log_energy=score,
                    frame_number=frame.metadata["frame_number"], track=correlation,
                    shift_px=list(shift), seconds=perf_counter()-start)
         return score, actual, xy, shift, frame
 
-    def sweep(self, tracker, phase, positions):
-        targets, measured, scores = [], [], []
-        for target in positions:
+    def sample_height(self, tracker, phase, target):
+        """Measure one height using the same path as a mapping sweep."""
+        with span("cycle.height", phase=phase, target_um=target):
             distance = abs(target-self.z_um)
             short_dwell = self.short_dwell and distance <= SHORT_DWELL_MAX_UM + 1e-9
             self.move_z(target, short_dwell=short_dwell)
@@ -208,8 +222,13 @@ class Scan:
                 first_capture = self.sweep_capture if distance <= 2.0 else "fresh"
                 captures = [first_capture] + ["repeat"] * (self.cfg["repeats"]-1)
                 observations = (self.frame(capture, phase) for capture in captures)
-            for observation in observations:
-                score, actual, *_ = self.sample(tracker, phase, target, observation)
+            for item in observations:
+                yield self.sample(tracker, phase, target, item)
+
+    def sweep(self, tracker, phase, positions):
+        targets, measured, scores = [], [], []
+        for target in positions:
+            for score, actual, *_ in self.sample_height(tracker, phase, target):
                 targets.append(target)
                 measured.append(actual)
                 scores.append(score)
