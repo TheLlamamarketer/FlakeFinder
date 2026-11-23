@@ -93,8 +93,8 @@ def render(source, run, dest):
               "direction_gap_exceeds_step image_z_um correlation verification_ratio residual_um elapsed_s image "
               "coarse_sample_max_um forward_sample_max_um reverse_sample_max_um").split()
     records = {s["id"]:s for s in run["sites"]}
-    with (dest/"sites.csv").open("x", newline="", encoding="utf8") as f:
-        writer = csv.DictWriter(f, fields, extrasaction="ignore")
+    with (dest/"sites.csv").open("x", newline="", encoding="utf8") as sites_file:
+        writer = csv.DictWriter(sites_file, fields, extrasaction="ignore")
         writer.writeheader()
         for planned in run["plan"]:
             s = records.get(planned["id"], {**planned, "status":"unvisited"})
@@ -107,17 +107,28 @@ def render(source, run, dest):
                                  coarse_sample_max_um=coarse.get("sampled_z_um"),
                                  forward_sample_max_um=s.get("forward",{}).get("sampled_z_um"),
                                  reverse_sample_max_um=s.get("reverse",{}).get("sampled_z_um")))
-        for line in f:
-            # A native crash can truncate just the final journal record.
-            if not line.endswith("\n"):
-                break
-            event = json.loads(line)
+    stats = defaultdict(list)
+    score_fields = "site phase target_um z_um frame_number log_energy track shift_px".split()
+    with ((source/"events.jsonl").open(encoding="utf8") as journal,
+          (dest/"focus_scores.csv").open("x", newline="", encoding="utf8") as score_file):
+        scores = csv.DictWriter(score_file, score_fields, extrasaction="ignore")
+        scores.writeheader()
+        for line in journal:
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                # A native crash can truncate the final journal record.
+                if not line.endswith("\n"):
+                    break
+                raise
             if event["kind"] == "score":
                 scores.writerow(event)
             if "seconds" in event:
                 key = event["kind"]
                 if key == "frame":
-                    if event.get("shared_readback"):
+                    if event.get("capture") == "continuous_first_in_range":
+                        key = "continuous_frame_wait"
+                    elif event.get("shared_readback"):
                         key = event["capture"] + "_frame_wait"
                     elif event.get("capture") in ("first_after_in_range", "first_after_settle"):
                         key = event["capture"] + "_readback"

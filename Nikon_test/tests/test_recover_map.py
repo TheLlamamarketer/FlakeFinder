@@ -1,4 +1,6 @@
 """Artificial grid and motion fixtures only. No serial ports or microscope access."""
+import csv
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -13,7 +15,7 @@ from Nikon_test.calibration.crosses import cross_template
 from Nikon_test.calibration.focus_experiment import save_png
 from Nikon_test.calibration.map_products import mosaic, render
 from Nikon_test.calibration.map_recipe import example, measured_matrix, prepare, window
-from Nikon_test.calibration.recover_scan import collect
+from Nikon_test.calibration.recover_scan import Scan, collect
 from Nikon_test.tests.fixtures import grid_image
 from Nikon_test.recover_map import main
 
@@ -124,6 +126,8 @@ class RecoveryTests(unittest.TestCase):
             run = collect(self.cfg,self.obj,self.sites,self.radius,self.out,self.camera,
                           self.stage,self.stage,lambda: None,3,preview=Controls())
         self.assertEqual(run["status"],"stopped")
+        with (self.out/"events.jsonl").open("a", encoding="utf8") as journal:
+            journal.write('{"kind":"frame","seconds":')
         summary = render(self.out,run,self.out/"products")
         self.assertEqual(summary["accepted"],1)
         self.assertEqual(run["sites"][-1]["status"],"stopped")
@@ -172,9 +176,41 @@ class RecoveryTests(unittest.TestCase):
                 self.assertEqual(rows[index+2]["capture"], "first_after_in_range")
                 self.assertEqual(rows[index+3]["capture"], "repeat")
                 self.assertEqual(rows[index+2]["z_um"], rows[index+3]["z_um"])
-        counts = sum(row["kind"] == "score" for row in rows)
-        with (self.out/"products/focus_scores.csv").open() as stream:
-            self.assertEqual(len(stream.readlines()), counts+1)
+        scores = [row for row in rows if row["kind"] == "score"]
+        with (self.out/"products/focus_scores.csv").open(newline="", encoding="utf8") as stream:
+            exported = list(csv.DictReader(stream))
+        self.assertEqual(len(exported), len(scores))
+        for event, row in zip(scores, exported):
+            self.assertEqual(row["site"], event["site"])
+            self.assertEqual(row["phase"], event["phase"])
+            self.assertEqual(int(row["frame_number"]), event["frame_number"])
+            self.assertEqual(float(row["log_energy"]), event["log_energy"])
+
+    def test_continuous_sweep_checks_each_six_move_block(self):
+        stream=io.StringIO()
+        count=[]
+        scan=Scan(self.cfg,self.obj,self.radius,self.out,self.camera,
+                  self.stage,self.stage,lambda: count.append(self.stage.height),stream)
+        scan.continuous_sweep=True
+        scan.preview=self.camera
+        self.camera.checkpoint=lambda: None
+        self.stage.move_from_feedback=lambda target, **kw: self.stage.move(target,expected_z=kw["expected_z"])
+        frame=self.camera.next_frame
+        def acquire(timeout=10):
+            incoming=frame(timeout)
+            incoming.metadata["sdk_end_time64"]=incoming.metadata["frame_number"]
+            return incoming
+        self.camera.next_frame=acquire
+        targets=[i/5 for i in range(1,9)]
+        with patch.object(scan,"sample",side_effect=lambda tracker,phase,target,obs: (target,obs[2])), (
+            patch("Nikon_test.calibration.recover_scan.estimate_focus",return_value={"accepted":True})
+        ):
+            scan.sweep(None,"forward",targets)
+        self.assertEqual(count,[0.,1.2,1.2,1.6])
+        events=[json.loads(line) for line in stream.getvalue().splitlines()]
+        self.assertEqual([e["moves"] for e in events if e["kind"]=="continuous_block_end"],[6,2])
+        self.assertEqual(len([e for e in events if e.get("capture")=="continuous_first_in_range"]),8)
+
     def test_pilot_return(self):
         _,sites,_ = prepare(self.cfg,self.out,pilot=True)
         with patch("Nikon_test.calibration.recover_scan.jog_xy",jog):
@@ -202,6 +238,30 @@ class RecoveryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"multiple"):
             window(.3,.8,.12,[-1,1])
         self.assertEqual(window(0,.2,.05,[0,1]),[0,.05,.1,.15,.2])
+
+    def test_stride_keeps_grid_indices_and_reverses_selected_rows(self):
+        cfg=dict(self.cfg,rows=9,columns=9,stride=2,sigma_px=2.,
+                 xy_bounds_mm=[[-.5,2],[-.5,2]])
+        _, sites, _ = prepare(cfg,self.out)
+        self.assertEqual(len(sites),25)
+        self.assertEqual([(s["row"],s["column"]) for s in sites[:10]],
+                         [(0,i) for i in (0,2,4,6,8)] + [(2,i) for i in (8,6,4,2,0)])
+        self.assertEqual(sites[-1]["id"],"r008_c008")
+        with self.assertRaisesRegex(ValueError,"positive integer"):
+            prepare(dict(cfg,stride=0),self.out)
+
+    def test_grid_sigma_applies_to_scoring(self):
+        cfg=dict(self.cfg,sigma_px=2.)
+        scan=Scan(cfg,self.obj,self.radius,self.out,self.camera,self.stage,self.stage,lambda: None,io.StringIO())
+        pixels=self.camera.next_frame().pixels
+        roi=pixels[:20,:20]
+        class Tracker:
+            def extract(self, image):
+                yield None, roi, .9, (0,0)
+        observation=(self.camera.next_frame(),np.zeros(2),0.)
+        with patch("Nikon_test.calibration.recover_scan.log_energy",return_value=3.) as score:
+            scan.sample(Tracker(),"forward",0.,observation)
+        score.assert_called_once_with(roi,2.)
 
     def test_matrix_sign_and_orientation(self):
         m = np.array([[.1,-.2],[-.3,-.05]])

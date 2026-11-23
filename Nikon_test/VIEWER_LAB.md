@@ -32,6 +32,21 @@ reads the Tango XY and R values. To request movement, add
 after checking the full rotary path. Close other controller clients first.
 The viewer owns the serial session while open.
 
+On BOLOTIN18 on 23 November 2026, a stationary COM7 check returned
+`?dim = 2 2 2` twice. The Tango manual defines code 2 as millimetres.
+The viewer requires degree mode on axis 3 before offering an angular move.
+The reported third-axis value was 71.5979 in its configured units.
+The installed rotary conversion was unverified and no move was sent.
+
+After an operator-reported 90-degree LabVIEW turn, the native COM7 reading
+changed from 71.5979 to 161.6000 while `?dim` still returned `2 2 2`.
+This gives a +90.0021 native-unit difference for the reported turn on this
+mounting. The physical direction and repeatability of the conversion still
+need measurement before using it in the viewer. The stationary readback and
+camera image are in the local rotation_after_90_20261123_165736_390968 run.
+
+
+
 The LabVIEW XYR archive and legacy Python `Rotation` function identify R as
 Tango axis 3. The Python implementation checks the native controller's
 `?dim`, `?pos` and `?statusaxis` replies before issuing the axis-only

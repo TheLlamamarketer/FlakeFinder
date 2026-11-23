@@ -1,4 +1,5 @@
 import json
+import sys
 from contextlib import contextmanager
 from types import SimpleNamespace
 
@@ -46,16 +47,72 @@ def test_cycle_breakdown_does_not_add_background_and_nested_work():
         event("cycle.height", 0, 100, phase="test", target_um=600.),
         event("cycle.pre_move_verification", 0, 20),
         event("com.getter", 1, 19, member="Position"),
-        event("preview.frame_wait", 20, 60),
+        event("motion.relative_command", 20, 26),
+        event("motion.poll_and_settle", 26, 52),
+        event("motion.poll_read", 27, 33),
+        event("com.getter", 28, 32, member="Position"),
+        event("motion.poll_sleep", 34, 46),
+        event("motion.poll_read", 46, 51),
+        event("com.getter", 47, 50, member="Position"),
+        event("cycle.frame_selection", 52, 85),
+        event("preview.frame_wait", 53, 60),
+        event("camera.explicit_guard", 60, 67),
+        event("preview.frame_wait", 67, 75),
+        event("camera.event_wait", 68, 72),
         event("camera.get_image", 15, 58, thread=2),
-        event("cycle.post_frame_verification", 60, 90),
+        event("camera.get_image", 75, 80),
+        event("camera.raw_copy", 80, 84),
+        event("cycle.post_frame_verification", 85, 90),
+        event("cycle.height", 110, 120, phase="test", target_um=600.2, error="TimeoutError"),
+        event("cycle.frame_selection", 110, 120),
+        event("camera.event_wait", 112, 120),
     ]
-    result = trace_summary(events)
-    row = result["cycles"]["test"]["rows"][0]
-    assert row["other_ms"] == 10
-    assert row["frame_wait_ms"] == 40
-    assert result["span_ms"]["camera.get_image"]["median"] == 43
-    assert sum(result["cycles"]["test"]["shares_pct"].values()) == pytest.approx(100)
+    result = trace_summary(reversed(events))
+    summary = result["cycles"]["test"]
+    failed, row = summary["rows"]
+    expected = dict(precheck_ms=2, com_getter_ms=25, command_ms=6, poll_ms=3, poll_read_ms=4,
+                    poll_sleep_ms=12, frame_selection_ms=2, frame_wait_ms=15, guard_ms=7,
+                    camera_transfer_ms=5, camera_processing_ms=4, postcheck_ms=5, other_ms=10)
+    assert {key: row[key] for key in expected} == expected
+    for sample in (row, failed):
+        assert all(sample[key] >= 0 for key in summary["shares_pct"])
+        assert sum(sample[key] for key in summary["shares_pct"]) == pytest.approx(sample["wall_ms"])
+    assert failed["frame_wait_ms"] == 8
+    assert failed["error"] == "TimeoutError"
+    assert result["span_ms"]["camera.get_image"]["max"] == 43
+    assert summary["timing_ms"]["wall_ms"]["n"] == 1
+    assert sum(summary["shares_pct"].values()) == pytest.approx(100)
+
+
+@pytest.mark.parametrize("connected,mounted,position,error", [
+    (0, 1, 600., None), (-1, 1, 600., None), (1, 1, 600., None),
+    (0, 0, 600., "not mounted"), (0, 1, float("nan"), "Unexpected starting Z"),
+])
+def test_stationary_com_checks_drive_and_records_connected(monkeypatch, connected, mounted, position, error):
+    def unexpected_connect():
+        pytest.fail("The stationary read benchmark should not call Connect")
+
+    com = SimpleNamespace(COINIT_APARTMENTTHREADED=2, CoInitializeEx=lambda _: None,
+                          CoUninitialize=lambda: None, PumpWaitingMessages=lambda: False,
+                          com_error=RuntimeError)
+    dispatch = SimpleNamespace(DumbDispatch=lambda drive, _: drive)
+    monkeypatch.setitem(sys.modules, "pythoncom", com)
+    monkeypatch.setitem(sys.modules, "win32com.client", SimpleNamespace(dynamic=dispatch))
+    device = SimpleNamespace(IsSimulation=0, IsAvailable=1, Connected=connected, Connect=unexpected_connect)
+    native = SimpleNamespace(InvokeTypes=lambda *_: position, GetIDsOfNames=lambda _: 202)
+    drive = SimpleNamespace(IsMounted=mounted, Position=position, Unit="um", _oleobj_=native)
+    native.Position = position
+    owner = SimpleNamespace(IsLocked=0, Device=device, ZDrive=drive)
+    monkeypatch.setattr(lab, "generated_module", lambda: SimpleNamespace(NikonLv=lambda: owner))
+
+    if error:
+        with pytest.raises(RuntimeError, match=error):
+            lab.com_queries(4)
+    else:
+        result = lab.com_queries(4)
+        assert result["initial_z_um"] == result["final_z_um"] == position
+        assert result["connected_values"] == [connected] * 4
+        assert result["times_ms"]["connected"]["n"] == 4
 
 
 def test_camera_trace_preserves_frame_identity_and_native_call():

@@ -19,15 +19,8 @@ Thresholds are working engineering criteria for this 50× cross. They can be rev
 
 - Set the current 50× in the existing viewer, find a centered isolated cross and visually focus it. Record the current XY in mm and the Nikon Z in µm, then close the viewer. Confirm Nikon LV and Tango USB identity, exclusive normal ownership, interlocks and clearance for the entire Z interval. The bench issues no XY, rotation or objective command. The existing platform check validates Tango USB, the connected Nikon, objective slot and interlocks.
 - The first route is relative to the taught Z, in µm. It goes `0 → +0.10 → 0 → −0.20 → 0 → +0.30 → 0`. Use a fresh absolute interval at least wide enough to cover those offsets, and within ±0.65 µm of the taught Z. Hard step maximum is 0.30 µm. Later paired/pipeline sequences require clearance for ±0.60 µm and an explicit review of their exact route. Absolute coordinates from the previous mounting are historical.
-- Only the previously verified DS-Fi3 mode qualifies for motion measurements. RGB24, 2880 × 2048, manual 60 ms, gain 200, trigger off, matching 22.933 ms delay and objective 50×. Keep the sample, scene, settings and XY fixed through comparisons.
-- Fill [LAB_RECIPE.example.json](LAB_RECIPE.example.json) in a fresh local file, run `plan`, review the printed values and approval code with the operator, and use that code for `motion`. The trial checks the starting readings against the taught pose. A successful route ends at the start. A fault stops the run, attempts the existing AbortZ operation if motion has begun, saves the latest verified target and trace, and leaves recovery to the operator.
-
-```powershell
-python -m Nikon_test.performance com --confirm-exclusive-control --output-root C:\src\flakefinder
-python -m Nikon_test.performance camera --confirm-exclusive-control --output-root C:\src\flakefinder
-python -m Nikon_test.performance plan .\latency-local.json --sequence commission
-python -m Nikon_test.performance motion .\latency-local.json --sequence commission --confirm-exclusive-control --approve-motion YOUR_REVIEWED_CODE --output-root C:\src\flakefinder
-```
+- The paired and pipeline fast profiles require the previously verified DS-Fi3 mode. The other motion sequences can use the fixed manual settings recorded by preparation. RGB24, 2880 × 2048, manual 60 ms, gain 200, trigger off, matching 22.933 ms delay and objective 50×. Keep the sample, scene, settings and XY fixed through comparisons.
+- Read the live pose with `prepare`, then use `motion --review` to review and confirm the exact route. A successful route ends at the start. A fault stops the run, attempts AbortZ if motion has begun, and saves the latest verified target and trace. [Commands for the lab](LAB_WALKTHROUGH.md)
 
 Run the short commission first, then E and F. Use G and H after comparing the component timing and optical results. Approval applies to the printed sequence and pose. The runtime stores raw timestamps, controller/camera metadata, aborted acquisitions and the code revision with results in a unique directory.
 

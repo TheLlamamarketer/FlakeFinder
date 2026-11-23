@@ -21,21 +21,23 @@ from .statistics import trace_summary
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="mode", required=True)
-    for name in ("software", "replay", "com", "camera", "plan", "motion", "trace-report"):
+    for name in ("software", "replay", "com", "camera", "prepare", "plan", "motion", "trace-report"):
         cmd = sub.add_parser(name)
         if name not in ("plan", "trace-report"):
             cmd.add_argument("--output-root", type=Path, required=True)
-        if name in ("com", "camera", "motion"):
+        if name in ("com", "camera", "prepare", "motion"):
             cmd.add_argument("--confirm-exclusive-control", action="store_true",
                              help="Operator confirms exclusive controller and SDK ownership")
         if name in ("plan", "motion"):
             cmd.add_argument("recipe", type=Path)
         if name == "motion":
-            cmd.add_argument("--approve-motion", help="Review code printed by plan for these exact parameters")
-            cmd.add_argument("--sequence", choices=("commission", "motion", "frame-selection", "paired", "pipeline"),
+            approval = cmd.add_mutually_exclusive_group()
+            approval.add_argument("--approve-motion", help="Review code printed by plan for these exact parameters")
+            approval.add_argument("--review", action="store_true", help="Review this route and confirm interactively")
+            cmd.add_argument("--sequence", choices=("commission", "motion", "first-in-range", "frame-selection", "paired", "pipeline"),
                              default="commission")
         if name == "plan":
-            cmd.add_argument("--sequence", choices=("commission", "motion", "frame-selection", "paired", "pipeline"),
+            cmd.add_argument("--sequence", choices=("commission", "motion", "first-in-range", "frame-selection", "paired", "pipeline"),
                              default="commission")
         if name == "software":
             cmd.add_argument("image", type=Path)
@@ -60,7 +62,7 @@ def git_info():
         except FileNotFoundError:
             return None
         return result.stdout.strip() if result.returncode == 0 else None
-    paths = [*Path(__file__).parent.glob("*.py"),
+    paths = [*(root/"Nikon_test/performance").glob("*.py"),
              *(root/"Nikon_test/calibration").glob("*.py"),
              root/"Nikon_test/recover_map.py", root/"Nikon_test/probing.py",
              root/"Nikon_test/DSCam.dll", root/"2d-finder/shared/hardware/NikonLV.py"]
@@ -82,15 +84,28 @@ def main(argv=None):
     args = p.parse_args(argv)
     if args.mode == "plan":
         from .lab import motion_plan
-        print(json.dumps(motion_plan(args.recipe, args.sequence), indent=2, allow_nan=False))
+        try:
+            plan = motion_plan(args.recipe, args.sequence)
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            p.error(str(exc))
+        print(json.dumps(plan, indent=2, allow_nan=False))
         return
     if args.mode == "trace-report":
         with args.events.open(encoding="utf-8") as stream:
             print(json.dumps(trace_summary([json.loads(line) for line in stream]), indent=2, allow_nan=False))
         return
-    if args.mode in ("com", "camera", "motion"):
+    if args.mode in ("com", "camera", "prepare", "motion"):
         from . import lab
-        lab.require_host(args)
+        try:
+            if args.mode == "motion" and args.review:
+                plan = lab.motion_plan(args.recipe, args.sequence)
+                print(json.dumps(plan, indent=2, allow_nan=False), flush=True)
+                if input("Confirm clearance for this exact route, then type YES to move: ") != "YES":
+                    p.error("Motion approval was not given")
+                args.approve_motion = plan["approval_code"]
+            lab.require_host(args)
+        except (OSError, ValueError, EOFError) as exc:
+            p.error(str(exc))
     if not 4 <= getattr(args, "repeats", 4) <= 200 or not 20 <= getattr(args, "frames", 20) <= 600:
         p.error("Use 4–200 repeats or 20–600 frames per block")
     out = local_run_path(args.mode, args.output_root)
@@ -113,6 +128,10 @@ def main(argv=None):
                 result = lab.com_queries(args.repeats)
             elif args.mode == "camera":
                 result = lab.camera_stream(args)
+            elif args.mode == "prepare":
+                result = lab.capture_recipe()
+                write_json(out / "recipe.json", result)
+                print(out / "recipe.json", flush=True)
             else:
                 result = lab.run_motion(args, out)
         write_json(out / "results.json", result)

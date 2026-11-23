@@ -90,6 +90,16 @@ class FocusExperimentTests(unittest.TestCase):
         self.assertAlmostEqual(z.move(78.20, expected_z=78.15, dwell_s=0.), 78.20)
         self.assertEqual(drive.calls, [1])
 
+    def test_continuous_move_rejects_stale_feedback_and_reads_after_motion(self):
+        drive = Drive()
+        z = RelativeZ(drive, options())
+        with patch("Nikon_test.calibration.focus_experiment.time.perf_counter", return_value=10.):
+            with self.assertRaisesRegex(RuntimeError, "stale"):
+                z.move_from_feedback(78.20, feedback=(78.15, 9.8), expected_z=78.15)
+            self.assertEqual(drive.calls, [])
+            self.assertAlmostEqual(z.move_from_feedback(78.20, feedback=(78.15, 9.95), expected_z=78.15), 78.20)
+        self.assertEqual(drive.calls, [1])
+
     def test_wrong_command_scale_times_out_instead_of_continuing(self):
         drive = Drive()
         z = RelativeZ(drive,options(command_units_per_um=1,timeout=.04))

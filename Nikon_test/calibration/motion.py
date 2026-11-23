@@ -261,7 +261,7 @@ class TangoXY:
             self.serial.close()
 
 
-def make_plan(origin, column, row, rows, columns, z_seed):
+def make_plan(origin, column, row, rows, columns, z_seed, *, stride=1):
     origin, column, row = map(lambda a: np.asarray(a, float), (origin, column, row))
     if any(a.shape != (2,) or not np.isfinite(a).all() for a in (origin, column, row)):
         raise ValueError("Plan vectors must be finite XY pairs in micrometres")
@@ -269,9 +269,12 @@ def make_plan(origin, column, row, rows, columns, z_seed):
         raise ValueError("Row and column vectors must span a plane")
     if not 1 <= rows <= 1000 or not 1 <= columns <= 1000 or rows*columns > 10000 or not math.isfinite(z_seed):
         raise ValueError("Invalid plan dimensions or Z seed")
+    if type(stride) is not int or stride < 1:
+        raise ValueError("Grid stride must be a positive integer")
     sites = []
-    for j in range(rows):
-        for i in (range(columns) if j % 2 == 0 else reversed(range(columns))):
+    selected_columns = range(0, columns, stride)
+    for visit_row, j in enumerate(range(0, rows, stride)):
+        for i in (selected_columns if visit_row % 2 == 0 else reversed(selected_columns)):
             x, y = origin+i*column+j*row
             sites.append({"id": f"r{j:03d}_c{i:03d}", "row": j, "column": i,
                           "x_um": float(x), "y_um": float(y), "z_seed_um": z_seed})

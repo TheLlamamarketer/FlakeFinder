@@ -85,6 +85,18 @@ class RelativeZ:
         with span("motion.initial_read") as timing:
             current = self.position()
             timing["z_um"] = current
+        return self._move_from(target, current, expected_z, dwell_s)
+
+    def move_from_feedback(self, target, *, feedback, expected_z):
+        current, sampled_at = feedback
+        self.check(target)
+        if time.perf_counter()-sampled_at > .14:
+            raise RuntimeError("Previous verified Z readback is stale")
+        if abs(target-expected_z) > .3 + 1e-9:
+            raise ValueError("Continuous Z move exceeds 0.30 um")
+        return self._move_from(target, current, expected_z, 0., check_transit=True)
+
+    def _move_from(self, target, current, expected_z, dwell_s, *, check_transit=False):
         self.check(current)
         if expected_z is not None and abs(current-expected_z) > self.args.tolerance:
             raise RuntimeError(f"Unexpected Z before move: expected {expected_z}, read {current}")
@@ -100,8 +112,18 @@ class RelativeZ:
                 self.drive.MoveRelative(raw)
         dwell = self.args.settle if dwell_s is None else dwell_s
         with span("motion.poll_and_settle", settle_s=dwell):
-            return float(wait_at(self.position, target, self.args.tolerance,
-                                 self.args.timeout, dwell))
+            read = self.position
+            if check_transit:
+                lower, upper = sorted((current, target))
+
+                def read():
+                    value = self.position()
+                    self.check(value)
+                    if not lower-self.args.tolerance <= value <= upper+self.args.tolerance:
+                        raise RuntimeError(f"Unexpected Nikon readback during continuous Z move: {value}")
+                    return value
+
+            return float(wait_at(read, target, self.args.tolerance, self.args.timeout, dwell))
 
     def abort(self):
         self.drive.AbortZ()

@@ -64,7 +64,7 @@ Each recipe has its own seed, coarse and fine half-widths, steps and template. T
 | 50× | 1.5 / 0.3 | 0.8 / 0.2 |
 | 100× | 1 / 0.2 | 0.5 / 0.05 |
 
-The verified Nikon command scale is 20 raw units/µm, giving 0.05 µm per unit. The mapper reads Z in µm and uses the established 0.02 µm readback tolerance. The default Z dwell is 0.1 s for a 50× recipe and 0.4 s for other objectives. Recipes default to two exposures per height. Tango uses the viewer's ±0.0005 mm arrival tolerance per axis, 0.2 s stable, and 4 s timeout. The archived SCANplus 75 × 50 datasheet gives <1 µm bidirectional repeatability, ±1 µm accuracy and 0.05 µm XY resolution under its stated conditions. Those are model specifications. The A–B–A pilot measures the installed system with this mounting and template.
+The verified Nikon command scale is 20 raw units/µm, giving 0.05 µm per unit. The mapper reads Z in µm and uses the established 0.02 µm readback tolerance. The default Z dwell is 0.1 s for a 50× recipe and 0.4 s for other objectives. New 50× recipes use one exposure per height. Other objectives use two. Tango uses the viewer's ±0.0005 mm arrival tolerance per axis, 0.2 s stable, and 4 s timeout. The archived SCANplus 75 × 50 datasheet gives <1 µm bidirectional repeatability, ±1 µm accuracy and 0.05 µm XY resolution under its stated conditions. Those are model specifications. The A–B–A pilot measures the installed system with this mounting and template.
 
 ## 3. Preview the plan, then run the pilot
 
@@ -82,6 +82,8 @@ python Nikon_test/recover_map.py pilot $recipe --approve-motion --preview
 
 **Read the pilot before increasing the grid size.** Look at A, B, and the return PNG side by side. Confirm B is a different physical cross and that the same A returned. Open `products/summary.json`. It reports the A-return lateral separation, signed forward-height difference, and whether the latter is within one fine step. If A moves in the wrong direction during centering, inspect the matrix sign, orientation and units. If B is absent, inspect the taught neighbor, search seed, image contrast and template. For a boundary result, inspect the sampled curve and adjust the seed or interval within actual clearance. An instrument fault stops the run and records the attempted command. Inspect physical position before any new movement.
 
+**Continuous one-frame sweeps.** The live 50× mapper selects the measured continuous path for DS-Fi3 RGB24 at 2880 × 2048, manual 40 ms, gain 100, trigger off and 22.933 ms shutter delay. Use one frame per height and the default 0.1 s recipe settle setting to enable it. For existing recipes with two frames, add `--repeats 1` to `scan` or `pilot`. The mapper caps continuous moves at 0.30 µm, uses a fresh position read after each move, and checks the controller, interlocks and XY at both ends of blocks of up to six moves. A stale readback stops the scan. Larger steps and final verification use the normal path. Use `--conservative-frames` or supply `--z-settle` to keep the standard sweep checks. [Measured frame timing](reports/2026-11-23_Z_FRAME_TIMING.md)
+
 **Measure speed on useful work.** For the tested live 50× DS-Fi3 stream at 2880 × 2048 and 60 ms, a recipe with a 0.1 s Z settle setting uses the first in-range Z read for sweep moves up to 0.3 µm. The camera streams continuously. Two successive frames can share one post-capture readback. Centering and final verification use the full capture wait. A command-line `--z-settle` override keeps the specified dwell. Add `--conservative-frames` to use the original full fresh-frame wait during sweeps. Headless runs and other camera settings keep the full wait. The products report the short cycles separately. [Physical short-cycle tests](reports/2026-11-20_FAST_Z_AND_GRID_REVIEW.md)
 
 **Review unstable fits using the saved scores.** The sites table reports sampled maxima even for skipped sites. The `focus_scores.csv` file includes every scored frame with its measured Z and tracking correlation. The 50× grid review includes provisional heights from both alternating 0.2 µm replays. A targeted repeat can acquire missing reverse curves and verification images. [Replayed grid values](reports/2026-11-20_FAST_Z_AND_GRID_REVIEW.md)
@@ -92,7 +94,9 @@ python Nikon_test/recover_map.py pilot $recipe --approve-motion --preview
 python Nikon_test/recover_map.py scan $recipe --approve-motion --preview
 ```
 
-The first row goes from A toward B, the next returns in reverse column order. After the 2 × 2 patch, inspect a further cross to test how well the predicted height and grid position transfer before expanding the measured area. Each run has a new folder.
+The first row goes from A toward B, the next returns in reverse column order.
+
+To sample every other cross in both directions, set the recipe's nominal `rows` and `columns` to 9 and pass `--stride 2`. This visits row and column indices 0, 2, 4, 6 and 8 in serpentine order for 25 visits. The taught A, B and C still describe immediately neighboring crosses. Use the same options for `plan` and `scan`. Add `--repeats 2 --sigma 2` for two frames at each focus height and LoG sigma 2 pixels. Final verification uses the same LoG sigma. The tested 40 ms, gain 100 mode uses the two-frame first-in-range profile for small moves. Re-teach the lattice if the sample or rotary stage moves. After the 2 × 2 patch, inspect a further cross to test how well the predicted height and grid position transfer before expanding the measured area. Each run has a new folder.
 
 | Output | What it tells you |
 | --- | --- |

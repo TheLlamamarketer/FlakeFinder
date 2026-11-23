@@ -1,5 +1,6 @@
 """Measured geometry and objective-specific search intervals for cross mapping."""
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -24,9 +25,9 @@ def example(mag):
     return dict(host="BOLOTIN18", objective=mag, template=None, frame_wh=[2880, 2048],
                 pixel_to_stage_um=None, xy_port="COM7", xy_baud=9600, stage_rotation_deg=None,
                 origin_mm=None, column_neighbor_mm=None, row_neighbor_mm=None,
-                rows=2, columns=2, xy_bounds_mm=None, z_bounds_um=None,
+                rows=2, columns=2, stride=1, sigma_px=1., xy_bounds_mm=None, z_bounds_um=None,
                 seed_z_um=None, coarse_half_um=coarse, coarse_step_um=cs,
-                fine_half_um=fine, fine_step_um=fs, settle_s=.1 if mag == 50 else .4, xy_settle_s=.2, repeats=2,
+                fine_half_um=fine, fine_step_um=fs, settle_s=.1 if mag == 50 else .4, xy_settle_s=.2, repeats=1 if mag == 50 else 2,
                 match_threshold=.65, rotation_range_deg=0, rotation_step_deg=5)
 
 
@@ -102,8 +103,12 @@ def prepare(cfg, base, pilot=False):
     obj = objective_for(cfg, base)
     template = load_template(obj)
     wh = finite_array(cfg["frame_wh"], (2,), "frame_wh")
-    if min(template.shape) <= 8:
-        raise ValueError("The sigma-1 derivative needs a template at least nine pixels wide and tall")
+    sigma = float(finite_array(cfg.get("sigma_px", 1.), (), "numeric LoG sigma in pixels"))
+    if not 0 < sigma <= 10:
+        raise ValueError("LoG sigma must be greater than zero and at most 10 pixels")
+    min_size = 2*math.ceil(4*sigma) + 1
+    if min(template.shape) < min_size:
+        raise ValueError(f"LoG sigma {sigma:g} needs a template at least {min_size} pixels wide and tall")
     if (wh < template.shape[::-1]).any() or (wh != np.round(wh)).any():
         raise ValueError("Template must fit the configured full-resolution image")
     centering_move([0, 0], obj.pixel_to_stage_um)
@@ -125,10 +130,11 @@ def prepare(cfg, base, pilot=False):
         raise ValueError("Check the starting Z, approved Z limits and coarse/fine spacing")
     for phase in ("coarse", "fine"):
         window(seed, cfg[phase+"_half_um"], cfg[phase+"_step_um"], (lo, hi))
-    sites = make_plan(origin, basis[:, 0], basis[:, 1], cfg["rows"], cfg["columns"], seed)["sites"]
+    sites = make_plan(origin, basis[:, 0], basis[:, 1], cfg["rows"], cfg["columns"], seed,
+                      stride=cfg.get("stride", 1))["sites"]
     if pilot:
         if len(sites) < 2:
-            raise ValueError("Pilot needs at least two adjacent cells")
+            raise ValueError("Pilot needs at least two selected cells")
         sites = [sites[0], sites[1], dict(sites[0], id=sites[0]["id"]+"_return")]
     for site in sites:
         check_xy(np.array([site["x_um"], site["y_um"]])/1000, cfg)

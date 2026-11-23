@@ -114,6 +114,10 @@ def parser():
             cmd.add_argument("--dll", type=Path)
         if name == "observe":
             cmd.add_argument("--save-frame", action="store_true")
+        if name in ("plan", "pilot", "scan"):
+            cmd.add_argument("--stride", type=int, help="Select every Nth row and column, starting at A")
+            cmd.add_argument("--sigma", type=float, help="LoG sigma in pixels")
+            cmd.add_argument("--repeats", type=int, help="Override the number of frames per Z height")
         if name in ("pilot","scan"):
             cmd.add_argument("--xy-settle", type=float, help="Override Tango stable-readback seconds")
             cmd.add_argument("--z-settle", type=float, help="Override focus stable-readback seconds")
@@ -210,7 +214,8 @@ def main(argv=None):
         print(dest)
         return
     cfg = read_recipe(args.recipe)
-    for option,key in (("xy_settle","xy_settle_s"),("z_settle","settle_s")):
+    for option,key in (("xy_settle","xy_settle_s"),("z_settle","settle_s"),("repeats","repeats"),
+                       ("stride","stride"),("sigma","sigma_px")):
         if getattr(args,option,None) is not None:
             cfg[key] = getattr(args,option)
     if args.cmd != "observe":

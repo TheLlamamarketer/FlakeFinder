@@ -44,6 +44,7 @@ def com_queries(repeats):
     from win32com.client import dynamic
 
     samples = defaultdict(list)
+    connected_values = []
     with span("com.initialize"):
         pythoncom.CoInitializeEx(pythoncom.COINIT_APARTMENTTHREADED)
     owner = device = drive = late = funcs = read = None
@@ -54,9 +55,9 @@ def com_queries(repeats):
             owner = module.NikonLv()
         with span("com.get_device"):
             device = owner.Device
-        if (read_property(device, "IsSimulation") != 0 or read_property(device, "Connected") != 1
-                or read_property(device, "IsAvailable") != 1 or read_property(owner, "IsLocked") != 0):
-            raise RuntimeError("A connected, available, unlocked physical Nikon is required")
+        if (read_property(device, "IsSimulation") != 0 or read_property(device, "IsAvailable") != 1
+                or read_property(owner, "IsLocked") != 0):
+            raise RuntimeError("An available, unlocked physical Nikon is required")
         with span("com.get_drive"):
             drive = owner.ZDrive
         if read_property(drive, "IsMounted") != 1:
@@ -66,7 +67,9 @@ def com_queries(repeats):
         if not math.isfinite(initial) or unit.strip().casefold() not in ("um", "µm", "μm"):
             raise RuntimeError("Unexpected starting Z or unit")
 
-        # All wrappers reference the same already connected COM object in this STA.
+        # A mounted drive with valid position readback can work even when
+        # Device.Connected does not report 1. Sample that flag for diagnostics.
+        # Both wrappers reference the same drive in this STA.
         with span("com.wrap_late"):
             late = dynamic.DumbDispatch(drive._oleobj_, "ZDrive")
         funcs = {
@@ -112,11 +115,15 @@ def com_queries(repeats):
                     with span("com.benchmark", variant=name, iteration=index) as timing:
                         start = perf_counter_ns()
                         value = read()
-                        samples[name].append((perf_counter_ns()-start)/1e6)
+                        elapsed_ms = (perf_counter_ns()-start)/1e6
+                        if name.startswith("position") or name == "typed_position_probe":
+                            value = float(value)
+                        samples[name].append(elapsed_ms)
                         if isinstance(value, (int, float)) and math.isfinite(value):
                             timing["value"] = value
                 except (pythoncom.com_error, AttributeError, TypeError) as exc:
-                    if name in ("position_late", "position_raw_typed_dispatch", "name_lookup", "typed_position_probe"):
+                    if name in ("position_late", "position_raw_typed_dispatch", "name_lookup",
+                                "typed_position_probe", "connected"):
                         unavailable[name] = str(exc)
                         continue
                     raise
@@ -124,15 +131,18 @@ def com_queries(repeats):
                     not math.isfinite(float(value)) or abs(float(value)-initial) > Z_TOL
                 ):
                     raise RuntimeError(f"{name} disagrees with stationary Z {initial}: {value!r}")
-                if name in ("is_mounted", "connected") and value != 1:
+                if name == "connected":
+                    connected_values.append(value)
+                if name == "is_mounted" and value != 1:
                     raise RuntimeError(f"Nikon state changed: {name}={value}")
         final = float(read_property(drive, "Position"))
         if not math.isfinite(final) or abs(final - initial) > Z_TOL:
             raise RuntimeError("Z changed during stationary benchmark")
         return dict(initial_z_um=initial, final_z_um=final, units=unit, unavailable=unavailable,
-                    optional_probes=probes, times_ms={k: distribution(v) for k, v in samples.items()})
+                    connected_values=connected_values, optional_probes=probes,
+                    times_ms={k: distribution(v) for k, v in samples.items()})
     finally:
-        read = funcs = optional = late = drive = device = owner = None
+        value = read = funcs = optional = late = drive = device = owner = None
         pythoncom.CoUninitialize()
 
 
@@ -184,9 +194,37 @@ def camera_stream(args):
     return dict(initial_camera=initial, allocated_buffers=3, blocks=blocks)
 
 
+def capture_recipe():
+    """Read a stationary 50x cross and propose a bounded route for review."""
+    cfg = example(50)
+    with devices(cfg, None, False, live=False) as (camera, xy, z, verify, _):
+        start_xy, start_z = xy.position_native(), z.position()
+        frame = camera.fresh_frame()
+        ConstantSettings().check(frame)
+        camera_settings = {k: frame.metadata[k] for k in MATCH_SETTINGS}
+        if any(camera_settings[k] != MATCH_SETTINGS[k] for k in ("width", "height", "color")):
+            raise RuntimeError("Use the full-resolution DS-Fi3 RGB24 mode")
+        center = (np.array(frame.pixels.shape[1::-1])-1)/2
+        crosses = detect_crosses(frame.pixels, objective_for(cfg, Path(__file__).parent))
+        if not any(np.linalg.norm([cross.x-center[0], cross.y-center[1]]) <= 150 for cross in crosses):
+            raise RuntimeError("Center and visually focus an isolated 50x cross before preparing")
+        verify()
+        if (max(abs(np.subtract(xy.position_native(), start_xy))) > XY_TOL_MM
+                or abs(z.position()-start_z) > Z_TOL):
+            raise RuntimeError("Stage moved while reading the starting pose")
+    tick = round(start_z*Z_SCALE)
+    if not math.isclose(start_z, tick/Z_SCALE, rel_tol=0, abs_tol=1e-8):
+        raise RuntimeError(f"Live Z {start_z} is not on a 0.05 um drive tick")
+    return dict(start_xy_mm=start_xy, start_z_um=start_z,
+                xy_bounds_mm=[[x-.01, x+.01] for x in start_xy],
+                z_bounds_um=[(tick-12)/Z_SCALE, (tick+12)/Z_SCALE],
+                stage_rotation_deg=None, camera_settings=camera_settings)
+
+
 def motion_plan(path, sequence):
     source = read_json(path)
     cfg = example(50)
+    cfg["repeats"] = 2
     start = float(source["start_z_um"])
     xy = [float(v) for v in source["start_xy_mm"]]
     bounds = [float(v) for v in source["z_bounds_um"]]
@@ -201,8 +239,13 @@ def motion_plan(path, sequence):
     # The single fixed centered ROI tracker does not use a pixel-to-stage calibration.
     cfg["pixel_to_stage_um"] = [[1, 0], [0, 1]]
 
-    if sequence in ("commission", "motion"):
-        modes = ["conservative"] if sequence == "commission" else ["settled_first"]*4
+    step_profiles = {
+        "commission": ["conservative"],
+        "motion": ["settled_first"]*4,
+        "first-in-range": ["settled_first", "fast", "fast", "settled_first"],
+    }
+    if sequence in step_profiles:
+        modes = step_profiles[sequence]
         blocks = []
         for i, profile in enumerate(modes):
             sign = -1 if i % 2 else 1
@@ -235,8 +278,13 @@ def motion_plan(path, sequence):
         previous = raw
     if previous != center:
         raise ValueError("Successful route must end at the taught Z")
+    camera_settings = source.get("camera_settings", MATCH_SETTINGS)
+    if set(camera_settings) != set(MATCH_SETTINGS):
+        raise ValueError("Prepare a recipe with complete camera settings")
+    if sequence in ("paired", "pipeline") and camera_settings != MATCH_SETTINGS:
+        raise ValueError(f"The fast profiles require the validated settings: {MATCH_SETTINGS}")
     result = dict(sequence=sequence, config=cfg, start_xy_mm=xy, start_z_um=start,
-                  max_step_um=.3, measured_settings=MATCH_SETTINGS,
+                  max_step_um=.3, measured_settings=camera_settings,
                   blocks=blocks, success_return_um=return_route)
     result["approval_code"] = sha256(json.dumps(result, sort_keys=True, allow_nan=False).encode()).hexdigest()[:16]
     return result
@@ -306,9 +354,9 @@ def run_motion(args, out):
                     or np.max(np.abs(start_xy-plan["start_xy_mm"])) > XY_TOL_MM):
                 raise RuntimeError("Return to the exact operator-reviewed fixed-cross start before motion")
             before, _, _ = scan.frame()
-            mismatch = {k: before.metadata.get(k) for k, v in MATCH_SETTINGS.items() if before.metadata.get(k) != v}
+            mismatch = {k: before.metadata.get(k) for k, v in plan["measured_settings"].items() if before.metadata.get(k) != v}
             if mismatch:
-                raise RuntimeError(f"Camera does not match the validated 50× mode: {mismatch}")
+                raise RuntimeError(f"Camera does not match the reviewed 50× mode: {mismatch}")
             if cfg["stage_rotation_deg"] is not None and abs(xy.rotation_deg()-cfg["stage_rotation_deg"]) > .02:
                 raise RuntimeError("Stage rotation changed")
             mid = (np.array(before.pixels.shape[1::-1])-1)/2

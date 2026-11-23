@@ -1,5 +1,7 @@
 # Before mapping the cross grid
 
+For the instrumented Z-stage timing tests, see the [Z-stage performance walkthrough](../docs/performance/z_acquisition_latency/LAB_WALKTHROUGH.md).
+
 Run these commands from the repository root on BOLOTIN18 in the project Python environment. The first experiment needs only the camera and a stationary field. The remaining experiments use the mounted grid at 50×. Outputs go to unique local folders under `C:\src\flakefinder`. Keep the printed folder paths alongside the trial settings.
 
 ## 1. Measure the camera throughput curve
