@@ -117,13 +117,14 @@ def parser():
         if name in ("plan", "pilot", "scan"):
             cmd.add_argument("--stride", type=int, help="Select every Nth row and column, starting at A")
             cmd.add_argument("--sigma", type=float, help="LoG sigma in pixels")
-            cmd.add_argument("--repeats", type=int, help="Override the number of frames per Z height")
+            cmd.add_argument("--repeats", type=int, choices=(2,), help="Two frames per Z height (default)")
+            cmd.add_argument("--rough-single-frame", action="store_true",
+                             help="Use one exposure only during coarse focus search")
         if name in ("pilot","scan"):
             cmd.add_argument("--xy-settle", type=float, help="Override Tango stable-readback seconds")
-            cmd.add_argument("--z-settle", type=float, help="Override focus stable-readback seconds")
-            cmd.add_argument("--preview", action=argparse.BooleanOptionalAction, default=True, help="Live controls (default). Disable only for timing comparisons.")
-            cmd.add_argument("--conservative-frames", action="store_true",
-                             help="Use the full fresh-frame wait on each Z sweep height")
+            cmd.add_argument("--z-settle", type=float, help="Stable-readback seconds. Continuous pairing uses the 0.1 s recipe.")
+            cmd.add_argument("--preview", action=argparse.BooleanOptionalAction, default=True,
+                             help="Live controls and continuous pairs in supported settings (default)")
             cmd.add_argument("--approve-motion", action="store_true",
                              help="Operator approves this exact path, exclusive control and sample clearance")
     rpt = sub.add_parser("report", help="Rebuild products from an existing or interrupted acquisition")
@@ -214,6 +215,10 @@ def main(argv=None):
         print(dest)
         return
     cfg = read_recipe(args.recipe)
+    if args.cmd in ("plan", "pilot", "scan"):
+        cfg["repeats"] = 2
+        if args.rough_single_frame:
+            cfg["rough_single_frame"] = True
     for option,key in (("xy_settle","xy_settle_s"),("z_settle","settle_s"),("repeats","repeats"),
                        ("stride","stride"),("sigma","sigma_px")):
         if getattr(args,option,None) is not None:
@@ -236,8 +241,7 @@ def main(argv=None):
             return observe(cfg,args,out)
         with devices(cfg,args.dll,True,args.preview) as (camera,xy,z,verify,slot):
             run = collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, args.cmd == "pilot",
-                          camera if args.preview else None, conservative_frames=args.conservative_frames,
-                          explicit_z_settle=args.z_settle is not None)
+                          camera if args.preview else None)
         summary = render(out,run,out/"products")
         print(f'{summary["accepted"]}/{len(sites)} accepted. Timings and checks in {out/"products"/"summary.json"}')
         if run["status"] == "stopped":

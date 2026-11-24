@@ -1,0 +1,49 @@
+band,metric,phase,accepted,slope_x_um_per_mm,slope_y_um_per_mm,rms_um,interior_prediction_um
+gray,LoG sigma 1,forward,3,,,,
+gray,LoG sigma 2,forward,4,-1.2410033713471778,-0.14577507131075873,0.05222560384431589,624.8876789690627
+gray,Tenengrad,forward,3,,,,
+gray,Modified Laplacian,forward,0,,,,
+gray,LoG sigma 1.5,forward,4,-1.23214976636037,-0.15313916271131287,0.055949211671618086,624.6981397643717
+gray,LoG sigma 3,forward,1,,,,
+R,LoG sigma 1,forward,2,,,,
+R,LoG sigma 2,forward,0,,,,
+R,Tenengrad,forward,0,,,,
+R,Modified Laplacian,forward,0,,,,
+R,LoG sigma 1.5,forward,0,,,,
+R,LoG sigma 3,forward,0,,,,
+G,LoG sigma 1,forward,4,-1.232720577810533,-0.15366476468617826,0.053619266953854855,624.6826352245047
+G,LoG sigma 2,forward,4,-1.262760768590908,-0.1232799769760227,0.0013044868204019828,625.3910107478563
+G,Tenengrad,forward,1,,,,
+G,Modified Laplacian,forward,0,,,,
+G,LoG sigma 1.5,forward,4,-1.2371537488834825,-0.14974468046758438,0.06295383957948275,624.8776995028937
+G,LoG sigma 3,forward,1,,,,
+B,LoG sigma 1,forward,0,,,,
+B,LoG sigma 2,forward,4,-1.274392852265685,-0.12760603700839404,0.12884832937342333,624.768804450311
+B,Tenengrad,forward,0,,,,
+B,Modified Laplacian,forward,0,,,,
+B,LoG sigma 1.5,forward,1,,,,
+B,LoG sigma 3,forward,2,,,,
+gray,LoG sigma 1,reverse,4,-1.232133337423652,-0.14534631865351366,0.023590846890282315,624.4693931337653
+gray,LoG sigma 2,reverse,4,-1.241615757095138,-0.13859465097747406,0.015377965384811272,624.7347476641904
+gray,Tenengrad,reverse,3,,,,
+gray,Modified Laplacian,reverse,0,,,,
+gray,LoG sigma 1.5,reverse,4,-1.2342421138582673,-0.14046698323134954,0.022661009602247945,624.5493279189362
+gray,LoG sigma 3,reverse,1,,,,
+R,LoG sigma 1,reverse,1,,,,
+R,LoG sigma 2,reverse,0,,,,
+R,Tenengrad,reverse,0,,,,
+R,Modified Laplacian,reverse,0,,,,
+R,LoG sigma 1.5,reverse,1,,,,
+R,LoG sigma 3,reverse,0,,,,
+G,LoG sigma 1,reverse,4,-1.2347562856960748,-0.14016749174982235,0.013497684621031975,624.526013318916
+G,LoG sigma 2,reverse,4,-1.2539979844715028,-0.12419621442790253,0.041312877430818594,625.2013159175032
+G,Tenengrad,reverse,1,,,,
+G,Modified Laplacian,reverse,0,,,,
+G,LoG sigma 1.5,reverse,4,-1.2380166047948131,-0.14267801821357165,0.025041983260065424,624.7332016425834
+G,LoG sigma 3,reverse,1,,,,
+B,LoG sigma 1,reverse,0,,,,
+B,LoG sigma 2,reverse,4,-1.274056061023157,-0.13041837018457056,0.11888619262438342,624.6382095175985
+B,Tenengrad,reverse,0,,,,
+B,Modified Laplacian,reverse,0,,,,
+B,LoG sigma 1.5,reverse,3,,,,
+B,LoG sigma 3,reverse,3,,,,

@@ -20,7 +20,7 @@ def parser():
     p.add_argument('--command-units-per-um', type=float, required=True,
                    help='Verified command scale; old NikonFocus uses 20. Readback stays in um.')
     p.add_argument('--allow-motion', action='store_true')
-    p.add_argument('--repeats', type=int, default=3)
+    p.add_argument('--repeats', type=int, choices=(2,), default=2)
     p.add_argument('--settle', type=float, default=0.1, help='Stable readback duration in seconds (default: 0.1)')
     p.add_argument('--tolerance', type=float, default=0.02, help='Readback tolerance in um')
     p.add_argument('--timeout', type=float, default=10)

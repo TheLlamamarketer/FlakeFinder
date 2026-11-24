@@ -30,7 +30,7 @@ def parser():
     p.add_argument("--xy-port",default="COM7")
     p.add_argument("--xy-baud",type=int,default=9600)
     p.add_argument("--rotation-bounds",type=float,nargs=2,metavar=("RMIN","RMAX"),
-                   help="Enable Qt rotation with approved absolute angle bounds in degrees")
+                   help="Optional Qt launch limits for confirmed rotary targets in verified degrees")
     p.add_argument("--allow-objective-switch",action="store_true",help="Enable confirmed objective switches in the PyQt6 viewer")
     p.add_argument("--allow-jog",action="store_true",help="Enable jog buttons after approval and clearance checks")
     p.add_argument("--xy-bounds",type=float,nargs=4,metavar=("XMIN","XMAX","YMIN","YMAX"),help="Approved XY bounds in verified mm")
@@ -68,7 +68,7 @@ def parser():
     p.add_argument("--index",type=int)
     p = commands.add_parser("z-watch",help="Print raw Z readings while you optionally use the hand control; no software motion")
     p.add_argument("--output",type=Path,required=True)
-    p.add_argument("--backend",choices=("generated","dispatch","active"),default="generated")
+    p.add_argument("--backend",choices=("direct","active"),default="direct")
     p.add_argument("--seconds",type=float,default=60)
     p = commands.add_parser("prune-benchmarks",help="Preview or delete completed benchmark TIFFs, preserving informative evidence")
     p.add_argument("source",type=Path)
@@ -81,7 +81,7 @@ def parser():
     p.add_argument("--timeout",type=float,default=10)
     p.add_argument("--dll",type=Path)
     p.add_argument("--index",type=int)
-    p.add_argument("--backend",choices=("generated","dispatch","active"),default="generated")
+    p.add_argument("--backend",choices=("direct","active"),default="direct")
     p = commands.add_parser("lab-tests", help="Legacy throughput suite; prefer lab-check for the next visit")
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--dll",type=Path)
@@ -207,7 +207,7 @@ def camera_test(args):
     previous = None
     skipped = 0
     try:
-        with NikonCamera(args.dll, args.index) as camera:
+        with NikonCamera(args.dll, args.index, retain_raw=args.raw) as camera:
             if args.command == "capture":
                 frame = camera.next_frame(args.timeout)
                 write_tiff(directory/"frame.tif", frame.pixels, frame.metadata)
@@ -258,12 +258,21 @@ def main(argv=None):
         verify_tango_port(args.xy_port)
         settings = MotionSettings(xy_port=args.xy_port, xy_baud=args.xy_baud)
         with TangoXY(settings, allow_motion=moving) as stage:
+            if not moving:
+                code = stage.rotation_unit_code()
+                x, y, value = stage.axes_native(3)
+                result = dict(initial_xy_native=[x,y], initial_rotation_native=value, rotary_dim_code=code)
+                if code == 3:
+                    result["initial_rotation_deg"] = value
+                else:
+                    result["rotation_status"] = "Degree control requires Tango dim 3"
+                print(json.dumps(result), flush=True)
+                return 0
             start = stage.rotation_position()
             print(json.dumps({"initial_xy_native":start[:2], "initial_rotation_deg":start[2],
                               "target_deg":args.target_deg}), flush=True)
-            if moving:
-                _, actual = stage.rotate_deg(args.target_deg, args.rotation_bounds, expected=start)
-                print(json.dumps({"final_xy_native":actual[:2], "final_rotation_deg":actual[2]}))
+            _, actual = stage.rotate_deg(args.target_deg, args.rotation_bounds, expected=start)
+            print(json.dumps({"final_xy_native":actual[:2], "final_rotation_deg":actual[2]}))
         return 0
     if args.command == "view":
         from .live_view import run

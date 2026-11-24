@@ -1,0 +1,163 @@
+field,field_group,repeat_of,method,predicted_shapes,annotated_shapes,predicted_pixels,annotated_pixels,overlap_pixels,matched_iou25,matched_iou50
+mono/1,mono/1,,sio2_unfiltered,420,7,3925,1144,1008,7,5
+mono/1,mono/1,,mask_free,97,7,117726,1144,1100,6,4
+mono/1,mono/1,,sio2_connected,7,7,1120,1144,572,4,4
+mono/1,mono/1,,wse2_all_layers,0,7,0,1144,0,0,0
+mono/1,mono/1,,wse2_frozen,0,7,0,1144,0,0,0
+mono/1,mono/1,,sio2_region_color,15,7,3645,1144,1100,6,4
+mono/3,mono/3,,sio2_unfiltered,86,2,3161,3434,2677,2,2
+mono/3,mono/3,,mask_free,25,2,61340,3434,3434,2,1
+mono/3,mono/3,,sio2_connected,6,2,2621,3434,2478,2,1
+mono/3,mono/3,,wse2_all_layers,0,2,0,3434,0,0,0
+mono/3,mono/3,,wse2_frozen,0,2,0,3434,0,0,0
+mono/3,mono/3,,sio2_region_color,2,2,4199,3434,3434,2,1
+mono/6,mono/123,,sio2_unfiltered,34,4,2045,1781,1673,3,3
+mono/6,mono/123,,mask_free,24,4,22841,1781,1682,4,4
+mono/6,mono/123,,sio2_connected,4,4,1576,1781,1492,4,4
+mono/6,mono/123,,wse2_all_layers,0,4,0,1781,0,0,0
+mono/6,mono/123,,wse2_frozen,0,4,0,1781,0,0,0
+mono/6,mono/123,,sio2_region_color,6,4,2189,1781,1682,4,4
+mono/7,mono/123,mono/123,sio2_unfiltered,161,2,3564,2853,2678,2,2
+mono/7,mono/123,mono/123,mask_free,25,2,58199,2853,2795,2,2
+mono/7,mono/123,mono/123,sio2_connected,2,2,2989,2853,2566,2,2
+mono/7,mono/123,mono/123,wse2_all_layers,0,2,0,2853,0,0,0
+mono/7,mono/123,mono/123,wse2_frozen,0,2,0,2853,0,0,0
+mono/7,mono/123,mono/123,sio2_region_color,2,2,3439,2853,2795,2,2
+mono/103,mono/103,,sio2_unfiltered,152,3,2705,2448,1961,3,2
+mono/103,mono/103,,mask_free,168,3,113543,2448,2448,3,2
+mono/103,mono/103,,sio2_connected,3,3,1825,2448,1772,3,2
+mono/103,mono/103,,wse2_all_layers,0,3,0,2448,0,0,0
+mono/103,mono/103,,wse2_frozen,0,3,0,2448,0,0,0
+mono/103,mono/103,,sio2_region_color,3,3,3632,2448,2448,3,2
+mono/105,mono/105,,sio2_unfiltered,192,4,5695,4922,3936,4,4
+mono/105,mono/105,,mask_free,44,4,48299,4922,4919,4,4
+mono/105,mono/105,,sio2_connected,4,4,3470,4922,3350,3,2
+mono/105,mono/105,,wse2_all_layers,0,4,0,4922,0,0,0
+mono/105,mono/105,,wse2_frozen,0,4,0,4922,0,0,0
+mono/105,mono/105,,sio2_region_color,8,4,6686,4922,4919,4,4
+mono/106,mono/106,,sio2_unfiltered,42,1,328,277,201,1,1
+mono/106,mono/106,,mask_free,43,1,192819,277,277,1,1
+mono/106,mono/106,,sio2_connected,1,1,192,277,169,1,1
+mono/106,mono/106,,wse2_all_layers,0,1,0,277,0,0,0
+mono/106,mono/106,,wse2_frozen,0,1,0,277,0,0,0
+mono/106,mono/106,,sio2_region_color,1,1,464,277,277,1,1
+mono/109,mono/109,,sio2_unfiltered,546,8,6479,2588,1829,8,3
+mono/109,mono/109,,mask_free,241,8,120062,2588,2507,7,5
+mono/109,mono/109,,sio2_connected,5,8,1774,2588,1244,3,2
+mono/109,mono/109,,wse2_all_layers,0,8,0,2588,0,0,0
+mono/109,mono/109,,wse2_frozen,0,8,0,2588,0,0,0
+mono/109,mono/109,,sio2_region_color,16,8,5214,2588,2506,7,5
+mono/113,mono/113,,sio2_unfiltered,141,8,4524,3903,3471,8,6
+mono/113,mono/113,,mask_free,63,8,68603,3903,3872,7,6
+mono/113,mono/113,,sio2_connected,4,8,3280,3903,3020,4,4
+mono/113,mono/113,,wse2_all_layers,0,8,0,3903,0,0,0
+mono/113,mono/113,,wse2_frozen,0,8,0,3903,0,0,0
+mono/113,mono/113,,sio2_region_color,8,8,5299,3903,3871,7,6
+mono/114,mono/114,,sio2_unfiltered,308,1,1292,994,790,1,1
+mono/114,mono/114,,mask_free,131,1,144443,994,994,1,1
+mono/114,mono/114,,sio2_connected,1,1,771,994,760,1,1
+mono/114,mono/114,,wse2_all_layers,0,1,0,994,0,0,0
+mono/114,mono/114,,wse2_frozen,0,1,0,994,0,0,0
+mono/114,mono/114,,sio2_region_color,1,1,1502,994,994,1,1
+mono/115,mono/115,,sio2_unfiltered,105,9,11694,12093,9954,8,6
+mono/115,mono/115,,mask_free,60,9,63017,12093,11995,8,7
+mono/115,mono/115,,sio2_connected,12,9,8800,12093,8513,7,3
+mono/115,mono/115,,wse2_all_layers,0,9,0,12093,0,0,0
+mono/115,mono/115,,wse2_frozen,0,9,0,12093,0,0,0
+mono/115,mono/115,,sio2_region_color,12,9,15286,12093,11992,8,7
+mono/121,mono/121,,sio2_unfiltered,215,2,1266,666,464,2,1
+mono/121,mono/121,,mask_free,143,2,106516,666,659,2,2
+mono/121,mono/121,,sio2_connected,1,2,483,666,405,1,1
+mono/121,mono/121,,wse2_all_layers,0,2,0,666,0,0,0
+mono/121,mono/121,,wse2_frozen,0,2,0,666,0,0,0
+mono/121,mono/121,,sio2_region_color,3,2,1323,666,659,2,2
+mono/122,mono/122,,sio2_unfiltered,176,3,1071,1411,272,0,0
+mono/122,mono/122,,mask_free,65,3,72982,1411,1404,3,1
+mono/122,mono/122,,sio2_connected,0,3,0,1411,0,0,0
+mono/122,mono/122,,wse2_all_layers,0,3,0,1411,0,0,0
+mono/122,mono/122,,wse2_frozen,0,3,0,1411,0,0,0
+mono/122,mono/122,,sio2_region_color,0,3,0,1411,0,0,0
+mono/123,mono/123,,sio2_unfiltered,146,2,4005,2739,2558,2,2
+mono/123,mono/123,,mask_free,42,2,69621,2739,2680,2,2
+mono/123,mono/123,,sio2_connected,3,2,3021,2739,2559,2,2
+mono/123,mono/123,,wse2_all_layers,0,2,0,2739,0,0,0
+mono/123,mono/123,,wse2_frozen,0,2,0,2739,0,0,0
+mono/123,mono/123,,sio2_region_color,2,2,3577,2739,2680,2,2
+no mono/101,no mono/101,,sio2_unfiltered,295,0,1764,0,0,0,0
+no mono/101,no mono/101,,mask_free,34,0,37541,0,0,0,0
+no mono/101,no mono/101,,sio2_connected,1,0,216,0,0,0,0
+no mono/101,no mono/101,,wse2_all_layers,0,0,0,0,0,0,0
+no mono/101,no mono/101,,wse2_frozen,0,0,0,0,0,0,0
+no mono/101,no mono/101,,sio2_region_color,1,0,140,0,0,0,0
+no mono/102,no mono/102,,sio2_unfiltered,68,0,232,0,0,0,0
+no mono/102,no mono/102,,mask_free,89,0,79049,0,0,0,0
+no mono/102,no mono/102,,sio2_connected,0,0,0,0,0,0,0
+no mono/102,no mono/102,,wse2_all_layers,0,0,0,0,0,0,0
+no mono/102,no mono/102,,wse2_frozen,0,0,0,0,0,0,0
+no mono/102,no mono/102,,sio2_region_color,0,0,0,0,0,0,0
+no mono/104,no mono/104,,sio2_unfiltered,195,0,844,0,0,0,0
+no mono/104,no mono/104,,mask_free,55,0,111781,0,0,0,0
+no mono/104,no mono/104,,sio2_connected,0,0,0,0,0,0,0
+no mono/104,no mono/104,,wse2_all_layers,0,0,0,0,0,0,0
+no mono/104,no mono/104,,wse2_frozen,0,0,0,0,0,0,0
+no mono/104,no mono/104,,sio2_region_color,2,0,638,0,0,0,0
+no mono/107,no mono/107,,sio2_unfiltered,72,0,467,0,0,0,0
+no mono/107,no mono/107,,mask_free,82,0,97396,0,0,0,0
+no mono/107,no mono/107,,sio2_connected,0,0,0,0,0,0,0
+no mono/107,no mono/107,,wse2_all_layers,0,0,0,0,0,0,0
+no mono/107,no mono/107,,wse2_frozen,0,0,0,0,0,0,0
+no mono/107,no mono/107,,sio2_region_color,0,0,0,0,0,0,0
+no mono/108,no mono/108,,sio2_unfiltered,129,0,5665,0,0,0,0
+no mono/108,no mono/108,,mask_free,55,0,96565,0,0,0,0
+no mono/108,no mono/108,,sio2_connected,4,0,4697,0,0,0,0
+no mono/108,no mono/108,,wse2_all_layers,0,0,0,0,0,0,0
+no mono/108,no mono/108,,wse2_frozen,0,0,0,0,0,0,0
+no mono/108,no mono/108,,sio2_region_color,4,0,5996,0,0,0,0
+no mono/110,no mono/110,,sio2_unfiltered,120,0,475,0,0,0,0
+no mono/110,no mono/110,,mask_free,33,0,78414,0,0,0,0
+no mono/110,no mono/110,,sio2_connected,0,0,0,0,0,0,0
+no mono/110,no mono/110,,wse2_all_layers,0,0,0,0,0,0,0
+no mono/110,no mono/110,,wse2_frozen,0,0,0,0,0,0,0
+no mono/110,no mono/110,,sio2_region_color,0,0,0,0,0,0,0
+no mono/111,no mono/111,,sio2_unfiltered,72,0,257,0,0,0,0
+no mono/111,no mono/111,,mask_free,80,0,122332,0,0,0,0
+no mono/111,no mono/111,,sio2_connected,0,0,0,0,0,0,0
+no mono/111,no mono/111,,wse2_all_layers,0,0,0,0,0,0,0
+no mono/111,no mono/111,,wse2_frozen,0,0,0,0,0,0,0
+no mono/111,no mono/111,,sio2_region_color,0,0,0,0,0,0,0
+no mono/116,no mono/116,,sio2_unfiltered,69,0,268,0,0,0,0
+no mono/116,no mono/116,,mask_free,93,0,80212,0,0,0,0
+no mono/116,no mono/116,,sio2_connected,0,0,0,0,0,0,0
+no mono/116,no mono/116,,wse2_all_layers,0,0,0,0,0,0,0
+no mono/116,no mono/116,,wse2_frozen,0,0,0,0,0,0,0
+no mono/116,no mono/116,,sio2_region_color,0,0,0,0,0,0,0
+no mono/117,no mono/117,,sio2_unfiltered,111,0,980,0,0,0,0
+no mono/117,no mono/117,,mask_free,86,0,41203,0,0,0,0
+no mono/117,no mono/117,,sio2_connected,1,0,193,0,0,0,0
+no mono/117,no mono/117,,wse2_all_layers,0,0,0,0,0,0,0
+no mono/117,no mono/117,,wse2_frozen,0,0,0,0,0,0,0
+no mono/117,no mono/117,,sio2_region_color,3,0,617,0,0,0,0
+no mono/119,no mono/119,,sio2_unfiltered,97,0,710,0,0,0,0
+no mono/119,no mono/119,,mask_free,22,0,102057,0,0,0,0
+no mono/119,no mono/119,,sio2_connected,0,0,0,0,0,0,0
+no mono/119,no mono/119,,wse2_all_layers,0,0,0,0,0,0,0
+no mono/119,no mono/119,,wse2_frozen,0,0,0,0,0,0,0
+no mono/119,no mono/119,,sio2_region_color,0,0,0,0,0,0,0
+no mono/120,no mono/120,,sio2_unfiltered,94,0,483,0,0,0,0
+no mono/120,no mono/120,,mask_free,26,0,19501,0,0,0,0
+no mono/120,no mono/120,,sio2_connected,0,0,0,0,0,0,0
+no mono/120,no mono/120,,wse2_all_layers,0,0,0,0,0,0,0
+no mono/120,no mono/120,,wse2_frozen,0,0,0,0,0,0,0
+no mono/120,no mono/120,,sio2_region_color,0,0,0,0,0,0,0
+no mono/124,no mono/124,,sio2_unfiltered,161,0,645,0,0,0,0
+no mono/124,no mono/124,,mask_free,76,0,94199,0,0,0,0
+no mono/124,no mono/124,,sio2_connected,0,0,0,0,0,0,0
+no mono/124,no mono/124,,wse2_all_layers,0,0,0,0,0,0,0
+no mono/124,no mono/124,,wse2_frozen,0,0,0,0,0,0,0
+no mono/124,no mono/124,,sio2_region_color,1,0,181,0,0,0,0
+no mono/125,no mono/124,no mono/124,sio2_unfiltered,149,0,647,0,0,0,0
+no mono/125,no mono/124,no mono/124,mask_free,76,0,94215,0,0,0,0
+no mono/125,no mono/124,no mono/124,sio2_connected,0,0,0,0,0,0,0
+no mono/125,no mono/124,no mono/124,wse2_all_layers,0,0,0,0,0,0,0
+no mono/125,no mono/124,no mono/124,wse2_frozen,0,0,0,0,0,0,0
+no mono/125,no mono/124,no mono/124,sio2_region_color,1,0,179,0,0,0,0

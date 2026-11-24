@@ -87,7 +87,7 @@ class Objective:
 
 @dataclass
 class MotionSettings:
-    z_backend: str = "generated"
+    z_backend: str = "direct"
     z_units_per_um: float | None = None
     z_min_um: float | None = None
     z_max_um: float | None = None
@@ -103,8 +103,8 @@ class MotionSettings:
     xy_tolerance_um: float = 1.0
 
     def validate(self, xy=False):
-        if self.z_backend not in ("generated","dispatch","active"):
-            raise ValueError("z_backend must be generated, dispatch or active")
+        if self.z_backend not in ("direct", "generated", "dispatch", "active"):
+            raise ValueError("z_backend must be direct or active")
         for name in ("z_units_per_um", "z_tolerance_um", "timeout_s"):
             positive(getattr(self, name), name)
         for name in ("settle_s", "backlash_um"):

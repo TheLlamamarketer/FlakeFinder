@@ -203,13 +203,15 @@ def fill_small_holes(binary, max_area, competing):
     return binary | keep[components]
 
 
-def extract_regions(labels, min_area, min_width, max_hole_area, forbidden=None):
+def extract_regions(labels, min_area, min_width, max_hole_area, forbidden=None,
+                    *, layer_names=LAYER_STYLES):
     """Find broad cores, split narrow necks, and recover their outer contours.
 
 Eroded cores supply markers; these are automatic markers, not training masks.
 Watershed preserves separate region IDs when cores share a thin connection.
 Opening removes narrow tendrils and bridges from the usable region support.
     Optional forbidden pixels cannot supply markers or be restored by filling.
+    Layer names correspond to sequential positive labels in the input map.
 """
     if forbidden is None:
         forbidden = np.zeros(labels.shape, bool)
@@ -222,7 +224,7 @@ Opening removes narrow tendrils and bridges from the usable region support.
     rows = []
     radius = max(1, int(np.ceil(min_width/2)))
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*radius+1,)*2)
-    for code, name in enumerate(LAYER_STYLES, 1):
+    for code, name in enumerate(layer_names, 1):
         binary = (labels == code) & ~forbidden
         binary = fill_small_holes(binary, max_hole_area,
                                   ((labels != 0) & (labels != code)) | forbidden)

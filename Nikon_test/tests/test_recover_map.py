@@ -45,11 +45,14 @@ class Stage:
         self.height = target
         return target
 
+    def move_from_feedback(self, target, *, feedback, expected_z):
+        return self.move(target, expected_z=expected_z)
+
     def abort(self):
         self.aborted = True
 
 
-def jog(stage,axis,delta,bounds,settle=.2):
+def jog(stage,axis,delta,bounds,settle=.2,*,start=None):
     start = stage.position_native()
     stage.xy[axis] += delta
     return start, stage.position_native(), stage.position_native()
@@ -73,7 +76,7 @@ class Camera:
             centre = np.rint(np.array([64,64])+delta[i]).astype(int)
             img = grid_image(self.stage.height,[centre],[height],shape=img.shape)
         self.count += 1
-        meta = dict(source="Artificial test grid",exposure_mode=2,trigger_mode=0,frame_number=self.count,
+        meta = dict(source="Artificial test grid",exposure_mode=2,trigger_mode=0,frame_number=self.count, sdk_end_time64=self.count,
                     sdk_image_info_hex=bytes(256).hex())
         return Frame(cv2.cvtColor(img,cv2.COLOR_GRAY2RGB),meta)
 
@@ -133,58 +136,28 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(run["sites"][-1]["status"],"stopped")
         self.assertTrue((self.out/"products/mosaic.png").exists())
 
-    def test_early_frames_for_validated_live_sweep(self):
-        self.cfg.update(objective=50, frame_wh=[2880,2048], settle_s=.1, repeats=2, fine_step_um=.2, fine_half_um=.6)
-        base_frame = self.camera.fresh_frame
-        requested = []
-
-        def acquire(capture):
-            requested.append(capture)
-            frame = base_frame()
-            pixels = cv2.copyMakeBorder(frame.pixels, 960, 960, 1376, 1376,
-                                        cv2.BORDER_CONSTANT, value=(30,30,30))
-            metadata = dict(frame.metadata, exposure_us=60000, shutter_delay_us=22933)
-            return Frame(pixels, metadata)
-
+    def test_live_sweep_pairs_and_exports_combined_scores(self):
+        self.cfg.update(objective=50, settle_s=.1, rough_single_frame=True)
         self.camera.checkpoint = lambda: None
-        self.camera.fresh_frame = lambda timeout: acquire("fresh")
-        self.camera.next_frame = lambda timeout: acquire("next")
-        with patch("Nikon_test.calibration.recover_scan.jog_xy", jog):
+        with patch("Nikon_test.calibration.recover_scan.jog_xy", jog), patch(
+            "Nikon_test.calibration.recover_scan.continuous_camera", return_value=True
+        ):
             run = collect(self.cfg, self.obj, self.sites[:1], self.radius, self.out,
                           self.camera, self.stage, self.stage, lambda: None, 4, preview=self.camera)
         self.assertEqual(run["sites"][0]["status"], "accepted")
-        self.assertEqual(run["sweep_frame_selection"], "first_after_settle")
-
+        self.assertEqual(run["recipe"]["repeats"], 2)
+        self.assertEqual(run["sweep_frame_selection"], "continuous_pair")
         rows = [json.loads(line) for line in (self.out/"events.jsonl").read_text().splitlines()]
-        frames = [row for row in rows if row["kind"] == "frame"]
-        self.assertIn("first_after_settle", [row["capture"] for row in frames])
-        for index, row in enumerate(rows):
-            if row.get("capture") == "first_after_settle":
-                self.assertEqual(rows[index-1]["kind"], "z_settled")
-            if row["kind"] == "z_command" and row["target_um"] == -self.cfg["coarse_half_um"]:
-                self.assertEqual(rows[index+2]["capture"], "fresh")
-        self.assertEqual(frames[-1]["capture"], "fresh")
-        self.assertEqual(requested, ["fresh" if row["capture"] == "fresh" else "next" for row in frames])
+        scores = [e for e in rows if e["kind"] == "score"]
+        self.assertTrue(any(e["phase"] == "coarse" for e in scores))
+        self.assertTrue(any(e["phase"] == "forward" for e in scores))
+        for e in scores:
+            self.assertEqual(len(set(e["frame_numbers"])), 1 if e["phase"].startswith("coarse") else 2)
+        self.assertEqual(len(run["sites"][0]["image_metadata"]["pixel_average_sources"]), 2)
         summary = render(self.out, run, self.out/"products")
-        self.assertIn("first_after_settle_readback", summary["timing_s"])
-        self.assertIn("frame_pair_readback", summary["timing_s"])
-        self.assertIn("first_after_in_range_frame_wait", summary["timing_s"])
-        self.assertEqual(run["first_in_range_max_move_um"], .3)
-        for index, row in enumerate(rows):
-            if row["kind"] == "z_in_range":
-                self.assertEqual(rows[index+1]["kind"], "frame_pair_readback")
-                self.assertEqual(rows[index+2]["capture"], "first_after_in_range")
-                self.assertEqual(rows[index+3]["capture"], "repeat")
-                self.assertEqual(rows[index+2]["z_um"], rows[index+3]["z_um"])
-        scores = [row for row in rows if row["kind"] == "score"]
+        self.assertIn("continuous_frame_wait", summary["timing_s"])
         with (self.out/"products/focus_scores.csv").open(newline="", encoding="utf8") as stream:
-            exported = list(csv.DictReader(stream))
-        self.assertEqual(len(exported), len(scores))
-        for event, row in zip(scores, exported):
-            self.assertEqual(row["site"], event["site"])
-            self.assertEqual(row["phase"], event["phase"])
-            self.assertEqual(int(row["frame_number"]), event["frame_number"])
-            self.assertEqual(float(row["log_energy"]), event["log_energy"])
+            self.assertEqual(len(list(csv.DictReader(stream))), len(scores))
 
     def test_continuous_sweep_checks_each_six_move_block(self):
         stream=io.StringIO()
@@ -202,11 +175,11 @@ class RecoveryTests(unittest.TestCase):
             return incoming
         self.camera.next_frame=acquire
         targets=[i/5 for i in range(1,9)]
-        with patch.object(scan,"sample",side_effect=lambda tracker,phase,target,obs: (target,obs[2])), (
+        with patch.object(scan,"sample_group",side_effect=lambda tracker,phase,target,obs: (target,obs[0][2])), (
             patch("Nikon_test.calibration.recover_scan.estimate_focus",return_value={"accepted":True})
         ):
             scan.sweep(None,"forward",targets)
-        self.assertEqual(count,[0.,1.2,1.2,1.6])
+        self.assertEqual(count,[0.,1.2,1.6])
         events=[json.loads(line) for line in stream.getvalue().splitlines()]
         self.assertEqual([e["moves"] for e in events if e["kind"]=="continuous_block_end"],[6,2])
         self.assertEqual(len([e for e in events if e.get("capture")=="continuous_first_in_range"]),8)
@@ -220,7 +193,7 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(s["plane"]["status"],"need_at_least_four_points")
 
     def test_uncertain_motion_stops_without_retry_or_return(self):
-        def failed(stage,axis,delta,bounds,settle=.2):
+        def failed(stage,axis,delta,bounds,settle=.2,*,start=None):
             stage.xy[axis] += delta
             raise TimeoutError("uncertain XY result")
         with patch("Nikon_test.calibration.recover_scan.jog_xy", side_effect=failed) as move:

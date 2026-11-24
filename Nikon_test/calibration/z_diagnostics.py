@@ -1,10 +1,9 @@
-"""Nikon LV connection diagnosis using the checked-in generated interface.
+"""Nikon LV connection diagnosis using the installed automation server.
 
 Only documented getters and optional Device.Connect are used. No stage/focus
 move, homing, reset, limit write or microscope setting is issued here.
 """
 
-import importlib.util
 import math
 from pathlib import Path
 import time
@@ -12,22 +11,14 @@ import time
 from .images import write_json
 from .lab_support import Evidence
 from .latency_trace import span
+from .nikon_dispatch import PROGID, open_nikon
 
 
-GENERATED = Path(__file__).resolve().parents[2] / "2d-finder/shared/hardware/NikonLV.py"
-PROGID = "Nikon.LvMic.NikonLv.1"
 Z_FIELDS = ("IsMounted", "_IsMounted", "Position", "_Position", "Name", "Type",
             "ZDriveType", "Unit", "ValuePerUnit", "LowerLimit", "UpperLimit",
             "SoftwareLowerLimit", "SoftwareUpperLimit", "Tolerance", "Speed")
 DEVICE_FIELDS = ("Address", "Connected", "IsAvailable", "IsSimulation", "Index",
                  "DeviceIndex", "LvDeviceType", "LastResponse")
-
-
-def generated_module():
-    spec = importlib.util.spec_from_file_location("flakefinder_nikon_generated", GENERATED)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
 
 
 def read_property(obj, name):
@@ -42,14 +33,10 @@ def read_property(obj, name):
 
 
 def open_owner(backend):
-    if backend == "generated":
-        return generated_module().NikonLv()  # Exact construction in NikonFocus.py.
-    if backend == "dispatch":
-        from win32com.client import Dispatch
-        return Dispatch(PROGID)
+    if backend in ("direct", "generated", "dispatch"):
+        return open_nikon()
     if backend == "active":
-        from win32com.client import GetActiveObject
-        return GetActiveObject(PROGID)
+        return open_nikon(active=True)
     raise ValueError(f"Unknown Nikon backend {backend}")
 
 
@@ -138,7 +125,7 @@ def inspect_owner(owner, evidence, connect=False, device_index=None):
     result["interpretation"] = (
         "Position readable. Verify it follows a manual height change before trusting units or freshness."
         if result["position_readable"] else
-        "Position unavailable. Compare Devices.Count, Device.Connected/IsAvailable and HRESULT/EXCEPINFO; compare generated and dispatch paths.")
+        "Position unavailable. Inspect Devices.Count, Device.Connected/IsAvailable and HRESULT/EXCEPINFO.")
     if selection_failed:
         result["interpretation"] = "Explicit device selection failed. Default-device readbacks are informational; no connection was attempted."
     if result["position_readable"] and mounted != 1:
@@ -174,7 +161,7 @@ def diagnose(args):
     pythoncom.CoInitialize()
     owner = None
     try:
-        evidence.log("Z backend", backend=args.backend, generated_file=str(GENERATED), connect=args.connect)
+        evidence.log("Z backend", backend="active" if args.backend=="active" else "direct", connect=args.connect)
         registry_report(evidence)
         owner = open_owner(args.backend)
         result = inspect_owner(owner,evidence,args.connect,getattr(args,"device_index",None))

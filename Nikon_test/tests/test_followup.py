@@ -22,7 +22,7 @@ class FollowupTests(unittest.TestCase):
         from Nikon_test.calibration.cli import parser
         cases = [
             ["lab-check","--output","example","--only","z","--connect","--device-index","0"],
-            ["z-watch","--output","example","--seconds","60","--backend","generated"],
+            ["z-watch","--output","example","--seconds","60","--backend","direct"],
             ["manual-stack","--output","example","--objective","20","--positions","9"],
         ]
         for argv in cases:
@@ -150,7 +150,7 @@ class FollowupTests(unittest.TestCase):
             self.assertEqual(report["frames"],7)
             self.assertTrue((Path(folder)/"frames.csv").read_text().count("\n")>=8)
 
-    def test_worker_failure_does_not_stop_remaining_z_paths(self):
+    def test_direct_z_worker_timeout_is_reported_without_trying_another_backend(self):
         import subprocess
         with tempfile.TemporaryDirectory() as folder,redirect_stdout(io.StringIO()):
             args = SimpleNamespace(output=Path(folder)/"suite",only="z",seconds=1,timeout=1,
@@ -158,15 +158,13 @@ class FollowupTests(unittest.TestCase):
             calls = []
             def run(cmd,**kwargs):
                 calls.append(cmd)
-                if len(calls)==1:
-                    raise subprocess.TimeoutExpired(cmd,60)
-                return SimpleNamespace(returncode=1)
+                raise subprocess.TimeoutExpired(cmd,60)
             with patch.object(lab.subprocess,"run",side_effect=run),patch.object(lab,"environment",return_value={"fixture":True}):
                 code = lab.lab_check(args)
             self.assertEqual(code,2)
-            self.assertEqual(len(calls),3)
+            self.assertEqual(len(calls),1)
             self.assertTrue((args.output/"deployed_source.zip").is_file())
-            self.assertEqual(json.loads((args.output/"followup.json").read_text())["phases"]["z_generated"]["status"],"timed_out")
+            self.assertEqual(json.loads((args.output/"followup.json").read_text())["phases"]["z_direct"]["status"],"timed_out")
 
     def test_manual_stack_writes_one_image_per_position_and_preserves_partial_failure(self):
         from Nikon_test.calibration.manual_stack import collect

@@ -1,8 +1,4 @@
-"""Opt-in bounded movement, using only interfaces present in this repository.
-
-Never import the old NikonFocus module: it constructs a COM object on import.
-NikonLV.py is the authoritative generated interface for properties and AbortZ.
-"""
+"""Opt-in bounded movement through the installed Nikon and Tango interfaces."""
 
 import math
 import time
@@ -95,8 +91,7 @@ class NikonZ:
             raw = read_property(self.drive,"Position")
             position = float(raw)/factor
         except Exception:
-            # Both scalar properties are declared in NikonLV.py. Loggable
-            # diagnostics compare them; do not substitute a constant/zero.
+            # Some installed servers expose an alternate scalar getter.
             position = float(read_property(self.drive,"_Position"))/factor
         if not math.isfinite(position):
             raise RuntimeError("Nonfinite Z position")
@@ -179,14 +174,19 @@ class TangoXY:
         return self.rotation_position()[2]
 
     def rotation_position(self):
+        if self.rotation_unit_code() != 3:
+            raise RuntimeError("Tango axis 3 did not report degree units (dim 3)")
+        return self.axes_native(3)
+
+    def rotation_unit_code(self):
         self.serial.reset_input_buffer()
         self.serial.write(b"?dim\r\n")
         units = self.serial.read_until(b"\r").decode("ascii").split()
-        if len(units) < 3 or units[2] != "3":
-            raise RuntimeError("Tango axis 3 did not report degree units (dim 3)")
+        if len(units) < 3 or not units[2].isdigit():
+            raise RuntimeError(f"Invalid Tango unit response: {units!r}")
         if any(unit not in ("2", "9") for unit in units[:2]):
             raise RuntimeError("Tango XY did not report millimetre units")
-        return self.axes_native(3)
+        return int(units[2])
 
     def rotation_status(self):
         self.serial.reset_input_buffer()

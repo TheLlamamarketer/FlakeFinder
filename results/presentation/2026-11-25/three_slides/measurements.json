@@ -1,0 +1,41 @@
+{
+  "wse2": {
+    "field_pixels_gated_out": 0.8236252936382377,
+    "annotated_interior_retention": 1.0,
+    "fraction_pixels_counted": 16016749,
+    "fraction_pixels_within_visible_axes": 16016647
+  },
+  "examples": {
+    "field_115_retained_region": [
+      {
+        "annotation_id": 7,
+        "area_px": 2619,
+        "best_iou": 0.6321532492725509,
+        "best_region_id": 10
+      },
+      {
+        "annotation_id": 9,
+        "area_px": 660,
+        "best_iou": 0.1605058365758755,
+        "best_region_id": 10
+      }
+    ]
+  },
+  "automation": {
+    "measured_sites": 25,
+    "focus_span_um": 3.4834809005260468,
+    "x_slope_um_per_mm": -1.2209488252949674,
+    "y_slope_um_per_mm": -0.9085522888277783,
+    "focus_tilt_degrees": 0.08719844889387364,
+    "leave_one_out_rms_um": 0.06355059563378122,
+    "site_z_error_range_um": [
+      0.05828326531995206,
+      0.2743052163588865
+    ],
+    "dense_frame_paths": [
+      "frame_026.tiff",
+      "frame_036.tiff",
+      "frame_048.tiff"
+    ]
+  }
+}

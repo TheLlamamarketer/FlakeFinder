@@ -1,12 +1,12 @@
 # Viewer and Z-stack lab session
 
-From the repository root, start the viewer with camera startup measurement and read-only stage coordinates.
+Use the terminal setup in the copyable lab commands, then start the Qt viewer with startup measurement. [Terminal setup](LAB_WALKTHROUGH.md)
 
 ```powershell
-python -m Nikon_test.calibration view --xyz --stability-seconds 15 --output-root 'C:\src\flakefinder'
+python -m Nikon_test.calibration view --backend qt --xyz --stability-seconds 15 --output-root $out
 ```
 
-Use the established Nikon startup sequence, then close other camera consumers before opening the viewer. Keep a textured subject centered at fixed focus and illumination, with manual exposure and fixed gain. Leave it still until the startup measurement finishes. The viewer prints the run directory. It defaults to a unique folder under `C:\src\flakefinder`. `--output-root` selects another root. Choose a local disk for acquisition and copy selected results into the repository afterward.
+Use the established Nikon startup sequence, then close other camera consumers before opening the viewer. Keep a textured subject centered at fixed focus and illumination, with manual exposure and fixed gain. Leave it still until the startup measurement finishes. The viewer prints the run directory. `--output-root` selects another root. Choose a local disk for acquisition and copy selected results into the repository afterward.
 
 | Question | Small experiment | Read the outcome |
 |---|---|---|
@@ -19,54 +19,13 @@ The startup estimate compares one-second bins against the median of the final th
 
 ## Physical stage rotation
 
-The Qt viewer includes **Rotate stage…** in the Stage panel. On first use,
-enter the approved absolute limits for the installed sample and holder in
-degrees. You can also supply them at launch with `--rotation-bounds RMIN RMAX`.
-After bounds are set and readback is available, the control accepts an
-absolute target and asks for clearance confirmation.
+In the Stage panel, click **Rotate stage…** and enter a single absolute target. The confirmation shows the current and requested angles. Confirm only after checking clearance along that exact path. The viewer checks that the live pose still matches, and uses the confirmed start and target as its bounds for that move. An operator can also pass optional tighter launch limits with **--rotation-bounds**.
 
-From the repository root,
-`python -m Nikon_test.calibration rotate-stage --xy-port PORT`
-reads the Tango XY and R values. To request movement, add
-`--target-deg ANGLE --rotation-bounds RMIN RMAX --confirm-clearance`
-after checking the full rotary path. Close other controller clients first.
-The viewer owns the serial session while open.
+If the readback uses another unit, the viewer shows **Rotation status…** and displays the native value and reason degree control is unavailable. On BOLOTIN18 the saved viewer sessions report that axis 3 failed the degree check after the entered limits were accepted. A stationary Tango check returned **2 2 2**. A subsequent reported 90° LabVIEW turn changed the native rotary value from 71.5979 to 161.6000 with the unit code still 2. The viewer needs verified degree readback or a validated signed conversion for that mounting before it can command degrees.
 
-On BOLOTIN18 on 23 November 2026, a stationary COM7 check returned
-`?dim = 2 2 2` twice. The Tango manual defines code 2 as millimetres.
-The viewer requires degree mode on axis 3 before offering an angular move.
-The reported third-axis value was 71.5979 in its configured units.
-The installed rotary conversion was unverified and no move was sent.
+Close the viewer and any other COM7 clients. [Copyable commands and the read-only rotary diagnostic](LAB_WALKTHROUGH.md)
 
-After an operator-reported 90-degree LabVIEW turn, the native COM7 reading
-changed from 71.5979 to 161.6000 while `?dim` still returned `2 2 2`.
-This gives a +90.0021 native-unit difference for the reported turn on this
-mounting. The physical direction and repeatability of the conversion still
-need measurement before using it in the viewer. The stationary readback and
-camera image are in the local rotation_after_90_20261123_165736_390968 run.
-
-
-
-The LabVIEW XYR archive and legacy Python `Rotation` function identify R as
-Tango axis 3. The Python implementation checks the native controller's
-`?dim`, `?pos` and `?statusaxis` replies before issuing the axis-only
-`moa z ANGLE` command. It requires XY in mm and the third axis in degree
-mode. Nikon focus is a separate drive. Native units, firmware, limits and
-interlocks are left as configured. Unexpected readback or a rotation timeout
-requests the documented axis abort and ends the attempt.
-
-The first physical check should determine whether the installed interface
-reports angle in degrees and whether a short, explicitly approved move has
-the expected sign. Start with readback, then choose one bounded move with
-objective and sample clearance. Success means reaching the target in
-readback, stationary XY, and visible rotation in the expected direction.
-A failed check applies to this interface and condition. Inspect the status
-and actual positions before another move. Extend to a 180° reversal only
-after confirming the larger path separately.
-
-After changing angle, re-teach A/B/C and take a current cross template. Use
-`stage_rotation_deg` in a map recipe to have the mapper check that angle
-before opening the camera or starting the scan.
+After a physical angle change, re-teach the A/B/C lattice and update the template before mapping. A recipe's degree-valued rotation field requires verified angular readback.
 
 ## Exposure, white balance and frame rates
 
@@ -97,11 +56,7 @@ The first physical movement with this viewer implementation requires explicit ap
 
 Supply `--allow-jog` and `--xy-bounds XMIN XMAX YMIN YMAX` in verified Tango mm to enable XY. `--xy-port` and `--xy-baud` default to the previously observed COM7 and 9600. The default `--xy-step-mm 0.01` moves 10 µm along one axis. Supply `--z-bounds ZMIN ZMAX` in µm plus `--z-command-units-per-um SCALE` to enable Z. The default `--z-step-um 0.25` moves 0.25 µm. NikonFocus's wrapper multiplies by 20. Use 20 when the wrapper convention has been verified on the lab PC. The viewer uses the approved bounds independently for the enabled axes.
 
-For example, **only if** the starting height and sample/objective clearance fit the example limits and the NikonFocus scale is verified, a Z-only jog session would use:
-
-```powershell
-python -m Nikon_test.calibration view --xyz --z-bounds 77.5 78.8 --z-command-units-per-um 20 --output-root 'C:\src\flakefinder'
-```
+Use the live readback and enter bounds for the current mounting in the Stage panel. [Start the viewer](LAB_WALKTHROUGH.md#live-viewer-and-rotation-readback)
 
 Click one axis button, then wait for the resulting position. In PyQt6, drag the
 Z target handle and release it to request one move. The slider selects in 0.05 um increments

@@ -1,3 +1,5 @@
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 from pathlib import Path
 import tempfile
@@ -104,6 +106,21 @@ class MotionTests(unittest.TestCase):
         serial.write.assert_called_once_with(b"?dim\r\n")
         with self.assertRaisesRegex(ValueError, "confirm-clearance"):
             main(["rotate-stage", "--target-deg", "12", "--rotation-bounds", "9", "13"])
+
+    def test_rotary_readback_reports_native_mode_without_sending_a_move(self):
+        serial = Mock()
+        serial.read_until.side_effect = [b"2 2 2\r", b"43.5 22.1 71.5979\r"]
+        stage = TangoXY(settings(), False, serial)
+        output = StringIO()
+        with patch("Nikon_test.calibration.motion.TangoXY", return_value=stage), patch(
+            "Nikon_test.calibration.viewer_stage.verify_tango_port"
+        ), redirect_stdout(output):
+            self.assertEqual(main(["rotate-stage", "--xy-port", "COM7"]), 0)
+        row = json.loads(output.getvalue())
+        self.assertEqual(row["rotary_dim_code"], 2)
+        self.assertEqual(row["initial_rotation_native"], 71.5979)
+        self.assertNotIn("initial_rotation_deg", row)
+        self.assertEqual([call.args[0] for call in serial.write.call_args_list], [b"?dim\r\n", b"?pos\r\n"])
 
     def test_tango_rotation_aborts_on_unexpected_motion(self):
         serial = Mock()

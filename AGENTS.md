@@ -9,6 +9,7 @@
 - Before introducing a hardware test, record the unknown, the smallest experiment, the success criterion, what failure establishes and what action follows. Advance when a capability is sufficiently demonstrated.
 - Record initial settings and positions. Use configurable local acquisition storage, unique output paths and concise permanent reports in the repository. Stop on unexpected motion, lost position feedback or unsafe state. Failed motion commands are never retried automatically.
 - The repository is used on both home and lab computers. Confirm the current host and hardware availability before running hardware operations. Keep edits focused and visible for review when working on the lab PC.
+- Use the installed Nikon automation server for current acquisition. Do not use the generated `2d-finder/shared/hardware/NikonLV.py` interface for development, runtime binding, or performance diagnostics.
 
 ## Project overview
 

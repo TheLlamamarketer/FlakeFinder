@@ -4,22 +4,15 @@ from collections import defaultdict
 from functools import cache
 from pathlib import Path
 from datetime import datetime
-from time import perf_counter_ns
-from types import SimpleNamespace
-import ctypes
 import json
 
 import numpy as np
 
-from Nikon_test import probing as abi
-from Nikon_test.calibration.camera import ConstantSettings, decode
 from Nikon_test.calibration.crosses import CrossTracker, detect_crosses
 from Nikon_test.calibration.focus import estimate_focus
-from Nikon_test.calibration.focus_experiment import log_energy, save_png
-from Nikon_test.calibration.images import gray, read_image, write_json
-from Nikon_test.calibration.latency_trace import span
+from Nikon_test.calibration.focus_experiment import log_energy
+from Nikon_test.calibration.images import gray, read_image
 from Nikon_test.calibration.map_recipe import Z_TOL, objective_for
-from Nikon_test.calibration.z_diagnostics import read_property
 from .statistics import distribution, shares
 
 
@@ -236,52 +229,3 @@ def archived(archive):
                 burst_stats=burst_stats, candidate_stats=candidate_stats,
                 short_cycles=short_rows, short_pairs=short_pairs, short_fits=fit_results, short_modes=mode_stats,
                 mapper=mapper_runs(archive))
-
-
-def software(image_path, out, repeats):
-    # File timing uses original PNGs. The ABI buffers/GetImage tests are separate.
-    frame = read_image(image_path)
-    obj = objective_for({"template": None, "objective": 50, "rotation_range_deg": 0,
-                         "rotation_step_deg": 5, "match_threshold": .65,
-                         "pixel_to_stage_um": [[1, 0], [0, 1]]}, out)
-    mid = (np.array(frame.shape[1::-1])-1)/2
-    cross = min(detect_crosses(frame, obj), key=lambda c: np.linalg.norm([c.x,c.y]-mid))
-    tracker = CrossTracker(frame, [cross], obj.tracking_radius_px, obj.tracking_threshold)
-    # Repack measured RGB pixels with an artificial SDK header for a host-only copy/decode control.
-    height, width = frame.shape[:2]
-    if frame.dtype != np.uint8 or frame.ndim != 3:
-        raise ValueError("Use a recorded RGB24 cross PNG for the software benchmark")
-    info = abi.ImageInfo()
-    info.camera_type, info.width, info.height, info.color = 3, width, height, 1
-    info.frame_size = frame.nbytes + abi.INFO_SIZE
-    device = abi.Device()
-    buffer = ctypes.create_string_buffer(frame[..., ::-1].tobytes() + bytes(info), info.frame_size)
-    png = out / "software_sample.png"
-    meta = SimpleNamespace(Position=1.25)
-    guard = ConstantSettings()
-    mock = SimpleNamespace(metadata=dict(exposure_mode=2, trigger_mode=0, sdk_image_info_hex="00"*256))
-    for _ in range(repeats):
-        with span("software.read_png"):
-            frame = read_image(image_path)
-        with span("software.track_roi"):
-            _, roi, _, _ = next(tracker.extract(frame))
-            if roi is None:
-                raise RuntimeError("Sample cross tracking failed")
-        with span("software.log_energy"):
-            log_energy(roi, 1.)
-        with span("software.metadata_guard"):
-            guard.check(mock)
-        with span("software.mock_raw_copy"):
-            raw = buffer.raw
-        with span("software.mock_abi_decode"):
-            converted = decode(raw, frame.nbytes, info.frame_size, device)
-    if not np.array_equal(converted.pixels, frame):
-        raise RuntimeError("Synthetic ABI wrapper changed the original RGB pixels")
-    start = perf_counter_ns()
-    for _ in range(10000):
-        read_property(meta, "Position")
-    traced_batch_ms = (perf_counter_ns()-start)/1e6
-    save_png(png, frame)
-    write_json(out / "software_sample.json", {"source": str(image_path), "repeats": repeats})
-    return dict(source=str(image_path), frame_wh=frame.shape[1::-1], roi_wh=roi.shape[1::-1],
-                mock_getter_calls=10000, traced_mock_getter_total_ms=traced_batch_ms)

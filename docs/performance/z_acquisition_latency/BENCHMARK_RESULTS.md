@@ -1,5 +1,7 @@
 # Benchmark results through the offline phase
 
+Historical measurements. Use the [current two-frame commands](../../../Nikon_test/LAB_WALKTHROUGH.md#measure-the-production-two-frame-path) for active testing.
+
 On 23 November 2026, Hematite replayed the original BOLOTIN18 measurements from November 20 and benchmarked host software against a 50× archive image. The Nikon latency distributions here come from the archived hardware. The new COM and camera component trace and supervised movement remain pending.
 
 ## Verified acquisition on BOLOTIN18
@@ -72,7 +74,6 @@ The mock Python getter cost under 2 µs per traced call including trace overhead
 ```powershell
 $archive = 'C:\Users\Alexander\Documents\Uni\Bachelor\FlakeFinder_2026-11-20'
 python -m Nikon_test.performance replay $archive --output-root .\local-timing
-python -m Nikon_test.performance software "$archive\take_home\03_fast_3x3\r002_c002.png" --output-root .\local-timing
 ```
 
 The [machine-readable results](../../../results/performance/2026-11-23_z_acquisition/) retain per-trial cycles, original frame identities, settings context, estimates, distributions and the software event timings. The replay reads the original PNGs and logs without modifying them. The planned phase-B/C results will resolve per-call and frame-retrieval costs on BOLOTIN18. Today's offline work verified the host gating, approved-route checks, native camera mock trace and non-overlapping ledger. Four map renderer tests already fail on `7ad66a1` and remain outside this investigation.

@@ -13,6 +13,7 @@ import threading
 import time
 import warnings
 
+import cv2
 import numpy as np
 
 from Nikon_test import probing as abi
@@ -33,7 +34,8 @@ def decode(raw, image_size, frame_size, device):
         shape = (info.height, info.width)
         if info.color == 1:
             # DlgCamera.cpp uses a top-down BGR DIB (negative biHeight).
-            pixels = np.frombuffer(raw, np.uint8, count=image_size).reshape(*shape, 3)[..., ::-1].copy()
+            bgr = np.frombuffer(raw, np.uint8, count=image_size).reshape(*shape, 3)
+            pixels = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
         elif info.color == 4:
             # Its RGB48 display path reads B,G,R uint16 words in this order.
             pixels = np.frombuffer(raw, "<u2", count=image_size//2).reshape(*shape, 3)[..., ::-1].copy()
@@ -50,7 +52,7 @@ def decode(raw, image_size, frame_size, device):
                         frame_buffer_bytes=frame_size, source="physical Nikon DS-Fi3",
                         channel_order="RGB" if pixels.ndim == 3 else "gray",
                         orientation="top-left", sdk_image_info_hex=raw[image_size:image_size+256].hex())
-    return Frame(pixels, metadata, raw)
+    return Frame(pixels, metadata, raw if isinstance(raw, bytes) else None)
 
 
 class NikonCamera:
@@ -61,7 +63,7 @@ class NikonCamera:
     """
 
     def __init__(self, dll=None, index=None, buffers=3, sdk=None, access_retries=0,
-                 diagnostic_sink=None, *, newest_required=False):
+                 diagnostic_sink=None, *, newest_required=False, retain_raw=False):
         if not isinstance(buffers, int) or not 1 <= buffers <= 128:
             raise ValueError("Driver buffers must be in [1,128]")
         if index is not None and (not isinstance(index, int) or index < 0):
@@ -69,6 +71,7 @@ class NikonCamera:
         self.dll = Path(dll or Path(__file__).resolve().parents[1] / "DSCam.dll")
         self.sdk, self.index, self.buffers = sdk, index, buffers
         self.newest_required = newest_required
+        self.retain_raw = retain_raw
         self.handle = 0
         self.devices_open = self.start_attempted = False
         self.condition = threading.Condition()
@@ -182,6 +185,8 @@ class NikonCamera:
                         if event.type == 0:
                             fields.update(frame_number=detail["frame_number"], remaining=detail["remaining"],
                                           sdk_tick64=int(event.data.image.tick64))
+                        elif event.type in (2, 3):
+                            fields["sdk_tick64"] = int(event.data.signal.tick64)
                         trace.mark("camera.callback", at_ns=entered_ns, **fields)
                 except Exception as exc:
                     with self.condition:
@@ -248,8 +253,13 @@ class NikonCamera:
                     raise RuntimeError(self.error)
             if image.buffer != C.addressof(self.storage) or image.capacity != self.frame_size.size:
                 raise RuntimeError("SDK changed the supplied image buffer/capacity")
-            with span("camera.raw_copy"):
-                raw = self.storage.raw
+            if self.retain_raw:
+                with span("camera.raw_copy"):
+                    raw = self.storage.raw
+            else:
+                # Decode synchronously from the reusable SDK buffer. The Frame
+                # owns its pixels and metadata before the next retrieval.
+                raw = memoryview(self.storage).cast("B")
             frame = decode(raw, image.size, self.frame_size.size, self.device)
             identity = (frame.metadata["frame_number"], int(image.end_time64))
             if identity == self.last_identity:

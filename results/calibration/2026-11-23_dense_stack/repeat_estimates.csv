@@ -1,0 +1,529 @@
+run,site,phase,band,metric,n_frames,n_positions,sample_um,fit_um,accepted,sigma_um,flags
+drift,pair_1,forward,gray,LoG sigma 1,14,7,623.8,623.8052207468447,True,0.1033632571646221,
+drift,pair_1,forward,gray,LoG sigma 2,14,7,624.0,624.0426812854996,True,0.09544817241108551,
+drift,pair_1,forward,gray,Tenengrad,14,7,624.0,624.0169063340178,True,0.09717312659463725,
+drift,pair_1,forward,gray,Modified Laplacian,14,7,623.8,623.7804149400721,False,0.09402485807936577,flat_curve
+drift,pair_1,forward,gray,LoG sigma 1.5,14,7,624.0,623.9298718018667,True,0.09231514805624279,
+drift,pair_1,forward,gray,LoG sigma 3,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_1,forward,R,LoG sigma 1,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_1,forward,R,LoG sigma 2,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_1,forward,R,Tenengrad,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_1,forward,R,Modified Laplacian,14,7,623.4,,False,,flat_curve;peak_at_stack_boundary
+drift,pair_1,forward,R,LoG sigma 1.5,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_1,forward,R,LoG sigma 3,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_1,forward,G,LoG sigma 1,14,7,624.0,623.9198489688569,True,0.10057130695209454,
+drift,pair_1,forward,G,LoG sigma 2,14,7,624.4,624.3913963354075,True,0.19155908151462772,
+drift,pair_1,forward,G,Tenengrad,14,7,624.4,624.397468988968,True,0.25978242084607905,
+drift,pair_1,forward,G,Modified Laplacian,14,7,623.4,,False,,flat_curve;peak_at_stack_boundary
+drift,pair_1,forward,G,LoG sigma 1.5,14,7,624.0,624.069395125785,True,0.10845660137588968,
+drift,pair_1,forward,G,LoG sigma 3,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_1,forward,B,LoG sigma 1,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_1,forward,B,LoG sigma 2,14,7,623.8,623.7469222222454,True,0.08211928469211018,
+drift,pair_1,forward,B,Tenengrad,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_1,forward,B,Modified Laplacian,14,7,623.4,,False,,flat_curve;peak_at_stack_boundary
+drift,pair_1,forward,B,LoG sigma 1.5,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_1,forward,B,LoG sigma 3,14,7,624.2,624.2469237563093,False,0.1306685228789465,flat_curve
+drift,pair_1,reverse,gray,LoG sigma 1,14,7,624.0,623.8751150052119,True,0.06030212382567422,
+drift,pair_1,reverse,gray,LoG sigma 2,14,7,624.0,624.0215171101822,True,0.05773502691897571,
+drift,pair_1,reverse,gray,Tenengrad,14,7,624.0,623.997926401779,True,0.05773502691897571,
+drift,pair_1,reverse,gray,Modified Laplacian,14,7,623.8,623.8564680599991,False,0.05773502691897571,flat_curve
+drift,pair_1,reverse,gray,LoG sigma 1.5,14,7,624.0,623.9287710033769,True,0.05773502691897571,
+drift,pair_1,reverse,gray,LoG sigma 3,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_1,reverse,R,LoG sigma 1,14,7,623.6,623.5745192486015,True,0.1634416837424957,
+drift,pair_1,reverse,R,LoG sigma 2,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_1,reverse,R,Tenengrad,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_1,reverse,R,Modified Laplacian,14,7,623.4,,False,,flat_curve;peak_at_stack_boundary
+drift,pair_1,reverse,R,LoG sigma 1.5,14,7,623.6,623.4503512659693,True,0.27573908656785867,
+drift,pair_1,reverse,R,LoG sigma 3,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_1,reverse,G,LoG sigma 1,14,7,624.0,623.9212557780027,True,0.05773502691897571,
+drift,pair_1,reverse,G,LoG sigma 2,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_1,reverse,G,Tenengrad,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_1,reverse,G,Modified Laplacian,14,7,623.8,623.7214542718552,False,0.10052256739406373,flat_curve
+drift,pair_1,reverse,G,LoG sigma 1.5,14,7,624.0,624.0461912226394,True,0.05773502691897571,
+drift,pair_1,reverse,G,LoG sigma 3,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_1,reverse,B,LoG sigma 1,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_1,reverse,B,LoG sigma 2,14,7,624.0,623.8642958802287,True,0.05773502691897571,
+drift,pair_1,reverse,B,Tenengrad,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_1,reverse,B,Modified Laplacian,14,7,623.4,,False,,flat_curve;peak_at_stack_boundary
+drift,pair_1,reverse,B,LoG sigma 1.5,14,7,623.8,623.6571335025652,True,0.08039025383538187,
+drift,pair_1,reverse,B,LoG sigma 3,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_2,forward,gray,LoG sigma 1,14,7,623.8,623.8950391900529,True,0.06663927107449233,
+drift,pair_2,forward,gray,LoG sigma 2,14,7,624.0,624.0511511953116,True,0.05773502691897571,
+drift,pair_2,forward,gray,Tenengrad,14,7,624.0,624.0323517647447,True,0.05773502691897571,
+drift,pair_2,forward,gray,Modified Laplacian,14,7,624.0,623.8790239768706,False,0.05773502691897571,flat_curve
+drift,pair_2,forward,gray,LoG sigma 1.5,14,7,624.0,623.9715941727821,True,0.05773502691897571,
+drift,pair_2,forward,gray,LoG sigma 3,14,7,624.4,624.4872407908516,True,0.16204038938859572,
+drift,pair_2,forward,R,LoG sigma 1,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_2,forward,R,LoG sigma 2,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_2,forward,R,Tenengrad,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_2,forward,R,Modified Laplacian,14,7,623.4,,False,,flat_curve;peak_at_stack_boundary
+drift,pair_2,forward,R,LoG sigma 1.5,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_2,forward,R,LoG sigma 3,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_2,forward,G,LoG sigma 1,14,7,623.8,623.9519066841905,True,0.12511896579466794,
+drift,pair_2,forward,G,LoG sigma 2,14,7,624.4,624.2897396028778,True,0.05773502691897571,
+drift,pair_2,forward,G,Tenengrad,14,7,624.2,624.2584816148646,True,0.05773502691897571,
+drift,pair_2,forward,G,Modified Laplacian,14,7,623.4,,False,,flat_curve;peak_at_stack_boundary
+drift,pair_2,forward,G,LoG sigma 1.5,14,7,624.0,624.0660120573866,True,0.05773502691897571,
+drift,pair_2,forward,G,LoG sigma 3,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_2,forward,B,LoG sigma 1,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_2,forward,B,LoG sigma 2,14,7,623.8,623.8485005713994,True,0.05773502691897571,
+drift,pair_2,forward,B,Tenengrad,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_2,forward,B,Modified Laplacian,14,7,623.4,,False,,flat_curve;peak_at_stack_boundary
+drift,pair_2,forward,B,LoG sigma 1.5,14,7,623.8,623.6612473488932,True,0.09135189627583262,
+drift,pair_2,forward,B,LoG sigma 3,14,7,624.2,624.1808294423869,True,0.05773502691897571,
+drift,pair_2,reverse,gray,LoG sigma 1,14,7,624.0,623.8261447371058,True,0.0868416782811836,
+drift,pair_2,reverse,gray,LoG sigma 2,14,7,624.0,624.0200637737837,True,0.05773502691897571,
+drift,pair_2,reverse,gray,Tenengrad,14,7,624.0,623.986030947538,True,0.05956690570627036,
+drift,pair_2,reverse,gray,Modified Laplacian,14,7,624.0,623.8107691334887,False,0.12063690014217476,flat_curve
+drift,pair_2,reverse,gray,LoG sigma 1.5,14,7,624.0,623.8982828116933,True,0.06533510151836892,
+drift,pair_2,reverse,gray,LoG sigma 3,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_2,reverse,R,LoG sigma 1,14,7,623.6,623.5149088820706,True,0.27864107822095935,
+drift,pair_2,reverse,R,LoG sigma 2,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_2,reverse,R,Tenengrad,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_2,reverse,R,Modified Laplacian,14,7,623.4,,False,,flat_curve;peak_at_stack_boundary
+drift,pair_2,reverse,R,LoG sigma 1.5,14,7,623.6,623.6,False,0.05773502691897571,unstable_peak_fit
+drift,pair_2,reverse,R,LoG sigma 3,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_2,reverse,G,LoG sigma 1,14,7,624.0,623.8808395428606,True,0.07045666161684455,
+drift,pair_2,reverse,G,LoG sigma 2,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_2,reverse,G,Tenengrad,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_2,reverse,G,Modified Laplacian,14,7,623.6,623.6,False,0.05773502691897571,flat_curve;multiple_focus_peaks;nonconcave_peak
+drift,pair_2,reverse,G,LoG sigma 1.5,14,7,624.0,624.036963210059,True,0.05773502691897571,
+drift,pair_2,reverse,G,LoG sigma 3,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_2,reverse,B,LoG sigma 1,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_2,reverse,B,LoG sigma 2,14,7,624.0,624.0,False,0.05773502691897571,unstable_peak_fit
+drift,pair_2,reverse,B,Tenengrad,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_2,reverse,B,Modified Laplacian,14,7,623.6,623.6,False,0.05773502691897571,flat_curve;unstable_peak_fit
+drift,pair_2,reverse,B,LoG sigma 1.5,14,7,623.6,623.6292804846387,True,0.19116968760514702,
+drift,pair_2,reverse,B,LoG sigma 3,14,7,624.6,,False,,flat_curve;peak_at_stack_boundary
+drift,pair_3,forward,gray,LoG sigma 1,14,7,623.8,623.839173193807,True,0.05773502691897571,
+drift,pair_3,forward,gray,LoG sigma 2,14,7,624.2,624.0029949182997,True,0.12619316562386482,
+drift,pair_3,forward,gray,Tenengrad,14,7,624.2,624.2,False,0.05773502691897571,unstable_peak_fit
+drift,pair_3,forward,gray,Modified Laplacian,14,7,623.8,623.853810057752,False,0.06184646223318945,flat_curve
+drift,pair_3,forward,gray,LoG sigma 1.5,14,7,623.8,623.9193470159565,True,0.07040113822972484,
+drift,pair_3,forward,gray,LoG sigma 3,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_3,forward,R,LoG sigma 1,14,7,623.6,623.5623218944539,True,0.07260146485583469,
+drift,pair_3,forward,R,LoG sigma 2,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_3,forward,R,Tenengrad,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_3,forward,R,Modified Laplacian,14,7,623.4,,False,,flat_curve;peak_at_stack_boundary
+drift,pair_3,forward,R,LoG sigma 1.5,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_3,forward,R,LoG sigma 3,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_3,forward,G,LoG sigma 1,14,7,623.8,623.892155759087,True,0.06652200344239426,
+drift,pair_3,forward,G,LoG sigma 2,14,7,624.2,624.3051549599049,True,0.09971882895978422,
+drift,pair_3,forward,G,Tenengrad,14,7,624.2,624.2939694311566,True,0.11829690718763923,
+drift,pair_3,forward,G,Modified Laplacian,14,7,623.8,623.8,False,0.05773502691897571,flat_curve;unstable_peak_fit
+drift,pair_3,forward,G,LoG sigma 1.5,14,7,624.2,624.016935924317,True,0.12182145044337511,
+drift,pair_3,forward,G,LoG sigma 3,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_3,forward,B,LoG sigma 1,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_3,forward,B,LoG sigma 2,14,7,623.8,623.7861974962509,True,0.05773502691897571,
+drift,pair_3,forward,B,Tenengrad,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_3,forward,B,Modified Laplacian,14,7,623.4,,False,,flat_curve;peak_at_stack_boundary
+drift,pair_3,forward,B,LoG sigma 1.5,14,7,623.6,623.5951312617183,True,0.08144658453167924,
+drift,pair_3,forward,B,LoG sigma 3,14,7,624.2,624.3515287112665,False,0.33200836968982966,flat_curve
+drift,pair_3,reverse,gray,LoG sigma 1,14,7,623.8,623.857277439293,True,0.05773502691897571,
+drift,pair_3,reverse,gray,LoG sigma 2,14,7,623.8,623.9939756059905,True,0.07381609087915905,
+drift,pair_3,reverse,gray,Tenengrad,14,7,623.8,623.9661286715767,True,0.06826853072919423,
+drift,pair_3,reverse,gray,Modified Laplacian,14,7,623.8,623.8578762036177,False,0.05773502691897571,flat_curve
+drift,pair_3,reverse,gray,LoG sigma 1.5,14,7,623.8,623.9063670169397,True,0.05773502691897571,
+drift,pair_3,reverse,gray,LoG sigma 3,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_3,reverse,R,LoG sigma 1,14,7,623.8,623.8,False,0.05773502691897571,unstable_peak_fit
+drift,pair_3,reverse,R,LoG sigma 2,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_3,reverse,R,Tenengrad,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_3,reverse,R,Modified Laplacian,14,7,623.4,,False,,flat_curve;peak_at_stack_boundary
+drift,pair_3,reverse,R,LoG sigma 1.5,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_3,reverse,R,LoG sigma 3,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_3,reverse,G,LoG sigma 1,14,7,623.8,623.8884502625389,True,0.05773502691897571,
+drift,pair_3,reverse,G,LoG sigma 2,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_3,reverse,G,Tenengrad,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_3,reverse,G,Modified Laplacian,14,7,623.8,623.7084881379594,False,0.09800495797850628,flat_curve
+drift,pair_3,reverse,G,LoG sigma 1.5,14,7,623.8,623.8,False,0.05773502691897571,unstable_peak_fit
+drift,pair_3,reverse,G,LoG sigma 3,14,7,624.6,,False,,peak_at_stack_boundary
+drift,pair_3,reverse,B,LoG sigma 1,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_3,reverse,B,LoG sigma 2,14,7,623.8,623.8091042934852,True,0.05773502691897571,
+drift,pair_3,reverse,B,Tenengrad,14,7,623.4,,False,,peak_at_stack_boundary
+drift,pair_3,reverse,B,Modified Laplacian,14,7,623.4,,False,,flat_curve;peak_at_stack_boundary
+drift,pair_3,reverse,B,LoG sigma 1.5,14,7,623.8,623.659964400049,True,0.06959147707110269,
+drift,pair_3,reverse,B,LoG sigma 3,14,7,624.2,624.3825233262058,False,0.2409049687451677,flat_curve
+corners,bottom_right,coarse,gray,LoG sigma 1,34,17,628.0,628.30596456952,True,0.2886751345948129,
+corners,bottom_right,coarse,gray,LoG sigma 2,34,17,629.0,628.9707296472612,True,0.2886751345948129,
+corners,bottom_right,coarse,gray,Tenengrad,34,17,629.0,629.2832991700935,True,0.2886751345948129,
+corners,bottom_right,coarse,gray,Modified Laplacian,34,17,628.0,628.0,False,0.2886751345948129,unstable_peak_fit
+corners,bottom_right,coarse,gray,LoG sigma 1.5,34,17,628.0,628.4913102504913,True,0.3685018508080689,
+corners,bottom_right,coarse,gray,LoG sigma 3,34,17,630.0,629.8214249277862,True,0.2886751345948129,
+corners,bottom_right,coarse,R,LoG sigma 1,34,17,628.0,627.9517646567976,True,0.2886751345948129,
+corners,bottom_right,coarse,R,LoG sigma 2,34,17,628.0,627.8501360980653,True,0.2886751345948129,
+corners,bottom_right,coarse,R,Tenengrad,34,17,628.0,627.4976344495938,True,0.3415498053842947,
+corners,bottom_right,coarse,R,Modified Laplacian,34,17,626.0,625.9671685793554,True,0.2886751345948129,
+corners,bottom_right,coarse,R,LoG sigma 1.5,34,17,628.0,627.9353272705954,True,0.2886751345948129,
+corners,bottom_right,coarse,R,LoG sigma 3,34,17,627.0,626.9465137377495,True,0.2886751345948129,
+corners,bottom_right,coarse,G,LoG sigma 1,34,17,628.0,628.3384293940801,True,0.40369871335168034,
+corners,bottom_right,coarse,G,LoG sigma 2,34,17,629.0,629.0784854039882,True,0.2886751345948129,
+corners,bottom_right,coarse,G,Tenengrad,34,17,630.0,629.7223731177223,True,0.2886751345948129,
+corners,bottom_right,coarse,G,Modified Laplacian,34,17,626.0,626.5303515524539,True,0.8112407601530967,
+corners,bottom_right,coarse,G,LoG sigma 1.5,34,17,629.0,628.7997517276532,True,0.2886751345948129,
+corners,bottom_right,coarse,G,LoG sigma 3,34,17,630.0,630.016828886176,True,0.2886751345948129,
+corners,bottom_right,coarse,B,LoG sigma 1,34,17,627.0,626.3658707296847,True,0.2886751345948129,
+corners,bottom_right,coarse,B,LoG sigma 2,34,17,626.0,625.5044500340799,True,0.2886751345948129,
+corners,bottom_right,coarse,B,Tenengrad,34,17,626.0,625.6963745498348,True,0.2886751345948129,
+corners,bottom_right,coarse,B,Modified Laplacian,34,17,626.0,626.091735363182,True,0.2886751345948129,
+corners,bottom_right,coarse,B,LoG sigma 1.5,34,17,626.0,625.9476527555967,True,0.2886751345948129,
+corners,bottom_right,coarse,B,LoG sigma 3,34,17,626.0,625.2318842842109,True,0.2886751345948129,
+corners,bottom_right,forward,gray,LoG sigma 1,26,13,627.95,627.9648388136037,True,0.05773502691897571,
+corners,bottom_right,forward,gray,LoG sigma 2,26,13,628.35,628.3452787425684,True,0.05773502691897571,
+corners,bottom_right,forward,gray,Tenengrad,26,13,628.35,628.3931789187926,False,0.05773502691897571,flat_curve
+corners,bottom_right,forward,gray,Modified Laplacian,26,13,627.95,627.8501877934272,False,0.7020995253734995,flat_curve
+corners,bottom_right,forward,gray,LoG sigma 1.5,26,13,628.15,628.0896464215608,True,0.05773502691897571,
+corners,bottom_right,forward,gray,LoG sigma 3,26,13,629.95,629.8513151843708,True,0.05773502691897571,
+corners,bottom_right,forward,R,LoG sigma 1,26,13,627.75,,False,,peak_at_stack_boundary
+corners,bottom_right,forward,R,LoG sigma 2,26,13,627.75,,False,,peak_at_stack_boundary
+corners,bottom_right,forward,R,Tenengrad,26,13,627.75,,False,,peak_at_stack_boundary
+corners,bottom_right,forward,R,Modified Laplacian,26,13,627.75,,False,,flat_curve;peak_at_stack_boundary
+corners,bottom_right,forward,R,LoG sigma 1.5,26,13,627.75,,False,,peak_at_stack_boundary
+corners,bottom_right,forward,R,LoG sigma 3,26,13,627.75,,False,,peak_at_stack_boundary
+corners,bottom_right,forward,G,LoG sigma 1,26,13,628.15,628.0760490469656,True,0.05773502691897571,
+corners,bottom_right,forward,G,LoG sigma 2,26,13,628.95,629.0749413900661,True,0.05773502691897571,
+corners,bottom_right,forward,G,Tenengrad,26,13,629.95,629.9021451370465,True,0.05773502691897571,
+corners,bottom_right,forward,G,Modified Laplacian,26,13,627.95,627.95,False,0.05773502691897571,flat_curve;unstable_peak_fit
+corners,bottom_right,forward,G,LoG sigma 1.5,26,13,628.35,628.2940436874067,True,0.05773502691897571,
+corners,bottom_right,forward,G,LoG sigma 3,26,13,629.95,629.8478243523598,True,0.05773502691897571,
+corners,bottom_right,forward,B,LoG sigma 1,26,13,627.75,,False,,peak_at_stack_boundary
+corners,bottom_right,forward,B,LoG sigma 2,26,13,628.35,628.3423510323408,True,0.05773502691897571,
+corners,bottom_right,forward,B,Tenengrad,26,13,627.75,,False,,peak_at_stack_boundary
+corners,bottom_right,forward,B,Modified Laplacian,26,13,630.15,,False,,flat_curve;peak_at_stack_boundary
+corners,bottom_right,forward,B,LoG sigma 1.5,26,13,628.15,628.047203329289,True,0.07018903457058358,
+corners,bottom_right,forward,B,LoG sigma 3,26,13,628.75,628.7360836158192,True,0.05773502691897571,
+corners,bottom_right,reverse,gray,LoG sigma 1,26,13,627.95,627.9278138603275,True,0.05773502691897571,
+corners,bottom_right,reverse,gray,LoG sigma 2,26,13,628.35,628.2631363674826,True,0.05773502691897571,
+corners,bottom_right,reverse,gray,Tenengrad,26,13,628.35,628.329276815896,False,0.05773502691897571,flat_curve
+corners,bottom_right,reverse,gray,Modified Laplacian,26,13,627.75,,False,,flat_curve;peak_at_stack_boundary
+corners,bottom_right,reverse,gray,LoG sigma 1.5,26,13,627.95,628.0374162673144,True,0.05773502691897571,
+corners,bottom_right,reverse,gray,LoG sigma 3,26,13,629.75,629.7771947541219,True,0.05773502691897571,
+corners,bottom_right,reverse,R,LoG sigma 1,26,13,627.75,,False,,peak_at_stack_boundary
+corners,bottom_right,reverse,R,LoG sigma 2,26,13,627.75,,False,,peak_at_stack_boundary
+corners,bottom_right,reverse,R,Tenengrad,26,13,627.75,,False,,peak_at_stack_boundary
+corners,bottom_right,reverse,R,Modified Laplacian,26,13,627.75,,False,,flat_curve;peak_at_stack_boundary
+corners,bottom_right,reverse,R,LoG sigma 1.5,26,13,627.75,,False,,peak_at_stack_boundary
+corners,bottom_right,reverse,R,LoG sigma 3,26,13,627.75,,False,,peak_at_stack_boundary
+corners,bottom_right,reverse,G,LoG sigma 1,26,13,627.95,628.0263165424931,True,0.05773502691897571,
+corners,bottom_right,reverse,G,LoG sigma 2,26,13,628.75,628.8918245868929,True,0.05773502691897571,
+corners,bottom_right,reverse,G,Tenengrad,26,13,629.95,629.8147140172969,True,0.05773502691897571,
+corners,bottom_right,reverse,G,Modified Laplacian,26,13,627.75,,False,,flat_curve;peak_at_stack_boundary
+corners,bottom_right,reverse,G,LoG sigma 1.5,26,13,628.15,628.2217325996313,True,0.05773502691897571,
+corners,bottom_right,reverse,G,LoG sigma 3,26,13,629.75,629.7565415452539,True,0.05773502691897571,
+corners,bottom_right,reverse,B,LoG sigma 1,26,13,627.75,,False,,peak_at_stack_boundary
+corners,bottom_right,reverse,B,LoG sigma 2,26,13,628.15,628.2080965373399,True,0.05773502691897571,
+corners,bottom_right,reverse,B,Tenengrad,26,13,627.75,,False,,peak_at_stack_boundary
+corners,bottom_right,reverse,B,Modified Laplacian,26,13,629.75,629.6306034337897,False,0.259806384652478,flat_curve
+corners,bottom_right,reverse,B,LoG sigma 1.5,26,13,627.95,628.0153583599308,True,0.05773502691897571,
+corners,bottom_right,reverse,B,LoG sigma 3,26,13,628.75,628.6523964979248,True,0.05773502691897571,
+corners,bottom_right,verification,gray,LoG sigma 1,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,gray,LoG sigma 2,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,gray,Tenengrad,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,gray,Modified Laplacian,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,gray,LoG sigma 1.5,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,gray,LoG sigma 3,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,R,LoG sigma 1,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,R,LoG sigma 2,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,R,Tenengrad,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,R,Modified Laplacian,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,R,LoG sigma 1.5,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,R,LoG sigma 3,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,G,LoG sigma 1,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,G,LoG sigma 2,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,G,Tenengrad,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,G,Modified Laplacian,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,G,LoG sigma 1.5,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,G,LoG sigma 3,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,B,LoG sigma 1,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,B,LoG sigma 2,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,B,Tenengrad,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,B,Modified Laplacian,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,B,LoG sigma 1.5,1,1,,,False,,insufficient_z_positions
+corners,bottom_right,verification,B,LoG sigma 3,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,coarse,gray,LoG sigma 1,34,17,619.0,618.868783966083,True,0.2886751345948129,
+corners,bottom_left,coarse,gray,LoG sigma 2,34,17,619.0,619.1457737401013,True,0.2886751345948129,
+corners,bottom_left,coarse,gray,Tenengrad,34,17,619.0,619.4840667639485,True,0.2886751345948129,
+corners,bottom_left,coarse,gray,Modified Laplacian,34,17,619.0,619.2774345108718,True,0.2886751345948129,
+corners,bottom_left,coarse,gray,LoG sigma 1.5,34,17,619.0,618.9524595250986,True,0.2886751345948129,
+corners,bottom_left,coarse,gray,LoG sigma 3,34,17,620.0,620.1102585917896,True,0.2886751345948129,
+corners,bottom_left,coarse,R,LoG sigma 1,34,17,618.0,618.1684017356944,True,0.2886751345948129,
+corners,bottom_left,coarse,R,LoG sigma 2,34,17,618.0,617.9507624681174,True,0.2886751345948129,
+corners,bottom_left,coarse,R,Tenengrad,34,17,618.0,617.5770781176774,True,0.2886751345948129,
+corners,bottom_left,coarse,R,Modified Laplacian,34,17,616.0,,False,,peak_at_stack_boundary
+corners,bottom_left,coarse,R,LoG sigma 1.5,34,17,618.0,618.1079046897074,True,0.2886751345948129,
+corners,bottom_left,coarse,R,LoG sigma 3,34,17,617.0,617.0186215774679,True,0.2886751345948129,
+corners,bottom_left,coarse,G,LoG sigma 1,34,17,619.0,618.7781094154318,True,0.2886751345948129,
+corners,bottom_left,coarse,G,LoG sigma 2,34,17,619.0,619.3052909514493,True,0.6302996131024565,
+corners,bottom_left,coarse,G,Tenengrad,34,17,620.0,619.979480427082,True,0.2886751345948129,
+corners,bottom_left,coarse,G,Modified Laplacian,34,17,616.0,,False,,peak_at_stack_boundary
+corners,bottom_left,coarse,G,LoG sigma 1.5,34,17,619.0,618.9082005653239,True,0.2886751345948129,
+corners,bottom_left,coarse,G,LoG sigma 3,34,17,620.0,620.2798383369477,True,0.2886751345948129,
+corners,bottom_left,coarse,B,LoG sigma 1,34,17,617.0,616.971163836914,True,0.2886751345948129,
+corners,bottom_left,coarse,B,LoG sigma 2,34,17,617.0,617.0,False,0.2886751345948129,unstable_peak_fit
+corners,bottom_left,coarse,B,Tenengrad,34,17,617.0,616.2507741475462,True,1.0574125855779304,
+corners,bottom_left,coarse,B,Modified Laplacian,34,17,616.0,,False,,peak_at_stack_boundary
+corners,bottom_left,coarse,B,LoG sigma 1.5,34,17,617.0,616.7751356112154,True,0.9106022810578609,
+corners,bottom_left,coarse,B,LoG sigma 3,34,17,616.0,,False,,peak_at_stack_boundary
+corners,bottom_left,forward,gray,LoG sigma 1,26,13,618.55,618.5136255091645,True,0.05773502691897571,
+corners,bottom_left,forward,gray,LoG sigma 2,26,13,618.75,618.7834275104075,True,0.05773502691897571,
+corners,bottom_left,forward,gray,Tenengrad,26,13,618.75,618.7864111649026,True,0.05773502691897571,
+corners,bottom_left,forward,gray,Modified Laplacian,26,13,618.35,618.5089386557703,False,0.05773502691897571,flat_curve
+corners,bottom_left,forward,gray,LoG sigma 1.5,26,13,618.55,618.6049763760019,True,0.05773502691897571,
+corners,bottom_left,forward,gray,LoG sigma 3,26,13,620.35,,False,,peak_at_stack_boundary
+corners,bottom_left,forward,R,LoG sigma 1,26,13,618.15,618.078215903362,True,0.05773502691897571,
+corners,bottom_left,forward,R,LoG sigma 2,26,13,617.95,,False,,peak_at_stack_boundary
+corners,bottom_left,forward,R,Tenengrad,26,13,617.95,,False,,peak_at_stack_boundary
+corners,bottom_left,forward,R,Modified Laplacian,26,13,617.95,,False,,flat_curve;peak_at_stack_boundary
+corners,bottom_left,forward,R,LoG sigma 1.5,26,13,617.95,,False,,peak_at_stack_boundary
+corners,bottom_left,forward,R,LoG sigma 3,26,13,617.95,,False,,peak_at_stack_boundary
+corners,bottom_left,forward,G,LoG sigma 1,26,13,618.55,618.5823150841593,True,0.05773502691897571,
+corners,bottom_left,forward,G,LoG sigma 2,26,13,619.15,619.2342562317118,True,0.05773502691897571,
+corners,bottom_left,forward,G,Tenengrad,26,13,620.35,,False,,peak_at_stack_boundary
+corners,bottom_left,forward,G,Modified Laplacian,26,13,618.35,618.2864452942696,False,0.09381869093056666,flat_curve
+corners,bottom_left,forward,G,LoG sigma 1.5,26,13,618.75,618.7840405966047,True,0.05773502691897571,
+corners,bottom_left,forward,G,LoG sigma 3,26,13,620.35,,False,,peak_at_stack_boundary
+corners,bottom_left,forward,B,LoG sigma 1,26,13,617.95,,False,,peak_at_stack_boundary
+corners,bottom_left,forward,B,LoG sigma 2,26,13,618.75,618.6716429818276,True,0.05773502691897571,
+corners,bottom_left,forward,B,Tenengrad,26,13,617.95,,False,,peak_at_stack_boundary
+corners,bottom_left,forward,B,Modified Laplacian,26,13,617.95,,False,,flat_curve;peak_at_stack_boundary
+corners,bottom_left,forward,B,LoG sigma 1.5,26,13,617.95,,False,,peak_at_stack_boundary
+corners,bottom_left,forward,B,LoG sigma 3,26,13,619.15,619.2369583275146,False,0.10937263042961519,flat_curve
+corners,bottom_left,reverse,gray,LoG sigma 1,26,13,618.35,618.3778384057936,True,0.05773502691897571,
+corners,bottom_left,reverse,gray,LoG sigma 2,26,13,618.55,618.6221526597894,True,0.05773502691897571,
+corners,bottom_left,reverse,gray,Tenengrad,26,13,618.55,618.6264397086495,True,0.05773502691897571,
+corners,bottom_left,reverse,gray,Modified Laplacian,26,13,618.55,618.4445608077217,False,0.07980300213384137,flat_curve
+corners,bottom_left,reverse,gray,LoG sigma 1.5,26,13,618.55,618.4686845220284,True,0.05773502691897571,
+corners,bottom_left,reverse,gray,LoG sigma 3,26,13,620.35,,False,,peak_at_stack_boundary
+corners,bottom_left,reverse,R,LoG sigma 1,26,13,617.95,,False,,peak_at_stack_boundary
+corners,bottom_left,reverse,R,LoG sigma 2,26,13,617.95,,False,,peak_at_stack_boundary
+corners,bottom_left,reverse,R,Tenengrad,26,13,617.95,,False,,peak_at_stack_boundary
+corners,bottom_left,reverse,R,Modified Laplacian,26,13,617.95,,False,,flat_curve;peak_at_stack_boundary
+corners,bottom_left,reverse,R,LoG sigma 1.5,26,13,617.95,,False,,peak_at_stack_boundary
+corners,bottom_left,reverse,R,LoG sigma 3,26,13,617.95,,False,,peak_at_stack_boundary
+corners,bottom_left,reverse,G,LoG sigma 1,26,13,618.35,618.4352199275285,True,0.05773502691897571,
+corners,bottom_left,reverse,G,LoG sigma 2,26,13,618.95,619.0395547270201,True,0.05773502691897571,
+corners,bottom_left,reverse,G,Tenengrad,26,13,620.35,,False,,peak_at_stack_boundary
+corners,bottom_left,reverse,G,Modified Laplacian,26,13,618.55,618.55,False,0.05773502691897571,flat_curve;unstable_peak_fit
+corners,bottom_left,reverse,G,LoG sigma 1.5,26,13,618.55,618.6285253844545,True,0.05773502691897571,
+corners,bottom_left,reverse,G,LoG sigma 3,26,13,620.35,,False,,peak_at_stack_boundary
+corners,bottom_left,reverse,B,LoG sigma 1,26,13,617.95,,False,,peak_at_stack_boundary
+corners,bottom_left,reverse,B,LoG sigma 2,26,13,618.55,618.5203493408044,True,0.05773502691897571,
+corners,bottom_left,reverse,B,Tenengrad,26,13,617.95,,False,,peak_at_stack_boundary
+corners,bottom_left,reverse,B,Modified Laplacian,26,13,617.95,,False,,flat_curve;peak_at_stack_boundary
+corners,bottom_left,reverse,B,LoG sigma 1.5,26,13,618.35,618.2024359100014,True,0.14163612556996333,
+corners,bottom_left,reverse,B,LoG sigma 3,26,13,618.95,619.0158843990499,True,0.06321576534716349,
+corners,bottom_left,verification,gray,LoG sigma 1,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,gray,LoG sigma 2,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,gray,Tenengrad,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,gray,Modified Laplacian,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,gray,LoG sigma 1.5,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,gray,LoG sigma 3,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,R,LoG sigma 1,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,R,LoG sigma 2,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,R,Tenengrad,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,R,Modified Laplacian,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,R,LoG sigma 1.5,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,R,LoG sigma 3,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,G,LoG sigma 1,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,G,LoG sigma 2,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,G,Tenengrad,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,G,Modified Laplacian,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,G,LoG sigma 1.5,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,G,LoG sigma 3,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,B,LoG sigma 1,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,B,LoG sigma 2,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,B,Tenengrad,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,B,Modified Laplacian,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,B,LoG sigma 1.5,1,1,,,False,,insufficient_z_positions
+corners,bottom_left,verification,B,LoG sigma 3,1,1,,,False,,insufficient_z_positions
+corners,top_left,coarse,gray,LoG sigma 1,34,17,620.0,620.0237314884332,True,0.2886751345948129,
+corners,top_left,coarse,gray,LoG sigma 2,34,17,620.0,620.311749169388,True,0.3310577542337391,
+corners,top_left,coarse,gray,Tenengrad,34,17,620.0,620.6549212875054,True,0.6069573733138517,
+corners,top_left,coarse,gray,Modified Laplacian,34,17,620.0,620.474509247737,True,0.5232155642896479,
+corners,top_left,coarse,gray,LoG sigma 1.5,34,17,620.0,620.096253762556,True,0.2886751345948129,
+corners,top_left,coarse,gray,LoG sigma 3,34,17,622.0,621.5502969402542,True,0.2886751345948129,
+corners,top_left,coarse,R,LoG sigma 1,34,17,620.0,619.7393202103767,True,0.2886751345948129,
+corners,top_left,coarse,R,LoG sigma 2,34,17,619.0,619.1170765647513,True,0.2886751345948129,
+corners,top_left,coarse,R,Tenengrad,34,17,619.0,618.7637888687585,True,0.2886751345948129,
+corners,top_left,coarse,R,Modified Laplacian,34,17,618.0,617.5349743348513,True,0.2886751345948129,
+corners,top_left,coarse,R,LoG sigma 1.5,34,17,620.0,619.6267440722415,True,0.3214788435871493,
+corners,top_left,coarse,R,LoG sigma 3,34,17,618.0,618.2325805200556,True,0.2886751345948129,
+corners,top_left,coarse,G,LoG sigma 1,34,17,620.0,619.9465118857255,True,0.3106089274192858,
+corners,top_left,coarse,G,LoG sigma 2,34,17,620.0,620.0,False,0.2886751345948129,unstable_peak_fit
+corners,top_left,coarse,G,Tenengrad,34,17,622.0,621.0819240400348,True,0.3219543833095987,
+corners,top_left,coarse,G,Modified Laplacian,34,17,618.0,618.1381789077155,True,0.5265041472703458,
+corners,top_left,coarse,G,LoG sigma 1.5,34,17,620.0,620.0698806433597,True,0.35518827727741453,
+corners,top_left,coarse,G,LoG sigma 3,34,17,622.0,621.806427198527,True,0.2886751345948129,
+corners,top_left,coarse,B,LoG sigma 1,34,17,619.0,618.46515198406,True,0.2886751345948129,
+corners,top_left,coarse,B,LoG sigma 2,34,17,618.0,617.5013494072265,True,0.3599406236196155,
+corners,top_left,coarse,B,Tenengrad,34,17,618.0,617.7872105094677,True,0.2886751345948129,
+corners,top_left,coarse,B,Modified Laplacian,34,17,618.0,617.9877028867348,True,0.2886751345948129,
+corners,top_left,coarse,B,LoG sigma 1.5,34,17,619.0,618.4713193232686,True,0.2886751345948129,
+corners,top_left,coarse,B,LoG sigma 3,34,17,618.0,617.0470674313294,True,0.32489661504463796,
+corners,top_left,forward,gray,LoG sigma 1,26,13,619.7,619.7241777243437,True,0.05773502691897571,
+corners,top_left,forward,gray,LoG sigma 2,26,13,619.9,619.9273178676149,True,0.05773502691897571,
+corners,top_left,forward,gray,Tenengrad,26,13,619.9,619.909211766907,True,0.05773502691897571,
+corners,top_left,forward,gray,Modified Laplacian,26,13,619.9,619.7785356648905,False,0.05773502691897571,flat_curve
+corners,top_left,forward,gray,LoG sigma 1.5,26,13,619.9,619.7980905362275,True,0.05773502691897571,
+corners,top_left,forward,gray,LoG sigma 3,26,13,621.5,,False,,peak_at_stack_boundary
+corners,top_left,forward,R,LoG sigma 1,26,13,619.3,619.3678805228435,True,0.05773502691897571,
+corners,top_left,forward,R,LoG sigma 2,26,13,619.1,,False,,peak_at_stack_boundary
+corners,top_left,forward,R,Tenengrad,26,13,619.1,,False,,peak_at_stack_boundary
+corners,top_left,forward,R,Modified Laplacian,26,13,619.1,,False,,flat_curve;peak_at_stack_boundary
+corners,top_left,forward,R,LoG sigma 1.5,26,13,619.1,,False,,peak_at_stack_boundary
+corners,top_left,forward,R,LoG sigma 3,26,13,619.1,,False,,peak_at_stack_boundary
+corners,top_left,forward,G,LoG sigma 1,26,13,619.9,619.7842421421852,True,0.05773502691897571,
+corners,top_left,forward,G,LoG sigma 2,26,13,620.3,620.3116337215567,True,0.05773502691897571,
+corners,top_left,forward,G,Tenengrad,26,13,621.5,,False,,peak_at_stack_boundary
+corners,top_left,forward,G,Modified Laplacian,26,13,619.3,619.4070149546551,False,0.06329375439689304,flat_curve
+corners,top_left,forward,G,LoG sigma 1.5,26,13,619.9,619.937102861734,True,0.05773502691897571,
+corners,top_left,forward,G,LoG sigma 3,26,13,621.5,,False,,peak_at_stack_boundary
+corners,top_left,forward,B,LoG sigma 1,26,13,619.1,,False,,peak_at_stack_boundary
+corners,top_left,forward,B,LoG sigma 2,26,13,619.5,619.5234727939059,True,0.07463637535436016,
+corners,top_left,forward,B,Tenengrad,26,13,619.1,,False,,peak_at_stack_boundary
+corners,top_left,forward,B,Modified Laplacian,26,13,619.1,,False,,flat_curve;peak_at_stack_boundary
+corners,top_left,forward,B,LoG sigma 1.5,26,13,619.1,,False,,peak_at_stack_boundary
+corners,top_left,forward,B,LoG sigma 3,26,13,619.1,,False,,peak_at_stack_boundary
+corners,top_left,reverse,gray,LoG sigma 1,26,13,619.5,619.5748686736066,True,0.05773502691897571,
+corners,top_left,reverse,gray,LoG sigma 2,26,13,619.7,619.7837739720231,True,0.05773502691897571,
+corners,top_left,reverse,gray,Tenengrad,26,13,619.7,619.7626931295064,True,0.05773502691897571,
+corners,top_left,reverse,gray,Modified Laplacian,26,13,619.5,619.6243597574089,False,0.05773502691897571,flat_curve
+corners,top_left,reverse,gray,LoG sigma 1.5,26,13,619.5,619.6296890136159,True,0.05773502691897571,
+corners,top_left,reverse,gray,LoG sigma 3,26,13,621.5,,False,,peak_at_stack_boundary
+corners,top_left,reverse,R,LoG sigma 1,26,13,619.3,619.3287004132628,True,0.05773502691897571,
+corners,top_left,reverse,R,LoG sigma 2,26,13,619.1,,False,,peak_at_stack_boundary
+corners,top_left,reverse,R,Tenengrad,26,13,619.1,,False,,peak_at_stack_boundary
+corners,top_left,reverse,R,Modified Laplacian,26,13,619.1,,False,,flat_curve;peak_at_stack_boundary
+corners,top_left,reverse,R,LoG sigma 1.5,26,13,619.3,619.2479946419702,True,0.05773502691897571,
+corners,top_left,reverse,R,LoG sigma 3,26,13,619.1,,False,,peak_at_stack_boundary
+corners,top_left,reverse,G,LoG sigma 1,26,13,619.5,619.61226269653,True,0.05773502691897571,
+corners,top_left,reverse,G,LoG sigma 2,26,13,620.1,620.2033274218048,True,0.05773502691897571,
+corners,top_left,reverse,G,Tenengrad,26,13,621.5,,False,,peak_at_stack_boundary
+corners,top_left,reverse,G,Modified Laplacian,26,13,619.5,619.3914740816555,False,0.10772489965166922,flat_curve
+corners,top_left,reverse,G,LoG sigma 1.5,26,13,619.7,619.8023573931928,True,0.05773502691897571,
+corners,top_left,reverse,G,LoG sigma 3,26,13,621.5,,False,,peak_at_stack_boundary
+corners,top_left,reverse,B,LoG sigma 1,26,13,619.1,,False,,peak_at_stack_boundary
+corners,top_left,reverse,B,LoG sigma 2,26,13,619.5,619.4140212471624,True,0.05773502691897571,
+corners,top_left,reverse,B,Tenengrad,26,13,619.1,,False,,peak_at_stack_boundary
+corners,top_left,reverse,B,Modified Laplacian,26,13,619.1,,False,,flat_curve;peak_at_stack_boundary
+corners,top_left,reverse,B,LoG sigma 1.5,26,13,619.3,619.2828338186208,True,0.05773502691897571,
+corners,top_left,reverse,B,LoG sigma 3,26,13,619.1,,False,,peak_at_stack_boundary
+corners,top_left,verification,gray,LoG sigma 1,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,gray,LoG sigma 2,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,gray,Tenengrad,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,gray,Modified Laplacian,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,gray,LoG sigma 1.5,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,gray,LoG sigma 3,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,R,LoG sigma 1,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,R,LoG sigma 2,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,R,Tenengrad,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,R,Modified Laplacian,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,R,LoG sigma 1.5,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,R,LoG sigma 3,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,G,LoG sigma 1,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,G,LoG sigma 2,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,G,Tenengrad,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,G,Modified Laplacian,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,G,LoG sigma 1.5,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,G,LoG sigma 3,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,B,LoG sigma 1,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,B,LoG sigma 2,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,B,Tenengrad,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,B,Modified Laplacian,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,B,LoG sigma 1.5,1,1,,,False,,insufficient_z_positions
+corners,top_left,verification,B,LoG sigma 3,1,1,,,False,,insufficient_z_positions
+corners,top_right,coarse,gray,LoG sigma 1,34,17,630.0,629.7638816871844,True,0.2886751345948129,
+corners,top_right,coarse,gray,LoG sigma 2,34,17,630.0,629.9804731345218,True,0.2886751345948129,
+corners,top_right,coarse,gray,Tenengrad,34,17,630.0,630.2788992705889,True,0.2886751345948129,
+corners,top_right,coarse,gray,Modified Laplacian,34,17,630.0,630.0103566340383,True,0.2886751345948129,
+corners,top_right,coarse,gray,LoG sigma 1.5,34,17,630.0,629.8285803776557,True,0.2886751345948129,
+corners,top_right,coarse,gray,LoG sigma 3,34,17,631.0,631.1926490976306,True,0.2886751345948129,
+corners,top_right,coarse,R,LoG sigma 1,34,17,629.0,629.1374189561551,True,0.2886751345948129,
+corners,top_right,coarse,R,LoG sigma 2,34,17,629.0,628.969533895565,True,0.2886751345948129,
+corners,top_right,coarse,R,Tenengrad,34,17,629.0,628.5546164848298,True,0.2886751345948129,
+corners,top_right,coarse,R,Modified Laplacian,34,17,627.0,627.3215561556904,True,0.2886751345948129,
+corners,top_right,coarse,R,LoG sigma 1.5,34,17,629.0,629.0986928138452,True,0.2886751345948129,
+corners,top_right,coarse,R,LoG sigma 3,34,17,628.0,628.0127955430623,True,0.2886751345948129,
+corners,top_right,coarse,G,LoG sigma 1,34,17,630.0,629.6242039495597,True,0.2886751345948129,
+corners,top_right,coarse,G,LoG sigma 2,34,17,630.0,629.941366561317,True,0.43505083286164015,
+corners,top_right,coarse,G,Tenengrad,34,17,631.0,630.7451397730628,True,0.2886751345948129,
+corners,top_right,coarse,G,Modified Laplacian,34,17,627.0,627.0,False,0.2886751345948129,unstable_peak_fit
+corners,top_right,coarse,G,LoG sigma 1.5,34,17,630.0,629.7105242111302,True,0.2886751345948129,
+corners,top_right,coarse,G,LoG sigma 3,34,17,631.0,631.2516680337673,True,0.3797642225349673,
+corners,top_right,coarse,B,LoG sigma 1,34,17,628.0,628.0079343219297,True,0.2886751345948129,
+corners,top_right,coarse,B,LoG sigma 2,34,17,628.0,627.154706998326,True,1.4791926266416453,
+corners,top_right,coarse,B,Tenengrad,34,17,628.0,627.5710354993367,True,0.2886751345948129,
+corners,top_right,coarse,B,Modified Laplacian,34,17,628.0,628.1405004074875,True,0.2886751345948129,
+corners,top_right,coarse,B,LoG sigma 1.5,34,17,628.0,627.9833474537689,True,0.29918716792139466,
+corners,top_right,coarse,B,LoG sigma 3,34,17,627.0,626.517662374286,True,0.2886751345948129,
+corners,top_right,forward,gray,LoG sigma 1,26,13,629.6,629.6,False,0.05773502691897571,unstable_peak_fit
+corners,top_right,forward,gray,LoG sigma 2,26,13,629.6,629.6986595381511,True,0.11304239308353303,
+corners,top_right,forward,gray,Tenengrad,26,13,629.6,629.6848509176326,True,0.11427447056455375,
+corners,top_right,forward,gray,Modified Laplacian,26,13,629.6,629.5715266484901,False,0.10153545086091255,flat_curve
+corners,top_right,forward,gray,LoG sigma 1.5,26,13,629.6,629.5071603457601,True,0.11682200552909842,
+corners,top_right,forward,gray,LoG sigma 3,26,13,631.2,,False,,peak_at_stack_boundary
+corners,top_right,forward,R,LoG sigma 1,26,13,628.8,,False,,peak_at_stack_boundary
+corners,top_right,forward,R,LoG sigma 2,26,13,628.8,,False,,peak_at_stack_boundary
+corners,top_right,forward,R,Tenengrad,26,13,628.8,,False,,peak_at_stack_boundary
+corners,top_right,forward,R,Modified Laplacian,26,13,628.8,,False,,flat_curve;peak_at_stack_boundary
+corners,top_right,forward,R,LoG sigma 1.5,26,13,628.8,,False,,peak_at_stack_boundary
+corners,top_right,forward,R,LoG sigma 3,26,13,628.8,,False,,peak_at_stack_boundary
+corners,top_right,forward,G,LoG sigma 1,26,13,629.6,629.4930574022434,True,0.12630860374410222,
+corners,top_right,forward,G,LoG sigma 2,26,13,630.2,630.1476423652127,True,0.18085182849475684,
+corners,top_right,forward,G,Tenengrad,26,13,631.2,,False,,peak_at_stack_boundary
+corners,top_right,forward,G,Modified Laplacian,26,13,629.0,628.9922890580967,False,0.09427480329798707,flat_curve;multiple_focus_peaks
+corners,top_right,forward,G,LoG sigma 1.5,26,13,629.6,629.6995175532907,True,0.11533620572466471,
+corners,top_right,forward,G,LoG sigma 3,26,13,631.2,,False,,peak_at_stack_boundary
+corners,top_right,forward,B,LoG sigma 1,26,13,628.8,,False,,peak_at_stack_boundary
+corners,top_right,forward,B,LoG sigma 2,26,13,629.6,629.7101278233998,True,0.11354294637128848,
+corners,top_right,forward,B,Tenengrad,26,13,628.8,,False,,peak_at_stack_boundary
+corners,top_right,forward,B,Modified Laplacian,26,13,628.8,,False,,flat_curve;peak_at_stack_boundary
+corners,top_right,forward,B,LoG sigma 1.5,26,13,628.8,,False,,peak_at_stack_boundary
+corners,top_right,forward,B,LoG sigma 3,26,13,630.6,630.5074007598919,True,0.21270012361396548,
+corners,top_right,reverse,gray,LoG sigma 1,26,13,629.2,629.2197927298228,True,0.05773502691897571,
+corners,top_right,reverse,gray,LoG sigma 2,26,13,629.4,629.4868413825485,True,0.0876872644102441,
+corners,top_right,reverse,gray,Tenengrad,26,13,629.4,629.4692569760763,True,0.08706618458454586,
+corners,top_right,reverse,gray,Modified Laplacian,26,13,629.4,629.2734257945326,False,0.2652786258759799,flat_curve
+corners,top_right,reverse,gray,LoG sigma 1.5,26,13,629.4,629.2896393647903,True,0.08942829200993839,
+corners,top_right,reverse,gray,LoG sigma 3,26,13,631.2,,False,,peak_at_stack_boundary
+corners,top_right,reverse,R,LoG sigma 1,26,13,628.8,,False,,peak_at_stack_boundary
+corners,top_right,reverse,R,LoG sigma 2,26,13,628.8,,False,,peak_at_stack_boundary
+corners,top_right,reverse,R,Tenengrad,26,13,628.8,,False,,peak_at_stack_boundary
+corners,top_right,reverse,R,Modified Laplacian,26,13,628.8,,False,,flat_curve;peak_at_stack_boundary
+corners,top_right,reverse,R,LoG sigma 1.5,26,13,628.8,,False,,peak_at_stack_boundary
+corners,top_right,reverse,R,LoG sigma 3,26,13,628.8,,False,,peak_at_stack_boundary
+corners,top_right,reverse,G,LoG sigma 1,26,13,629.4,629.2579240440059,True,0.12235101609424569,
+corners,top_right,reverse,G,LoG sigma 2,26,13,629.8,629.8908874734418,True,0.08220220393864869,
+corners,top_right,reverse,G,Tenengrad,26,13,631.2,,False,,peak_at_stack_boundary
+corners,top_right,reverse,G,Modified Laplacian,26,13,629.0,628.9115493359991,False,5.600016781712378,flat_curve
+corners,top_right,reverse,G,LoG sigma 1.5,26,13,629.4,629.4963129124344,True,0.1045146465807151,
+corners,top_right,reverse,G,LoG sigma 3,26,13,631.2,,False,,peak_at_stack_boundary
+corners,top_right,reverse,B,LoG sigma 1,26,13,628.8,,False,,peak_at_stack_boundary
+corners,top_right,reverse,B,LoG sigma 2,26,13,629.4,629.5778731944954,True,0.15602993759412925,
+corners,top_right,reverse,B,Tenengrad,26,13,628.8,,False,,peak_at_stack_boundary
+corners,top_right,reverse,B,Modified Laplacian,26,13,628.8,,False,,flat_curve;peak_at_stack_boundary
+corners,top_right,reverse,B,LoG sigma 1.5,26,13,629.4,629.4,False,0.05773502691897571,unstable_peak_fit
+corners,top_right,reverse,B,LoG sigma 3,26,13,630.2,630.1450180761235,True,0.05773502691897571,
+corners,top_right,verification,gray,LoG sigma 1,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,gray,LoG sigma 2,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,gray,Tenengrad,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,gray,Modified Laplacian,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,gray,LoG sigma 1.5,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,gray,LoG sigma 3,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,R,LoG sigma 1,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,R,LoG sigma 2,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,R,Tenengrad,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,R,Modified Laplacian,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,R,LoG sigma 1.5,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,R,LoG sigma 3,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,G,LoG sigma 1,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,G,LoG sigma 2,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,G,Tenengrad,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,G,Modified Laplacian,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,G,LoG sigma 1.5,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,G,LoG sigma 3,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,B,LoG sigma 1,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,B,LoG sigma 2,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,B,Tenengrad,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,B,Modified Laplacian,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,B,LoG sigma 1.5,1,1,,,False,,insufficient_z_positions
+corners,top_right,verification,B,LoG sigma 3,1,1,,,False,,insufficient_z_positions

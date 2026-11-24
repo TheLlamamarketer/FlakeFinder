@@ -228,9 +228,8 @@ def lab_check(args):
         for p in Path(__file__).parent.glob("*.py"):
             archive.write(p,"calibration/"+p.name)
         archive.write(Path(__file__).parents[1]/"probing.py","probing.py")
-        archive.write(Path(__file__).parents[2]/"2d-finder/shared/hardware/NikonLV.py","NikonLV.py")
     results = {}
-    z_phases = [("z_"+backend,"z",backend,60) for backend in ("generated","dispatch","active")]
+    z_phases = [("z_direct", "z", "direct", 60)]
     phases = z_phases if args.only=="z" else [] if args.only in ("camera","xy") else z_phases
     if args.only in ("all","xy"):
         phases += [("xy_status","xy",None,20)]
@@ -282,7 +281,7 @@ def worker_parser():
     p = argparse.ArgumentParser()
     p.add_argument("--worker",choices=("z","xy","watch","camera","fresh","storage"),required=True)
     p.add_argument("--output",type=Path,required=True)
-    p.add_argument("--backend",default="generated")
+    p.add_argument("--backend",default="direct")
     p.add_argument("--connect",action="store_true")
     p.add_argument("--device-index",type=int)
     p.add_argument("--seconds",type=float,default=300)

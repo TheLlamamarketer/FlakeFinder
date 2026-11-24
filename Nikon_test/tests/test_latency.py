@@ -7,27 +7,24 @@ import numpy as np
 import pytest
 
 from Nikon_test.calibration.camera import Frame, NikonCamera
+from Nikon_test.calibration.focus_experiment import RelativeZ
 from Nikon_test.calibration.latency_trace import Trace
 from Nikon_test.performance import lab
 from Nikon_test.performance.statistics import trace_summary
 from Nikon_test.tests.fixtures import FakeSDK, grid_image, profile
 
 
-@pytest.mark.parametrize("sequence", ["commission", "motion", "frame-selection", "paired", "pipeline"])
-def test_motion_plan_is_bounded_and_bound_to_approval(tmp_path, monkeypatch, sequence):
+def test_motion_plan_is_bounded_and_bound_to_approval(tmp_path, monkeypatch):
     path = tmp_path / "recipe.json"
     recipe = dict(start_z_um=600., z_bounds_um=[599.35, 600.65],
-                  start_xy_mm=[15., 30.], xy_bounds_mm=[[14.99,15.01],[29.99,30.01]])
+                  start_xy_mm=[15., 30.], xy_bounds_mm=[[14.99,15.01],[29.99,30.01]], camera_settings=lab.MATCH_SETTINGS)
     path.write_text(json.dumps(recipe))
-    plan = lab.motion_plan(path, sequence)
-    route = [plan["start_z_um"]]
-    for block in plan["blocks"]:
-        route.extend(block["approach_um"] + block["measure_um"])
-    route.extend(plan["success_return_um"])
+    plan = lab.motion_plan(path)
+    route = [plan["start_z_um"], *plan["targets_um"]]
     assert all(599.35 <= value <= 600.65 for value in route)
     assert max(abs(a-b) for a,b in zip(route, route[1:])) < .30000001
     assert route[-1] == route[0]
-    args = SimpleNamespace(mode="motion", recipe=path, sequence=sequence,
+    args = SimpleNamespace(mode="motion", recipe=path,
                            confirm_exclusive_control=True, approve_motion=plan["approval_code"])
     monkeypatch.setattr(lab.socket, "gethostname", lambda: "HEMATITE")
     with pytest.raises(PermissionError, match="BOLOTIN18"):
@@ -94,16 +91,14 @@ def test_stationary_com_checks_drive_and_records_connected(monkeypatch, connecte
 
     com = SimpleNamespace(COINIT_APARTMENTTHREADED=2, CoInitializeEx=lambda _: None,
                           CoUninitialize=lambda: None, PumpWaitingMessages=lambda: False,
-                          com_error=RuntimeError)
-    dispatch = SimpleNamespace(DumbDispatch=lambda drive, _: drive)
+                          com_error=RuntimeError, DISPATCH_PROPERTYGET=2, DISPATCH_METHOD=1)
     monkeypatch.setitem(sys.modules, "pythoncom", com)
-    monkeypatch.setitem(sys.modules, "win32com.client", SimpleNamespace(dynamic=dispatch))
     device = SimpleNamespace(IsSimulation=0, IsAvailable=1, Connected=connected, Connect=unexpected_connect)
-    native = SimpleNamespace(InvokeTypes=lambda *_: position, GetIDsOfNames=lambda _: 202)
+    native = SimpleNamespace(Invoke=lambda *_: position, GetIDsOfNames=lambda name: {"Position":202, "MoveRelative":21, "AbortZ":3}[name])
     drive = SimpleNamespace(IsMounted=mounted, Position=position, Unit="um", _oleobj_=native)
     native.Position = position
     owner = SimpleNamespace(IsLocked=0, Device=device, ZDrive=drive)
-    monkeypatch.setattr(lab, "generated_module", lambda: SimpleNamespace(NikonLv=lambda: owner))
+    monkeypatch.setattr(lab, "open_owner", lambda _: owner)
 
     if error:
         with pytest.raises(RuntimeError, match=error):
@@ -128,7 +123,7 @@ def test_camera_trace_preserves_frame_identity_and_native_call():
 
 
 @pytest.mark.parametrize("fault", [False, True])
-def test_commission_evidence_and_no_retry_on_unexpected_z(tmp_path, monkeypatch, fault):
+def test_pair_evidence_and_no_retry_on_unexpected_z(tmp_path, monkeypatch, fault):
     class Nikon:
         Position = 600.
         calls = 0
@@ -161,12 +156,13 @@ def test_commission_evidence_and_no_retry_on_unexpected_z(tmp_path, monkeypatch,
     footprint = lab.example(50)
     monkeypatch.setattr(lab, "example", lambda _: dict(footprint, frame_wh=[64, 64]))
     monkeypatch.setattr(lab, "MATCH_SETTINGS", dict(lab.MATCH_SETTINGS, width=64, height=64))
+    monkeypatch.setattr(lab, "continuous_camera", lambda settings: settings == lab.MATCH_SETTINGS)
     monkeypatch.setattr(lab, "objective_for",
                         lambda *_: profile(magnification=50, match_threshold=.15, pixel_to_stage_um=[[1,0],[0,1]]))
 
     @contextmanager
     def fixtures(cfg, *_):
-        z = SimpleNamespace(drive=nikon, args=SimpleNamespace(z_min=599.35, z_max=600.65,
+        z = RelativeZ(nikon, SimpleNamespace(z_min=599.35, z_max=600.65,
                             tolerance=.02, command_units_per_um=20, timeout=1., settle=.01))
         xy = SimpleNamespace(position_native=lambda: [15.,30.])
         yield preview, xy, z, lambda: None, 4
@@ -174,9 +170,10 @@ def test_commission_evidence_and_no_retry_on_unexpected_z(tmp_path, monkeypatch,
     monkeypatch.setattr(lab, "devices", fixtures)
     recipe = tmp_path/"recipe.json"
     recipe.write_text(json.dumps(dict(start_z_um=600., z_bounds_um=[599.35,600.65],
-                                      start_xy_mm=[15.,30.], xy_bounds_mm=[[14.99,15.01],[29.99,30.01]])))
-    args = SimpleNamespace(recipe=recipe, sequence="commission",
-                           approve_motion=lab.motion_plan(recipe, "commission")["approval_code"])
+                                      start_xy_mm=[15.,30.], xy_bounds_mm=[[14.99,15.01],[29.99,30.01]],
+                                      camera_settings=lab.MATCH_SETTINGS)))
+    args = SimpleNamespace(recipe=recipe,
+                           approve_motion=lab.motion_plan(recipe)["approval_code"])
     with Trace().activate() as trace:
         if fault:
             with pytest.raises(RuntimeError, match="Unexpected Nikon readback"):
@@ -185,8 +182,8 @@ def test_commission_evidence_and_no_retry_on_unexpected_z(tmp_path, monkeypatch,
         else:
             result = lab.run_motion(args, tmp_path)
             assert result["image_quality_pass"]
-            assert result["final_z_um"] == 600. and nikon.calls == 6
-            assert len(trace_summary(trace.events)["cycles"]["conservative_1"]["rows"]) == 6
-            assert len(list(tmp_path.glob("*_late*.png"))) == 12
-            assert len(preview.focus_plot[2]) == len(preview.focus_plot[3]) == 12
-            assert (tmp_path/"focus_conservative_1.png").is_file()
+            assert result["final_z_um"] == 600. and nikon.calls == 12
+            cycles = trace_summary(trace.events)["cycles"]
+            assert len(cycles["timed_pair"]["rows"]) == len(cycles["stationary_reference"]["rows"]) == 6
+            assert len(result["pairs"]) == len(result["references"]) == 6
+            assert result["timed_block_ms"] > 0

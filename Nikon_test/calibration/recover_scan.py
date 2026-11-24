@@ -4,15 +4,16 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from time import perf_counter
 
+import cv2
 import numpy as np
 
 from .map_preview import OperatorStop
-from .camera import ConstantSettings
+from .camera import ConstantSettings, Frame
 from .crosses import CrossTracker, detect_crosses
 from .focus import estimate_focus
-from .focus_experiment import log_energy, save_png
+from .focus_experiment import Z_FEEDBACK_MAX_AGE_S, log_energy, save_png
 from .geometry import fit_plane
-from .images import write_json
+from .images import gray, write_json
 from .latency_trace import span
 from .map_recipe import XY_TOL_MM, Z_SCALE, Z_TOL, check_xy, snapped_z, window
 from .viewer_stage import jog_xy
@@ -20,8 +21,19 @@ from .viewer_stage import jog_xy
 
 SHORT_DWELL_MAX_UM = 0.3
 CONTINUOUS_BLOCK_SIZE = 6
-CONTINUOUS_CAMERA = dict(width=2880, height=2048, color=1, exposure_us=40000,
-                         exposure_mode=2, gain=100, trigger_mode=0, shutter_delay_us=22933)
+CONTINUOUS_CAMERA = dict(width=2880, height=2048, color=1, exposure_mode=2,
+                         trigger_mode=0, shutter_delay_us=22933)
+
+
+def continuous_camera(metadata):
+    return (all(metadata.get(key) == value for key, value in CONTINUOUS_CAMERA.items())
+            and (metadata.get("exposure_us"), metadata.get("gain")) in ((40000, 100), (60000, 200)))
+
+
+def check_order(metadata):
+    ids = [(m["frame_number"], m["sdk_end_time64"]) for m in metadata]
+    if any(not 0 < (b[0]-a[0]) % 65536 < 32768 or b[1] <= a[1] for a,b in zip(ids,ids[1:])):
+        raise RuntimeError("Repeated or reversed camera frames")
 
 
 class SiteRejected(Exception):
@@ -68,8 +80,6 @@ class Scan:
         self.site = {}
         self.motion_started = False
         self.preview = None
-        self.sweep_capture = "fresh"
-        self.short_dwell = False
         self.continuous_sweep = False
 
     def event(self, kind, **data):
@@ -102,8 +112,8 @@ class Scan:
 
     def move_xy(self, target):
         check_xy(target, self.cfg)
+        current, _ = self.position()
         for axis in (0, 1):
-            current, _ = self.position()
             delta = target[axis]-current[axis]
             if abs(delta) <= XY_TOL_MM:
                 continue
@@ -111,30 +121,22 @@ class Scan:
             self.motion_started = True
             start = perf_counter()
             _, requested, actual = jog_xy(self.xy, axis, delta, np.ravel(self.cfg["xy_bounds_mm"]),
-                                          self.cfg.get("xy_settle_s", .2))
+                                          self.cfg.get("xy_settle_s", .2), start=current)
             self.xy_mm = np.array(requested)
             self.event("xy_settled", actual_mm=actual, seconds=perf_counter()-start)
-            self.position()
+            current, _ = self.position()
 
-    def move_z(self, target, *, short_dwell=False):
-        # The existing Nikon move already reads Z before issuing a command.
+    def move_z(self, target):
         with span("cycle.pre_move_verification"):
-            if short_dwell:
-                self.checked_xy()
-            else:
-                self.position()
+            self.checked_xy()
         self.z.check(target)
         self.event("z_command", target_um=target)
         self.motion_started = True
         start = perf_counter()
-        with span("cycle.z_move", short_dwell=short_dwell, target_um=target):
-            if short_dwell:
-                actual = self.z.move(target, expected_z=self.z_um, dwell_s=0.)
-            else:
-                actual = self.z.move(target)
+        with span("cycle.z_move", target_um=target):
+            actual = self.z.move(target, expected_z=self.z_um)
         self.z_um = target
-        kind = "z_in_range" if short_dwell else "z_settled"
-        self.event(kind, actual_um=actual, seconds=perf_counter()-start)
+        self.event("z_settled", actual_um=actual, seconds=perf_counter()-start)
 
     def frames(self, captures, phase, *, verified_pose=None):
         if self.preview:
@@ -150,15 +152,21 @@ class Scan:
                 if list(frame.pixels.shape[1::-1]) != self.cfg["frame_wh"]:
                     raise RuntimeError("Frame dimensions differ from calibrated camera mode")
             observed.append((capture, frame, perf_counter()-start))
-        with span("cycle.post_frame_verification") as timing:
-            xy, z = self.position() if verified_pose is None else verified_pose
-            timing["z_um"] = z
+        if verified_pose is None:
+            with span("cycle.post_frame_verification") as timing:
+                xy, z = self.position()
+                timing["z_um"] = z
+        else:
+            xy, z = verified_pose
         batch_seconds = perf_counter()-batch_started
-        if len(observed) > 1:
+        if len(observed) > 1 and verified_pose is None:
             self.event("frame_pair_readback", phase=phase, seconds=batch_seconds, xy_mm=xy.tolist(), z_um=z)
         for capture, frame, frame_seconds in observed:
             self.event("frame", frame_number=frame.metadata["frame_number"], phase=phase,
                        fresh=capture != "repeat", capture=capture, shared_readback=len(observed)>1,
+                       pose_source="in_range_before_capture" if verified_pose is not None else "after_capture",
+                       sdk_end_time64=frame.metadata.get("sdk_end_time64"),
+                       received_monotonic_s=frame.metadata.get("received_monotonic_s"),
                        seconds=batch_seconds if len(observed)==1 else frame_seconds,
                        xy_mm=xy.tolist(), z_um=z)
         return [(frame, xy, z) for _, frame, _ in observed]
@@ -201,90 +209,118 @@ class Scan:
             self.move_xy(xy + delta/1000)
 
     def sample(self, tracker, phase, target, observation):
-        frame, xy, actual = observation
+        return self.sample_group(tracker, phase, target, (observation,))
+
+    def captures(self, phase, first):
+        single = phase.startswith("coarse") and self.cfg.get("rough_single_frame", False)
+        return (first,) if single else (first, "repeat")
+
+    def sample_group(self, tracker, phase, target, observations):
+        frame, xy, actual = observations[0]
+        metadata = [f.metadata for f, _, _ in observations]
+        if len(metadata) == 2:
+            check_order(metadata)
         start = perf_counter()
+        rois = []
         with span("analysis.roi_track"):
-            cross, roi, correlation, shift = next(tracker.extract(frame.pixels))
-        if roi is None:
-            raise SiteRejected(f"cross_tracking_lost_during_{phase}")
+            for item, _, _ in observations:
+                _, roi, correlation, shift = next(tracker.extract(item.pixels))
+                if roi is None:
+                    raise SiteRejected(f"cross_tracking_lost_during_{phase}")
+                rois.append((roi, correlation, shift))
+        roi, correlation, shift = rois[0]
         with span("analysis.log_energy"):
-            score = log_energy(roi, self.cfg.get("sigma_px", 1.))
+            sigma = self.cfg.get("sigma_px", 1.)
+            if len(rois) == 2:
+                averaged = cv2.addWeighted(gray(roi), .5, gray(rois[1][0]), .5, 0)
+                score = log_energy(averaged, sigma)
+                correlation = min(correlation, rois[1][1])
+            else:
+                score = log_energy(roi, sigma)
         self.event("score", phase=phase, target_um=target, z_um=actual, log_energy=score,
-                   frame_number=frame.metadata["frame_number"], track=correlation,
+                   frame_number=frame.metadata["frame_number"],
+                   frame_numbers=[m["frame_number"] for m in metadata], track=correlation,
                    shift_px=list(shift), seconds=perf_counter()-start)
+        if phase == "verification" and len(rois) == 2:
+            if max(abs(a-b) for a,b in zip(shift, rois[1][2])) > 1:
+                raise SiteRejected("image_pair_shift_on_verification")
+            pixels = cv2.addWeighted(frame.pixels, .5, observations[1][0].pixels, .5, 0)
+            frame = Frame(pixels, dict(frame.metadata, pixel_average_sources=metadata))
         return score, actual, xy, shift, frame
 
     def sample_height(self, tracker, phase, target):
-        """Measure one height using the same path as a mapping sweep."""
+        """Acquire a pair after a stationary move outside a continuous block."""
         with span("cycle.height", phase=phase, target_um=target):
-            distance = abs(target-self.z_um)
-            short_dwell = self.short_dwell and distance <= SHORT_DWELL_MAX_UM + 1e-9
-            self.move_z(target, short_dwell=short_dwell)
-            if short_dwell:
-                captures = ("first_after_in_range",) + ("repeat",) * (self.cfg["repeats"]-1)
-                observations = self.frames(captures, phase)
-            else:
-                # The early-frame comparison after full settling included moves up to 2 um.
-                first_capture = self.sweep_capture if distance <= 2.0 else "fresh"
-                captures = [first_capture] + ["repeat"] * (self.cfg["repeats"]-1)
-                observations = (self.frame(capture, phase) for capture in captures)
-            for item in observations:
-                yield self.sample(tracker, phase, target, item)
+            if target != self.z_um:
+                self.move_z(target)
+            return self.sample_group(tracker, phase, target, self.frames(self.captures(phase, "fresh"), phase))
 
     def continuous_height(self, tracker, phase, target, feedback, xy, previous):
         with span("cycle.height", phase=phase, target_um=target):
+            started = perf_counter()
             self.preview.checkpoint()
+            if perf_counter()-feedback[1] > Z_FEEDBACK_MAX_AGE_S:
+                # Camera scheduling can consume the validity window for a pair.
+                # Refresh the Z reference without repeating the motion command.
+                with span("motion.feedback_refresh"):
+                    feedback = (self.z.position(), perf_counter())
+                self.event("feedback_refresh", actual_um=feedback[0])
             self.event("z_command", target_um=target)
             self.motion_started = True
             actual = self.z.move_from_feedback(target, feedback=feedback, expected_z=self.z_um)
             feedback = (actual, perf_counter())
             self.z_um = target
             self.event("z_in_range", actual_um=actual)
-            observation, = self.frames(("continuous_first_in_range",), phase, verified_pose=(xy, actual))
-            metadata = observation[0].metadata
-            identity = (metadata["frame_number"], metadata["sdk_end_time64"])
-            if previous is not None and (not 0 < (identity[0]-previous[0]) % 65536 < 32768
-                                         or identity[1] <= previous[1]):
-                raise RuntimeError("Repeated or reversed camera frame in continuous sweep")
-            return self.sample(tracker, phase, target, observation), feedback, identity
+            captures = self.captures(phase, "continuous_first_in_range")
+            observations = self.frames(captures, phase, verified_pose=(xy, actual))
+            metadata = [f.metadata for f, _, _ in observations]
+            if previous is not None:
+                check_order([previous, metadata[0]])
+            sample = self.sample_group(tracker, phase, target, observations)
+            self.event("continuous_height", phase=phase, frames=len(observations),
+                       seconds=perf_counter()-started)
+            return sample, feedback, metadata[-1]
 
-    def sweep(self, tracker, phase, positions):
-        targets, measured, scores = [], [], []
+    def sweep_samples(self, tracker, phase, positions):
         feedback = previous = xy = None
         steps = 0
         for target in positions:
             distance = abs(target-self.z_um)
             if self.continuous_sweep and 0 < distance <= SHORT_DWELL_MAX_UM + 1e-9:
-                if feedback is None:
-                    xy, z = self.position()
-                    feedback = (z, perf_counter())
-                    steps = 0
+                if steps == 0:
+                    if feedback is None or perf_counter()-feedback[1] > Z_FEEDBACK_MAX_AGE_S:
+                        xy, z = self.position()
+                        feedback = (z, perf_counter())
                     self.event("continuous_block_start", phase=phase)
                 try:
                     sample, feedback, previous = self.continuous_height(tracker, phase, target, feedback, xy, previous)
                 except SiteRejected:
                     self.position()
                     raise
-                observations = (sample,)
                 steps += 1
                 if steps == CONTINUOUS_BLOCK_SIZE:
-                    self.position()
+                    xy, z = self.position()
+                    feedback = (z, perf_counter())
                     self.event("continuous_block_end", phase=phase, moves=steps)
-                    feedback = None
+                    steps = 0
             else:
-                if feedback is not None:
+                if steps:
                     self.position()
                     self.event("continuous_block_end", phase=phase, moves=steps)
-                    feedback = None
-                previous = None
-                observations = self.sample_height(tracker, phase, target)
-            for score, actual, *_ in observations:
-                targets.append(target)
-                measured.append(actual)
-                scores.append(score)
-        if feedback is not None:
+                    steps = 0
+                feedback = previous = None
+                sample = self.sample_height(tracker, phase, target)
+            yield target, sample
+        if steps:
             self.position()
             self.event("continuous_block_end", phase=phase, moves=steps)
+
+    def sweep(self, tracker, phase, positions):
+        targets, measured, scores = [], [], []
+        for target, (score, actual, *_) in self.sweep_samples(tracker, phase, positions):
+            targets.append(target)
+            measured.append(actual)
+            scores.append(score)
         fit = estimate_focus(measured, scores, sample_groups=targets)
         self.site[phase] = fit
         if not fit["accepted"]:
@@ -322,9 +358,7 @@ class Scan:
         site["direction_gap_um"] = gap
         # The reverse sweep ended at fine[0]. Revisit the forward peak from below.
         target = snapped_z(forward["z_um"],cfg["z_bounds_um"])
-        self.move_z(target)
-        observation = self.frame(phase="verification")
-        score, actual, xy, shift, frame = self.sample(tracker, "verification", target, observation)
+        score, actual, xy, shift, frame = self.sample_height(tracker, "verification", target)
         ratio = score/max(forward["scores"])
         site["verification_ratio"] = ratio
         if ratio < .8:
@@ -343,12 +377,12 @@ class Scan:
                     image_metadata=frame.metadata)
 
 
-def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=False, preview=None,
-            *, conservative_frames=False, explicit_z_settle=False):
+def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=False, preview=None):
     from .images import read_image
     template = out/"template.png"
     save_png(template, read_image(obj.template))
     obj = replace(obj, template=str(template))
+    cfg = dict(cfg, repeats=2)
     run = dict(status="incomplete", started_utc=datetime.now(timezone.utc).isoformat(),
                recipe=cfg, objective_slot=slot, pilot=pilot, capture_radius_um=radius,
                metric="LoG energy", sigma_px=cfg.get("sigma_px", 1.), height_approach="increasing Z",
@@ -362,22 +396,12 @@ def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=Fal
         try:
             initial_xy, initial_z = scan.position()
             initial, _, _ = scan.frame()
-            # Early delivery was checked with the continuous 50x, 60 ms DS-Fi3 stream.
-            if (preview is camera and not conservative_frames and cfg["objective"] == 50
-                    and cfg["frame_wh"] == [2880, 2048] and cfg["settle_s"] >= .1
-                    and initial.metadata.get("exposure_us") == 60000
-                    and initial.metadata.get("shutter_delay_us") == 22933):
-                scan.sweep_capture = "first_after_settle"
-                scan.short_dwell = (not explicit_z_settle and cfg["settle_s"] == .1 and cfg["repeats"] in (1, 2))
-            if (preview is camera and not conservative_frames and not explicit_z_settle
-                    and cfg["objective"] == 50 and cfg["settle_s"] == .1
-                    and all(initial.metadata.get(key) == value for key, value in CONTINUOUS_CAMERA.items())):
-                scan.continuous_sweep = cfg["repeats"] == 1
-                scan.short_dwell = cfg["repeats"] in (1, 2)
+            scan.continuous_sweep = (preview is camera and cfg["objective"] == 50
+                                     and cfg["settle_s"] == .1 and continuous_camera(initial.metadata))
             run.update(initial_xy_mm=initial_xy.tolist(), initial_z_um=initial_z,
                        continuous_sweep_block_size=CONTINUOUS_BLOCK_SIZE if scan.continuous_sweep else None,
-                       initial_camera=initial.metadata, sweep_frame_selection=scan.sweep_capture,
-                       first_in_range_max_move_um=SHORT_DWELL_MAX_UM if scan.short_dwell else None)
+                       initial_camera=initial.metadata, sweep_frame_selection="continuous_pair" if scan.continuous_sweep else "stationary_pair",
+                       first_in_range_max_move_um=SHORT_DWELL_MAX_UM if scan.continuous_sweep else None)
             for planned in sites:
                 started = perf_counter()
                 site = {**planned, "status":"incomplete"}

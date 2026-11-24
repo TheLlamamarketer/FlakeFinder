@@ -225,6 +225,34 @@ class LiveViewTests(unittest.TestCase):
             viewer.close()
             app.processEvents()
 
+    def test_rotation_reports_native_units_or_confirms_a_single_degree_target(self):
+        from Nikon_test.calibration.cli import parser
+        from Nikon_test.calibration import live_qt_view as qt
+
+        app = qt_app()
+        with tempfile.TemporaryDirectory() as folder:
+            viewer = qt.Viewer(parser().parse_args(["view"]), Path(folder))
+            stage = Mock(queued_jog=None, pending=None,
+                         latest={"rotation_deg": 71.5979, "xy": [42., 28.], "z": 624.})
+            viewer.stage = stage
+            with patch.object(viewer, "camera_live", return_value=True), patch.object(
+                qt.QInputDialog, "getText", return_value=("72", True)
+            ) as target, patch.object(qt.QMessageBox, "information") as info, patch.object(
+                qt.QMessageBox, "question", return_value=qt.QMessageBox.StandardButton.Yes
+            ):
+                stage.rotation_notice.return_value = "Tango R 71.5979 native (dim 2)"
+                viewer.confirm_rotation()
+                target.assert_not_called()
+                stage.queue_move.assert_not_called()
+                self.assertIn("dim 2", info.call_args.args[-1])
+
+                stage.rotation_notice.return_value = None
+                viewer.confirm_rotation()
+                self.assertEqual(target.call_args.kwargs["text"], "71.5979")
+                stage.queue_move.assert_called_once_with("rotation", (72., [42., 28., 71.5979], 624.), True)
+            viewer.close()
+            app.processEvents()
+
     def test_qt_viewer_pause_roi_and_snapshot(self):
         from PyQt6.QtCore import QPoint, Qt
         from PyQt6.QtTest import QTest

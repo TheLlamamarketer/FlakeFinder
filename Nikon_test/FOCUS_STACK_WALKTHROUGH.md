@@ -2,7 +2,7 @@
 
 For a grid of crosses, use the [3D focus mapping walkthrough](RECOVER_MAP.md). It covers teaching the grid, the A–B–A timing and repeatability pilot, the serpentine scan, and the stitched images for each objective.
 
-This is the next lab workflow. You do **not** need to rerun `lab-check`, three COM routes, storage benchmarks or Z-watch first. The experiment uses the existing camera acquisition code and generated NikonLV interface, reads Z in micrometres, and sends bounded relative moves. It does not use the older automated stack/grid wrapper with its unresolved shared command/readback conversion.
+This is the next lab workflow. You do **not** need to rerun `lab-check`, three COM routes, storage benchmarks or Z-watch first. The experiment uses the existing camera acquisition code and installed Nikon IDispatch interface, reads Z in micrometres, and sends bounded relative moves. It does not use the older automated stack/grid wrapper with its unresolved shared command/readback conversion.
 
 Bounded 50x stacks completed on the microscope, including acquisition at each
 height and return to the starting Z. The explicit-endpoint interface passed
@@ -15,7 +15,7 @@ Use your working Python environment at the microscope. Use the Nikon software st
 
 Close the live viewer and NIS camera acquisition before the direct-camera experiment. Do not assume Nikon's camera and DSCam can share the camera. If closing NIS makes Z unavailable, preserve that concise prerequisite result; do not run all the old diagnostics or force camera sharing. We then need the exact working controller-only startup sequence.
 
-The default crop is the central **512×512 original pixels**. It must contain useful cross edges, not just the uniform middle of a large arm. You can inspect the field with the existing viewer (`python -m Nikon_test.calibration view --roi-size 512 --output-root 'C:\src\flakefinder'`), then close it. For an off-center cross or a different crop, supply `--roi X Y WIDTH HEIGHT`; these are full-image pixel coordinates, not resized preview coordinates. No cross template or measured µm/pixel is required for this fixed-site experiment.
+The default crop is the central **512×512 original pixels**. It must contain useful cross edges, not just the uniform middle of a large arm. You can inspect the field with the existing viewer (`python -m Nikon_test.calibration view --backend qt --roi-size 512 --output-root $out`), then close it. For an off-center cross or a different crop, supply `--roi X Y WIDTH HEIGHT`; these are full-image pixel coordinates, not resized preview coordinates. No cross template or measured µm/pixel is required for this fixed-site experiment.
 
 ## 2. Choose the sweep and safe travel interval
 
@@ -23,22 +23,19 @@ Use the known working Z readout. Choose limits with actual clearance for the pre
 
 The existing NikonFocus.MoveZRelative function multiplies its argument by 20 and reads Position unchanged. The command below explicitly uses that convention. A live test on BOLOTIN18 moved the readback from 78.15 to 78.20 um with one raw unit and back with minus one, verifying scale 20 for this controller. The experiment checks readback after each movement and stops on mismatch, but that check is not a substitute for establishing the command scale before moving.
 
-Example only: if your actual starting height is **78.15 µm** and you approve **77.5–78.8 µm** as clear, this samples **77.65–78.65 µm** in 0.1 µm steps, forward and reverse:
+Use the [copyable fixed-site command](LAB_WALKTHROUGH.md#capture-a-fixed-site-focus-stack) with the actual approved Z interval. It checks the 50× objective and samples ±0.50 µm in 0.10 µm steps around the live starting height. Choose a larger bracket only when the peak data and physical clearance support it.
+
+For a sweep defined by two measured endpoints, run the following after the [terminal setup](LAB_WALKTHROUGH.md#set-up-the-terminal-once). The starting readback, both endpoints and the return must fit inside the approved bounds.
 
 ```powershell
-python Nikon_test/run_focus_stack.py --half-range 0.5 --step 0.1 --z-min 77.5 --z-max 78.8 --command-units-per-um 20 --allow-motion --output-root 'C:\src\flakefinder'
-```
-
-Select the objective before starting and use the actual safe Z limits. The stack reads the active slot and magnification from Nikon and records both. If supplied, `--objective` checks an expected magnification and stops on a mismatch. In half-range mode, the range is centered on the Z read at startup and is limited to 20 um on either side. The program validates the complete interval, camera settings and ROI before the first move. Every run gets a unique folder under `C:\src\flakefinder` by default. Use `--output-root` to choose another local directory.
-
-A 1 µm total range is an example for a small first excursion, not a claim that it brackets focus at every magnification. Low-magnification focus curves may need a wider range after examining the first data. Increase only within operator-approved clearance.
-
-For an explicit sweep, specify the first height, last height and step in micrometres.
-For example, after approving the entire interval for the mounted objective and
-sample, this sweeps from 50 to 150 um in 10 um steps and back:
-
-```powershell
-python Nikon_test/run_focus_stack.py --start-z 50 --end-z 150 --step 10 --command-units-per-um 20 --allow-motion --output-root 'C:\src\flakefinder'
+$start = Read-Host 'First Z height (um, decimal point)'
+$end = Read-Host 'Last Z height (um, decimal point)'
+$step = Read-Host 'Z spacing (um, decimal point)'
+$zMin = Read-Host 'Approved absolute lower Z (um, decimal point)'
+$zMax = Read-Host 'Approved absolute upper Z (um, decimal point)'
+if ((Read-Host 'After checking clearance and exclusive control, type YES to capture') -eq 'YES') {
+    python -m Nikon_test.run_focus_stack --start-z $start --end-z $end --step $step --z-min $zMin --z-max $zMax --command-units-per-um 20 --allow-motion --output-root $out
+}
 ```
 
 The step must divide the span evenly. Explicit sweeps support 2 to 41 heights per
@@ -51,9 +48,9 @@ small sweeps around the current focus.
 
 ## 3. What runs
 
-1. Read the initial height, verify the physical Nikon instrument and read the active objective and Z units, then start the real camera. The stack checks the objective again before each pass and before returning. The stack uses the generated Nikon interface and connects to the selected physical controller before checking the nosepiece.
+1. Read the initial height, verify the physical Nikon instrument and read the active objective and Z units, then start the real camera. The stack checks the objective again before each pass and before returning. The stack uses the installed Nikon IDispatch interface and connects to the selected physical controller before checking the nosepiece.
 2. At each height send a relative move, require readback within 0.02 µm continuously for 0.1 seconds, and use the existing fresh-frame helper. The 0.1-second setting was compared against 0.4 seconds at 5x. Use --settle 0.4 to reproduce the longer delay for a higher-magnification comparison. These defaults are configurable with `--tolerance` and `--settle`; tolerance must remain below half a step.
-3. Measure three real frames at each position. Record Z immediately before and after each acquisition. Check that exposure/camera settings stayed fixed.
+3. Measure two real frames at each position. Confirm the pose before and after the pair. Check that exposure/camera settings stayed fixed.
 4. Save the original RGB/gray crop from **each** measurement as lossless PNG, together with metadata, timing and sharpness. No deliberate degradation blur is applied to the real image. Gaussian-derivative convolution includes its own smoothing.
 5. Repeat the same heights in reverse, then return to the initial height after a successful acquisition. This is not a backlash-compensated sweep: direction dependence is part of what we want to learn.
 6. Save `best_sample.png`, the original full frame with the highest single-sample Gaussian-derivative score. Fit curves using median repeat scores separately for each direction and metric. Plot both curves.

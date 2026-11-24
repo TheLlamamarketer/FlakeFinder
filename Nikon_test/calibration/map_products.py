@@ -108,7 +108,7 @@ def render(source, run, dest):
                                  forward_sample_max_um=s.get("forward",{}).get("sampled_z_um"),
                                  reverse_sample_max_um=s.get("reverse",{}).get("sampled_z_um")))
     stats = defaultdict(list)
-    score_fields = "site phase target_um z_um frame_number log_energy track shift_px".split()
+    score_fields = "site phase target_um z_um frame_number frame_numbers log_energy track shift_px".split()
     with ((source/"events.jsonl").open(encoding="utf8") as journal,
           (dest/"focus_scores.csv").open("x", newline="", encoding="utf8") as score_file):
         scores = csv.DictWriter(score_file, score_fields, extrasaction="ignore")

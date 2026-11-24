@@ -27,7 +27,8 @@ def example(mag):
                 origin_mm=None, column_neighbor_mm=None, row_neighbor_mm=None,
                 rows=2, columns=2, stride=1, sigma_px=1., xy_bounds_mm=None, z_bounds_um=None,
                 seed_z_um=None, coarse_half_um=coarse, coarse_step_um=cs,
-                fine_half_um=fine, fine_step_um=fs, settle_s=.1 if mag == 50 else .4, xy_settle_s=.2, repeats=1 if mag == 50 else 2,
+                fine_half_um=fine, fine_step_um=fs, settle_s=.1 if mag == 50 else .4, xy_settle_s=.2,
+                repeats=2, rough_single_frame=False,
                 match_threshold=.65, rotation_range_deg=0, rotation_step_deg=5)
 
 
@@ -120,6 +121,8 @@ def prepare(cfg, base, pilot=False):
     for key in ("rows", "columns", "repeats"):
         if type(cfg[key]) is not int:
             raise ValueError(f"{key} must be an integer")
+    if type(cfg.get("rough_single_frame", False)) is not bool:
+        raise ValueError("rough_single_frame must be a boolean")
     if not .02 <= cfg.get("xy_settle_s", .2) < 4:
         raise ValueError("XY settle must be at least 0.02 s and below its 4 s timeout")
     if not 1 <= cfg["repeats"] <= 5 or not .02 <= cfg["settle_s"] < 10:

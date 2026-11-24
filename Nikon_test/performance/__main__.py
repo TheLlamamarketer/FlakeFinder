@@ -21,7 +21,7 @@ from .statistics import trace_summary
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="mode", required=True)
-    for name in ("software", "replay", "com", "camera", "prepare", "plan", "motion", "trace-report"):
+    for name in ("replay", "com", "camera", "prepare", "plan", "motion", "trace-report"):
         cmd = sub.add_parser(name)
         if name not in ("plan", "trace-report"):
             cmd.add_argument("--output-root", type=Path, required=True)
@@ -34,14 +34,6 @@ def parser():
             approval = cmd.add_mutually_exclusive_group()
             approval.add_argument("--approve-motion", help="Review code printed by plan for these exact parameters")
             approval.add_argument("--review", action="store_true", help="Review this route and confirm interactively")
-            cmd.add_argument("--sequence", choices=("commission", "motion", "first-in-range", "frame-selection", "paired", "pipeline"),
-                             default="commission")
-        if name == "plan":
-            cmd.add_argument("--sequence", choices=("commission", "motion", "first-in-range", "frame-selection", "paired", "pipeline"),
-                             default="commission")
-        if name == "software":
-            cmd.add_argument("image", type=Path)
-            cmd.add_argument("--repeats", type=int, default=24)
         if name == "replay":
             cmd.add_argument("archive", type=Path)
         if name == "com":
@@ -65,7 +57,7 @@ def git_info():
     paths = [*(root/"Nikon_test/performance").glob("*.py"),
              *(root/"Nikon_test/calibration").glob("*.py"),
              root/"Nikon_test/recover_map.py", root/"Nikon_test/probing.py",
-             root/"Nikon_test/DSCam.dll", root/"2d-finder/shared/hardware/NikonLV.py"]
+             root/"Nikon_test/DSCam.dll"]
     return {"commit": read("rev-parse", "HEAD"), "worktree": read("status", "--porcelain"),
             "acquisition_sha256": {p.relative_to(root).as_posix(): sha256(p.read_bytes()).hexdigest()
                                    for p in sorted(paths) if p.is_file()}}
@@ -85,7 +77,7 @@ def main(argv=None):
     if args.mode == "plan":
         from .lab import motion_plan
         try:
-            plan = motion_plan(args.recipe, args.sequence)
+            plan = motion_plan(args.recipe)
         except (OSError, ValueError, TypeError, KeyError) as exc:
             p.error(str(exc))
         print(json.dumps(plan, indent=2, allow_nan=False))
@@ -98,7 +90,7 @@ def main(argv=None):
         from . import lab
         try:
             if args.mode == "motion" and args.review:
-                plan = lab.motion_plan(args.recipe, args.sequence)
+                plan = lab.motion_plan(args.recipe)
                 print(json.dumps(plan, indent=2, allow_nan=False), flush=True)
                 if input("Confirm clearance for this exact route, then type YES to move: ") != "YES":
                     p.error("Motion approval was not given")
@@ -122,8 +114,6 @@ def main(argv=None):
                 result = replay.archived(args.archive)
                 for name in ("bursts", "candidates", "short_cycles", "short_pairs"):
                     csv_rows(out / (name + ".csv"), result.pop(name))
-            elif args.mode == "software":
-                result = replay.software(args.image, out, args.repeats)
             elif args.mode == "com":
                 result = lab.com_queries(args.repeats)
             elif args.mode == "camera":

@@ -19,7 +19,7 @@ from .calibration.map_preview import OperatorStop
 from .calibration.map_recipe import (
     XY_TOL_MM, Z_TOL, check_xy, example, finite_array, prepare, read_recipe, snapped_z, window,
 )
-from .calibration.recover_scan import Scan, SiteRejected
+from .calibration.recover_scan import Scan, SiteRejected, continuous_camera
 from .recover_map import devices
 
 
@@ -43,7 +43,7 @@ MIN_QUALITY_RATIO = .90
 
 
 def draft():
-    return dict(mounting_id="", recipe=dict(example(50), rows=1, columns=1),
+    return dict(mounting_id="", recipe=dict(example(50), rows=1, columns=1, repeats=2),
                 starting_xy_mm=None, starting_z_um=None,
                 landmarks={name: dict(xy_mm=None, seed_z_um=None, observation=None)
                            for _, name in ROUTE})
@@ -145,8 +145,7 @@ def predict(plane, xy):
 
 def optical_pair(scan, phase):
     measurements = []
-    for index, capture in enumerate(("fresh", "repeat"), start=1):
-        frame, xy, z = scan.frame(capture, phase)
+    for index, (frame, xy, z) in enumerate(scan.frames(("fresh", "repeat"), phase), start=1):
         crop = centered_crop(frame.pixels)
         path = f'{scan.site["id"]}_{phase}_{index}.png'
         save_png(scan.out/path, crop)
@@ -168,13 +167,15 @@ class EvidenceScan(Scan):
         super().__init__(*args)
         self.crops = []
 
-    def sample(self, tracker, phase, target, observation):
-        result = super().sample(tracker, phase, target, observation)
-        score, z, xy, _, frame = result
-        self.crops.append((dict(site=self.site["id"], phase=phase, z_um=z, target_um=target, xy_mm=xy.tolist(),
-                               log_energy=score, frame_number=frame.metadata["frame_number"],
-                               roi_x=1184, roi_y=768, roi_w=512, roi_h=512,
-                               metadata=frame.metadata), centered_crop(frame.pixels).copy()))
+    def sample_group(self, tracker, phase, target, observations):
+        result = super().sample_group(tracker, phase, target, observations)
+        for frame, xy, z in observations:
+            crop = centered_crop(frame.pixels).copy()
+            self.crops.append((dict(site=self.site["id"], phase=phase, z_um=z, target_um=target,
+                                   xy_mm=xy.tolist(), log_energy=log_energy(crop, self.cfg.get("sigma_px", 1.)),
+                                   pair_log_energy=result[0], frame_number=frame.metadata["frame_number"],
+                                   roi_x=1184, roi_y=768, roi_w=512, roi_h=512,
+                                   metadata=frame.metadata), crop))
         return result
 
 
@@ -241,8 +242,7 @@ def preflight(scan, plan, radius, taught):
                   if np.linalg.norm(1000*(xy-center)+scan.matrix@([c.x, c.y]-mid)) < radius]
     if len(candidates) != 1:
         raise RuntimeError("Fresh frame does not uniquely identify the taught center reference")
-    scan.sweep_capture = "first_after_settle"
-    scan.short_dwell = True
+    scan.continuous_sweep = continuous_camera(frame.metadata)
     return dict(xy_mm=xy.tolist(), z_um=z, camera=frame.metadata)
 
 

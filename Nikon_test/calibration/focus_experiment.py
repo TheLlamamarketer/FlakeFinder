@@ -18,6 +18,10 @@ from .map_preview import MapPreview, OperatorStop
 from .motion import wait_at
 from .latency_trace import span
 from .z_diagnostics import open_owner, read_property
+from .nikon_dispatch import FocusDispatch
+
+
+Z_FEEDBACK_MAX_AGE_S = .14
 
 
 def validate(args):
@@ -67,11 +71,16 @@ class RelativeZ:
 
     No automatic Connect, device selection, limit write or origin reset.
     """
-    def __init__(self, drive, args):
+    def __init__(self, drive, args, *, native=None):
         self.drive, self.args = drive, args
+        self.native = native
 
     def position(self):
-        value = float(read_property(self.drive, 'Position'))
+        if self.native is None:
+            value = float(read_property(self.drive, 'Position'))
+        else:
+            with span("com.getter", member="Position"):
+                value = float(self.native.position())
         if not math.isfinite(value):
             raise RuntimeError('Nonfinite Z readback')
         return value
@@ -90,7 +99,7 @@ class RelativeZ:
     def move_from_feedback(self, target, *, feedback, expected_z):
         current, sampled_at = feedback
         self.check(target)
-        if time.perf_counter()-sampled_at > .14:
+        if time.perf_counter()-sampled_at > Z_FEEDBACK_MAX_AGE_S:
             raise RuntimeError("Previous verified Z readback is stale")
         if abs(target-expected_z) > .3 + 1e-9:
             raise ValueError("Continuous Z move exceeds 0.30 um")
@@ -109,7 +118,10 @@ class RelativeZ:
             raise ValueError('Requested height cannot be represented within tolerance')
         if raw:
             with span("motion.relative_command", raw_delta=raw, target_um=target):
-                self.drive.MoveRelative(raw)
+                if self.native is None:
+                    self.drive.MoveRelative(raw)
+                else:
+                    self.native.move_relative(raw)
         dwell = self.args.settle if dwell_s is None else dwell_s
         with span("motion.poll_and_settle", settle_s=dwell):
             read = self.position
@@ -126,7 +138,10 @@ class RelativeZ:
             return float(wait_at(read, target, self.args.tolerance, self.args.timeout, dwell))
 
     def abort(self):
-        self.drive.AbortZ()
+        if self.native is None:
+            self.drive.AbortZ()
+        else:
+            self.native.abort()
 
 
 @contextmanager
@@ -137,7 +152,7 @@ def real_z(args, *, connect=False):
     owner = drive = controller = None
     try:
         with span("com.open_owner"):
-            owner = open_owner('generated')
+            owner = open_owner('direct')
         with span("com.get_device"):
             device = owner.Device
         if read_property(device, 'IsSimulation') != 0:
@@ -157,7 +172,7 @@ def real_z(args, *, connect=False):
         unit = str(read_property(drive, 'Unit')).strip().lower()
         if unit not in ('um', 'µm', 'μm'):
             raise RuntimeError(f'Expected Position in um, got Unit={unit!r}; no guessed conversion applied')
-        controller = RelativeZ(drive, args)
+        controller = RelativeZ(drive, args, native=FocusDispatch(drive))
         if connect:
             controller.owner = owner
         yield controller
@@ -165,6 +180,7 @@ def real_z(args, *, connect=False):
         if controller is not None:
             if connect:
                 controller.owner = None
+            controller.native = None
             controller.drive = None
         device = drive = owner = None
         pythoncom.CoUninitialize()
@@ -192,7 +208,7 @@ def log_energy(pixels, sigma):
     g /= g.sum()
     d2 = (x*x/sigma**4 - 1/sigma**2)*g
     d2 -= d2.mean()  # finite sampled kernel must reject constant intensity
-    image = gray(pixels)
+    image = pixels if pixels.ndim == 2 and pixels.dtype == np.float32 else gray(pixels)
     response = (cv2.sepFilter2D(image, cv2.CV_32F, d2, g) +
                 cv2.sepFilter2D(image, cv2.CV_32F, g, d2))
     margin = len(g)//2
@@ -289,25 +305,27 @@ def collect(camera, z, args, directory):
                         camera.label = f'{direction} {target:.2f} um'
                         camera.checkpoint()
                         check_objective()
-                    z.move(float(target))
+                    before_z = z.move(float(target))
                     move_s = time.perf_counter()-t0
-                    for repeat in range(args.repeats):
-                        journal['operation'] = {'action':'capture', 'target_um':float(target), 'direction':direction, 'repeat':repeat}
-                        write_json(out/'stack.json', journal)
-                        t1 = time.perf_counter()
-                        before_z = z.position()
-                        frame = camera.fresh_frame(args.timeout) if repeat == 0 else camera.next_frame(args.timeout)
-                        after_z = z.position()
+                    t1 = time.perf_counter()
+                    pair = [camera.fresh_frame(args.timeout)]
+                    pair.extend(camera.next_frame(args.timeout) for _ in range(args.repeats-1))
+                    after_z = z.position()
+                    capture_s = time.perf_counter()-t1
+                    if max(abs(before_z-target), abs(after_z-target)) > args.tolerance:
+                        raise RuntimeError('Z readback left tolerance during acquisition')
+                    frame_ids = [frame.metadata['frame_number'] for frame in pair]
+                    if any(not 0 < (b-a) % 65536 < 32768 for a,b in zip(frame_ids, frame_ids[1:])):
+                        raise RuntimeError('Repeated or reversed frame in focus stack')
+                    for repeat, frame in enumerate(pair):
                         guard.check(frame)
                         if frame.pixels.shape != reference.pixels.shape or frame.pixels.dtype != reference.pixels.dtype:
                             raise RuntimeError('Image shape/bit depth changed')
-                        if max(abs(before_z-target), abs(after_z-target)) > args.tolerance:
-                            raise RuntimeError('Z readback left tolerance during acquisition')
                         crop = frame.pixels[y:y+rh,x:x+rw]
                         row = {'direction':direction, 'target_um':float(target), 'z_before_um':before_z,
                                'z_um':after_z, 'repeat':repeat, 'elapsed_s':time.perf_counter()-start_time,
                                'move_settle_s':move_s if repeat == 0 else 0,
-                               'acquire_readback_s':time.perf_counter()-t1,
+                               'acquire_readback_s':capture_s if repeat == 0 else 0.,
                                'frame_number':frame.metadata['frame_number'],
                                'log_energy':log_energy(crop,args.sigma), 'tenengrad':tenengrad(crop),
                                'mean':float(gray(crop).mean()),
@@ -401,7 +419,7 @@ def main(args):
     out.mkdir(parents=True, exist_ok=False)
     print(f'Results: {out.resolve()}', flush=True)
     sources = [Path(__file__), Path(__file__).with_name('camera.py'), Path(__file__).with_name('z_diagnostics.py'),
-               Path(__file__).resolve().parents[2]/'2d-finder/shared/hardware/NikonLV.py']
+               Path(__file__).with_name('nikon_dispatch.py')]
     write_json(out/'run.json', {'utc':datetime.now(timezone.utc).isoformat(),
                'source_sha256':{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}})
     try:
