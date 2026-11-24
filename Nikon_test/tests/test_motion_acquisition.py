@@ -90,6 +90,19 @@ class MotionTests(unittest.TestCase):
         moves = [cmd.args[0] for cmd in serial.write.call_args_list if not cmd.args[0].startswith(b"?")]
         self.assertEqual(moves, [b"moa z 12.000000000\r\n"])
 
+    def test_tango_native_rotation_uses_existing_third_axis_command(self):
+        serial = Mock()
+        serial.write.side_effect = len
+        serial.read_until.side_effect = [
+            b"2 2 2\r", b"43.5 22.1 74.3251\r", b"JJJ-.-\r",
+            b"JJJ-.-\r", b"43.5 22.1 75\r",
+        ]
+        xy = TangoXY(settings(), True, serial)
+        expected = [43.5, 22.1, 74.3251]
+        self.assertEqual(xy.rotate_native(75, (74.3251, 75), expected=expected),
+                         (expected, [43.5, 22.1, 75.]))
+        self.assertIn(b"moa z 75.000000000\r\n", [cmd.args[0] for cmd in serial.write.call_args_list])
+
     def test_tango_rotation_requires_degree_mode_and_approval(self):
         serial = Mock()
         xy = TangoXY(settings(), False, serial)

@@ -30,8 +30,8 @@ def parser():
     p.add_argument("--xy-port",default="COM7")
     p.add_argument("--xy-baud",type=int,default=9600)
     p.add_argument("--rotation-bounds",type=float,nargs=2,metavar=("RMIN","RMAX"),
-                   help="Optional Qt launch limits for confirmed rotary targets in verified degrees")
-    p.add_argument("--allow-objective-switch",action="store_true",help="Enable confirmed objective switches in the PyQt6 viewer")
+                   help="Optional Qt launch limits in the displayed rotary units")
+    p.add_argument("--allow-objective-switch",action="store_true",help="Enable objective switches in the PyQt6 viewer")
     p.add_argument("--allow-jog",action="store_true",help="Enable jog buttons after approval and clearance checks")
     p.add_argument("--xy-bounds",type=float,nargs=4,metavar=("XMIN","XMAX","YMIN","YMAX"),help="Approved XY bounds in verified mm")
     p.add_argument("--z-bounds",type=float,nargs=2,metavar=("ZMIN","ZMAX"),help="Approved Nikon Z bounds in um")

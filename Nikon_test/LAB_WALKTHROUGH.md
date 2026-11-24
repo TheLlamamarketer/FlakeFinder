@@ -1,13 +1,13 @@
 # Copyable lab commands
 
-Use PowerShell in the FlakeFinder checkout with the project Python environment active. Run each block in order within the workflow you need. The output root comes from the current Windows account. Each acquisition prints its new run folder.
+Use PowerShell at the FlakeFinder checkout root with the project Python environment active. The setup keeps your current folder. Run each block in order within the workflow you need. The output root comes from the current Windows account. Each acquisition prints its new run folder.
 
 ## Set up the terminal once
 
 ```powershell
-$repo = git rev-parse --show-toplevel
-if ($LASTEXITCODE -ne 0) { throw 'Open PowerShell inside the FlakeFinder checkout first.' }
-Set-Location -LiteralPath $repo
+if (-not (Test-Path -LiteralPath 'Nikon_test/calibration/__main__.py' -PathType Leaf)) {
+    throw 'Start in the FlakeFinder checkout root and paste this block again.'
+}
 $out = Join-Path $env:LOCALAPPDATA 'FlakeFinder\Runs'
 New-Item -ItemType Directory -Path $out -Force | Out-Null
 python -m Nikon_test.calibration doctor
@@ -21,7 +21,9 @@ Start the viewer on BOLOTIN18 after releasing the camera and Tango port from oth
 python -m Nikon_test.calibration view --backend qt --xyz --output-root $out
 ```
 
-**Rotate stage…** asks for one absolute target on a controller with verified degree readback. Confirm the displayed current-to-target path only after checking the entire route for clearance. On the recorded BOLOTIN18 configuration, the button instead opens **Rotation status…** and shows the native value and unit code. The LabVIEW turn changed native readback by about 90 units, but Tango still reported code 2. A repeatable signed conversion is needed before using an angle target on that configuration.
+In the Stage panel, use the **Objective** dropdown to switch lenses. For Z jogs and the slider, enter the cleared range under **Set Z bounds** or launch with `--z-bounds ZMIN ZMAX --z-command-units-per-um 20`.
+
+**Rotate stage…** takes one absolute target. On BOLOTIN18 the target is the native Tango **R** coordinate. The dialog shows the current value and the permitted range. Check clearance along the path and press **OK** to start the rotation.
 
 Close the viewer and other COM7 clients before running this read-only command.
 

@@ -12,6 +12,7 @@ import numpy as np
 from Nikon_test.calibration.camera import Frame
 from Nikon_test.calibration.camera_stability import StartupStability
 from Nikon_test.calibration.cli import parser
+from Nikon_test.calibration.nikon_dispatch import FocusDispatch
 from Nikon_test.calibration.viewer_stage import StageMonitor, jog_xy, objective_route, options, switch_objective
 
 
@@ -106,6 +107,15 @@ class ViewerLabTests(unittest.TestCase):
         monitor.jog_to_z(75.4, camera_live=True)
         self.assertEqual(monitor.queued_jog, ('z_target', 75.4))
 
+    def test_nikon_position_unwraps_the_scalar_com_property(self):
+        drive = Mock()
+        drive.Position.return_value = 641.2
+        with patch.dict("sys.modules", pythoncom=SimpleNamespace(DISPATCH_METHOD=1)):
+            focus = FocusDispatch(drive)
+        self.assertEqual(focus.position(), 641.2)
+        drive.Position.assert_called_once_with()
+        drive._oleobj_.Invoke.assert_not_called()
+
     def test_rotation_readiness_explains_native_degrees_and_accepts_a_target_without_launch_bounds(self):
         context = Mock()
         context.Pipe.return_value = (Mock(), Mock())
@@ -115,10 +125,14 @@ class ViewerLabTests(unittest.TestCase):
                               motion_fault=False, sampled_monotonic_s=time.monotonic())
         self.assertFalse(monitor.ready('rotation'))
         self.assertIn('71.5979 native (dim 2)', monitor.rotation_notice())
-        self.assertFalse(monitor.queue_move('rotation', (72., [42., 28., 71.5979], 624.), True))
+        self.assertFalse(monitor.queue_move('rotation', (72., [42., 28., 71.5979], 624., 3), True))
 
+        monitor.config['lab_native_rotation'] = True
+        self.assertTrue(monitor.ready('rotation'))
+        monitor.latest['rotation_native'] = 170.
+        self.assertIn('outside', monitor.rotation_notice())
         monitor.latest.update(rotary_dim_code=3, rotation_deg=71.5979)
-        self.assertTrue(monitor.queue_move('rotation', (72., [42., 28., 71.5979], 624.), True))
+        self.assertTrue(monitor.queue_move('rotation', (72., [42., 28., 71.5979], 624., 3), True))
 
     def test_xy_jog_moves_one_axis_and_checks_both_bounds(self):
         position = [55., 27.]

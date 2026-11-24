@@ -199,17 +199,28 @@ class TangoXY:
         return status[2]
 
     def rotate_deg(self, target, bounds, *, expected=None):
+        return self._rotate(target, bounds, self.rotation_position, expected)
+
+    def rotate_native(self, target, bounds, *, expected):
+        def position():
+            if self.rotation_unit_code() != 2:
+                raise RuntimeError("Tango axis 3 no longer reports native dim 2")
+            return self.axes_native(3)
+
+        return self._rotate(target, bounds, position, expected)
+
+    def _rotate(self, target, bounds, read_start, expected):
         if not self.allow_motion:
             raise PermissionError("Rotation requires explicit motion authorization")
         lo, hi = bounds
         if not all(map(math.isfinite, (lo, hi, target))) or not lo < hi or not lo <= target <= hi:
-            raise ValueError("Rotation target must be within the approved degree bounds")
-        start = self.rotation_position()
+            raise ValueError("Rotation target must be within the configured bounds")
+        start = read_start()
         if not lo <= start[2] <= hi or self.rotation_status() == "M":
             raise RuntimeError("Rotation must start stationary and within the approved bounds")
         if expected is not None and (max(abs(a-b) for a,b in zip(start[:2], expected[:2])) > .0005
                                      or abs(start[2]-expected[2]) > .02):
-            raise RuntimeError("Stage position changed since rotation was confirmed")
+            raise RuntimeError("Stage position changed since the target was entered")
         if abs(start[2]-target) <= .02:
             return start, start
         deadline = time.monotonic()+30.

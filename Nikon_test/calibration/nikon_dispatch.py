@@ -23,15 +23,17 @@ class FocusDispatch:
     def __init__(self, drive):
         import pythoncom
 
+        self.drive = drive
         self.dispatch = drive._oleobj_
-        self.get = pythoncom.DISPATCH_PROPERTYGET
         self.call = pythoncom.DISPATCH_METHOD
         self.position_id = self.dispatch.GetIDsOfNames("Position")
         self.relative_id = self.dispatch.GetIDsOfNames("MoveRelative")
         self.abort_id = self.dispatch.GetIDsOfNames("AbortZ")
 
     def position(self):
-        return self.dispatch.Invoke(self.position_id, 0, self.get, True)
+        # Nikon returns a scalar wrapper for Position on the physical LV controller.
+        value = self.drive.Position
+        return value() if callable(value) else value
 
     def move_relative(self, counts):
         self.dispatch.Invoke(self.relative_id, 0, self.call, False, counts)

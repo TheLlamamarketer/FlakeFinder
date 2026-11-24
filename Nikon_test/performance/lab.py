@@ -118,6 +118,18 @@ def camera_stream(args):
                 callback_events=dict(counts))
 
 
+def require_pair_camera(settings):
+    if set(settings) == set(MATCH_SETTINGS) and continuous_camera(settings):
+        return
+    exposure = settings.get("exposure_us")
+    time = f"{exposure/1000:g} ms" if exposure is not None else "unknown exposure"
+    raise ValueError(
+        f"Read {time}, gain {settings.get('gain', 'unknown')}. "
+        "The 50x pair test requires full-resolution RGB24, manual exposure, trigger off, "
+        "and 40 ms/gain 100 or 60 ms/gain 200. Set the matching exposure in the viewer and check the gain, then prepare again."
+    )
+
+
 def capture_recipe():
     """Read a stationary 50x cross and propose a bounded route for review."""
     cfg = example(50)
@@ -126,8 +138,7 @@ def capture_recipe():
         frame = camera.fresh_frame()
         ConstantSettings().check(frame)
         camera_settings = {k: frame.metadata[k] for k in MATCH_SETTINGS}
-        if any(camera_settings[k] != MATCH_SETTINGS[k] for k in ("width", "height", "color")):
-            raise RuntimeError("Use the full-resolution DS-Fi3 RGB24 mode")
+        require_pair_camera(camera_settings)
         center = (np.array(frame.pixels.shape[1::-1])-1)/2
         crosses = detect_crosses(frame.pixels, objective_for(cfg, Path(__file__).parent))
         if not any(np.linalg.norm([cross.x-center[0], cross.y-center[1]]) <= 150 for cross in crosses):
@@ -163,8 +174,7 @@ def motion_plan(path):
     if any(not bounds[0] <= v <= bounds[1] for v in targets):
         raise ValueError("The six-move route exceeds the approved Z interval")
     camera = source.get("camera_settings", {})
-    if set(camera) != set(MATCH_SETTINGS) or not continuous_camera(camera):
-        raise ValueError("Prepare the live 50× RGB24 camera at 40 ms/gain 100 or 60 ms/gain 200")
+    require_pair_camera(camera)
     plan = dict(config=cfg, start_xy_mm=xy, start_z_um=start, targets_um=targets,
                 repetitions=["timed_pair", "stationary_reference"], measured_settings=camera,
                 controller="installed Nikon IDispatch", max_step_um=.3)

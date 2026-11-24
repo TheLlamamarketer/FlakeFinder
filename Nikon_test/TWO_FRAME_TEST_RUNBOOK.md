@@ -4,12 +4,12 @@ Run the PowerShell blocks in order. Use **BOLOTIN18** for the hardware section a
 
 ## 1. Set up PowerShell
 
-Open PowerShell inside the FlakeFinder checkout. Activate the Python environment you use for the microscope and keep the same terminal open for all blocks.
+Use your current PowerShell prompt at the FlakeFinder checkout root, for example `Z:\PO BOX\Alexander\flakefinder` on the lab PC. Activate the Python environment you use for the microscope and keep the same terminal open for all blocks. The setup leaves your prompt in that checkout and creates a separate local folder for the results.
 
 ```powershell
-$repo = git rev-parse --show-toplevel
-if ($LASTEXITCODE -ne 0) { throw 'Open PowerShell inside the FlakeFinder checkout.' }
-Set-Location -LiteralPath $repo
+if (-not (Test-Path -LiteralPath 'Nikon_test/calibration/__main__.py' -PathType Leaf)) {
+    throw 'Start in the FlakeFinder checkout root and paste this block again.'
+}
 
 $sessionRoot = Join-Path $env:LOCALAPPDATA ('FlakeFinder\Runs\pair-test-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
 New-Item -ItemType Directory -Path $sessionRoot -ErrorAction Stop | Out-Null
@@ -33,7 +33,7 @@ $sessionRoot
 
 ## 2. Set up the cross on BOLOTIN18
 
-Release the camera and COM7 from NIS-Elements, LabVIEW, and other controller clients. Start the viewer, center one isolated cross at **50×**, and focus it. Use **2880 × 2048 RGB24**, manual exposure and trigger off. For the first comparison use **60 ms / gain code 200** if that mode is available. **40 ms / gain code 100** is also supported. Check the actual gain in the viewer status line. Close the viewer before running the next command.
+Release the camera and COM7 from NIS-Elements, LabVIEW, and other controller clients. Start the viewer, center one isolated cross at **50×**, and focus it. Use **2880 × 2048 RGB24**, manual exposure and trigger off. Read the **Gain code** in the viewer status line. Set manual exposure to **60 ms for gain 200** or **40 ms for gain 100** and click **Apply exposure**. Check both numbers in the status line before closing the viewer. The test accepts those exact pairs. For example, 40 ms at gain 200 will fail preparation. For color comparisons, keep the illumination and white balance fixed across runs. If you use **White balance once**, take it on a neutral reference before starting the series and keep that setting for every run.
 
 ```powershell
 if ($env:COMPUTERNAME -ine 'BOLOTIN18') { throw 'Continue the hardware section on BOLOTIN18.' }

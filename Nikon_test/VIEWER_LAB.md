@@ -19,11 +19,11 @@ The startup estimate compares one-second bins against the median of the final th
 
 ## Physical stage rotation
 
-In the Stage panel, click **Rotate stage…** and enter a single absolute target. The confirmation shows the current and requested angles. Confirm only after checking clearance along that exact path. The viewer checks that the live pose still matches, and uses the confirmed start and target as its bounds for that move. An operator can also pass optional tighter launch limits with **--rotation-bounds**.
+In the Stage panel, click **Rotate stage…**, enter one absolute target in the units shown, and press **OK** to start the move. Check sample and objective clearance along the path before entering the target. The viewer checks the current XYZ and rotary readbacks, enforces the displayed limits, and monitors the move.
 
-If the readback uses another unit, the viewer shows **Rotation status…** and displays the native value and reason degree control is unavailable. On BOLOTIN18 the saved viewer sessions report that axis 3 failed the degree check after the entered limits were accepted. A stationary Tango check returned **2 2 2**. A subsequent reported 90° LabVIEW turn changed the native rotary value from 71.5979 to 161.6000 with the unit code still 2. The viewer needs verified degree readback or a validated signed conversion for that mounting before it can command degrees.
+On BOLOTIN18, Tango COM7 reports its rotary axis as native unit code 2. The viewer accepts a native **R** target directly. The default range is 71.5979 to 161.6000, the recorded endpoints of the earlier 90° LabVIEW turn. The viewer shows degrees when the controller reports degree unit code 3. If you have established clearance for a different range, provide **--rotation-bounds RMIN RMAX** when launching the viewer. The bounds use the units displayed by the viewer.
 
-Close the viewer and any other COM7 clients. [Copyable commands and the read-only rotary diagnostic](LAB_WALKTHROUGH.md)
+Close the viewer and other COM7 clients before using the read-only rotary diagnostic. [Terminal commands](LAB_WALKTHROUGH.md)
 
 After a physical angle change, re-teach the A/B/C lattice and update the template before mapping. A recipe's degree-valued rotation field requires verified angular readback.
 

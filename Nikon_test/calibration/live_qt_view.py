@@ -377,7 +377,7 @@ class Viewer(QWidget):
         stack.addWidget(frame)
         self.stage_text = label("Reading stage position", muted=True, wrap=True)
         layout.addWidget(self.stage_text)
-        self.rotation_button = button("Rotate stage\u2026", self.confirm_rotation, enabled=False)
+        self.rotation_button = button("Rotate stage\u2026", self.request_rotation, enabled=False)
         layout.addWidget(self.rotation_button)
         self.active_objective = label("Objective unavailable", wrap=True)
         self.objective_selector = QComboBox()
@@ -434,7 +434,7 @@ class Viewer(QWidget):
             self.state = state
         self.status.setText(detail)
 
-    def confirm_rotation(self):
+    def request_rotation(self):
         if not self.camera_live() or self.stage.queued_jog or isinstance(self.stage.pending, tuple):
             return
         notice = self.stage.rotation_notice()
@@ -442,11 +442,14 @@ class Viewer(QWidget):
             QMessageBox.information(self, "Stage rotation", notice)
             return
         reading = self.stage.latest
-        angle = reading["rotation_deg"]
-        value, chosen = QInputDialog.getText(
-            self, "Rotate stage", f"Current angle {angle:.4f}°. Enter the absolute target in degrees.",
-            text=f"{angle:.4f}",
-        )
+        code = reading["rotary_dim_code"]
+        position = reading["rotation_deg"] if code == 3 else reading["rotation_native"]
+        units = "degrees" if code == 3 else "native Tango units"
+        limits = self.stage.rotation_bounds()
+        prompt = f"Current position {position:.4f}. Enter one absolute target in {units}."
+        if limits:
+            prompt += f"\nRange {limits[0]:g} to {limits[1]:g}."
+        value, chosen = QInputDialog.getText(self, "Rotate stage", prompt, text=f"{position:.4f}")
         if not chosen:
             return
         try:
@@ -454,26 +457,17 @@ class Viewer(QWidget):
             if not math.isfinite(target):
                 raise ValueError
         except ValueError:
-            self.message.setText("Enter a finite target angle in degrees.")
+            self.message.setText(f"Enter one finite target in {units}.")
             return
-        if abs(target-angle) <= .02:
-            self.message.setText("The target is within 0.02° of the starting angle.")
+        if abs(target-position) <= .02:
+            self.message.setText("The target is already at the current position.")
             return
-        limits = getattr(self.args, "rotation_bounds", None)
         if limits and not limits[0] <= target <= limits[1]:
-            self.message.setText(f"Target is outside the launch limits {limits[0]:g} to {limits[1]:g} degrees.")
+            self.message.setText(f"Target is outside {limits[0]:g} to {limits[1]:g} {units}.")
             return
-        answer = QMessageBox.question(
-            self, "Confirm stage rotation",
-            f"Rotate from {angle:g} to {target:g} degrees?\n\n"
-            "Confirm approval and sample/objective clearance for this exact path.",
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.No,
-        )
-        if answer == QMessageBox.StandardButton.Yes:
-            expected = [*reading["xy"], angle]
-            if not self.stage.queue_move("rotation", (target, expected, reading["z"]), self.camera_live()):
-                self.message.setText("Rotation request expired. Check the current position and live preview.")
+        expected = [*reading["xy"], position]
+        if not self.stage.queue_move("rotation", (target, expected, reading["z"], code), self.camera_live()):
+            self.message.setText("Rotation request expired. Check the current position and live preview.")
 
     def select_objective(self, index):
         if not self.camera_live() or not self.stage or not self.stage.ready("objective"):
@@ -761,7 +755,7 @@ class Viewer(QWidget):
         notice = self.stage.rotation_notice()
         self.rotation_button.setEnabled(live and idle)
         self.rotation_button.setText("Rotation status…" if notice else "Rotate stage…")
-        self.rotation_button.setToolTip(notice or "Enter and confirm one absolute target angle")
+        self.rotation_button.setToolTip(notice or "Enter one absolute rotary target")
         for axis, control in self.jog_buttons:
             control.setEnabled(live and idle and self.stage.ready(axis))
         ready = live and idle and self.stage.ready("z")

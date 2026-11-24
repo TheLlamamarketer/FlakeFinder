@@ -2,6 +2,7 @@
 
 from contextlib import ExitStack
 import math
+import socket
 from types import SimpleNamespace
 import time
 
@@ -18,6 +19,16 @@ def verify_tango_port(port):
         raise RuntimeError('Selected port does not identify as Tango USB')
 
 
+# Endpoints recorded during the reported 90-degree LabVIEW turn on BOLOTIN18.
+LAB_ROTARY_NATIVE_BOUNDS = (71.5979, 161.6000)
+
+
+def rotation_bounds_for(config, unit_code):
+    if unit_code == 2 and config.get("lab_native_rotation"):
+        return config.get("rotation_bounds") or LAB_ROTARY_NATIVE_BOUNDS
+    return config.get("rotation_bounds")
+
+
 def options(args, *, default_z=False):
     jog = getattr(args, 'allow_jog', False)
     backend = getattr(args, 'backend', 'auto')
@@ -26,7 +37,7 @@ def options(args, *, default_z=False):
     if r_bounds and backend == 'opencv':
         raise ValueError('Stage rotation requires the PyQt6 viewer')
     if r_bounds and (not all(map(math.isfinite, r_bounds)) or not r_bounds[0] < r_bounds[1]):
-        raise ValueError('Rotation bounds must be finite RMIN RMAX in verified degrees')
+        raise ValueError('Rotation bounds must be finite RMIN RMAX in the displayed rotary units')
     if objective_switch and backend == 'opencv':
         raise ValueError('Objective selection requires the PyQt6 viewer')
     xyz = getattr(args, 'xyz', False)
@@ -55,6 +66,8 @@ def options(args, *, default_z=False):
             'xy_step': args.xy_step_mm, 'z_step': args.z_step_um,
             'scale': args.z_command_units_per_um, 'objective_switch': objective_switch,
             'rotation_bounds': r_bounds, 'read_rotation': default_z or bool(r_bounds),
+            'lab_native_rotation': (socket.gethostname().casefold() == 'bolotin18'
+                                    and args.xy_port.casefold() == 'com7'),
             'read_xy': xyz or jog or objective_switch or bool(r_bounds),
             'default_z': default_z}
 
@@ -145,9 +158,8 @@ def worker(connection, config):
     with connection, ExitStack() as stack:
         xy = z = nose = None
         slots = {}
-        r_bounds = config.get('rotation_bounds')
         try:
-            if config['xy_bounds'] or r_bounds:
+            if config['xy_bounds'] or config.get('read_rotation'):
                 verify_tango_port(config['xy_port'])
             if config.get('read_xy', True):
                 xy = stack.enter_context(TangoXY(MotionSettings(xy_port=config['xy_port'], xy_baud=config['xy_baud'])))
@@ -195,14 +207,19 @@ def worker(connection, config):
                     elif axis == 'rotation':
                         if xy is None or z is None:
                             raise RuntimeError('Rotation requires Tango and Nikon Z readback')
-                        target, expected, confirmed_z = value
-                        bounds = sorted((expected[2], target))
-                        if r_bounds and (bounds[0] < r_bounds[0] or bounds[1] > r_bounds[1]):
-                            raise RuntimeError('Confirmed rotation path is outside the launch limits')
+                        target, expected, initial_z, expected_code = value
                         verify_tango_port(config['xy_port'])
-                        if abs(z.position()-confirmed_z) > .02:
-                            raise RuntimeError('Nikon Z changed since rotation was confirmed')
-                        start, actual = xy.rotate_deg(target, bounds, expected=expected)
+                        code = xy.rotation_unit_code()
+                        if code != expected_code or (code != 3 and not (code == 2 and config.get('lab_native_rotation'))):
+                            raise RuntimeError('Tango rotary units changed or are unavailable for moves')
+                        bounds = sorted((expected[2], target))
+                        limits = rotation_bounds_for(config, code)
+                        if limits and (bounds[0] < limits[0] or bounds[1] > limits[1]):
+                            raise RuntimeError('Rotary path is outside the configured limits')
+                        if abs(z.position()-initial_z) > .02:
+                            raise RuntimeError('Nikon Z changed since the rotary target was entered')
+                        rotate = xy.rotate_deg if code == 3 else xy.rotate_native
+                        start, actual = rotate(target, bounds, expected=expected)
                         start, actual = start[2], actual[2]
                     elif axis in ('z', 'z_target'):
                         if z is None or not config['z_bounds']:
@@ -318,17 +335,27 @@ class StageMonitor:
         if reading['motion_fault']:
             return 'Stage controls locked after a motion fault.'
         code = reading.get('rotary_dim_code')
-        if code is not None and code != 3:
-            return (f"Tango R {reading['rotation_native']:.4f} native (dim {code}). "
-                    "Degree moves require verified degree readback (dim 3).")
-        if reading.get('rotation_deg') is None:
+        if code is None:
             return reading['errors'].get('rotation', 'Tango rotary readback unavailable.')
-        if reading['z'] is None or reading['xy'] is None:
-            return 'Rotation requires current Tango XY and Nikon Z readback.'
-        bounds = self.config.get('rotation_bounds')
-        if bounds and not bounds[0] <= reading['rotation_deg'] <= bounds[1]:
-            return f'Current angle is outside the launch limits {bounds[0]:g} to {bounds[1]:g} degrees.'
+        if code == 3:
+            position = reading.get('rotation_deg')
+            unit = 'degrees'
+        elif code == 2 and self.config.get('lab_native_rotation'):
+            position = reading.get('rotation_native')
+            unit = 'native units'
+        else:
+            return (f"Tango R {reading['rotation_native']:.4f} native (dim {code}). "
+                    "Rotary moves are unavailable in this mode.")
+        if position is None or reading['z'] is None or reading['xy'] is None:
+            return 'Rotation requires current Tango R, XY and Nikon Z readback.'
+        bounds = self.rotation_bounds()
+        if bounds and not bounds[0] <= position <= bounds[1]:
+            return f'Current rotary position is outside {bounds[0]:g} to {bounds[1]:g} {unit}.'
         return None
+
+    def rotation_bounds(self):
+        code = self.latest.get('rotary_dim_code') if self.latest else None
+        return rotation_bounds_for(self.config, code)
 
     def ready(self, axis):
         if axis == 'rotation':
@@ -389,6 +416,8 @@ class StageMonitor:
             angle = self.latest.get('rotation_deg')
             if angle is not None:
                 steps.append(f"R {angle:.3f} deg")
+            elif self.latest.get('rotation_native') is not None:
+                steps.append(f"R {self.latest['rotation_native']:.3f} native")
             notice = self.rotation_notice()
             if notice:
                 steps.append(notice)
@@ -406,7 +435,7 @@ class StageMonitor:
             if axis == 'objective':
                 details = dict(zip(('source_slot','target_slot','confirmed_z_um'),value))
             elif axis == 'rotation':
-                details = dict(zip(('target_deg','confirmed_xyr','confirmed_z_um'),value))
+                details = dict(zip(('rotary_target','initial_xyr','initial_z_um','rotary_dim_code'),value))
             else:
                 details = {'target_um': value} if axis == 'z_target' else {'direction': value}
             self.evidence.log('Stage jog requested', axis=axis, prior_readback=self.latest, **details)
