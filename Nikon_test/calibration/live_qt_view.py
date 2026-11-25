@@ -22,6 +22,7 @@ from PyQt6.QtWidgets import (
     QVBoxLayout, QWidget,
 )
 
+from .config import NIKON_Z_UNITS_PER_UM
 from .focus import METRICS, score
 from .images import new_run_directory, write_json
 from .lab_support import Evidence, error_detail
@@ -529,11 +530,10 @@ class Viewer(QWidget):
         height = readback["z_um"] if readback else None
         if current is None and height is not None:
             current = (height-2., height+2.)
-        scale = self.args.z_command_units_per_um or 20.
-        initial = "" if current is None else f"{current[0]:g} {current[1]:g} {scale:g}"
+        initial = "" if current is None else f"{current[0]:g} {current[1]:g}"
         value, accepted = QInputDialog.getText(
             self, "Z jog settings",
-            "Enter minimum Z, maximum Z (µm), and controller units per µm.\n"
+            "Enter minimum and maximum Z (µm).\n"
             "Confirm the bounds for the current sample and objective.",
             text=initial,
         )
@@ -541,9 +541,8 @@ class Viewer(QWidget):
             return
         new_args = copy(self.args)
         try:
-            lo, hi, scale = map(float, value.split())
+            lo, hi = map(float, value.split())
             new_args.z_bounds = [lo, hi]
-            new_args.z_command_units_per_um = scale
             stage_options(new_args, default_z=True)
             self.set_z_slider_range(new_args)
         except ValueError as exc:
@@ -557,7 +556,7 @@ class Viewer(QWidget):
 
     def set_z_slider_range(self, args):
         lo, hi = args.z_bounds or (0, 1)
-        scale = args.z_command_units_per_um if args.z_bounds else 1
+        scale = NIKON_Z_UNITS_PER_UM if args.z_bounds else 1
         count = (hi-lo)*scale
         if not 0 <= count <= 2_147_483_647:
             raise ValueError("Z bounds exceed the slider range at the configured command scale")

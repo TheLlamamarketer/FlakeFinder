@@ -34,7 +34,7 @@ $step = Read-Host 'Z spacing (um, decimal point)'
 $zMin = Read-Host 'Approved absolute lower Z (um, decimal point)'
 $zMax = Read-Host 'Approved absolute upper Z (um, decimal point)'
 if ((Read-Host 'After checking clearance and exclusive control, type YES to capture') -eq 'YES') {
-    python -m Nikon_test.run_focus_stack --start-z $start --end-z $end --step $step --z-min $zMin --z-max $zMax --command-units-per-um 20 --allow-motion --output-root $out
+    python -m Nikon_test.run_focus_stack --start-z $start --end-z $end --step $step --z-min $zMin --z-max $zMax --allow-motion --output-root $out
 }
 ```
 

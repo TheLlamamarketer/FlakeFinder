@@ -55,6 +55,12 @@ def decode(raw, image_size, frame_size, device):
     return Frame(pixels, metadata, raw if isinstance(raw, bytes) else None)
 
 
+def white_balance_codes(metadata):
+    """Return the packed CAM_ImageInfo red, green and blue codes."""
+    info = bytes.fromhex(metadata["sdk_image_info_hex"])
+    return tuple(int.from_bytes(info[i:i+2], "little") for i in (124, 130, 126))
+
+
 class NikonCamera:
     """Single consumer; callback only signals availability. SDK calls may block.
 
@@ -104,11 +110,20 @@ class NikonCamera:
         """Select auto exposure or apply a manual exposure in microseconds."""
         if exposure_us is not None and (type(exposure_us) is not int or not 100 <= exposure_us <= 1_000_000):
             raise ValueError("Viewer exposure must be 0.1 to 1000 ms")
+        settings = [(1, 0)] if exposure_us is None else [(1, 2), (3, exposure_us)]
+        self._set_integer_features(settings, "exposure")
+
+    def set_white_balance(self, red, blue):
+        """Request only the public R/B features. Verify on delivered frames."""
+        if any(type(code) is not int or not 0 <= code <= 799 for code in (red, blue)):
+            raise ValueError("Nikon white-balance codes must be integers in 0..799")
+        self._set_integer_features([(18, red), (19, blue)], "white balance")
+
+    def _set_integer_features(self, settings, label):
         if (C.sizeof(abi.Variant), C.sizeof(abi.FeatureValue),
                 abi.FeatureValue.variant.offset, abi.FeatureValue.transfer_size.offset,
                 C.sizeof(abi.FeatureVector), abi.FeatureVector.values.offset) != (520, 536, 8, 528, 24, 16):
             raise RuntimeError("Nikon feature binding requires the Windows x64 SDK layout")
-        settings = [(1, 0)] if exposure_us is None else [(1, 2), (3, exposure_us)]
         values = (abi.FeatureValue * len(settings))()
         for feature, (feature_id, _) in zip(values, settings):
             feature.id = feature_id
@@ -118,15 +133,15 @@ class NikonCamera:
         for function in (get_features, set_features):
             function.argtypes = [C.c_uint32, C.POINTER(abi.FeatureVector)]
             function.restype = C.c_int32
-        abi.ok(get_features(self.handle, C.byref(vector)), "read exposure features")
+        abi.ok(get_features(self.handle, C.byref(vector)), f"read {label} features")
         if (vector.count, vector.capacity, C.cast(vector.values, C.c_void_p).value) != (
                 len(values), len(values), C.addressof(values)):
-            raise RuntimeError("SDK returned an unexpected exposure feature vector")
+            raise RuntimeError(f"SDK returned an unexpected {label} feature vector")
         for feature, (feature_id, value) in zip(values, settings):
             if feature.id != feature_id or feature.variant.type not in (1, 2):
-                raise RuntimeError(f"Unexpected exposure feature representation: {feature_id}")
+                raise RuntimeError(f"Unexpected {label} feature representation: {feature_id}")
             feature.variant.data.uint32 = value
-        abi.ok(set_features(self.handle, C.byref(vector)), "set camera exposure")
+        abi.ok(set_features(self.handle, C.byref(vector)), f"set camera {label}")
 
     def __enter__(self):
         try:

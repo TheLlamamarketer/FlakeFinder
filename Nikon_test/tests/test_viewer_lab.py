@@ -33,15 +33,16 @@ class ViewerLabTests(unittest.TestCase):
                 self.assertEqual(result['first_frame_s'], .5)
                 self.assertEqual(result['stable_from_s'], None if unstable else 2.5)
 
-    def test_viewer_jog_requires_bounds_and_z_command_scale(self):
+    def test_viewer_jog_requires_bounds_and_rejects_a_custom_z_scale(self):
         command = parser()
         self.assertIsNone(options(command.parse_args(['view'])))
         read_only = options(command.parse_args(['view', '--xyz']))
         self.assertIsNone(read_only['xy_bounds'])
         self.assertIsNone(read_only['z_bounds'])
-        for args in (['--allow-jog'], ['--allow-jog', '--z-bounds', '77', '80']):
-            with self.assertRaises(ValueError):
-                options(command.parse_args(['view', *args]))
+        with self.assertRaises(ValueError):
+            options(command.parse_args(['view', '--allow-jog']))
+        with self.assertRaises(SystemExit):
+            command.parse_args(['view', '--z-command-units-per-um', '10'])
 
     def test_default_qt_z_controls_wait_for_bounds_and_launch_bounds_enable_z(self):
         command = parser()
@@ -52,9 +53,10 @@ class ViewerLabTests(unittest.TestCase):
         self.assertTrue(initial['read_rotation'])
         self.assertTrue(initial['objective_switch'])
         configured = options(command.parse_args([
-            'view', '--z-bounds', '60', '120', '--z-command-units-per-um', '20',
+            'view', '--z-bounds', '60', '120',
         ]))
         self.assertEqual(configured['z_bounds'], [60, 120])
+        self.assertEqual(configured['scale'], 20)
         self.assertIsNone(configured['xy_bounds'])
 
     def test_objective_selection_opts_in_and_requires_qt(self):

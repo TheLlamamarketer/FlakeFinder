@@ -6,7 +6,7 @@ import socket
 from types import SimpleNamespace
 import time
 
-from .config import MotionSettings
+from .config import NIKON_Z_UNITS_PER_UM, MotionSettings
 from .focus_experiment import real_z
 from .motion import TangoXY, wait_at
 from .z_diagnostics import read_property
@@ -56,15 +56,13 @@ def options(args, *, default_z=False):
     if jog and xy_bounds and not 0.001 < args.xy_step_mm <= 0.05:
         raise ValueError('XY jog step must be >0.001 and <=0.05 mm')
     if z_bounds:
-        scale = args.z_command_units_per_um
-        if scale is None or not math.isfinite(scale) or scale <= 0:
-            raise ValueError('Z jog requires a verified --z-command-units-per-um')
+        scale = NIKON_Z_UNITS_PER_UM
         if not .05 <= args.z_step_um <= 1 or abs(round(args.z_step_um*scale)/scale-args.z_step_um) > .02:
             raise ValueError('Z jog must be 0.05..1 um and representable at the verified command scale')
     return {'xy_port': args.xy_port, 'xy_baud': args.xy_baud,
             'xy_bounds': xy_bounds, 'z_bounds': z_bounds,
             'xy_step': args.xy_step_mm, 'z_step': args.z_step_um,
-            'scale': args.z_command_units_per_um, 'objective_switch': objective_switch,
+            'scale': NIKON_Z_UNITS_PER_UM, 'objective_switch': objective_switch,
             'rotation_bounds': r_bounds, 'read_rotation': default_z or bool(r_bounds),
             'lab_native_rotation': (socket.gethostname().casefold() == 'bolotin18'
                                     and args.xy_port.casefold() == 'com7'),

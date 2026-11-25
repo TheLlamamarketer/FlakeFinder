@@ -201,7 +201,7 @@ class LiveViewTests(unittest.TestCase):
             )
             with patch.object(qt.QInputDialog, "getText", return_value=("", False)) as dialog:
                 viewer.configure_z()
-            self.assertEqual(dialog.call_args.kwargs["text"], "666.1 670.1 20")
+            self.assertEqual(dialog.call_args.kwargs["text"], "666.1 670.1")
             viewer.close()
             app.processEvents()
 

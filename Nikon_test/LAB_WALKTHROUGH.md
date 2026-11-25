@@ -21,7 +21,7 @@ Start the viewer on BOLOTIN18 after releasing the camera and Tango port from oth
 python -m Nikon_test.calibration view --backend qt --xyz --output-root $out
 ```
 
-In the Stage panel, use the **Objective** dropdown to switch lenses. For Z jogs and the slider, enter the cleared range under **Set Z bounds** or launch with `--z-bounds ZMIN ZMAX --z-command-units-per-um 20`.
+In the Stage panel, use the **Objective** dropdown to switch lenses. For Z jogs and the slider, enter the cleared range under **Set Z bounds** or launch with `--z-bounds ZMIN ZMAX`.
 
 **Rotate stage…** takes one absolute target. On BOLOTIN18 the target is the native Tango **R** coordinate. The dialog shows the current value and the permitted range. Check clearance along the path and press **OK** to start the rotation.
 
@@ -37,6 +37,10 @@ The command prints the native third-axis value and the unit code. It includes a 
 
 Run the PowerShell blocks for the stationary Nikon and camera tests, reviewed Z route, first- and second-frame timing, and optional XY check. The commands locate the generated recipe and run folders. [Two-frame acquisition test runbook](TWO_FRAME_TEST_RUNBOOK.md)
 
+## Test color, other objectives and focus planes
+
+Run the stationary white-balance and exposure tests, 5×–20× focus sweeps, or the independent 50× plane checks. [Color, focus planes and objective tests](COLOR_AND_PLANE_LAB.md)
+
 ## Replay the saved timing trace at home
 
 Replay the 23 November Uni trace or read a new session copied from the lab PC. [Offline commands](TWO_FRAME_TEST_RUNBOOK.md#offline-commands)
@@ -49,7 +53,7 @@ On the lab PC, center a cross at 50×, read the starting Z in the viewer and clo
 $zMin = Read-Host 'Approved absolute lower Z (um, decimal point)'
 $zMax = Read-Host 'Approved absolute upper Z (um, decimal point)'
 if ((Read-Host 'After checking clearance and exclusive control, type YES to capture') -eq 'YES') {
-    python -m Nikon_test.run_focus_stack --objective 50 --half-range 0.5 --step 0.1 --z-min $zMin --z-max $zMax --command-units-per-um 20 --allow-motion --output-root $out
+    python -m Nikon_test.run_focus_stack --objective 50 --half-range 0.5 --step 0.1 --z-min $zMin --z-max $zMax --allow-motion --output-root $out
 }
 ```
 

@@ -8,6 +8,9 @@ from pathlib import Path
 import numpy as np
 
 
+NIKON_Z_UNITS_PER_UM = 20  # BOLOTIN18 MoveRelative units. Position already reads in µm.
+
+
 def positive(value, name, allow_zero=False):
     if not isinstance(value, (int, float)) or not math.isfinite(value):
         raise ValueError(f"{name} must be finite")

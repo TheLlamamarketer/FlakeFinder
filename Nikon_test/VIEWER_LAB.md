@@ -43,18 +43,22 @@ about 5 to 6 camera fps. OpenCV shows the exposure mode in its status line.
 ## Viewer jogs
 
 The PyQt6 viewer shows live Z, a slider, and Z jog buttons in the **Stage** panel. **Set Z bounds**
-suggests a range 2 um below and above live Z and the verified lab command
-scale of 20 units per um. Accept or edit the three values for the current
-sample and objective. The bounds apply for that session. The controls
-become active when live Z is inside the interval and the preview is ready.
+suggests bounds 2 µm below and above live Z. Accept or edit the two values
+for the current sample and objective. Z controls become active when live Z
+is within the approved interval and the preview is ready.
 
-To supply the same settings at launch, use `--z-bounds` and
-`--z-command-units-per-um`. Z does not need `--allow-jog`. XY continues to
-require `--allow-jog` and its own approved bounds.
+To supply those bounds at launch, use `--z-bounds ZMIN ZMAX` in µm.
+The viewer uses the verified Nikon conversion of 20 command units per µm.
+The default `--z-step-um 0.25` moves 0.25 µm.
 
-The first physical movement with this viewer implementation requires explicit approval under the lab rules. At the instrument, confirm the connected controllers, exclusive control and clearance for the actual objective and sample. Use the verified Tango units and Nikon command scale. Choose bounds inside the approved clearance region for the session. While startup measurement is running or the preview is paused or stale, the viewer holds jog requests.
+Before the first physical movement with this viewer implementation, explicitly
+approve the controller, exclusive control and clearance for the actual objective
+and sample. The viewer holds jog requests while startup measurement is running
+or the preview is paused or stale.
 
-Supply `--allow-jog` and `--xy-bounds XMIN XMAX YMIN YMAX` in verified Tango mm to enable XY. `--xy-port` and `--xy-baud` default to the previously observed COM7 and 9600. The default `--xy-step-mm 0.01` moves 10 µm along one axis. Supply `--z-bounds ZMIN ZMAX` in µm plus `--z-command-units-per-um SCALE` to enable Z. The default `--z-step-um 0.25` moves 0.25 µm. NikonFocus's wrapper multiplies by 20. Use 20 when the wrapper convention has been verified on the lab PC. The viewer uses the approved bounds independently for the enabled axes.
+For XY, supply `--allow-jog` and `--xy-bounds XMIN XMAX YMIN YMAX` in verified
+Tango mm. Port and baud default to COM7 and 9600. The default
+`--xy-step-mm 0.01` moves 10 µm along one axis.
 
 Use the live readback and enter bounds for the current mounting in the Stage panel. [Start the viewer](LAB_WALKTHROUGH.md#live-viewer-and-rotation-readback)
 

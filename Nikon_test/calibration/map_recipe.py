@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .config import Objective
+from .config import NIKON_Z_UNITS_PER_UM, Objective
 from .crosses import load_template
 from .geometry import centering_move
 from .motion import make_plan
@@ -15,7 +15,7 @@ from .motion import make_plan
 # coarse half-width, coarse step, fine half-width, fine step
 PROFILES = {5: (12, 3, 4, 1), 10: (8, 2, 3, .5), 20: (4, 1, 1.5, .25),
             50: (1.5, .3, .8, .2), 100: (1, .2, .5, .05)}
-Z_SCALE = 20  # BOLOTIN18: MoveRelative raw units per um; Position already reports um
+Z_SCALE = NIKON_Z_UNITS_PER_UM
 Z_TOL = .02
 XY_TOL_MM = .0005
 

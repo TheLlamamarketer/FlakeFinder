@@ -11,7 +11,7 @@ import time
 
 import numpy as np
 
-from .config import MotionSettings, Objective, load_config, z_positions
+from .config import NIKON_Z_UNITS_PER_UM, MotionSettings, Objective, load_config, z_positions
 from .images import new_run_directory, write_json, write_tiff
 
 
@@ -37,7 +37,8 @@ def parser():
     p.add_argument("--z-bounds",type=float,nargs=2,metavar=("ZMIN","ZMAX"),help="Approved Nikon Z bounds in um")
     p.add_argument("--xy-step-mm",type=float,default=.01)
     p.add_argument("--z-step-um",type=float,default=.25)
-    p.add_argument("--z-command-units-per-um",type=float,help="Verified Nikon movement command scaling")
+    p.add_argument("--z-command-units-per-um", type=float, choices=(NIKON_Z_UNITS_PER_UM,),
+                   help=argparse.SUPPRESS)  # Accept older commands with the verified value.
     p.add_argument("--dll",type=Path)
     p.add_argument("--index",type=int)
     p.add_argument("--timeout",type=float,default=10)

@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from Nikon_test.calibration.config import NIKON_Z_UNITS_PER_UM
 
 
 def parser():
@@ -17,8 +18,8 @@ def parser():
     p.add_argument('--step', type=float, required=True, help='Z spacing in um')
     p.add_argument('--z-min', type=float, help='Approved lower limit in um (defaults to the lower endpoint)')
     p.add_argument('--z-max', type=float, help='Approved upper limit in um (defaults to the upper endpoint)')
-    p.add_argument('--command-units-per-um', type=float, required=True,
-                   help='Verified command scale; old NikonFocus uses 20. Readback stays in um.')
+    p.add_argument('--command-units-per-um', type=float, choices=(NIKON_Z_UNITS_PER_UM,),
+                   default=NIKON_Z_UNITS_PER_UM, help=argparse.SUPPRESS)
     p.add_argument('--allow-motion', action='store_true')
     p.add_argument('--repeats', type=int, choices=(2,), default=2)
     p.add_argument('--settle', type=float, default=0.1, help='Stable readback duration in seconds (default: 0.1)')

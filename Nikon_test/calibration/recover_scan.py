@@ -376,8 +376,37 @@ class Scan:
                     direction_gap_exceeds_step=gap > cfg["fine_step_um"],
                     image_metadata=frame.metadata)
 
+    def fixed_visit(self, site):
+        """Measure a predicted height with one pair and no focus search or XY correction."""
+        nominal = np.array([site["x_um"], site["y_um"]])
+        self.move_xy(nominal/1000)
+        self.move_z(site["fixed_z_um"])
+        pair = self.frames(("fresh", "repeat"), "verification")
+        first, xy, _ = pair[0]
+        mid = (np.array(self.cfg["frame_wh"])-1)/2
+        crosses = [cross for cross in detect_crosses(first.pixels, self.obj)
+                   if np.linalg.norm(1000*xy + self.matrix@([cross.x, cross.y]-mid) - nominal) < self.radius]
+        if len(crosses) != 1:
+            raise SiteRejected("predicted_frame_does_not_uniquely_identify_cross")
+        tracker = CrossTracker(first.pixels, crosses, self.obj.tracking_radius_px, self.obj.tracking_threshold)
+        score, actual, xy, shift, frame = self.sample_group(
+            tracker, "verification", site["fixed_z_um"], pair)
+        cross = crosses[0]
+        measured_xy = 1000*xy + self.matrix@(np.array([cross.x, cross.y])+shift-mid)
+        path = site["id"]+".png"
+        save_png(self.out/path, frame.pixels)
+        site.update(status="measured", image_z_um=actual, score=score, image=path,
+                    image_metadata=frame.metadata, cross_xy_um=measured_xy.tolist())
+        reference = site.get("reference")
+        if reference and np.linalg.norm(measured_xy-reference["cross_xy_um"]) <= self.radius:
+            site.update(score_ratio=score/reference["score"],
+                        actual_minus_reference_um=actual-reference["height_um"])
 
-def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=False, preview=None):
+
+def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=False, preview=None,
+            *, reference_camera=None, reviewed_start=None):
+    from types import SimpleNamespace
+
     from .images import read_image
     template = out/"template.png"
     save_png(template, read_image(obj.template))
@@ -395,7 +424,17 @@ def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=Fal
         scan.preview = preview
         try:
             initial_xy, initial_z = scan.position()
+            if reviewed_start is not None:
+                x, y, z_start = reviewed_start
+                if np.max(abs(initial_xy-[x, y])) > XY_TOL_MM or abs(initial_z-z_start) > Z_TOL:
+                    raise RuntimeError("Live pose differs from the reviewed start")
             initial, _, _ = scan.frame()
+            for key in ("exposure_us", "gain"):
+                expected = cfg.get("expected_"+key)
+                if expected is not None and initial.metadata[key] != expected:
+                    raise RuntimeError(f"Expected camera {key}={expected}, read {initial.metadata[key]}")
+            if reference_camera is not None:
+                scan.guard.check(SimpleNamespace(metadata=reference_camera))
             scan.continuous_sweep = (preview is camera and cfg["objective"] == 50
                                      and cfg["settle_s"] == .1 and continuous_camera(initial.metadata))
             run.update(initial_xy_mm=initial_xy.tolist(), initial_z_um=initial_z,
@@ -406,7 +445,11 @@ def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=Fal
                 started = perf_counter()
                 site = {**planned, "status":"incomplete"}
                 nominal = np.array([site["x_um"], site["y_um"]])
-                if site["id"].endswith("_return"):
+                if "fixed_z_um" in site:
+                    seed, source = site["fixed_z_um"], "frozen_plane"
+                elif "seed_z_um" in planned:
+                    seed, source = planned["seed_z_um"], "reviewed_site_seed"
+                elif site["id"].endswith("_return"):
                     seed, source = cfg["seed_z_um"], "taught_return"
                 else:
                     seed, source = predict(run["sites"], nominal, cfg)
@@ -416,8 +459,11 @@ def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=Fal
                 write_json(out/"run.json", run)
                 print(f'{site["id"]}: XY {nominal} um, search around {seed:g} um', flush=True)
                 try:
-                    scan.visit(site, seed)
-                    site["prediction_error_um"] = site["height_um"]-seed
+                    if source == "frozen_plane":
+                        scan.fixed_visit(site)
+                    else:
+                        scan.visit(site, seed)
+                        site["prediction_error_um"] = site["height_um"]-seed
                 except SiteRejected as exc:
                     site.update(status="skipped", reason=str(exc))
                 site["elapsed_s"] = perf_counter()-started

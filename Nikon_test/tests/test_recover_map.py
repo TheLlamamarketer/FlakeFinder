@@ -118,6 +118,19 @@ class RecoveryTests(unittest.TestCase):
         self.assertTrue(0 < summary["mosaic"]["covered_fraction"] < 1)
         self.assertIn("xy_settled",summary["timing_s"])
 
+    def test_frozen_plane_uses_one_pair_at_the_commanded_z(self):
+        site = dict(self.sites[0], fixed_z_um=.25, reference=dict(
+            score=1., height_um=.30, cross_xy_um=[4., -3.]))
+        with patch("Nikon_test.calibration.recover_scan.Scan.sweep",
+                   side_effect=AssertionError("A frozen plane must not autofocus")):
+            run = self.collect([site])
+        measured = run["sites"][0]
+        self.assertEqual(measured["status"], "measured")
+        self.assertEqual(measured["image_z_um"], .25)
+        self.assertEqual(self.camera.count, 3)  # preflight frame plus scored pair
+        self.assertAlmostEqual(measured["actual_minus_reference_um"], -.05)
+        self.assertGreater(measured["score_ratio"], 0)
+
     def test_operator_stop_compiles_partial_map(self):
         from Nikon_test.calibration.map_preview import OperatorStop
         class Controls:

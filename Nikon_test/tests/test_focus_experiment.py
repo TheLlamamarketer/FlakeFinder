@@ -59,7 +59,7 @@ class Camera:
 class FocusExperimentTests(unittest.TestCase):
     def test_objective_argument_is_optional_and_nikon_slot_sets_magnification(self):
         cli = stack_parser().parse_args([
-            '--start-z','63','--end-z','67','--step','1','--command-units-per-um','20','--allow-motion'
+            '--start-z','63','--end-z','67','--step','1','--allow-motion'
         ])
         self.assertIsNone(cli.objective)
         self.assertEqual(cli.settle, .1)
