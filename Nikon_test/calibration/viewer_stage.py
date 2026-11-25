@@ -171,7 +171,8 @@ def worker(connection, config):
             connect = config.get('objective_switch') or config.get('default_z') or config['z_bounds'] is not None
             z = stack.enter_context(real_z(args, connect=True) if connect else real_z(args))
         except Exception as exc:
-            errors['z'] = str(exc)
+            info = getattr(exc, 'excepinfo', None)
+            errors['z'] = (info[2] if info and info[2] else str(exc))
         if z is not None and config.get('objective_switch'):
             try:
                 nose = z.owner.Nosepiece
@@ -402,6 +403,8 @@ class StageMonitor:
         xy, z = self.latest['xy'], self.latest['z']
         xy_text = f'X {xy[0]:.4f}  Y {xy[1]:.4f} (Tango native)' if xy is not None else 'XY unavailable'
         z_text = f'Z {z:.4f} um' if z is not None else 'Z unavailable'
+        if z is None and (error := self.latest['errors'].get('z')):
+            z_text += f' ({error})'
         if self.config.get('default_z') and not self.config['z_bounds'] and z is not None:
             z_text += ' (set Z bounds to adjust)'
         state = ('Jog locked after fault' if self.latest['motion_fault'] else

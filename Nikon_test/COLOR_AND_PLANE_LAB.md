@@ -34,18 +34,16 @@ if ($LASTEXITCODE -ne 0) { throw 'Color simulation failed.' }
 
 On the repository's saved `2d-finder/Dataset/test/Test/SiO2/mono/122.jpg`, those same multipliers raised full-frame red saturation from **1.71% to 8.75%**. The blue 99th percentile fell from **212 to 148 DN**. That is a test of what happens when gain is applied to saved 8-bit data. The live test below measures how the Nikon pipeline actually responds.
 
-**Live A/B test.** Focus a flake and bare substrate in the same field. Keep the field, illumination, gain and manual exposure fixed. Trigger must be off. Close the viewer. Enter a different red/blue code pair, for example **323 78** if the starting codes are **272 174**. These were observed settings and are comparison candidates. The command records three baseline and three changed frames, checks the actual Nikon codes and restores the starting codes with frame confirmation. The objective in this camera-only test is your label. No motion commands are sent.
+**Live A/B test.** At 50×, keep the field, illumination, gain and manual exposure fixed. Trigger must be off. Close the viewer and run this full-frame comparison. It reads the starting white balance from the camera, captures three frames at each setting, and verifies restoration of the starting codes. Choose a different test pair only if the live camera is already at red 272 and blue 174. The objective is an operator-supplied label. The test sends no stage moves.
 
 ```powershell
-$mag = Read-Host 'Selected objective, for example 50'
-$rb = (Read-Host 'Test red and blue Nikon codes, separated by a space').Trim() -split '\s+'
-$flake = (Read-Host 'Flake ROI, X Y width height').Trim() -split '\s+'
-$substrate = (Read-Host 'Adjacent bare substrate ROI, X Y width height').Trim() -split '\s+'
-python -m Nikon_test.color_test white-balance --objective $mag --rb @rb --flake-roi @flake --substrate-roi @substrate --confirm-exclusive-control --output-root "$out"
+python -m Nikon_test.color_test white-balance --objective 50 --rb 272 174 --confirm-exclusive-control --output-root "$out"
 if ($LASTEXITCODE -ne 0) { throw 'Inspect results.json and confirm the live camera settings before continuing.' }
 ```
 
-Success means the expected codes appear in fresh frames, gain and exposure stay fixed, and the starting codes are confirmed after restore. If Nikon rejects the feature IDs or the delivered codes fail to change, keep the failed run and its error. If restoration fails, inspect the live settings before another test. Compare `contrast_rgb` across the repeated frames and look at `ceiling_fraction` and `floor_fraction` per channel. Repeat on another flake or neutral reference before choosing a fixed profile. To check reproducibility after a camera reopen, repeat the same command and compare the delivered codes and contrast. This is the test for deciding whether to make the explicit profile the startup default.
+The default comparison reports full-frame RGB means, percentiles and clipping. To measure one flake's contrast, include both optional arguments, `--flake-roi X Y WIDTH HEIGHT` and `--substrate-roi X Y WIDTH HEIGHT`, using original-image pixels. The saved frames can also be analyzed with those regions later.
+
+Success means the expected codes appear in fresh frames, gain and exposure stay fixed, and the starting codes are confirmed after restore. If Nikon rejects the feature IDs or the delivered codes fail to change, keep the failed run and its error. If restoration fails, inspect the live settings before another test. Compare `mean_rgb`, `ceiling_fraction`, and `floor_fraction` per channel across the repeated frames. If you supplied both regions, also compare `contrast_rgb`. Repeat on another flake or neutral reference before choosing a fixed profile. To check reproducibility after a camera reopen, repeat the same command and compare the delivered codes and contrast. This is the test for deciding whether to make the explicit profile the startup default.
 
 ## 2. Test exposure and focus at 5×, 10× and 20×
 

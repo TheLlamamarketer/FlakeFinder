@@ -78,6 +78,23 @@ class MotionTests(unittest.TestCase):
         self.assertIn(b"moa 0.100000000 0.200000000\r\n",serial.commands)
         self.assertTrue(all(b"!pos" not in c for c in serial.commands))
 
+    def test_tango_position_consumes_successful_move_completion(self):
+        serial = Mock()
+        serial.read_until.side_effect = [b"@@@-.\r", b"42.7968 29.5811 190.5\r"]
+        tango = TangoXY(settings(), True, serial)
+        self.assertEqual(tango.axes_native(3), [42.7968, 29.5811, 190.5])
+        serial.write.assert_called_once_with(b"?pos\r\n")
+
+    def test_tango_position_stops_on_fault_or_missing_position(self):
+        for replies in ([b"E@@-.\r"], [b"@@@-.\r", b""], [b"42.7968 29.5811"]):
+            with self.subTest(replies=replies):
+                serial = Mock()
+                serial.read_until.side_effect = replies
+                with self.assertRaisesRegex(RuntimeError, "Invalid Tango position response"):
+                    TangoXY(settings(), True, serial).position_native()
+                self.assertEqual(serial.read_until.call_count, len(replies))
+                serial.write.assert_called_once_with(b"?pos\r\n")
+
     def test_tango_rotation_uses_only_rotary_axis(self):
         serial = Mock()
         serial.write.side_effect = len

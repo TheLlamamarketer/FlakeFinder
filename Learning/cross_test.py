@@ -38,20 +38,15 @@ def pad_reflect(image, p, axis):
 
     if axis == 0:
         padded = np.empty((H + 2*p, W), dtype=image.dtype)
-        indicies = np.empty(W+2*p, dtype=np.int64)
-        for j in range(W + 2*p):
-            indicies[j] = reflect_index(j - p, W)
         for i in range(H + 2*p):
-            for j in range(W + 2*p):
-                padded[i, j] = image[i, indicies[j]]
+            for j in range(W):
+                padded[i, j] = image[reflect_index(i-p, H), j]
                 
     else:
         padded = np.empty((H, W + 2*p), dtype=image.dtype)
-        padded[:, p:p+W] = image
-
         for i in range(H):
-            for j in range(p):
-                padded[i, j] = 1
+            for j in range(W+2*p):
+                padded[i, j] = image[i, reflect_index(j-p, W)]
 
     return padded
 

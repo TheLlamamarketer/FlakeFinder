@@ -1,6 +1,7 @@
 """Opt-in bounded movement through the installed Nikon and Tango interfaces."""
 
 import math
+import re
 import time
 import warnings
 
@@ -158,9 +159,14 @@ class TangoXY:
     def axes_native(self, count=2):
         self.serial.reset_input_buffer()
         self.serial.write(b"?pos\r\n")
-        response = self.serial.read_until(b"\r").decode("ascii").strip()
+        reply = self.serial.read_until(b"\r")
+        # Tango autostatus can send a successful move completion ahead of ?pos.
+        # Wait for the outstanding query's reply without sending another command.
+        if re.fullmatch(rb"[@J]{2}[@J-]{2}\.\r", reply.lstrip(b"\n")):
+            reply = self.serial.read_until(b"\r")
+        response = reply.decode("ascii").strip()
         parts = response.split()
-        if len(parts) < count:
+        if not reply.endswith(b"\r") or len(parts) < count:
             raise RuntimeError(f"Invalid Tango position response: {response!r}")
         try:
             position = [float(part) for part in parts[:count]]

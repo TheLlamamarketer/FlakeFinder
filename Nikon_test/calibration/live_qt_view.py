@@ -378,6 +378,8 @@ class Viewer(QWidget):
         stack.addWidget(frame)
         self.stage_text = label("Reading stage position", muted=True, wrap=True)
         layout.addWidget(self.stage_text)
+        self.stage_reconnect_button = button("Reconnect stage", self.reconnect_stage, enabled=False)
+        layout.addWidget(self.stage_reconnect_button)
         self.rotation_button = button("Rotate stage\u2026", self.request_rotation, enabled=False)
         layout.addWidget(self.rotation_button)
         self.active_objective = label("Objective unavailable", wrap=True)
@@ -548,11 +550,15 @@ class Viewer(QWidget):
         except ValueError as exc:
             self.message.setText(f"Z bounds not set: {exc}")
             return
-        self.stage.close()
-        self.stage = None
-        self.stage = open_stage(self.context, new_args, self.evidence, default_z=True)
         self.args = new_args
-        self.message.setText("Checking live Z against the new bounds.")
+        self.reconnect_stage()
+
+    def reconnect_stage(self):
+        if self.closing or not self.z_setup_available():
+            return
+        self.stage.close()
+        self.stage = open_stage(self.context, self.args, self.evidence, default_z=True)
+        self.message.setText("Reading Nikon and Tango positions.")
 
     def set_z_slider_range(self, args):
         lo, hi = args.z_bounds or (0, 1)
@@ -747,7 +753,10 @@ class Viewer(QWidget):
 
     def update_stage(self, live):
         self.stage_text.setText(self.stage.tick(live))
-        self.z_setup_button.setEnabled(self.z_setup_available())
+        stage_idle = self.z_setup_available()
+        self.stage_reconnect_button.setEnabled(stage_idle)
+        self.z_setup_button.setEnabled(stage_idle and self.stage.latest is not None
+                                       and self.stage.latest["z"] is not None)
         if self.objective_selector is not None:
             self.update_objective_controls(live)
         idle = not (self.stage.queued_jog or isinstance(self.stage.pending, tuple))

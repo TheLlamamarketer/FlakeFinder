@@ -17,6 +17,13 @@ Use the established Nikon startup sequence, then close other camera consumers be
 
 The startup estimate compares one-second bins against the median of the final three bins. The tolerances are 1% for brightness, 5% for Tenengrad and 20% for frame count, with matching exposure/gain/mode/format. At least three consecutive bins must agree through the end of the measurement. “No plateau” means the selected window and scene did not meet that criterion. The clock starts at SDK acquisition startup. To study lamp or camera power-on warm-up, record the time since power-on separately. Illumination drift, focus movement, auto exposure and an untextured scene can affect the interpretation. Use a 30–60 second repeat with the same scene and settings if you need to distinguish later drift from startup settling.
 
+## Restore Nikon controls
+
+If the Stage panel reports that the Nikon instrument list is unavailable, release
+the microscope controller from LabVIEW or NIS-Elements, then click **Reconnect
+stage**. Check that the Z height and active objective reappear. **Set Z bounds**
+controls the jog and slider range.
+
 ## Physical stage rotation
 
 In the Stage panel, click **Rotate stage…**, enter one absolute target in the units shown, and press **OK** to start the move. Check sample and objective clearance along the path before entering the target. The viewer checks the current XYZ and rotary readbacks, enforces the displayed limits, and monitors the move.
