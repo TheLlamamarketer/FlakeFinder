@@ -99,6 +99,8 @@ $tLow = Join-Path $opt "$loMag/A0/template.png"
 
 **Acceptance and fallback.** Require two independent image shifts, held-out A1 registration within max(1 µm, 3 px), accepted interior bidirectional peaks, a bracketed 90%-LoG width, and direction/return Z gaps within max(one sampled step, 0.10 µm). Inspect `ready` for both objectives. Outputs are under `objective-points`, `envelopes` and `optics-primary`. Keep failed acquisitions. If 20× cannot qualify and 10× can, set `$loMag = 10`, run `Objective-Series $loMag 10 1.25`, and use a fresh output directory for the combined objective analysis. If the 50× geometry or profile cannot be established, finish stationary work and keep predicted motion pending.
 
+Friday stacks average two RGB crops before focus scoring and retain both originals. Use `--frames 1` for a deliberate single-frame timing run. At 50× the tested 40 ms/gain 100 and 60 ms/gain 200 profiles use the continuous short-move path for consecutive moves up to 0.30 µm. The collector checks pose at block boundaries. Large moves and other profiles use the stationary path. Pass `--stationary` to acquire stationary reference pairs on the same route. Full frames are saved as lossless uncompressed TIFF, with each original crop in PNG.
+
 After a successful 10× substitution, use `ff -m Nikon_test.friday objectives $opt "$out/optics-fallback" --magnifications 50 $loMag`, set `$optics = Join-Path $out 'optics-fallback/objectives.json'`, and set `$tLow = Join-Path $opt "$loMag/A0/template.png"`.
 
 ## 3. Sparse 50× surface · 56 min
@@ -222,6 +224,12 @@ $opticsExtended = Join-Path $out 'optics-extended/objectives.json'
 ```
 
 An original marked frame verifies each visible physical edge. Capture two distinct `_1` and `_2` positions per side for corner/transform estimation. Record unavailable boundaries or additional objectives as pending. Use center fiducials if an edge remains uncertain.
+
+### Minimal manual chip-edge focus check
+
+Teach three distinct positions on each physical edge at 50×. Center the boundary, roughly focus it, wait for fresh XYZ and save one original TIFF with S at each site. Import each batch with `python -m Nikon_test.chip_edge_focus teach SIDE OPTICS RUN TIFF1 TIFF2 TIFF3` and inspect the three crops. Starting at each taught pose, use the approved local envelope and `python -m Nikon_test.friday stack POINT STACK --half 1.2 --step .2 --roi X Y W H --envelope ENVELOPE --approve-motion` to acquire two frames at each Z in both directions. Use the four stack_roi values in the site's observation.json and a stack folder under RUN/stacks named for the site. Keep cropped edges straight and clear of chips or corners. Use the recorded mount and restore the same 50× profile throughout.
+
+Run `python -m Nikon_test.chip_edge_focus review RUN INTERIOR_COMPARISON` to fit the edge-only plane and score it against the original interior anchor and holdout crosses. Keep rejected stacks and compare manual Z, fitted Z, edge residuals and independent cross errors. Two accepted stacks on each side provide a redundancy check. A same-cross before/after reference helps assess any drift between the edge and interior runs.
 
 ## 7. Close and record · 15 min
 

@@ -225,6 +225,39 @@ class LiveViewTests(unittest.TestCase):
             viewer.close()
             app.processEvents()
 
+    def test_measured_exposure_applies_only_on_confirmed_objective_switch(self):
+        from Nikon_test.calibration.cli import parser
+        from Nikon_test.calibration import live_qt_view as qt
+
+        app = qt_app()
+        with tempfile.TemporaryDirectory() as folder:
+            viewer = qt.Viewer(parser().parse_args(["view"]), Path(folder))
+            payload = bytearray(256)
+            for offset, value in ((124, 322), (126, 79), (130, 100)):
+                payload[offset:offset+2] = value.to_bytes(2, "little")
+            metadata = dict(exposure_mode=2, exposure_us=58600, gain=200, color=1,
+                            width=2880, height=2048, trigger_mode=0, sdk_image_info_hex=payload.hex())
+            viewer.frame = SimpleNamespace(metadata=metadata)
+            move = dict(axis="objective", start=4, target=3, actual=3)
+            reading = dict(objective_slot=3, objective_slots={3:20, 4:50})
+            with patch.object(viewer, "camera_live", return_value=True), patch.object(
+                viewer, "request_camera_control"
+            ) as control:
+                viewer.match_switch_exposure(move, reading)
+                viewer.match_brightness.setChecked(True)
+                viewer.match_switch_exposure(dict(move, error="failed"), reading)
+                viewer.match_switch_exposure(move, dict(reading, objective_slot=4))
+                control.assert_not_called()
+                viewer.match_switch_exposure(move, reading)
+                control.assert_called_once_with("exposure", 12500)
+                control.reset_mock()
+                metadata["gain"] = 100
+                viewer.match_switch_exposure(move, reading)
+                control.assert_not_called()
+            viewer.frame = None
+            viewer.close()
+            app.processEvents()
+
     def test_rotation_submits_native_target_without_second_dialog(self):
         from Nikon_test.calibration.cli import parser
         from Nikon_test.calibration import live_qt_view as qt

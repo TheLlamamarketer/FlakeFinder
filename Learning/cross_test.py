@@ -207,7 +207,7 @@ response = convolve_LoG(blurred, g, g2)
 focus_score = focus_score_LoG(blurred, g, g2)
 
 print(focus_score)
-"""
+
 chunk = 50
 repeats = 5
 
@@ -236,7 +236,7 @@ for name, times in [
     print(f"Mean:    {np.mean(times):.3f} ms")
     print(f"Std:     {np.std(times):.3f} ms")
     print(f"Maximum: {np.max(times):.3f} ms")
-"""
+
 
 set_num_threads(4)
 

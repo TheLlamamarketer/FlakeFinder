@@ -178,6 +178,42 @@ class FocusExperimentTests(unittest.TestCase):
             report(out,result)
             self.assertTrue((out/'focus_curves.png').exists())
 
+    def test_fast_pair_uses_verified_blocks_and_scores_the_pixel_mean(self):
+        class Preview(Camera):
+            def checkpoint(self):
+                pass
+
+            def next_frame(self, timeout):
+                frame = super().next_frame(timeout)
+                pixels = frame.pixels.copy()
+                if self.number % 2:
+                    pixels = np.roll(pixels, 2, axis=0)
+                return Frame(pixels, dict(frame.metadata, sdk_end_time64=self.number))
+
+            fresh_frame = next_frame
+
+        drive = Drive()
+        args = options(objective=50, half_range=.6, step=.2, fast_short_moves=True,
+                       uncompressed_full_frames=True, full_frames=True)
+        pose = dict(stage_mm=[43., 25.], stage_rotation_deg=0.)
+        with tempfile.TemporaryDirectory() as temp, (
+            patch("Nikon_test.calibration.focus_experiment.MapPreview", Preview)
+        ), patch("Nikon_test.calibration.recover_scan.continuous_camera", return_value=True):
+            out = Path(temp)
+            result = collect(Preview(drive), RelativeZ(drive,args), args, out, verify_xy=lambda:pose)
+            self.assertEqual(result["score_input"], "mean_rgb_pixels")
+            fast = [r for r in result["frames"] if r["fast_block"] is not None]
+            self.assertEqual(len(fast), 24)
+            self.assertTrue(all(r["pose_source"] == "in_range_before_capture" for r in fast))
+            self.assertEqual(len(list(out.glob("full_*.tiff"))), 14)
+            first, second = fast[:2]
+            pixels = [cv2.imread(str(out/r["path"])) for r in (first,second)]
+            averaged = cv2.addWeighted(pixels[0], .5, pixels[1], .5, 0)
+            self.assertAlmostEqual(first["combined_log_energy"], log_energy(averaged, args.sigma))
+            self.assertEqual(first["combined_log_energy"], second["combined_log_energy"])
+            self.assertNotAlmostEqual(first["combined_log_energy"], (first["log_energy"]+second["log_energy"])/2)
+            self.assertAlmostEqual(result["final_z_um"], 78.15)
+
     def test_height_check_flags_disagreement_and_blocks_mixed_objectives(self):
         fit = dict(accepted=True, z_um=78., z_positions_um=[77.,77.5,78.,78.5,79.], flags=[])
         stack = dict(status='complete', objective=20, settings={'sigma':1.},

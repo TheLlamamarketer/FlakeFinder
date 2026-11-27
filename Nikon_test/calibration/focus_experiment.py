@@ -1,4 +1,6 @@
 """Small step-and-settle experiment; no XY control or optional COM probes."""
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import csv
@@ -12,7 +14,7 @@ import numpy as np
 
 from .camera import ConstantSettings, NikonCamera
 from .focus import estimate_focus, tenengrad
-from .images import gray, write_json
+from .images import gray, write_json, write_tiff
 from .local_output import local_run_path
 from .map_preview import MapPreview, OperatorStop
 from .motion import wait_at
@@ -251,7 +253,8 @@ def summarize(rows):
         for direction in ('forward', 'reverse'):
             selected = [r for r in rows if r['direction'] == direction]
             fits[direction] = estimate_focus([r['z_um'] for r in selected],
-                [r[metric] for r in selected], sample_groups=[r['target_um'] for r in selected])
+                [r.get(f'combined_{metric}', r[metric]) for r in selected],
+                sample_groups=[r['target_um'] for r in selected])
         a, b = fits['forward'], fits['reverse']
         fits['direction_difference_um'] = abs(a['z_um']-b['z_um']) if a['accepted'] and b['accepted'] else None
         result[metric] = fits
@@ -262,10 +265,12 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
     """Dependencies are injected only for offline tests; CLI always uses hardware."""
     out = Path(directory)
     rows = []
+    score_input = {1: 'single_frame', 2: 'mean_rgb_pixels'}.get(args.repeats, 'median_frame_scores')
     journal = {'status': 'incomplete', 'objective': args.objective, 'frames': rows,
                'settings': {k: str(v) if isinstance(v, Path) else v for k,v in vars(args).items()},
                'readback_units': 'um, no division by command scale',
-               'note': 'Step-and-settle association; optical exposure timing is not independently verified.'}
+               'score_input': score_input,
+               'note': 'Exposure timing is not independently verified. See pose_source for each height.'}
     journal.update(context or {})
     write_json(out/'stack.json', journal)
     (out/'SUMMARY.md').write_text('# Focus stack\n\nINCOMPLETE: acquisition started. If no final summary appears, inspect stack.json for the last operation. No automatic return is guaranteed after a native crash.\n')
@@ -280,7 +285,67 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
     best = None
     crop_only = getattr(args,'crop_only',False)
     motion_attempted = False
+    image_writer = stream = writer = None
+    pending_heights = deque()
     start_time = time.perf_counter()
+
+    def write_height(first_index, common, pair, crops):
+        combined_log = combined_tenengrad = None
+        if len(crops) == 2:
+            averaged = cv2.addWeighted(crops[0], .5, crops[1], .5, 0)
+            combined_log = log_energy(averaged, args.sigma)
+            combined_tenengrad = tenengrad(averaged)
+        records = []
+        best_at_height = None
+        for repeat, (frame, crop) in enumerate(zip(pair, crops)):
+            index = first_index + repeat
+            row = {**common, 'repeat':repeat, 'elapsed_s':time.perf_counter()-start_time,
+                   'frame_number':frame.metadata['frame_number'],
+                   'log_energy':log_energy(crop,args.sigma), 'tenengrad':tenengrad(crop),
+                   'mean':float(gray(crop).mean()),
+                   'clipped_channel_fraction':float(np.mean(crop == np.iinfo(crop.dtype).max)),
+                   'path':f'roi_{index:04d}.png'}
+            if repeat:
+                row.update(move_settle_s=0., acquire_readback_s=0.)
+            if combined_log is not None:
+                row.update(combined_log_energy=combined_log, combined_tenengrad=combined_tenengrad)
+            save_png(out/row['path'], crop)
+            if getattr(args, 'full_frames', False):
+                row['full_frame_path'] = ''
+                if repeat == 0:
+                    if getattr(args, 'uncompressed_full_frames', False):
+                        row['full_frame_path'] = f'full_{index:04d}.tiff'
+                        write_tiff(out/row['full_frame_path'], frame.pixels, frame.metadata)
+                    else:
+                        row['full_frame_path'] = f'full_{index:04d}.png'
+                        save_png(out/row['full_frame_path'], frame.pixels)
+            records.append((row, frame.metadata))
+            if best_at_height is None or row['log_energy'] > best_at_height[0]:
+                pixels = crop if crop_only else frame.pixels
+                best_at_height = (row['log_energy'], pixels, dict(row), frame.metadata)
+        return records, best_at_height
+
+    def commit_height(result):
+        nonlocal writer, best
+        records, best_at_height = result
+        if writer is None:
+            writer = csv.DictWriter(stream, fieldnames=list(records[0][0]))
+            writer.writeheader()
+        for row, metadata in records:
+            writer.writerow(row)
+            rows.append({**row, 'metadata':metadata})
+        stream.flush()
+        if best is None or best_at_height[0] > best[0]:
+            best = best_at_height
+        write_json(out/'stack.json', journal)
+        score = row.get('combined_log_energy', row['log_energy'])
+        move = records[0][0]['move_settle_s']
+        print(f'{row["direction"]:7s} Z={row["z_um"]:.4f} um  LoG={score:.5g}  move/settle={move:.3f}s', flush=True)
+
+    def finish_heights(*, wait=False):
+        while pending_heights and (wait or pending_heights[0].done()):
+            commit_height(pending_heights.popleft().result())
+
     try:
         initial = z.position()
         z.check(initial)
@@ -306,70 +371,112 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
         if x+rw > w or y+rh > h:
             raise ValueError('ROI extends outside the acquired image')
         log_energy(reference.pixels[y:y+rh,x:x+rw], args.sigma)  # validate before motion
-        journal.update(initial_z_um=initial, roi_xywh=[x,y,rw,rh], reference_metadata=reference.metadata)
+        fast_enabled = False
+        if (getattr(args, 'fast_short_moves', False) and args.objective == 50
+                and isinstance(camera, MapPreview) and verify_xy is not None):
+            from .recover_scan import CONTINUOUS_BLOCK_SIZE, SHORT_DWELL_MAX_UM, check_order, continuous_camera
+            fast_enabled = continuous_camera(reference.metadata)
+
+        def boundary(expected):
+            measured_xy = verify_xy()
+            actual = z.position()
+            z.check(actual)
+            if abs(actual-expected) > args.tolerance:
+                raise RuntimeError('Z left tolerance at the continuous block boundary')
+            return measured_xy, (actual, time.perf_counter())
+
+        if fast_enabled:
+            image_writer = ThreadPoolExecutor(max_workers=1)
+        last_target, block_id = initial, 0
+        journal.update(initial_z_um=initial, roi_xywh=[x,y,rw,rh], reference_metadata=reference.metadata,
+                       fast_short_moves_enabled=fast_enabled)
         write_json(out/'stack.json', journal)
         print(f'Z start {initial:g} um; sweep {positions[0]:g}..{positions[-1]:g} um; ROI {x,y,rw,rh}', flush=True)
-        with (out/'measurements.csv').open('x', newline='', encoding='utf8') as stream:
-            writer = None
-            for direction, targets in [('forward', positions), ('reverse', positions[::-1])]:
-                check_objective()
-                for target in targets:
-                    journal['operation'] = {'action':'move', 'target_um':float(target), 'direction':direction}
-                    write_json(out/'stack.json', journal)
-                    t0 = time.perf_counter()
-                    motion_attempted = True
+        stream = (out/'measurements.csv').open('x', newline='', encoding='utf8')
+        index = 0
+        for direction, targets in [('forward', positions), ('reverse', positions[::-1])]:
+            check_objective()
+            feedback = previous = measured_xy = None
+            moves = 0
+            for target in map(float, targets):
+                fast = fast_enabled and 0 < abs(target-last_target) <= SHORT_DWELL_MAX_UM + 1e-9
+                finish_heights(wait=not fast)
+                if len(pending_heights) >= 2:
+                    commit_height(pending_heights.popleft().result())
+                journal['operation'] = {'action':'move', 'target_um':target, 'direction':direction}
+                write_json(out/'stack.json', journal)
+                t0 = time.perf_counter()
+                motion_attempted = True
+                if isinstance(camera, MapPreview):
+                    camera.label = f'{direction} {target:.2f} um'
+                    camera.checkpoint()
+                if fast:
+                    if moves == 0:
+                        block_id += 1
+                    if feedback is None:
+                        measured_xy, feedback = boundary(last_target)
+                    before_z = z.move_from_feedback(target, feedback=feedback, expected_z=last_target)
+                    feedback = (before_z, time.perf_counter())
+                else:
+                    if moves:
+                        boundary(last_target)
+                    feedback = previous = None
+                    moves = 0
                     if isinstance(camera, MapPreview):
-                        camera.label = f'{direction} {target:.2f} um'
-                        camera.checkpoint()
                         check_objective()
                     if verify_xy is not None:
                         verify_xy()
-                    before_z = z.move(float(target))
-                    move_s = time.perf_counter()-t0
-                    t1 = time.perf_counter()
-                    pair = [camera.fresh_frame(args.timeout)]
-                    pair.extend(camera.next_frame(args.timeout) for _ in range(args.repeats-1))
+                    before_z = z.move(target)
+                move_s = time.perf_counter()-t0
+                t1 = time.perf_counter()
+                first = camera.next_frame if fast else camera.fresh_frame
+                pair = [first(args.timeout)]
+                pair.extend(camera.next_frame(args.timeout) for _ in range(args.repeats-1))
+                captured_s = time.perf_counter()-start_time
+                sample_xy = measured_xy
+                if fast:
+                    after_z = before_z
+                    metadata = [frame.metadata for frame in pair]
+                    check_order(([previous] if previous is not None else []) + metadata)
+                    previous = metadata[-1]
+                    moves += 1
+                    if moves == CONTINUOUS_BLOCK_SIZE:
+                        measured_xy, feedback = boundary(target)
+                        moves = 0
+                else:
                     after_z = z.position()
-                    measured_xy = verify_xy() if verify_xy is not None else None
-                    capture_s = time.perf_counter()-t1
-                    if max(abs(before_z-target), abs(after_z-target)) > args.tolerance:
-                        raise RuntimeError('Z readback left tolerance during acquisition')
-                    frame_ids = [frame.metadata['frame_number'] for frame in pair]
-                    if any(not 0 < (b-a) % 65536 < 32768 for a,b in zip(frame_ids, frame_ids[1:])):
-                        raise RuntimeError('Repeated or reversed frame in focus stack')
-                    for repeat, frame in enumerate(pair):
-                        guard.check(frame)
-                        if frame.pixels.shape != reference.pixels.shape or frame.pixels.dtype != reference.pixels.dtype:
-                            raise RuntimeError('Image shape/bit depth changed')
-                        crop = frame.pixels[y:y+rh,x:x+rw]
-                        row = {'direction':direction, 'target_um':float(target), 'z_before_um':before_z,
-                               'z_um':after_z, 'repeat':repeat, 'elapsed_s':time.perf_counter()-start_time,
-                               'move_settle_s':move_s if repeat == 0 else 0,
-                               'acquire_readback_s':capture_s if repeat == 0 else 0.,
-                               'frame_number':frame.metadata['frame_number'],
-                               'log_energy':log_energy(crop,args.sigma), 'tenengrad':tenengrad(crop),
-                               'mean':float(gray(crop).mean()),
-                               'clipped_channel_fraction':float(np.mean(crop == np.iinfo(crop.dtype).max)),
-                               'path':f'roi_{len(rows):04d}.png'}
-                        if measured_xy is not None:
-                            row["x_mm"], row["y_mm"] = measured_xy["stage_mm"]
-                            row["rotation_readback"] = measured_xy["stage_rotation_deg"]
-                        save_png(out/row['path'], crop)
-                        if getattr(args,'full_frames',False):
-                            row['full_frame_path'] = f'full_{len(rows):04d}.png' if repeat == 0 else ''
-                            if row['full_frame_path']:
-                                save_png(out/row['full_frame_path'], frame.pixels)
-                        if writer is None:
-                            writer = csv.DictWriter(stream, fieldnames=list(row))
-                            writer.writeheader()
-                        writer.writerow(row)
-                        stream.flush()
-                        rows.append({**row, 'metadata':frame.metadata})
-                        write_json(out/'stack.json', journal)
-                        if best is None or row['log_energy'] > best[0]:
-                            best_pixels = crop if crop_only else frame.pixels
-                            best = (row['log_energy'], best_pixels.copy(), dict(row), frame.metadata)
-                    print(f'{direction:7s} Z={after_z:.4f} um  LoG={row["log_energy"]:.5g}  move/settle={move_s:.3f}s', flush=True)
+                    sample_xy = verify_xy() if verify_xy is not None else None
+                capture_s = time.perf_counter()-t1
+                if max(abs(before_z-target), abs(after_z-target)) > args.tolerance:
+                    raise RuntimeError('Z readback left tolerance during acquisition')
+                last_target = target
+                frame_ids = [frame.metadata['frame_number'] for frame in pair]
+                if any(not 0 < (b-a) % 65536 < 32768 for a,b in zip(frame_ids, frame_ids[1:])):
+                    raise RuntimeError('Repeated or reversed frame in focus stack')
+                crops = []
+                for frame in pair:
+                    guard.check(frame)
+                    if fast and not continuous_camera(frame.metadata):
+                        raise RuntimeError('Fast stack camera profile changed')
+                    if frame.pixels.shape != reference.pixels.shape or frame.pixels.dtype != reference.pixels.dtype:
+                        raise RuntimeError('Image shape/bit depth changed')
+                    crops.append(frame.pixels[y:y+rh,x:x+rw])
+                fields = {'direction':direction, 'target_um':target, 'z_before_um':before_z, 'z_um':after_z,
+                          'captured_s':captured_s, 'fast_block':block_id if fast else None,
+                          'pose_source':'in_range_before_capture' if fast else 'after_capture',
+                          'move_settle_s':move_s, 'acquire_readback_s':capture_s}
+                if sample_xy is not None:
+                    fields["x_mm"], fields["y_mm"] = sample_xy["stage_mm"]
+                    fields["rotation_readback"] = sample_xy["stage_rotation_deg"]
+                if fast:
+                    # Frames own their pixels. At most two heights wait for scoring and local writes.
+                    pending_heights.append(image_writer.submit(write_height, index, fields, pair, crops))
+                else:
+                    commit_height(write_height(index, fields, pair, crops))
+                index += len(pair)
+            if moves:
+                boundary(last_target)
+        finish_heights(wait=True)
         check_objective()
         if verify_xy is not None:
             verify_xy()
@@ -387,6 +494,10 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
         journal.update(status='complete', operation={'action':'finished'}, elapsed_s=time.perf_counter()-start_time)
         write_json(out/'stack.json', journal)
     except OperatorStop:
+        try:
+            finish_heights(wait=True)
+        except Exception as write_exc:
+            journal['image_write_error'] = str(write_exc)
         journal.update(status='stopped', elapsed_s=time.perf_counter()-start_time)
         if best is not None:
             save_png(out/'best_sample.png',best[1])
@@ -400,9 +511,18 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
                 z.abort()
             except Exception as abort_exc:
                 journal['abort_error'] = str(abort_exc)
+        try:
+            finish_heights(wait=True)
+        except Exception as write_exc:
+            journal['image_write_error'] = str(write_exc)
         write_json(out/'stack.json', journal)
         (out/'SUMMARY.md').write_text(f'# Focus stack\n\nFAILED: {journal["error"]}\n\nRetained {len(rows)} samples. No return move was attempted after failure. Inspect stack.json; verify position at the microscope before further motion.\n', encoding='utf8')
         raise
+    finally:
+        if image_writer is not None:
+            image_writer.shutdown(wait=True)
+        if stream is not None:
+            stream.close()
     return journal
 
 

@@ -36,6 +36,13 @@ After a physical angle change, re-teach the A/B/C lattice and update the templat
 
 ## Exposure, white balance and frame rates
 
+Enable **Match brightness on objective switch** to apply the measured exposure ratio
+after a confirmed turret change. The Friday reference exposures were 39.6 ms at
+5×, 39.3 ms at 10×, 12.5 ms at 20× and 58.6 ms at 50×. Matching uses the current
+manual exposure near those reference values at gain 200, full RGB24 and
+white balance R322/G100/B79. The setting matches substrate brightness while
+preserving fixed white balance for color measurements.
+
 Under **Camera settings**, select **Auto** or **Manual** and click **Apply exposure**. The entry uses
 milliseconds. Enter 40 for 40 ms in Manual mode and check the exposure reported
 in the status line. With a neutral area in view, **White balance once** runs the

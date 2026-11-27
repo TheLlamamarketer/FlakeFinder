@@ -137,7 +137,8 @@ def record_stack(args):
     options = SimpleNamespace(allow_motion=args.approve_motion, objective=point["objective"],
                               objective_slot=point["slot"], half_range=args.half, step=args.step,
                               command_units_per_um=Z_SCALE, tolerance=Z_TOL, settle=.4, timeout=10.,
-                              sigma=FRIDAY_LOG_SIGMA_PX, repeats=2, roi=args.roi, full_frames=True,
+                              sigma=FRIDAY_LOG_SIGMA_PX, repeats=args.frames, roi=args.roi, full_frames=True,
+                              fast_short_moves=not args.stationary, uncompressed_full_frames=True,
                               z_min=z_bounds[0], z_max=z_bounds[1])
     validate(options)
     cfg = dict(example(point["objective"]), z_bounds_um=z_bounds,
@@ -236,6 +237,10 @@ def parser():
     stack.add_argument("output", type=Path)
     stack.add_argument("--half", type=float, required=True)
     stack.add_argument("--step", type=float, required=True)
+    stack.add_argument("--frames", type=int, choices=(1, 2), default=2,
+                       help="Frames per height, averaged by pixel before scoring (default: 2)")
+    stack.add_argument("--stationary", action="store_true",
+                       help="Use the stationary fresh-frame path at every height")
     stack.add_argument("--z-bounds", type=float, nargs=2)
     stack.add_argument("--envelope", type=Path)
     stack.add_argument("--scope", choices=("local", "scan"), default="local")

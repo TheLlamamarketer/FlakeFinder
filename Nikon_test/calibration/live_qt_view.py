@@ -22,6 +22,7 @@ from PyQt6.QtWidgets import (
     QVBoxLayout, QWidget,
 )
 
+from .camera import white_balance_codes
 from .config import NIKON_Z_UNITS_PER_UM
 from .focus import METRICS, score
 from .images import new_run_directory, write_json
@@ -32,6 +33,29 @@ from .live_view import (
 )
 from .local_output import local_run_path
 from .viewer_stage import options as stage_options
+
+
+# Manual RGB24 calibration on BOLOTIN18 at gain 200, WB R322/G100/B79.
+OBJECTIVE_MATCH_US = {5: 39600, 10: 39300, 20: 12500, 50: 58600}
+
+
+def matched_objective_exposure(source, target, metadata):
+    if (source not in OBJECTIVE_MATCH_US or target not in OBJECTIVE_MATCH_US
+            or any(metadata.get(key) != value for key, value in {
+                "exposure_mode": 2, "gain": 200, "color": 1,
+                "trigger_mode": 0, "width": 2880, "height": 2048,
+            }.items())):
+        return None
+    try:
+        if white_balance_codes(metadata) != (322, 100, 79):
+            return None
+        scale = metadata["exposure_us"] / OBJECTIVE_MATCH_US[source]
+    except (KeyError, TypeError, ValueError):
+        return None
+    # Use this local approximation near the measured brightness.
+    if .7 <= scale <= 1.4:
+        return round(scale * OBJECTIVE_MATCH_US[target] / 100) * 100
+    return None
 
 
 STYLE = """
@@ -359,6 +383,12 @@ class Viewer(QWidget):
         layout.addLayout(exposure)
         layout.addWidget(self.exposure_button)
         layout.addWidget(self.white_button)
+        self.match_brightness = QCheckBox("Match brightness on objective switch")
+        self.match_brightness.setToolTip(
+            "Use the measured 5×, 10×, 20× and 50× ratios near the reference brightness "
+            "in manual RGB24 at gain 200 and white balance R322/G100/B79."
+        )
+        layout.addWidget(self.match_brightness)
         self.build_stage_controls(stack)
         stack.addStretch()
 
@@ -751,8 +781,27 @@ class Viewer(QWidget):
         if not alive and not (self.closing or self.restarting):
             self.set_status("Stopped", "Displayed frame is stale" if self.frame is not None else "Camera unavailable")
 
+    def match_switch_exposure(self, move, reading):
+        if (not self.match_brightness.isChecked() or not self.camera_live()
+                or self.control_pending or self.frame is None or move.get("axis") != "objective"
+                or "error" in move or move.get("target") != reading.get("objective_slot")
+                or move.get("actual") != move.get("target")):
+            return
+        slots = reading["objective_slots"]
+        value = matched_objective_exposure(
+            slots.get(move.get("start")), slots.get(move.get("target")), self.frame.metadata
+        )
+        if value is None:
+            self.message.setText("Brightness match unavailable for this objective or camera profile.")
+            return
+        self.request_camera_control("exposure", value)
+
     def update_stage(self, live):
+        previous = self.stage.latest
         self.stage_text.setText(self.stage.tick(live))
+        current = self.stage.latest
+        if current is not previous and current and current.get("move"):
+            self.match_switch_exposure(current["move"], current)
         stage_idle = self.z_setup_available()
         self.stage_reconnect_button.setEnabled(stage_idle)
         self.z_setup_button.setEnabled(stage_idle and self.stage.latest is not None

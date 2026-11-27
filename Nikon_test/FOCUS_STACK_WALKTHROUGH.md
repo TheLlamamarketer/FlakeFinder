@@ -53,7 +53,7 @@ small sweeps around the current focus.
 3. Measure two real frames at each position. Confirm the pose before and after the pair. Check that exposure/camera settings stayed fixed.
 4. Save the original RGB/gray crop from **each** measurement as lossless PNG, together with metadata, timing and sharpness. No deliberate degradation blur is applied to the real image. Gaussian-derivative convolution includes its own smoothing.
 5. Repeat the same heights in reverse, then return to the initial height after a successful acquisition. This is not a backlash-compensated sweep: direction dependence is part of what we want to learn.
-6. Save `best_sample.png`, the original full frame with the highest single-sample Gaussian-derivative score. Fit curves using median repeat scores separately for each direction and metric. Plot both curves.
+6. Average the two crops pixel by pixel and fit the resulting focus score from each height separately for each direction and metric. `--repeats 1` scores a single crop. Save and plot both curves. `best_sample.png` contains the original full frame with the highest individual Gaussian-derivative score.
 
 The stage **returns to the starting height**, not the fitted focus. The saved best sample is a measured frame, not a synthetic reconstruction or a new capture at the fitted peak. Automatic move-to-fitted-focus should follow a convincing real sweep, rather than being mixed into this first experiment.
 
