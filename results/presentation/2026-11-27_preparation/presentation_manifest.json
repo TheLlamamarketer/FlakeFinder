@@ -1,0 +1,28 @@
+{
+  "data_kind": "Report-derived rechecks and archived controller readbacks",
+  "git_head": "53c9bf7481516d37b43b00adc59dc1fcb4579805",
+  "working_tree_has_changes": true,
+  "analysis_sha256": {
+    "evidence_plots.py": "c44ee6ac67bdd8710482fe65cf88139c2e4ca4fb4dfc94235bd0eb185858c9c3",
+    "friday_evidence.py": "4e6604f5d9ad33a511059f62dac50e45bec2a199e73a5c1209b7b8e21df3b5f6"
+  },
+  "sources": [
+    {
+      "path": "C:\\Users\\Alexander\\Documents\\Coding\\FlakeFinder\\Nikon_test\\reports\\2026-11-25_FINAL_RECHECK.md",
+      "relative_to_manifest": "..\\..\\..\\Nikon_test\\reports\\2026-11-25_FINAL_RECHECK.md"
+    },
+    {
+      "path": "C:\\Users\\Alexander\\Documents\\Coding\\FlakeFinder\\results\\calibration\\2026-11-20_50x_grid_review.zip",
+      "relative_to_manifest": "..\\..\\calibration\\2026-11-20_50x_grid_review.zip"
+    }
+  ],
+  "figures": {
+    "wide_area_rechecks": [
+      "wide_area_rechecks.svg",
+      "wide_area_rechecks.pdf"
+    ],
+    "archived_trajectory": [
+      "archived_trajectory.gif"
+    ]
+  }
+}

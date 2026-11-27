@@ -32,7 +32,21 @@ def read_image(path):
                 raise ValueError("TIFF must be min-is-black grayscale or RGB")
             if page.tags.get("Orientation") and page.tags["Orientation"].value != 1:
                 raise ValueError("TIFF orientation must be top-left; export explicitly first")
-            data = page.asarray()
+            try:
+                data = page.asarray()
+            except ValueError as exc:
+                if "requires the 'imagecodecs' package" not in str(exc):
+                    raise
+                # OpenCV can also decode lossless Nikon LZW exports. Refuse a
+                # decoder result that changes the TIFF's geometry or bit depth.
+                data = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_UNCHANGED)
+                expected = (page.imagelength, page.imagewidth)
+                if int(page.photometric) == 2 and page.samplesperpixel == 3:
+                    expected += (3,)
+                if data is None or data.shape != expected or data.dtype != page.dtype:
+                    raise ValueError(f"Could not decode TIFF at its original shape and bit depth: {path}") from exc
+                if data.ndim == 3:
+                    data = cv2.cvtColor(data, cv2.COLOR_BGR2RGB)
     else:
         data = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_UNCHANGED)
         if data is None:

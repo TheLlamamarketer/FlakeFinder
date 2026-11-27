@@ -13,14 +13,15 @@ import numpy as np
 from .calibration.crosses import detect_crosses
 from .calibration.focus import tenengrad
 from .calibration.focus_experiment import log_energy, save_png
-from .calibration.images import read_image, write_json
+from .calibration.images import gray, read_image, write_json
 from .calibration.local_output import local_run_path
 from .calibration.map_preview import OperatorStop
 from .calibration.map_recipe import (
-    XY_TOL_MM, Z_TOL, check_xy, example, finite_array, prepare, read_recipe, snapped_z, window,
+    FRIDAY_LOG_SIGMA_PX, XY_TOL_MM, Z_TOL, check_xy, example, finite_array, prepare, read_recipe, snapped_z, window,
 )
-from .calibration.recover_scan import Scan, SiteRejected, continuous_camera
-from .recover_map import devices
+from .calibration.recover_scan import Scan, SiteRejected, check_order, continuous_camera
+from .calibration import surface_models
+from .recover_map import checked_rotation, devices
 
 
 TRAIN3 = ("top_left", "top_right", "bottom_right")
@@ -34,6 +35,19 @@ ROUTE = (
     *[(name, name) for name in HOLDOUTS[1:]],
     ("center_end", "center"),
 )
+SPARSE_TRAINING = (*TRAIN4, "anchor_west", "anchor_east", "anchor_north", "anchor_south")
+SPARSE_HOLDOUTS = tuple(f"holdout_{i}" for i in range(1, 6))
+SPARSE_ROUTE = (
+    ("reference_0", "center"),
+    *[(name, name) for name in TRAIN4],
+    ("reference_1", "center"),
+    *[(name, name) for name in SPARSE_TRAINING[4:]],
+    ("reference_2", "center"),
+    *[(name, name) for name in SPARSE_HOLDOUTS[:2]],
+    ("reference_3", "center"),
+    *[(name, name) for name in SPARSE_HOLDOUTS[2:]],
+    ("reference_4", "center"),
+)
 CAMERA = dict(width=2880, height=2048, color_format="RGB24", exposure_us=60_000, gain=200,
               exposure_mode=2, trigger_mode=0, shutter_delay_us=22933)
 MAX_DIRECTION_GAP = .20
@@ -42,17 +56,33 @@ MAX_PREDICTION_ERROR = .40
 MIN_QUALITY_RATIO = .90
 
 
-def draft():
-    return dict(mounting_id="", recipe=dict(example(50), rows=1, columns=1, repeats=2),
+def route_for(plan):
+    return SPARSE_ROUTE if plan.get("protocol") == "sparse" else ROUTE
+
+
+def draft(sparse=False):
+    plan = dict(mounting_id="", recipe=dict(example(50), rows=1, columns=1, repeats=2),
                 starting_xy_mm=None, starting_z_um=None,
-                landmarks={name: dict(xy_mm=None, seed_z_um=None, observation=None)
-                           for _, name in ROUTE})
+                landmarks={})
+    if sparse:
+        plan.update(protocol="sparse", expected_white_balance_rgb=None, illumination=None)
+        plan["recipe"]["sigma_px"] = FRIDAY_LOG_SIGMA_PX
+    for _, name in route_for(plan):
+        plan["landmarks"][name] = dict(xy_mm=None, seed_z_um=None, observation=None)
+    return plan
 
 
-def load_plan(path):
-    plan = read_recipe(path)
+def load_plan(path, plan=None):
+    if plan is None:
+        plan = read_recipe(path)
     cfg = plan["recipe"]
-    expected = dict(objective=50, frame_wh=[2880, 2048], repeats=2, settle_s=.1, xy_settle_s=.2,
+    sparse = plan.get("protocol") == "sparse"
+    if sparse:
+        finite_array(cfg.get("stage_rotation_deg"), (), "fresh rotation readback")
+        wb = finite_array(plan.get("expected_white_balance_rgb"), (3,), "verified camera RGB codes")
+        if (wb < 0).any() or (wb > 799).any() or (wb != np.rint(wb)).any() or not plan.get("illumination"):
+            raise ValueError("Record delivered white-balance codes and the illumination preset")
+    expected = dict(objective=50, frame_wh=[CAMERA["width"], CAMERA["height"]], repeats=2, settle_s=.1, xy_settle_s=.2,
                     fine_half_um=.8, fine_step_um=.2, coarse_half_um=1.5, coarse_step_um=.3,
                     rows=1, columns=1)
     for key, value in expected.items():
@@ -61,8 +91,8 @@ def load_plan(path):
     if not plan["mounting_id"].strip() or not cfg.get("template"):
         raise ValueError("Record the new mounting ID and a newly taught cross template")
     landmarks = plan["landmarks"]
-    if set(landmarks) != {name for _, name in ROUTE}:
-        raise ValueError("Supply the eight named landmarks from this mounting")
+    if set(landmarks) != {name for _, name in route_for(plan)}:
+        raise ValueError("Supply the named landmarks from this mounting")
     cfg["seed_z_um"] = landmarks["center"]["seed_z_um"]
     obj, _, radius = prepare(cfg, path.parent)
     start_xy = finite_array(plan["starting_xy_mm"], (2,), "fresh starting XY")
@@ -95,7 +125,8 @@ def load_plan(path):
     sign = np.sign(turns[0])
     if not (sign*turns > 0).all():
         raise ValueError("Check the order and identity of the four corner labels")
-    for name in ("center", *HOLDOUTS[1:]):
+    interior = (*SPARSE_TRAINING[4:], *SPARSE_HOLDOUTS) if sparse else HOLDOUTS[1:]
+    for name in ("center", *interior):
         offsets = taught[name][0]-corners
         side = edges[:, 0]*offsets[:, 1]-edges[:, 1]*offsets[:, 0]
         if not (sign*side > 0).all():
@@ -110,7 +141,7 @@ def preview_plan(plan, radius, taught):
     print(f'XY rectangle in mm: {cfg["xy_bounds_mm"]}; Z interval in µm: {cfg["z_bounds_um"]}')
     print(f'Start XY {previous}, Z {plan["starting_z_um"]}; cross-identity radius {radius:.1f} µm')
     print('Nominal path: X axis first, then Y. Allow room for centering corrections inside the rectangle.')
-    for visit, label in ROUTE:
+    for visit, label in route_for(plan):
         (x, y), seed, coarse = taught[label]
         print(f'{visit:15s} via ({x:9.4f}, {previous[1]:9.4f}) -> '
               f'({x:9.4f}, {y:9.4f}) mm; seed {seed:.2f}; coarse {coarse[0]:.2f}..{coarse[-1]:.2f} µm')
@@ -138,6 +169,33 @@ def fit_plane(visits, labels):
                 residuals_um=(z-design@coeff).tolist())
 
 
+def sparse_rows(run, labels):
+    rows = []
+    for label in labels:
+        visit = run["visits"].get(label)
+        if valid_focus(visit):
+            rows.append(dict(id=label, xy_mm=(np.asarray(visit["cross_xy_um"])/1000).tolist(),
+                             z_um=visit["height_um"], time_s=visit["focus_time_s"]))
+    return rows
+
+
+def sparse_predictions(run, xy):
+    training = sparse_rows(run, SPARSE_TRAINING)
+    refs = sparse_rows(run, tuple(f"reference_{i}" for i in range(5)))
+    if len(training) != len(SPARSE_TRAINING) or len(refs) < 3 or refs[0]["id"] != "reference_0":
+        return {}
+    if refs[-1]["time_s"] < max(row["time_s"] for row in training):
+        return {}
+    models, _, _ = surface_models.model_set(training, refs)
+    result = {}
+    for name, evaluate in models.items():
+        z = evaluate(xy)
+        if np.isfinite(z):
+            adjust = 0. if name == "static_plane" else refs[-1]["z_um"]-refs[0]["z_um"]
+            result[name] = dict(z_um=z+adjust)
+    return result
+
+
 def predict(plane, xy):
     a, b, c = plane["coefficients"]
     return float(np.dot([a, b], np.asarray(xy)-plane["origin_xy_mm"])+c)
@@ -145,19 +203,26 @@ def predict(plane, xy):
 
 def optical_pair(scan, phase):
     measurements = []
-    for index, (frame, xy, z) in enumerate(scan.frames(("fresh", "repeat"), phase), start=1):
-        crop = centered_crop(frame.pixels)
+    frames = scan.frames(("fresh", "repeat"), phase)
+    check_order([frame.metadata for frame, _, _ in frames])
+    full = scan.site.get("full_quality_frames")
+    sigma = scan.cfg.get("sigma_px", 1.) if full else 1.
+    crops = [centered_crop(frame.pixels) for frame, _, _ in frames]
+    score = log_energy((gray(crops[0])+gray(crops[1]))*.5, sigma) if full else None
+    for index, ((frame, xy, z), crop) in enumerate(zip(frames, crops), start=1):
         path = f'{scan.site["id"]}_{phase}_{index}.png'
-        save_png(scan.out/path, crop)
+        save_png(scan.out/path, frame.pixels if full else crop)
         measurements.append(dict(path=path, frame=frame.metadata["frame_number"], z_um=z,
-                                 xy_mm=xy.tolist(), log=log_energy(crop, 1.),
+                                 xy_mm=xy.tolist(), log=log_energy(crop, sigma),
                                  tenengrad=tenengrad(crop), camera=frame.metadata))
+        if full:
+            measurements[-1]["pair_log"] = score
     return measurements
 
 
 def centered_crop(pixels):
     h, w = pixels.shape[:2]
-    return pixels[h//2-256:h//2+256, w//2-256:w//2+256]
+    return pixels[max(0, h//2-256):h//2+256, max(0, w//2-256):w//2+256]
 
 
 class EvidenceScan(Scan):
@@ -168,15 +233,25 @@ class EvidenceScan(Scan):
         self.crops = []
 
     def sample_group(self, tracker, phase, target, observations):
-        result = super().sample_group(tracker, phase, target, observations)
-        for frame, xy, z in observations:
+        result = None
+        try:
+            result = super().sample_group(tracker, phase, target, observations)
+        finally:
+            self.retain_crops(phase, target, observations, result[0] if result is not None else None)
+        return result
+
+    def retain_crops(self, phase, target, observations, pair_score):
+        group = len(self.crops)
+        for repeat, (frame, xy, z) in enumerate(observations):
             crop = centered_crop(frame.pixels).copy()
+            h, w = frame.pixels.shape[:2]
             self.crops.append((dict(site=self.site["id"], phase=phase, z_um=z, target_um=target,
                                    xy_mm=xy.tolist(), log_energy=log_energy(crop, self.cfg.get("sigma_px", 1.)),
-                                   pair_log_energy=result[0], frame_number=frame.metadata["frame_number"],
-                                   roi_x=1184, roi_y=768, roi_w=512, roi_h=512,
+                                   pair_log_energy=pair_score, frame_number=frame.metadata["frame_number"],
+                                   group=group, repeat=repeat,
+                                   roi_x=max(0, w//2-256), roi_y=max(0, h//2-256),
+                                   roi_w=crop.shape[1], roi_h=crop.shape[0],
                                    metadata=frame.metadata), crop))
-        return result
 
 
 def export_crops(out, crops):
@@ -224,8 +299,9 @@ def predicted_pairs(scan, bounds):
             by_z[target] = optical_pair(scan, model)
         prediction.update(target_um=target, pair=by_z[target], quality_status="measured")
         for metric in ("log", "tenengrad"):
-            best = np.mean([r[metric] for r in reference])
-            prediction[f"{metric}_ratio"] = float(np.mean([r[metric] for r in by_z[target]])/best) if best else None
+            key = "pair_log" if metric == "log" and "pair_log" in reference[0] else metric
+            best = np.mean([r[key] for r in reference])
+            prediction[f"{metric}_ratio"] = float(np.mean([r[key] for r in by_z[target]])/best) if best else None
 
 
 def preflight(scan, plan, radius, taught):
@@ -236,6 +312,13 @@ def preflight(scan, plan, radius, taught):
     mismatches = {k: frame.metadata.get(k) for k, v in CAMERA.items() if frame.metadata.get(k) != v}
     if mismatches:
         raise RuntimeError(f"Camera is outside the verified fast 50x mode: {mismatches}")
+    if plan.get("protocol") == "sparse":
+        from .calibration.camera import white_balance_codes
+        from .calibration.objective_review import verify_profile
+        if white_balance_codes(frame.metadata) != tuple(plan["expected_white_balance_rgb"]):
+            raise RuntimeError("Delivered white balance differs from the approved profile")
+        if plan.get("camera_profile"):
+            verify_profile(frame.metadata, plan["camera_profile"])
     mid = (np.array(scan.cfg["frame_wh"])-1)/2
     center = taught["center"][0]
     candidates = [c for c in detect_crosses(frame.pixels, scan.obj)
@@ -264,15 +347,23 @@ def acquire(plan, objective, radius, taught, out, dll=None):
                 run["initial"] = preflight(scan, plan, radius, taught)
                 run["initial_camera"] = run["initial"]["camera"]
                 write_json(out/"run.json", run)
-                for visit, label in ROUTE:
+                sparse = plan.get("protocol") == "sparse"
+                for visit, label in route_for(plan):
+                    rotation = verify_rotation(xy, cfg) if sparse else None
                     started = perf_counter()
                     target_xy, seed, _ = taught[label]
-                    models = ("plane3",) if visit == "bottom_left" else (
-                        ("plane3", "plane4") if visit in HOLDOUTS else ())
-                    predictions = {name: {"z_um": predict(run["planes"][name], target_xy)}
-                                   for name in models if run["planes"].get(name) is not None}
+                    if sparse:
+                        predictions = sparse_predictions(run, target_xy) if visit in SPARSE_HOLDOUTS else {}
+                    else:
+                        models = ("plane3",) if visit == "bottom_left" else (
+                            ("plane3", "plane4") if visit in HOLDOUTS else ())
+                        predictions = {name: {"z_um": predict(run["planes"][name], target_xy)}
+                                       for name in models if run["planes"].get(name) is not None}
                     site = dict(id=visit, landmark=label, x_um=target_xy[0]*1000, y_um=target_xy[1]*1000,
                                 seed_z_um=seed, predictions=predictions, status="incomplete")
+                    if sparse:
+                        site["full_quality_frames"] = True
+                        site["rotation_readback"] = rotation
                     run["visits"][visit] = site
                     scan.site = site
                     scan.cfg = dict(cfg, coarse_half_um=3., coarse_step_um=.6) if visit == "bottom_left" else cfg
@@ -282,10 +373,15 @@ def acquire(plan, objective, radius, taught, out, dll=None):
                         scan.visit(site, seed)
                     except SiteRejected as exc:
                         site.update(status="skipped", reason=str(exc))
+                    if sparse and site["status"] == "accepted":
+                        site["focus_time_s"] = min(
+                            (row for row, _ in scan.crops if row["site"] == visit and row["phase"] == "forward"),
+                            key=lambda row: abs(row["z_um"]-site["height_um"])
+                        )["metadata"]["received_monotonic_s"]
                     site["focus_elapsed_s"] = perf_counter()-scan.started
-                    if visit == "bottom_right":
+                    if not sparse and visit == "bottom_right":
                         run["planes"]["plane3"] = fit_plane(run["visits"], TRAIN3)
-                    elif visit == "bottom_left":
+                    elif not sparse and visit == "bottom_left":
                         run["planes"]["plane4"] = fit_plane(run["visits"], TRAIN4)
                     write_json(out/"run.json", run)
                     predicted_pairs(scan, cfg["z_bounds_um"])
@@ -293,6 +389,8 @@ def acquire(plan, objective, radius, taught, out, dll=None):
                     write_json(out/"run.json", run)
                     print(f'{visit}: {site["status"]}, {site.get("height_um", site.get("reason"))}', flush=True)
                 final_xy, final_z = scan.position()
+                if sparse:
+                    run["final_rotation_readback"] = verify_rotation(xy, cfg)
                 run.update(status="complete", final_xy_mm=final_xy.tolist(), final_z_um=final_z)
             except OperatorStop:
                 run["status"] = "stopped"
@@ -321,6 +419,13 @@ def acquire(plan, objective, radius, taught, out, dll=None):
                 print(f"RGB export stopped: {exc}", flush=True)
             write_json(out/"run.json", run)
     return run
+
+
+def verify_rotation(xy, cfg):
+    r, unit = checked_rotation(xy, cfg.get("stage_rotation_unit_code", 3))
+    if abs(r-cfg["stage_rotation_deg"]) > .02:
+        raise RuntimeError("Tango rotation changed during acquisition")
+    return dict(value=r, tango_dim=unit)
 
 
 def results(run):
@@ -353,6 +458,8 @@ def results(run):
 
 
 def report(source, run):
+    if run["plan"].get("protocol") == "sparse":
+        return sparse_report(source, run)
     dest = local_run_path("surface_review", source)
     dest.mkdir(exist_ok=False)
     rows = results(run)
@@ -419,25 +526,74 @@ def report(source, run):
     return conclusion
 
 
+def sparse_report(source, run):
+    from .calibration.evidence_plots import surface_figures
+
+    dest = local_run_path("sparse_review", source)
+    dest.mkdir(exist_ok=False)
+    training = sparse_rows(run, SPARSE_TRAINING)
+    holdouts = sparse_rows(run, SPARSE_HOLDOUTS)
+    refs = sparse_rows(run, tuple(f"reference_{i}" for i in range(5)))
+    result = dict(source=str(source.resolve()), data_kind="physical", run_status=run["status"],
+                  planned_holdouts=len(SPARSE_HOLDOUTS), training=training,
+                  holdouts=holdouts, references=refs, optical_checks=results(run))
+    try:
+        if len(training) != len(SPARSE_TRAINING) or len(refs) != 5 or not holdouts:
+            raise ValueError("Need all planned anchors and reference visits, and at least one independent holdout")
+        result.update(surface_models.compare(training, holdouts, refs))
+    except ValueError as exc:
+        result["analysis_error"] = str(exc)
+    optical = result["optical_checks"]
+    for name, model in result.get("models", {}).items():
+        model["paired_passes"] = sum(row.get("passed", False) for row in optical if row["model"] == name)
+        model["paired_count"] = sum(row.get("log_ratio") is not None for row in optical if row["model"] == name)
+        model["ready"] = (run["status"] == "complete" and model["covered"] == result["planned_holdouts"]
+                          and model["causal_max_abs_um"] <= MAX_PREDICTION_ERROR
+                          and model["paired_passes"] == result["planned_holdouts"])
+    write_json(dest/"comparison.json", result)
+    surface_figures(source, dest, run, result)
+    print(dest/"comparison.json")
+    for name, values in result.get("models", {}).items():
+        print(name, values)
+    if result.get("analysis_error"):
+        print(result["analysis_error"])
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     for command in ("init", "plan", "capture"):
         cmd = commands.add_parser(command)
         cmd.add_argument("plan", type=Path)
+        if command == "init":
+            cmd.add_argument("--sparse", action="store_true")
         if command == "capture":
             cmd.add_argument("--approve-motion", action="store_true")
             cmd.add_argument("--output-root", type=Path)
             cmd.add_argument("--dll", type=Path)
     review = commands.add_parser("report")
     review.add_argument("run", type=Path)
+    comparison = commands.add_parser("compare", help="Compare models on a prepared independent dataset")
+    comparison.add_argument("dataset", type=Path, help="JSON with training, holdouts and references lists")
+    comparison.add_argument("output", type=Path)
+    comparison.add_argument("--quadratic-reason", help="Independent curvature evidence, for a dataset with ≥9 anchors")
     args = parser.parse_args(argv)
     if args.command == "init":
         with args.plan.open("x", encoding="utf-8") as stream:
-            json.dump(draft(), stream, indent=2)
+            json.dump(draft(args.sparse), stream, indent=2)
         return 0
     if args.command == "report":
-        report(args.run, read_recipe(args.run/"run.json"))
+        run = read_recipe(args.run/"run.json")
+        report(args.run, run)
+        return 0
+    if args.command == "compare":
+        data = read_recipe(args.dataset)
+        result = surface_models.compare(data["training"], data["holdouts"], data["references"],
+                                        quadratic_reason=args.quadratic_reason)
+        if args.output.exists():
+            raise FileExistsError(args.output)
+        write_json(args.output, dict(source=str(args.dataset.resolve()), data_kind=data["data_kind"], **result))
         return 0
     if args.command == "capture" and not args.approve_motion:
         parser.error("Review the current plan and explicitly approve the motion envelope at the instrument")

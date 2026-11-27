@@ -1,0 +1,2307 @@
+	.file	"<string>"
+	.section	.rodata,"a",@progbits
+	.p2align	6, 0x0
+.LCPI0_0:
+	.quad	0
+	.quad	1
+	.quad	2
+	.quad	3
+	.quad	4
+	.quad	5
+	.quad	6
+	.quad	7
+	.section	.rodata.cst8,"aM",@progbits,8
+	.p2align	3, 0x0
+.LCPI0_1:
+	.quad	8
+	.section	.ltext,"axl",@progbits
+	.globl	_ZN8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE
+	.p2align	4
+	.type	_ZN8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE,@function
+_ZN8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE:
+	.cfi_startproc
+	pushq	%r15
+	.cfi_def_cfa_offset 16
+	pushq	%r14
+	.cfi_def_cfa_offset 24
+	pushq	%r13
+	.cfi_def_cfa_offset 32
+	pushq	%r12
+	.cfi_def_cfa_offset 40
+	pushq	%rsi
+	.cfi_def_cfa_offset 48
+	pushq	%rdi
+	.cfi_def_cfa_offset 56
+	pushq	%rbp
+	.cfi_def_cfa_offset 64
+	pushq	%rbx
+	.cfi_def_cfa_offset 72
+	subq	$648, %rsp
+	.cfi_def_cfa_offset 720
+	.cfi_offset %rbx, -72
+	.cfi_offset %rbp, -64
+	.cfi_offset %rdi, -56
+	.cfi_offset %rsi, -48
+	.cfi_offset %r12, -40
+	.cfi_offset %r13, -32
+	.cfi_offset %r14, -24
+	.cfi_offset %r15, -16
+	movq	904(%rsp), %r12
+	movq	864(%rsp), %rbx
+	movq	808(%rsp), %rdi
+	movq	784(%rsp), %r14
+	movq	776(%rsp), %r15
+	movabsq	$NRT_incref, %rsi
+	movq	%rcx, 368(%rsp)
+	movq	%r8, %rcx
+	movq	%r8, %r13
+	movq	%rdx, %rbp
+	callq	*%rsi
+	movq	%rdi, %rcx
+	callq	*%rsi
+	movq	%rbx, %rcx
+	callq	*%rsi
+	movq	%r12, %rdx
+	sarq	%rdx
+	cmpq	%r15, %r14
+	movq	%r15, %rax
+	cmovlq	%r14, %rax
+	movq	%rdx, 80(%rsp)
+	cmpq	%rax, %rdx
+	jge	.LBB0_97
+	movq	%r12, %r15
+	andq	$-2, %r15
+	movq	%r15, %rdx
+	addq	%r14, %rdx
+	js	.LBB0_103
+	movq	%rdx, %rax
+	shrq	$60, %rax
+	jne	.LBB0_104
+	movq	%r12, %r14
+	leaq	(,%rdx,8), %r12
+	movq	%rdx, 104(%rsp)
+	movabsq	$NRT_MemInfo_alloc_aligned, %rsi
+	movl	$32, %edx
+	movq	%r12, %rcx
+	callq	*%rsi
+	testq	%rax, %rax
+	je	.LBB0_101
+	movq	%rax, 360(%rsp)
+	movq	24(%rax), %rax
+	movl	$32, %edx
+	movq	%r12, %rcx
+	movq	%rax, 72(%rsp)
+	callq	*%rsi
+	testq	%rax, %rax
+	je	.LBB0_101
+	movq	784(%rsp), %rcx
+	movq	776(%rsp), %rdx
+	movq	%rcx, %r8
+	orq	%rdx, %r8
+	js	.LBB0_102
+	movq	%rdx, %r8
+	imulq	%rcx, %r8
+	movabsq	$.const.picklebuf.2155462149040, %rdx
+	jo	.LBB0_106
+	movabsq	$-1152921504606846976, %rcx
+	addq	%r8, %rcx
+	shrq	$61, %rcx
+	cmpl	$7, %ecx
+	jb	.LBB0_106
+	movq	%rax, 352(%rsp)
+	movq	24(%rax), %rax
+	leaq	(,%r8,8), %rcx
+	movl	$32, %edx
+	movq	%r8, 160(%rsp)
+	movq	%rax, 64(%rsp)
+	callq	*%rsi
+	testq	%rax, %rax
+	je	.LBB0_105
+	movq	784(%rsp), %r8
+	movq	%rax, %rcx
+	movq	%rcx, 344(%rsp)
+	movq	24(%rcx), %rcx
+	movq	776(%rsp), %r10
+	movq	%r15, 192(%rsp)
+	leaq	(,%r8,8), %rax
+	movq	%rcx, 168(%rsp)
+	movq	%rax, 88(%rsp)
+	testq	%r10, %r10
+	je	.LBB0_99
+	movq	80(%rsp), %r15
+	movq	896(%rsp), %rax
+	movq	840(%rsp), %r9
+	leaq	-1(%r14), %rdx
+	movq	$0, 112(%rsp)
+	movq	%r13, 576(%rsp)
+	movq	%rdx, 544(%rsp)
+	movq	%r15, %r11
+	sarq	$63, %r11
+	leaq	(%rax,%r15,8), %rcx
+	movq	%r15, %rsi
+	notq	%rsi
+	movq	%r11, %rdi
+	andq	848(%rsp), %r11
+	andq	%r14, %rdi
+	movq	72(%rsp), %r14
+	addq	%r10, %rsi
+	movq	%r15, %r10
+	leaq	(%rcx,%rdi,8), %rax
+	leaq	(%r9,%r15,8), %rcx
+	addq	%r15, %rdi
+	movq	%rsi, 536(%rsp)
+	movq	%rax, 128(%rsp)
+	leaq	(%rcx,%r11,8), %rax
+	movq	%rdx, %rcx
+	sarq	$63, %rcx
+	addq	%r15, %r11
+	movq	%rax, 240(%rsp)
+	andnq	%rdx, %rcx, %rax
+	leaq	(,%rax,8), %rcx
+	movq	%rax, 320(%rsp)
+	movq	64(%rsp), %rax
+	leaq	(%rcx,%r8,8), %rcx
+	leaq	(%r14,%rcx), %rdx
+	movq	%rdx, 480(%rsp)
+	movq	192(%rsp), %rdx
+	addq	%rax, %rcx
+	movq	%rcx, 488(%rsp)
+	leaq	(,%r15,8), %rcx
+	movq	88(%rsp), %r15
+	leaq	(%rcx,%rdx,8), %rdx
+	movq	%r8, %rcx
+	shlq	$4, %rcx
+	leaq	(%rdx,%r8,8), %rbx
+	addq	%rdx, %rcx
+	movq	%rax, %r8
+	movq	%r14, %rdx
+	movq	%r8, %r12
+	leaq	(%r12,%r10,8), %r12
+	leaq	(%r14,%rbx), %rsi
+	addq	%rcx, %r14
+	addq	%rax, %rbx
+	addq	%rax, %rcx
+	leaq	(%r15,%r10,8), %rax
+	movq	%r12, 152(%rsp)
+	leaq	(%r8,%rax), %rbp
+	addq	%rdx, %rax
+	cmpq	%rcx, %rsi
+	setb	%dl
+	cmpq	%r14, %rbx
+	movq	%rbp, 176(%rsp)
+	movq	%rax, 528(%rsp)
+	setb	%r8b
+	andb	%dl, %r8b
+	cmpq	%rbp, %rsi
+	setb	%dl
+	cmpq	%r14, %r12
+	setb	%bpl
+	andb	%dl, %bpl
+	movq	160(%rsp), %rdx
+	orb	%r8b, %bpl
+	movq	768(%rsp), %r8
+	leaq	(%r8,%rdx,8), %rdx
+	cmpq	%rdx, %rsi
+	movq	%rdx, 40(%rsp)
+	setb	%dl
+	cmpq	%r14, %r8
+	setb	%r8b
+	andb	%dl, %r8b
+	movq	896(%rsp), %rdx
+	testq	%r15, %r15
+	leaq	8(%rdx,%rdi,8), %r10
+	movq	128(%rsp), %rdi
+	sets	%dl
+	orb	%dl, %r8b
+	movb	%dl, 96(%rsp)
+	cmpq	%r10, %rsi
+	movq	%r10, 120(%rsp)
+	setb	%r15b
+	cmpq	%r14, %rdi
+	setb	%dl
+	andb	%r15b, %dl
+	orb	%r8b, %dl
+	leaq	8(%r9,%r11,8), %r8
+	movq	240(%rsp), %r11
+	orb	%bpl, %dl
+	cmpq	%r8, %rsi
+	movq	%r8, 56(%rsp)
+	setb	%r8b
+	cmpq	%r14, %r11
+	movq	80(%rsp), %r14
+	setb	%sil
+	andb	%r8b, %sil
+	movq	72(%rsp), %r8
+	leaq	(%r8,%r14,8), %r15
+	cmpq	%rcx, %r15
+	movq	%r15, 144(%rsp)
+	setb	%r8b
+	cmpq	%rax, %rbx
+	setb	%r14b
+	andb	%r8b, %r14b
+	orb	%sil, %r14b
+	cmpq	176(%rsp), %r15
+	setb	%r8b
+	cmpq	%rax, %r12
+	setb	%bpl
+	andb	%r8b, %bpl
+	orb	%r14b, %bpl
+	movq	768(%rsp), %r14
+	orb	%dl, %bpl
+	movq	40(%rsp), %rdx
+	cmpq	%rdx, %r15
+	setb	%sil
+	cmpq	%rax, %r14
+	setb	%r8b
+	andb	%sil, %r8b
+	cmpq	%r10, %r15
+	setb	%r10b
+	cmpq	%rax, %rdi
+	setb	%sil
+	andb	%r10b, %sil
+	movq	56(%rsp), %r10
+	orb	%r8b, %sil
+	cmpq	%r10, %r15
+	setb	%dil
+	cmpq	%rax, %r11
+	movq	128(%rsp), %rax
+	setb	%r8b
+	andb	%dil, %r8b
+	movq	120(%rsp), %rdi
+	orb	%sil, %r8b
+	cmpq	%rdx, %rbx
+	setb	%sil
+	cmpq	%rcx, %r14
+	setb	%dl
+	andb	%sil, %dl
+	orb	96(%rsp), %dl
+	orb	%r8b, %dl
+	orb	%bpl, %dl
+	cmpq	%rdi, %rbx
+	movq	%r11, %rbp
+	setb	%r8b
+	cmpq	%rcx, %rax
+	setb	%sil
+	andb	%r8b, %sil
+	cmpq	%r10, %rbx
+	movq	%r10, %rbx
+	setb	%r8b
+	cmpq	%rcx, %r11
+	movq	176(%rsp), %r11
+	setb	%cl
+	andb	%r8b, %cl
+	orb	%sil, %cl
+	cmpq	40(%rsp), %r12
+	setb	%r8b
+	cmpq	%r11, %r14
+	movq	64(%rsp), %r14
+	setb	%r10b
+	andb	%r8b, %r10b
+	orb	%cl, %r10b
+	cmpq	%rdi, %r12
+	setb	%cl
+	cmpq	%r11, %rax
+	setb	%r8b
+	andb	%cl, %r8b
+	orb	%r10b, %r8b
+	cmpq	%rbx, %r12
+	movq	80(%rsp), %rbx
+	setb	%cl
+	cmpq	%r11, %rbp
+	movq	168(%rsp), %r11
+	setb	%al
+	andb	%cl, %al
+	movq	784(%rsp), %rcx
+	orb	%r8b, %al
+	orb	%dl, %al
+	movl	%ebx, %edi
+	vpbroadcastq	%rbx, %zmm1
+	movq	%rbx, 256(%rsp)
+	movb	%al, 54(%rsp)
+	andq	$-8, %rcx
+	movq	%rcx, 384(%rsp)
+	movq	784(%rsp), %rcx
+	leaq	(%rbx,%rcx), %rsi
+	andl	$7, %ecx
+	leaq	(%r14,%rsi,8), %rax
+	movq	%rcx, 232(%rsp)
+	movq	%rsi, 304(%rsp)
+	cmpq	%rax, %r15
+	movq	72(%rsp), %r15
+	movq	%rax, 336(%rsp)
+	setb	%cl
+	leaq	(%r15,%rsi,8), %rax
+	vpbroadcastq	%r15, %zmm3
+	cmpq	%rax, %r12
+	movq	%rax, 328(%rsp)
+	movq	%r14, %r12
+	setb	%al
+	andl	$3, %edi
+	andb	%cl, %al
+	movq	784(%rsp), %rcx
+	movq	%rdi, 568(%rsp)
+	movb	%al, 55(%rsp)
+	movq	160(%rsp), %rax
+	andq	$-16, %rcx
+	movq	%rcx, 136(%rsp)
+	movq	784(%rsp), %rcx
+	leaq	(%r11,%rax,8), %rdx
+	leaq	8(%r9), %rax
+	movq	%rax, 472(%rsp)
+	andq	$-4, %rcx
+	movq	%rcx, 184(%rsp)
+	movq	784(%rsp), %rcx
+	andl	$3, %ecx
+	movq	%rcx, 200(%rsp)
+	movq	784(%rsp), %rcx
+	leaq	(%r15,%rcx,8), %rcx
+	cmpq	%rcx, %r11
+	setb	%cl
+	cmpq	%rdx, %r15
+	setb	%r8b
+	andb	%cl, %r8b
+	cmpq	%rax, %r11
+	movq	784(%rsp), %rax
+	setb	%cl
+	cmpq	%rdx, %r9
+	setb	%r10b
+	andb	%cl, %r10b
+	orb	96(%rsp), %r10b
+	leaq	(%r14,%rax,8), %rax
+	cmpq	%rax, %r11
+	setb	%cl
+	cmpq	%rdx, %r14
+	movq	896(%rsp), %r14
+	setb	%al
+	andb	%cl, %al
+	orb	%r8b, %al
+	movq	784(%rsp), %r8
+	orb	%r10b, %al
+	movq	776(%rsp), %r10
+	leaq	8(%r14), %rcx
+	cmpq	%rcx, %r11
+	movq	%rcx, 464(%rsp)
+	setb	%cl
+	cmpq	%rdx, %r14
+	movabsq	$.LCPI0_0, %rdx
+	vmovdqa64	(%rdx), %zmm0
+	setb	%dl
+	negq	%rdi
+	andb	%cl, %dl
+	movq	%r8, %rcx
+	andq	$-32, %rcx
+	movq	%rdi, 560(%rsp)
+	orb	%al, %dl
+	movq	%rcx, 376(%rsp)
+	leaq	1(%rbx), %rcx
+	movq	%rbx, %rax
+	andq	$-4, %rax
+	movb	%dl, 53(%rsp)
+	movq	104(%rsp), %rdx
+	movq	%rcx, 520(%rsp)
+	subq	%r10, %rcx
+	negq	%rax
+	movq	%rcx, 272(%rsp)
+	movq	%rax, 632(%rsp)
+	leaq	8(%r15), %rax
+	movq	%rax, 456(%rsp)
+	vpbroadcastq	%rdx, %zmm2
+	leaq	-1(%r10), %rdx
+	leaq	8(%r12), %r10
+	movq	%rdx, 96(%rsp)
+	subq	%rbx, %rdx
+	movq	%r10, 440(%rsp)
+	leaq	72(%r12), %r10
+	movq	%rdx, 280(%rsp)
+	movq	%rbx, %rdx
+	negq	%rdx
+	movq	%r10, 416(%rsp)
+	leaq	32(%r15), %r10
+	movq	%rdx, 264(%rsp)
+	movq	904(%rsp), %rdx
+	movq	%r10, 400(%rsp)
+	shrq	%rdx
+	shlq	$4, %rdx
+	leaq	(%r12,%rdx), %rcx
+	addq	%r15, %rdx
+	movq	%rdx, 312(%rsp)
+	movq	320(%rsp), %rdx
+	movq	%rcx, 208(%rsp)
+	leaq	8(%r14,%rdx,8), %rcx
+	leaq	8(%r9,%rdx,8), %rax
+	leaq	-1(%rbx), %rdx
+	movq	%rdx, 552(%rsp)
+	leaq	24(%r12), %rdx
+	movq	%rcx, 432(%rsp)
+	leaq	(%r11,%r8,8), %rcx
+	movq	%rdx, 608(%rsp)
+	leaq	24(%r15), %rdx
+	movq	%rax, 448(%rsp)
+	movq	%rdx, 600(%rsp)
+	leaq	192(%r11), %rdx
+	movq	%rcx, 424(%rsp)
+	leaq	-16(%r12,%rsi,8), %rcx
+	movq	%rcx, 512(%rsp)
+	leaq	-16(%r15,%rsi,8), %rcx
+	movq	768(%rsp), %rsi
+	movq	%rcx, 504(%rsp)
+	leaq	72(%r15), %rcx
+	movq	%rcx, 408(%rsp)
+	leaq	56(%rsi), %rcx
+	leaq	64(%rsi), %r10
+	movq	%rcx, 248(%rsp)
+	movq	%r10, 584(%rsp)
+	leaq	24(%rsi), %rcx
+	leaq	-2(%rbx,%r8), %r10
+	movq	%rcx, 592(%rsp)
+	leaq	64(%r12), %rcx
+	movq	%r10, 496(%rsp)
+	movq	%rcx, 392(%rsp)
+	jmp	.LBB0_12
+	.p2align	4
+.LBB0_11:
+	movq	88(%rsp), %rax
+	movq	112(%rsp), %rcx
+	movq	296(%rsp), %rsi
+	movq	288(%rsp), %rdx
+	decq	280(%rsp)
+	incq	272(%rsp)
+	decq	256(%rsp)
+	incq	264(%rsp)
+	movq	776(%rsp), %r10
+	movq	808(%rsp), %rdi
+	movq	864(%rsp), %rbx
+	movq	576(%rsp), %r13
+	movq	240(%rsp), %rbp
+	addq	%rax, 248(%rsp)
+	incq	%rcx
+	addq	%rax, %rsi
+	addq	%rax, %rdx
+	addq	%rax, %r11
+	movq	%rcx, 112(%rsp)
+	cmpq	%r10, %rcx
+	je	.LBB0_99
+.LBB0_12:
+	movq	%rsi, 296(%rsp)
+	movq	%rdx, 288(%rsp)
+	testq	%r8, %r8
+	je	.LBB0_15
+	cmpq	$32, %r8
+	movq	80(%rsp), %rdi
+	setb	%al
+	orb	54(%rsp), %al
+	testb	$1, %al
+	je	.LBB0_18
+	movq	104(%rsp), %r12
+	movq	64(%rsp), %rbx
+	movq	128(%rsp), %r13
+	xorl	%edx, %edx
+	jmp	.LBB0_21
+	.p2align	4
+.LBB0_15:
+	cmpq	$0, 80(%rsp)
+	jle	.LBB0_11
+.LBB0_16:
+	cmpq	$3, 552(%rsp)
+	jae	.LBB0_55
+	xorl	%eax, %eax
+	cmpq	$0, 568(%rsp)
+	movq	104(%rsp), %rbx
+	movq	560(%rsp), %rdx
+	jne	.LBB0_58
+	jmp	.LBB0_60
+	.p2align	4
+.LBB0_18:
+	movq	128(%rsp), %r13
+	vbroadcastsd	(%rbp), %zmm5
+	movq	104(%rsp), %r12
+	movq	64(%rsp), %rbx
+	movq	384(%rsp), %rcx
+	movabsq	$.LCPI0_1, %r10
+	xorl	%eax, %eax
+	vmovdqa64	%zmm0, %zmm16
+	vbroadcastsd	(%r13), %zmm4
+	.p2align	4
+.LBB0_19:
+	vmovupd	(%rsi,%rax,8), %zmm17
+	vpaddq	%zmm1, %zmm16, %zmm19
+	vpaddq	(%r10){1to8}, %zmm16, %zmm16
+	kxnorw	%k0, %k0, %k1
+	addq	$8, %rax
+	vpsraq	$63, %zmm19, %zmm20
+	vpsllq	$3, %zmm19, %zmm19
+	vpandq	%zmm2, %zmm20, %zmm20
+	vpaddq	%zmm19, %zmm3, %zmm21
+	vpsllq	$3, %zmm20, %zmm20
+	vpaddq	%zmm20, %zmm21, %zmm21
+	vmulpd	%zmm17, %zmm4, %zmm18
+	vmulpd	%zmm17, %zmm5, %zmm17
+	vscatterqpd	%zmm18, (,%zmm21) {%k1}
+	vpbroadcastq	%rbx, %zmm21
+	kxnorw	%k0, %k0, %k1
+	vpaddq	%zmm19, %zmm21, %zmm18
+	vpaddq	%zmm20, %zmm18, %zmm18
+	vscatterqpd	%zmm17, (,%zmm18) {%k1}
+	cmpq	%rax, %rcx
+	jne	.LBB0_19
+	movq	%rcx, %rdx
+	cmpq	%rcx, %r8
+	je	.LBB0_27
+.LBB0_21:
+	cmpq	$0, 232(%rsp)
+	movq	152(%rsp), %r14
+	movq	144(%rsp), %r15
+	movq	296(%rsp), %rax
+	movq	%rdx, 40(%rsp)
+	je	.LBB0_24
+	movq	232(%rsp), %rcx
+	movq	40(%rsp), %r10
+	.p2align	4
+.LBB0_23:
+	vmovsd	(%rax,%r10,8), %xmm4
+	leaq	(%rdi,%r10), %r8
+	leaq	1(%r10), %rdx
+	vmulsd	(%r13), %xmm4, %xmm5
+	sarq	$63, %r8
+	andq	%r12, %r8
+	decq	%rcx
+	leaq	(%r15,%r8,8), %rsi
+	leaq	(%r14,%r8,8), %r8
+	vmovsd	%xmm5, (%rsi,%r10,8)
+	vmulsd	(%rbp), %xmm4, %xmm4
+	vmovsd	%xmm4, (%r8,%r10,8)
+	movq	%rdx, %r10
+	jne	.LBB0_23
+.LBB0_24:
+	movq	40(%rsp), %rax
+	subq	784(%rsp), %rax
+	cmpq	$-8, %rax
+	ja	.LBB0_27
+	leaq	(%rdi,%rdx), %rax
+	movq	72(%rsp), %rcx
+	movq	248(%rsp), %r8
+	xorl	%r15d, %r15d
+	leaq	(%rbx,%rax,8), %r10
+	movq	784(%rsp), %rbx
+	leaq	(%rcx,%rax,8), %rcx
+	leaq	(%r8,%rdx,8), %r14
+	subq	%rdx, %rbx
+	.p2align	4
+.LBB0_26:
+	vmovsd	-56(%r14,%r15,8), %xmm4
+	leaq	(%rax,%r15), %rdx
+	vmulsd	(%r13), %xmm4, %xmm5
+	sarq	$63, %rdx
+	andq	%r12, %rdx
+	leaq	(%rcx,%rdx,8), %r8
+	leaq	(%r10,%rdx,8), %rdx
+	vmovsd	%xmm5, (%r8,%r15,8)
+	vmulsd	(%rbp), %xmm4, %xmm4
+	vmovsd	%xmm4, (%rdx,%r15,8)
+	leaq	1(%rax,%r15), %rdx
+	vmovsd	-48(%r14,%r15,8), %xmm4
+	vmulsd	(%r13), %xmm4, %xmm5
+	sarq	$63, %rdx
+	andq	%r12, %rdx
+	leaq	(%rcx,%rdx,8), %r8
+	leaq	(%r10,%rdx,8), %rdx
+	vmovsd	%xmm5, 8(%r8,%r15,8)
+	vmulsd	(%rbp), %xmm4, %xmm4
+	vmovsd	%xmm4, 8(%rdx,%r15,8)
+	leaq	2(%rax,%r15), %rdx
+	vmovsd	-40(%r14,%r15,8), %xmm4
+	vmulsd	(%r13), %xmm4, %xmm5
+	sarq	$63, %rdx
+	andq	%r12, %rdx
+	leaq	(%rcx,%rdx,8), %r8
+	leaq	(%r10,%rdx,8), %rdx
+	vmovsd	%xmm5, 16(%r8,%r15,8)
+	vmulsd	(%rbp), %xmm4, %xmm4
+	vmovsd	%xmm4, 16(%rdx,%r15,8)
+	leaq	3(%rax,%r15), %rdx
+	vmovsd	-32(%r14,%r15,8), %xmm4
+	vmulsd	(%r13), %xmm4, %xmm5
+	sarq	$63, %rdx
+	andq	%r12, %rdx
+	leaq	(%rcx,%rdx,8), %r8
+	leaq	(%r10,%rdx,8), %rdx
+	vmovsd	%xmm5, 24(%r8,%r15,8)
+	vmulsd	(%rbp), %xmm4, %xmm4
+	vmovsd	%xmm4, 24(%rdx,%r15,8)
+	leaq	4(%rax,%r15), %rdx
+	vmovsd	-24(%r14,%r15,8), %xmm4
+	vmulsd	(%r13), %xmm4, %xmm5
+	sarq	$63, %rdx
+	andq	%r12, %rdx
+	leaq	(%rcx,%rdx,8), %r8
+	leaq	(%r10,%rdx,8), %rdx
+	vmovsd	%xmm5, 32(%r8,%r15,8)
+	vmulsd	(%rbp), %xmm4, %xmm4
+	vmovsd	%xmm4, 32(%rdx,%r15,8)
+	leaq	5(%rax,%r15), %rdx
+	vmovsd	-16(%r14,%r15,8), %xmm4
+	vmulsd	(%r13), %xmm4, %xmm5
+	sarq	$63, %rdx
+	andq	%r12, %rdx
+	leaq	(%rcx,%rdx,8), %r8
+	leaq	(%r10,%rdx,8), %rdx
+	vmovsd	%xmm5, 40(%r8,%r15,8)
+	vmulsd	(%rbp), %xmm4, %xmm4
+	vmovsd	%xmm4, 40(%rdx,%r15,8)
+	leaq	6(%rax,%r15), %rdx
+	vmovsd	-8(%r14,%r15,8), %xmm4
+	vmulsd	(%r13), %xmm4, %xmm5
+	sarq	$63, %rdx
+	andq	%r12, %rdx
+	leaq	(%rcx,%rdx,8), %r8
+	leaq	(%r10,%rdx,8), %rdx
+	vmovsd	%xmm5, 48(%r8,%r15,8)
+	vmulsd	(%rbp), %xmm4, %xmm4
+	vmovsd	%xmm4, 48(%rdx,%r15,8)
+	leaq	7(%rax,%r15), %rdx
+	vmovsd	(%r14,%r15,8), %xmm4
+	vmulsd	(%r13), %xmm4, %xmm5
+	sarq	$63, %rdx
+	andq	%r12, %rdx
+	leaq	(%rcx,%rdx,8), %r8
+	leaq	(%r10,%rdx,8), %rdx
+	vmovsd	%xmm5, 56(%r8,%r15,8)
+	vmulsd	(%rbp), %xmm4, %xmm4
+	vmovsd	%xmm4, 56(%rdx,%r15,8)
+	addq	$8, %r15
+	cmpq	%r15, %rbx
+	jne	.LBB0_26
+.LBB0_27:
+	testq	%rdi, %rdi
+	jle	.LBB0_60
+	movq	536(%rsp), %rax
+	movq	112(%rsp), %rcx
+	movq	520(%rsp), %rdx
+	movq	272(%rsp), %r8
+	movq	280(%rsp), %r10
+	xorl	%r13d, %r13d
+	subq	%rcx, %rax
+	movq	%rax, 624(%rsp)
+	leaq	(%rdx,%rcx), %rax
+	movq	256(%rsp), %rcx
+	movq	80(%rsp), %rdx
+	movq	%rax, 616(%rsp)
+	movq	264(%rsp), %rax
+	jmp	.LBB0_30
+	.p2align	4
+.LBB0_29:
+	movq	640(%rsp), %r10
+	movq	216(%rsp), %r8
+	movq	224(%rsp), %rcx
+	movq	120(%rsp), %rax
+	movq	80(%rsp), %rdx
+	incq	%r13
+	incq	%r10
+	decq	%r8
+	decq	%rcx
+	incq	%rax
+	cmpq	%r13, %rdx
+	je	.LBB0_16
+.LBB0_30:
+	movq	112(%rsp), %rsi
+	movq	96(%rsp), %rbx
+	cmpq	%r8, %r10
+	movq	%r8, 216(%rsp)
+	movq	%rax, 120(%rsp)
+	vmovsd	(%r9,%r13,8), %xmm4
+	movq	%r10, 640(%rsp)
+	movq	%rcx, 224(%rsp)
+	cmovgq	%r10, %r8
+	cmpq	%rax, %rcx
+	movq	776(%rsp), %r10
+	cmovgq	%rcx, %rax
+	subq	%r13, %rdx
+	movq	%r8, 56(%rsp)
+	movq	784(%rsp), %rcx
+	movq	%rax, 40(%rsp)
+	movq	%rbx, %r8
+	subq	%rsi, %r8
+	subq	%rdx, %r8
+	movq	%rsi, %rax
+	movq	%r8, %rdi
+	negq	%rdi
+	cmovnsq	%r8, %rdi
+	movq	896(%rsp), %r8
+	subq	%rdx, %rax
+	addq	%rbx, %rdi
+	subq	%rsi, %rdx
+	cmovlq	%rax, %rdx
+	movq	%rdi, %rbx
+	sarq	$63, %rbx
+	movq	%rdx, %r15
+	sarq	$63, %r15
+	andq	%r10, %rbx
+	andq	%r10, %r15
+	vmovsd	(%r8,%r13,8), %xmm5
+	cmpq	$3, %rcx
+	ja	.LBB0_40
+.LBB0_31:
+	xorl	%r12d, %r12d
+	movq	200(%rsp), %r14
+.LBB0_33:
+	movq	%r12, %rdi
+	testq	%r14, %r14
+	je	.LBB0_37
+	movq	80(%rsp), %rax
+	movq	64(%rsp), %rdx
+	movq	72(%rsp), %r8
+	movq	768(%rsp), %r10
+	xorl	%edi, %edi
+	addq	%r12, %rax
+	leaq	(%r8,%rax,8), %rbp
+	leaq	(%rdx,%rax,8), %rdx
+	movq	96(%rsp), %rax
+	movq	88(%rsp), %r8
+	addq	%rbx, %rax
+	subq	56(%rsp), %rax
+	imulq	%r8, %rax
+	leaq	(%rax,%r12,8), %rsi
+	movq	40(%rsp), %rax
+	addq	%r10, %rsi
+	addq	%r15, %rax
+	imulq	%r8, %rax
+	leaq	(%rax,%r12,8), %rax
+	addq	%r10, %rax
+	.p2align	4
+.LBB0_35:
+	vmovsd	(%rax,%rdi,8), %xmm16
+	vmovsd	(%rbp,%rdi,8), %xmm17
+	vaddsd	(%rsi,%rdi,8), %xmm16, %xmm16
+	vfmadd231sd	%xmm5, %xmm16, %xmm17
+	vmovsd	%xmm17, (%rbp,%rdi,8)
+	vfmadd213sd	(%rdx,%rdi,8), %xmm4, %xmm16
+	vmovsd	%xmm16, (%rdx,%rdi,8)
+	incq	%rdi
+	cmpq	%rdi, %r14
+	jne	.LBB0_35
+	addq	%r12, %rdi
+.LBB0_37:
+	subq	%rcx, %r12
+	cmpq	$-4, %r12
+	ja	.LBB0_29
+	movq	80(%rsp), %rax
+	movq	600(%rsp), %r8
+	addq	96(%rsp), %rbx
+	movq	%rcx, %rdx
+	movq	608(%rsp), %rcx
+	addq	40(%rsp), %r15
+	subq	%rdi, %rdx
+	subq	56(%rsp), %rbx
+	addq	%rdi, %rax
+	leaq	(%r8,%rax,8), %rbp
+	movq	88(%rsp), %r8
+	leaq	(%rcx,%rax,8), %r12
+	movq	592(%rsp), %rcx
+	imulq	%r8, %rbx
+	imulq	%r8, %r15
+	leaq	(%rbx,%rdi,8), %rbx
+	leaq	(%r15,%rdi,8), %rdi
+	xorl	%r15d, %r15d
+	addq	%rcx, %rbx
+	addq	%rcx, %rdi
+	.p2align	4
+.LBB0_39:
+	vmovsd	-24(%rdi,%r15,8), %xmm16
+	vmovsd	-24(%rbp,%r15,8), %xmm17
+	vaddsd	-24(%rbx,%r15,8), %xmm16, %xmm16
+	vfmadd231sd	%xmm5, %xmm16, %xmm17
+	vmovsd	%xmm17, -24(%rbp,%r15,8)
+	vfmadd213sd	-24(%r12,%r15,8), %xmm4, %xmm16
+	vmovsd	%xmm16, -24(%r12,%r15,8)
+	vmovsd	-16(%rdi,%r15,8), %xmm16
+	vmovsd	-16(%rbp,%r15,8), %xmm17
+	vaddsd	-16(%rbx,%r15,8), %xmm16, %xmm16
+	vfmadd231sd	%xmm5, %xmm16, %xmm17
+	vmovsd	%xmm17, -16(%rbp,%r15,8)
+	vfmadd213sd	-16(%r12,%r15,8), %xmm4, %xmm16
+	vmovsd	%xmm16, -16(%r12,%r15,8)
+	vmovsd	-8(%rdi,%r15,8), %xmm16
+	vmovsd	-8(%rbp,%r15,8), %xmm17
+	vaddsd	-8(%rbx,%r15,8), %xmm16, %xmm16
+	vfmadd231sd	%xmm5, %xmm16, %xmm17
+	vmovsd	%xmm17, -8(%rbp,%r15,8)
+	vfmadd213sd	-8(%r12,%r15,8), %xmm4, %xmm16
+	vmovsd	%xmm16, -8(%r12,%r15,8)
+	vmovsd	(%rdi,%r15,8), %xmm16
+	vmovsd	(%rbp,%r15,8), %xmm17
+	vaddsd	(%rbx,%r15,8), %xmm16, %xmm16
+	vfmadd231sd	%xmm5, %xmm16, %xmm17
+	vmovsd	%xmm17, (%rbp,%r15,8)
+	vfmadd213sd	(%r12,%r15,8), %xmm4, %xmm16
+	vmovsd	%xmm16, (%r12,%r15,8)
+	addq	$4, %r15
+	cmpq	%r15, %rdx
+	jne	.LBB0_39
+	jmp	.LBB0_29
+	.p2align	4
+.LBB0_40:
+	movq	616(%rsp), %r8
+	leaq	(%r10,%r13), %rax
+	addq	%rbx, %rdi
+	addq	%r15, %rdx
+	movq	768(%rsp), %rsi
+	movq	336(%rsp), %r14
+	imulq	%rcx, %rdi
+	leaq	8(,%rdx,8), %r12
+	imulq	%rcx, %rdx
+	subq	%rax, %r8
+	movq	624(%rsp), %rax
+	leaq	(%rsi,%rdi,8), %rdi
+	leaq	(%rsi,%rdx,8), %rdx
+	addq	%r13, %rax
+	cmpq	%r8, %rax
+	cmovgq	%rax, %r8
+	leaq	(%r10,%rbx), %rax
+	imulq	%rcx, %r12
+	subq	%r8, %rax
+	movq	144(%rsp), %r8
+	imulq	%rcx, %rax
+	addq	%rsi, %r12
+	leaq	(%rsi,%rax,8), %rcx
+	movq	328(%rsp), %rsi
+	cmpq	%r12, %r8
+	setb	%al
+	cmpq	%rsi, %rdx
+	setb	%r10b
+	andb	%al, %r10b
+	orb	55(%rsp), %r10b
+	cmpq	%rcx, %r8
+	movq	152(%rsp), %r8
+	setb	%al
+	cmpq	%rsi, %rdi
+	setb	%sil
+	cmpq	%r12, %r8
+	movq	%r8, %r12
+	setb	%r8b
+	cmpq	%r14, %rdx
+	setb	%bpl
+	cmpq	%rcx, %r12
+	setb	%dl
+	cmpq	%r14, %rdi
+	setb	%dil
+	testb	%r10b, %r10b
+	jne	.LBB0_54
+	movq	200(%rsp), %r14
+	andb	%sil, %al
+	jne	.LBB0_53
+	andb	%bpl, %r8b
+	jne	.LBB0_53
+	movq	784(%rsp), %rcx
+	andb	%dil, %dl
+	movl	$0, %r12d
+	jne	.LBB0_33
+	cmpq	$16, %rcx
+	jae	.LBB0_46
+	xorl	%edx, %edx
+	jmp	.LBB0_50
+.LBB0_46:
+	movq	96(%rsp), %rax
+	movq	40(%rsp), %r10
+	movq	88(%rsp), %r12
+	movq	584(%rsp), %r8
+	vbroadcastsd	%xmm5, %zmm16
+	vbroadcastsd	%xmm4, %zmm17
+	xorl	%esi, %esi
+	leaq	(%rax,%rbx), %rdx
+	subq	56(%rsp), %rdx
+	leaq	(%r15,%r10), %rdi
+	movq	152(%rsp), %rax
+	movq	136(%rsp), %r10
+	imulq	%r12, %rdi
+	addq	%r8, %rdi
+	imulq	%r12, %rdx
+	addq	%r8, %rdx
+	movq	144(%rsp), %r8
+	.p2align	4
+.LBB0_47:
+	vmovupd	-64(%rdi,%rsi,8), %zmm18
+	vmovupd	(%rdi,%rsi,8), %zmm19
+	vmovupd	(%r8,%rsi,8), %zmm20
+	vmovupd	64(%r8,%rsi,8), %zmm21
+	vaddpd	-64(%rdx,%rsi,8), %zmm18, %zmm18
+	vaddpd	(%rdx,%rsi,8), %zmm19, %zmm19
+	vfmadd231pd	%zmm16, %zmm18, %zmm20
+	vfmadd231pd	%zmm16, %zmm19, %zmm21
+	vmovupd	%zmm20, (%r8,%rsi,8)
+	vmovupd	%zmm21, 64(%r8,%rsi,8)
+	vfmadd213pd	(%rax,%rsi,8), %zmm17, %zmm18
+	vfmadd213pd	64(%rax,%rsi,8), %zmm17, %zmm19
+	vmovupd	%zmm18, (%rax,%rsi,8)
+	vmovupd	%zmm19, 64(%rax,%rsi,8)
+	addq	$16, %rsi
+	cmpq	%rsi, %r10
+	jne	.LBB0_47
+	cmpq	%r10, %rcx
+	je	.LBB0_29
+	movq	136(%rsp), %rdx
+	movq	%rdx, %r12
+	testb	$12, %cl
+	je	.LBB0_33
+.LBB0_50:
+	movq	96(%rsp), %r10
+	movq	40(%rsp), %rax
+	movq	88(%rsp), %r12
+	movq	768(%rsp), %r8
+	vbroadcastsd	%xmm5, %ymm16
+	vbroadcastsd	%xmm4, %ymm17
+	leaq	(%r10,%rbx), %rsi
+	subq	56(%rsp), %rsi
+	leaq	(%r15,%rax), %rdi
+	movq	152(%rsp), %rax
+	movq	184(%rsp), %r10
+	imulq	%r12, %rdi
+	addq	%r8, %rdi
+	imulq	%r12, %rsi
+	addq	%r8, %rsi
+	movq	144(%rsp), %r8
+	.p2align	4
+.LBB0_51:
+	vmovupd	(%rdi,%rdx,8), %ymm18
+	vmovupd	(%r8,%rdx,8), %ymm19
+	vaddpd	(%rsi,%rdx,8), %ymm18, %ymm18
+	vfmadd231pd	%ymm16, %ymm18, %ymm19
+	vmovupd	%ymm19, (%r8,%rdx,8)
+	vfmadd213pd	(%rax,%rdx,8), %ymm17, %ymm18
+	vmovupd	%ymm18, (%rax,%rdx,8)
+	addq	$4, %rdx
+	cmpq	%rdx, %r10
+	jne	.LBB0_51
+	movq	%r10, %r12
+	cmpq	%r10, %rcx
+	je	.LBB0_29
+	jmp	.LBB0_33
+.LBB0_53:
+	movq	784(%rsp), %rcx
+	xorl	%r12d, %r12d
+	jmp	.LBB0_33
+.LBB0_54:
+	movq	784(%rsp), %rcx
+	jmp	.LBB0_31
+	.p2align	4
+.LBB0_55:
+	movq	104(%rsp), %r14
+	xorl	%eax, %eax
+	xorl	%ecx, %ecx
+	.p2align	4
+.LBB0_56:
+	movq	192(%rsp), %r15
+	movq	312(%rsp), %rbx
+	movq	72(%rsp), %r12
+	movq	304(%rsp), %rbp
+	movq	328(%rsp), %r13
+	movq	64(%rsp), %r9
+	movq	208(%rsp), %rdi
+	leaq	(%r15,%rax), %rdx
+	leaq	(%rbp,%rcx), %r10
+	sarq	$63, %rdx
+	sarq	$63, %r10
+	andq	%r14, %rdx
+	andq	%r14, %r10
+	leaq	(%rbx,%rdx,8), %r8
+	leaq	(%r13,%r10,8), %rsi
+	vmovsd	(%r8,%rax,8), %xmm4
+	movq	208(%rsp), %r8
+	leaq	(%r8,%rdx,8), %rdx
+	vmovsd	%xmm4, (%r12,%rcx,8)
+	vmovsd	(%rdx,%rax,8), %xmm4
+	leaq	-2(%rbp,%rax), %rdx
+	sarq	$63, %rdx
+	andq	%r14, %rdx
+	leaq	(%r13,%rdx,8), %r8
+	vmovsd	%xmm4, (%r9,%rcx,8)
+	movq	336(%rsp), %r9
+	vmovsd	-16(%r8,%rax,8), %xmm4
+	leaq	(%r9,%rdx,8), %rdx
+	leaq	(%r9,%r10,8), %r8
+	vmovsd	%xmm4, (%rsi,%rcx,8)
+	movq	%r12, %rsi
+	vmovsd	-16(%rdx,%rax,8), %xmm4
+	leaq	-1(%r15,%rax), %rdx
+	sarq	$63, %rdx
+	andq	%r14, %rdx
+	vmovsd	%xmm4, (%r8,%rcx,8)
+	leaq	(%rbx,%rdx,8), %r8
+	leaq	(%rdi,%rdx,8), %rdx
+	vmovsd	-8(%r8,%rax,8), %xmm4
+	vmovsd	%xmm4, 8(%r12,%rcx,8)
+	movq	64(%rsp), %r12
+	vmovsd	-8(%rdx,%rax,8), %xmm4
+	leaq	-3(%rbp,%rax), %rdx
+	sarq	$63, %rdx
+	andq	%r14, %rdx
+	leaq	(%r13,%rdx,8), %r8
+	leaq	(%r9,%rdx,8), %rdx
+	vmovsd	%xmm4, 8(%r12,%rcx,8)
+	vmovsd	-24(%r8,%rax,8), %xmm4
+	leaq	1(%rbp,%rcx), %r8
+	sarq	$63, %r8
+	andq	%r14, %r8
+	leaq	(%r13,%r8,8), %r10
+	vmovsd	%xmm4, 8(%r10,%rcx,8)
+	leaq	2(%rbp,%rcx), %r10
+	vmovsd	-24(%rdx,%rax,8), %xmm4
+	leaq	(%r9,%r8,8), %rdx
+	sarq	$63, %r10
+	andq	%r14, %r10
+	vmovsd	%xmm4, 8(%rdx,%rcx,8)
+	leaq	-2(%r15,%rax), %rdx
+	sarq	$63, %rdx
+	andq	%r14, %rdx
+	leaq	(%rbx,%rdx,8), %r8
+	leaq	(%rdi,%rdx,8), %rdx
+	vmovsd	-16(%r8,%rax,8), %xmm4
+	vmovsd	%xmm4, 16(%rsi,%rcx,8)
+	vmovsd	-16(%rdx,%rax,8), %xmm4
+	leaq	-4(%rbp,%rax), %rdx
+	sarq	$63, %rdx
+	andq	%r14, %rdx
+	leaq	(%r13,%rdx,8), %r8
+	leaq	(%r9,%rdx,8), %rdx
+	vmovsd	%xmm4, 16(%r12,%rcx,8)
+	vmovsd	-32(%r8,%rax,8), %xmm4
+	leaq	(%r13,%r10,8), %r8
+	vmovsd	%xmm4, 16(%r8,%rcx,8)
+	vmovsd	-32(%rdx,%rax,8), %xmm4
+	leaq	(%r9,%r10,8), %rdx
+	leaq	3(%rbp,%rcx), %r10
+	sarq	$63, %r10
+	andq	%r14, %r10
+	vmovsd	%xmm4, 16(%rdx,%rcx,8)
+	leaq	-3(%r15,%rax), %rdx
+	sarq	$63, %rdx
+	andq	%r14, %rdx
+	leaq	(%rbx,%rdx,8), %r8
+	leaq	(%rdi,%rdx,8), %rdx
+	vmovsd	-24(%r8,%rax,8), %xmm4
+	vmovsd	%xmm4, 24(%rsi,%rcx,8)
+	leaq	(%r13,%r10,8), %rsi
+	vmovsd	-24(%rdx,%rax,8), %xmm4
+	leaq	-5(%rbp,%rax), %rdx
+	sarq	$63, %rdx
+	andq	%r14, %rdx
+	leaq	(%r13,%rdx,8), %r8
+	leaq	(%r9,%rdx,8), %rdx
+	vmovsd	%xmm4, 24(%r12,%rcx,8)
+	vmovsd	-40(%r8,%rax,8), %xmm4
+	leaq	(%r9,%r10,8), %r8
+	vmovsd	%xmm4, 24(%rsi,%rcx,8)
+	vmovsd	-40(%rdx,%rax,8), %xmm4
+	addq	$-4, %rax
+	vmovsd	%xmm4, 24(%r8,%rcx,8)
+	addq	$4, %rcx
+	cmpq	%rax, 632(%rsp)
+	jne	.LBB0_56
+	movq	840(%rsp), %r9
+	negq	%rax
+	cmpq	$0, 568(%rsp)
+	movq	104(%rsp), %rbx
+	movq	560(%rsp), %rdx
+	je	.LBB0_60
+.LBB0_58:
+	movq	504(%rsp), %rsi
+	leaq	(,%rax,8), %rcx
+	movq	512(%rsp), %r8
+	movq	208(%rsp), %rdi
+	movq	192(%rsp), %r14
+	movq	496(%rsp), %r15
+	xorl	%r10d, %r10d
+	subq	%rcx, %rsi
+	subq	%rcx, %r8
+	subq	%rcx, %rdi
+	subq	%rax, %r14
+	subq	%rax, %r15
+	movq	%rsi, 56(%rsp)
+	movq	312(%rsp), %rsi
+	movq	%r8, 40(%rsp)
+	movq	%rdi, 120(%rsp)
+	subq	%rcx, %rsi
+	movq	72(%rsp), %rcx
+	movq	%rsi, 224(%rsp)
+	leaq	(%rcx,%rax,8), %rcx
+	movq	%rcx, 216(%rsp)
+	movq	64(%rsp), %rcx
+	leaq	(%rcx,%rax,8), %r12
+	movq	304(%rsp), %rcx
+	leaq	(%rcx,%rax), %r13
+	movq	528(%rsp), %rcx
+	leaq	(%rcx,%rax,8), %rbp
+	movq	176(%rsp), %rcx
+	leaq	(%rcx,%rax,8), %rax
+	xorl	%ecx, %ecx
+	.p2align	4
+.LBB0_59:
+	movq	224(%rsp), %rsi
+	leaq	(%r14,%r10), %r8
+	sarq	$63, %r8
+	andq	%rbx, %r8
+	leaq	(%rsi,%r8,8), %rsi
+	vmovsd	(%rsi,%r10,8), %xmm4
+	movq	120(%rsp), %rsi
+	leaq	(%rsi,%r8,8), %r8
+	movq	216(%rsp), %rsi
+	vmovsd	%xmm4, (%rsi,%rcx,8)
+	movq	56(%rsp), %rsi
+	vmovsd	(%r8,%r10,8), %xmm4
+	leaq	(%r15,%r10), %r8
+	sarq	$63, %r8
+	andq	%rbx, %r8
+	leaq	(%rsi,%r8,8), %rsi
+	vmovsd	%xmm4, (%r12,%rcx,8)
+	vmovsd	(%rsi,%r10,8), %xmm4
+	leaq	(%r13,%rcx), %rsi
+	sarq	$63, %rsi
+	andq	%rbx, %rsi
+	leaq	(%rbp,%rsi,8), %rdi
+	vmovsd	%xmm4, (%rdi,%rcx,8)
+	movq	40(%rsp), %rdi
+	leaq	(%rdi,%r8,8), %r8
+	vmovsd	(%r8,%r10,8), %xmm4
+	leaq	(%rax,%rsi,8), %r8
+	decq	%r10
+	vmovsd	%xmm4, (%r8,%rcx,8)
+	incq	%rcx
+	cmpq	%r10, %rdx
+	jne	.LBB0_59
+.LBB0_60:
+	movq	784(%rsp), %r8
+	testq	%r8, %r8
+	je	.LBB0_11
+	cmpq	$4, %r8
+	setb	%al
+	orb	53(%rsp), %al
+	testb	$1, %al
+	je	.LBB0_63
+	movq	72(%rsp), %r10
+	movq	64(%rsp), %rsi
+	movq	896(%rsp), %rdi
+	xorl	%ecx, %ecx
+	jmp	.LBB0_72
+	.p2align	4
+.LBB0_63:
+	movq	72(%rsp), %r10
+	movq	64(%rsp), %rsi
+	movq	896(%rsp), %rdi
+	movq	184(%rsp), %rdx
+	movq	376(%rsp), %rbx
+	cmpq	$32, %r8
+	jae	.LBB0_65
+	xorl	%eax, %eax
+	jmp	.LBB0_69
+.LBB0_65:
+	vbroadcastsd	(%r9), %zmm4
+	vbroadcastsd	(%rdi), %zmm5
+	movq	288(%rsp), %rcx
+	xorl	%eax, %eax
+	.p2align	4
+.LBB0_66:
+	vmulpd	(%r10,%rax,8), %zmm4, %zmm16
+	vmulpd	64(%r10,%rax,8), %zmm4, %zmm17
+	vmulpd	128(%r10,%rax,8), %zmm4, %zmm18
+	vmulpd	192(%r10,%rax,8), %zmm4, %zmm19
+	vfmadd231pd	(%rsi,%rax,8), %zmm5, %zmm16
+	vfmadd231pd	64(%rsi,%rax,8), %zmm5, %zmm17
+	vfmadd231pd	128(%rsi,%rax,8), %zmm5, %zmm18
+	vfmadd231pd	192(%rsi,%rax,8), %zmm5, %zmm19
+	vmovupd	%zmm16, -192(%rcx,%rax,8)
+	vmovupd	%zmm17, -128(%rcx,%rax,8)
+	vmovupd	%zmm18, -64(%rcx,%rax,8)
+	vmovupd	%zmm19, (%rcx,%rax,8)
+	addq	$32, %rax
+	cmpq	%rax, %rbx
+	jne	.LBB0_66
+	cmpq	%rbx, %r8
+	je	.LBB0_77
+	movq	%rbx, %rcx
+	movq	%rbx, %rax
+	testb	$28, %r8b
+	je	.LBB0_72
+.LBB0_69:
+	vbroadcastsd	(%r9), %ymm4
+	vbroadcastsd	(%rdi), %ymm5
+	.p2align	4
+.LBB0_70:
+	vmulpd	(%r10,%rax,8), %ymm4, %ymm16
+	vfmadd231pd	(%rsi,%rax,8), %ymm5, %ymm16
+	vmovupd	%ymm16, (%r11,%rax,8)
+	addq	$4, %rax
+	cmpq	%rax, %rdx
+	jne	.LBB0_70
+	movq	%rdx, %rcx
+	cmpq	%rdx, %r8
+	je	.LBB0_77
+.LBB0_72:
+	movl	%r8d, %edx
+	subl	%ecx, %edx
+	movq	%rcx, %rax
+	andl	$7, %edx
+	je	.LBB0_75
+	movq	%rcx, %r8
+	.p2align	4
+.LBB0_74:
+	vmovsd	(%r9), %xmm4
+	vmovsd	(%rdi), %xmm5
+	leaq	1(%r8), %rax
+	decq	%rdx
+	vmulsd	(%r10,%r8,8), %xmm4, %xmm4
+	vfmadd132sd	(%rsi,%r8,8), %xmm4, %xmm5
+	vmovsd	%xmm5, (%r11,%r8,8)
+	movq	%rax, %r8
+	jne	.LBB0_74
+.LBB0_75:
+	movq	784(%rsp), %r8
+	subq	%r8, %rcx
+	cmpq	$-8, %rcx
+	ja	.LBB0_77
+	.p2align	4
+.LBB0_76:
+	vmovsd	(%r9), %xmm4
+	vmovsd	(%rdi), %xmm5
+	leaq	8(%rax), %rcx
+	vmulsd	(%r10,%rax,8), %xmm4, %xmm4
+	vfmadd132sd	(%rsi,%rax,8), %xmm4, %xmm5
+	vmovsd	%xmm5, (%r11,%rax,8)
+	vmovsd	(%r9), %xmm4
+	vmovsd	(%rdi), %xmm5
+	vmulsd	8(%r10,%rax,8), %xmm4, %xmm4
+	vfmadd132sd	8(%rsi,%rax,8), %xmm4, %xmm5
+	vmovsd	%xmm5, 8(%r11,%rax,8)
+	vmovsd	(%r9), %xmm4
+	vmovsd	(%rdi), %xmm5
+	vmulsd	16(%r10,%rax,8), %xmm4, %xmm4
+	vfmadd132sd	16(%rsi,%rax,8), %xmm4, %xmm5
+	vmovsd	%xmm5, 16(%r11,%rax,8)
+	vmovsd	(%r9), %xmm4
+	vmovsd	(%rdi), %xmm5
+	vmulsd	24(%r10,%rax,8), %xmm4, %xmm4
+	vfmadd132sd	24(%rsi,%rax,8), %xmm4, %xmm5
+	vmovsd	%xmm5, 24(%r11,%rax,8)
+	vmovsd	(%r9), %xmm4
+	vmovsd	(%rdi), %xmm5
+	vmulsd	32(%r10,%rax,8), %xmm4, %xmm4
+	vfmadd132sd	32(%rsi,%rax,8), %xmm4, %xmm5
+	vmovsd	%xmm5, 32(%r11,%rax,8)
+	vmovsd	(%r9), %xmm4
+	vmovsd	(%rdi), %xmm5
+	vmulsd	40(%r10,%rax,8), %xmm4, %xmm4
+	vfmadd132sd	40(%rsi,%rax,8), %xmm4, %xmm5
+	vmovsd	%xmm5, 40(%r11,%rax,8)
+	vmovsd	(%r9), %xmm4
+	vmovsd	(%rdi), %xmm5
+	vmulsd	48(%r10,%rax,8), %xmm4, %xmm4
+	vfmadd132sd	48(%rsi,%rax,8), %xmm4, %xmm5
+	vmovsd	%xmm5, 48(%r11,%rax,8)
+	vmovsd	(%r9), %xmm4
+	vmovsd	(%rdi), %xmm5
+	vmulsd	56(%r10,%rax,8), %xmm4, %xmm4
+	vfmadd132sd	56(%rsi,%rax,8), %xmm4, %xmm5
+	vmovsd	%xmm5, 56(%r11,%rax,8)
+	movq	%rcx, %rax
+	cmpq	%rcx, %r8
+	jne	.LBB0_76
+.LBB0_77:
+	cmpq	$0, 544(%rsp)
+	jle	.LBB0_11
+	movq	88(%rsp), %rax
+	movq	168(%rsp), %rcx
+	movq	456(%rsp), %rdi
+	movq	440(%rsp), %r14
+	movq	408(%rsp), %r15
+	movq	416(%rsp), %r12
+	movl	$1, %r13d
+	imulq	112(%rsp), %rax
+	addq	%rax, %rcx
+	addq	424(%rsp), %rax
+	cmpq	480(%rsp), %rcx
+	setb	%dl
+	cmpq	%rax, %rdi
+	setb	%r8b
+	andb	%dl, %r8b
+	cmpq	448(%rsp), %rcx
+	setb	%dl
+	cmpq	%rax, 472(%rsp)
+	setb	%r10b
+	andb	%dl, %r10b
+	orb	%r8b, %r10b
+	cmpq	488(%rsp), %rcx
+	setb	%dl
+	cmpq	%rax, %r14
+	setb	%r8b
+	andb	%dl, %r8b
+	cmpq	432(%rsp), %rcx
+	setb	%cl
+	cmpq	%rax, 464(%rsp)
+	setb	%bl
+	andb	%cl, %bl
+	movq	392(%rsp), %rcx
+	orb	%r8b, %bl
+	movq	784(%rsp), %r8
+	orb	%r10b, %bl
+	movq	400(%rsp), %r10
+	movb	%bl, 56(%rsp)
+	jmp	.LBB0_80
+	.p2align	4
+.LBB0_79:
+	leaq	1(%r13), %rax
+	addq	$8, %r12
+	addq	$8, %r15
+	addq	$8, %r14
+	addq	$8, %rdi
+	addq	$8, %r10
+	addq	$8, %rcx
+	cmpq	320(%rsp), %r13
+	movq	%rax, %r13
+	je	.LBB0_11
+.LBB0_80:
+	cmpq	$4, %r8
+	setb	%al
+	orb	%bl, %al
+	testb	$1, %al
+	je	.LBB0_82
+	xorl	%edx, %edx
+	jmp	.LBB0_91
+	.p2align	4
+.LBB0_82:
+	movq	896(%rsp), %rax
+	cmpq	$16, %r8
+	jae	.LBB0_84
+	xorl	%esi, %esi
+	jmp	.LBB0_88
+	.p2align	4
+.LBB0_84:
+	vbroadcastsd	(%r9,%r13,8), %zmm4
+	vbroadcastsd	(%rax,%r13,8), %zmm5
+	movq	136(%rsp), %rsi
+	xorl	%edx, %edx
+	.p2align	4
+.LBB0_85:
+	vmovupd	-64(%r15,%rdx,8), %zmm16
+	vmovupd	(%r15,%rdx,8), %zmm17
+	vfmadd213pd	(%r11,%rdx,8), %zmm4, %zmm16
+	vfmadd213pd	64(%r11,%rdx,8), %zmm4, %zmm17
+	vfmadd231pd	-64(%r12,%rdx,8), %zmm5, %zmm16
+	vfmadd231pd	(%r12,%rdx,8), %zmm5, %zmm17
+	vmovupd	%zmm16, (%r11,%rdx,8)
+	vmovupd	%zmm17, 64(%r11,%rdx,8)
+	addq	$16, %rdx
+	cmpq	%rdx, %rsi
+	jne	.LBB0_85
+	cmpq	%rsi, %r8
+	je	.LBB0_79
+	movq	136(%rsp), %rdx
+	movq	%rdx, %rsi
+	testb	$12, %r8b
+	je	.LBB0_91
+.LBB0_88:
+	vbroadcastsd	(%rax,%r13,8), %ymm5
+	vbroadcastsd	(%r9,%r13,8), %ymm4
+	movq	184(%rsp), %rax
+	.p2align	4
+.LBB0_89:
+	vmovupd	(%rdi,%rsi,8), %ymm16
+	vfmadd213pd	(%r11,%rsi,8), %ymm4, %ymm16
+	vfmadd231pd	(%r14,%rsi,8), %ymm5, %ymm16
+	vmovupd	%ymm16, (%r11,%rsi,8)
+	addq	$4, %rsi
+	cmpq	%rsi, %rax
+	jne	.LBB0_89
+	movq	%rax, %rdx
+	cmpq	%rax, %r8
+	je	.LBB0_79
+.LBB0_91:
+	movq	%rdi, 40(%rsp)
+	movl	%r8d, %edi
+	subl	%edx, %edi
+	movq	%rdx, %rbp
+	andl	$7, %edi
+	je	.LBB0_95
+	movq	40(%rsp), %rax
+	movq	%r9, %rbx
+	movq	896(%rsp), %r9
+	leaq	(%r11,%rdx,8), %rsi
+	leaq	(%r14,%rdx,8), %r8
+	xorl	%ebp, %ebp
+	leaq	(%rax,%rdx,8), %rax
+	.p2align	4
+.LBB0_93:
+	vmovsd	(%rax,%rbp,8), %xmm4
+	vmovsd	(%rbx,%r13,8), %xmm5
+	vmovsd	(%r9,%r13,8), %xmm16
+	vfmadd213sd	(%rsi,%rbp,8), %xmm4, %xmm5
+	vfmadd231sd	(%r8,%rbp,8), %xmm16, %xmm5
+	vmovsd	%xmm5, (%rsi,%rbp,8)
+	incq	%rbp
+	cmpq	%rbp, %rdi
+	jne	.LBB0_93
+	movq	%rbx, %r9
+	movq	784(%rsp), %r8
+	movzbl	56(%rsp), %ebx
+	addq	%rdx, %rbp
+.LBB0_95:
+	subq	%r8, %rdx
+	movq	40(%rsp), %rdi
+	cmpq	$-8, %rdx
+	movq	896(%rsp), %rdx
+	ja	.LBB0_79
+	.p2align	4
+.LBB0_96:
+	vmovsd	-24(%r10,%rbp,8), %xmm4
+	vmovsd	(%r9,%r13,8), %xmm5
+	vmovsd	(%rdx,%r13,8), %xmm16
+	leaq	8(%rbp), %rax
+	vfmadd213sd	(%r11,%rbp,8), %xmm4, %xmm5
+	vfmadd231sd	-56(%rcx,%rbp,8), %xmm16, %xmm5
+	vmovsd	%xmm5, (%r11,%rbp,8)
+	vmovsd	-16(%r10,%rbp,8), %xmm4
+	vmovsd	(%r9,%r13,8), %xmm5
+	vmovsd	(%rdx,%r13,8), %xmm16
+	vfmadd213sd	8(%r11,%rbp,8), %xmm4, %xmm5
+	vfmadd231sd	-48(%rcx,%rbp,8), %xmm16, %xmm5
+	vmovsd	%xmm5, 8(%r11,%rbp,8)
+	vmovsd	-8(%r10,%rbp,8), %xmm4
+	vmovsd	(%r9,%r13,8), %xmm5
+	vmovsd	(%rdx,%r13,8), %xmm16
+	vfmadd213sd	16(%r11,%rbp,8), %xmm4, %xmm5
+	vfmadd231sd	-40(%rcx,%rbp,8), %xmm16, %xmm5
+	vmovsd	%xmm5, 16(%r11,%rbp,8)
+	vmovsd	(%r10,%rbp,8), %xmm4
+	vmovsd	(%r9,%r13,8), %xmm5
+	vmovsd	(%rdx,%r13,8), %xmm16
+	vfmadd213sd	24(%r11,%rbp,8), %xmm4, %xmm5
+	vfmadd231sd	-32(%rcx,%rbp,8), %xmm16, %xmm5
+	vmovsd	%xmm5, 24(%r11,%rbp,8)
+	vmovsd	8(%r10,%rbp,8), %xmm4
+	vmovsd	(%r9,%r13,8), %xmm5
+	vmovsd	(%rdx,%r13,8), %xmm16
+	vfmadd213sd	32(%r11,%rbp,8), %xmm4, %xmm5
+	vfmadd231sd	-24(%rcx,%rbp,8), %xmm16, %xmm5
+	vmovsd	%xmm5, 32(%r11,%rbp,8)
+	vmovsd	16(%r10,%rbp,8), %xmm4
+	vmovsd	(%r9,%r13,8), %xmm5
+	vmovsd	(%rdx,%r13,8), %xmm16
+	vfmadd213sd	40(%r11,%rbp,8), %xmm4, %xmm5
+	vfmadd231sd	-16(%rcx,%rbp,8), %xmm16, %xmm5
+	vmovsd	%xmm5, 40(%r11,%rbp,8)
+	vmovsd	24(%r10,%rbp,8), %xmm4
+	vmovsd	(%r9,%r13,8), %xmm5
+	vmovsd	(%rdx,%r13,8), %xmm16
+	vfmadd213sd	48(%r11,%rbp,8), %xmm4, %xmm5
+	vfmadd231sd	-8(%rcx,%rbp,8), %xmm16, %xmm5
+	vmovsd	%xmm5, 48(%r11,%rbp,8)
+	vmovsd	32(%r10,%rbp,8), %xmm4
+	vmovsd	(%r9,%r13,8), %xmm5
+	vmovsd	(%rdx,%r13,8), %xmm16
+	vfmadd213sd	56(%r11,%rbp,8), %xmm4, %xmm5
+	vfmadd231sd	(%rcx,%rbp,8), %xmm16, %xmm5
+	vmovsd	%xmm5, 56(%r11,%rbp,8)
+	movq	%rax, %rbp
+	cmpq	%rax, %r8
+	jne	.LBB0_96
+	jmp	.LBB0_79
+.LBB0_97:
+	movabsq	$NRT_decref, %rsi
+	movq	%r13, %rcx
+	callq	*%rsi
+	movq	%rbx, %rcx
+	callq	*%rsi
+	movq	%rdi, %rcx
+	callq	*%rsi
+	movabsq	$.const.picklebuf.2155462151280, %rax
+.LBB0_98:
+	movq	%rax, (%rbp)
+	movl	$1, %eax
+	jmp	.LBB0_100
+.LBB0_99:
+	movq	368(%rsp), %rax
+	movq	344(%rsp), %rcx
+	movq	160(%rsp), %rdx
+	movq	168(%rsp), %r9
+	movabsq	$NRT_decref, %rsi
+	movq	%rcx, (%rax)
+	movq	$0, 8(%rax)
+	movq	%rdx, 16(%rax)
+	movq	88(%rsp), %rdx
+	movq	$8, 24(%rax)
+	movq	%r9, 32(%rax)
+	movq	%r10, 40(%rax)
+	movq	%r8, 48(%rax)
+	movq	%r13, %rcx
+	movq	%rdx, 56(%rax)
+	movq	$8, 64(%rax)
+	vzeroupper
+	callq	*%rsi
+	movq	%rbx, %rcx
+	callq	*%rsi
+	movq	%rdi, %rcx
+	callq	*%rsi
+	movq	352(%rsp), %rcx
+	callq	*%rsi
+	movq	360(%rsp), %rcx
+	callq	*%rsi
+	xorl	%eax, %eax
+.LBB0_100:
+	addq	$648, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%rdi
+	popq	%rsi
+	popq	%r12
+	popq	%r13
+	popq	%r14
+	popq	%r15
+	retq
+.LBB0_101:
+	movabsq	$.const.picklebuf.2155456000896, %rax
+	jmp	.LBB0_98
+.LBB0_102:
+	movabsq	$.const.picklebuf.2155462148960, %rdx
+	jmp	.LBB0_106
+.LBB0_103:
+	movabsq	$.const.picklebuf.2155460945744, %rax
+	jmp	.LBB0_98
+.LBB0_104:
+	movabsq	$.const.picklebuf.2155460945584, %rax
+	jmp	.LBB0_98
+.LBB0_105:
+	movabsq	$.const.picklebuf.2155456000896.7, %rdx
+.LBB0_106:
+	movq	%rdx, (%rbp)
+	movl	$1, %eax
+	jmp	.LBB0_100
+.Lfunc_end0:
+	.size	_ZN8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE, .Lfunc_end0-_ZN8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE
+	.cfi_endproc
+
+	.globl	_ZN7cpython8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE
+	.p2align	4
+	.type	_ZN7cpython8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE,@function
+_ZN7cpython8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE:
+	.cfi_startproc
+	pushq	%r15
+	.cfi_def_cfa_offset 16
+	pushq	%r14
+	.cfi_def_cfa_offset 24
+	pushq	%r13
+	.cfi_def_cfa_offset 32
+	pushq	%r12
+	.cfi_def_cfa_offset 40
+	pushq	%rsi
+	.cfi_def_cfa_offset 48
+	pushq	%rdi
+	.cfi_def_cfa_offset 56
+	pushq	%rbp
+	.cfi_def_cfa_offset 64
+	pushq	%rbx
+	.cfi_def_cfa_offset 72
+	subq	$680, %rsp
+	.cfi_def_cfa_offset 752
+	.cfi_offset %rbx, -72
+	.cfi_offset %rbp, -64
+	.cfi_offset %rdi, -56
+	.cfi_offset %rsi, -48
+	.cfi_offset %r12, -40
+	.cfi_offset %r13, -32
+	.cfi_offset %r14, -24
+	.cfi_offset %r15, -16
+	movq	%rdx, %rcx
+	leaq	296(%rsp), %rax
+	leaq	304(%rsp), %r8
+	leaq	312(%rsp), %rdx
+	movl	$3, %r9d
+	movq	%rax, 48(%rsp)
+	movq	%r8, 40(%rsp)
+	movq	%rdx, 32(%rsp)
+	movabsq	$.const.convolve_LoG, %rdx
+	movabsq	$PyArg_UnpackTuple, %rax
+	movl	$3, %r8d
+	callq	*%rax
+	vxorps	%xmm0, %xmm0, %xmm0
+	movq	$0, 216(%rsp)
+	vmovups	%zmm0, 320(%rsp)
+	movq	$0, 384(%rsp)
+	testl	%eax, %eax
+	je	.LBB1_1
+	movabsq	$_ZN08NumbaEnv8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE, %rax
+	movq	(%rax), %r15
+	testq	%r15, %r15
+	je	.LBB1_4
+	movq	312(%rsp), %rcx
+	movabsq	$NRT_adapt_ndarray_from_python, %rdi
+	leaq	544(%rsp), %rdx
+	vmovups	%zmm0, 544(%rsp)
+	movq	$0, 608(%rsp)
+	vzeroupper
+	callq	*%rdi
+	cmpq	$8, 568(%rsp)
+	setne	%cl
+	testl	%eax, %eax
+	setne	%bl
+	orb	%cl, %bl
+	cmpb	$1, %bl
+	je	.LBB1_7
+	testb	%bl, %bl
+	jne	.LBB1_1
+.LBB1_9:
+	movq	304(%rsp), %rcx
+	movq	544(%rsp), %rsi
+	movq	576(%rsp), %r14
+	movq	584(%rsp), %r13
+	movq	592(%rsp), %rbp
+	leaq	480(%rsp), %rdx
+	vxorps	%xmm0, %xmm0, %xmm0
+	vmovups	%ymm0, 480(%rsp)
+	vmovups	%ymm0, 504(%rsp)
+	vzeroupper
+	callq	*%rdi
+	testl	%eax, %eax
+	jne	.LBB1_11
+	cmpq	$8, 504(%rsp)
+	jne	.LBB1_11
+	movq	296(%rsp), %rcx
+	movq	%rdi, %rax
+	movq	%rsi, %rdi
+	movq	480(%rsp), %rbx
+	movq	512(%rsp), %r12
+	movq	520(%rsp), %rsi
+	leaq	624(%rsp), %rdx
+	vxorps	%xmm0, %xmm0, %xmm0
+	vmovups	%ymm0, 624(%rsp)
+	vmovups	%ymm0, 648(%rsp)
+	vzeroupper
+	callq	*%rax
+	testl	%eax, %eax
+	jne	.LBB1_16
+	cmpq	$8, 648(%rsp)
+	jne	.LBB1_16
+	vmovaps	656(%rsp), %xmm0
+	movq	%r15, 288(%rsp)
+	movq	624(%rsp), %r15
+	movabsq	$_ZN8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE, %rax
+	leaq	400(%rsp), %rcx
+	leaq	216(%rsp), %rdx
+	vxorps	%xmm1, %xmm1, %xmm1
+	movq	%rdi, %r8
+	vmovups	%zmm1, 400(%rsp)
+	movq	$0, 464(%rsp)
+	vmovups	%xmm0, 176(%rsp)
+	movq	%rsi, 128(%rsp)
+	movq	%r15, 144(%rsp)
+	movq	%r12, 120(%rsp)
+	movq	%rbx, 88(%rsp)
+	movq	%rbp, 64(%rsp)
+	movq	%r13, 56(%rsp)
+	movq	%r14, 48(%rsp)
+	movq	%rdi, %rsi
+	vzeroupper
+	callq	*%rax
+	movq	400(%rsp), %rcx
+	movq	408(%rsp), %rdx
+	movq	216(%rsp), %r14
+	movq	456(%rsp), %r12
+	movq	464(%rsp), %rdi
+	movabsq	$NRT_decref, %rbp
+	movl	%eax, %r13d
+	movq	%rcx, 256(%rsp)
+	movq	416(%rsp), %rcx
+	movq	%rdx, 248(%rsp)
+	movq	424(%rsp), %rdx
+	movq	%rcx, 264(%rsp)
+	movq	432(%rsp), %rcx
+	movq	%rdx, 240(%rsp)
+	movq	440(%rsp), %rdx
+	movq	%rcx, 208(%rsp)
+	movq	448(%rsp), %rcx
+	movq	%rdx, 280(%rsp)
+	movq	%rcx, 272(%rsp)
+	movq	%rsi, %rcx
+	callq	*%rbp
+	movq	%rbx, %rcx
+	callq	*%rbp
+	movq	%r15, %rcx
+	callq	*%rbp
+	testl	%r13d, %r13d
+	je	.LBB1_18
+	movabsq	$PyErr_Clear, %rax
+	callq	*%rax
+	movl	8(%r14), %edx
+	movq	(%r14), %rcx
+	cmpl	$0, 32(%r14)
+	jle	.LBB1_25
+	movslq	%edx, %rdx
+	movabsq	$PyBytes_FromStringAndSize, %rax
+	callq	*%rax
+	movq	16(%r14), %rcx
+	movq	%rax, %rsi
+	callq	*24(%r14)
+	testq	%rax, %rax
+	je	.LBB1_24
+	movabsq	$numba_runtime_build_excinfo_struct, %r8
+	movq	%rsi, %rcx
+	movq	%rax, %rdx
+	callq	*%r8
+	movabsq	$NRT_Free, %rdi
+	movq	%r14, %rcx
+	movq	%rax, %rsi
+	callq	*%rdi
+	testq	%rsi, %rsi
+	jne	.LBB1_27
+	jmp	.LBB1_1
+.LBB1_18:
+	movq	288(%rsp), %rax
+	movq	%rdi, 224(%rsp)
+	movq	240(%rsp), %r13
+	movq	256(%rsp), %rdi
+	movq	248(%rsp), %r14
+	movq	264(%rsp), %rbx
+	movq	%r12, 232(%rsp)
+	movq	24(%rax), %rcx
+	testq	%rcx, %rcx
+	je	.LBB1_20
+	movabsq	$PyList_GetItem, %rax
+	xorl	%edx, %edx
+	callq	*%rax
+	movq	%rax, %rsi
+	jmp	.LBB1_21
+.LBB1_25:
+	movq	16(%r14), %r8
+	movabsq	$numba_unpickle, %rax
+	callq	*%rax
+	movq	%rax, %rsi
+	testq	%rsi, %rsi
+	je	.LBB1_1
+.LBB1_27:
+	movabsq	$numba_do_raise, %rax
+.LBB1_13:
+	movq	%rsi, %rcx
+	callq	*%rax
+.LBB1_1:
+	xorl	%eax, %eax
+	jmp	.LBB1_2
+.LBB1_20:
+	movabsq	$PyExc_RuntimeError, %rcx
+	movabsq	$".const.`env.consts` is NULL in `read_const`", %rdx
+	movabsq	$PyErr_SetString, %rax
+	callq	*%rax
+	xorl	%esi, %esi
+.LBB1_21:
+	movq	208(%rsp), %r12
+	movabsq	$.const.pickledata.140707829376288, %rcx
+	movabsq	$.const.pickledata.140707829376288.sha1, %r8
+	movabsq	$numba_unpickle, %rax
+	movl	$32, %edx
+	callq	*%rax
+	movq	280(%rsp), %rcx
+	movq	272(%rsp), %rdx
+	movq	232(%rsp), %r10
+	movq	%rdi, 320(%rsp)
+	movq	%r14, 328(%rsp)
+	movq	%rbx, 336(%rsp)
+	movq	%r13, 344(%rsp)
+	movq	%r12, 352(%rsp)
+	movl	$2, %r8d
+	movl	$1, %r9d
+	movq	%rsi, 32(%rsp)
+	movq	%rcx, 360(%rsp)
+	movq	%rdx, 368(%rsp)
+	movq	224(%rsp), %rdx
+	movq	%r10, 376(%rsp)
+	movabsq	$NRT_adapt_ndarray_to_python_acqref, %r10
+	leaq	320(%rsp), %rcx
+	movq	%rdx, 384(%rsp)
+	movq	%rax, %rdx
+	callq	*%r10
+	movq	%rdi, %rcx
+	movq	%rax, %rsi
+	callq	*%rbp
+	movq	%rsi, %rax
+.LBB1_2:
+	addq	$680, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%rdi
+	popq	%rsi
+	popq	%r12
+	popq	%r13
+	popq	%r14
+	popq	%r15
+	vzeroupper
+	retq
+.LBB1_4:
+	movabsq	$PyExc_RuntimeError, %rcx
+	movabsq	$".const.missing Environment: _ZN08NumbaEnv8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE", %rdx
+	jmp	.LBB1_5
+.LBB1_7:
+	movabsq	$PyExc_TypeError, %rcx
+	movabsq	$".const.can't unbox array from PyObject into native value.  The object maybe of a different type", %rdx
+	movabsq	$PyErr_SetString, %rax
+	callq	*%rax
+	testb	%bl, %bl
+	je	.LBB1_9
+	jmp	.LBB1_1
+.LBB1_11:
+	movabsq	$PyExc_TypeError, %rcx
+	movabsq	$".const.can't unbox array from PyObject into native value.  The object maybe of a different type", %rdx
+	movabsq	$PyErr_SetString, %rax
+	callq	*%rax
+	jmp	.LBB1_12
+.LBB1_16:
+	movabsq	$PyExc_TypeError, %rcx
+	movabsq	$".const.can't unbox array from PyObject into native value.  The object maybe of a different type", %rdx
+	movabsq	$PyErr_SetString, %rax
+	callq	*%rax
+	movabsq	$NRT_decref, %rax
+	movq	%rbx, %rcx
+	callq	*%rax
+	movq	%rdi, %rsi
+.LBB1_12:
+	movabsq	$NRT_decref, %rax
+	jmp	.LBB1_13
+.LBB1_24:
+	movabsq	$PyExc_RuntimeError, %rcx
+	movabsq	$".const.Error creating Python tuple from runtime exception arguments", %rdx
+.LBB1_5:
+	movabsq	$PyErr_SetString, %rax
+	vzeroupper
+	callq	*%rax
+	jmp	.LBB1_1
+.Lfunc_end1:
+	.size	_ZN7cpython8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE, .Lfunc_end1-_ZN7cpython8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE
+	.cfi_endproc
+
+	.globl	cfunc._ZN8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE
+	.p2align	4
+	.type	cfunc._ZN8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE,@function
+cfunc._ZN8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE:
+	.cfi_startproc
+	pushq	%r15
+	.cfi_def_cfa_offset 16
+	pushq	%r14
+	.cfi_def_cfa_offset 24
+	pushq	%r13
+	.cfi_def_cfa_offset 32
+	pushq	%r12
+	.cfi_def_cfa_offset 40
+	pushq	%rsi
+	.cfi_def_cfa_offset 48
+	pushq	%rdi
+	.cfi_def_cfa_offset 56
+	pushq	%rbp
+	.cfi_def_cfa_offset 64
+	pushq	%rbx
+	.cfi_def_cfa_offset 72
+	subq	$328, %rsp
+	.cfi_def_cfa_offset 400
+	.cfi_offset %rbx, -72
+	.cfi_offset %rbp, -64
+	.cfi_offset %rdi, -56
+	.cfi_offset %rsi, -48
+	.cfi_offset %r12, -40
+	.cfi_offset %r13, -32
+	.cfi_offset %r14, -24
+	.cfi_offset %r15, -16
+	vmovaps	512(%rsp), %xmm1
+	vmovups	568(%rsp), %xmm2
+	vmovups	440(%rsp), %xmm0
+	movq	%rdx, %r8
+	movq	%rcx, %rsi
+	movq	456(%rsp), %rax
+	movq	480(%rsp), %rcx
+	movq	536(%rsp), %rdx
+	vxorps	%xmm3, %xmm3, %xmm3
+	vmovups	%zmm3, 256(%rsp)
+	movq	$0, 320(%rsp)
+	movq	$0, 216(%rsp)
+	vmovups	%xmm2, 176(%rsp)
+	movq	%rdx, 144(%rsp)
+	vmovups	%xmm1, 120(%rsp)
+	movq	%rcx, 88(%rsp)
+	movq	%rax, 64(%rsp)
+	movabsq	$_ZN8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE, %rax
+	leaq	256(%rsp), %rcx
+	leaq	216(%rsp), %rdx
+	vmovups	%xmm0, 48(%rsp)
+	vzeroupper
+	callq	*%rax
+	movq	216(%rsp), %rdi
+	movq	256(%rsp), %rcx
+	movq	264(%rsp), %rdx
+	movq	272(%rsp), %r8
+	movq	280(%rsp), %r9
+	movq	288(%rsp), %rbp
+	movq	296(%rsp), %r14
+	movq	304(%rsp), %r15
+	movq	312(%rsp), %r12
+	movq	320(%rsp), %r13
+	movl	$0, 212(%rsp)
+	testl	%eax, %eax
+	je	.LBB2_5
+	movq	%rcx, 248(%rsp)
+	movabsq	$numba_gil_ensure, %rax
+	leaq	212(%rsp), %rcx
+	movq	%r9, 224(%rsp)
+	movq	%r8, 232(%rsp)
+	movq	%rdx, 240(%rsp)
+	callq	*%rax
+	movabsq	$PyErr_Clear, %rax
+	callq	*%rax
+	movl	8(%rdi), %edx
+	movq	(%rdi), %rcx
+	cmpl	$0, 32(%rdi)
+	jle	.LBB2_6
+	movslq	%edx, %rdx
+	movabsq	$PyBytes_FromStringAndSize, %rax
+	callq	*%rax
+	movq	16(%rdi), %rcx
+	movq	%rax, %rbx
+	callq	*24(%rdi)
+	testq	%rax, %rax
+	je	.LBB2_3
+	movabsq	$numba_runtime_build_excinfo_struct, %r8
+	movq	%rbx, %rcx
+	movq	%rax, %rdx
+	callq	*%r8
+	movq	%rax, %rbx
+	movabsq	$NRT_Free, %rax
+	movq	%rdi, %rcx
+	callq	*%rax
+	testq	%rbx, %rbx
+	je	.LBB2_4
+.LBB2_8:
+	movabsq	$numba_do_raise, %rax
+	movq	%rbx, %rcx
+	callq	*%rax
+.LBB2_4:
+	movabsq	$".const.<numba.core.cpu.CPUContext object at 0x000001F5DB8CDC70>", %rcx
+	movabsq	$PyUnicode_FromString, %rax
+	callq	*%rax
+	movabsq	$PyErr_WriteUnraisable, %rbx
+	movq	%rax, %rdi
+	movq	%rdi, %rcx
+	callq	*%rbx
+	movabsq	$Py_DecRef, %rax
+	movq	%rdi, %rcx
+	callq	*%rax
+	movabsq	$numba_gil_release, %rax
+	leaq	212(%rsp), %rcx
+	callq	*%rax
+	movq	248(%rsp), %rcx
+	movq	240(%rsp), %rdx
+	movq	232(%rsp), %r8
+	movq	224(%rsp), %r9
+.LBB2_5:
+	movq	%rcx, (%rsi)
+	movq	%rdx, 8(%rsi)
+	movq	%r8, 16(%rsi)
+	movq	%r9, 24(%rsi)
+	movq	%rbp, 32(%rsi)
+	movq	%r14, 40(%rsi)
+	movq	%r15, 48(%rsi)
+	movq	%r12, 56(%rsi)
+	movq	%r13, 64(%rsi)
+	movq	%rsi, %rax
+	addq	$328, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%rdi
+	popq	%rsi
+	popq	%r12
+	popq	%r13
+	popq	%r14
+	popq	%r15
+	retq
+.LBB2_6:
+	movq	16(%rdi), %r8
+	movabsq	$numba_unpickle, %rax
+	callq	*%rax
+	movq	%rax, %rbx
+	testq	%rbx, %rbx
+	jne	.LBB2_8
+	jmp	.LBB2_4
+.LBB2_3:
+	movabsq	$PyExc_RuntimeError, %rcx
+	movabsq	$".const.Error creating Python tuple from runtime exception arguments.1", %rdx
+	movabsq	$PyErr_SetString, %rax
+	callq	*%rax
+	xorl	%ecx, %ecx
+	xorl	%edx, %edx
+	xorl	%r8d, %r8d
+	xorl	%r9d, %r9d
+	xorl	%ebp, %ebp
+	xorl	%r14d, %r14d
+	xorl	%r15d, %r15d
+	xorl	%r12d, %r12d
+	xorl	%r13d, %r13d
+	jmp	.LBB2_5
+.Lfunc_end2:
+	.size	cfunc._ZN8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE, .Lfunc_end2-cfunc._ZN8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE
+	.cfi_endproc
+
+	.weak	NRT_incref
+	.p2align	4
+	.type	NRT_incref,@function
+NRT_incref:
+	testq	%rcx, %rcx
+	je	.LBB3_2
+	lock		incq	(%rcx)
+.LBB3_2:
+	retq
+.Lfunc_end3:
+	.size	NRT_incref, .Lfunc_end3-NRT_incref
+
+	.weak	NRT_decref
+	.p2align	4
+	.type	NRT_decref,@function
+NRT_decref:
+	.cfi_startproc
+	testq	%rcx, %rcx
+	je	.LBB4_2
+	#MEMBARRIER
+	lock		decq	(%rcx)
+	je	.LBB4_3
+.LBB4_2:
+	retq
+.LBB4_3:
+	movabsq	$NRT_MemInfo_call_dtor, %rax
+	#MEMBARRIER
+	rex64 jmpq	*%rax
+.Lfunc_end4:
+	.size	NRT_decref, .Lfunc_end4-NRT_decref
+	.cfi_endproc
+
+	.type	.const.pickledata.2155462151280,@object
+	.section	.lrodata,"al",@progbits
+	.p2align	4, 0x0
+.const.pickledata.2155462151280:
+	.ascii	"\200\004\225\246\000\000\000\000\000\000\000\214\bbuiltins\224\214\nValueError\224\223\224\214(Padding radius exceeds image dimensions.\224\205\224\214\fconvolve_LoG\224\214Fc:\\Users\\Alexander\\Documents\\Coding\\FlakeFinder\\Learning\\cross_test.py\224K0\207\224\207\224."
+	.size	.const.pickledata.2155462151280, 177
+
+	.type	.const.pickledata.2155462151280.sha1,@object
+	.p2align	4, 0x0
+.const.pickledata.2155462151280.sha1:
+	.ascii	"\233\274\253<5\223\212w\254i\267S\302K\"\262\204\371\001\212"
+	.size	.const.pickledata.2155462151280.sha1, 20
+
+	.type	.const.picklebuf.2155462151280,@object
+	.p2align	4, 0x0
+.const.picklebuf.2155462151280:
+	.quad	.const.pickledata.2155462151280
+	.long	177
+	.zero	4
+	.quad	.const.pickledata.2155462151280.sha1
+	.quad	0
+	.long	0
+	.zero	4
+	.size	.const.picklebuf.2155462151280, 40
+
+	.type	.const.convolve_LoG,@object
+.const.convolve_LoG:
+	.asciz	"convolve_LoG"
+	.size	.const.convolve_LoG, 13
+
+	.type	_ZN08NumbaEnv8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE,@object
+	.comm	_ZN08NumbaEnv8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE,8,8
+	.type	".const.missing Environment: _ZN08NumbaEnv8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE",@object
+	.p2align	4, 0x0
+".const.missing Environment: _ZN08NumbaEnv8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE":
+	.asciz	"missing Environment: _ZN08NumbaEnv8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE"
+	.size	".const.missing Environment: _ZN08NumbaEnv8__main__12convolve_LoGB3v15B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKBZBVGsCAA_3d_3dE5ArrayIdLi2E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE5ArrayIdLi1E1C7mutable7alignedE", 220
+
+	.type	".const.can't unbox array from PyObject into native value.  The object maybe of a different type",@object
+	.p2align	4, 0x0
+".const.can't unbox array from PyObject into native value.  The object maybe of a different type":
+	.asciz	"can't unbox array from PyObject into native value.  The object maybe of a different type"
+	.size	".const.can't unbox array from PyObject into native value.  The object maybe of a different type", 89
+
+	.type	".const.`env.consts` is NULL in `read_const`",@object
+	.p2align	4, 0x0
+".const.`env.consts` is NULL in `read_const`":
+	.asciz	"`env.consts` is NULL in `read_const`"
+	.size	".const.`env.consts` is NULL in `read_const`", 37
+
+	.type	.const.pickledata.140707829376288,@object
+	.p2align	4, 0x0
+.const.pickledata.140707829376288:
+	.ascii	"\200\004\225\025\000\000\000\000\000\000\000\214\005numpy\224\214\007ndarray\224\223\224."
+	.size	.const.pickledata.140707829376288, 32
+
+	.type	.const.pickledata.140707829376288.sha1,@object
+	.p2align	4, 0x0
+.const.pickledata.140707829376288.sha1:
+	.ascii	"\337\274\375\323\237\313&\364\320\306\200\225D\207\270\300\265;\270\243"
+	.size	.const.pickledata.140707829376288.sha1, 20
+
+	.type	".const.Error creating Python tuple from runtime exception arguments",@object
+	.p2align	4, 0x0
+".const.Error creating Python tuple from runtime exception arguments":
+	.asciz	"Error creating Python tuple from runtime exception arguments"
+	.size	".const.Error creating Python tuple from runtime exception arguments", 61
+
+	.type	".const.Error creating Python tuple from runtime exception arguments.1",@object
+	.p2align	4, 0x0
+".const.Error creating Python tuple from runtime exception arguments.1":
+	.asciz	"Error creating Python tuple from runtime exception arguments"
+	.size	".const.Error creating Python tuple from runtime exception arguments.1", 61
+
+	.type	".const.<numba.core.cpu.CPUContext object at 0x000001F5DB8CDC70>",@object
+	.p2align	4, 0x0
+".const.<numba.core.cpu.CPUContext object at 0x000001F5DB8CDC70>":
+	.asciz	"<numba.core.cpu.CPUContext object at 0x000001F5DB8CDC70>"
+	.size	".const.<numba.core.cpu.CPUContext object at 0x000001F5DB8CDC70>", 57
+
+	.type	_ZN08NumbaEnv5numba2np8arrayobj11ol_np_empty12_3clocals_3e4implB3v16B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKGLEM1QzMJzALE0AEx18dtype_28float64_29,@object
+	.comm	_ZN08NumbaEnv5numba2np8arrayobj11ol_np_empty12_3clocals_3e4implB3v16B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKGLEM1QzMJzALE0AEx18dtype_28float64_29,8,8
+	.type	.const.pickledata.2155460945744,@object
+	.p2align	4, 0x0
+.const.pickledata.2155460945744:
+	.ascii	"\200\004\225B\000\000\000\000\000\000\000\214\bbuiltins\224\214\nValueError\224\223\224\214\037negative dimensions not allowed\224\205\224N\207\224."
+	.size	.const.pickledata.2155460945744, 77
+
+	.type	.const.pickledata.2155460945744.sha1,@object
+	.p2align	4, 0x0
+.const.pickledata.2155460945744.sha1:
+	.ascii	"3\033\205c\275\271\332\310\0338B\"s\005,Ho\301pk"
+	.size	.const.pickledata.2155460945744.sha1, 20
+
+	.type	.const.picklebuf.2155460945744,@object
+	.p2align	4, 0x0
+.const.picklebuf.2155460945744:
+	.quad	.const.pickledata.2155460945744
+	.long	77
+	.zero	4
+	.quad	.const.pickledata.2155460945744.sha1
+	.quad	0
+	.long	0
+	.zero	4
+	.size	.const.picklebuf.2155460945744, 40
+
+	.type	.const.pickledata.2155460945584,@object
+	.p2align	4, 0x0
+.const.pickledata.2155460945584:
+	.ascii	"\200\004\225~\000\000\000\000\000\000\000\214\bbuiltins\224\214\nValueError\224\223\224\214[array is too big; `arr.size * arr.dtype.itemsize` is larger than the maximum possible size.\224\205\224N\207\224."
+	.size	.const.pickledata.2155460945584, 137
+
+	.type	.const.pickledata.2155460945584.sha1,@object
+	.p2align	4, 0x0
+.const.pickledata.2155460945584.sha1:
+	.ascii	"X\341N\314\265\007\261\340 i\201t\002#\346\205\313\214<W"
+	.size	.const.pickledata.2155460945584.sha1, 20
+
+	.type	.const.picklebuf.2155460945584,@object
+	.p2align	4, 0x0
+.const.picklebuf.2155460945584:
+	.quad	.const.pickledata.2155460945584
+	.long	137
+	.zero	4
+	.quad	.const.pickledata.2155460945584.sha1
+	.quad	0
+	.long	0
+	.zero	4
+	.size	.const.picklebuf.2155460945584, 40
+
+	.type	.const.pickledata.2155456000896,@object
+	.p2align	4, 0x0
+.const.pickledata.2155456000896:
+	.ascii	"\200\004\225K\000\000\000\000\000\000\000\214\bbuiltins\224\214\013MemoryError\224\223\224\214'Allocation failed (probably too large).\224\205\224N\207\224."
+	.size	.const.pickledata.2155456000896, 86
+
+	.type	.const.pickledata.2155456000896.sha1,@object
+	.p2align	4, 0x0
+.const.pickledata.2155456000896.sha1:
+	.ascii	"\272(\235\201\360\\p \363G|\025sH\004\337e\253\342\t"
+	.size	.const.pickledata.2155456000896.sha1, 20
+
+	.type	.const.picklebuf.2155456000896,@object
+	.p2align	4, 0x0
+.const.picklebuf.2155456000896:
+	.quad	.const.pickledata.2155456000896
+	.long	86
+	.zero	4
+	.quad	.const.pickledata.2155456000896.sha1
+	.quad	0
+	.long	0
+	.zero	4
+	.size	.const.picklebuf.2155456000896, 40
+
+	.type	_ZN08NumbaEnv5numba2np8arrayobj11ol_np_empty12_3clocals_3e4implB3v17B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKGLEM1QzMJzALE0AE8UniTupleIxLi2EE18dtype_28float64_29,@object
+	.comm	_ZN08NumbaEnv5numba2np8arrayobj11ol_np_empty12_3clocals_3e4implB3v17B60c8tJTIeFIjxB2IKSgI4CrvQClYb5wBbdC9XqICn1Wk1gKGLEM1QzMJzALE0AE8UniTupleIxLi2EE18dtype_28float64_29,8,8
+	.type	.const.pickledata.2155462148960,@object
+	.p2align	4, 0x0
+.const.pickledata.2155462148960:
+	.ascii	"\200\004\225B\000\000\000\000\000\000\000\214\bbuiltins\224\214\nValueError\224\223\224\214\037negative dimensions not allowed\224\205\224N\207\224."
+	.size	.const.pickledata.2155462148960, 77
+
+	.type	.const.pickledata.2155462148960.sha1,@object
+	.p2align	4, 0x0
+.const.pickledata.2155462148960.sha1:
+	.ascii	"3\033\205c\275\271\332\310\0338B\"s\005,Ho\301pk"
+	.size	.const.pickledata.2155462148960.sha1, 20
+
+	.type	.const.picklebuf.2155462148960,@object
+	.p2align	4, 0x0
+.const.picklebuf.2155462148960:
+	.quad	.const.pickledata.2155462148960
+	.long	77
+	.zero	4
+	.quad	.const.pickledata.2155462148960.sha1
+	.quad	0
+	.long	0
+	.zero	4
+	.size	.const.picklebuf.2155462148960, 40
+
+	.type	.const.pickledata.2155462149040,@object
+	.p2align	4, 0x0
+.const.pickledata.2155462149040:
+	.ascii	"\200\004\225~\000\000\000\000\000\000\000\214\bbuiltins\224\214\nValueError\224\223\224\214[array is too big; `arr.size * arr.dtype.itemsize` is larger than the maximum possible size.\224\205\224N\207\224."
+	.size	.const.pickledata.2155462149040, 137
+
+	.type	.const.pickledata.2155462149040.sha1,@object
+	.p2align	4, 0x0
+.const.pickledata.2155462149040.sha1:
+	.ascii	"X\341N\314\265\007\261\340 i\201t\002#\346\205\313\214<W"
+	.size	.const.pickledata.2155462149040.sha1, 20
+
+	.type	.const.picklebuf.2155462149040,@object
+	.p2align	4, 0x0
+.const.picklebuf.2155462149040:
+	.quad	.const.pickledata.2155462149040
+	.long	137
+	.zero	4
+	.quad	.const.pickledata.2155462149040.sha1
+	.quad	0
+	.long	0
+	.zero	4
+	.size	.const.picklebuf.2155462149040, 40
+
+	.type	_ZN08NumbaEnv5numba2np8arrayobj15_call_allocatorB2v4B42c8tJTC_2fWQA93W1AaAIYBPIqRBFCjDSZRVAJmaQIAEN29typeref_5b_3cclass_20_27numba4core5types8npytypes14Array_27_3e_5dExj,@object
+	.comm	_ZN08NumbaEnv5numba2np8arrayobj15_call_allocatorB2v4B42c8tJTC_2fWQA93W1AaAIYBPIqRBFCjDSZRVAJmaQIAEN29typeref_5b_3cclass_20_27numba4core5types8npytypes14Array_27_3e_5dExj,8,8
+	.type	_ZN08NumbaEnv5numba2np8arrayobj18_ol_array_allocate12_3clocals_3e4implB2v5B42c8tJTIeFIjxB2IKSgI4CrvQClcaMQ5hEEUSJJgA_3dEN29typeref_5b_3cclass_20_27numba4core5types8npytypes14Array_27_3e_5dExj,@object
+	.comm	_ZN08NumbaEnv5numba2np8arrayobj18_ol_array_allocate12_3clocals_3e4implB2v5B42c8tJTIeFIjxB2IKSgI4CrvQClcaMQ5hEEUSJJgA_3dEN29typeref_5b_3cclass_20_27numba4core5types8npytypes14Array_27_3e_5dExj,8,8
+	.type	.const.pickledata.2155456000896.8,@object
+	.p2align	4, 0x0
+.const.pickledata.2155456000896.8:
+	.ascii	"\200\004\225K\000\000\000\000\000\000\000\214\bbuiltins\224\214\013MemoryError\224\223\224\214'Allocation failed (probably too large).\224\205\224N\207\224."
+	.size	.const.pickledata.2155456000896.8, 86
+
+	.type	.const.pickledata.2155456000896.sha1.9,@object
+	.p2align	4, 0x0
+.const.pickledata.2155456000896.sha1.9:
+	.ascii	"\272(\235\201\360\\p \363G|\025sH\004\337e\253\342\t"
+	.size	.const.pickledata.2155456000896.sha1.9, 20
+
+	.type	.const.picklebuf.2155456000896.7,@object
+	.p2align	4, 0x0
+.const.picklebuf.2155456000896.7:
+	.quad	.const.pickledata.2155456000896.8
+	.long	86
+	.zero	4
+	.quad	.const.pickledata.2155456000896.sha1.9
+	.quad	0
+	.long	0
+	.zero	4
+	.size	.const.picklebuf.2155456000896.7, 40
+
+	.section	".note.GNU-stack","",@progbits

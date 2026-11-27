@@ -1,6 +1,6 @@
 # Cross-grid focus calibration prototype
 
-For physical multi-site mapping on BOLOTIN18, follow the [3D focus mapping walkthrough](RECOVER_MAP.md). Its runner uses the validated relative Nikon Z conversion and produces stage-registered mosaics, per-cross heights and 3D plots.
+For the 27 November session, follow the [Friday lab plan](../FRIDAY_LAB_PLAN.md). The [3D focus mapping walkthrough](RECOVER_MAP.md) covers mapping commands and artifact formats.
 
 For an offline microscope visit, start with [LAB_WALKTHROUGH.md](LAB_WALKTHROUGH.md).
 Use `python Nikon_test/run_followup.py` for targeted diagnostics: detailed Nikon Z
@@ -22,8 +22,10 @@ previously verified on the physical DS-Fi3. On 16 November, RGB24 image retrieva
 pixel-exact TIFF saving and about 16.4 delivered frames/s were demonstrated. An
 intermittent SDK -10 remains open. The direct single-site stack completed on the
 microscope. Use the [focus-stack walkthrough](FOCUS_STACK_WALKTHROUGH.md) for that
-workflow, including explicit endpoints. The grid calibration and its motion
-adapters still need lab validation. Offline
+workflow, including explicit endpoints. The 25 November 50× grid accepted 81/81
+crosses. A ten-anchor plane transferred to 71/71 independent local holdouts at
+≥90% autofocus LoG. Sample-wide and objective-transfer coverage are being
+qualified separately. Offline
 tests use explicitly artificial fixtures and test doubles. No production command
 substitutes a test image or Nikon simulator for a physical camera.
 
@@ -256,23 +258,21 @@ python -m Nikon_test.calibration motion-status --config Nikon_test/configs/my_mi
 These commands connect to the controllers and **only read** properties/positions.
 They do not send movement, zeroing, homing, speed or limit-setting commands.
 
-The old `NikonFocus.py` multiplies commands by 20 but returns raw position without
-the inverse conversion. It constructs the generated `NikonLv()` class and calls
-readback getters; the adapter now uses that same construction by default through
-`motion.z_backend="generated"`. `dispatch` and `active` are explicit alternatives.
-Scalar getters support plain values or callable wrappers. `Position` can fall
-back to the declared typed `_Position`. `MoveAbsolute` and `AbortZ` follow the
-generated interface. The old wrapper is not imported, avoiding its Tango side
-effects. `lab-check --only z` diagnoses readbacks even when mount status is unknown;
-automated movement still requires confirmed mounted status and calibrated limits.
+The installed Nikon COM server is opened through IDispatch. Use
+`motion.z_backend="direct"` for the normal path or `"active"` for an explicitly
+active session. Legacy backend names still resolve to the direct path. For the
+verified BOLOTIN18 drive, the scalar `Position` getter returns µm when `Unit`
+confirms µm. The working command is `MoveRelative` with 20 integer counts per µm.
+Both focus adapters read and check current Z, then convert the requested delta
+from current readback to command counts. Older config files keep the key
+`z_units_per_um` for the relative command scale. Position is recorded directly
+in µm. `lab-check --only z` collects controller diagnostics.
 
-Record `Unit`, `ValuePerUnit`, raw `Position`, and software/hardware limits. Compare
-readbacks before and after a known manual displacement. Set `z_units_per_um` only
-when verified; **20 is a clue from the old code, not a default in this app**.
-Commands round to native integer units; all recorded measurements use readback
-converted with the same factor. This requires verifying that command and readback
-scales match. Unknown or unsupported COM behavior should be investigated before
-running stacks. Do not run the legacy module merely to check these properties.
+Record `Unit`, `ValuePerUnit`, raw `Position`, and software/hardware limits. The
+20-count scale describes the instrument readback agreement on BOLOTIN18.
+The mounting and route still need physical clearance. An expired sample between
+settled moves can trigger a read-only getter. An unexpected position or
+uncertain motion stops the run.
 
 For Tango, the existing wrapper describes mm. Confirm that your controller is
 indeed configured that way before setting `xy_units_per_um` to 0.001. The new

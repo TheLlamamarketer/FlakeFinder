@@ -1,0 +1,63 @@
+{
+  "rechecks": [
+    {
+      "site": "inside_01",
+      "retained_log_percent": 99.9,
+      "predicted_minus_measured_um": 0.341
+    },
+    {
+      "site": "inside_02",
+      "retained_log_percent": 86.9,
+      "predicted_minus_measured_um": 0.456
+    },
+    {
+      "site": "inside_04",
+      "retained_log_percent": 80.7,
+      "predicted_minus_measured_um": 0.461
+    },
+    {
+      "site": "inside_10",
+      "retained_log_percent": 85.7,
+      "predicted_minus_measured_um": 0.582
+    }
+  ],
+  "recheck_mean_um": 0.45999999999999996,
+  "recheck_only_centered_residual_um": [
+    -0.11899999999999994,
+    -0.003999999999999948,
+    0.0010000000000000564,
+    0.122
+  ],
+  "archived_trajectory": {
+    "archive_member": "grid/original/events.jsonl",
+    "fresh_frame_events": 406,
+    "accepted_sites": 6,
+    "first_readback": {
+      "site": null,
+      "elapsed_s": 1.2728801999473944,
+      "kind": "frame",
+      "frame_number": 34068,
+      "fresh": true,
+      "seconds": 0.9630161999957636,
+      "xy_mm": [
+        43.9256,
+        21.7122
+      ],
+      "z_um": 625.2
+    },
+    "last_readback": {
+      "site": "r002_c002",
+      "elapsed_s": 710.9251513999188,
+      "kind": "frame",
+      "frame_number": 44700,
+      "fresh": true,
+      "seconds": 0.6523155000759289,
+      "xy_mm": [
+        43.5349,
+        22.123
+      ],
+      "z_um": 625.4
+    },
+    "camera_pixels": "Not included in the archived trajectory animation"
+  }
+}

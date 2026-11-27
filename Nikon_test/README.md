@@ -1,6 +1,6 @@
 # Nikon camera diagnostic and capture
 
-Start with [the lab walkthrough](LAB_WALKTHROUGH.md) to measure camera throughput and tune XY and Z settling before mapping the grid.
+For the final cross-calibration session use the [Friday lab plan](../FRIDAY_LAB_PLAN.md). The [lab walkthrough](LAB_WALKTHROUGH.md) documents earlier instrument commissioning and the original commands.
 
 For a direct live image, close NIS and run `python -m Nikon_test.calibration view --output-root 'C:\src\flakefinder'`.
 It shows exposure/gain, frame rates, frame age, a clickable focus region and a

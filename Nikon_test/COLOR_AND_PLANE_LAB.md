@@ -1,5 +1,56 @@
 # Color, focus planes and objective tests
 
+The [27 November lab plan](../FRIDAY_LAB_PLAN.md) is the active sequence. The
+50× local 9×9 and the ten-anchor prediction result below have been
+[demonstrated](reports/2026-11-25_UNATTENDED_RESULTS.md). Reuse their evidence.
+Use this document for command reference and optional follow-up.
+
+## Stationary response and saved-image analysis
+
+Keep the field, illumination and aperture fixed. Run `color_test exposure`
+over at least three different unclipped levels. Use `--stats-roi` to select
+an original-pixel neutral patch. The delivered 8-bit ROI slope/intercept and
+residuals describe this acquisition path. A separately captured dark reference
+at matching settings gives the dark offset. Difference noise estimates repeat
+noise for the stationary ROI and includes any illumination changes between pairs.
+Use a uniform neutral field for the 5 × 5 tile statistics. Use clipped fractions
+and the ratio of dark-subtracted signal to repeat noise to identify the usable
+exposure/gain range for that field.
+
+`white-balance` perturbs R and B separately. `gain` holds exposure and WB fixed.
+`one-push` uses the documented no-argument DS-Fi3 command and records the
+subsequent WB codes. It is intended for a neutral field, with no motion.
+Every changed setting is restored and verified against fresh delivered metadata.
+Green WB is read from frames and the public Fi3 setter exposes only R/B.
+If a one-push run changes a code that the public setter cannot restore, the
+restore check fails and the live profile must be confirmed before continuing.
+`stability` defaults to 120 measured frames per stream. Use `--duration 75`
+to sample a time window, `--interval .5` to space samples, or `--reopen`
+to compare two streams. It saves every measured frame ID and settings record
+and representative original RGB frames. Report ROI mean and peak-to-peak
+drift, slope, temporal noise, clipping and settings consistency.
+Use short `dark` and `flat` acquisitions with a suitable blocked-light
+reference or neutral uniform field. Compare at matching camera settings.
+Supply the live XYZ/R and illumination record when known. Gamma is recorded
+if shown by an operator interface. The public DS-Fi3 frame layout has no
+documented user-gamma field.
+
+```powershell
+# Offline after setting $out to a local evidence directory and selecting actual source paths.
+python -m Nikon_test.color_test replay-stack $stackJson --output-root $out
+python -m Nikon_test.color_test review $colorResults --output-root $out
+python -m Nikon_test.color_test analyze $rgbImage --dark $darkImage --stats-roi @neutralRoi --output-root $out
+python -m Nikon_test.color_test analyze $rgbImage --flake-roi @flake --substrate-roi @substrate --output-root $out
+```
+
+For a future material, align a clean flake ROI with adjacent substrate ROIs in
+the same original RGB image; exclude edges, dust, reflections and clipped pixels.
+Review per-channel signed contrast (flake − substrate)/substrate, pooled spatial
+ROI contrast-to-noise and their variability across frames/neighboring substrate
+ROIs. Use repeated acquisitions for a separate temporal noise estimate. A gold
+cross qualifies the acquisition profile, while WSe₂, WS₂ and hBN each require
+contrast measurements on representative samples.
+
 Run each section in PowerShell from the FlakeFinder checkout with the project environment active. Keep the same terminal open. Hardware sections are for **BOLOTIN18**. Use the existing Nikon and Tango controls and release the camera and COM7 from other software before a measurement.
 
 ```powershell
@@ -113,7 +164,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Check that both maps use the same grid ID and 
 Import-Csv -LiteralPath $comparison | Format-Table -AutoSize
 ```
 
-## 3. Redo the 50× 9×9 and fit ten perimeter crosses
+## 3. Historical 50× 9×9 procedure
 
 Teach a named stride-1 **9×9** recipe for the current mounting with actual XY/Z clearance bounds and the 50× profile selected in the viewer. Use fixed illumination and camera settings through the full scan, anchor pass and prediction scans. Use `sigma_px: 2.0` to reproduce the 24 November grid's LoG setting and keep two-frame fine sweeps and verification. First take the independent autofocus reference map. An incomplete map can supply scores for the cells it measured. For full coverage, require 81 accepted cells. [Recipe teaching instructions](RECOVER_MAP.md#1-create-the-recipe-and-teach-the-field)
 
@@ -170,7 +221,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Prediction run failed. Inspect the saved outpu
 
 For the small pilot add `--cells 33 44 55` to both commands. If clean repeats leave the plane flagged and you explicitly want to diagnose its limits, add `--allow-flagged-fit` to both commands. Check `summary.json` for coverage and the number of matched sites at **90% or more** of their best-focus verification score. Inspect the lowest-ratio rows and skips in `sites.csv`. Missing reference scores reduce the coverage. Template detection can fail from defocus or XY landing error, so review the per-site outcomes when interpreting that rate.
 
-## 5. Fit the physical silicon-chip edges and test the center
+## 5. Extended edge-focus procedure
+
+Friday uses the shorter optically taught chip-edge experiment in the [lab plan](../FRIDAY_LAB_PLAN.md). The extended edge-plane procedure below is available for a later independent comparison.
 
 Use 50× and the same mounting and camera settings as the 9×9 reference. This is a separate test of whether **edge focus predicts interior cross focus**. Choose three separated positions per physical edge, avoiding the shared corners and damaged or bevelled features when possible. With approved controls, bring each edge into view, center it in the ROI, and visually focus. Touch no XY controls during its Z stack. Record the actual XY readback in mm. The edge stack uses the center 512×512 crop, so keep the edge inside it. Acquire one point at a time.
 

@@ -24,19 +24,19 @@ class MotionTests(unittest.TestCase):
                     pass
 
     def test_z_property_units_and_quantization(self):
-        drive = SimpleNamespace(IsMounted=True,Position=200,AbortZ=lambda: None)
+        drive = SimpleNamespace(IsMounted=True,Unit="um",Position=10.,AbortZ=lambda: None)
         calls = []
         def move(raw):
             calls.append(raw)
-            drive.Position = raw
-        drive.MoveAbsolute = move
+            drive.Position += raw/20
+        drive.MoveRelative = move
         with NikonZ(settings(),True,drive) as z:
             self.assertEqual(z.position_um(),10)
             self.assertEqual(z.move_um(1.23),1.25)
-        self.assertEqual(calls,[25])
+        self.assertEqual(calls,[-175])
 
     def test_no_motion_without_opt_in_and_no_motion_outside_limits(self):
-        drive = SimpleNamespace(Position=0,IsMounted=True,MoveAbsolute=lambda _: self.fail("Unexpected movement"))
+        drive = SimpleNamespace(Position=0,IsMounted=True,MoveRelative=lambda _: self.fail("Unexpected movement"))
         z = NikonZ(settings(),drive=drive)
         with self.assertRaises(PermissionError):
             z.move_um(1)
@@ -47,7 +47,7 @@ class MotionTests(unittest.TestCase):
 
     def test_z_timeout_aborts(self):
         aborted = []
-        drive = SimpleNamespace(Position=0,IsMounted=True,MoveAbsolute=lambda _: None,
+        drive = SimpleNamespace(Position=0,IsMounted=True,MoveRelative=lambda _: None,
                                 AbortZ=lambda: aborted.append(True))
         with self.assertRaises(TimeoutError):
             NikonZ(settings(),True,drive).move_um(1)

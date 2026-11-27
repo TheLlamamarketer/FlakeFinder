@@ -18,6 +18,7 @@ PROFILES = {5: (12, 3, 4, 1), 10: (8, 2, 3, .5), 20: (4, 1, 1.5, .25),
 Z_SCALE = NIKON_Z_UNITS_PER_UM
 Z_TOL = .02
 XY_TOL_MM = .0005
+FRIDAY_LOG_SIGMA_PX = 2.
 
 
 def example(mag):

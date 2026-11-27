@@ -1,0 +1,38 @@
+{
+  "data_kind": "saved microscope measurements or measured score replay",
+  "git_head": "53c9bf7481516d37b43b00adc59dc1fcb4579805",
+  "working_tree_has_changes": true,
+  "analysis_sha256": {
+    "evidence_plots.py": "40dfb1eada20c3c3ee528bb69f0918f8a4c707e83ad3734d7c90d12c6a00931c",
+    "rgb_focus.py": "bc3c3b265b05cf366b6d6901b0ae010daf58d79829e0bc4247ab96f14aa42dff",
+    "autofocus_benchmark.py": "037d8a3689a93c8313d509187d354f376e3344a115bf200d9b2a323012f4a17d"
+  },
+  "sources": [
+    {
+      "path": "C:\\Users\\Alexander\\Documents\\Coding\\FlakeFinder\\results\\calibration\\2026-11-23_dense_stack\\scores.csv",
+      "relative_to_manifest": "..\\2026-11-23_dense_stack\\scores.csv"
+    },
+    {
+      "path": "C:\\Users\\Alexander\\Documents\\Coding\\FlakeFinder\\results\\calibration\\2026-11-23_dense_stack\\repeat_scores.csv",
+      "relative_to_manifest": "..\\2026-11-23_dense_stack\\repeat_scores.csv"
+    }
+  ],
+  "figures": {
+    "curves_50x_sigma1": [
+      "curves_50x_sigma1.svg",
+      "curves_50x_sigma1.pdf"
+    ],
+    "curves_50x_sigma2": [
+      "curves_50x_sigma2.svg",
+      "curves_50x_sigma2.pdf"
+    ],
+    "peak_offsets_and_sampling": [
+      "peak_offsets_and_sampling.svg",
+      "peak_offsets_and_sampling.pdf"
+    ],
+    "fit_functions_and_residuals": [
+      "fit_functions_and_residuals.svg",
+      "fit_functions_and_residuals.pdf"
+    ]
+  }
+}

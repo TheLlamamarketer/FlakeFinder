@@ -1,6 +1,6 @@
 # Next lab session · 50× sample-wide focus prediction
 
-Prepared for 24 November 2026. **Review draft only.** The specimen was removed. Actual stage coordinates and the movement envelope for the new mounting still need to be taught and approved on BOLOTIN18. This replaces the old active test list for the next session.
+Historical 24 November draft for the original four-corner protocol. The [Friday lab plan](../FRIDAY_LAB_PLAN.md#3-sparse-sample-wide-50-surface-and-reference-drift--48-min) uses a new sparse design with independent holdouts and interleaved time references.
 
 ## Question and smallest useful run
 

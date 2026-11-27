@@ -74,6 +74,7 @@ class RelativeZ:
     def __init__(self, drive, args, *, native=None):
         self.drive, self.args = drive, args
         self.native = native
+        self.uncertain = False
 
     def position(self):
         if self.native is None:
@@ -99,13 +100,20 @@ class RelativeZ:
     def move_from_feedback(self, target, *, feedback, expected_z):
         current, sampled_at = feedback
         self.check(target)
-        if time.perf_counter()-sampled_at > Z_FEEDBACK_MAX_AGE_S:
-            raise RuntimeError("Previous verified Z readback is stale")
         if abs(target-expected_z) > .3 + 1e-9:
             raise ValueError("Continuous Z move exceeds 0.30 um")
+        self.check(current)
+        if abs(current-expected_z) > self.args.tolerance:
+            raise RuntimeError(f"Unexpected previous Z: expected {expected_z}, read {current}")
+        age = time.perf_counter()-sampled_at
+        if not 0 <= age <= Z_FEEDBACK_MAX_AGE_S:
+            with span("motion.refresh_stale_feedback", age_s=age):
+                current = self.position()
         return self._move_from(target, current, expected_z, 0., check_transit=True)
 
     def _move_from(self, target, current, expected_z, dwell_s, *, check_transit=False):
+        if self.uncertain:
+            raise RuntimeError("Previous Z movement is uncertain; inspect the instrument before another move")
         self.check(current)
         if expected_z is not None and abs(current-expected_z) > self.args.tolerance:
             raise RuntimeError(f"Unexpected Z before move: expected {expected_z}, read {current}")
@@ -117,6 +125,7 @@ class RelativeZ:
         if abs(predicted-target) > self.args.tolerance:
             raise ValueError('Requested height cannot be represented within tolerance')
         if raw:
+            self.uncertain = True
             with span("motion.relative_command", raw_delta=raw, target_um=target):
                 if self.native is None:
                     self.drive.MoveRelative(raw)
@@ -135,13 +144,22 @@ class RelativeZ:
                         raise RuntimeError(f"Unexpected Nikon readback during continuous Z move: {value}")
                     return value
 
-            return float(wait_at(read, target, self.args.tolerance, self.args.timeout, dwell))
+            actual = float(wait_at(read, target, self.args.tolerance, self.args.timeout, dwell))
+        self.check(actual)
+        self.uncertain = False
+        return actual
 
     def abort(self):
         if self.native is None:
             self.drive.AbortZ()
         else:
             self.native.abort()
+
+
+def verify_z_readback_unit(drive):
+    unit = str(read_property(drive, 'Unit')).strip().lower()
+    if unit not in ('um', 'µm', 'μm'):
+        raise RuntimeError(f'Expected Position in um, got Unit={unit!r}; no guessed conversion applied')
 
 
 @contextmanager
@@ -169,9 +187,7 @@ def real_z(args, *, connect=False):
             drive = owner.ZDrive
         if read_property(drive, 'IsMounted') != 1:
             raise RuntimeError('Z not mounted in this session. Use the known working Nikon software startup state.')
-        unit = str(read_property(drive, 'Unit')).strip().lower()
-        if unit not in ('um', 'µm', 'μm'):
-            raise RuntimeError(f'Expected Position in um, got Unit={unit!r}; no guessed conversion applied')
+        verify_z_readback_unit(drive)
         controller = RelativeZ(drive, args, native=FocusDispatch(drive))
         if connect:
             controller.owner = owner
@@ -242,7 +258,7 @@ def summarize(rows):
     return result
 
 
-def collect(camera, z, args, directory):
+def collect(camera, z, args, directory, *, context=None, verify_xy=None):
     """Dependencies are injected only for offline tests; CLI always uses hardware."""
     out = Path(directory)
     rows = []
@@ -250,6 +266,7 @@ def collect(camera, z, args, directory):
                'settings': {k: str(v) if isinstance(v, Path) else v for k,v in vars(args).items()},
                'readback_units': 'um, no division by command scale',
                'note': 'Step-and-settle association; optical exposure timing is not independently verified.'}
+    journal.update(context or {})
     write_json(out/'stack.json', journal)
     (out/'SUMMARY.md').write_text('# Focus stack\n\nINCOMPLETE: acquisition started. If no final summary appears, inspect stack.json for the last operation. No automatic return is guaranteed after a native crash.\n')
     objective_slot = getattr(args, 'objective_slot', None)
@@ -305,12 +322,15 @@ def collect(camera, z, args, directory):
                         camera.label = f'{direction} {target:.2f} um'
                         camera.checkpoint()
                         check_objective()
+                    if verify_xy is not None:
+                        verify_xy()
                     before_z = z.move(float(target))
                     move_s = time.perf_counter()-t0
                     t1 = time.perf_counter()
                     pair = [camera.fresh_frame(args.timeout)]
                     pair.extend(camera.next_frame(args.timeout) for _ in range(args.repeats-1))
                     after_z = z.position()
+                    measured_xy = verify_xy() if verify_xy is not None else None
                     capture_s = time.perf_counter()-t1
                     if max(abs(before_z-target), abs(after_z-target)) > args.tolerance:
                         raise RuntimeError('Z readback left tolerance during acquisition')
@@ -331,6 +351,9 @@ def collect(camera, z, args, directory):
                                'mean':float(gray(crop).mean()),
                                'clipped_channel_fraction':float(np.mean(crop == np.iinfo(crop.dtype).max)),
                                'path':f'roi_{len(rows):04d}.png'}
+                        if measured_xy is not None:
+                            row["x_mm"], row["y_mm"] = measured_xy["stage_mm"]
+                            row["rotation_readback"] = measured_xy["stage_rotation_deg"]
                         save_png(out/row['path'], crop)
                         if getattr(args,'full_frames',False):
                             row['full_frame_path'] = f'full_{len(rows):04d}.png' if repeat == 0 else ''
@@ -348,6 +371,8 @@ def collect(camera, z, args, directory):
                             best = (row['log_energy'], best_pixels.copy(), dict(row), frame.metadata)
                     print(f'{direction:7s} Z={after_z:.4f} um  LoG={row["log_energy"]:.5g}  move/settle={move_s:.3f}s', flush=True)
         check_objective()
+        if verify_xy is not None:
+            verify_xy()
         journal['operation'] = {'action':'return_to_start', 'target_um':initial}
         write_json(out/'stack.json', journal)
         if isinstance(camera, MapPreview):

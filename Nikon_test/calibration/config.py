@@ -91,7 +91,7 @@ class Objective:
 @dataclass
 class MotionSettings:
     z_backend: str = "direct"
-    z_units_per_um: float | None = None
+    z_units_per_um: float | None = None  # Legacy key: relative command counts per um only.
     z_min_um: float | None = None
     z_max_um: float | None = None
     z_tolerance_um: float = 0.05

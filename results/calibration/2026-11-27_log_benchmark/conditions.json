@@ -1,0 +1,18 @@
+{
+  "host": "Hematite",
+  "logical_cpus": 16,
+  "cv_threads": 1,
+  "repeats": 12,
+  "numba_warmup_ms": {
+    "opencv": 0.6802999996580184,
+    "opencv_cached": 0.2883000051951967,
+    "numba (1)": 146.08640000369633,
+    "numba (3)": 0.6969999958528206,
+    "numba (6)": 0.8698999954503961
+  },
+  "opencv": "4.13.0",
+  "numpy": "2.3.5",
+  "numba": "0.63.1",
+  "agreeing_rows": 300,
+  "rows": 300
+}

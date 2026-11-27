@@ -25,6 +25,15 @@ from Nikon_test.calibration.recover_scan import collect
 from Nikon_test.calibration.z_diagnostics import read_property
 
 
+def checked_rotation(xy, expected_units=None):
+    units = xy.rotation_unit_code()
+    if units not in (2, 3) or (expected_units is not None and units != expected_units):
+        raise RuntimeError(f"Unexpected Tango rotation unit code {units}")
+    if xy.rotation_status() == "M":
+        raise RuntimeError("Tango rotation axis is moving")
+    return xy.axes_native(3)[2], units
+
+
 @contextmanager
 def devices(cfg, dll, moving, live=True):
     if socket.gethostname().casefold() != cfg["host"].casefold():
@@ -40,9 +49,9 @@ def devices(cfg, dll, moving, live=True):
     with real_z(args, connect=True) as z, TangoXY(settings) as xy:
         expected_angle = cfg.get("stage_rotation_deg")
         if expected_angle is not None:
-            angle = xy.rotation_deg()
-            if not np.isfinite(expected_angle) or abs(angle-expected_angle) > .02 or xy.rotation_status() == "M":
-                raise RuntimeError(f"Map recipe requires stationary rotation at {expected_angle}°, read {angle}°")
+            angle, units = checked_rotation(xy, cfg.get("stage_rotation_unit_code", 3))
+            if not np.isfinite(expected_angle) or abs(angle-expected_angle) > .02:
+                raise RuntimeError(f"Map recipe requires rotation readback {expected_angle}, read {angle} (dim {units})")
         slot, mag = read_active_objective(z.owner)
         if mag != cfg["objective"]:
             raise ValueError(f'Expected {cfg["objective"]}x; Nikon reports {mag:g}x in slot {slot}')
@@ -76,10 +85,11 @@ def observe(cfg, args, out):
         record = dict(stage_mm=pos, z_um=height, objective=cfg["objective"], slot=slot,
                       frame_wh=cfg["frame_wh"], metadata=frame.metadata)
         if cfg.get("stage_rotation_deg") is not None:
-            angle = xy.rotation_deg()
+            angle, units = checked_rotation(xy, cfg.get("stage_rotation_unit_code", 3))
             if abs(angle-cfg["stage_rotation_deg"]) > .02:
                 raise RuntimeError("Rotation changed during the observation")
             record["stage_rotation_deg"] = angle
+            record["stage_rotation_unit_code"] = units
         if args.save_frame:
             save_png(out/"observation.png", frame.pixels)
         if cfg["template"] or cfg["objective"] == 50:

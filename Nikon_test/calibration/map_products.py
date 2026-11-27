@@ -14,7 +14,9 @@ from .report import pyplot
 def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None):
     """Stage registered RGB mosaic, retaining pixels nearest their own focus site in overlaps."""
     matrix = np.asarray(cfg["pixel_to_stage_um"])
-    w, h = cfg["frame_wh"]
+    w, h = map(int, cfg["frame_wh"])
+    if [w, h] != list(cfg["frame_wh"]) or min(w, h) < 1:
+        raise ValueError("Mosaic frame dimensions must be positive integers")
     corners = np.array([[0,0], [w-1,0], [0,h-1], [w-1,h-1]])
     mid = np.array([w-1,h-1])/2
     footprint = (corners-mid) @ matrix.T

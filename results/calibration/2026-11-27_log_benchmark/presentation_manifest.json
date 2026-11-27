@@ -1,0 +1,36 @@
+{
+  "data_kind": "saved microscope images; contention mode recorded separately in contention.csv",
+  "git_head": "53c9bf7481516d37b43b00adc59dc1fcb4579805",
+  "working_tree_has_changes": true,
+  "analysis_sha256": {
+    "evidence_plots.py": "40dfb1eada20c3c3ee528bb69f0918f8a4c707e83ad3734d7c90d12c6a00931c",
+    "log_benchmark.py": "23342894a3bf7e8c7e3a2ffd9134c3167d2a160f73b2663601341f95669e4a29",
+    "log_backends.py": "e49c7a5ac65d66e297a789afd09c51f07c36f67177478deffd846108795f476a",
+    "log_numba.py": "508b21be9625659fea0c764dfffbd8fc67951b366b9bd50fb188bb8e89a3322e",
+    "focus_experiment.py": "3bb1ce5b6462e2b314da0fac2737b27705192fd30043a6f3a29a7910829ec5d6"
+  },
+  "sources": [
+    {
+      "path": "C:\\Users\\Alexander\\Documents\\Coding\\FlakeFinder\\cross_50x02.png",
+      "relative_to_manifest": "..\\..\\..\\cross_50x02.png"
+    },
+    {
+      "path": "C:\\Users\\Alexander\\Documents\\Coding\\FlakeFinder\\cross_20x01.png",
+      "relative_to_manifest": "..\\..\\..\\cross_20x01.png"
+    },
+    {
+      "path": "C:\\Users\\Alexander\\Documents\\Coding\\FlakeFinder\\cross_100x1.png",
+      "relative_to_manifest": "..\\..\\..\\cross_100x1.png"
+    }
+  ],
+  "figures": {
+    "log_backend_performance": [
+      "log_backend_performance.svg",
+      "log_backend_performance.pdf"
+    ],
+    "camera_thread_contention": [
+      "camera_thread_contention.svg",
+      "camera_thread_contention.pdf"
+    ]
+  }
+}

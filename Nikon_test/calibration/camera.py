@@ -61,6 +61,16 @@ def white_balance_codes(metadata):
     return tuple(int.from_bytes(info[i:i+2], "little") for i in (124, 130, 126))
 
 
+def processing_codes(metadata):
+    """Decode documented DS-Fi3 frame fields from DSCamImage.h."""
+    info = bytes.fromhex(metadata["sdk_image_info_hex"])
+    fields = {"exposure_bias": (97, 1, True), "scene": (99, 1, False),
+              "brightness": (106, 2, True), "sharpness": (108, 1, True),
+              "hue": (120, 2, True), "saturation": (122, 2, True)}
+    return {name: int.from_bytes(info[offset:offset+size], "little", signed=signed)
+            for name, (offset, size, signed) in fields.items()}
+
+
 class NikonCamera:
     """Single consumer; callback only signals availability. SDK calls may block.
 
@@ -118,6 +128,14 @@ class NikonCamera:
         if any(type(code) is not int or not 0 <= code <= 799 for code in (red, blue)):
             raise ValueError("Nikon white-balance codes must be integers in 0..799")
         self._set_integer_features([(18, red), (19, blue)], "white balance")
+
+    def set_gain(self, code):
+        if type(code) is not int or not 100 <= code <= 6400:
+            raise ValueError("Use a Nikon gain code in 100..6400")
+        self._set_integer_features([(4, code)], "gain")
+
+    def one_push_white_balance(self):
+        self.command("CAM_CMD_ONEPUSH_WHITEBALANCE")
 
     def _set_integer_features(self, settings, label):
         if (C.sizeof(abi.Variant), C.sizeof(abi.FeatureValue),

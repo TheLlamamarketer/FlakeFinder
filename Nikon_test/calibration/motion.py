@@ -4,6 +4,7 @@ import math
 import re
 import time
 import warnings
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -43,6 +44,8 @@ class NikonZ:
     def __init__(self, settings, allow_motion=False, drive=None):
         self.settings, self.allow_motion = settings, allow_motion
         self.drive, self.owner, self.com = drive, None, None
+        self.native = None
+        self.uncertain = False
 
     def __enter__(self):
         if self.drive is None:
@@ -66,6 +69,11 @@ class NikonZ:
                 raise RuntimeError(f"Nikon Z drive is not confirmed mounted: raw IsMounted={mounted!r}, "
                                    f"backend={self.settings.z_backend}. Run lab-check --only z for "
                                    "Position readback, available devices, connection states and full COM errors.")
+            from .focus_experiment import verify_z_readback_unit
+            verify_z_readback_unit(self.drive)
+            if self.owner is not None and self.allow_motion:
+                from .nikon_dispatch import FocusDispatch
+                self.native = FocusDispatch(self.drive)
             return self
         except BaseException:
             self.__exit__(None, None, None)
@@ -80,56 +88,57 @@ class NikonZ:
                 values[name] = read_property(self.drive, name)
             except Exception as exc:
                 values[name] = {"error":str(exc),"type":type(exc).__name__}
+        values["configured_relative_command_units_per_um"] = self.settings.z_units_per_um
         values["configured_units_per_um"] = self.settings.z_units_per_um
         return values
 
     def position_um(self):
-        factor = self.settings.z_units_per_um
-        if factor is None or not math.isfinite(factor) or factor <= 0:
-            raise ValueError("Verify z_units_per_um before interpreting Z readback")
-        from .z_diagnostics import read_property
-        try:
-            raw = read_property(self.drive,"Position")
-            position = float(raw)/factor
-        except Exception:
-            # Some installed servers expose an alternate scalar getter.
-            position = float(read_property(self.drive,"_Position"))/factor
-        if not math.isfinite(position):
-            raise RuntimeError("Nonfinite Z position")
-        return position
+        return self.relative().position()
+
+    def relative(self):
+        from .focus_experiment import RelativeZ
+        settings = self.settings
+        return RelativeZ(self.drive, SimpleNamespace(
+            z_min=settings.z_min_um, z_max=settings.z_max_um,
+            command_units_per_um=settings.z_units_per_um, tolerance=settings.z_tolerance_um,
+            settle=settings.settle_s, timeout=settings.timeout_s), native=self.native)
 
     def check_target(self, z):
         self.settings.validate()
         if not math.isfinite(z) or not self.settings.z_min_um <= z <= self.settings.z_max_um:
             raise ValueError(f"Z target {z} outside configured travel limits")
-        raw = round(z*self.settings.z_units_per_um)
-        if not -(2**31) <= raw < 2**31:
-            raise ValueError("Z target exceeds native signed 32-bit range")
-        quantized = raw/self.settings.z_units_per_um
+        # Sweep planning uses the tick grid to reject duplicate or illegal heights.
+        scale = self.settings.z_units_per_um
+        tick = round(z*scale)
+        quantized = tick/scale
         if not self.settings.z_min_um <= quantized <= self.settings.z_max_um:
             raise ValueError("Quantized Z target outside configured travel limits")
-        return raw, quantized
+        return tick, quantized
 
     def move_um(self, z):
         if not self.allow_motion:
             raise PermissionError("Movement requires --allow-motion")
-        raw, target = self.check_target(z)
+        if self.uncertain:
+            raise RuntimeError("Previous Z movement is uncertain; inspect the instrument before another move")
+        self.check_target(z)
+        relative = self.relative()
         try:
-            self.drive.MoveAbsolute(raw)
-            return float(wait_at(self.position_um, target, self.settings.z_tolerance_um,
-                                 self.settings.timeout_s, self.settings.settle_s))
+            return relative.move(z)
         except BaseException:
-            try:
-                self.abort()
-            except Exception as exc:
-                warnings.warn(f"Z abort failed: {exc}", RuntimeWarning)
+            self.uncertain = relative.uncertain
+            if self.uncertain:
+                try:
+                    relative.abort()
+                except Exception as exc:
+                    warnings.warn(f"Z abort failed: {exc}", RuntimeWarning)
             raise
 
     def abort(self):
-        self.drive.AbortZ()
+        self.relative().abort()
 
     def __exit__(self, exc_type, exc, traceback):
         self.drive = self.owner = None
+        self.native = None
         if self.com:
             self.com.CoUninitialize()
             self.com = None
