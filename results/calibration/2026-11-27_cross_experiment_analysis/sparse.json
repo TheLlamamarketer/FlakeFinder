@@ -1,0 +1,534 @@
+{
+  "replay_provenance": [
+    {
+      "run": "first",
+      "original_images": 988,
+      "paired_heights": 494
+    },
+    {
+      "run": "recovery",
+      "original_images": 1080,
+      "paired_heights": 540
+    }
+  ],
+  "failure_phase_sensitivity": [
+    {
+      "site": "reference_1",
+      "phase": "forward",
+      "metric": "gray LoG 1",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.5113397695326
+    },
+    {
+      "site": "reference_1",
+      "phase": "forward",
+      "metric": "gray LoG 2",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.8481556369105
+    },
+    {
+      "site": "reference_1",
+      "phase": "forward",
+      "metric": "gray Tenengrad",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.7924468733148
+    },
+    {
+      "site": "reference_1",
+      "phase": "forward",
+      "metric": "gray LoG 2 / mean\u00b2",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.8476551503663
+    },
+    {
+      "site": "reference_1",
+      "phase": "forward",
+      "metric": "recorded tracked LoG 2",
+      "accepted": false,
+      "flags": "unstable_peak_fit",
+      "peak_um": 625.65
+    },
+    {
+      "site": "anchor_west",
+      "phase": "coarse",
+      "metric": "gray LoG 1",
+      "accepted": false,
+      "flags": "peak_at_stack_boundary",
+      "peak_um": null
+    },
+    {
+      "site": "anchor_west",
+      "phase": "coarse",
+      "metric": "gray LoG 2",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.0010847300102
+    },
+    {
+      "site": "anchor_west",
+      "phase": "coarse",
+      "metric": "gray Tenengrad",
+      "accepted": false,
+      "flags": "peak_at_stack_boundary",
+      "peak_um": null
+    },
+    {
+      "site": "anchor_west",
+      "phase": "coarse",
+      "metric": "gray LoG 2 / mean\u00b2",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 624.9980752590926
+    },
+    {
+      "site": "anchor_west",
+      "phase": "coarse",
+      "metric": "recorded tracked LoG 2",
+      "accepted": false,
+      "flags": "unstable_peak_fit",
+      "peak_um": 625.2
+    },
+    {
+      "site": "holdout_1",
+      "phase": "forward",
+      "metric": "gray LoG 1",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.4863352681091
+    },
+    {
+      "site": "holdout_1",
+      "phase": "forward",
+      "metric": "gray LoG 2",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.7498692638245
+    },
+    {
+      "site": "holdout_1",
+      "phase": "forward",
+      "metric": "gray Tenengrad",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.6911111059371
+    },
+    {
+      "site": "holdout_1",
+      "phase": "forward",
+      "metric": "gray LoG 2 / mean\u00b2",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.7458940928229
+    },
+    {
+      "site": "holdout_1",
+      "phase": "forward",
+      "metric": "recorded tracked LoG 2",
+      "accepted": false,
+      "flags": "unstable_peak_fit",
+      "peak_um": 625.9
+    },
+    {
+      "site": "reference_3",
+      "phase": "coarse",
+      "metric": "gray LoG 1",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.4223043484594
+    },
+    {
+      "site": "reference_3",
+      "phase": "coarse",
+      "metric": "gray LoG 2",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.7891926146268
+    },
+    {
+      "site": "reference_3",
+      "phase": "coarse",
+      "metric": "gray Tenengrad",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.7333842331901
+    },
+    {
+      "site": "reference_3",
+      "phase": "coarse",
+      "metric": "gray LoG 2 / mean\u00b2",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.7868019510379
+    },
+    {
+      "site": "reference_3",
+      "phase": "coarse",
+      "metric": "recorded tracked LoG 2",
+      "accepted": false,
+      "flags": "unstable_peak_fit",
+      "peak_um": 625.5
+    },
+    {
+      "site": "reference_4",
+      "phase": "forward",
+      "metric": "gray LoG 1",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.4923752836265
+    },
+    {
+      "site": "reference_4",
+      "phase": "forward",
+      "metric": "gray LoG 2",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.7522872925334
+    },
+    {
+      "site": "reference_4",
+      "phase": "forward",
+      "metric": "gray Tenengrad",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.7111257336823
+    },
+    {
+      "site": "reference_4",
+      "phase": "forward",
+      "metric": "gray LoG 2 / mean\u00b2",
+      "accepted": true,
+      "flags": "",
+      "peak_um": 625.7507336273194
+    },
+    {
+      "site": "reference_4",
+      "phase": "forward",
+      "metric": "recorded tracked LoG 2",
+      "accepted": false,
+      "flags": "unstable_peak_fit",
+      "peak_um": 625.6
+    }
+  ],
+  "both_runs_accepted_difference": {
+    "n": 13,
+    "bias": -0.09821798211671123,
+    "mae": 0.10060170862343162,
+    "median_abs": 0.07223025844257336,
+    "rmse": 0.13700960121682,
+    "max_abs": 0.31458557450810076,
+    "within_0_4": 13
+  },
+  "recorded_models": {
+    "static_plane": {
+      "covered": 5,
+      "planned": 5,
+      "bias_um": 0.02527743629741508,
+      "median_abs_um": 0.08657703374728953,
+      "max_abs_um": 0.16342490687270583,
+      "causal_max_abs_um": 0.16342490687270583,
+      "paired_passes": 5,
+      "paired_count": 5,
+      "ready": true
+    },
+    "drift_plane": {
+      "covered": 5,
+      "planned": 5,
+      "bias_um": -0.028865803919734388,
+      "median_abs_um": 0.1104442866426325,
+      "max_abs_um": 0.16326657963941216,
+      "causal_max_abs_um": 0.18175668424714786,
+      "paired_passes": 5,
+      "paired_count": 5,
+      "ready": true
+    },
+    "piecewise_linear": {
+      "covered": 5,
+      "planned": 5,
+      "bias_um": -0.018205101739181374,
+      "median_abs_um": 0.10087137059610995,
+      "max_abs_um": 0.10982982610164527,
+      "causal_max_abs_um": 0.12950672944157304,
+      "paired_passes": 5,
+      "paired_count": 5,
+      "ready": true
+    }
+  },
+  "references": [
+    {
+      "id": "reference_0",
+      "xy_mm": [
+        42.588690243902434,
+        26.32055400696864
+      ],
+      "z_um": 625.7632653487514,
+      "time_s": 1125032.0
+    },
+    {
+      "id": "reference_1",
+      "xy_mm": [
+        42.58789756097562,
+        26.32018850174216
+      ],
+      "z_um": 625.7746045482121,
+      "time_s": 1125182.14
+    },
+    {
+      "id": "reference_2",
+      "xy_mm": [
+        42.58790975609756,
+        26.32032456445993
+      ],
+      "z_um": 625.7358262598659,
+      "time_s": 1125311.265
+    },
+    {
+      "id": "reference_3",
+      "xy_mm": [
+        42.58849756097562,
+        26.32148135888502
+      ],
+      "z_um": 625.6906632795915,
+      "time_s": 1125402.421
+    },
+    {
+      "id": "reference_4",
+      "xy_mm": [
+        42.58869268292683,
+        26.320072648083624
+      ],
+      "z_um": 625.716230928874,
+      "time_s": 1125535.968
+    }
+  ],
+  "causal_rows": [
+    {
+      "id": "holdout_1",
+      "model": "static_plane",
+      "status": "evaluated",
+      "xy_mm": [
+        42.97399756097561,
+        25.905609930313588
+      ],
+      "time_s": 1125335.562,
+      "z_um": 625.7168569562701,
+      "predicted_um": 625.8034339900174,
+      "error_um": 0.08657703374728953,
+      "causal_prediction_um": 625.8034339900174,
+      "causal_error_um": 0.08657703374728953
+    },
+    {
+      "id": "holdout_1",
+      "model": "drift_plane",
+      "status": "evaluated",
+      "xy_mm": [
+        42.97399756097561,
+        25.905609930313588
+      ],
+      "time_s": 1125335.562,
+      "z_um": 625.7168569562701,
+      "predicted_um": 625.7653707139326,
+      "error_um": 0.048513757662476564,
+      "causal_prediction_um": 625.7774085933013,
+      "causal_error_um": 0.060551637031153405
+    },
+    {
+      "id": "holdout_1",
+      "model": "piecewise_linear",
+      "status": "evaluated",
+      "xy_mm": [
+        42.97399756097561,
+        25.905609930313588
+      ],
+      "time_s": 1125335.562,
+      "z_um": 625.7168569562701,
+      "predicted_um": 625.7678090269343,
+      "error_um": 0.050952070664152416,
+      "causal_prediction_um": 625.779846906303,
+      "causal_error_um": 0.06298995003282926
+    },
+    {
+      "id": "holdout_2",
+      "model": "static_plane",
+      "status": "evaluated",
+      "xy_mm": [
+        42.17301219512195,
+        25.93568606271777
+      ],
+      "time_s": 1125369.062,
+      "z_um": 626.7102843459528,
+      "predicted_um": 626.8737092528255,
+      "error_um": 0.16342490687270583,
+      "causal_prediction_um": 626.8737092528255,
+      "causal_error_um": 0.16342490687270583
+    },
+    {
+      "id": "holdout_2",
+      "model": "drift_plane",
+      "status": "evaluated",
+      "xy_mm": [
+        42.17301219512195,
+        25.93568606271777
+      ],
+      "time_s": 1125369.062,
+      "z_um": 626.7102843459528,
+      "predicted_um": 626.8207286325954,
+      "error_um": 0.1104442866426325,
+      "causal_prediction_um": 626.8493639914409,
+      "causal_error_um": 0.1390796454880956
+    },
+    {
+      "id": "holdout_2",
+      "model": "piecewise_linear",
+      "status": "evaluated",
+      "xy_mm": [
+        42.17301219512195,
+        25.93568606271777
+      ],
+      "time_s": 1125369.062,
+      "z_um": 626.7102843459528,
+      "predicted_um": 626.8111557165489,
+      "error_um": 0.10087137059610995,
+      "causal_prediction_um": 626.8397910753944,
+      "causal_error_um": 0.12950672944157304
+    },
+    {
+      "id": "holdout_3",
+      "model": "static_plane",
+      "status": "evaluated",
+      "xy_mm": [
+        42.202607317073166,
+        26.736498780487807
+      ],
+      "time_s": 1125426.578,
+      "z_um": 625.6685086447295,
+      "predicted_um": 625.6161627175262,
+      "error_um": -0.05234592720330511,
+      "causal_prediction_um": 625.6161627175262,
+      "causal_error_um": -0.05234592720330511
+    },
+    {
+      "id": "holdout_3",
+      "model": "drift_plane",
+      "status": "evaluated",
+      "xy_mm": [
+        42.202607317073166,
+        26.736498780487807
+      ],
+      "time_s": 1125426.578,
+      "z_um": 625.6685086447295,
+      "predicted_um": 625.5499653976086,
+      "error_um": -0.11854324712089692,
+      "causal_prediction_um": 625.5453405261873,
+      "causal_error_um": -0.12316811854225307
+    },
+    {
+      "id": "holdout_3",
+      "model": "piecewise_linear",
+      "status": "evaluated",
+      "xy_mm": [
+        42.202607317073166,
+        26.736498780487807
+      ],
+      "time_s": 1125426.578,
+      "z_um": 625.6685086447295,
+      "predicted_um": 625.5657377179259,
+      "error_um": -0.10277092680360056,
+      "causal_prediction_um": 625.5611128465046,
+      "causal_error_um": -0.1073957982249567
+    },
+    {
+      "id": "holdout_4",
+      "model": "static_plane",
+      "status": "evaluated",
+      "xy_mm": [
+        43.00330243902439,
+        26.704697212543554
+      ],
+      "time_s": 1125462.218,
+      "z_um": 624.5093389070059,
+      "predicted_um": 624.5489125074179,
+      "error_um": 0.039573600411927146,
+      "causal_prediction_um": 624.5489125074179,
+      "causal_error_um": 0.039573600411927146
+    },
+    {
+      "id": "holdout_4",
+      "model": "drift_plane",
+      "status": "evaluated",
+      "xy_mm": [
+        43.00330243902439,
+        26.704697212543554
+      ],
+      "time_s": 1125462.218,
+      "z_um": 624.5093389070059,
+      "predicted_um": 624.4878616698625,
+      "error_um": -0.02147723714347194,
+      "causal_prediction_um": 624.4764135001234,
+      "causal_error_um": -0.03292540688255485
+    },
+    {
+      "id": "holdout_4",
+      "model": "piecewise_linear",
+      "status": "evaluated",
+      "xy_mm": [
+        43.00330243902439,
+        26.704697212543554
+      ],
+      "time_s": 1125462.218,
+      "z_um": 624.5093389070059,
+      "predicted_um": 624.479090709955,
+      "error_um": -0.03024819705092341,
+      "causal_prediction_um": 624.4676425402159,
+      "causal_error_um": -0.04169636679000632
+    },
+    {
+      "id": "holdout_5",
+      "model": "static_plane",
+      "status": "evaluated",
+      "xy_mm": [
+        42.39589268292683,
+        26.528501219512197
+      ],
+      "time_s": 1125499.0,
+      "z_um": 625.7736312180974,
+      "predicted_um": 625.6627887857559,
+      "error_um": -0.11084243234154201,
+      "causal_prediction_um": 625.6627887857559,
+      "causal_error_um": -0.11084243234154201
+    },
+    {
+      "id": "holdout_5",
+      "model": "drift_plane",
+      "status": "evaluated",
+      "xy_mm": [
+        42.39589268292683,
+        26.528501219512197
+      ],
+      "time_s": 1125499.0,
+      "z_um": 625.7736312180974,
+      "predicted_um": 625.610364638458,
+      "error_um": -0.16326657963941216,
+      "causal_prediction_um": 625.5918745338503,
+      "causal_error_um": -0.18175668424714786
+    },
+    {
+      "id": "holdout_5",
+      "model": "piecewise_linear",
+      "status": "evaluated",
+      "xy_mm": [
+        42.39589268292683,
+        26.528501219512197
+      ],
+      "time_s": 1125499.0,
+      "z_um": 625.7736312180974,
+      "predicted_um": 625.6638013919958,
+      "error_um": -0.10982982610164527,
+      "causal_prediction_um": 625.645311287388,
+      "causal_error_um": -0.12831993070938097
+    }
+  ]
+}

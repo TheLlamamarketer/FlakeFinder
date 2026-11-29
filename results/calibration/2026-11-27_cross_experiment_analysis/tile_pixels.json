@@ -1,0 +1,28 @@
+{
+  "tiles": 48,
+  "rgb_images": 96,
+  "actual_z_span_um": 27.350000000000023,
+  "z_readback_minus_prediction_um": {
+    "n": 48,
+    "bias": 0.0,
+    "mae": 0.0,
+    "median_abs": 0.0,
+    "rmse": 0.0,
+    "max_abs": 0.0,
+    "within_0_4": 48
+  },
+  "median_abs_pair_mean_change_pct_by_channel": {
+    "R": 0.007916676811873913,
+    "G": 0.004406842403113842,
+    "B": 0.0065695238299667835
+  },
+  "max_abs_pair_mean_change_pct_by_channel": {
+    "R": 0.022226527333259583,
+    "G": 0.01703128218650818,
+    "B": 0.02116599678993225
+  },
+  "tile_averaged_pixel_clip_max_pct": 0.009223090277777778,
+  "reliable_center_pairs": 44,
+  "center_pair_shift_median_px": 0.03266828474792227,
+  "center_pair_shift_p90_px": 0.0770897639087138
+}

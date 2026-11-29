@@ -1,0 +1,110 @@
+[
+  {
+    "series": "stacks",
+    "site": "bottom_1",
+    "angle_deg_from_strip_length": -0.020948047721551878,
+    "center_perpendicular_px": 57.9905918350288
+  },
+  {
+    "series": "stacks",
+    "site": "bottom_2",
+    "angle_deg_from_strip_length": -4.252031777068836e-15,
+    "center_perpendicular_px": 112.0
+  },
+  {
+    "series": "stacks",
+    "site": "bottom_3",
+    "angle_deg_from_strip_length": -0.10368706310387805,
+    "center_perpendicular_px": 83.58053610599251
+  },
+  {
+    "series": "stacks",
+    "site": "left_1",
+    "angle_deg_from_strip_length": -0.30714610504117595,
+    "center_perpendicular_px": 107.83384211725625
+  },
+  {
+    "series": "stacks",
+    "site": "left_2",
+    "angle_deg_from_strip_length": -0.1193991117861376,
+    "center_perpendicular_px": 100.82975560229991
+  },
+  {
+    "series": "stacks",
+    "site": "left_3",
+    "angle_deg_from_strip_length": -0.3559966810337936,
+    "center_perpendicular_px": 96.00019347045681
+  },
+  {
+    "series": "stacks",
+    "site": "right_1",
+    "angle_deg_from_strip_length": 0.11232777619087668,
+    "center_perpendicular_px": 103.5
+  },
+  {
+    "series": "stacks",
+    "site": "right_2",
+    "angle_deg_from_strip_length": 0.16334594773880257,
+    "center_perpendicular_px": 83.16520409500062
+  },
+  {
+    "series": "stacks",
+    "site": "right_3",
+    "angle_deg_from_strip_length": 0.2792103191364808,
+    "center_perpendicular_px": 55.084122102246525
+  },
+  {
+    "series": "stacks",
+    "site": "top_1",
+    "angle_deg_from_strip_length": -0.21061361796445002,
+    "center_perpendicular_px": 124.58390403373721
+  },
+  {
+    "series": "stacks",
+    "site": "top_2",
+    "angle_deg_from_strip_length": -0.25672887063092625,
+    "center_perpendicular_px": 105.33521833041107
+  },
+  {
+    "series": "stacks",
+    "site": "top_3",
+    "angle_deg_from_strip_length": -0.5157096064233686,
+    "center_perpendicular_px": 53.08958799591346
+  },
+  {
+    "series": "stacks-retry",
+    "site": "bottom_2",
+    "angle_deg_from_strip_length": -0.03241896886269947,
+    "center_perpendicular_px": 95.22393316140827
+  },
+  {
+    "series": "stacks-retry",
+    "site": "bottom_3",
+    "angle_deg_from_strip_length": -0.1004765308135411,
+    "center_perpendicular_px": 65.66289840331011
+  },
+  {
+    "series": "stacks-retry",
+    "site": "left_1",
+    "angle_deg_from_strip_length": -0.36686943801445326,
+    "center_perpendicular_px": 105.58343311488557
+  },
+  {
+    "series": "stacks-retry",
+    "site": "left_2",
+    "angle_deg_from_strip_length": -0.1193991117861376,
+    "center_perpendicular_px": 100.82975560229991
+  },
+  {
+    "series": "stacks-retry",
+    "site": "right_1",
+    "angle_deg_from_strip_length": 0.12657964449251657,
+    "center_perpendicular_px": 95.0
+  },
+  {
+    "series": "stacks-retry",
+    "site": "right_2",
+    "angle_deg_from_strip_length": 0.16334594773880215,
+    "center_perpendicular_px": 75.16520409500062
+  }
+]

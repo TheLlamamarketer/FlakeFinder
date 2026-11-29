@@ -1,0 +1,649 @@
+series,site,side,x_mm,y_mm,roi,sigma_px,direction,accepted,peak_um,sample_peak_um,prominence,flags,seed_z_um
+stacks,bottom_1,bottom,38.9128,31.0966,Chip 12–64 px,1,forward,True,623.4405052651105,623.4,0.5841726697350094,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Chip 12–128 px,1,forward,True,623.4573508227129,623.6,0.4750984397937974,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Chip 12–256 px,1,forward,True,623.441851358402,623.4,0.342496209664648,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Chip 64–256 px,1,forward,True,623.4685679607659,623.6,0.2125162587180161,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Holder 12–128 px,1,forward,False,623.6169416781163,623.6,0.034432953227509694,flat_curve,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,"Original strip, one frame",1,forward,True,623.2693647394418,623.2,0.1889114826712281,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Three chip texture windows,1,forward,True,623.4646768258646,623.6,0.6374529610928424,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,"Original strip, paired",1,forward,True,623.2352508400742,623.2,0.2249491070841671,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,"Chip side of saved strip, paired",1,forward,True,623.4627539260886,623.4,0.5857850381802785,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Chip 12–64 px,2,forward,True,623.5790501924298,623.6,0.8667224648092556,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Chip 12–128 px,2,forward,True,623.5915236064213,623.6,0.8553415628203249,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Chip 12–256 px,2,forward,True,623.5916829150025,623.6,0.8199425594165431,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Chip 64–256 px,2,forward,True,623.6032868767628,623.6,0.7686457824934576,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Holder 12–128 px,2,forward,False,623.6064675526969,623.6,0.0672481453114918,flat_curve,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,"Original strip, one frame",2,forward,True,623.5558352866599,623.6,0.3411319725025372,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Three chip texture windows,2,forward,True,623.6031891356189,623.6,0.8696478519924282,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,"Original strip, paired",2,forward,True,623.5503051609097,623.6,0.3431748727689782,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,"Chip side of saved strip, paired",2,forward,True,623.5902328672171,623.6,0.8687893684002191,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Chip 12–64 px,1,reverse,True,623.3329939404924,623.4,0.5919677053843033,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Chip 12–128 px,1,reverse,True,623.3488124779003,623.4,0.48645545859055106,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Chip 12–256 px,1,reverse,True,623.3522332255096,623.4,0.3565753361506166,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Chip 64–256 px,1,reverse,True,623.3750966494138,623.4,0.22522485552549124,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Holder 12–128 px,1,reverse,False,622.3493825899817,622.4,0.05601925129916434,flat_curve,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,"Original strip, one frame",1,reverse,True,623.1348407620933,623.2,0.1869618967023749,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Three chip texture windows,1,reverse,True,623.3384156875627,623.4,0.6658055254438267,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,"Original strip, paired",1,reverse,True,623.12930225244,623.0,0.21898494450309441,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,"Chip side of saved strip, paired",1,reverse,True,623.3551121027198,623.4,0.5943979738125436,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Chip 12–64 px,2,reverse,True,623.4574343007076,623.4,0.8884458141110654,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Chip 12–128 px,2,reverse,True,623.4717547784015,623.4,0.8737548479286111,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Chip 12–256 px,2,reverse,True,623.4794914741276,623.4,0.8375693788630959,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Chip 64–256 px,2,reverse,True,623.5024711666251,623.4,0.778195649017121,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Holder 12–128 px,2,reverse,False,,624.4,0.04692727069920914,flat_curve|peak_at_stack_boundary,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,"Original strip, one frame",2,reverse,True,623.45468423794,623.4,0.364441701061109,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,Three chip texture windows,2,reverse,True,623.4836288842469,623.4,0.8910571189778685,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,"Original strip, paired",2,reverse,True,623.4628651851564,623.4,0.36012279450615686,,623.2
+stacks,bottom_1,bottom,38.9128,31.0966,"Chip side of saved strip, paired",2,reverse,True,623.4919929585169,623.4,0.8785489656244915,,623.2
+stacks,bottom_2,bottom,43.8653,30.9241,Chip 12–64 px,1,forward,False,617.45,617.45,0.13536087231733424,unstable_peak_fit,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Chip 12–128 px,1,forward,False,617.9918028736597,618.05,0.07341727864069701,flat_curve,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Chip 12–256 px,1,forward,False,617.9250179837823,617.85,0.07560635137345739,flat_curve,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Chip 64–256 px,1,forward,False,617.9065584837443,617.85,0.06461742426057751,flat_curve,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Holder 12–128 px,1,forward,False,,618.45,0.029938956671472602,flat_curve|peak_at_stack_boundary,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,"Original strip, one frame",1,forward,True,616.4889451306888,616.65,0.40840076179534385,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Three chip texture windows,1,forward,True,617.8577799657879,617.85,0.2591028900105044,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,"Original strip, paired",1,forward,True,616.5094205865144,616.65,0.47389113716141124,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,"Chip side of saved strip, paired",1,forward,True,617.7584672561048,617.85,0.19763460236017028,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Chip 12–64 px,2,forward,True,617.8203409172114,617.85,0.70022161423995,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Chip 12–128 px,2,forward,True,617.8240723677178,617.85,0.5266842448455742,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Chip 12–256 px,2,forward,True,617.8982131203322,617.85,0.5050446278008436,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Chip 64–256 px,2,forward,True,617.9277893700076,617.85,0.45302940173542056,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Holder 12–128 px,2,forward,False,,618.45,0.3603674363144679,peak_at_stack_boundary,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,"Original strip, one frame",2,forward,True,616.5552886985654,616.65,0.46151132163600733,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Three chip texture windows,2,forward,True,617.8843057867227,617.85,0.7398884293786873,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,"Original strip, paired",2,forward,True,616.564298180112,616.65,0.46323410627555867,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,"Chip side of saved strip, paired",2,forward,True,617.8128244763466,617.85,0.7577844660371695,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Chip 12–64 px,1,reverse,True,617.6256828269034,617.65,0.14021409577239013,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Chip 12–128 px,1,reverse,False,617.5977537309873,617.65,0.07344074228765701,flat_curve,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Chip 12–256 px,1,reverse,False,617.6166732031651,617.65,0.07277194622912628,flat_curve,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Chip 64–256 px,1,reverse,False,617.607248850939,617.65,0.06377415027309875,flat_curve,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Holder 12–128 px,1,reverse,False,616.6919969432884,616.85,0.023640359185473924,flat_curve|multiple_focus_peaks,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,"Original strip, one frame",1,reverse,True,616.4329334139695,616.45,0.4149894729126627,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Three chip texture windows,1,reverse,True,617.776673898711,617.85,0.2559356994049677,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,"Original strip, paired",1,reverse,True,616.4223000810467,616.45,0.4787856752770251,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,"Chip side of saved strip, paired",1,reverse,True,617.6199784304209,617.65,0.1880020734733439,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Chip 12–64 px,2,reverse,True,617.694145445745,617.65,0.701963686200179,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Chip 12–128 px,2,reverse,True,617.689527728278,617.65,0.5335442416790515,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Chip 12–256 px,2,reverse,True,617.8210182706181,617.85,0.48962351451648417,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Chip 64–256 px,2,reverse,True,617.8794026662944,617.85,0.4459807516341017,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Holder 12–128 px,2,reverse,True,618.1228987334518,618.05,0.2333706924376525,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,"Original strip, one frame",2,reverse,True,616.4738652356207,616.45,0.46280046988302326,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,Three chip texture windows,2,reverse,True,617.7927558553971,617.65,0.7370314089382634,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,"Original strip, paired",2,reverse,True,616.4721195816685,616.45,0.4660972840344272,,617.25
+stacks,bottom_2,bottom,43.8653,30.9241,"Chip side of saved strip, paired",2,reverse,True,617.7083317262448,617.65,0.7438416278831522,,617.25
+stacks,bottom_3,bottom,47.4612,30.788,Chip 12–64 px,1,forward,False,613.35,613.35,0.17769413052962965,unstable_peak_fit,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Chip 12–128 px,1,forward,False,,613.75,0.15022537113773676,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Chip 12–256 px,1,forward,False,,613.75,0.11298535943321153,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Chip 64–256 px,1,forward,False,,613.75,0.08827782821513193,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Holder 12–128 px,1,forward,False,612.5424229156255,612.55,0.040856597986158816,flat_curve|multiple_focus_peaks,612.55
+stacks,bottom_3,bottom,47.4612,30.788,"Original strip, one frame",1,forward,True,612.8609953599967,612.75,0.44385251295935363,,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Three chip texture windows,1,forward,False,,613.75,0.19142027304615516,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,"Original strip, paired",1,forward,True,612.8719962561108,612.75,0.4876826796347891,,612.55
+stacks,bottom_3,bottom,47.4612,30.788,"Chip side of saved strip, paired",1,forward,True,613.5518410803335,613.55,0.17870859468775893,,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Chip 12–64 px,2,forward,False,,613.75,0.3152874734261864,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Chip 12–128 px,2,forward,False,,613.75,0.41093094971015953,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Chip 12–256 px,2,forward,False,,613.75,0.4226845175819884,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Chip 64–256 px,2,forward,False,,613.75,0.587441011243373,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Holder 12–128 px,2,forward,True,612.2609789127034,612.35,0.12225302224177058,,612.55
+stacks,bottom_3,bottom,47.4612,30.788,"Original strip, one frame",2,forward,True,613.1673923891711,613.15,0.5456085876579169,,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Three chip texture windows,2,forward,False,,613.75,0.398265249026578,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,"Original strip, paired",2,forward,True,613.167409888989,613.15,0.5523996891382609,,612.55
+stacks,bottom_3,bottom,47.4612,30.788,"Chip side of saved strip, paired",2,forward,False,,613.75,0.40227163753573514,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Chip 12–64 px,1,reverse,True,613.4028138029099,613.35,0.175972573259412,,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Chip 12–128 px,1,reverse,False,,613.75,0.1495579261233623,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Chip 12–256 px,1,reverse,False,,613.75,0.11732098912566256,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Chip 64–256 px,1,reverse,False,,613.75,0.10811864595494267,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Holder 12–128 px,1,reverse,False,611.7831741636359,611.75,0.06393595708732559,flat_curve|multiple_focus_peaks,612.55
+stacks,bottom_3,bottom,47.4612,30.788,"Original strip, one frame",1,reverse,True,612.6915779533892,612.55,0.4457838642783713,,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Three chip texture windows,1,reverse,True,613.5586631116922,613.55,0.19032497793025283,,612.55
+stacks,bottom_3,bottom,47.4612,30.788,"Original strip, paired",1,reverse,True,612.6821250163651,612.55,0.48995365225125376,,612.55
+stacks,bottom_3,bottom,47.4612,30.788,"Chip side of saved strip, paired",1,reverse,False,,613.75,0.17895921902095993,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Chip 12–64 px,2,reverse,False,,613.75,0.3079274707505849,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Chip 12–128 px,2,reverse,False,,613.75,0.4100597620360446,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Chip 12–256 px,2,reverse,False,,613.75,0.4219475528429235,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Chip 64–256 px,2,reverse,False,,613.75,0.5874160467329596,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Holder 12–128 px,2,reverse,True,612.2200959603565,612.35,0.16954446082474314,,612.55
+stacks,bottom_3,bottom,47.4612,30.788,"Original strip, one frame",2,reverse,True,613.034768695899,613.15,0.5472553741899117,,612.55
+stacks,bottom_3,bottom,47.4612,30.788,Three chip texture windows,2,reverse,False,,613.75,0.3978457486137381,peak_at_stack_boundary,612.55
+stacks,bottom_3,bottom,47.4612,30.788,"Original strip, paired",2,reverse,True,613.033383542789,612.95,0.554531419226803,,612.55
+stacks,bottom_3,bottom,47.4612,30.788,"Chip side of saved strip, paired",2,reverse,False,,613.75,0.4045167852443505,peak_at_stack_boundary,612.55
+stacks,left_1,left,49.7745,29.62,Chip 12–64 px,1,forward,False,,612.8,0.40602157711053916,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Chip 12–128 px,1,forward,False,,612.8,0.2631122582677686,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Chip 12–256 px,1,forward,False,,612.8,0.19323511137594235,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Chip 64–256 px,1,forward,False,,612.8,0.11585782665770179,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Holder 12–128 px,1,forward,False,,610.4,0.021957363412205163,flat_curve|peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,"Original strip, one frame",1,forward,True,612.323010787594,612.2,0.5716573363173366,,611.6
+stacks,left_1,left,49.7745,29.62,Three chip texture windows,1,forward,False,,612.8,0.5026643094292123,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,"Original strip, paired",1,forward,True,612.3407119326436,612.4,0.6654864652586935,,611.6
+stacks,left_1,left,49.7745,29.62,"Chip side of saved strip, paired",1,forward,False,,612.8,0.49064622261938984,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Chip 12–64 px,2,forward,False,,612.8,0.8650791761736145,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Chip 12–128 px,2,forward,False,,612.8,0.8029715469753173,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Chip 12–256 px,2,forward,False,,612.8,0.7506515187173556,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Chip 64–256 px,2,forward,False,,612.8,0.6487122755461434,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Holder 12–128 px,2,forward,False,,610.4,0.052634042252869544,flat_curve|peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,"Original strip, one frame",2,forward,True,612.543262640197,612.6,0.7826879994758908,,611.6
+stacks,left_1,left,49.7745,29.62,Three chip texture windows,2,forward,False,,612.8,0.8734985050948584,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,"Original strip, paired",2,forward,True,612.5412870061568,612.6,0.7909491821276905,,611.6
+stacks,left_1,left,49.7745,29.62,"Chip side of saved strip, paired",2,forward,False,,612.8,0.8774459533661568,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Chip 12–64 px,1,reverse,False,,612.8,0.39544633958225334,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Chip 12–128 px,1,reverse,False,,612.8,0.24903586616949205,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Chip 12–256 px,1,reverse,False,,612.8,0.18825211861834762,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Chip 64–256 px,1,reverse,False,,612.8,0.11679942698386706,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Holder 12–128 px,1,reverse,False,611.8437510615346,611.8,0.03947490571074727,flat_curve|multiple_focus_peaks,611.6
+stacks,left_1,left,49.7745,29.62,"Original strip, one frame",1,reverse,True,612.2363655027503,612.2,0.5759415395649969,,611.6
+stacks,left_1,left,49.7745,29.62,Three chip texture windows,1,reverse,False,,612.8,0.49370750806662567,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,"Original strip, paired",1,reverse,True,612.2307343321432,612.2,0.6653492166108541,,611.6
+stacks,left_1,left,49.7745,29.62,"Chip side of saved strip, paired",1,reverse,False,,612.8,0.49274855084583524,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Chip 12–64 px,2,reverse,False,,612.8,0.861194641110908,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Chip 12–128 px,2,reverse,False,,612.8,0.8015351835462592,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Chip 12–256 px,2,reverse,False,,612.8,0.7510850761026774,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Chip 64–256 px,2,reverse,False,,612.8,0.6509748045567385,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,Holder 12–128 px,2,reverse,False,611.9129765656464,611.8,0.045936615510108574,flat_curve|multiple_focus_peaks,611.6
+stacks,left_1,left,49.7745,29.62,"Original strip, one frame",2,reverse,True,612.4776141005101,612.4,0.7843331509165113,,611.6
+stacks,left_1,left,49.7745,29.62,Three chip texture windows,2,reverse,False,,612.8,0.8683832840082575,peak_at_stack_boundary,611.6
+stacks,left_1,left,49.7745,29.62,"Original strip, paired",2,reverse,True,612.4719048064572,612.4,0.790492454831264,,611.6
+stacks,left_1,left,49.7745,29.62,"Chip side of saved strip, paired",2,reverse,False,,612.8,0.8775670748295621,peak_at_stack_boundary,611.6
+stacks,left_2,left,49.6002,24.9456,Chip 12–64 px,1,forward,True,620.0187559621438,619.85,0.3502636145385114,,619.65
+stacks,left_2,left,49.6002,24.9456,Chip 12–128 px,1,forward,True,620.0354938678448,619.85,0.20243500962719735,,619.65
+stacks,left_2,left,49.6002,24.9456,Chip 12–256 px,1,forward,False,619.85,619.85,0.10769679249525729,unstable_peak_fit,619.65
+stacks,left_2,left,49.6002,24.9456,Chip 64–256 px,1,forward,False,620.25,620.25,0.03466586661591174,flat_curve|multiple_focus_peaks|nonconcave_peak,619.65
+stacks,left_2,left,49.6002,24.9456,Holder 12–128 px,1,forward,False,619.7232559984094,619.65,0.03434595692213315,flat_curve,619.65
+stacks,left_2,left,49.6002,24.9456,"Original strip, one frame",1,forward,True,619.2914945310342,619.25,0.39676000745351225,,619.65
+stacks,left_2,left,49.6002,24.9456,Three chip texture windows,1,forward,True,620.0176769871711,619.85,0.40482015277893735,,619.65
+stacks,left_2,left,49.6002,24.9456,"Original strip, paired",1,forward,True,619.2984044710273,619.25,0.4505702324927949,,619.65
+stacks,left_2,left,49.6002,24.9456,"Chip side of saved strip, paired",1,forward,True,619.9883816322471,619.85,0.37533547016447155,,619.65
+stacks,left_2,left,49.6002,24.9456,Chip 12–64 px,2,forward,True,620.0911335980823,620.05,0.7285661066551045,,619.65
+stacks,left_2,left,49.6002,24.9456,Chip 12–128 px,2,forward,True,620.0812926480943,620.05,0.6159387083087293,,619.65
+stacks,left_2,left,49.6002,24.9456,Chip 12–256 px,2,forward,False,620.25,620.25,0.47452935632820176,unstable_peak_fit,619.65
+stacks,left_2,left,49.6002,24.9456,Chip 64–256 px,2,forward,False,619.65,619.65,0.14179804574550686,unstable_peak_fit,619.65
+stacks,left_2,left,49.6002,24.9456,Holder 12–128 px,2,forward,False,620.65,620.65,0.05159320623676791,flat_curve|multiple_focus_peaks|nonconcave_peak,619.65
+stacks,left_2,left,49.6002,24.9456,"Original strip, one frame",2,forward,True,619.5597484651964,619.65,0.3764207466077163,,619.65
+stacks,left_2,left,49.6002,24.9456,Three chip texture windows,2,forward,True,620.0597823999287,620.05,0.7467444067823777,,619.65
+stacks,left_2,left,49.6002,24.9456,"Original strip, paired",2,forward,True,619.5590007415831,619.65,0.3792164278030541,,619.65
+stacks,left_2,left,49.6002,24.9456,"Chip side of saved strip, paired",2,forward,True,620.0914046026766,620.05,0.7419445413204566,,619.65
+stacks,left_2,left,49.6002,24.9456,Chip 12–64 px,1,reverse,True,619.8276192382351,619.85,0.3278100675990685,,619.65
+stacks,left_2,left,49.6002,24.9456,Chip 12–128 px,1,reverse,True,619.8443071463347,619.85,0.18776400695883386,,619.65
+stacks,left_2,left,49.6002,24.9456,Chip 12–256 px,1,reverse,True,619.8625258964144,619.85,0.09997988468294265,,619.65
+stacks,left_2,left,49.6002,24.9456,Chip 64–256 px,1,reverse,False,620.45,620.45,0.024653392327845587,flat_curve|nonconcave_peak,619.65
+stacks,left_2,left,49.6002,24.9456,Holder 12–128 px,1,reverse,False,619.5139288592582,619.45,0.024727295518826617,flat_curve,619.65
+stacks,left_2,left,49.6002,24.9456,"Original strip, one frame",1,reverse,True,619.1225102287915,619.05,0.40397296045233766,,619.65
+stacks,left_2,left,49.6002,24.9456,Three chip texture windows,1,reverse,True,619.8249480098134,619.85,0.3836552203573482,,619.65
+stacks,left_2,left,49.6002,24.9456,"Original strip, paired",1,reverse,True,619.1073415295442,619.05,0.4578557327351133,,619.65
+stacks,left_2,left,49.6002,24.9456,"Chip side of saved strip, paired",1,reverse,True,619.8389220447949,619.85,0.3476993930426411,,619.65
+stacks,left_2,left,49.6002,24.9456,Chip 12–64 px,2,reverse,True,619.9349868098232,620.05,0.7195901425512194,,619.65
+stacks,left_2,left,49.6002,24.9456,Chip 12–128 px,2,reverse,True,619.929135787843,619.85,0.6185596761014325,,619.65
+stacks,left_2,left,49.6002,24.9456,Chip 12–256 px,2,reverse,True,619.9004408981828,620.05,0.47090733658830264,,619.65
+stacks,left_2,left,49.6002,24.9456,Chip 64–256 px,2,reverse,True,619.5761647463466,619.45,0.12887569826036543,,619.65
+stacks,left_2,left,49.6002,24.9456,Holder 12–128 px,2,reverse,False,,620.85,0.05830839732008431,flat_curve|peak_at_stack_boundary,619.65
+stacks,left_2,left,49.6002,24.9456,"Original strip, one frame",2,reverse,True,619.3517711470204,619.25,0.3826277506336043,,619.65
+stacks,left_2,left,49.6002,24.9456,Three chip texture windows,2,reverse,True,619.8898328404775,619.85,0.7328729476759425,,619.65
+stacks,left_2,left,49.6002,24.9456,"Original strip, paired",2,reverse,True,619.3566270560018,619.25,0.38457155128034154,,619.65
+stacks,left_2,left,49.6002,24.9456,"Chip side of saved strip, paired",2,reverse,True,619.9239869858825,620.05,0.7311074688514989,,619.65
+stacks,left_3,left,49.3942,19.4727,Chip 12–64 px,1,forward,True,628.3236912108231,628.15,0.3155591402770413,,627.35
+stacks,left_3,left,49.3942,19.4727,Chip 12–128 px,1,forward,True,627.9506290297606,627.95,0.1701849034185723,,627.35
+stacks,left_3,left,49.3942,19.4727,Chip 12–256 px,1,forward,True,628.0741289717602,628.15,0.21437390283527355,,627.35
+stacks,left_3,left,49.3942,19.4727,Chip 64–256 px,1,forward,True,628.0417653055133,627.95,0.1986769241070615,,627.35
+stacks,left_3,left,49.3942,19.4727,Holder 12–128 px,1,forward,False,,626.15,0.034714814492624396,flat_curve|peak_at_stack_boundary,627.35
+stacks,left_3,left,49.3942,19.4727,"Original strip, one frame",1,forward,True,627.4903808290569,627.55,0.3157215583661102,,627.35
+stacks,left_3,left,49.3942,19.4727,Three chip texture windows,1,forward,True,628.0115480090625,627.95,0.24868560326691547,,627.35
+stacks,left_3,left,49.3942,19.4727,"Original strip, paired",1,forward,True,627.4797912553181,627.55,0.34666363923394655,,627.35
+stacks,left_3,left,49.3942,19.4727,"Chip side of saved strip, paired",1,forward,False,,626.15,0.17156687375873583,peak_at_stack_boundary,627.35
+stacks,left_3,left,49.3942,19.4727,Chip 12–64 px,2,forward,True,628.4494475956552,628.35,0.7513819970178368,,627.35
+stacks,left_3,left,49.3942,19.4727,Chip 12–128 px,2,forward,True,628.3819295252359,628.35,0.5857970938118656,,627.35
+stacks,left_3,left,49.3942,19.4727,Chip 12–256 px,2,forward,True,628.3821194818019,628.35,0.635350293281966,,627.35
+stacks,left_3,left,49.3942,19.4727,Chip 64–256 px,2,forward,True,628.3637030205817,628.35,0.6317507045724222,,627.35
+stacks,left_3,left,49.3942,19.4727,Holder 12–128 px,2,forward,False,628.1500780569321,628.15,0.0690330654327703,flat_curve,627.35
+stacks,left_3,left,49.3942,19.4727,"Original strip, one frame",2,forward,True,627.8603998734562,627.75,0.5062798126412001,,627.35
+stacks,left_3,left,49.3942,19.4727,Three chip texture windows,2,forward,True,628.3900212994212,628.35,0.6878514379270402,,627.35
+stacks,left_3,left,49.3942,19.4727,"Original strip, paired",2,forward,True,627.8724774817684,627.95,0.510655736716326,,627.35
+stacks,left_3,left,49.3942,19.4727,"Chip side of saved strip, paired",2,forward,False,,628.55,0.4689335961701547,peak_at_stack_boundary,627.35
+stacks,left_3,left,49.3942,19.4727,Chip 12–64 px,1,reverse,False,628.35,628.35,0.2902814618357451,unstable_peak_fit,627.35
+stacks,left_3,left,49.3942,19.4727,Chip 12–128 px,1,reverse,True,627.9395572594749,627.75,0.15434632326795245,,627.35
+stacks,left_3,left,49.3942,19.4727,Chip 12–256 px,1,reverse,True,627.9801140436522,628.15,0.20207652168738569,,627.35
+stacks,left_3,left,49.3942,19.4727,Chip 64–256 px,1,reverse,False,627.75,627.75,0.18805215222464136,unstable_peak_fit,627.35
+stacks,left_3,left,49.3942,19.4727,Holder 12–128 px,1,reverse,False,,626.15,0.04844613640045359,flat_curve|peak_at_stack_boundary,627.35
+stacks,left_3,left,49.3942,19.4727,"Original strip, one frame",1,reverse,True,627.3547328812255,627.35,0.31439778838141147,,627.35
+stacks,left_3,left,49.3942,19.4727,Three chip texture windows,1,reverse,False,627.75,627.75,0.2310647284651896,unstable_peak_fit,627.35
+stacks,left_3,left,49.3942,19.4727,"Original strip, paired",1,reverse,True,627.3457760276211,627.35,0.34637659366400925,,627.35
+stacks,left_3,left,49.3942,19.4727,"Chip side of saved strip, paired",1,reverse,False,,626.15,0.17360963783565497,peak_at_stack_boundary,627.35
+stacks,left_3,left,49.3942,19.4727,Chip 12–64 px,2,reverse,True,628.3830680388511,628.35,0.7429670798918657,,627.35
+stacks,left_3,left,49.3942,19.4727,Chip 12–128 px,2,reverse,True,628.3148082056694,628.35,0.583947813415556,,627.35
+stacks,left_3,left,49.3942,19.4727,Chip 12–256 px,2,reverse,True,628.3190272476922,628.35,0.634029556551896,,627.35
+stacks,left_3,left,49.3942,19.4727,Chip 64–256 px,2,reverse,True,628.3017030650553,628.35,0.6298064778852646,,627.35
+stacks,left_3,left,49.3942,19.4727,Holder 12–128 px,2,reverse,False,,626.15,0.05606768839807759,flat_curve|peak_at_stack_boundary,627.35
+stacks,left_3,left,49.3942,19.4727,"Original strip, one frame",2,reverse,True,627.7519220737161,627.75,0.5024029209833177,,627.35
+stacks,left_3,left,49.3942,19.4727,Three chip texture windows,2,reverse,True,628.3178963586856,628.35,0.683469634087703,,627.35
+stacks,left_3,left,49.3942,19.4727,"Original strip, paired",2,reverse,True,627.7442926730064,627.75,0.5041853765858475,,627.35
+stacks,left_3,left,49.3942,19.4727,"Chip side of saved strip, paired",2,reverse,True,628.44473810168,628.35,0.46574672631964026,,627.35
+stacks,right_1,right,37.5101,26.3851,Chip 12–64 px,1,forward,True,632.4085370190442,632.35,0.10908811352989647,,632.75
+stacks,right_1,right,37.5101,26.3851,Chip 12–128 px,1,forward,False,632.2987710299549,632.35,0.07500399368395871,flat_curve,632.75
+stacks,right_1,right,37.5101,26.3851,Chip 12–256 px,1,forward,False,632.2757831325301,632.35,0.04485899734187907,flat_curve,632.75
+stacks,right_1,right,37.5101,26.3851,Chip 64–256 px,1,forward,False,632.2632328056927,632.15,0.03781258440381019,flat_curve,632.75
+stacks,right_1,right,37.5101,26.3851,Holder 12–128 px,1,forward,False,,631.55,0.029492962948307017,flat_curve|peak_at_stack_boundary,632.75
+stacks,right_1,right,37.5101,26.3851,"Original strip, one frame",1,forward,False,,631.55,0.44280895339632637,peak_at_stack_boundary,632.75
+stacks,right_1,right,37.5101,26.3851,Three chip texture windows,1,forward,True,632.2732415479586,632.35,0.22349280974526842,,632.75
+stacks,right_1,right,37.5101,26.3851,"Original strip, paired",1,forward,False,,631.55,0.5285830902828618,peak_at_stack_boundary,632.75
+stacks,right_1,right,37.5101,26.3851,"Chip side of saved strip, paired",1,forward,True,632.2200117828418,632.15,0.12022528477381086,,632.75
+stacks,right_1,right,37.5101,26.3851,Chip 12–64 px,2,forward,True,632.4613560126944,632.35,0.250676674553191,,632.75
+stacks,right_1,right,37.5101,26.3851,Chip 12–128 px,2,forward,True,632.3368029441525,632.35,0.24115786347028395,,632.75
+stacks,right_1,right,37.5101,26.3851,Chip 12–256 px,2,forward,True,632.2463345037542,632.35,0.23844328413238178,,632.75
+stacks,right_1,right,37.5101,26.3851,Chip 64–256 px,2,forward,True,632.1704131983355,632.15,0.29081418835387013,,632.75
+stacks,right_1,right,37.5101,26.3851,Holder 12–128 px,2,forward,False,631.75,631.75,0.06616536672090201,flat_curve|nonconcave_peak,632.75
+stacks,right_1,right,37.5101,26.3851,"Original strip, one frame",2,forward,False,,631.55,0.5502181740510191,peak_at_stack_boundary,632.75
+stacks,right_1,right,37.5101,26.3851,Three chip texture windows,2,forward,True,632.282894437965,632.35,0.5233136995783918,,632.75
+stacks,right_1,right,37.5101,26.3851,"Original strip, paired",2,forward,False,,631.55,0.5581743636028756,peak_at_stack_boundary,632.75
+stacks,right_1,right,37.5101,26.3851,"Chip side of saved strip, paired",2,forward,True,632.6697848106598,632.55,0.27312021541889797,,632.75
+stacks,right_1,right,37.5101,26.3851,Chip 12–64 px,1,reverse,True,632.2770205343614,632.15,0.09696642765722732,,632.75
+stacks,right_1,right,37.5101,26.3851,Chip 12–128 px,1,reverse,False,632.2147925649934,632.15,0.06374671297226883,flat_curve,632.75
+stacks,right_1,right,37.5101,26.3851,Chip 12–256 px,1,reverse,False,632.192064596059,632.35,0.030857968197750826,flat_curve,632.75
+stacks,right_1,right,37.5101,26.3851,Chip 64–256 px,1,reverse,False,632.35,632.35,0.0318922578303087,flat_curve|unstable_peak_fit,632.75
+stacks,right_1,right,37.5101,26.3851,Holder 12–128 px,1,reverse,False,633.104239375614,633.15,0.024678676757864136,flat_curve|multiple_focus_peaks,632.75
+stacks,right_1,right,37.5101,26.3851,"Original strip, one frame",1,reverse,False,,631.55,0.4334768205178382,peak_at_stack_boundary,632.75
+stacks,right_1,right,37.5101,26.3851,Three chip texture windows,1,reverse,True,632.1013047312259,631.95,0.20693417240311235,,632.75
+stacks,right_1,right,37.5101,26.3851,"Original strip, paired",1,reverse,False,,631.55,0.5099188552277227,peak_at_stack_boundary,632.75
+stacks,right_1,right,37.5101,26.3851,"Chip side of saved strip, paired",1,reverse,True,632.4518708611548,632.35,0.10232450314965297,,632.75
+stacks,right_1,right,37.5101,26.3851,Chip 12–64 px,2,reverse,True,632.7657469888161,632.75,0.28593666952979224,,632.75
+stacks,right_1,right,37.5101,26.3851,Chip 12–128 px,2,reverse,True,632.2415191633621,632.15,0.224416855904749,,632.75
+stacks,right_1,right,37.5101,26.3851,Chip 12–256 px,2,reverse,True,632.150437118053,632.15,0.22714075199707504,,632.75
+stacks,right_1,right,37.5101,26.3851,Chip 64–256 px,2,reverse,True,632.0934284153751,632.15,0.2948483089480591,,632.75
+stacks,right_1,right,37.5101,26.3851,Holder 12–128 px,2,reverse,False,632.9607756760588,632.95,0.07285178224081656,flat_curve,632.75
+stacks,right_1,right,37.5101,26.3851,"Original strip, one frame",2,reverse,True,631.7084422028854,631.75,0.5328908756680172,,632.75
+stacks,right_1,right,37.5101,26.3851,Three chip texture windows,2,reverse,True,632.1746477268656,632.15,0.4978647461500672,,632.75
+stacks,right_1,right,37.5101,26.3851,"Original strip, paired",2,reverse,True,631.7108056659285,631.75,0.5353618309859243,,632.75
+stacks,right_1,right,37.5101,26.3851,"Chip side of saved strip, paired",2,reverse,False,632.75,632.75,0.3273305891433498,unstable_peak_fit,632.75
+stacks,right_2,right,37.6774,31.0662,Chip 12–64 px,1,forward,True,624.9593713507026,624.95,0.7197517592017569,,624.15
+stacks,right_2,right,37.6774,31.0662,Chip 12–128 px,1,forward,True,624.9591372219613,624.95,0.6466129243547123,,624.15
+stacks,right_2,right,37.6774,31.0662,Chip 12–256 px,1,forward,True,624.9636410008463,624.95,0.6351646301499545,,624.15
+stacks,right_2,right,37.6774,31.0662,Chip 64–256 px,1,forward,True,624.9614418142528,624.95,0.5769900153675191,,624.15
+stacks,right_2,right,37.6774,31.0662,Holder 12–128 px,1,forward,False,623.6919403396856,623.75,0.04145814104494967,flat_curve,624.15
+stacks,right_2,right,37.6774,31.0662,"Original strip, one frame",1,forward,True,624.8583266500003,624.95,0.4896701426657302,,624.15
+stacks,right_2,right,37.6774,31.0662,Three chip texture windows,1,forward,True,624.9562946050044,624.95,0.5838897032199407,,624.15
+stacks,right_2,right,37.6774,31.0662,"Original strip, paired",1,forward,True,624.8613164578238,624.95,0.5218612444089877,,624.15
+stacks,right_2,right,37.6774,31.0662,"Chip side of saved strip, paired",1,forward,True,624.9489624051952,624.95,0.6905807521086916,,624.15
+stacks,right_2,right,37.6774,31.0662,Chip 12–64 px,2,forward,True,625.0573678542258,625.15,0.8588247261949659,,624.15
+stacks,right_2,right,37.6774,31.0662,Chip 12–128 px,2,forward,True,625.0747848308613,625.15,0.8218496081412298,,624.15
+stacks,right_2,right,37.6774,31.0662,Chip 12–256 px,2,forward,True,625.0793296552232,625.15,0.8302923224293528,,624.15
+stacks,right_2,right,37.6774,31.0662,Chip 64–256 px,2,forward,True,625.0915146383836,625.15,0.80937490180773,,624.15
+stacks,right_2,right,37.6774,31.0662,Holder 12–128 px,2,forward,True,623.2940199282264,623.35,0.08765010423381032,,624.15
+stacks,right_2,right,37.6774,31.0662,"Original strip, one frame",2,forward,True,624.9831341915179,624.95,0.6389195799718739,,624.15
+stacks,right_2,right,37.6774,31.0662,Three chip texture windows,2,forward,True,625.1270422170169,625.15,0.7644510149398724,,624.15
+stacks,right_2,right,37.6774,31.0662,"Original strip, paired",2,forward,True,624.9800737821154,624.95,0.6412503468374353,,624.15
+stacks,right_2,right,37.6774,31.0662,"Chip side of saved strip, paired",2,forward,True,625.0622934390188,625.15,0.833335213206735,,624.15
+stacks,right_2,right,37.6774,31.0662,Chip 12–64 px,1,reverse,True,624.9122082026596,624.95,0.7210705808344536,,624.15
+stacks,right_2,right,37.6774,31.0662,Chip 12–128 px,1,reverse,True,624.9082286548655,624.95,0.6418844365812413,,624.15
+stacks,right_2,right,37.6774,31.0662,Chip 12–256 px,1,reverse,True,624.9146723561936,624.95,0.6277009606445225,,624.15
+stacks,right_2,right,37.6774,31.0662,Chip 64–256 px,1,reverse,True,624.8962245301566,624.75,0.5633241020480227,,624.15
+stacks,right_2,right,37.6774,31.0662,Holder 12–128 px,1,reverse,False,623.75,623.75,0.03051125873077066,flat_curve|multiple_focus_peaks|nonconcave_peak,624.15
+stacks,right_2,right,37.6774,31.0662,"Original strip, one frame",1,reverse,True,624.7914503714097,624.75,0.49223797318369705,,624.15
+stacks,right_2,right,37.6774,31.0662,Three chip texture windows,1,reverse,True,624.9049179059425,624.95,0.5758080973453,,624.15
+stacks,right_2,right,37.6774,31.0662,"Original strip, paired",1,reverse,True,624.79344189494,624.75,0.5224217785721667,,624.15
+stacks,right_2,right,37.6774,31.0662,"Chip side of saved strip, paired",1,reverse,True,624.8996126307543,624.95,0.6823821309413597,,624.15
+stacks,right_2,right,37.6774,31.0662,Chip 12–64 px,2,reverse,True,625.0206846301567,624.95,0.8591866197603751,,624.15
+stacks,right_2,right,37.6774,31.0662,Chip 12–128 px,2,reverse,True,625.0420141137855,624.95,0.8203871116497781,,624.15
+stacks,right_2,right,37.6774,31.0662,Chip 12–256 px,2,reverse,True,625.0510174427295,624.95,0.8280071849905699,,624.15
+stacks,right_2,right,37.6774,31.0662,Chip 64–256 px,2,reverse,True,625.0689684816332,624.95,0.805523022742865,,624.15
+stacks,right_2,right,37.6774,31.0662,Holder 12–128 px,2,reverse,False,,622.95,0.09472002885345301,peak_at_stack_boundary,624.15
+stacks,right_2,right,37.6774,31.0662,"Original strip, one frame",2,reverse,True,624.9403551957824,624.95,0.6395298038952117,,624.15
+stacks,right_2,right,37.6774,31.0662,Three chip texture windows,2,reverse,True,625.1054481801676,625.15,0.7596585867357247,,624.15
+stacks,right_2,right,37.6774,31.0662,"Original strip, paired",2,reverse,True,624.9399987241894,624.95,0.6400709872726301,,624.15
+stacks,right_2,right,37.6774,31.0662,"Chip side of saved strip, paired",2,reverse,True,625.0307167046219,624.95,0.8302234751338733,,624.15
+stacks,right_3,right,37.3258,21.1778,Chip 12–64 px,1,forward,True,640.6885786433353,640.7,0.42683971642581636,,639.9
+stacks,right_3,right,37.3258,21.1778,Chip 12–128 px,1,forward,True,640.6191219007275,640.5,0.35693040125763564,,639.9
+stacks,right_3,right,37.3258,21.1778,Chip 12–256 px,1,forward,True,640.5709609707425,640.7,0.2283437273777364,,639.9
+stacks,right_3,right,37.3258,21.1778,Chip 64–256 px,1,forward,True,640.4692327605047,640.3,0.15481284655976213,,639.9
+stacks,right_3,right,37.3258,21.1778,Holder 12–128 px,1,forward,False,,638.7,0.07011179726247967,flat_curve|peak_at_stack_boundary,639.9
+stacks,right_3,right,37.3258,21.1778,"Original strip, one frame",1,forward,True,640.2518014024762,640.3,0.42571651611464256,,639.9
+stacks,right_3,right,37.3258,21.1778,Three chip texture windows,1,forward,True,640.6798936406905,640.7,0.5078104534871001,,639.9
+stacks,right_3,right,37.3258,21.1778,"Original strip, paired",1,forward,True,640.2559779236376,640.3,0.45535815162961796,,639.9
+stacks,right_3,right,37.3258,21.1778,"Chip side of saved strip, paired",1,forward,True,640.6238588422055,640.5,0.46377527103363736,,639.9
+stacks,right_3,right,37.3258,21.1778,Chip 12–64 px,2,forward,True,640.7541693107748,640.7,0.806742324842588,,639.9
+stacks,right_3,right,37.3258,21.1778,Chip 12–128 px,2,forward,True,640.7149569901461,640.7,0.801288623597604,,639.9
+stacks,right_3,right,37.3258,21.1778,Chip 12–256 px,2,forward,True,640.7085218001511,640.7,0.750434468132207,,639.9
+stacks,right_3,right,37.3258,21.1778,Chip 64–256 px,2,forward,True,640.6732303994432,640.7,0.6803371406850012,,639.9
+stacks,right_3,right,37.3258,21.1778,Holder 12–128 px,2,forward,False,,638.7,0.1874654507774859,peak_at_stack_boundary,639.9
+stacks,right_3,right,37.3258,21.1778,"Original strip, one frame",2,forward,True,640.4754719826724,640.5,0.6879518370127302,,639.9
+stacks,right_3,right,37.3258,21.1778,Three chip texture windows,2,forward,True,640.7441671951794,640.7,0.8114598352660882,,639.9
+stacks,right_3,right,37.3258,21.1778,"Original strip, paired",2,forward,True,640.4755933020111,640.5,0.6911297171463383,,639.9
+stacks,right_3,right,37.3258,21.1778,"Chip side of saved strip, paired",2,forward,True,640.7236828578667,640.7,0.8212254613566989,,639.9
+stacks,right_3,right,37.3258,21.1778,Chip 12–64 px,1,reverse,True,640.6764448675991,640.7,0.4250879266480875,,639.9
+stacks,right_3,right,37.3258,21.1778,Chip 12–128 px,1,reverse,True,640.5764146083083,640.5,0.3639098617180419,,639.9
+stacks,right_3,right,37.3258,21.1778,Chip 12–256 px,1,reverse,True,640.5811971819768,640.5,0.2324710939069815,,639.9
+stacks,right_3,right,37.3258,21.1778,Chip 64–256 px,1,reverse,True,640.4878345981797,640.5,0.15183005398447755,,639.9
+stacks,right_3,right,37.3258,21.1778,Holder 12–128 px,1,reverse,False,638.9869957566445,638.9,0.04919535849786762,flat_curve,639.9
+stacks,right_3,right,37.3258,21.1778,"Original strip, one frame",1,reverse,True,640.1420247874614,640.1,0.4210636730122763,,639.9
+stacks,right_3,right,37.3258,21.1778,Three chip texture windows,1,reverse,True,640.6462714698621,640.7,0.5272459146615158,,639.9
+stacks,right_3,right,37.3258,21.1778,"Original strip, paired",1,reverse,True,640.1397969408464,640.1,0.4548832591143964,,639.9
+stacks,right_3,right,37.3258,21.1778,"Chip side of saved strip, paired",1,reverse,True,640.5475507093228,640.5,0.46571605529522314,,639.9
+stacks,right_3,right,37.3258,21.1778,Chip 12–64 px,2,reverse,True,640.7184872091827,640.7,0.8084992280685934,,639.9
+stacks,right_3,right,37.3258,21.1778,Chip 12–128 px,2,reverse,True,640.6699253369984,640.7,0.8009842925324718,,639.9
+stacks,right_3,right,37.3258,21.1778,Chip 12–256 px,2,reverse,True,640.6664259423228,640.7,0.7495796237956218,,639.9
+stacks,right_3,right,37.3258,21.1778,Chip 64–256 px,2,reverse,True,640.6005584695002,640.5,0.6775187063263105,,639.9
+stacks,right_3,right,37.3258,21.1778,Holder 12–128 px,2,reverse,True,638.843065585612,638.9,0.1821190388779043,,639.9
+stacks,right_3,right,37.3258,21.1778,"Original strip, one frame",2,reverse,True,640.3708352294516,640.3,0.684560578355921,,639.9
+stacks,right_3,right,37.3258,21.1778,Three chip texture windows,2,reverse,True,640.7069611405545,640.7,0.823122836740061,,639.9
+stacks,right_3,right,37.3258,21.1778,"Original strip, paired",2,reverse,True,640.3707159322697,640.3,0.6877518476924438,,639.9
+stacks,right_3,right,37.3258,21.1778,"Chip side of saved strip, paired",2,reverse,True,640.6684356881008,640.7,0.8218691820224452,,639.9
+stacks,top_1,top,39.3227,18.566,Chip 12–64 px,1,forward,True,641.4612421449094,641.4,0.09885194888165941,,641.2
+stacks,top_1,top,39.3227,18.566,Chip 12–128 px,1,forward,True,641.6243566177465,641.6,0.13431381750122942,,641.2
+stacks,top_1,top,39.3227,18.566,Chip 12–256 px,1,forward,True,641.5508045862366,641.6,0.08863717825116685,,641.2
+stacks,top_1,top,39.3227,18.566,Chip 64–256 px,1,forward,True,641.5361400188065,641.6,0.09215782656273984,,641.2
+stacks,top_1,top,39.3227,18.566,Holder 12–128 px,1,forward,False,640.576250307175,640.6,0.02833411346082258,flat_curve,641.2
+stacks,top_1,top,39.3227,18.566,"Original strip, one frame",1,forward,True,641.1261204209286,641.2,0.33321641065710983,,641.2
+stacks,top_1,top,39.3227,18.566,Three chip texture windows,1,forward,True,641.5959891004169,641.4,0.23158887909456907,,641.2
+stacks,top_1,top,39.3227,18.566,"Original strip, paired",1,forward,True,641.1123690564125,641.2,0.38629008137270426,,641.2
+stacks,top_1,top,39.3227,18.566,"Chip side of saved strip, paired",1,forward,True,641.4631123081705,641.4,0.1522374205961025,,641.2
+stacks,top_1,top,39.3227,18.566,Chip 12–64 px,2,forward,True,641.6537881512648,641.8,0.19195104360664522,,641.2
+stacks,top_1,top,39.3227,18.566,Chip 12–128 px,2,forward,True,641.872775097697,641.8,0.5703467210277727,,641.2
+stacks,top_1,top,39.3227,18.566,Chip 12–256 px,2,forward,True,641.9748968173208,642.0,0.3009728557651253,,641.2
+stacks,top_1,top,39.3227,18.566,Chip 64–256 px,2,forward,True,642.0119908095628,642.0,0.24268771157832117,,641.2
+stacks,top_1,top,39.3227,18.566,Holder 12–128 px,2,forward,False,640.6178443402364,640.8,0.06629251065208955,flat_curve,641.2
+stacks,top_1,top,39.3227,18.566,"Original strip, one frame",2,forward,True,641.2153414959962,641.2,0.39489692627482537,,641.2
+stacks,top_1,top,39.3227,18.566,Three chip texture windows,2,forward,True,641.8665795365758,642.0,0.5508586296616441,,641.2
+stacks,top_1,top,39.3227,18.566,"Original strip, paired",2,forward,True,641.2096946962499,641.2,0.4033942826931932,,641.2
+stacks,top_1,top,39.3227,18.566,"Chip side of saved strip, paired",2,forward,True,641.7998528415354,641.8,0.3470019511580867,,641.2
+stacks,top_1,top,39.3227,18.566,Chip 12–64 px,1,reverse,False,641.0,641.0,0.10770726165124206,multiple_focus_peaks|unstable_peak_fit,641.2
+stacks,top_1,top,39.3227,18.566,Chip 12–128 px,1,reverse,True,641.5588965911312,641.6,0.14065753762032043,,641.2
+stacks,top_1,top,39.3227,18.566,Chip 12–256 px,1,reverse,False,641.3699583764533,641.4,0.07994774521220159,flat_curve,641.2
+stacks,top_1,top,39.3227,18.566,Chip 64–256 px,1,reverse,True,641.3433903005528,641.4,0.08127138272114469,,641.2
+stacks,top_1,top,39.3227,18.566,Holder 12–128 px,1,reverse,False,641.8451341748216,641.8,0.03867096437609003,flat_curve,641.2
+stacks,top_1,top,39.3227,18.566,"Original strip, one frame",1,reverse,True,640.9164145007337,641.0,0.33220015078489207,,641.2
+stacks,top_1,top,39.3227,18.566,Three chip texture windows,1,reverse,True,641.5007165137429,641.4,0.21254958920132858,,641.2
+stacks,top_1,top,39.3227,18.566,"Original strip, paired",1,reverse,True,640.9138258531103,641.0,0.3868417352502342,,641.2
+stacks,top_1,top,39.3227,18.566,"Chip side of saved strip, paired",1,reverse,False,641.0,641.0,0.16096498305631757,unstable_peak_fit,641.2
+stacks,top_1,top,39.3227,18.566,Chip 12–64 px,2,reverse,True,641.6348649056417,641.6,0.3375934609289417,,641.2
+stacks,top_1,top,39.3227,18.566,Chip 12–128 px,2,reverse,True,641.7639622819989,641.8,0.6103465372615473,,641.2
+stacks,top_1,top,39.3227,18.566,Chip 12–256 px,2,reverse,True,641.8602834569251,642.0,0.30641799455216034,,641.2
+stacks,top_1,top,39.3227,18.566,Chip 64–256 px,2,reverse,True,641.9273046081292,642.0,0.24552921283287132,,641.2
+stacks,top_1,top,39.3227,18.566,Holder 12–128 px,2,reverse,False,640.3095188102725,640.4,0.05665805017745123,flat_curve,641.2
+stacks,top_1,top,39.3227,18.566,"Original strip, one frame",2,reverse,True,641.0173246205507,641.0,0.35843849130884653,,641.2
+stacks,top_1,top,39.3227,18.566,Three chip texture windows,2,reverse,True,641.7300914872629,641.8,0.6082092649833799,,641.2
+stacks,top_1,top,39.3227,18.566,"Original strip, paired",2,reverse,True,641.0177576509809,641.0,0.3662246565972551,,641.2
+stacks,top_1,top,39.3227,18.566,"Chip side of saved strip, paired",2,reverse,True,641.6750276392531,641.6,0.46691215195780544,,641.2
+stacks,top_2,top,43.8084,18.4343,Chip 12–64 px,1,forward,False,,634.4,0.06387951694027554,flat_curve|peak_at_stack_boundary,635.6
+stacks,top_2,top,43.8084,18.4343,Chip 12–128 px,1,forward,False,636.0,636.0,0.045228781888859176,flat_curve|multiple_focus_peaks|unstable_peak_fit,635.6
+stacks,top_2,top,43.8084,18.4343,Chip 12–256 px,1,forward,True,636.2733448705255,636.4,0.08854816461801032,,635.6
+stacks,top_2,top,43.8084,18.4343,Chip 64–256 px,1,forward,True,636.3201171068112,636.4,0.111887398774753,,635.6
+stacks,top_2,top,43.8084,18.4343,Holder 12–128 px,1,forward,False,635.6,635.6,0.034594606617481684,flat_curve|multiple_focus_peaks|nonconcave_peak,635.6
+stacks,top_2,top,43.8084,18.4343,"Original strip, one frame",1,forward,True,635.6001876221027,635.6,0.3428204630260927,,635.6
+stacks,top_2,top,43.8084,18.4343,Three chip texture windows,1,forward,True,636.3390452041514,636.4,0.2048757761494502,,635.6
+stacks,top_2,top,43.8084,18.4343,"Original strip, paired",1,forward,True,635.5958224467905,635.6,0.3823228277424193,,635.6
+stacks,top_2,top,43.8084,18.4343,"Chip side of saved strip, paired",1,forward,False,,634.4,0.07043372621019432,flat_curve|peak_at_stack_boundary,635.6
+stacks,top_2,top,43.8084,18.4343,Chip 12–64 px,2,forward,False,,634.4,0.34086976302729627,peak_at_stack_boundary,635.6
+stacks,top_2,top,43.8084,18.4343,Chip 12–128 px,2,forward,True,636.4477623643127,636.4,0.2679609368529485,,635.6
+stacks,top_2,top,43.8084,18.4343,Chip 12–256 px,2,forward,True,636.454833965568,636.4,0.5341447579548928,,635.6
+stacks,top_2,top,43.8084,18.4343,Chip 64–256 px,2,forward,True,636.4458511843437,636.4,0.6585496792134974,,635.6
+stacks,top_2,top,43.8084,18.4343,Holder 12–128 px,2,forward,False,635.4689511591351,635.4,0.06305737387244344,flat_curve,635.6
+stacks,top_2,top,43.8084,18.4343,"Original strip, one frame",2,forward,True,635.7775167052612,635.8,0.4345622467272452,,635.6
+stacks,top_2,top,43.8084,18.4343,Three chip texture windows,2,forward,True,636.4969080528406,636.4,0.6002450799757675,,635.6
+stacks,top_2,top,43.8084,18.4343,"Original strip, paired",2,forward,True,635.7746777806566,635.8,0.4411921824851737,,635.6
+stacks,top_2,top,43.8084,18.4343,"Chip side of saved strip, paired",2,forward,True,636.4950477204936,636.6,0.2811835788068018,,635.6
+stacks,top_2,top,43.8084,18.4343,Chip 12–64 px,1,reverse,False,636.057176583915,636.0,0.0580579856843323,flat_curve,635.6
+stacks,top_2,top,43.8084,18.4343,Chip 12–128 px,1,reverse,False,636.0111536295237,636.0,0.0515092406966633,flat_curve,635.6
+stacks,top_2,top,43.8084,18.4343,Chip 12–256 px,1,reverse,True,636.189379591762,636.0,0.09209500296698364,,635.6
+stacks,top_2,top,43.8084,18.4343,Chip 64–256 px,1,reverse,True,636.2032550605107,636.4,0.11228976843371301,,635.6
+stacks,top_2,top,43.8084,18.4343,Holder 12–128 px,1,reverse,False,635.7212812619205,635.8,0.03198039964639433,flat_curve|multiple_focus_peaks,635.6
+stacks,top_2,top,43.8084,18.4343,"Original strip, one frame",1,reverse,True,635.4077889033376,635.4,0.3363597667288962,,635.6
+stacks,top_2,top,43.8084,18.4343,Three chip texture windows,1,reverse,False,636.4,636.4,0.21881369405414972,unstable_peak_fit,635.6
+stacks,top_2,top,43.8084,18.4343,"Original strip, paired",1,reverse,True,635.4006450981992,635.4,0.37802800845648055,,635.6
+stacks,top_2,top,43.8084,18.4343,"Chip side of saved strip, paired",1,reverse,True,636.0441906818822,636.0,0.0916068305139493,,635.6
+stacks,top_2,top,43.8084,18.4343,Chip 12–64 px,2,reverse,False,,636.8,0.24648029573720792,peak_at_stack_boundary,635.6
+stacks,top_2,top,43.8084,18.4343,Chip 12–128 px,2,reverse,True,636.4262109024075,636.4,0.30602147825210574,,635.6
+stacks,top_2,top,43.8084,18.4343,Chip 12–256 px,2,reverse,True,636.4088345966705,636.4,0.5632678321789204,,635.6
+stacks,top_2,top,43.8084,18.4343,Chip 64–256 px,2,reverse,True,636.3895296054318,636.4,0.6656830918841544,,635.6
+stacks,top_2,top,43.8084,18.4343,Holder 12–128 px,2,reverse,False,635.4589066596244,635.4,0.05632197069867794,flat_curve|multiple_focus_peaks,635.6
+stacks,top_2,top,43.8084,18.4343,"Original strip, one frame",2,reverse,True,635.5805249541944,635.6,0.3891184107417361,,635.6
+stacks,top_2,top,43.8084,18.4343,Three chip texture windows,2,reverse,True,636.4587538384658,636.4,0.6501039359442193,,635.6
+stacks,top_2,top,43.8084,18.4343,"Original strip, paired",2,reverse,True,635.5841522624696,635.6,0.39233233688078295,,635.6
+stacks,top_2,top,43.8084,18.4343,"Chip side of saved strip, paired",2,reverse,True,636.5062612762229,636.4,0.31265193665564844,,635.6
+stacks,top_3,top,48.1115,18.3125,Chip 12–64 px,1,forward,True,631.2367819762892,631.3,0.3873262655843433,,630.9
+stacks,top_3,top,48.1115,18.3125,Chip 12–128 px,1,forward,True,631.198906271814,631.3,0.3993676813846171,,630.9
+stacks,top_3,top,48.1115,18.3125,Chip 12–256 px,1,forward,True,631.1204647719751,631.1,0.47337778656768015,,630.9
+stacks,top_3,top,48.1115,18.3125,Chip 64–256 px,1,forward,True,631.0762455339319,631.1,0.5270191971647588,,630.9
+stacks,top_3,top,48.1115,18.3125,Holder 12–128 px,1,forward,False,631.7,631.7,0.043752253818137604,flat_curve|unstable_peak_fit,630.9
+stacks,top_3,top,48.1115,18.3125,"Original strip, one frame",1,forward,True,630.8175495745037,630.9,0.3138764872320472,,630.9
+stacks,top_3,top,48.1115,18.3125,Three chip texture windows,1,forward,True,631.1769512914685,631.1,0.385776769886409,,630.9
+stacks,top_3,top,48.1115,18.3125,"Original strip, paired",1,forward,True,630.8180391461576,630.9,0.3448740152284491,,630.9
+stacks,top_3,top,48.1115,18.3125,"Chip side of saved strip, paired",1,forward,True,631.2058147375961,631.1,0.4555140337727511,,630.9
+stacks,top_3,top,48.1115,18.3125,Chip 12–64 px,2,forward,True,631.4630737745447,631.5,0.6713165056246431,,630.9
+stacks,top_3,top,48.1115,18.3125,Chip 12–128 px,2,forward,True,631.3941316597377,631.3,0.7110999714494841,,630.9
+stacks,top_3,top,48.1115,18.3125,Chip 12–256 px,2,forward,True,631.2744730685154,631.3,0.7458966996520507,,630.9
+stacks,top_3,top,48.1115,18.3125,Chip 64–256 px,2,forward,True,631.1762346438858,631.1,0.8028404436510562,,630.9
+stacks,top_3,top,48.1115,18.3125,Holder 12–128 px,2,forward,False,631.8147527713777,631.7,0.04424981270622207,flat_curve,630.9
+stacks,top_3,top,48.1115,18.3125,"Original strip, one frame",2,forward,True,631.3580141037454,631.3,0.2769642541197593,,630.9
+stacks,top_3,top,48.1115,18.3125,Three chip texture windows,2,forward,True,631.4155303198121,631.3,0.5944997156736692,,630.9
+stacks,top_3,top,48.1115,18.3125,"Original strip, paired",2,forward,True,631.3571643613686,631.3,0.2784032496491189,,630.9
+stacks,top_3,top,48.1115,18.3125,"Chip side of saved strip, paired",2,forward,True,631.3889864768415,631.3,0.7173331359246491,,630.9
+stacks,top_3,top,48.1115,18.3125,Chip 12–64 px,1,reverse,True,631.0310708141868,631.1,0.39035030594624537,,630.9
+stacks,top_3,top,48.1115,18.3125,Chip 12–128 px,1,reverse,True,630.9864606233288,630.9,0.40266834051131256,,630.9
+stacks,top_3,top,48.1115,18.3125,Chip 12–256 px,1,reverse,True,630.8984484495306,630.9,0.4571317660877814,,630.9
+stacks,top_3,top,48.1115,18.3125,Chip 64–256 px,1,reverse,True,630.8436819437057,630.9,0.4953111754521542,,630.9
+stacks,top_3,top,48.1115,18.3125,Holder 12–128 px,1,reverse,False,631.6044160371877,631.7,0.04990385629616537,flat_curve,630.9
+stacks,top_3,top,48.1115,18.3125,"Original strip, one frame",1,reverse,True,630.574111099512,630.5,0.3157297929926879,,630.9
+stacks,top_3,top,48.1115,18.3125,Three chip texture windows,1,reverse,True,630.9649625559698,630.9,0.3785686742331254,,630.9
+stacks,top_3,top,48.1115,18.3125,"Original strip, paired",1,reverse,True,630.5739871511357,630.5,0.35135022480486583,,630.9
+stacks,top_3,top,48.1115,18.3125,"Chip side of saved strip, paired",1,reverse,True,630.9808805115273,630.9,0.45458945631075737,,630.9
+stacks,top_3,top,48.1115,18.3125,Chip 12–64 px,2,reverse,True,631.2907089900148,631.3,0.6687165997845103,,630.9
+stacks,top_3,top,48.1115,18.3125,Chip 12–128 px,2,reverse,True,631.1944101973803,631.1,0.7114896827222368,,630.9
+stacks,top_3,top,48.1115,18.3125,Chip 12–256 px,2,reverse,True,631.0593747737626,631.1,0.7337080961231238,,630.9
+stacks,top_3,top,48.1115,18.3125,Chip 64–256 px,2,reverse,True,630.9540910896162,630.9,0.7721692654904118,,630.9
+stacks,top_3,top,48.1115,18.3125,Holder 12–128 px,2,reverse,False,,632.1,0.04647912411635548,flat_curve|peak_at_stack_boundary,630.9
+stacks,top_3,top,48.1115,18.3125,"Original strip, one frame",2,reverse,True,631.1654510887424,631.1,0.2815146322361191,,630.9
+stacks,top_3,top,48.1115,18.3125,Three chip texture windows,2,reverse,True,631.2160331700532,631.1,0.5940249319646261,,630.9
+stacks,top_3,top,48.1115,18.3125,"Original strip, paired",2,reverse,True,631.1672925279498,631.1,0.2804064259335263,,630.9
+stacks,top_3,top,48.1115,18.3125,"Chip side of saved strip, paired",2,reverse,True,631.1956401446425,631.1,0.7204188931499601,,630.9
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Chip 12–64 px,1,forward,True,617.777964794097,617.85,0.14368488013503053,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Chip 12–128 px,1,forward,True,617.8436311414235,617.85,0.09049805958524522,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Chip 12–256 px,1,forward,False,617.9318337982056,617.85,0.07369980074663343,flat_curve,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Chip 64–256 px,1,forward,False,617.9670214358397,617.85,0.05938178798731843,flat_curve|multiple_focus_peaks,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Holder 12–128 px,1,forward,False,618.0757417523945,617.85,0.03838754222746709,flat_curve|multiple_focus_peaks,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,"Original strip, one frame",1,forward,True,616.7532645081909,616.65,0.5679620495734913,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Three chip texture windows,1,forward,True,617.8058187296333,617.55,0.16884276531860032,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,"Original strip, paired",1,forward,True,616.752328841481,616.65,0.66013149891016,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,"Chip side of saved strip, paired",1,forward,True,617.8141706367431,617.85,0.14254803482042286,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Chip 12–64 px,2,forward,True,617.8939375006726,617.85,0.695098871129216,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Chip 12–128 px,2,forward,True,617.8990478020966,617.85,0.5298627145643263,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Chip 12–256 px,2,forward,True,617.989021146152,617.85,0.48373140209754134,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Chip 64–256 px,2,forward,False,618.0424401808316,617.85,0.42316838656553074,multiple_focus_peaks,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Holder 12–128 px,2,forward,True,618.6408007578757,618.45,0.4268422698298493,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,"Original strip, one frame",2,forward,True,616.8224980030086,616.95,0.7089838815263141,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Three chip texture windows,2,forward,True,617.8979691979729,617.85,0.7542729331926729,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,"Original strip, paired",2,forward,True,616.8218355690359,616.95,0.7143193032897852,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,"Chip side of saved strip, paired",2,forward,True,617.8919222780145,617.85,0.7053353664305021,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Chip 12–64 px,1,reverse,True,617.5828127746703,617.55,0.16225150121430354,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Chip 12–128 px,1,reverse,False,617.6455296132815,617.55,0.07517930056237683,flat_curve,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Chip 12–256 px,1,reverse,False,617.6936298874032,617.55,0.06072558154644346,flat_curve,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Chip 64–256 px,1,reverse,False,617.7816755065248,617.85,0.051768489620888286,flat_curve|multiple_focus_peaks,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Holder 12–128 px,1,reverse,False,617.362817548036,617.55,0.06558613319674725,flat_curve|multiple_focus_peaks,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,"Original strip, one frame",1,reverse,True,616.4729151491719,616.35,0.5688863795996764,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Three chip texture windows,1,reverse,True,617.560397304655,617.55,0.1803983876982947,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,"Original strip, paired",1,reverse,True,616.4685927205645,616.35,0.6631573573578116,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,"Chip side of saved strip, paired",1,reverse,True,617.6242723263422,617.55,0.16103571570483124,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Chip 12–64 px,2,reverse,True,617.642597442772,617.55,0.6792118581917429,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Chip 12–128 px,2,reverse,True,617.6335613317024,617.55,0.5207911457519331,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Chip 12–256 px,2,reverse,True,617.7639982037462,617.85,0.4908435842004485,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Chip 64–256 px,2,reverse,True,617.8128656742176,617.85,0.43050605978380974,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Holder 12–128 px,2,reverse,True,618.8473202597459,619.05,0.4179355168176087,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,"Original strip, one frame",2,reverse,True,616.5434219479768,616.65,0.708778243603939,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,Three chip texture windows,2,reverse,True,617.6449226597467,617.55,0.7437039811120402,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,"Original strip, paired",2,reverse,True,616.5406408032806,616.65,0.7142327158459336,,617.25
+stacks-retry,bottom_2,bottom,43.8653,30.9241,"Chip side of saved strip, paired",2,reverse,True,617.6278222495221,617.55,0.7104272008220485,,617.25
+stacks-retry,bottom_3,bottom,47.4612,30.788,Chip 12–64 px,1,forward,True,613.511769983339,613.75,0.45462310198351097,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Chip 12–128 px,1,forward,True,613.6273286366039,613.75,0.39406562074498336,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Chip 12–256 px,1,forward,True,613.6496738989185,613.75,0.3005601215156794,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Chip 64–256 px,1,forward,True,613.8818014053438,614.05,0.10710418272836826,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Holder 12–128 px,1,forward,False,610.6293347914495,610.45,0.05341742038128599,flat_curve|multiple_focus_peaks,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,"Original strip, one frame",1,forward,True,612.9138360975206,612.85,0.6621781532989671,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Three chip texture windows,1,forward,True,613.5905522059097,613.75,0.5118633856771447,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,"Original strip, paired",1,forward,True,612.9113821468843,612.85,0.7230259585541621,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,"Chip side of saved strip, paired",1,forward,True,613.6120553270429,613.75,0.4619384769032819,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Chip 12–64 px,2,forward,True,614.038021177677,614.05,0.31951844115214967,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Chip 12–128 px,2,forward,True,614.0373069829677,614.05,0.42960723874603934,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Chip 12–256 px,2,forward,True,614.0275554286426,614.05,0.44182122824937725,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Chip 64–256 px,2,forward,True,613.939111262818,614.05,0.6002118999769435,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Holder 12–128 px,2,forward,False,610.45,610.45,0.28195453695255673,unstable_peak_fit,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,"Original strip, one frame",2,forward,True,613.2137669180173,613.15,0.7254218811065812,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Three chip texture windows,2,forward,True,614.0383679303878,614.05,0.41448855988778893,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,"Original strip, paired",2,forward,True,613.21747103319,613.15,0.7296405522268826,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,"Chip side of saved strip, paired",2,forward,True,614.0318587479592,614.05,0.43390503462061986,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Chip 12–64 px,1,reverse,True,613.1351753451651,613.15,0.45690949635577854,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Chip 12–128 px,1,reverse,True,613.3192439030274,613.45,0.3920060860356878,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Chip 12–256 px,1,reverse,True,613.3782612919221,613.45,0.3001463472731494,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Chip 64–256 px,1,reverse,False,613.6594024531657,613.75,0.10140248369783389,multiple_focus_peaks,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Holder 12–128 px,1,reverse,False,612.0709093287976,612.25,0.06071491736399285,flat_curve,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,"Original strip, one frame",1,reverse,True,612.6099149041381,612.55,0.6635790920192578,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Three chip texture windows,1,reverse,True,613.2892435098141,613.45,0.5092869443180539,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,"Original strip, paired",1,reverse,True,612.6075568079277,612.55,0.7231623986626512,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,"Chip side of saved strip, paired",1,reverse,True,613.3305978338296,613.45,0.4652650574940962,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Chip 12–64 px,2,reverse,True,613.8301897020472,613.75,0.32216837166155,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Chip 12–128 px,2,reverse,True,613.8139970275122,613.75,0.4277332171456925,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Chip 12–256 px,2,reverse,True,613.8042700475052,613.75,0.4391686354748632,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Chip 64–256 px,2,reverse,True,613.7210140458709,613.75,0.5882008643491922,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Holder 12–128 px,2,reverse,False,,610.15,0.21157105236616017,peak_at_stack_boundary,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,"Original strip, one frame",2,reverse,True,612.9120425762035,612.85,0.7250676464134322,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,Three chip texture windows,2,reverse,True,613.8208714156399,613.75,0.41276607722082576,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,"Original strip, paired",2,reverse,True,612.9183134836217,612.85,0.7295831366799309,,612.55
+stacks-retry,bottom_3,bottom,47.4612,30.788,"Chip side of saved strip, paired",2,reverse,True,613.8121703957653,613.75,0.43447328445196925,,612.55
+stacks-retry,left_1,left,49.7745,29.62,Chip 12–64 px,1,forward,True,612.8648821583729,613.1,0.37240067099729407,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Chip 12–128 px,1,forward,True,612.8880721870531,613.1,0.24553453766118763,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Chip 12–256 px,1,forward,True,612.895518855285,612.8,0.18645372699276633,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Chip 64–256 px,1,forward,True,612.9375340429843,612.8,0.11970847271935689,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Holder 12–128 px,1,forward,False,609.5,609.5,0.04081662864094006,flat_curve|multiple_focus_peaks|nonconcave_peak,611.6
+stacks-retry,left_1,left,49.7745,29.62,"Original strip, one frame",1,forward,True,612.3337081689164,612.2,0.6403480157658721,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Three chip texture windows,1,forward,True,612.8948007429707,613.1,0.43540840825307975,,611.6
+stacks-retry,left_1,left,49.7745,29.62,"Original strip, paired",1,forward,True,612.3424207309736,612.2,0.74484204113388,,611.6
+stacks-retry,left_1,left,49.7745,29.62,"Chip side of saved strip, paired",1,forward,True,612.8637264689407,612.8,0.46081511853178475,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Chip 12–64 px,2,forward,True,612.9534906135292,612.8,0.843949694622163,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Chip 12–128 px,2,forward,True,612.9760159299723,612.8,0.7923462093425798,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Chip 12–256 px,2,forward,True,613.0184694974213,613.1,0.748982112904689,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Chip 64–256 px,2,forward,True,613.0527616807228,613.1,0.6655445862673978,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Holder 12–128 px,2,forward,False,611.1685072454642,611.3,0.07213222076937734,flat_curve|multiple_focus_peaks,611.6
+stacks-retry,left_1,left,49.7745,29.62,"Original strip, one frame",2,forward,True,612.553878006937,612.5,0.8531280967311181,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Three chip texture windows,2,forward,True,613.0246819710986,613.1,0.8581191522762026,,611.6
+stacks-retry,left_1,left,49.7745,29.62,"Original strip, paired",2,forward,True,612.5573096900822,612.5,0.8614516476275877,,611.6
+stacks-retry,left_1,left,49.7745,29.62,"Chip side of saved strip, paired",2,forward,True,612.9575566257889,612.8,0.8681487047400791,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Chip 12–64 px,1,reverse,True,612.6197838779351,612.8,0.41695801431163143,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Chip 12–128 px,1,reverse,True,612.6788691802312,612.8,0.26568065477306363,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Chip 12–256 px,1,reverse,True,612.6925032816075,612.8,0.19079150931959113,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Chip 64–256 px,1,reverse,True,612.736561836886,612.8,0.1117210026742252,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Holder 12–128 px,1,reverse,False,610.454535009777,610.4,0.032848701949788846,flat_curve|multiple_focus_peaks,611.6
+stacks-retry,left_1,left,49.7745,29.62,"Original strip, one frame",1,reverse,True,612.1359380962882,612.2,0.6439858291666569,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Three chip texture windows,1,reverse,True,612.7358908849715,612.8,0.48244156659117765,,611.6
+stacks-retry,left_1,left,49.7745,29.62,"Original strip, paired",1,reverse,True,612.0968750559373,611.9,0.7468883411799889,,611.6
+stacks-retry,left_1,left,49.7745,29.62,"Chip side of saved strip, paired",1,reverse,True,612.6786171046674,612.8,0.4852151153441323,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Chip 12–64 px,2,reverse,True,612.7731856210402,612.8,0.8590834466001874,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Chip 12–128 px,2,reverse,True,612.8031483611728,612.8,0.798444258009876,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Chip 12–256 px,2,reverse,True,612.8138945337828,612.8,0.7532318952539854,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Chip 64–256 px,2,reverse,True,612.8503784611943,612.8,0.6528612172344165,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Holder 12–128 px,2,reverse,False,610.4,610.4,0.06580260245958666,flat_curve|multiple_focus_peaks|unstable_peak_fit,611.6
+stacks-retry,left_1,left,49.7745,29.62,"Original strip, one frame",2,reverse,True,612.3177667209725,612.2,0.8544169155267302,,611.6
+stacks-retry,left_1,left,49.7745,29.62,Three chip texture windows,2,reverse,True,612.8281048457095,612.8,0.8741756117581905,,611.6
+stacks-retry,left_1,left,49.7745,29.62,"Original strip, paired",2,reverse,True,612.3126548562528,612.2,0.8633363402278178,,611.6
+stacks-retry,left_1,left,49.7745,29.62,"Chip side of saved strip, paired",2,reverse,True,612.787665252286,612.8,0.878651527792426,,611.6
+stacks-retry,left_2,left,49.6002,24.9456,Chip 12–64 px,1,forward,True,620.0362502393613,620.25,0.3177159902686602,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Chip 12–128 px,1,forward,True,620.0615809130902,620.25,0.1839956416261294,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Chip 12–256 px,1,forward,True,620.0332431024669,619.95,0.10264535126813784,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Chip 64–256 px,1,forward,False,618.023491315911,618.15,0.023151756069502424,flat_curve,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Holder 12–128 px,1,forward,False,620.85,620.85,0.041970427675262496,flat_curve|nonconcave_peak,619.65
+stacks-retry,left_2,left,49.6002,24.9456,"Original strip, one frame",1,forward,True,619.3551822279919,619.35,0.6230564335687113,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Three chip texture windows,1,forward,True,619.9649398303687,619.95,0.3711047996106183,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,"Original strip, paired",1,forward,True,619.3478367194714,619.35,0.7013630546514189,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,"Chip side of saved strip, paired",1,forward,True,620.0001688540832,619.95,0.3450998713625321,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Chip 12–64 px,2,forward,True,620.0983198039572,619.95,0.7058836552661749,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Chip 12–128 px,2,forward,True,620.0926147007438,619.95,0.6020249977354176,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Chip 12–256 px,2,forward,True,620.0829624751786,619.95,0.46707173185977496,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Chip 64–256 px,2,forward,True,619.9243958910607,619.95,0.12370218784452632,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Holder 12–128 px,2,forward,False,621.5622522031485,621.45,0.06317986712525855,flat_curve|multiple_focus_peaks,619.65
+stacks-retry,left_2,left,49.6002,24.9456,"Original strip, one frame",2,forward,True,619.5846785735578,619.65,0.7143127254148666,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Three chip texture windows,2,forward,True,620.0585657102856,619.95,0.7353785911965501,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,"Original strip, paired",2,forward,True,619.5847354238091,619.65,0.7188157061989148,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,"Chip side of saved strip, paired",2,forward,True,620.1380326005523,620.25,0.7159349423308559,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Chip 12–64 px,1,reverse,True,619.7483110181221,619.65,0.32593789612472185,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Chip 12–128 px,1,reverse,True,619.7562613235536,619.65,0.17615657576056165,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Chip 12–256 px,1,reverse,True,619.8425595439296,619.95,0.09211557136001972,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Chip 64–256 px,1,reverse,False,620.2819359448112,620.25,0.02599558677026046,flat_curve,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Holder 12–128 px,1,reverse,False,619.0286168273454,619.05,0.049964334948185564,flat_curve,619.65
+stacks-retry,left_2,left,49.6002,24.9456,"Original strip, one frame",1,reverse,True,619.069049811823,619.05,0.6166284902680741,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Three chip texture windows,1,reverse,True,619.6929450363759,619.65,0.3671454201212722,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,"Original strip, paired",1,reverse,True,619.0697969455481,619.05,0.6994716485788209,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,"Chip side of saved strip, paired",1,reverse,True,619.7407270910228,619.65,0.3622157536144338,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Chip 12–64 px,2,reverse,True,619.9066083842057,619.95,0.7150584647060346,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Chip 12–128 px,2,reverse,True,619.9035237915541,619.95,0.6131859654534508,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Chip 12–256 px,2,reverse,True,619.8977695823879,619.95,0.47056349010800513,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Chip 64–256 px,2,reverse,True,619.7548788904985,619.65,0.10739428472447825,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Holder 12–128 px,2,reverse,False,,622.05,0.09117393472690205,peak_at_stack_boundary,619.65
+stacks-retry,left_2,left,49.6002,24.9456,"Original strip, one frame",2,reverse,True,619.3023119238676,619.35,0.7076432784493659,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,Three chip texture windows,2,reverse,True,619.8548797790376,619.95,0.7336786710123353,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,"Original strip, paired",2,reverse,True,619.3044866860947,619.35,0.7136024012830695,,619.65
+stacks-retry,left_2,left,49.6002,24.9456,"Chip side of saved strip, paired",2,reverse,True,619.8953639850254,619.95,0.7278270399067304,,619.65
+stacks-retry,right_1,right,37.5101,26.3851,Chip 12–64 px,1,forward,False,,630.35,0.117584413094001,peak_at_stack_boundary,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Chip 12–128 px,1,forward,True,632.4795294664325,632.45,0.08050096459197922,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Chip 12–256 px,1,forward,False,632.4209903971816,632.45,0.058136033954591625,flat_curve,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Chip 64–256 px,1,forward,False,632.3580716778062,632.45,0.06373035628921744,flat_curve,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Holder 12–128 px,1,forward,False,,630.35,0.04871994793869904,flat_curve|peak_at_stack_boundary,632.75
+stacks-retry,right_1,right,37.5101,26.3851,"Original strip, one frame",1,forward,True,631.9676732142498,631.85,0.5694891667333027,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Three chip texture windows,1,forward,True,632.6577718471406,632.75,0.2150736217280567,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,"Original strip, paired",1,forward,True,631.964898473062,632.15,0.6750769465292308,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,"Chip side of saved strip, paired",1,forward,True,632.5515033205468,632.45,0.1350202383119055,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Chip 12–64 px,2,forward,False,,635.15,0.42940025102076484,peak_at_stack_boundary,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Chip 12–128 px,2,forward,True,632.6795122562535,632.75,0.4087273819805009,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Chip 12–256 px,2,forward,True,632.6024304815915,632.45,0.34851604445886963,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Chip 64–256 px,2,forward,True,632.550439072615,632.45,0.3946505783997679,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Holder 12–128 px,2,forward,False,,630.35,0.29672523875401885,peak_at_stack_boundary,632.75
+stacks-retry,right_1,right,37.5101,26.3851,"Original strip, one frame",2,forward,True,632.112177102891,632.15,0.7729756328901669,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Three chip texture windows,2,forward,True,632.7729702975543,632.75,0.5687834560811823,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,"Original strip, paired",2,forward,True,632.1161305649928,632.15,0.7814816716465374,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,"Chip side of saved strip, paired",2,forward,True,632.7036226705438,632.75,0.542806357256486,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Chip 12–64 px,1,reverse,True,632.1489860700681,631.85,0.11636628601275163,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Chip 12–128 px,1,reverse,False,632.2618449323948,632.15,0.07189767909602042,flat_curve,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Chip 12–256 px,1,reverse,False,632.1972255516475,632.15,0.04307178357788573,flat_curve,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Chip 64–256 px,1,reverse,False,632.1563879221553,632.15,0.046549027870534464,flat_curve,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Holder 12–128 px,1,reverse,False,,630.35,0.040641697201185656,flat_curve|peak_at_stack_boundary,632.75
+stacks-retry,right_1,right,37.5101,26.3851,"Original strip, one frame",1,reverse,True,631.6497204847763,631.55,0.5743729850016803,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Three chip texture windows,1,reverse,True,632.285942170265,632.45,0.23682777625671203,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,"Original strip, paired",1,reverse,True,631.6512070664352,631.55,0.6792184501460159,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,"Chip side of saved strip, paired",1,reverse,True,632.247257539779,632.15,0.14545517859785664,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Chip 12–64 px,2,reverse,False,635.0313272299561,634.85,0.4249576685563507,multiple_focus_peaks,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Chip 12–128 px,2,reverse,True,632.3629239883379,632.45,0.41507671751073233,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Chip 12–256 px,2,reverse,True,632.2857798511495,632.45,0.35477587842400266,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Chip 64–256 px,2,reverse,True,632.2068493694923,632.15,0.39369420542782263,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Holder 12–128 px,2,reverse,False,,630.35,0.2706551544403835,peak_at_stack_boundary,632.75
+stacks-retry,right_1,right,37.5101,26.3851,"Original strip, one frame",2,reverse,True,631.8035350573817,631.85,0.7725810271205974,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,Three chip texture windows,2,reverse,True,632.4403337245757,632.45,0.6048214456944656,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,"Original strip, paired",2,reverse,True,631.7967117277091,631.85,0.7803743576796269,,632.75
+stacks-retry,right_1,right,37.5101,26.3851,"Chip side of saved strip, paired",2,reverse,True,632.3705578646197,632.45,0.5619974567544685,,632.75
+stacks-retry,right_2,right,37.6774,31.0662,Chip 12–64 px,1,forward,True,625.194974743673,625.05,0.7150573389394055,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Chip 12–128 px,1,forward,True,625.1927576830717,625.05,0.6394097775129691,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Chip 12–256 px,1,forward,True,625.1972926364489,625.05,0.6264082750017984,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Chip 64–256 px,1,forward,True,625.1948695927675,625.05,0.5653559264567632,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Holder 12–128 px,1,forward,False,622.2514686049489,622.35,0.047506395835036366,flat_curve,624.15
+stacks-retry,right_2,right,37.6774,31.0662,"Original strip, one frame",1,forward,True,625.1038093074986,625.05,0.5949702800846465,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Three chip texture windows,1,forward,True,625.183001433268,625.05,0.577572309369418,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,"Original strip, paired",1,forward,True,625.10282126555,625.05,0.6318797489775866,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,"Chip side of saved strip, paired",1,forward,True,625.1892571925348,625.05,0.6800837182492768,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Chip 12–64 px,2,forward,True,625.3154570442996,625.35,0.8592465764120526,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Chip 12–128 px,2,forward,True,625.3353748577027,625.35,0.8219940260676559,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Chip 12–256 px,2,forward,True,625.3410302539593,625.35,0.8301837897051718,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Chip 64–256 px,2,forward,True,625.3544321841678,625.35,0.8088518408507889,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Holder 12–128 px,2,forward,True,622.8299754509502,622.65,0.12678588397449939,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,"Original strip, one frame",2,forward,True,625.2400345994921,625.35,0.6279356933581581,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Three chip texture windows,2,forward,True,625.3830703080409,625.35,0.7549183660611716,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,"Original strip, paired",2,forward,True,625.2386326872555,625.35,0.6302926434942171,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,"Chip side of saved strip, paired",2,forward,True,625.3301006091609,625.35,0.8267355884980777,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Chip 12–64 px,1,reverse,True,624.9647697586536,625.05,0.7152769808780175,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Chip 12–128 px,1,reverse,True,624.9605912135505,625.05,0.6394464768502593,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Chip 12–256 px,1,reverse,True,624.9659839125791,625.05,0.626086789262693,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Chip 64–256 px,1,reverse,True,624.960608724506,625.05,0.5642381500461254,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Holder 12–128 px,1,reverse,False,,621.75,0.04576404040912095,flat_curve|peak_at_stack_boundary,624.15
+stacks-retry,right_2,right,37.6774,31.0662,"Original strip, one frame",1,reverse,True,624.8520017313117,624.75,0.5877962169994607,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Three chip texture windows,1,reverse,True,624.9411105295874,624.75,0.5736864892721745,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,"Original strip, paired",1,reverse,True,624.8442227326317,624.75,0.6282392724595556,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,"Chip side of saved strip, paired",1,reverse,True,624.9561209001889,625.05,0.677970033421231,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Chip 12–64 px,2,reverse,True,625.0680104869015,625.05,0.8588896867797541,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Chip 12–128 px,2,reverse,True,625.0878228181898,625.05,0.8208644768815535,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Chip 12–256 px,2,reverse,True,625.0934913648911,625.05,0.829059436211547,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Chip 64–256 px,2,reverse,True,625.106893689918,625.05,0.8071221757399671,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Holder 12–128 px,2,reverse,True,622.7560279027883,622.95,0.1097452927368122,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,"Original strip, one frame",2,reverse,True,624.9918284368453,625.05,0.6310660542679021,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,Three chip texture windows,2,reverse,True,625.1417834960845,625.05,0.7546723947530067,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,"Original strip, paired",2,reverse,True,624.9902057752433,625.05,0.6335139706115636,,624.15
+stacks-retry,right_2,right,37.6774,31.0662,"Chip side of saved strip, paired",2,reverse,True,625.084593041365,625.05,0.825336413356439,,624.15

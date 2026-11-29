@@ -1,0 +1,671 @@
+run,site,phase,metric,accepted,flags,peak_um,sample_um,low_endpoint_fraction,high_endpoint_fraction
+first,reference_0,coarse,gray LoG 1,True,,625.5835147678273,625.5,0.8462506629050937,0.3558408026653294
+first,reference_0,coarse,gray LoG 2,True,,625.8699270440896,625.8,0.7658137990853695,0.5523703842482425
+first,reference_0,coarse,gray Tenengrad,True,,625.833868101621,625.8,0.8026099957947253,0.6865163003353519
+first,reference_0,coarse,gray LoG 2 / mean²,True,,625.8690033387563,625.8,0.7656774018765573,0.5534429907283847
+first,reference_0,coarse,recorded tracked LoG 2,True,,625.8798711837403,625.8,0.7587870659286854,0.5546886177990822
+first,reference_0,forward,gray LoG 1,True,,625.5601153082018,625.5,0.9245724126457403,0.6024009100760345
+first,reference_0,forward,gray LoG 2,True,,625.8417635980109,625.9,0.8503834829463085,0.81685277950424
+first,reference_0,forward,gray Tenengrad,True,,625.7958265482972,625.7,0.8813933545133387,0.8345875956372052
+first,reference_0,forward,gray LoG 2 / mean²,True,,625.8404230568524,625.9,0.8507762839252542,0.816490788719199
+first,reference_0,forward,recorded tracked LoG 2,True,,625.8504216899848,625.9,0.8446867760423066,0.819688272138138
+first,reference_0,reverse,gray LoG 1,True,,625.5195017886992,625.5,0.9214909219160523,0.5943353218771074
+first,reference_0,reverse,gray LoG 2,True,,625.7858023094457,625.7,0.8505025811877097,0.8124769610075334
+first,reference_0,reverse,gray Tenengrad,True,,625.7474103821147,625.7,0.878590624199581,0.8283700115462338
+first,reference_0,reverse,gray LoG 2 / mean²,True,,625.7844704732576,625.7,0.850959669296525,0.8121930070066727
+first,reference_0,reverse,recorded tracked LoG 2,True,,625.7917420324472,625.7,0.8443299412426964,0.8152090653363111
+first,reference_0,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+first,reference_0,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,reference_0,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+first,reference_0,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+first,reference_0,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,top_left,coarse,gray LoG 1,True,,625.8302999527734,625.8,0.7262006980963737,0.3843596136198057
+first,top_left,coarse,gray LoG 2,True,,626.1080608094387,626.1,0.6625451119961494,0.5988821916002485
+first,top_left,coarse,gray Tenengrad,True,,626.0730622295689,626.1,0.7088231362253578,0.7160652614319242
+first,top_left,coarse,gray LoG 2 / mean²,True,,626.1065943541904,626.1,0.6627116028866579,0.5997525071963739
+first,top_left,coarse,recorded tracked LoG 2,True,,626.1083440958085,626.1,0.6609040849645783,0.5969358979763654
+first,top_left,forward,gray LoG 1,True,,625.7563697486466,625.7,0.9251052708229036,0.5990750347592108
+first,top_left,forward,gray LoG 2,True,,626.0349280711516,626.1,0.8518900652793631,0.8129417321240814
+first,top_left,forward,gray Tenengrad,True,,625.9874568256973,625.9,0.8825423167940736,0.8321020886574029
+first,top_left,forward,gray LoG 2 / mean²,True,,626.0345604912733,626.1,0.8518279973653466,0.8130663198031342
+first,top_left,forward,recorded tracked LoG 2,True,,626.035138246008,626.1,0.8511729341518934,0.8120392777459632
+first,top_left,reverse,gray LoG 1,True,,625.7040037160774,625.7,0.9322420280726781,0.6009797252007764
+first,top_left,reverse,gray LoG 2,True,,625.9688193848067,625.9,0.8643328407146208,0.8156112059009111
+first,top_left,reverse,gray Tenengrad,True,,625.9289143748596,625.9,0.8911926875476187,0.8327628351533266
+first,top_left,reverse,gray LoG 2 / mean²,True,,625.9669011094818,625.9,0.8644791755111343,0.8144045746789047
+first,top_left,reverse,recorded tracked LoG 2,True,,625.9691283005301,625.9,0.8637458164959956,0.8146308060928802
+first,top_left,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+first,top_left,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,top_left,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+first,top_left,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+first,top_left,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,top_right,coarse,gray LoG 1,True,,627.4981453497346,627.6,0.2888844581385068,0.9173776140129128
+first,top_right,coarse,gray LoG 2,True,,627.7273852409951,627.6,0.38088872284494024,0.9910811868092853
+first,top_right,coarse,gray Tenengrad,True,,627.6856913143746,627.6,0.4690889394221235,0.9839088991406915
+first,top_right,coarse,gray LoG 2 / mean²,True,,627.726078354237,627.6,0.378500811196501,0.9907407778927657
+first,top_right,coarse,recorded tracked LoG 2,True,,627.7279451972812,627.6,0.37805546189270256,0.9914754439794194
+first,top_right,forward,gray LoG 1,True,,627.4186508379074,627.35,0.9172412181755918,0.5743255197100183
+first,top_right,forward,gray LoG 2,True,,627.6704442290098,627.75,0.8467919804564527,0.7942782847880171
+first,top_right,forward,gray Tenengrad,True,,627.620728722641,627.55,0.8779505576020316,0.8179359204359024
+first,top_right,forward,gray LoG 2 / mean²,True,,627.6701825154403,627.75,0.8467138095935025,0.7942425185801808
+first,top_right,forward,recorded tracked LoG 2,True,,627.6276275784226,627.75,0.8462380770428236,0.7929717091472744
+first,top_right,reverse,gray LoG 1,True,,627.2768489176166,627.35,0.9565813888230481,0.5771436843526893
+first,top_right,reverse,gray LoG 2,True,,627.5304697544385,627.55,0.8929270631704649,0.7960791538952889
+first,top_right,reverse,gray Tenengrad,True,,627.4880133620107,627.55,0.9172205620575853,0.8183873433466169
+first,top_right,reverse,gray LoG 2 / mean²,True,,627.530441489637,627.55,0.8920081668158544,0.7949034264330567
+first,top_right,reverse,recorded tracked LoG 2,True,,627.5304671824734,627.55,0.8926456929731613,0.7948724065356988
+first,top_right,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+first,top_right,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,top_right,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+first,top_right,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+first,top_right,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,bottom_right,coarse,gray LoG 1,True,,625.3071149590268,625.2,0.9465582943271329,0.34704700416156276
+first,bottom_right,coarse,gray LoG 2,True,,625.60464967522,625.5,0.8735542397209589,0.5200401933918556
+first,bottom_right,coarse,gray Tenengrad,True,,625.5661260628879,625.5,0.8984049767986195,0.6776592135168785
+first,bottom_right,coarse,gray LoG 2 / mean²,True,,625.6030614578493,625.5,0.8739634445797334,0.5211653854333022
+first,bottom_right,coarse,recorded tracked LoG 2,True,,625.6161072338778,625.8,0.8829643116616637,0.523403788242515
+first,bottom_right,forward,gray LoG 1,True,,625.3568499728794,625.4,0.8970517495242879,0.6529433919686871
+first,bottom_right,forward,gray LoG 2,True,,625.6392688582443,625.6,0.8215506848421664,0.8527341067189089
+first,bottom_right,forward,gray Tenengrad,True,,625.5980675396237,625.6,0.854808687116748,0.8646615348653652
+first,bottom_right,forward,gray LoG 2 / mean²,True,,625.6390102589568,625.6,0.821514083443125,0.8528122303449326
+first,bottom_right,forward,recorded tracked LoG 2,True,,625.6228702627958,625.8,0.8256812916870035,0.8563258787866812
+first,bottom_right,reverse,gray LoG 1,True,,625.3208640889583,625.4,0.8997904913472654,0.6565343127282028
+first,bottom_right,reverse,gray LoG 2,True,,625.6073299310888,625.6,0.8197975693952256,0.850792422614024
+first,bottom_right,reverse,gray Tenengrad,True,,625.5688404279632,625.6,0.8537527403778952,0.864028435364009
+first,bottom_right,reverse,gray LoG 2 / mean²,True,,625.6054334078971,625.6,0.8203384313531861,0.8502094267847746
+first,bottom_right,reverse,recorded tracked LoG 2,True,,625.606850486874,625.6,0.8196333619786771,0.8497877090494669
+first,bottom_right,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+first,bottom_right,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,bottom_right,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+first,bottom_right,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+first,bottom_right,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,bottom_left,coarse,gray LoG 1,True,,623.8579542225226,624.0,0.922194440793462,0.16033447498703476
+first,bottom_left,coarse,gray LoG 2,True,,624.2013021577345,624.0,0.8506876401985408,0.126188832675326
+first,bottom_left,coarse,gray Tenengrad,True,,624.180303022368,624.0,0.8767429951168656,0.31668056782831727
+first,bottom_left,coarse,gray LoG 2 / mean²,True,,624.200018911088,624.0,0.8508918562407448,0.12695214861255502
+first,bottom_left,coarse,recorded tracked LoG 2,True,,624.1979905501289,624.0,0.851254356041883,0.12217295930965803
+first,bottom_left,forward,gray LoG 1,True,,623.8788437416955,624.0,0.9297726558113019,0.6211839425237353
+first,bottom_left,forward,gray LoG 2,True,,624.1666554339893,624.2,0.8501919507555163,0.8275181391989214
+first,bottom_left,forward,gray Tenengrad,True,,624.1259536640111,624.2,0.8816689747081813,0.8456678815158246
+first,bottom_left,forward,gray LoG 2 / mean²,True,,624.1660881025732,624.2,0.850386366026809,0.8272248412698938
+first,bottom_left,forward,recorded tracked LoG 2,True,,624.1635058574388,624.2,0.8510368991035616,0.8261055179740807
+first,bottom_left,reverse,gray LoG 1,True,,623.8357701393942,623.8,0.9218861077591108,0.6156265589503948
+first,bottom_left,reverse,gray LoG 2,True,,624.1100316281817,624.0,0.8503421733029822,0.8278961552246834
+first,bottom_left,reverse,gray Tenengrad,True,,624.0728164173266,624.0,0.8783785856515789,0.8431186578190337
+first,bottom_left,reverse,gray LoG 2 / mean²,True,,624.1077432182451,624.0,0.8508271144565925,0.8269753326122548
+first,bottom_left,reverse,recorded tracked LoG 2,True,,624.1069968401492,624.0,0.8510717516442767,0.8261366398496539
+first,bottom_left,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+first,bottom_left,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,bottom_left,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+first,bottom_left,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+first,bottom_left,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,reference_1,coarse,gray LoG 1,True,,625.7549324810938,625.8,0.8252625249701498,0.37776027611310115
+first,reference_1,coarse,gray LoG 2,True,,626.0250198525379,626.1,0.7423673656198907,0.5866864605815978
+first,reference_1,coarse,gray Tenengrad,True,,625.9996706317992,626.1,0.7868321623460667,0.7181192662005843
+first,reference_1,coarse,gray LoG 2 / mean²,True,,626.0241476914864,626.1,0.7425016624624302,0.587590435298127
+first,reference_1,coarse,recorded tracked LoG 2,True,,626.03231327192,626.1,0.7330238464268914,0.588851546655547
+first,reference_1,forward,gray LoG 1,True,,625.5113397695326,625.65,0.9797157595765713,0.5382254988549233
+first,reference_1,forward,gray LoG 2,True,,625.8481556369105,625.65,0.9212756423622884,0.7693953292191894
+first,reference_1,forward,gray Tenengrad,True,,625.7924468733148,625.65,0.9393964085278166,0.7954903200483906
+first,reference_1,forward,gray LoG 2 / mean²,True,,625.8476551503663,625.65,0.9212559118521557,0.7693784660170584
+first,reference_1,forward,recorded tracked LoG 2,False,unstable_peak_fit,625.65,625.65,0.9181379428819619,0.7731909960269086
+first,anchor_west,coarse,gray LoG 1,False,peak_at_stack_boundary,,624.9,1.0,0.290282514344943
+first,anchor_west,coarse,gray LoG 2,True,,625.0010847300102,625.2,0.99658692565071,0.4507913888698813
+first,anchor_west,coarse,gray Tenengrad,False,peak_at_stack_boundary,,624.9,1.0,0.6187656802900384
+first,anchor_west,coarse,gray LoG 2 / mean²,True,,624.9980752590926,625.2,0.9968252974939332,0.4521109388466862
+first,anchor_west,coarse,recorded tracked LoG 2,False,unstable_peak_fit,625.2,625.2,0.9955501344472443,0.4492726953712942
+first,anchor_east,coarse,gray LoG 1,True,,626.2149199523029,626.1,0.5592773394386062,0.4214661858039338
+first,anchor_east,coarse,gray LoG 2,True,,626.4987564980706,626.4,0.5461885387931463,0.6697725274884508
+first,anchor_east,coarse,gray Tenengrad,True,,626.4683511247583,626.4,0.594401796135974,0.7478939900039019
+first,anchor_east,coarse,gray LoG 2 / mean²,True,,626.4978019800186,626.4,0.5456052090184882,0.6698044505491197
+first,anchor_east,coarse,recorded tracked LoG 2,True,,626.4904196537569,626.4,0.5426127261192192,0.664633067009114
+first,anchor_east,forward,gray LoG 1,True,,626.0745360313862,626.1,0.9553490348240425,0.5909387781917521
+first,anchor_east,forward,gray LoG 2,True,,626.3598314167498,626.3,0.887561403936961,0.8191342112457597
+first,anchor_east,forward,gray Tenengrad,True,,626.314480204059,626.3,0.9115073372949613,0.840478759394286
+first,anchor_east,forward,gray LoG 2 / mean²,True,,626.3583028691911,626.3,0.8878640370101699,0.8190109448281223
+first,anchor_east,forward,recorded tracked LoG 2,True,,626.3481669564435,626.3,0.8897291429107657,0.8134050110477047
+first,anchor_east,reverse,gray LoG 1,True,,626.0649934570375,626.1,0.9214104277430214,0.593479760390726
+first,anchor_east,reverse,gray LoG 2,True,,626.3229099237117,626.3,0.8537589950006793,0.8189505873870511
+first,anchor_east,reverse,gray Tenengrad,True,,626.2748980511775,626.3,0.8819933317210924,0.8426007718971676
+first,anchor_east,reverse,gray LoG 2 / mean²,True,,626.3217179989871,626.3,0.8536569346646683,0.8184554158805726
+first,anchor_east,reverse,recorded tracked LoG 2,True,,626.3119486684984,626.3,0.8547767069630109,0.8127341865914607
+first,anchor_east,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+first,anchor_east,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,anchor_east,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+first,anchor_east,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+first,anchor_east,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,anchor_north,coarse,gray LoG 1,True,,626.1786737161851,626.4,0.5816997514801437,0.4364321052655816
+first,anchor_north,coarse,gray LoG 2,True,,626.4938339121388,626.4,0.5708018838273183,0.6856243060848888
+first,anchor_north,coarse,gray Tenengrad,True,,626.4420141552094,626.4,0.6204912083373233,0.7500644000620461
+first,anchor_north,coarse,gray LoG 2 / mean²,True,,626.4923435403242,626.4,0.5703371688259415,0.6855827979082418
+first,anchor_north,coarse,recorded tracked LoG 2,True,,626.5019443606076,626.4,0.5585069232199124,0.6868181953886751
+first,anchor_north,forward,gray LoG 1,True,,626.0977103987589,626.1,0.9496168954872589,0.5658345084365055
+first,anchor_north,forward,gray LoG 2,True,,626.3779212915063,626.5,0.885260508424683,0.7866915264042788
+first,anchor_north,forward,gray Tenengrad,True,,626.3120605130287,626.5,0.9142888020978619,0.8087352511485122
+first,anchor_north,forward,gray LoG 2 / mean²,True,,626.3759531808729,626.5,0.8995862681888512,0.78654426357276
+first,anchor_north,forward,recorded tracked LoG 2,True,,626.3859113354018,626.5,0.8809913796610572,0.786652087676727
+first,anchor_north,reverse,gray LoG 1,True,,626.0003615768256,625.9,0.9449671813301385,0.5803541814956565
+first,anchor_north,reverse,gray LoG 2,True,,626.262738794962,626.3,0.8975783744982448,0.8117031084810955
+first,anchor_north,reverse,gray Tenengrad,True,,626.2011301281677,626.3,0.9217169375093838,0.8301204162852494
+first,anchor_north,reverse,gray LoG 2 / mean²,True,,626.2593789900841,626.3,0.8983405939776197,0.8105992170873477
+first,anchor_north,reverse,recorded tracked LoG 2,True,,626.2701250008128,626.3,0.8951062920640545,0.8136312480856279
+first,anchor_north,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+first,anchor_north,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,anchor_north,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+first,anchor_north,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+first,anchor_north,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,anchor_south,coarse,gray LoG 1,False,peak_at_stack_boundary,,624.9,1.0,0.27862213765500954
+first,anchor_south,coarse,gray LoG 2,False,peak_at_stack_boundary,,624.9,1.0,0.39788312389147157
+first,anchor_south,coarse,gray Tenengrad,False,peak_at_stack_boundary,,624.9,1.0,0.5877376131422868
+first,anchor_south,coarse,gray LoG 2 / mean²,False,peak_at_stack_boundary,,624.9,1.0,0.39848490806276016
+first,anchor_south,coarse,recorded tracked LoG 2,False,peak_at_stack_boundary,,624.9,1.0,0.3957672167034105
+first,anchor_south,coarse_shifted,gray LoG 1,True,,624.9986808144245,624.9,0.4818274221541481,0.5006350866000507
+first,anchor_south,coarse_shifted,gray LoG 2,True,,625.3176744006952,625.2,0.49470103339588345,0.7660275170380346
+first,anchor_south,coarse_shifted,gray Tenengrad,True,,625.2943732857609,625.2,0.5472273184232287,0.8200702556146303
+first,anchor_south,coarse_shifted,gray LoG 2 / mean²,True,,625.3165792150364,625.2,0.49443901643495347,0.7658344198691439
+first,anchor_south,coarse_shifted,recorded tracked LoG 2,True,,625.3176683382737,625.5,0.4856851190332936,0.7764793925078876
+first,anchor_south,forward,gray LoG 1,True,,624.7811574596728,624.9,0.9723367902067722,0.5534508918853982
+first,anchor_south,forward,gray LoG 2,True,,625.0586819765986,625.1,0.9088410496749031,0.7905040005550187
+first,anchor_south,forward,gray Tenengrad,True,,625.0206414461808,625.1,0.9301262171631705,0.8209106440358032
+first,anchor_south,forward,gray LoG 2 / mean²,True,,625.057458631645,625.1,0.908858000755358,0.7902657956828895
+first,anchor_south,forward,recorded tracked LoG 2,True,,625.0627587593383,625.1,0.9061358081017304,0.7916354311112516
+first,anchor_south,reverse,gray LoG 1,True,,624.8037445852365,624.9,0.9602073757083056,0.5680365428485425
+first,anchor_south,reverse,gray LoG 2,True,,625.0727767962298,625.1,0.9033156778763393,0.8041982171595138
+first,anchor_south,reverse,gray Tenengrad,True,,625.0490564694411,625.1,0.923790243954173,0.8341202557451461
+first,anchor_south,reverse,gray LoG 2 / mean²,True,,625.0713071207007,625.1,0.9037289884903823,0.8033733529583185
+first,anchor_south,reverse,recorded tracked LoG 2,True,,625.0762136766142,625.1,0.9012010660606293,0.8061229543111325
+first,anchor_south,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+first,anchor_south,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,anchor_south,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+first,anchor_south,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+first,anchor_south,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,reference_2,coarse,gray LoG 1,True,,625.6946570665748,625.8,0.8469135258830754,0.37939781099632836
+first,reference_2,coarse,gray LoG 2,True,,625.9888370912879,626.1,0.7615072355872665,0.588159487201549
+first,reference_2,coarse,gray Tenengrad,True,,625.9554439793285,626.1,0.8077459389273631,0.727765939282982
+first,reference_2,coarse,gray LoG 2 / mean²,True,,625.9880797981411,626.1,0.7616674553478068,0.5894891966787155
+first,reference_2,coarse,recorded tracked LoG 2,True,,625.9974438174999,626.1,0.7522931202624707,0.5892820160642743
+first,reference_2,forward,gray LoG 1,True,,625.4005348346882,625.4,0.9744673311754407,0.5370466101008243
+first,reference_2,forward,gray LoG 2,True,,625.7228358615678,625.8,0.9349097949797822,0.7891910615319028
+first,reference_2,forward,gray Tenengrad,True,,625.6315718023762,625.8,0.9580053859344972,0.8183390860631369
+first,reference_2,forward,gray LoG 2 / mean²,True,,625.7214075415288,625.8,0.9350281569705415,0.789379103702603
+first,reference_2,forward,recorded tracked LoG 2,True,,625.7374435709278,625.8,0.9316646887542565,0.7916082123850253
+first,reference_2,reverse,gray LoG 1,True,,625.4394267767873,625.4,0.9778970905604738,0.5503112866996189
+first,reference_2,reverse,gray LoG 2,True,,625.7596099019877,625.8,0.9081865080369008,0.7812742889325827
+first,reference_2,reverse,gray Tenengrad,True,,625.7202050205688,625.8,0.9324647544646483,0.8118814073444309
+first,reference_2,reverse,gray LoG 2 / mean²,True,,625.7611751778692,625.8,0.9061768731236549,0.7804073210194942
+first,reference_2,reverse,recorded tracked LoG 2,True,,625.7666300831969,625.8,0.9048693806126697,0.7840951105188094
+first,reference_2,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+first,reference_2,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,reference_2,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+first,reference_2,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+first,reference_2,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_1,coarse,gray LoG 1,True,,625.6563817015051,625.8,0.8723434729454044,0.3731915898867705
+first,holdout_1,coarse,gray LoG 2,True,,625.8754765478351,625.8,0.7879935590774462,0.5819894385072079
+first,holdout_1,coarse,gray Tenengrad,True,,625.8451951683844,625.8,0.8240305010848198,0.7044399453547732
+first,holdout_1,coarse,gray LoG 2 / mean²,True,,625.8760404647206,625.8,0.7876450275040833,0.5831211165829263
+first,holdout_1,coarse,recorded tracked LoG 2,True,,625.8751375355508,625.8,0.7838774327254843,0.5824405789958067
+first,holdout_1,forward,gray LoG 1,True,,625.4863352681091,625.5,0.9384353333321392,0.5950681691583813
+first,holdout_1,forward,gray LoG 2,True,,625.7498692638245,625.9,0.8938914054982952,0.829347982331071
+first,holdout_1,forward,gray Tenengrad,True,,625.6911111059371,625.5,0.9146765077787107,0.8360456584904931
+first,holdout_1,forward,gray LoG 2 / mean²,True,,625.7458940928229,625.9,0.8945295085900696,0.8280192065994938
+first,holdout_1,forward,recorded tracked LoG 2,False,unstable_peak_fit,625.9,625.9,0.8917536132931008,0.8286280957831492
+first,holdout_2,coarse,gray LoG 1,True,,626.8913311624558,626.7,0.39543795547728244,0.6135360202482183
+first,holdout_2,coarse,gray LoG 2,True,,627.1244363917847,627.0,0.47420229871614283,0.8275966244031467
+first,holdout_2,coarse,gray Tenengrad,True,,627.1014379054549,627.0,0.5290570085351077,0.8471469030505507
+first,holdout_2,coarse,gray LoG 2 / mean²,True,,627.1233756286778,627.0,0.4729369072585885,0.8271021588883853
+first,holdout_2,coarse,recorded tracked LoG 2,True,,627.1246245699251,627.3,0.4582102261844172,0.8296811089767796
+first,holdout_2,forward,gray LoG 1,True,,626.6907704032113,626.7,0.97036126329671,0.5944252822679704
+first,holdout_2,forward,gray LoG 2,True,,627.019056176402,627.1,0.8837055802017157,0.7970593186378236
+first,holdout_2,forward,gray Tenengrad,True,,626.9833362333827,627.1,0.9130533464028563,0.8206916260265277
+first,holdout_2,forward,gray LoG 2 / mean²,True,,627.0179887272232,627.1,0.883416249378045,0.7955182520759192
+first,holdout_2,forward,recorded tracked LoG 2,True,,627.0248699204609,627.1,0.8787911312472786,0.7784950024717735
+first,holdout_2,reverse,gray LoG 1,True,,626.6448954907281,626.7,0.9408906463067254,0.5867047084496382
+first,holdout_2,reverse,gray LoG 2,True,,626.90240108744,626.9,0.8791445568277053,0.8063545075818482
+first,holdout_2,reverse,gray Tenengrad,True,,626.8703579129576,626.9,0.9053591388618336,0.8263741017165026
+first,holdout_2,reverse,gray LoG 2 / mean²,True,,626.9007174577351,626.9,0.8798448635472592,0.8057179423860985
+first,holdout_2,reverse,recorded tracked LoG 2,True,,626.8868052098366,626.7,0.8887862067061705,0.8221277508390411
+first,holdout_2,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_2,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_2,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_2,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_2,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,reference_3,coarse,gray LoG 1,True,,625.4223043484594,625.5,0.9152013772832579,0.354103050454349
+first,reference_3,coarse,gray LoG 2,True,,625.7891926146268,625.5,0.8472659087842721,0.5623159779279573
+first,reference_3,coarse,gray Tenengrad,True,,625.7333842331901,625.5,0.8742502503135635,0.6904148809208863
+first,reference_3,coarse,gray LoG 2 / mean²,True,,625.7868019510379,625.5,0.8472305338251037,0.5628644418902695
+first,reference_3,coarse,recorded tracked LoG 2,False,unstable_peak_fit,625.5,625.5,0.8416324842635216,0.5576209714266125
+first,holdout_3,coarse,gray LoG 1,True,,625.2735824551546,625.5,0.9882589708405004,0.36962750400968314
+first,holdout_3,coarse,gray LoG 2,True,,625.7391482691498,625.8,0.8981869424354244,0.5605888198115581
+first,holdout_3,coarse,gray Tenengrad,True,,625.7038571109356,625.8,0.9263101905427035,0.7142842210538033
+first,holdout_3,coarse,gray LoG 2 / mean²,True,,625.7373604430367,625.8,0.8987267677044949,0.5617190419203224
+first,holdout_3,coarse,recorded tracked LoG 2,True,,625.8817727806263,626.1,0.9185404796075592,0.5752681302506347
+first,holdout_3,forward,gray LoG 1,False,peak_at_stack_boundary,,625.1,1.0,0.5508240576712611
+first,holdout_3,forward,gray LoG 2,True,,625.6667101863742,625.7,0.9603793688553431,0.7943674737806895
+first,holdout_3,forward,gray Tenengrad,True,,625.6288391060102,625.7,0.9777354466204153,0.8222791868390749
+first,holdout_3,forward,gray LoG 2 / mean²,True,,625.6648372485831,625.7,0.9608917814478636,0.7940815806182722
+first,holdout_3,forward,recorded tracked LoG 2,True,,625.6698557056419,625.7,0.9598693368481828,0.795702348492653
+first,holdout_3,reverse,gray LoG 1,True,,625.2796880940248,625.3,0.9909679300932845,0.544615459590537
+first,holdout_3,reverse,gray LoG 2,True,,625.5477215910794,625.5,0.9317651271386771,0.7835201103865085
+first,holdout_3,reverse,gray Tenengrad,True,,625.510677207566,625.5,0.9488331793584461,0.8156737832209159
+first,holdout_3,reverse,gray LoG 2 / mean²,True,,625.5463240683976,625.5,0.9319764815973246,0.7831266959176028
+first,holdout_3,reverse,recorded tracked LoG 2,True,,625.5521401297291,625.5,0.9298212998330669,0.7843167439790376
+first,holdout_3,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_3,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_3,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_3,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_3,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_4,coarse,gray LoG 1,False,peak_at_stack_boundary,,624.9,1.0,0.2857127018502699
+first,holdout_4,coarse,gray LoG 2,False,peak_at_stack_boundary,,624.9,1.0,0.3290970954271992
+first,holdout_4,coarse,gray Tenengrad,False,peak_at_stack_boundary,,624.9,1.0,0.5366007545779723
+first,holdout_4,coarse,gray LoG 2 / mean²,False,peak_at_stack_boundary,,624.9,1.0,0.3303280709614137
+first,holdout_4,coarse,recorded tracked LoG 2,False,peak_at_stack_boundary,,624.9,1.0,0.3278832106300683
+first,holdout_4,coarse_shifted,gray LoG 1,True,,624.4017688646802,624.3,0.7539614042359725,0.39907228777134185
+first,holdout_4,coarse_shifted,gray LoG 2,True,,624.6870106174667,624.6,0.6967835442350584,0.6449469294449166
+first,holdout_4,coarse_shifted,gray Tenengrad,True,,624.6411606513931,624.6,0.7491223233196241,0.7346653732931712
+first,holdout_4,coarse_shifted,gray LoG 2 / mean²,True,,624.6851520939866,624.6,0.6973826283102379,0.6451229772756968
+first,holdout_4,coarse_shifted,recorded tracked LoG 2,True,,624.6902686541255,624.6,0.6787941413223788,0.6352168652944082
+first,holdout_4,forward,gray LoG 1,True,,624.1959590545464,624.3,0.974679208469456,0.5820357178685304
+first,holdout_4,forward,gray LoG 2,False,unstable_peak_fit,624.3,624.3,0.9217340017929732,0.8154226882281954
+first,holdout_4,forward,gray Tenengrad,True,,624.4880746029888,624.3,0.9439444592669258,0.8217905995226166
+first,holdout_4,forward,gray LoG 2 / mean²,False,unstable_peak_fit,624.3,624.3,0.9220307758018254,0.8146052520572807
+first,holdout_4,forward,recorded tracked LoG 2,True,,624.5506439663163,624.5,0.9157284541097903,0.8089705843935455
+first,holdout_4,reverse,gray LoG 1,True,,624.2293411681118,624.3,0.9573664284409245,0.5886656176907912
+first,holdout_4,reverse,gray LoG 2,True,,624.4730113463386,624.5,0.8908521290776745,0.812278489441018
+first,holdout_4,reverse,gray Tenengrad,True,,624.4176127859142,624.5,0.9200463030914505,0.8261339968260327
+first,holdout_4,reverse,gray LoG 2 / mean²,True,,624.4718127803403,624.5,0.8912320628441709,0.8121682100235463
+first,holdout_4,reverse,recorded tracked LoG 2,True,,624.4391483134217,624.5,0.8839121417258373,0.8047116803048381
+first,holdout_4,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_4,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_4,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_4,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_4,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_5,coarse,gray LoG 1,True,,625.7891320465274,625.8,0.8213243181005754,0.3956672885642786
+first,holdout_5,coarse,gray LoG 2,True,,626.0771074850071,626.1,0.7288988871427344,0.5912902653356638
+first,holdout_5,coarse,gray Tenengrad,True,,626.0569419661435,626.1,0.7743389370629731,0.7316929726725783
+first,holdout_5,coarse,gray LoG 2 / mean²,True,,626.0763939477321,626.1,0.7290380702955892,0.5923868127107104
+first,holdout_5,coarse,recorded tracked LoG 2,True,,626.0768157127942,626.1,0.7277191796758146,0.5889602392470998
+first,holdout_5,forward,gray LoG 1,False,peak_at_stack_boundary,,625.3,1.0,0.5230614948188457
+first,holdout_5,forward,gray LoG 2,True,,625.7674987297866,625.7,0.9506247845842714,0.7585202843522717
+first,holdout_5,forward,gray Tenengrad,True,,625.7078447278682,625.7,0.9661904074080703,0.797739483331648
+first,holdout_5,forward,gray LoG 2 / mean²,True,,625.7654431944358,625.7,0.9508751494688565,0.7581885697482189
+first,holdout_5,forward,recorded tracked LoG 2,True,,625.84586147654,625.7,0.9505761343979139,0.7405224588430496
+first,holdout_5,reverse,gray LoG 1,False,peak_at_stack_boundary,,625.3,1.0,0.5290512375982522
+first,holdout_5,reverse,gray LoG 2,True,,625.751452245412,625.9,0.9505171265411726,0.7667320310420892
+first,holdout_5,reverse,gray Tenengrad,True,,625.7212333526346,625.9,0.9697239109900148,0.8108027826319215
+first,holdout_5,reverse,gray LoG 2 / mean²,True,,625.7500710893522,625.9,0.9509992274721889,0.7668208443578772
+first,holdout_5,reverse,recorded tracked LoG 2,True,,625.8071912950634,625.9,0.9504865565803267,0.7652283639199501
+first,holdout_5,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_5,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_5,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_5,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+first,holdout_5,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+first,reference_4,coarse,gray LoG 1,True,,625.4208558750148,625.5,0.9522419566515562,0.3789640437555675
+first,reference_4,coarse,gray LoG 2,True,,625.7921485908115,625.8,0.8301569473025451,0.5699989419984829
+first,reference_4,coarse,gray Tenengrad,True,,625.7640799449819,625.8,0.8659208023209048,0.7012509330560862
+first,reference_4,coarse,gray LoG 2 / mean²,True,,625.7906378444638,625.8,0.8305575138362371,0.5703081863552252
+first,reference_4,coarse,recorded tracked LoG 2,True,,625.8010539232141,625.8,0.8222168585682045,0.5715722887763729
+first,reference_4,forward,gray LoG 1,True,,625.4923752836265,625.6,0.9549482736799051,0.6454106383042063
+first,reference_4,forward,gray LoG 2,True,,625.7522872925334,625.6,0.8781134454212152,0.8473739969748367
+first,reference_4,forward,gray Tenengrad,True,,625.7111257336823,625.6,0.9027190773665731,0.8586023071283533
+first,reference_4,forward,gray LoG 2 / mean²,True,,625.7507336273194,625.6,0.8786689559131029,0.8466324649380634
+first,reference_4,forward,recorded tracked LoG 2,False,unstable_peak_fit,625.6,625.6,0.8732909039941028,0.850563503846673
+recovery,reference_0,coarse,gray LoG 1,True,,625.5868178481742,625.45,0.545886214269525,0.41910216493688474
+recovery,reference_0,coarse,gray LoG 2,True,,625.8600614430399,625.75,0.5286125487130724,0.6670589317767968
+recovery,reference_0,coarse,gray Tenengrad,True,,625.8265765947165,625.75,0.5777094228291276,0.7362282296201569
+recovery,reference_0,coarse,gray LoG 2 / mean²,True,,625.8588313954057,625.75,0.5281469645341411,0.6671428212075613
+recovery,reference_0,coarse,recorded tracked LoG 2,True,,625.8683350538608,625.75,0.5143677174603527,0.6708323398614072
+recovery,reference_0,forward,gray LoG 1,True,,625.4613336352967,625.45,0.93676644005061,0.5892990730699637
+recovery,reference_0,forward,gray LoG 2,True,,625.7557884019554,625.65,0.8703878621077183,0.8110705265316257
+recovery,reference_0,forward,gray Tenengrad,True,,625.7114857153218,625.65,0.8951937871414536,0.8290406006889038
+recovery,reference_0,forward,gray LoG 2 / mean²,True,,625.7533826393687,625.65,0.8704546928429013,0.8102377966790617
+recovery,reference_0,forward,recorded tracked LoG 2,True,,625.7632653487514,625.65,0.8657617441066068,0.8141809953028358
+recovery,reference_0,reverse,gray LoG 1,True,,625.4395940362227,625.45,0.9406208884568776,0.5918705686885298
+recovery,reference_0,reverse,gray LoG 2,True,,625.7183195514345,625.65,0.8705027738472336,0.8121088420878843
+recovery,reference_0,reverse,gray Tenengrad,True,,625.6775445103,625.65,0.8961941472240622,0.8297550904931399
+recovery,reference_0,reverse,gray LoG 2 / mean²,True,,625.7165055586115,625.65,0.8710587556778461,0.8114374546209634
+recovery,reference_0,reverse,recorded tracked LoG 2,True,,625.7401642529021,625.65,0.8661250187683389,0.8148072650649321
+recovery,reference_0,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_0,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_0,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_0,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_0,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,top_left,coarse,gray LoG 1,True,,625.7211915461146,625.75,0.6111588694073092,0.40920754475308685
+recovery,top_left,coarse,gray LoG 2,True,,625.9949548240036,626.05,0.5712847475985895,0.647022976610025
+recovery,top_left,coarse,gray Tenengrad,True,,625.958946379756,626.05,0.6245139468462974,0.7347516168740655
+recovery,top_left,coarse,gray LoG 2 / mean²,True,,625.9945240885958,626.05,0.5710550499433777,0.6476691913775761
+recovery,top_left,coarse,recorded tracked LoG 2,True,,625.9946304938715,626.05,0.5689614377245494,0.6451954229324977
+recovery,top_left,forward,gray LoG 1,True,,625.6256704432172,625.6,0.9320926212649742,0.5982751470428506
+recovery,top_left,forward,gray LoG 2,True,,625.8870271486245,625.8,0.8644302462407177,0.8127018157050345
+recovery,top_left,forward,gray Tenengrad,True,,625.847111641429,625.8,0.8898188860317963,0.8289796806175
+recovery,top_left,forward,gray LoG 2 / mean²,True,,625.886920466553,625.8,0.864172833197725,0.8128865876134517
+recovery,top_left,forward,recorded tracked LoG 2,True,,625.8875217515406,625.8,0.8639535977705648,0.8119113242300224
+recovery,top_left,reverse,gray LoG 1,True,,625.5905229425763,625.6,0.939722555542623,0.594406902552345
+recovery,top_left,reverse,gray LoG 2,True,,625.8633107051394,625.8,0.8684762143167647,0.8086610787436863
+recovery,top_left,reverse,gray Tenengrad,True,,625.8237944342526,625.8,0.895996263673861,0.8275567437527126
+recovery,top_left,reverse,gray LoG 2 / mean²,True,,625.8610733760515,625.8,0.8693275306530367,0.8077922613235099
+recovery,top_left,reverse,recorded tracked LoG 2,True,,625.8633580493102,625.8,0.8676710688408733,0.8075711588024573
+recovery,top_left,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,top_left,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,top_left,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,top_left,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,top_left,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,top_right,coarse,gray LoG 1,True,,627.4054995268637,627.35,0.5575062594165022,0.4058600575650232
+recovery,top_right,coarse,gray LoG 2,True,,627.663633362156,627.65,0.5379167138260131,0.645791685423387
+recovery,top_right,coarse,gray Tenengrad,True,,627.6301765466203,627.65,0.5898186350520036,0.7334791637299077
+recovery,top_right,coarse,gray LoG 2 / mean²,True,,627.6623802798606,627.65,0.5389414099980344,0.6463257259069193
+recovery,top_right,coarse,recorded tracked LoG 2,True,,627.6631080490305,627.65,0.5360456279020489,0.6441610020542914
+recovery,top_right,forward,gray LoG 1,True,,627.16547057353,627.05,0.9649542678320839,0.562829966414087
+recovery,top_right,forward,gray LoG 2,True,,627.4319939370898,627.45,0.9010282760980342,0.7857845531225878
+recovery,top_right,forward,gray Tenengrad,True,,627.3891230723357,627.45,0.9243130122462647,0.8095313873430031
+recovery,top_right,forward,gray LoG 2 / mean²,True,,627.4308232669867,627.45,0.901065814581067,0.7856097943728491
+recovery,top_right,forward,recorded tracked LoG 2,True,,627.4316101266676,627.45,0.8633407773578189,0.7846361919519138
+recovery,top_right,reverse,gray LoG 1,True,,627.1410207995415,627.05,0.9636779865615964,0.5682020058518766
+recovery,top_right,reverse,gray LoG 2,True,,627.4092424177089,627.45,0.9026535329022103,0.791288188165724
+recovery,top_right,reverse,gray Tenengrad,True,,627.3552478123185,627.25,0.9265497496166507,0.8152416395909512
+recovery,top_right,reverse,gray LoG 2 / mean²,True,,627.4060670883712,627.45,0.9032213397123511,0.7903292658499271
+recovery,top_right,reverse,recorded tracked LoG 2,True,,627.4663920835142,627.45,0.9023335907656116,0.7901703952742489
+recovery,top_right,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,top_right,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,top_right,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,top_right,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,top_right,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,bottom_right,coarse,gray LoG 1,True,,625.3526207128757,625.3,0.5815950703772601,0.4239851531606099
+recovery,bottom_right,coarse,gray LoG 2,True,,625.6341078566344,625.6,0.5439270762602579,0.6660513046177773
+recovery,bottom_right,coarse,gray Tenengrad,True,,625.6006883427185,625.6,0.5972726333462771,0.7453964514872073
+recovery,bottom_right,coarse,gray LoG 2 / mean²,True,,625.6328722397268,625.6,0.5437738467177804,0.666345491464739
+recovery,bottom_right,coarse,recorded tracked LoG 2,True,,625.6329012823983,625.6,0.5423516959689362,0.6645386869179057
+recovery,bottom_right,forward,gray LoG 1,True,,625.250208465338,625.25,0.9420252691415741,0.5991885626809265
+recovery,bottom_right,forward,gray LoG 2,True,,625.5591268468746,625.65,0.8746578738848387,0.8183415775736401
+recovery,bottom_right,forward,gray Tenengrad,True,,625.511738735075,625.45,0.9010928342928036,0.8375742470413137
+recovery,bottom_right,forward,gray LoG 2 / mean²,True,,625.5587670371893,625.65,0.8744806248333338,0.8182083772178592
+recovery,bottom_right,forward,recorded tracked LoG 2,True,,625.5576261240192,625.65,0.8745274971418197,0.8172658764603995
+recovery,bottom_right,reverse,gray LoG 1,True,,625.2368100088513,625.25,0.9380425655864025,0.5989556505684676
+recovery,bottom_right,reverse,gray LoG 2,True,,625.5153070811094,625.45,0.8688667224263452,0.8170116854189589
+recovery,bottom_right,reverse,gray Tenengrad,True,,625.4745597824541,625.45,0.8951102814578538,0.8361942722153196
+recovery,bottom_right,reverse,gray LoG 2 / mean²,True,,625.5142328637945,625.45,0.8690694959545816,0.8165236148028028
+recovery,bottom_right,reverse,recorded tracked LoG 2,True,,625.5138112069735,625.45,0.868735785978177,0.8157832664432082
+recovery,bottom_right,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,bottom_right,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,bottom_right,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,bottom_right,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,bottom_right,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,bottom_left,coarse,gray LoG 1,True,,624.0697385393354,624.15,0.26969156759198804,0.2403128575472744
+recovery,bottom_left,coarse,gray LoG 2,True,,624.3297460100149,624.15,0.3459987733749256,0.3287563157736499
+recovery,bottom_left,coarse,gray Tenengrad,True,,624.3397954318655,624.15,0.4479247921354764,0.5289435722068013
+recovery,bottom_left,coarse,gray LoG 2 / mean²,True,,624.3301130401742,624.15,0.343306374129475,0.3303081368680225
+recovery,bottom_left,coarse,recorded tracked LoG 2,True,,624.328115983154,624.15,0.34236478124283254,0.3258252021389745
+recovery,bottom_left,forward,gray LoG 1,True,,623.6592070997036,623.75,0.9983060898285515,0.5020623170931291
+recovery,bottom_left,forward,gray LoG 2,True,,623.9466439477536,623.95,0.9601068462010642,0.7449278305351363
+recovery,bottom_left,forward,gray Tenengrad,True,,623.8973415704769,623.95,0.973609726426102,0.7864798308755632
+recovery,bottom_left,forward,gray LoG 2 / mean²,True,,623.9447524615631,623.95,0.9606093472424448,0.7447071570715719
+recovery,bottom_left,forward,recorded tracked LoG 2,True,,623.9423928584879,623.95,0.960913064436713,0.7432301024336441
+recovery,bottom_left,reverse,gray LoG 1,True,,623.663958836974,623.75,0.9980464370211326,0.50488325498805
+recovery,bottom_left,reverse,gray LoG 2,True,,623.9345988675967,623.95,0.9540254406970103,0.7454092327519365
+recovery,bottom_left,reverse,gray Tenengrad,True,,623.891896002682,623.95,0.9685534926353037,0.7865236964213068
+recovery,bottom_left,reverse,gray LoG 2 / mean²,True,,623.9326754299993,623.95,0.9545174854780785,0.7450882538167505
+recovery,bottom_left,reverse,recorded tracked LoG 2,True,,623.9318173991803,623.95,0.9544559642167315,0.7437508297152222
+recovery,bottom_left,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,bottom_left,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,bottom_left,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,bottom_left,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,bottom_left,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_1,coarse,gray LoG 1,True,,625.7042007876449,625.75,0.4835313820772279,0.42054021927687507
+recovery,reference_1,coarse,gray LoG 2,True,,625.9694927814,626.05,0.49057456500970087,0.6688068948110848
+recovery,reference_1,coarse,gray Tenengrad,True,,625.9354378588894,626.05,0.5434475242615457,0.7387423695469785
+recovery,reference_1,coarse,gray LoG 2 / mean²,True,,625.9690554438148,626.05,0.489876450525153,0.6690124504521117
+recovery,reference_1,coarse,recorded tracked LoG 2,True,,625.97785366682,626.05,0.47559732144627026,0.6725748443767068
+recovery,reference_1,forward,gray LoG 1,True,,625.4809414058162,625.4,0.9729723758323634,0.5480633986015082
+recovery,reference_1,forward,gray LoG 2,True,,625.767001698718,625.8,0.909021984007848,0.7814146280231811
+recovery,reference_1,forward,gray Tenengrad,True,,625.7264694809558,625.8,0.9317035313156716,0.8098333141535312
+recovery,reference_1,forward,gray LoG 2 / mean²,True,,625.7661072866573,625.8,0.909114772510193,0.7657227093077713
+recovery,reference_1,forward,recorded tracked LoG 2,True,,625.7746045482121,625.8,0.9057333145228846,0.7850286250249338
+recovery,reference_1,reverse,gray LoG 1,True,,625.4740469383809,625.6,0.9724169570779478,0.5374636728572059
+recovery,reference_1,reverse,gray LoG 2,True,,625.7318413803487,625.6,0.9094905543013249,0.7722059752520842
+recovery,reference_1,reverse,gray Tenengrad,True,,625.6938418366921,625.6,0.9276231110216394,0.7965877820637903
+recovery,reference_1,reverse,gray LoG 2 / mean²,True,,625.7303379807588,625.6,0.9097620105489814,0.771360750602832
+recovery,reference_1,reverse,recorded tracked LoG 2,True,,625.7475279322351,625.8,0.905811498681809,0.7749150780774691
+recovery,reference_1,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_1,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_1,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_1,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_1,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_west,coarse,gray LoG 1,True,,625.0558849062762,625.2,0.5336609426304968,0.4208097800342627
+recovery,anchor_west,coarse,gray LoG 2,True,,625.2960193471779,625.2,0.5311403896612938,0.6726666417850697
+recovery,anchor_west,coarse,gray Tenengrad,True,,625.2589682414949,625.2,0.5795226308201131,0.734596950232943
+recovery,anchor_west,coarse,gray LoG 2 / mean²,True,,625.2945194915947,625.2,0.5307199450752677,0.6724469418398842
+recovery,anchor_west,coarse,recorded tracked LoG 2,True,,625.3008519552754,625.2,0.5188020449103202,0.6746997977505904
+recovery,anchor_west,forward,gray LoG 1,True,,624.9276696955561,624.9,0.9335336505070605,0.5966975710505635
+recovery,anchor_west,forward,gray LoG 2,True,,625.1907411128824,625.1,0.8687444942901709,0.8128606290519885
+recovery,anchor_west,forward,gray Tenengrad,True,,625.1496705908131,625.1,0.8948916098410243,0.826484750599249
+recovery,anchor_west,forward,gray LoG 2 / mean²,True,,625.1893161098848,625.1,0.8689055625610271,0.8125237354783671
+recovery,anchor_west,forward,recorded tracked LoG 2,True,,625.1944669727604,625.1,0.865197662905166,0.8146972148801584
+recovery,anchor_west,reverse,gray LoG 1,True,,624.9063280033616,624.9,0.9319901104399841,0.5984767514110486
+recovery,anchor_west,reverse,gray LoG 2,True,,625.1596200160506,625.1,0.8680118657432059,0.8134490724281129
+recovery,anchor_west,reverse,gray Tenengrad,True,,625.1134308155149,625.1,0.8938372206533383,0.8282504572339188
+recovery,anchor_west,reverse,gray LoG 2 / mean²,True,,625.1561962045967,625.1,0.8686501792954321,0.8118594121325551
+recovery,anchor_west,reverse,recorded tracked LoG 2,True,,625.1650776645806,625.1,0.8647824256106423,0.8154466118207426
+recovery,anchor_west,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_west,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_west,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_west,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_west,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_east,coarse,gray LoG 1,True,,626.2092714352116,626.35,0.5471130350888278,0.41598184906269
+recovery,anchor_east,coarse,gray LoG 2,True,,626.4704853230173,626.35,0.5367611690599262,0.662210085370799
+recovery,anchor_east,coarse,gray Tenengrad,True,,626.4379163835055,626.35,0.5832246732355616,0.7417859279979698
+recovery,anchor_east,coarse,gray LoG 2 / mean²,True,,626.4684811875914,626.35,0.5365967999340522,0.6618849590050365
+recovery,anchor_east,coarse,recorded tracked LoG 2,True,,626.4613605386222,626.35,0.5325192723140513,0.6568841288539425
+recovery,anchor_east,forward,gray LoG 1,True,,625.9868404916571,626.05,0.9575530242734978,0.5619331121972657
+recovery,anchor_east,forward,gray LoG 2,True,,626.2959180562024,626.25,0.8911266868242316,0.7926826279939663
+recovery,anchor_east,forward,gray Tenengrad,True,,626.2552670603591,626.25,0.9152984670130072,0.8203314451584901
+recovery,anchor_east,forward,gray LoG 2 / mean²,True,,626.2930633303004,626.25,0.8919593115023302,0.7918450294678822
+recovery,anchor_east,forward,recorded tracked LoG 2,True,,626.3333910937881,626.25,0.8934469180173783,0.786930221917655
+recovery,anchor_east,reverse,gray LoG 1,True,,625.9831812445954,626.05,0.9552124953182967,0.5645289923889493
+recovery,anchor_east,reverse,gray LoG 2,True,,626.2685976477983,626.25,0.8860377571713965,0.7920734623481284
+recovery,anchor_east,reverse,gray Tenengrad,True,,626.2316824329404,626.25,0.9100623864636496,0.818803028392753
+recovery,anchor_east,reverse,gray LoG 2 / mean²,True,,626.2668809136861,626.25,0.8864606351210629,0.7918305014492372
+recovery,anchor_east,reverse,recorded tracked LoG 2,True,,626.2383812264295,626.05,0.8610140782173314,0.7965903230610519
+recovery,anchor_east,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_east,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_east,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_east,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_east,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_north,coarse,gray LoG 1,True,,626.0777084836443,626.1,0.6036383045490616,0.39723427603293854
+recovery,anchor_north,coarse,gray LoG 2,True,,626.348328260786,626.4,0.5840830418596262,0.6471700952450461
+recovery,anchor_north,coarse,gray Tenengrad,True,,626.3076040139973,626.4,0.6328451715877877,0.7250078329616044
+recovery,anchor_north,coarse,gray LoG 2 / mean²,True,,626.3477433882113,626.4,0.5837255476274813,0.6481201987981352
+recovery,anchor_north,coarse,recorded tracked LoG 2,True,,626.3498181167761,626.4,0.5722658493586368,0.6482213263795812
+recovery,anchor_north,forward,gray LoG 1,True,,625.9902139456069,625.95,0.92685171452517,0.6006327075739848
+recovery,anchor_north,forward,gray LoG 2,True,,626.250799284674,626.15,0.8665394832309358,0.8170634204093519
+recovery,anchor_north,forward,gray Tenengrad,True,,626.2047107641661,626.15,0.8922155724622985,0.8273096047525565
+recovery,anchor_north,forward,gray LoG 2 / mean²,True,,626.2534985260595,626.15,0.8661055646962599,0.8126136848840068
+recovery,anchor_north,forward,recorded tracked LoG 2,True,,626.2565918976651,626.15,0.8628430583350979,0.8181727878903577
+recovery,anchor_north,reverse,gray LoG 1,True,,625.9611807691584,625.95,0.9247719944370562,0.5929952426712827
+recovery,anchor_north,reverse,gray LoG 2,True,,626.2123171686596,626.15,0.8656487783824138,0.810843554793442
+recovery,anchor_north,reverse,gray Tenengrad,True,,626.1665931345558,626.15,0.8913442136807026,0.8227830998993113
+recovery,anchor_north,reverse,gray LoG 2 / mean²,True,,626.2098953295186,626.15,0.8661214420502028,0.8097028716204767
+recovery,anchor_north,reverse,recorded tracked LoG 2,True,,626.2181120192735,626.15,0.8616301606076584,0.8123303379295883
+recovery,anchor_north,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_north,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_north,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_north,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_north,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_south,coarse,gray LoG 1,True,,624.8227254611253,624.75,0.578869356683236,0.4321737431423706
+recovery,anchor_south,coarse,gray LoG 2,True,,625.1029619571405,625.05,0.5425398051964601,0.6857325946501179
+recovery,anchor_south,coarse,gray Tenengrad,True,,625.0749146568312,625.05,0.5927312879022353,0.764023994795195
+recovery,anchor_south,coarse,gray LoG 2 / mean²,True,,625.1013246229048,625.05,0.5427817147098005,0.6857367160432646
+recovery,anchor_south,coarse,recorded tracked LoG 2,True,,625.1071852046535,625.05,0.5306308790021812,0.6880988361597496
+recovery,anchor_south,forward,gray LoG 1,True,,624.6992972202208,624.7,0.9299547373567785,0.6031174610243407
+recovery,anchor_south,forward,gray LoG 2,True,,624.9792763139657,625.1,0.8674504044319787,0.8347312710552505
+recovery,anchor_south,forward,gray Tenengrad,True,,624.9260118393125,625.1,0.8954755091436807,0.8559626633124264
+recovery,anchor_south,forward,gray LoG 2 / mean²,True,,624.9776647225119,625.1,0.8759329714828823,0.8346388665459072
+recovery,anchor_south,forward,recorded tracked LoG 2,True,,625.078252981632,625.1,0.8638362657256086,0.8356684250696735
+recovery,anchor_south,reverse,gray LoG 1,True,,624.700620929376,624.7,0.9403727356371602,0.6084750140255019
+recovery,anchor_south,reverse,gray LoG 2,True,,624.972947612751,624.9,0.8676611409174539,0.8335810518026225
+recovery,anchor_south,reverse,gray Tenengrad,True,,624.9427126108794,624.9,0.8921776860571371,0.8511396344265608
+recovery,anchor_south,reverse,gray LoG 2 / mean²,True,,624.9712248458843,624.9,0.8682572140237224,0.8324885034758149
+recovery,anchor_south,reverse,recorded tracked LoG 2,True,,624.9764319779559,624.9,0.864752935503846,0.8126951750623803
+recovery,anchor_south,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_south,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_south,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_south,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,anchor_south,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_2,coarse,gray LoG 1,True,,625.6063235337339,625.75,0.5410127907124623,0.41916910292198206
+recovery,reference_2,coarse,gray LoG 2,True,,625.8548397794735,625.75,0.5248453839769565,0.6659521359175902
+recovery,reference_2,coarse,gray Tenengrad,True,,625.8194689147817,625.75,0.573957998734682,0.7346627532663124
+recovery,reference_2,coarse,gray LoG 2 / mean²,True,,625.8543703851841,625.75,0.5244138582945317,0.6663401734389506
+recovery,reference_2,coarse,recorded tracked LoG 2,True,,625.8615456976081,625.75,0.5122236379810576,0.6693920137599517
+recovery,reference_2,forward,gray LoG 1,True,,625.4364228474021,625.45,0.9488741013154727,0.5838609948248455
+recovery,reference_2,forward,gray LoG 2,True,,625.7284910105135,625.65,0.8759185745061753,0.8060547888169398
+recovery,reference_2,forward,gray Tenengrad,True,,625.6828238653828,625.65,0.9015801802804251,0.8228275031789795
+recovery,reference_2,forward,gray LoG 2 / mean²,True,,625.7247637774018,625.65,0.875916425852693,0.8023035885206036
+recovery,reference_2,forward,recorded tracked LoG 2,True,,625.7358262598659,625.65,0.8723014434161133,0.8091164283325225
+recovery,reference_2,reverse,gray LoG 1,True,,625.4112011210813,625.45,0.9436745754077638,0.5832186681611052
+recovery,reference_2,reverse,gray LoG 2,True,,625.7004064986148,625.65,0.8769319200922789,0.8073839592469755
+recovery,reference_2,reverse,gray Tenengrad,True,,625.6560548024663,625.65,0.902372157642066,0.8244921063341901
+recovery,reference_2,reverse,gray LoG 2 / mean²,True,,625.6986329066232,625.65,0.8772178882525978,0.8066752135842759
+recovery,reference_2,reverse,recorded tracked LoG 2,True,,625.7083294386193,625.65,0.8720939123258411,0.8094311313656003
+recovery,reference_2,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_2,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_2,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_2,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_2,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_1,coarse,gray LoG 1,True,,625.5619448649021,625.6,0.6389497862602624,0.39649428292256117
+recovery,holdout_1,coarse,gray LoG 2,True,,625.8012175929628,625.9,0.6069644384924359,0.6424522695502454
+recovery,holdout_1,coarse,gray Tenengrad,True,,625.7596783735544,625.9,0.6568560369254751,0.7276192588112076
+recovery,holdout_1,coarse,gray LoG 2 / mean²,True,,625.7995267255936,625.9,0.6071436332701342,0.6428994539388009
+recovery,holdout_1,coarse,recorded tracked LoG 2,True,,625.8017473980505,625.9,0.598452469750371,0.6426566728480458
+recovery,holdout_1,forward,gray LoG 1,True,,625.4386942306919,625.6,0.9467945073134629,0.6075980243346311
+recovery,holdout_1,forward,gray LoG 2,True,,625.7171274615221,625.6,0.8800849207260234,0.8200756201975928
+recovery,holdout_1,forward,gray Tenengrad,True,,625.663022791571,625.6,0.9038082613404053,0.8293532578662238
+recovery,holdout_1,forward,gray LoG 2 / mean²,True,,625.7160541256184,625.6,0.8798434658736749,0.8197379174392663
+recovery,holdout_1,forward,recorded tracked LoG 2,True,,625.7168569562701,625.6,0.8787221284207926,0.8196688196208606
+recovery,holdout_1,reverse,gray LoG 1,True,,625.4165068624321,625.4,0.928463638114766,0.6053021413749138
+recovery,holdout_1,reverse,gray LoG 2,True,,625.6647199622493,625.8,0.8682613137338033,0.8223131274926314
+recovery,holdout_1,reverse,gray Tenengrad,True,,625.6250578590435,625.6,0.8945200545634401,0.8329773132020468
+recovery,holdout_1,reverse,gray LoG 2 / mean²,True,,625.6627076349096,625.8,0.8685712572939058,0.8216617331476429
+recovery,holdout_1,reverse,recorded tracked LoG 2,True,,625.6644839947038,625.6,0.8659274319951176,0.8215547485272144
+recovery,holdout_1,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_1,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_1,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_1,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_1,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_2,coarse,gray LoG 1,True,,626.786486790049,626.7,0.6296332296526698,0.4256350727370319
+recovery,holdout_2,coarse,gray LoG 2,True,,627.0958190355108,627.0,0.6060020295027718,0.6766123966294925
+recovery,holdout_2,coarse,gray Tenengrad,True,,627.065574837428,627.0,0.654641611550309,0.7552702667283677
+recovery,holdout_2,coarse,gray LoG 2 / mean²,True,,627.0951183646667,627.0,0.6055769426177631,0.6773186844635183
+recovery,holdout_2,coarse,recorded tracked LoG 2,True,,627.1203880987072,627.0,0.5921351550705315,0.68095505166543
+recovery,holdout_2,forward,gray LoG 1,False,peak_at_stack_boundary,,626.3,1.0,0.5248229752333743
+recovery,holdout_2,forward,gray LoG 2,True,,626.6985458697792,626.7,0.9698325845465713,0.7699201568489982
+recovery,holdout_2,forward,gray Tenengrad,True,,626.6270381921521,626.7,0.9823640327568735,0.7950896268377334
+recovery,holdout_2,forward,gray LoG 2 / mean²,True,,626.6973412911608,626.7,0.9699494201105419,0.7695127192304904
+recovery,holdout_2,forward,recorded tracked LoG 2,True,,626.7102843459528,626.7,0.9670681570306936,0.7735897081925979
+recovery,holdout_2,reverse,gray LoG 1,True,,626.4223055926593,626.5,0.9888470778917551,0.5265471590787919
+recovery,holdout_2,reverse,gray LoG 2,True,,626.7442337907859,626.9,0.9349919961636499,0.7539268267339259
+recovery,holdout_2,reverse,gray Tenengrad,True,,626.7103861523701,626.9,0.9525367829584672,0.7885191190244021
+recovery,holdout_2,reverse,gray LoG 2 / mean²,True,,626.741149819517,626.9,0.9356862568989059,0.7529814295699124
+recovery,holdout_2,reverse,recorded tracked LoG 2,True,,626.7510370292596,626.9,0.9324428723711139,0.7565043536719289
+recovery,holdout_2,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_2,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_2,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_2,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_2,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_3,coarse,gray LoG 1,True,,625.5144754963183,625.45,0.6501175738537335,0.4243744810404307
+recovery,reference_3,coarse,gray LoG 2,True,,625.8091409582083,625.75,0.6018460436841616,0.6710765993705224
+recovery,reference_3,coarse,gray Tenengrad,True,,625.7803154798796,625.75,0.6522603625337813,0.7486107238941709
+recovery,reference_3,coarse,gray LoG 2 / mean²,True,,625.8080531199745,625.75,0.601792439239853,0.6711481546859769
+recovery,reference_3,coarse,recorded tracked LoG 2,True,,625.8193605180516,625.75,0.588783267100272,0.6749099661590863
+recovery,reference_3,forward,gray LoG 1,True,,625.2221143576301,625.4,0.9993927186487959,0.5875598149131271
+recovery,reference_3,forward,gray LoG 2,True,,625.6784271403878,625.6,0.9228857530574539,0.8096967024815153
+recovery,reference_3,forward,gray Tenengrad,True,,625.6255998186198,625.6,0.9461517739187119,0.8296071845293076
+recovery,reference_3,forward,gray LoG 2 / mean²,True,,625.6768717620835,625.6,0.9232521979021371,0.8091509734634081
+recovery,reference_3,forward,recorded tracked LoG 2,True,,625.6906632795915,625.6,0.8832468111303551,0.8132331836766589
+recovery,reference_3,reverse,gray LoG 1,True,,625.2914096440702,625.2,0.9641260093638816,0.5844471347485451
+recovery,reference_3,reverse,gray LoG 2,True,,625.5661967251853,625.6,0.9023940029319664,0.8146727186259649
+recovery,reference_3,reverse,gray Tenengrad,True,,625.5179410097354,625.6,0.9259427637935269,0.8376476210985979
+recovery,reference_3,reverse,gray LoG 2 / mean²,True,,625.562625256922,625.6,0.9026840318824714,0.8138279787856028
+recovery,reference_3,reverse,recorded tracked LoG 2,True,,625.5754443926131,625.6,0.8985049495382608,0.8175309651347202
+recovery,reference_3,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_3,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_3,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_3,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_3,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_3,coarse,gray LoG 1,True,,625.4801981562109,625.65,0.6144114654989702,0.44484013816020845
+recovery,holdout_3,coarse,gray LoG 2,True,,625.7823335905455,625.65,0.572961588707172,0.6931637159796404
+recovery,holdout_3,coarse,gray Tenengrad,True,,625.7479578263423,625.65,0.6238850125652694,0.7629728797376085
+recovery,holdout_3,coarse,gray LoG 2 / mean²,True,,625.7807762947704,625.65,0.5730482265982476,0.6931918775914527
+recovery,holdout_3,coarse,recorded tracked LoG 2,True,,625.7855874410606,625.65,0.5614105811411398,0.6944733000933702
+recovery,holdout_3,forward,gray LoG 1,False,peak_at_stack_boundary,,625.0,1.0,0.5841234207740266
+recovery,holdout_3,forward,gray LoG 2,True,,625.661156236111,625.6,0.936421678970319,0.8163177644335643
+recovery,holdout_3,forward,gray Tenengrad,True,,625.6122093333988,625.6,0.9581113150658707,0.8386459592129455
+recovery,holdout_3,forward,gray LoG 2 / mean²,True,,625.6594423428788,625.6,0.9367287855692534,0.8159809213377763
+recovery,holdout_3,forward,recorded tracked LoG 2,True,,625.6685086447295,625.6,0.9349658791426538,0.8170061375516241
+recovery,holdout_3,reverse,gray LoG 1,True,,625.2476662545803,625.2,0.971726327288347,0.5749671523764602
+recovery,holdout_3,reverse,gray LoG 2,True,,625.5345262211598,625.6,0.9122648184640846,0.8115869535046912
+recovery,holdout_3,reverse,gray Tenengrad,True,,625.4939214239809,625.4,0.9349645091967004,0.8369277769151304
+recovery,holdout_3,reverse,gray LoG 2 / mean²,True,,625.5321165668604,625.6,0.9129727325127939,0.8113949136667312
+recovery,holdout_3,reverse,recorded tracked LoG 2,True,,625.6065261246016,625.6,0.8753720638964816,0.811833645649161
+recovery,holdout_3,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_3,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_3,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_3,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_3,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_4,coarse,gray LoG 1,True,,624.4264002149041,624.55,0.6114876357877427,0.45031085151074723
+recovery,holdout_4,coarse,gray LoG 2,True,,624.7150251080134,624.55,0.5926835371994398,0.7098236777858631
+recovery,holdout_4,coarse,gray Tenengrad,True,,624.6608832819168,624.55,0.6489370796358711,0.762506750742531
+recovery,holdout_4,coarse,gray LoG 2 / mean²,True,,624.7136620253613,624.55,0.5923778291814638,0.7101664760614564
+recovery,holdout_4,coarse,recorded tracked LoG 2,True,,624.7172126883011,624.55,0.569000423035786,0.6964940546771874
+recovery,holdout_4,forward,gray LoG 1,False,peak_at_stack_boundary,,623.9,1.0,0.5603011499833643
+recovery,holdout_4,forward,gray LoG 2,True,,624.4665835333521,624.5,0.9446169853856947,0.8050996796168716
+recovery,holdout_4,forward,gray Tenengrad,True,,624.3618462887841,624.3,0.9708990264031928,0.8195232887513374
+recovery,holdout_4,forward,gray LoG 2 / mean²,True,,624.4640907173208,624.5,0.9450407459636505,0.8032457593562085
+recovery,holdout_4,forward,recorded tracked LoG 2,True,,624.5093389070059,624.5,0.9383996270208055,0.7962704086491308
+recovery,holdout_4,reverse,gray LoG 1,True,,624.1293825822768,624.1,0.9751856310427733,0.5707281110304959
+recovery,holdout_4,reverse,gray LoG 2,True,,624.4024978349104,624.3,0.9279297294727706,0.8112808271354616
+recovery,holdout_4,reverse,gray Tenengrad,True,,624.339283341359,624.3,0.9487619005640014,0.8241052267438451
+recovery,holdout_4,reverse,gray LoG 2 / mean²,True,,624.3989615162388,624.3,0.9285793717137599,0.8105239238128725
+recovery,holdout_4,reverse,recorded tracked LoG 2,True,,624.4049559471094,624.3,0.9234826116348323,0.8019086100482727
+recovery,holdout_4,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_4,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_4,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_4,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_4,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_5,coarse,gray LoG 1,True,,625.7272444979357,625.85,0.5704187293818431,0.4502380483270064
+recovery,holdout_5,coarse,gray LoG 2,True,,626.0510197769098,626.15,0.539767694348097,0.6902812321813203
+recovery,holdout_5,coarse,gray Tenengrad,True,,626.0214205668158,626.15,0.5968603290095847,0.7715039277211255
+recovery,holdout_5,coarse,gray LoG 2 / mean²,True,,626.0506318151998,626.15,0.5392269516747791,0.6910960427786872
+recovery,holdout_5,coarse,recorded tracked LoG 2,True,,626.050262322845,626.15,0.5380056544849973,0.6887387491466909
+recovery,holdout_5,forward,gray LoG 1,False,peak_at_stack_boundary,,625.25,1.0,0.5331658262248125
+recovery,holdout_5,forward,gray LoG 2,True,,625.774051926734,625.85,0.9605280039273542,0.7722719538385054
+recovery,holdout_5,forward,gray Tenengrad,True,,625.7456606178246,625.85,0.9783671692144529,0.81046721858543
+recovery,holdout_5,forward,gray LoG 2 / mean²,True,,625.7743252246535,625.85,0.96029797396867,0.7730485074136572
+recovery,holdout_5,forward,recorded tracked LoG 2,True,,625.7736312180974,625.85,0.9606454390312854,0.7711420537188536
+recovery,holdout_5,reverse,gray LoG 1,True,,625.3722341930438,625.45,0.9961196290180596,0.5361609489115381
+recovery,holdout_5,reverse,gray LoG 2,True,,625.6586194521611,625.65,0.9447484112334037,0.7742676429618659
+recovery,holdout_5,reverse,gray Tenengrad,True,,625.6241927650206,625.65,0.9606050560895728,0.8130614412803258
+recovery,holdout_5,reverse,gray LoG 2 / mean²,True,,625.659297213141,625.65,0.9447209026287129,0.7736453745035206
+recovery,holdout_5,reverse,recorded tracked LoG 2,True,,625.6588853810462,625.65,0.9444440635658484,0.7728517752815814
+recovery,holdout_5,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_5,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_5,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_5,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,holdout_5,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_4,coarse,gray LoG 1,True,,625.5744462285614,625.45,0.6239912677890498,0.43878901616216803
+recovery,reference_4,coarse,gray LoG 2,True,,625.8656353628946,625.75,0.5813202157465799,0.6880193305400342
+recovery,reference_4,coarse,gray Tenengrad,True,,625.8366549288775,625.75,0.6319255673188646,0.7586946244784681
+recovery,reference_4,coarse,gray LoG 2 / mean²,True,,625.8644822330898,625.75,0.5813142001070041,0.6884291138556461
+recovery,reference_4,coarse,recorded tracked LoG 2,True,,625.8742755420088,625.75,0.5665778952900586,0.6924628258798545
+recovery,reference_4,forward,gray LoG 1,True,,625.3052556532605,625.45,0.9891088460243389,0.5765508220840553
+recovery,reference_4,forward,gray LoG 2,True,,625.7093296741847,625.65,0.9195255018034354,0.8035123508235288
+recovery,reference_4,forward,gray Tenengrad,True,,625.6638803959579,625.65,0.942578037241976,0.8250266797008805
+recovery,reference_4,forward,gray LoG 2 / mean²,True,,625.7069573502188,625.65,0.9210902097592056,0.8036231012100942
+recovery,reference_4,forward,recorded tracked LoG 2,True,,625.716230928874,625.65,0.9152997793725773,0.8062605617309901
+recovery,reference_4,reverse,gray LoG 1,True,,625.3156528272044,625.25,0.9707675927256642,0.5835404635809683
+recovery,reference_4,reverse,gray LoG 2,True,,625.5993505217244,625.65,0.9108555705085857,0.8147163439921717
+recovery,reference_4,reverse,gray Tenengrad,True,,625.552830236404,625.65,0.9324281519869668,0.8380436344604233
+recovery,reference_4,reverse,gray LoG 2 / mean²,True,,625.5983407487264,625.65,0.9113564586912272,0.8133158606778292
+recovery,reference_4,reverse,recorded tracked LoG 2,True,,625.6110938978146,625.65,0.9070089627878768,0.8177761615981708
+recovery,reference_4,verification,gray LoG 1,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_4,verification,gray LoG 2,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_4,verification,gray Tenengrad,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_4,verification,gray LoG 2 / mean²,False,insufficient_z_positions,,,1.0,1.0
+recovery,reference_4,verification,recorded tracked LoG 2,False,insufficient_z_positions,,,1.0,1.0

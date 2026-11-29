@@ -1,0 +1,371 @@
+{
+  "status": "complete",
+  "started_utc": "2026-11-20T17:14:04.230765+00:00",
+  "recipe": {
+    "host": "BOLOTIN18",
+    "objective": 50,
+    "template": "C:\\src\\flakefinder\\grid_3x3_20261120_173100_844391\\cross_map_scan_20261120_173109_690878_6cc2db\\template.png",
+    "frame_wh": [
+      2880,
+      2048
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0940809486981342,
+        0.0036607373034293453
+      ],
+      [
+        0.0038515081206309653,
+        0.0990719257540648
+      ]
+    ],
+    "xy_port": "COM7",
+    "xy_baud": 9600,
+    "origin_mm": [
+      43.9249,
+      21.7116
+    ],
+    "column_neighbor_mm": [
+      43.7248,
+      21.7165
+    ],
+    "row_neighbor_mm": [
+      43.9309,
+      21.9124
+    ],
+    "rows": 3,
+    "columns": 3,
+    "xy_bounds_mm": [
+      [
+        43.49,
+        43.97
+      ],
+      [
+        21.68,
+        22.16
+      ]
+    ],
+    "z_bounds_um": [
+      620,
+      630
+    ],
+    "seed_z_um": 625.4,
+    "coarse_half_um": 1.5,
+    "coarse_step_um": 0.3,
+    "fine_half_um": 0.8,
+    "fine_step_um": 0.2,
+    "settle_s": 0.1,
+    "xy_settle_s": 0.2,
+    "repeats": 1,
+    "match_threshold": 0.65,
+    "rotation_range_deg": 0,
+    "rotation_step_deg": 5,
+    "grid_id": null
+  },
+  "objective_slot": 4,
+  "pilot": false,
+  "capture_radius_um": 79.94886224828267,
+  "metric": "LoG energy",
+  "sigma_px": 1.0,
+  "height_approach": "increasing Z",
+  "command_units_per_um": 20,
+  "z_readback_tolerance_um": 0.02,
+  "xy_readback_tolerance_mm": 0.0005,
+  "template": "template.png",
+  "plan": [
+    {
+      "id": "r002_c002",
+      "row": 2,
+      "column": 2,
+      "x_um": 43534.9,
+      "y_um": 22123.0,
+      "z_seed_um": 625.4
+    }
+  ],
+  "sites": [
+    {
+      "id": "r002_c002",
+      "row": 2,
+      "column": 2,
+      "x_um": 43534.9,
+      "y_um": 22123.0,
+      "z_seed_um": 625.4,
+      "status": "accepted",
+      "seed_z_um": 625.4,
+      "seed_source": "taught",
+      "center_offset_px": [
+        0.0,
+        -2.0
+      ],
+      "correlation": 0.971497654914856,
+      "coarse": {
+        "accepted": true,
+        "flags": [],
+        "z_um": 625.9164316356243,
+        "sigma_um": 0.08660254037843074,
+        "sampled_z_um": 626.0,
+        "bracket_um": [
+          625.7,
+          626.3
+        ],
+        "prominence": 0.4196488580518866,
+        "z_positions_um": [
+          623.9,
+          624.2,
+          624.5,
+          624.8,
+          625.1,
+          625.4,
+          625.7,
+          626.0,
+          626.3,
+          626.6,
+          626.9
+        ],
+        "scores": [
+          0.9231269359588623,
+          0.9188037514686584,
+          0.9988387823104858,
+          1.1105999946594238,
+          1.2521008253097534,
+          1.409664511680603,
+          1.503229022026062,
+          1.5831859111785889,
+          1.5419299602508545,
+          1.188196063041687,
+          1.2011791467666626
+        ],
+        "repeats": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "readback_std_um": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "forward": {
+        "accepted": true,
+        "flags": [],
+        "z_um": 625.8394465573725,
+        "sigma_um": 0.05773502691897571,
+        "sampled_z_um": 625.9,
+        "bracket_um": [
+          625.7,
+          626.1
+        ],
+        "prominence": 0.21449869206605568,
+        "z_positions_um": [
+          625.1,
+          625.3,
+          625.5,
+          625.7,
+          625.9,
+          626.1,
+          626.3,
+          626.5,
+          626.7
+        ],
+        "scores": [
+          1.4683297872543335,
+          1.4596458673477173,
+          1.4957205057144165,
+          1.5007020235061646,
+          1.5895830392837524,
+          1.539928674697876,
+          1.3708709478378296,
+          1.248619556427002,
+          1.2680617570877075
+        ],
+        "repeats": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "readback_std_um": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reverse": {
+        "accepted": true,
+        "flags": [],
+        "z_um": 625.4239128737696,
+        "sigma_um": 0.05773502691897571,
+        "sampled_z_um": 625.3,
+        "bracket_um": [
+          625.1,
+          625.5
+        ],
+        "prominence": 0.278335779345281,
+        "z_positions_um": [
+          625.1,
+          625.3,
+          625.5,
+          625.7,
+          625.9,
+          626.1,
+          626.3,
+          626.5,
+          626.7
+        ],
+        "scores": [
+          1.453127145767212,
+          1.5851444005966187,
+          1.5376538038253784,
+          1.5023083686828613,
+          1.472113013267517,
+          1.3712228536605835,
+          1.2924619913101196,
+          1.1521586179733276,
+          1.1439419984817505
+        ],
+        "repeats": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "readback_std_um": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "direction_gap_um": 0.4155336836029164,
+      "verification_ratio": 0.9811525672454884,
+      "stage_xy_um": [
+        43534.9,
+        22123.0
+      ],
+      "cross_xy_um": [
+        43534.89267852539,
+        22122.801856148493
+      ],
+      "height_um": 625.8394465573725,
+      "image_z_um": 625.85,
+      "image": "r002_c002.png",
+      "error_um": 0.41952541703923435,
+      "direction_gap_exceeds_step": true,
+      "image_metadata": {
+        "width": 2880,
+        "height": 2048,
+        "serial": 0,
+        "frame_number": 51793,
+        "exposure_us": 60000,
+        "gain": 200,
+        "exposure_mode": 2,
+        "trigger_mode": 0,
+        "roi_left": 1,
+        "roi_top": 1,
+        "mode": 1,
+        "color": 1,
+        "color_format": "RGB24",
+        "image_bytes": 17694720,
+        "frame_buffer_bytes": 17703360,
+        "source": "physical Nikon DS-Fi3",
+        "channel_order": "RGB",
+        "orientation": "top-left",
+        "sdk_image_info_hex": "51ca00000000000060ea000006250000604000002c4100007c37000000000000000000000000000000000000000000000000000000000000605d0000f5be000003010100000000000400010107000703090e0000400b000801000100c0210e010203031000000000c80000000000010001000100400b0008000000003c0154000000640090006600b00a98070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "device_index": 0,
+        "device_name": "DS-Fi3",
+        "sdk_end_time64": 527775984,
+        "received_monotonic_s": 527776.203,
+        "frame_interval_unverified_units": 66,
+        "shutter_delay_us": 22933,
+        "remaining_frames": 2,
+        "device_serial": 120040,
+        "serial_match": false,
+        "access_errors_recovered_this_call": 0
+      },
+      "prediction_error_um": 0.43944655737254834,
+      "elapsed_s": 27.249695000005886
+    }
+  ],
+  "initial_xy_mm": [
+    43.5349,
+    22.123
+  ],
+  "initial_z_um": 625.4,
+  "initial_camera": {
+    "width": 2880,
+    "height": 2048,
+    "serial": 0,
+    "frame_number": 51399,
+    "exposure_us": 60000,
+    "gain": 200,
+    "exposure_mode": 2,
+    "trigger_mode": 0,
+    "roi_left": 1,
+    "roi_top": 1,
+    "mode": 1,
+    "color": 1,
+    "color_format": "RGB24",
+    "image_bytes": 17694720,
+    "frame_buffer_bytes": 17703360,
+    "source": "physical Nikon DS-Fi3",
+    "channel_order": "RGB",
+    "orientation": "top-left",
+    "sdk_image_info_hex": "c7c800000000000060ea00001a250000cf3f0000404000008136000000000000000000000000000000000000000000000000000000000000b0b400003b3e000003010100000000000400010107000703090e0000400b000801000100c0210e010203031000000000c80000000000010001000100400b0008000000003c0154000000640090006600b00a98070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "device_index": 0,
+    "device_name": "DS-Fi3",
+    "sdk_end_time64": 527749687,
+    "received_monotonic_s": 527749.906,
+    "frame_interval_unverified_units": 66,
+    "shutter_delay_us": 22933,
+    "remaining_frames": 2,
+    "device_serial": 120040,
+    "serial_match": false,
+    "access_errors_recovered_this_call": 0
+  },
+  "sweep_frame_selection": "first_after_settle",
+  "first_in_range_max_move_um": 0.3,
+  "final_xy_mm": [
+    43.5349,
+    22.123
+  ],
+  "final_z_um": 625.85,
+  "ended_utc": "2026-11-20T17:14:32.744169+00:00"
+}

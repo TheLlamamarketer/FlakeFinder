@@ -1,0 +1,22 @@
+{
+  "survey_replayed_candidates": 15,
+  "max_candidate_position_delta_um": 0.0,
+  "revisit": [
+    {
+      "id": "candidate_009",
+      "landing_error_um": 1.8877221203923393,
+      "pair_over_focused": 0.9489387597327937,
+      "first_exposure_over_focused": 0.9527746846197572,
+      "second_exposure_over_focused": 0.9499498244946928,
+      "pair_ratio_difference_from_archive": 0.0
+    },
+    {
+      "id": "candidate_013",
+      "landing_error_um": 4.225562225658667,
+      "pair_over_focused": 0.9678538917136569,
+      "first_exposure_over_focused": 0.9699318170947347,
+      "second_exposure_over_focused": 0.9703777714845812,
+      "pair_ratio_difference_from_archive": 0.0
+    }
+  ]
+}

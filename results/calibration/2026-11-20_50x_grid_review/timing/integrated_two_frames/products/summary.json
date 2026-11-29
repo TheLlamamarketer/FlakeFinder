@@ -1,0 +1,94 @@
+{
+  "objective": 50,
+  "run_status": "complete",
+  "accepted": 1,
+  "planned": 1,
+  "plane": {
+    "status": "need_at_least_four_points"
+  },
+  "timing_s": {
+    "fresh_frame_readback": {
+      "n": 3,
+      "median": 0.6569014000706375,
+      "p95": 0.6791328399325721
+    },
+    "z_settled": {
+      "n": 4,
+      "median": 0.48295194999082014,
+      "p95": 0.4932118999655358
+    },
+    "template_search": {
+      "n": 1,
+      "median": 0.3851532000117004,
+      "p95": 0.3851532000117004
+    },
+    "first_after_settle_readback": {
+      "n": 2,
+      "median": 0.28063100000144914,
+      "p95": 0.3073542499623727
+    },
+    "score": {
+      "n": 59,
+      "median": 0.01270019996445626,
+      "p95": 0.020901479932945218
+    },
+    "repeat_frame_readback": {
+      "n": 2,
+      "median": 0.2635669499868527,
+      "p95": 0.2879261249676347
+    },
+    "z_in_range": {
+      "n": 27,
+      "median": 0.37358510005287826,
+      "p95": 0.4242889299872331
+    },
+    "frame_pair_readback": {
+      "n": 27,
+      "median": 0.322414799942635,
+      "p95": 0.35209397001890463
+    },
+    "first_after_in_range_frame_wait": {
+      "n": 27,
+      "median": 0.028923499980010092,
+      "p95": 0.06244363997830078
+    },
+    "repeat_frame_wait": {
+      "n": 27,
+      "median": 0.06628300005104393,
+      "p95": 0.0687347000115551
+    },
+    "png_write": {
+      "n": 1,
+      "median": 0.885401300038211,
+      "p95": 0.885401300038211
+    },
+    "site": {
+      "n": 1,
+      "median": 30.297013900009915,
+      "p95": 30.297013900009915
+    },
+    "accepted_site": {
+      "n": 1,
+      "median": 30.297013900009915,
+      "p95": 30.297013900009915
+    }
+  },
+  "mosaic": {
+    "top_left_xy_um": [
+      43395.72370971898,
+      22229.944361948932
+    ],
+    "um_per_preview_pixel": 0.09415214175814897,
+    "width_px": 2958,
+    "height_px": 2273,
+    "axes": "right +X, up +Y",
+    "covered_fraction": 0.9237897807908757,
+    "files": [
+      {
+        "file": "mosaic.png",
+        "left_px": 0,
+        "top_px": 0
+      }
+    ]
+  }
+}

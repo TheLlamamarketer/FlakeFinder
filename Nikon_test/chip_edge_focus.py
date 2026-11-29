@@ -24,8 +24,17 @@ def teach(args):
     expected = optics["objectives"]["50"]
     records = []
     for path in args.snapshots:
-        with tifffile.TiffFile(path) as image:
-            meta = json.loads(image.pages[0].description)
+        if path.suffix.lower() == ".png":
+            from PIL import Image
+
+            with Image.open(path) as image:
+                description = image.info.get("Description")
+            if not description:
+                raise ValueError(f"{path.name} has no Nikon snapshot metadata")
+        else:
+            with tifffile.TiffFile(path) as image:
+                description = image.pages[0].description
+        meta = json.loads(description)
         context = meta.pop("viewer_snapshot")
         pose = context.get("stage_at_snapshot_request")
         if (context.get("paused") or not pose or not pose.get("xy_native") or pose.get("z_um") is None

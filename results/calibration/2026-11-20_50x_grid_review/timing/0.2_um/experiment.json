@@ -1,0 +1,5840 @@
+{
+  "status": "complete",
+  "source_scan": "C:\\src\\flakefinder\\grid_3x3_20261120_173100_844391\\cross_map_scan_20261120_173109_690878_6cc2db",
+  "trials": [
+    {
+      "index": 1,
+      "sweep": "control_forward",
+      "dwell_s": 0.1,
+      "target_um": 624.8,
+      "from_um": 625.4,
+      "status": "complete",
+      "cycle_s": 1.2238661999581382,
+      "move_s": 0.48461879999376833,
+      "move_started_s": 527355.872165,
+      "in_range_s": 527356.3567838,
+      "actual_z_um": 624.8,
+      "post_frames_z_um": 624.8,
+      "early_keys": [
+        [
+          48288,
+          527356125
+        ],
+        [
+          48292,
+          527356390
+        ]
+      ],
+      "late_keys": [
+        [
+          48302,
+          527357062
+        ],
+        [
+          48303,
+          527357125
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527355.6372947,
+          "file": "sample_01\\frame_00.png",
+          "number": 48277,
+          "sdk_end_time64": 527355390
+        },
+        {
+          "received_s": 527355.700811,
+          "file": "sample_01\\frame_01.png",
+          "number": 48278,
+          "sdk_end_time64": 527355453
+        },
+        {
+          "received_s": 527355.7672953,
+          "file": "sample_01\\frame_02.png",
+          "number": 48279,
+          "sdk_end_time64": 527355515
+        },
+        {
+          "received_s": 527355.833342,
+          "file": "sample_01\\frame_03.png",
+          "number": 48280,
+          "sdk_end_time64": 527355593
+        },
+        {
+          "received_s": 527355.900873,
+          "file": "sample_01\\frame_04.png",
+          "number": 48281,
+          "sdk_end_time64": 527355656
+        },
+        {
+          "received_s": 527355.9670661,
+          "file": "sample_01\\frame_05.png",
+          "number": 48282,
+          "sdk_end_time64": 527355718
+        },
+        {
+          "received_s": 527356.0342124,
+          "file": "sample_01\\frame_06.png",
+          "number": 48283,
+          "sdk_end_time64": 527355781
+        },
+        {
+          "received_s": 527356.1004521,
+          "file": "sample_01\\frame_07.png",
+          "number": 48284,
+          "sdk_end_time64": 527355859
+        },
+        {
+          "received_s": 527356.1677952,
+          "file": "sample_01\\frame_08.png",
+          "number": 48285,
+          "sdk_end_time64": 527355921
+        },
+        {
+          "received_s": 527356.2339108,
+          "file": "sample_01\\frame_09.png",
+          "number": 48286,
+          "sdk_end_time64": 527355984
+        },
+        {
+          "received_s": 527356.3009573,
+          "file": "sample_01\\frame_10.png",
+          "number": 48287,
+          "sdk_end_time64": 527356046
+        },
+        {
+          "received_s": 527356.3671722,
+          "file": "sample_01\\frame_11.png",
+          "number": 48288,
+          "sdk_end_time64": 527356125
+        },
+        {
+          "received_s": 527356.4346126,
+          "file": "sample_01\\frame_12.png",
+          "number": 48289,
+          "sdk_end_time64": 527356187
+        },
+        {
+          "received_s": 527356.5065426,
+          "file": "sample_01\\frame_13.png",
+          "number": 48290,
+          "sdk_end_time64": 527356250
+        },
+        {
+          "received_s": 527356.5693698,
+          "file": "sample_01\\frame_14.png",
+          "number": 48291,
+          "sdk_end_time64": 527356328
+        },
+        {
+          "received_s": 527356.6343155,
+          "file": "sample_01\\frame_15.png",
+          "number": 48292,
+          "sdk_end_time64": 527356390
+        },
+        {
+          "received_s": 527356.7014252,
+          "file": "sample_01\\frame_16.png",
+          "number": 48293,
+          "sdk_end_time64": 527356453
+        },
+        {
+          "received_s": 527356.7688714,
+          "file": "sample_01\\frame_17.png",
+          "number": 48294,
+          "sdk_end_time64": 527356515
+        },
+        {
+          "received_s": 527356.8348374,
+          "file": "sample_01\\frame_18.png",
+          "number": 48295,
+          "sdk_end_time64": 527356593
+        },
+        {
+          "received_s": 527356.9014777,
+          "file": "sample_01\\frame_19.png",
+          "number": 48296,
+          "sdk_end_time64": 527356656
+        },
+        {
+          "received_s": 527356.9690237,
+          "file": "sample_01\\frame_20.png",
+          "number": 48297,
+          "sdk_end_time64": 527356718
+        },
+        {
+          "received_s": 527357.0362112,
+          "file": "sample_01\\frame_21.png",
+          "number": 48298,
+          "sdk_end_time64": 527356781
+        },
+        {
+          "received_s": 527357.1035284,
+          "file": "sample_01\\frame_22.png",
+          "number": 48299,
+          "sdk_end_time64": 527356859
+        },
+        {
+          "received_s": 527357.1697703,
+          "file": "sample_01\\frame_23.png",
+          "number": 48300,
+          "sdk_end_time64": 527356921
+        },
+        {
+          "received_s": 527357.2362678,
+          "file": "sample_01\\frame_24.png",
+          "number": 48301,
+          "sdk_end_time64": 527356984
+        },
+        {
+          "received_s": 527357.3019738,
+          "file": "sample_01\\frame_25.png",
+          "number": 48302,
+          "sdk_end_time64": 527357062
+        },
+        {
+          "received_s": 527357.3685247,
+          "file": "sample_01\\frame_26.png",
+          "number": 48303,
+          "sdk_end_time64": 527357125
+        },
+        {
+          "received_s": 527357.4353263,
+          "file": "sample_01\\frame_27.png",
+          "number": 48304,
+          "sdk_end_time64": 527357187
+        },
+        {
+          "received_s": 527357.5097542,
+          "file": "sample_01\\frame_28.png",
+          "number": 48305,
+          "sdk_end_time64": 527357250
+        },
+        {
+          "received_s": 527357.5701454,
+          "file": "sample_01\\frame_29.png",
+          "number": 48306,
+          "sdk_end_time64": 527357328
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "sweep": "control_forward",
+      "dwell_s": 0.1,
+      "target_um": 625.0,
+      "from_um": 624.8,
+      "status": "complete",
+      "cycle_s": 1.236256100004539,
+      "move_s": 0.4842313000699505,
+      "move_started_s": 527359.0756313,
+      "in_range_s": 527359.5598626,
+      "actual_z_um": 625.0,
+      "post_frames_z_um": 625.0,
+      "early_keys": [
+        [
+          48336,
+          527359328
+        ],
+        [
+          48340,
+          527359593
+        ]
+      ],
+      "late_keys": [
+        [
+          48350,
+          527360265
+        ],
+        [
+          48351,
+          527360328
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527358.836914,
+          "file": "sample_02\\frame_00.png",
+          "number": 48325,
+          "sdk_end_time64": 527358593
+        },
+        {
+          "received_s": 527358.9030835,
+          "file": "sample_02\\frame_01.png",
+          "number": 48326,
+          "sdk_end_time64": 527358656
+        },
+        {
+          "received_s": 527358.9704722,
+          "file": "sample_02\\frame_02.png",
+          "number": 48327,
+          "sdk_end_time64": 527358718
+        },
+        {
+          "received_s": 527359.0369615,
+          "file": "sample_02\\frame_03.png",
+          "number": 48328,
+          "sdk_end_time64": 527358796
+        },
+        {
+          "received_s": 527359.1049597,
+          "file": "sample_02\\frame_04.png",
+          "number": 48329,
+          "sdk_end_time64": 527358859
+        },
+        {
+          "received_s": 527359.1703124,
+          "file": "sample_02\\frame_05.png",
+          "number": 48330,
+          "sdk_end_time64": 527358921
+        },
+        {
+          "received_s": 527359.2381039,
+          "file": "sample_02\\frame_06.png",
+          "number": 48331,
+          "sdk_end_time64": 527358984
+        },
+        {
+          "received_s": 527359.3042188,
+          "file": "sample_02\\frame_07.png",
+          "number": 48332,
+          "sdk_end_time64": 527359062
+        },
+        {
+          "received_s": 527359.3712929,
+          "file": "sample_02\\frame_08.png",
+          "number": 48333,
+          "sdk_end_time64": 527359125
+        },
+        {
+          "received_s": 527359.4380975,
+          "file": "sample_02\\frame_09.png",
+          "number": 48334,
+          "sdk_end_time64": 527359187
+        },
+        {
+          "received_s": 527359.509436,
+          "file": "sample_02\\frame_10.png",
+          "number": 48335,
+          "sdk_end_time64": 527359250
+        },
+        {
+          "received_s": 527359.5716502,
+          "file": "sample_02\\frame_11.png",
+          "number": 48336,
+          "sdk_end_time64": 527359328
+        },
+        {
+          "received_s": 527359.6370631,
+          "file": "sample_02\\frame_12.png",
+          "number": 48337,
+          "sdk_end_time64": 527359390
+        },
+        {
+          "received_s": 527359.7044707,
+          "file": "sample_02\\frame_13.png",
+          "number": 48338,
+          "sdk_end_time64": 527359453
+        },
+        {
+          "received_s": 527359.7705019,
+          "file": "sample_02\\frame_14.png",
+          "number": 48339,
+          "sdk_end_time64": 527359531
+        },
+        {
+          "received_s": 527359.8379518,
+          "file": "sample_02\\frame_15.png",
+          "number": 48340,
+          "sdk_end_time64": 527359593
+        },
+        {
+          "received_s": 527359.9041869,
+          "file": "sample_02\\frame_16.png",
+          "number": 48341,
+          "sdk_end_time64": 527359656
+        },
+        {
+          "received_s": 527359.9710893,
+          "file": "sample_02\\frame_17.png",
+          "number": 48342,
+          "sdk_end_time64": 527359718
+        },
+        {
+          "received_s": 527360.0456043,
+          "file": "sample_02\\frame_18.png",
+          "number": 48343,
+          "sdk_end_time64": 527359796
+        },
+        {
+          "received_s": 527360.105211,
+          "file": "sample_02\\frame_19.png",
+          "number": 48344,
+          "sdk_end_time64": 527359859
+        },
+        {
+          "received_s": 527360.1718923,
+          "file": "sample_02\\frame_20.png",
+          "number": 48345,
+          "sdk_end_time64": 527359921
+        },
+        {
+          "received_s": 527360.2375865,
+          "file": "sample_02\\frame_21.png",
+          "number": 48346,
+          "sdk_end_time64": 527359984
+        },
+        {
+          "received_s": 527360.3040039,
+          "file": "sample_02\\frame_22.png",
+          "number": 48347,
+          "sdk_end_time64": 527360062
+        },
+        {
+          "received_s": 527360.3713989,
+          "file": "sample_02\\frame_23.png",
+          "number": 48348,
+          "sdk_end_time64": 527360125
+        },
+        {
+          "received_s": 527360.4378144,
+          "file": "sample_02\\frame_24.png",
+          "number": 48349,
+          "sdk_end_time64": 527360187
+        },
+        {
+          "received_s": 527360.5055129,
+          "file": "sample_02\\frame_25.png",
+          "number": 48350,
+          "sdk_end_time64": 527360265
+        },
+        {
+          "received_s": 527360.5715269,
+          "file": "sample_02\\frame_26.png",
+          "number": 48351,
+          "sdk_end_time64": 527360328
+        },
+        {
+          "received_s": 527360.6377968,
+          "file": "sample_02\\frame_27.png",
+          "number": 48352,
+          "sdk_end_time64": 527360390
+        },
+        {
+          "received_s": 527360.7051912,
+          "file": "sample_02\\frame_28.png",
+          "number": 48353,
+          "sdk_end_time64": 527360453
+        },
+        {
+          "received_s": 527360.7745747,
+          "file": "sample_02\\frame_29.png",
+          "number": 48354,
+          "sdk_end_time64": 527360531
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "sweep": "control_forward",
+      "dwell_s": 0.1,
+      "target_um": 625.2,
+      "from_um": 625.0,
+      "status": "complete",
+      "cycle_s": 1.2978050999809057,
+      "move_s": 0.5255061000352725,
+      "move_started_s": 527362.278021,
+      "in_range_s": 527362.8035271,
+      "actual_z_um": 625.2,
+      "post_frames_z_um": 625.2,
+      "early_keys": [
+        [
+          48385,
+          527362593
+        ],
+        [
+          48389,
+          527362859
+        ]
+      ],
+      "late_keys": [
+        [
+          48399,
+          527363531
+        ],
+        [
+          48400,
+          527363593
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527362.0401063,
+          "file": "sample_03\\frame_00.png",
+          "number": 48373,
+          "sdk_end_time64": 527361796
+        },
+        {
+          "received_s": 527362.10678,
+          "file": "sample_03\\frame_01.png",
+          "number": 48374,
+          "sdk_end_time64": 527361859
+        },
+        {
+          "received_s": 527362.1737095,
+          "file": "sample_03\\frame_02.png",
+          "number": 48375,
+          "sdk_end_time64": 527361921
+        },
+        {
+          "received_s": 527362.2403947,
+          "file": "sample_03\\frame_03.png",
+          "number": 48376,
+          "sdk_end_time64": 527362000
+        },
+        {
+          "received_s": 527362.307099,
+          "file": "sample_03\\frame_04.png",
+          "number": 48377,
+          "sdk_end_time64": 527362062
+        },
+        {
+          "received_s": 527362.3727721,
+          "file": "sample_03\\frame_05.png",
+          "number": 48378,
+          "sdk_end_time64": 527362125
+        },
+        {
+          "received_s": 527362.4396014,
+          "file": "sample_03\\frame_06.png",
+          "number": 48379,
+          "sdk_end_time64": 527362187
+        },
+        {
+          "received_s": 527362.5087577,
+          "file": "sample_03\\frame_07.png",
+          "number": 48380,
+          "sdk_end_time64": 527362265
+        },
+        {
+          "received_s": 527362.5733976,
+          "file": "sample_03\\frame_08.png",
+          "number": 48381,
+          "sdk_end_time64": 527362328
+        },
+        {
+          "received_s": 527362.6399328,
+          "file": "sample_03\\frame_09.png",
+          "number": 48382,
+          "sdk_end_time64": 527362390
+        },
+        {
+          "received_s": 527362.7072856,
+          "file": "sample_03\\frame_10.png",
+          "number": 48383,
+          "sdk_end_time64": 527362468
+        },
+        {
+          "received_s": 527362.7733591,
+          "file": "sample_03\\frame_11.png",
+          "number": 48384,
+          "sdk_end_time64": 527362531
+        },
+        {
+          "received_s": 527362.8401018,
+          "file": "sample_03\\frame_12.png",
+          "number": 48385,
+          "sdk_end_time64": 527362593
+        },
+        {
+          "received_s": 527362.9066952,
+          "file": "sample_03\\frame_13.png",
+          "number": 48386,
+          "sdk_end_time64": 527362656
+        },
+        {
+          "received_s": 527362.9748126,
+          "file": "sample_03\\frame_14.png",
+          "number": 48387,
+          "sdk_end_time64": 527362734
+        },
+        {
+          "received_s": 527363.0403854,
+          "file": "sample_03\\frame_15.png",
+          "number": 48388,
+          "sdk_end_time64": 527362796
+        },
+        {
+          "received_s": 527363.1073972,
+          "file": "sample_03\\frame_16.png",
+          "number": 48389,
+          "sdk_end_time64": 527362859
+        },
+        {
+          "received_s": 527363.1735917,
+          "file": "sample_03\\frame_17.png",
+          "number": 48390,
+          "sdk_end_time64": 527362921
+        },
+        {
+          "received_s": 527363.2416156,
+          "file": "sample_03\\frame_18.png",
+          "number": 48391,
+          "sdk_end_time64": 527363000
+        },
+        {
+          "received_s": 527363.3080248,
+          "file": "sample_03\\frame_19.png",
+          "number": 48392,
+          "sdk_end_time64": 527363062
+        },
+        {
+          "received_s": 527363.3756399,
+          "file": "sample_03\\frame_20.png",
+          "number": 48393,
+          "sdk_end_time64": 527363125
+        },
+        {
+          "received_s": 527363.4414932,
+          "file": "sample_03\\frame_21.png",
+          "number": 48394,
+          "sdk_end_time64": 527363187
+        },
+        {
+          "received_s": 527363.5112084,
+          "file": "sample_03\\frame_22.png",
+          "number": 48395,
+          "sdk_end_time64": 527363265
+        },
+        {
+          "received_s": 527363.5746094,
+          "file": "sample_03\\frame_23.png",
+          "number": 48396,
+          "sdk_end_time64": 527363328
+        },
+        {
+          "received_s": 527363.6414005,
+          "file": "sample_03\\frame_24.png",
+          "number": 48397,
+          "sdk_end_time64": 527363390
+        },
+        {
+          "received_s": 527363.7086966,
+          "file": "sample_03\\frame_25.png",
+          "number": 48398,
+          "sdk_end_time64": 527363468
+        },
+        {
+          "received_s": 527363.7747944,
+          "file": "sample_03\\frame_26.png",
+          "number": 48399,
+          "sdk_end_time64": 527363531
+        },
+        {
+          "received_s": 527363.8412253,
+          "file": "sample_03\\frame_27.png",
+          "number": 48400,
+          "sdk_end_time64": 527363593
+        },
+        {
+          "received_s": 527363.9077905,
+          "file": "sample_03\\frame_28.png",
+          "number": 48401,
+          "sdk_end_time64": 527363656
+        },
+        {
+          "received_s": 527363.975141,
+          "file": "sample_03\\frame_29.png",
+          "number": 48402,
+          "sdk_end_time64": 527363734
+        },
+        {
+          "received_s": 527364.0415901,
+          "file": "sample_03\\frame_30.png",
+          "number": 48403,
+          "sdk_end_time64": 527363796
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "sweep": "control_forward",
+      "dwell_s": 0.1,
+      "target_um": 625.4,
+      "from_um": 625.2,
+      "status": "complete",
+      "cycle_s": 1.3771229000994936,
+      "move_s": 0.49594599998090416,
+      "move_started_s": 527365.6146782,
+      "in_range_s": 527366.1106242,
+      "actual_z_um": 625.4,
+      "post_frames_z_um": 625.4,
+      "early_keys": [
+        [
+          48435,
+          527365937
+        ],
+        [
+          48440,
+          527366265
+        ]
+      ],
+      "late_keys": [
+        [
+          48450,
+          527366937
+        ],
+        [
+          48451,
+          527367000
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527365.3760517,
+          "file": "sample_04\\frame_00.png",
+          "number": 48423,
+          "sdk_end_time64": 527365125
+        },
+        {
+          "received_s": 527365.4425089,
+          "file": "sample_04\\frame_01.png",
+          "number": 48424,
+          "sdk_end_time64": 527365203
+        },
+        {
+          "received_s": 527365.5133812,
+          "file": "sample_04\\frame_02.png",
+          "number": 48425,
+          "sdk_end_time64": 527365265
+        },
+        {
+          "received_s": 527365.5764702,
+          "file": "sample_04\\frame_03.png",
+          "number": 48426,
+          "sdk_end_time64": 527365328
+        },
+        {
+          "received_s": 527365.6442422,
+          "file": "sample_04\\frame_04.png",
+          "number": 48427,
+          "sdk_end_time64": 527365390
+        },
+        {
+          "received_s": 527365.7096796,
+          "file": "sample_04\\frame_05.png",
+          "number": 48428,
+          "sdk_end_time64": 527365468
+        },
+        {
+          "received_s": 527365.7775616,
+          "file": "sample_04\\frame_06.png",
+          "number": 48429,
+          "sdk_end_time64": 527365531
+        },
+        {
+          "received_s": 527365.8437083,
+          "file": "sample_04\\frame_07.png",
+          "number": 48430,
+          "sdk_end_time64": 527365593
+        },
+        {
+          "received_s": 527365.9110213,
+          "file": "sample_04\\frame_08.png",
+          "number": 48431,
+          "sdk_end_time64": 527365656
+        },
+        {
+          "received_s": 527365.9769102,
+          "file": "sample_04\\frame_09.png",
+          "number": 48432,
+          "sdk_end_time64": 527365734
+        },
+        {
+          "received_s": 527366.0436105,
+          "file": "sample_04\\frame_10.png",
+          "number": 48433,
+          "sdk_end_time64": 527365796
+        },
+        {
+          "received_s": 527366.1101259,
+          "file": "sample_04\\frame_11.png",
+          "number": 48434,
+          "sdk_end_time64": 527365859
+        },
+        {
+          "received_s": 527366.1766961,
+          "file": "sample_04\\frame_12.png",
+          "number": 48435,
+          "sdk_end_time64": 527365937
+        },
+        {
+          "received_s": 527366.2439915,
+          "file": "sample_04\\frame_13.png",
+          "number": 48436,
+          "sdk_end_time64": 527366000
+        },
+        {
+          "received_s": 527366.3111247,
+          "file": "sample_04\\frame_14.png",
+          "number": 48437,
+          "sdk_end_time64": 527366062
+        },
+        {
+          "received_s": 527366.3780199,
+          "file": "sample_04\\frame_15.png",
+          "number": 48438,
+          "sdk_end_time64": 527366125
+        },
+        {
+          "received_s": 527366.4449114,
+          "file": "sample_04\\frame_16.png",
+          "number": 48439,
+          "sdk_end_time64": 527366203
+        },
+        {
+          "received_s": 527366.5129153,
+          "file": "sample_04\\frame_17.png",
+          "number": 48440,
+          "sdk_end_time64": 527366265
+        },
+        {
+          "received_s": 527366.5774566,
+          "file": "sample_04\\frame_18.png",
+          "number": 48441,
+          "sdk_end_time64": 527366328
+        },
+        {
+          "received_s": 527366.644605,
+          "file": "sample_04\\frame_19.png",
+          "number": 48442,
+          "sdk_end_time64": 527366390
+        },
+        {
+          "received_s": 527366.7109649,
+          "file": "sample_04\\frame_20.png",
+          "number": 48443,
+          "sdk_end_time64": 527366468
+        },
+        {
+          "received_s": 527366.7788328,
+          "file": "sample_04\\frame_21.png",
+          "number": 48444,
+          "sdk_end_time64": 527366531
+        },
+        {
+          "received_s": 527366.8446374,
+          "file": "sample_04\\frame_22.png",
+          "number": 48445,
+          "sdk_end_time64": 527366593
+        },
+        {
+          "received_s": 527366.9115246,
+          "file": "sample_04\\frame_23.png",
+          "number": 48446,
+          "sdk_end_time64": 527366671
+        },
+        {
+          "received_s": 527366.978008,
+          "file": "sample_04\\frame_24.png",
+          "number": 48447,
+          "sdk_end_time64": 527366734
+        },
+        {
+          "received_s": 527367.044576,
+          "file": "sample_04\\frame_25.png",
+          "number": 48448,
+          "sdk_end_time64": 527366796
+        },
+        {
+          "received_s": 527367.1116253,
+          "file": "sample_04\\frame_26.png",
+          "number": 48449,
+          "sdk_end_time64": 527366859
+        },
+        {
+          "received_s": 527367.1781225,
+          "file": "sample_04\\frame_27.png",
+          "number": 48450,
+          "sdk_end_time64": 527366937
+        },
+        {
+          "received_s": 527367.2449011,
+          "file": "sample_04\\frame_28.png",
+          "number": 48451,
+          "sdk_end_time64": 527367000
+        },
+        {
+          "received_s": 527367.3114489,
+          "file": "sample_04\\frame_29.png",
+          "number": 48452,
+          "sdk_end_time64": 527367062
+        },
+        {
+          "received_s": 527367.3797339,
+          "file": "sample_04\\frame_30.png",
+          "number": 48453,
+          "sdk_end_time64": 527367125
+        },
+        {
+          "received_s": 527367.4455736,
+          "file": "sample_04\\frame_31.png",
+          "number": 48454,
+          "sdk_end_time64": 527367203
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "sweep": "control_forward",
+      "dwell_s": 0.1,
+      "target_um": 625.6,
+      "from_um": 625.4,
+      "status": "complete",
+      "cycle_s": 1.2404092999640852,
+      "move_s": 0.48447349993512034,
+      "move_started_s": 527369.0197568,
+      "in_range_s": 527369.5042303,
+      "actual_z_um": 625.6,
+      "post_frames_z_um": 625.6,
+      "early_keys": [
+        [
+          48485,
+          527369265
+        ],
+        [
+          48489,
+          527369531
+        ]
+      ],
+      "late_keys": [
+        [
+          48499,
+          527370203
+        ],
+        [
+          48500,
+          527370265
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527368.7804974,
+          "file": "sample_05\\frame_00.png",
+          "number": 48474,
+          "sdk_end_time64": 527368531
+        },
+        {
+          "received_s": 527368.846569,
+          "file": "sample_05\\frame_01.png",
+          "number": 48475,
+          "sdk_end_time64": 527368593
+        },
+        {
+          "received_s": 527368.9150695,
+          "file": "sample_05\\frame_02.png",
+          "number": 48476,
+          "sdk_end_time64": 527368671
+        },
+        {
+          "received_s": 527368.9812027,
+          "file": "sample_05\\frame_03.png",
+          "number": 48477,
+          "sdk_end_time64": 527368734
+        },
+        {
+          "received_s": 527369.0472863,
+          "file": "sample_05\\frame_04.png",
+          "number": 48478,
+          "sdk_end_time64": 527368796
+        },
+        {
+          "received_s": 527369.1136746,
+          "file": "sample_05\\frame_05.png",
+          "number": 48479,
+          "sdk_end_time64": 527368859
+        },
+        {
+          "received_s": 527369.1806361,
+          "file": "sample_05\\frame_06.png",
+          "number": 48480,
+          "sdk_end_time64": 527368937
+        },
+        {
+          "received_s": 527369.247187,
+          "file": "sample_05\\frame_07.png",
+          "number": 48481,
+          "sdk_end_time64": 527369000
+        },
+        {
+          "received_s": 527369.3142217,
+          "file": "sample_05\\frame_08.png",
+          "number": 48482,
+          "sdk_end_time64": 527369062
+        },
+        {
+          "received_s": 527369.3809265,
+          "file": "sample_05\\frame_09.png",
+          "number": 48483,
+          "sdk_end_time64": 527369140
+        },
+        {
+          "received_s": 527369.4481988,
+          "file": "sample_05\\frame_10.png",
+          "number": 48484,
+          "sdk_end_time64": 527369203
+        },
+        {
+          "received_s": 527369.5168959,
+          "file": "sample_05\\frame_11.png",
+          "number": 48485,
+          "sdk_end_time64": 527369265
+        },
+        {
+          "received_s": 527369.5806068,
+          "file": "sample_05\\frame_12.png",
+          "number": 48486,
+          "sdk_end_time64": 527369328
+        },
+        {
+          "received_s": 527369.6486596,
+          "file": "sample_05\\frame_13.png",
+          "number": 48487,
+          "sdk_end_time64": 527369406
+        },
+        {
+          "received_s": 527369.7143139,
+          "file": "sample_05\\frame_14.png",
+          "number": 48488,
+          "sdk_end_time64": 527369468
+        },
+        {
+          "received_s": 527369.781585,
+          "file": "sample_05\\frame_15.png",
+          "number": 48489,
+          "sdk_end_time64": 527369531
+        },
+        {
+          "received_s": 527369.8479271,
+          "file": "sample_05\\frame_16.png",
+          "number": 48490,
+          "sdk_end_time64": 527369593
+        },
+        {
+          "received_s": 527369.9158053,
+          "file": "sample_05\\frame_17.png",
+          "number": 48491,
+          "sdk_end_time64": 527369671
+        },
+        {
+          "received_s": 527369.9815026,
+          "file": "sample_05\\frame_18.png",
+          "number": 48492,
+          "sdk_end_time64": 527369734
+        },
+        {
+          "received_s": 527370.0483315,
+          "file": "sample_05\\frame_19.png",
+          "number": 48493,
+          "sdk_end_time64": 527369796
+        },
+        {
+          "received_s": 527370.1144311,
+          "file": "sample_05\\frame_20.png",
+          "number": 48494,
+          "sdk_end_time64": 527369875
+        },
+        {
+          "received_s": 527370.1814989,
+          "file": "sample_05\\frame_21.png",
+          "number": 48495,
+          "sdk_end_time64": 527369937
+        },
+        {
+          "received_s": 527370.2483809,
+          "file": "sample_05\\frame_22.png",
+          "number": 48496,
+          "sdk_end_time64": 527370000
+        },
+        {
+          "received_s": 527370.3153486,
+          "file": "sample_05\\frame_23.png",
+          "number": 48497,
+          "sdk_end_time64": 527370062
+        },
+        {
+          "received_s": 527370.3817317,
+          "file": "sample_05\\frame_24.png",
+          "number": 48498,
+          "sdk_end_time64": 527370140
+        },
+        {
+          "received_s": 527370.4486895,
+          "file": "sample_05\\frame_25.png",
+          "number": 48499,
+          "sdk_end_time64": 527370203
+        },
+        {
+          "received_s": 527370.5177529,
+          "file": "sample_05\\frame_26.png",
+          "number": 48500,
+          "sdk_end_time64": 527370265
+        },
+        {
+          "received_s": 527370.5819623,
+          "file": "sample_05\\frame_27.png",
+          "number": 48501,
+          "sdk_end_time64": 527370328
+        },
+        {
+          "received_s": 527370.6496494,
+          "file": "sample_05\\frame_28.png",
+          "number": 48502,
+          "sdk_end_time64": 527370406
+        },
+        {
+          "received_s": 527370.7150867,
+          "file": "sample_05\\frame_29.png",
+          "number": 48503,
+          "sdk_end_time64": 527370468
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "sweep": "control_forward",
+      "dwell_s": 0.1,
+      "target_um": 625.8,
+      "from_um": 625.6,
+      "status": "complete",
+      "cycle_s": 1.2554335000459105,
+      "move_s": 0.49006640003062785,
+      "move_started_s": 527372.2116501,
+      "in_range_s": 527372.7017165,
+      "actual_z_um": 625.8,
+      "post_frames_z_um": 625.8,
+      "early_keys": [
+        [
+          48533,
+          527372468
+        ],
+        [
+          48537,
+          527372734
+        ]
+      ],
+      "late_keys": [
+        [
+          48547,
+          527373406
+        ],
+        [
+          48548,
+          527373468
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527371.9841982,
+          "file": "sample_06\\frame_00.png",
+          "number": 48522,
+          "sdk_end_time64": 527371734
+        },
+        {
+          "received_s": 527372.0501399,
+          "file": "sample_06\\frame_01.png",
+          "number": 48523,
+          "sdk_end_time64": 527371796
+        },
+        {
+          "received_s": 527372.1189259,
+          "file": "sample_06\\frame_02.png",
+          "number": 48524,
+          "sdk_end_time64": 527371875
+        },
+        {
+          "received_s": 527372.1841236,
+          "file": "sample_06\\frame_03.png",
+          "number": 48525,
+          "sdk_end_time64": 527371937
+        },
+        {
+          "received_s": 527372.2504804,
+          "file": "sample_06\\frame_04.png",
+          "number": 48526,
+          "sdk_end_time64": 527372000
+        },
+        {
+          "received_s": 527372.3168213,
+          "file": "sample_06\\frame_05.png",
+          "number": 48527,
+          "sdk_end_time64": 527372078
+        },
+        {
+          "received_s": 527372.3839254,
+          "file": "sample_06\\frame_06.png",
+          "number": 48528,
+          "sdk_end_time64": 527372140
+        },
+        {
+          "received_s": 527372.4500906,
+          "file": "sample_06\\frame_07.png",
+          "number": 48529,
+          "sdk_end_time64": 527372203
+        },
+        {
+          "received_s": 527372.5218896,
+          "file": "sample_06\\frame_08.png",
+          "number": 48530,
+          "sdk_end_time64": 527372265
+        },
+        {
+          "received_s": 527372.5859218,
+          "file": "sample_06\\frame_09.png",
+          "number": 48531,
+          "sdk_end_time64": 527372343
+        },
+        {
+          "received_s": 527372.6536924,
+          "file": "sample_06\\frame_10.png",
+          "number": 48532,
+          "sdk_end_time64": 527372406
+        },
+        {
+          "received_s": 527372.7194859,
+          "file": "sample_06\\frame_11.png",
+          "number": 48533,
+          "sdk_end_time64": 527372468
+        },
+        {
+          "received_s": 527372.7839487,
+          "file": "sample_06\\frame_12.png",
+          "number": 48534,
+          "sdk_end_time64": 527372531
+        },
+        {
+          "received_s": 527372.8534297,
+          "file": "sample_06\\frame_13.png",
+          "number": 48535,
+          "sdk_end_time64": 527372609
+        },
+        {
+          "received_s": 527372.9204908,
+          "file": "sample_06\\frame_14.png",
+          "number": 48536,
+          "sdk_end_time64": 527372671
+        },
+        {
+          "received_s": 527372.9863302,
+          "file": "sample_06\\frame_15.png",
+          "number": 48537,
+          "sdk_end_time64": 527372734
+        },
+        {
+          "received_s": 527373.0515674,
+          "file": "sample_06\\frame_16.png",
+          "number": 48538,
+          "sdk_end_time64": 527372796
+        },
+        {
+          "received_s": 527373.1322174,
+          "file": "sample_06\\frame_17.png",
+          "number": 48539,
+          "sdk_end_time64": 527372875
+        },
+        {
+          "received_s": 527373.1876985,
+          "file": "sample_06\\frame_18.png",
+          "number": 48540,
+          "sdk_end_time64": 527372937
+        },
+        {
+          "received_s": 527373.2526839,
+          "file": "sample_06\\frame_19.png",
+          "number": 48541,
+          "sdk_end_time64": 527373000
+        },
+        {
+          "received_s": 527373.331178,
+          "file": "sample_06\\frame_20.png",
+          "number": 48542,
+          "sdk_end_time64": 527373078
+        },
+        {
+          "received_s": 527373.3854567,
+          "file": "sample_06\\frame_21.png",
+          "number": 48543,
+          "sdk_end_time64": 527373140
+        },
+        {
+          "received_s": 527373.4540261,
+          "file": "sample_06\\frame_22.png",
+          "number": 48544,
+          "sdk_end_time64": 527373203
+        },
+        {
+          "received_s": 527373.5245294,
+          "file": "sample_06\\frame_23.png",
+          "number": 48545,
+          "sdk_end_time64": 527373265
+        },
+        {
+          "received_s": 527373.5863707,
+          "file": "sample_06\\frame_24.png",
+          "number": 48546,
+          "sdk_end_time64": 527373343
+        },
+        {
+          "received_s": 527373.65371,
+          "file": "sample_06\\frame_25.png",
+          "number": 48547,
+          "sdk_end_time64": 527373406
+        },
+        {
+          "received_s": 527373.7191339,
+          "file": "sample_06\\frame_26.png",
+          "number": 48548,
+          "sdk_end_time64": 527373468
+        },
+        {
+          "received_s": 527373.7877869,
+          "file": "sample_06\\frame_27.png",
+          "number": 48549,
+          "sdk_end_time64": 527373531
+        },
+        {
+          "received_s": 527373.8534317,
+          "file": "sample_06\\frame_28.png",
+          "number": 48550,
+          "sdk_end_time64": 527373609
+        },
+        {
+          "received_s": 527373.9233152,
+          "file": "sample_06\\frame_29.png",
+          "number": 48551,
+          "sdk_end_time64": 527373671
+        },
+        {
+          "received_s": 527373.9865093,
+          "file": "sample_06\\frame_30.png",
+          "number": 48552,
+          "sdk_end_time64": 527373734
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "sweep": "control_forward",
+      "dwell_s": 0.1,
+      "target_um": 626.0,
+      "from_um": 625.8,
+      "status": "complete",
+      "cycle_s": 1.2448801998980343,
+      "move_s": 0.4921183999394998,
+      "move_started_s": 527375.5468768,
+      "in_range_s": 527376.0389952,
+      "actual_z_um": 626.0,
+      "post_frames_z_um": 626.0,
+      "early_keys": [
+        [
+          48583,
+          527375812
+        ],
+        [
+          48587,
+          527376078
+        ]
+      ],
+      "late_keys": [
+        [
+          48597,
+          527376734
+        ],
+        [
+          48598,
+          527376812
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527375.3208797,
+          "file": "sample_07\\frame_00.png",
+          "number": 48572,
+          "sdk_end_time64": 527375078
+        },
+        {
+          "received_s": 527375.3873613,
+          "file": "sample_07\\frame_01.png",
+          "number": 48573,
+          "sdk_end_time64": 527375140
+        },
+        {
+          "received_s": 527375.4564242,
+          "file": "sample_07\\frame_02.png",
+          "number": 48574,
+          "sdk_end_time64": 527375203
+        },
+        {
+          "received_s": 527375.5261156,
+          "file": "sample_07\\frame_03.png",
+          "number": 48575,
+          "sdk_end_time64": 527375281
+        },
+        {
+          "received_s": 527375.58948,
+          "file": "sample_07\\frame_04.png",
+          "number": 48576,
+          "sdk_end_time64": 527375343
+        },
+        {
+          "received_s": 527375.6547596,
+          "file": "sample_07\\frame_05.png",
+          "number": 48577,
+          "sdk_end_time64": 527375406
+        },
+        {
+          "received_s": 527375.7207558,
+          "file": "sample_07\\frame_06.png",
+          "number": 48578,
+          "sdk_end_time64": 527375468
+        },
+        {
+          "received_s": 527375.7878336,
+          "file": "sample_07\\frame_07.png",
+          "number": 48579,
+          "sdk_end_time64": 527375546
+        },
+        {
+          "received_s": 527375.8543281,
+          "file": "sample_07\\frame_08.png",
+          "number": 48580,
+          "sdk_end_time64": 527375609
+        },
+        {
+          "received_s": 527375.9205114,
+          "file": "sample_07\\frame_09.png",
+          "number": 48581,
+          "sdk_end_time64": 527375671
+        },
+        {
+          "received_s": 527375.9883841,
+          "file": "sample_07\\frame_10.png",
+          "number": 48582,
+          "sdk_end_time64": 527375734
+        },
+        {
+          "received_s": 527376.0540831,
+          "file": "sample_07\\frame_11.png",
+          "number": 48583,
+          "sdk_end_time64": 527375812
+        },
+        {
+          "received_s": 527376.1212353,
+          "file": "sample_07\\frame_12.png",
+          "number": 48584,
+          "sdk_end_time64": 527375875
+        },
+        {
+          "received_s": 527376.1884197,
+          "file": "sample_07\\frame_13.png",
+          "number": 48585,
+          "sdk_end_time64": 527375937
+        },
+        {
+          "received_s": 527376.2545582,
+          "file": "sample_07\\frame_14.png",
+          "number": 48586,
+          "sdk_end_time64": 527376015
+        },
+        {
+          "received_s": 527376.3214936,
+          "file": "sample_07\\frame_15.png",
+          "number": 48587,
+          "sdk_end_time64": 527376078
+        },
+        {
+          "received_s": 527376.3895566,
+          "file": "sample_07\\frame_16.png",
+          "number": 48588,
+          "sdk_end_time64": 527376140
+        },
+        {
+          "received_s": 527376.4557327,
+          "file": "sample_07\\frame_17.png",
+          "number": 48589,
+          "sdk_end_time64": 527376203
+        },
+        {
+          "received_s": 527376.5244767,
+          "file": "sample_07\\frame_18.png",
+          "number": 48590,
+          "sdk_end_time64": 527376281
+        },
+        {
+          "received_s": 527376.5894627,
+          "file": "sample_07\\frame_19.png",
+          "number": 48591,
+          "sdk_end_time64": 527376343
+        },
+        {
+          "received_s": 527376.6555324,
+          "file": "sample_07\\frame_20.png",
+          "number": 48592,
+          "sdk_end_time64": 527376406
+        },
+        {
+          "received_s": 527376.7216761,
+          "file": "sample_07\\frame_21.png",
+          "number": 48593,
+          "sdk_end_time64": 527376468
+        },
+        {
+          "received_s": 527376.7884793,
+          "file": "sample_07\\frame_22.png",
+          "number": 48594,
+          "sdk_end_time64": 527376546
+        },
+        {
+          "received_s": 527376.8576885,
+          "file": "sample_07\\frame_23.png",
+          "number": 48595,
+          "sdk_end_time64": 527376609
+        },
+        {
+          "received_s": 527376.9241428,
+          "file": "sample_07\\frame_24.png",
+          "number": 48596,
+          "sdk_end_time64": 527376671
+        },
+        {
+          "received_s": 527376.9942457,
+          "file": "sample_07\\frame_25.png",
+          "number": 48597,
+          "sdk_end_time64": 527376734
+        },
+        {
+          "received_s": 527377.0564139,
+          "file": "sample_07\\frame_26.png",
+          "number": 48598,
+          "sdk_end_time64": 527376812
+        },
+        {
+          "received_s": 527377.1249722,
+          "file": "sample_07\\frame_27.png",
+          "number": 48599,
+          "sdk_end_time64": 527376875
+        },
+        {
+          "received_s": 527377.1921481,
+          "file": "sample_07\\frame_28.png",
+          "number": 48600,
+          "sdk_end_time64": 527376937
+        },
+        {
+          "received_s": 527377.2594115,
+          "file": "sample_07\\frame_29.png",
+          "number": 48601,
+          "sdk_end_time64": 527377015
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "sweep": "fast_reverse",
+      "dwell_s": 0.0,
+      "target_um": 626.0,
+      "from_um": 626.0,
+      "status": "complete",
+      "cycle_s": 0.6815494000911713,
+      "move_s": 0.19669549993705004,
+      "move_started_s": 527378.6650773,
+      "in_range_s": 527378.8617728,
+      "actual_z_um": 626.0,
+      "post_frames_z_um": 626.0,
+      "early_keys": [
+        [
+          48626,
+          527378671
+        ],
+        [
+          48627,
+          527378750
+        ]
+      ],
+      "late_keys": [
+        [
+          48637,
+          527379406
+        ],
+        [
+          48638,
+          527379484
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527378.5281307,
+          "file": "sample_08\\frame_00.png",
+          "number": 48620,
+          "sdk_end_time64": 527378281
+        },
+        {
+          "received_s": 527378.5908653,
+          "file": "sample_08\\frame_01.png",
+          "number": 48621,
+          "sdk_end_time64": 527378343
+        },
+        {
+          "received_s": 527378.6572573,
+          "file": "sample_08\\frame_02.png",
+          "number": 48622,
+          "sdk_end_time64": 527378406
+        },
+        {
+          "received_s": 527378.7233878,
+          "file": "sample_08\\frame_03.png",
+          "number": 48623,
+          "sdk_end_time64": 527378484
+        },
+        {
+          "received_s": 527378.7904122,
+          "file": "sample_08\\frame_04.png",
+          "number": 48624,
+          "sdk_end_time64": 527378546
+        },
+        {
+          "received_s": 527378.8575044,
+          "file": "sample_08\\frame_05.png",
+          "number": 48625,
+          "sdk_end_time64": 527378609
+        },
+        {
+          "received_s": 527378.923498,
+          "file": "sample_08\\frame_06.png",
+          "number": 48626,
+          "sdk_end_time64": 527378671
+        },
+        {
+          "received_s": 527378.9905361,
+          "file": "sample_08\\frame_07.png",
+          "number": 48627,
+          "sdk_end_time64": 527378750
+        },
+        {
+          "received_s": 527379.0571095,
+          "file": "sample_08\\frame_08.png",
+          "number": 48628,
+          "sdk_end_time64": 527378812
+        },
+        {
+          "received_s": 527379.1250102,
+          "file": "sample_08\\frame_09.png",
+          "number": 48629,
+          "sdk_end_time64": 527378875
+        },
+        {
+          "received_s": 527379.1904806,
+          "file": "sample_08\\frame_10.png",
+          "number": 48630,
+          "sdk_end_time64": 527378937
+        },
+        {
+          "received_s": 527379.2571038,
+          "file": "sample_08\\frame_11.png",
+          "number": 48631,
+          "sdk_end_time64": 527379015
+        },
+        {
+          "received_s": 527379.3239531,
+          "file": "sample_08\\frame_12.png",
+          "number": 48632,
+          "sdk_end_time64": 527379078
+        },
+        {
+          "received_s": 527379.3910424,
+          "file": "sample_08\\frame_13.png",
+          "number": 48633,
+          "sdk_end_time64": 527379140
+        },
+        {
+          "received_s": 527379.4589008,
+          "file": "sample_08\\frame_14.png",
+          "number": 48634,
+          "sdk_end_time64": 527379218
+        },
+        {
+          "received_s": 527379.528648,
+          "file": "sample_08\\frame_15.png",
+          "number": 48635,
+          "sdk_end_time64": 527379281
+        },
+        {
+          "received_s": 527379.5926199,
+          "file": "sample_08\\frame_16.png",
+          "number": 48636,
+          "sdk_end_time64": 527379343
+        },
+        {
+          "received_s": 527379.6588942,
+          "file": "sample_08\\frame_17.png",
+          "number": 48637,
+          "sdk_end_time64": 527379406
+        },
+        {
+          "received_s": 527379.7248215,
+          "file": "sample_08\\frame_18.png",
+          "number": 48638,
+          "sdk_end_time64": 527379484
+        },
+        {
+          "received_s": 527379.7913408,
+          "file": "sample_08\\frame_19.png",
+          "number": 48639,
+          "sdk_end_time64": 527379546
+        },
+        {
+          "received_s": 527379.8594735,
+          "file": "sample_08\\frame_20.png",
+          "number": 48640,
+          "sdk_end_time64": 527379609
+        },
+        {
+          "received_s": 527379.9250283,
+          "file": "sample_08\\frame_21.png",
+          "number": 48641,
+          "sdk_end_time64": 527379671
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "sweep": "fast_reverse",
+      "dwell_s": 0.0,
+      "target_um": 625.8,
+      "from_um": 626.0,
+      "status": "complete",
+      "cycle_s": 0.8346161000663415,
+      "move_s": 0.3715131999924779,
+      "move_started_s": 527380.995065,
+      "in_range_s": 527381.3665782,
+      "actual_z_um": 625.8,
+      "post_frames_z_um": 625.8,
+      "early_keys": [
+        [
+          48663,
+          527381140
+        ],
+        [
+          48664,
+          527381218
+        ]
+      ],
+      "late_keys": [
+        [
+          48674,
+          527381875
+        ],
+        [
+          48675,
+          527381953
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527380.8601321,
+          "file": "sample_09\\frame_00.png",
+          "number": 48655,
+          "sdk_end_time64": 527380609
+        },
+        {
+          "received_s": 527380.9270476,
+          "file": "sample_09\\frame_01.png",
+          "number": 48656,
+          "sdk_end_time64": 527380671
+        },
+        {
+          "received_s": 527380.9955961,
+          "file": "sample_09\\frame_02.png",
+          "number": 48657,
+          "sdk_end_time64": 527380750
+        },
+        {
+          "received_s": 527381.0605401,
+          "file": "sample_09\\frame_03.png",
+          "number": 48658,
+          "sdk_end_time64": 527380812
+        },
+        {
+          "received_s": 527381.1285754,
+          "file": "sample_09\\frame_04.png",
+          "number": 48659,
+          "sdk_end_time64": 527380875
+        },
+        {
+          "received_s": 527381.1937395,
+          "file": "sample_09\\frame_05.png",
+          "number": 48660,
+          "sdk_end_time64": 527380953
+        },
+        {
+          "received_s": 527381.2600591,
+          "file": "sample_09\\frame_06.png",
+          "number": 48661,
+          "sdk_end_time64": 527381015
+        },
+        {
+          "received_s": 527381.3268294,
+          "file": "sample_09\\frame_07.png",
+          "number": 48662,
+          "sdk_end_time64": 527381078
+        },
+        {
+          "received_s": 527381.3933405,
+          "file": "sample_09\\frame_08.png",
+          "number": 48663,
+          "sdk_end_time64": 527381140
+        },
+        {
+          "received_s": 527381.4603597,
+          "file": "sample_09\\frame_09.png",
+          "number": 48664,
+          "sdk_end_time64": 527381218
+        },
+        {
+          "received_s": 527381.5307976,
+          "file": "sample_09\\frame_10.png",
+          "number": 48665,
+          "sdk_end_time64": 527381281
+        },
+        {
+          "received_s": 527381.5941466,
+          "file": "sample_09\\frame_11.png",
+          "number": 48666,
+          "sdk_end_time64": 527381343
+        },
+        {
+          "received_s": 527381.6599767,
+          "file": "sample_09\\frame_12.png",
+          "number": 48667,
+          "sdk_end_time64": 527381406
+        },
+        {
+          "received_s": 527381.7273792,
+          "file": "sample_09\\frame_13.png",
+          "number": 48668,
+          "sdk_end_time64": 527381484
+        },
+        {
+          "received_s": 527381.7945601,
+          "file": "sample_09\\frame_14.png",
+          "number": 48669,
+          "sdk_end_time64": 527381546
+        },
+        {
+          "received_s": 527381.8608404,
+          "file": "sample_09\\frame_15.png",
+          "number": 48670,
+          "sdk_end_time64": 527381609
+        },
+        {
+          "received_s": 527381.9280151,
+          "file": "sample_09\\frame_16.png",
+          "number": 48671,
+          "sdk_end_time64": 527381687
+        },
+        {
+          "received_s": 527382.0004773,
+          "file": "sample_09\\frame_17.png",
+          "number": 48672,
+          "sdk_end_time64": 527381750
+        },
+        {
+          "received_s": 527382.0631299,
+          "file": "sample_09\\frame_18.png",
+          "number": 48673,
+          "sdk_end_time64": 527381812
+        },
+        {
+          "received_s": 527382.127877,
+          "file": "sample_09\\frame_19.png",
+          "number": 48674,
+          "sdk_end_time64": 527381875
+        },
+        {
+          "received_s": 527382.1947179,
+          "file": "sample_09\\frame_20.png",
+          "number": 48675,
+          "sdk_end_time64": 527381953
+        },
+        {
+          "received_s": 527382.2604686,
+          "file": "sample_09\\frame_21.png",
+          "number": 48676,
+          "sdk_end_time64": 527382015
+        },
+        {
+          "received_s": 527382.3278941,
+          "file": "sample_09\\frame_22.png",
+          "number": 48677,
+          "sdk_end_time64": 527382078
+        },
+        {
+          "received_s": 527382.3954473,
+          "file": "sample_09\\frame_23.png",
+          "number": 48678,
+          "sdk_end_time64": 527382140
+        },
+        {
+          "received_s": 527382.4620525,
+          "file": "sample_09\\frame_24.png",
+          "number": 48679,
+          "sdk_end_time64": 527382218
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "sweep": "fast_reverse",
+      "dwell_s": 0.0,
+      "target_um": 625.6,
+      "from_um": 625.8,
+      "status": "complete",
+      "cycle_s": 0.8249934000195935,
+      "move_s": 0.3729594999458641,
+      "move_started_s": 527383.6690233,
+      "in_range_s": 527384.0419828,
+      "actual_z_um": 625.6,
+      "post_frames_z_um": 625.6,
+      "early_keys": [
+        [
+          48703,
+          527383812
+        ],
+        [
+          48704,
+          527383890
+        ]
+      ],
+      "late_keys": [
+        [
+          48714,
+          527384546
+        ],
+        [
+          48715,
+          527384609
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527383.5380355,
+          "file": "sample_10\\frame_00.png",
+          "number": 48695,
+          "sdk_end_time64": 527383281
+        },
+        {
+          "received_s": 527383.5959041,
+          "file": "sample_10\\frame_01.png",
+          "number": 48696,
+          "sdk_end_time64": 527383343
+        },
+        {
+          "received_s": 527383.6624486,
+          "file": "sample_10\\frame_02.png",
+          "number": 48697,
+          "sdk_end_time64": 527383421
+        },
+        {
+          "received_s": 527383.7287186,
+          "file": "sample_10\\frame_03.png",
+          "number": 48698,
+          "sdk_end_time64": 527383484
+        },
+        {
+          "received_s": 527383.7959503,
+          "file": "sample_10\\frame_04.png",
+          "number": 48699,
+          "sdk_end_time64": 527383546
+        },
+        {
+          "received_s": 527383.8618538,
+          "file": "sample_10\\frame_05.png",
+          "number": 48700,
+          "sdk_end_time64": 527383609
+        },
+        {
+          "received_s": 527383.9290318,
+          "file": "sample_10\\frame_06.png",
+          "number": 48701,
+          "sdk_end_time64": 527383687
+        },
+        {
+          "received_s": 527383.9961038,
+          "file": "sample_10\\frame_07.png",
+          "number": 48702,
+          "sdk_end_time64": 527383750
+        },
+        {
+          "received_s": 527384.0623714,
+          "file": "sample_10\\frame_08.png",
+          "number": 48703,
+          "sdk_end_time64": 527383812
+        },
+        {
+          "received_s": 527384.1289176,
+          "file": "sample_10\\frame_09.png",
+          "number": 48704,
+          "sdk_end_time64": 527383890
+        },
+        {
+          "received_s": 527384.1956616,
+          "file": "sample_10\\frame_10.png",
+          "number": 48705,
+          "sdk_end_time64": 527383953
+        },
+        {
+          "received_s": 527384.2629049,
+          "file": "sample_10\\frame_11.png",
+          "number": 48706,
+          "sdk_end_time64": 527384015
+        },
+        {
+          "received_s": 527384.3302479,
+          "file": "sample_10\\frame_12.png",
+          "number": 48707,
+          "sdk_end_time64": 527384078
+        },
+        {
+          "received_s": 527384.3966764,
+          "file": "sample_10\\frame_13.png",
+          "number": 48708,
+          "sdk_end_time64": 527384156
+        },
+        {
+          "received_s": 527384.4625812,
+          "file": "sample_10\\frame_14.png",
+          "number": 48709,
+          "sdk_end_time64": 527384218
+        },
+        {
+          "received_s": 527384.5295708,
+          "file": "sample_10\\frame_15.png",
+          "number": 48710,
+          "sdk_end_time64": 527384281
+        },
+        {
+          "received_s": 527384.5985333,
+          "file": "sample_10\\frame_16.png",
+          "number": 48711,
+          "sdk_end_time64": 527384343
+        },
+        {
+          "received_s": 527384.6669692,
+          "file": "sample_10\\frame_17.png",
+          "number": 48712,
+          "sdk_end_time64": 527384421
+        },
+        {
+          "received_s": 527384.7336903,
+          "file": "sample_10\\frame_18.png",
+          "number": 48713,
+          "sdk_end_time64": 527384484
+        },
+        {
+          "received_s": 527384.797492,
+          "file": "sample_10\\frame_19.png",
+          "number": 48714,
+          "sdk_end_time64": 527384546
+        },
+        {
+          "received_s": 527384.8639011,
+          "file": "sample_10\\frame_20.png",
+          "number": 48715,
+          "sdk_end_time64": 527384609
+        },
+        {
+          "received_s": 527384.931692,
+          "file": "sample_10\\frame_21.png",
+          "number": 48716,
+          "sdk_end_time64": 527384687
+        },
+        {
+          "received_s": 527385.0009666,
+          "file": "sample_10\\frame_22.png",
+          "number": 48717,
+          "sdk_end_time64": 527384750
+        },
+        {
+          "received_s": 527385.0708807,
+          "file": "sample_10\\frame_23.png",
+          "number": 48718,
+          "sdk_end_time64": 527384812
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "sweep": "fast_reverse",
+      "dwell_s": 0.0,
+      "target_um": 625.4,
+      "from_um": 625.6,
+      "status": "complete",
+      "cycle_s": 0.8437682000221685,
+      "move_s": 0.3935521000530571,
+      "move_started_s": 527386.2696419,
+      "in_range_s": 527386.663194,
+      "actual_z_um": 625.4,
+      "post_frames_z_um": 625.4,
+      "early_keys": [
+        [
+          48742,
+          527386421
+        ],
+        [
+          48743,
+          527386484
+        ]
+      ],
+      "late_keys": [
+        [
+          48753,
+          527387156
+        ],
+        [
+          48754,
+          527387218
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527386.1335494,
+          "file": "sample_11\\frame_00.png",
+          "number": 48734,
+          "sdk_end_time64": 527385890
+        },
+        {
+          "received_s": 527386.1976263,
+          "file": "sample_11\\frame_01.png",
+          "number": 48735,
+          "sdk_end_time64": 527385953
+        },
+        {
+          "received_s": 527386.2652888,
+          "file": "sample_11\\frame_02.png",
+          "number": 48736,
+          "sdk_end_time64": 527386015
+        },
+        {
+          "received_s": 527386.3325332,
+          "file": "sample_11\\frame_03.png",
+          "number": 48737,
+          "sdk_end_time64": 527386078
+        },
+        {
+          "received_s": 527386.4003894,
+          "file": "sample_11\\frame_04.png",
+          "number": 48738,
+          "sdk_end_time64": 527386156
+        },
+        {
+          "received_s": 527386.4667526,
+          "file": "sample_11\\frame_05.png",
+          "number": 48739,
+          "sdk_end_time64": 527386218
+        },
+        {
+          "received_s": 527386.5389979,
+          "file": "sample_11\\frame_06.png",
+          "number": 48740,
+          "sdk_end_time64": 527386281
+        },
+        {
+          "received_s": 527386.6040389,
+          "file": "sample_11\\frame_07.png",
+          "number": 48741,
+          "sdk_end_time64": 527386359
+        },
+        {
+          "received_s": 527386.6677356,
+          "file": "sample_11\\frame_08.png",
+          "number": 48742,
+          "sdk_end_time64": 527386421
+        },
+        {
+          "received_s": 527386.7347401,
+          "file": "sample_11\\frame_09.png",
+          "number": 48743,
+          "sdk_end_time64": 527386484
+        },
+        {
+          "received_s": 527386.7996738,
+          "file": "sample_11\\frame_10.png",
+          "number": 48744,
+          "sdk_end_time64": 527386546
+        },
+        {
+          "received_s": 527386.8694999,
+          "file": "sample_11\\frame_11.png",
+          "number": 48745,
+          "sdk_end_time64": 527386625
+        },
+        {
+          "received_s": 527386.9340381,
+          "file": "sample_11\\frame_12.png",
+          "number": 48746,
+          "sdk_end_time64": 527386687
+        },
+        {
+          "received_s": 527387.0011329,
+          "file": "sample_11\\frame_13.png",
+          "number": 48747,
+          "sdk_end_time64": 527386750
+        },
+        {
+          "received_s": 527387.0680379,
+          "file": "sample_11\\frame_14.png",
+          "number": 48748,
+          "sdk_end_time64": 527386812
+        },
+        {
+          "received_s": 527387.1342904,
+          "file": "sample_11\\frame_15.png",
+          "number": 48749,
+          "sdk_end_time64": 527386890
+        },
+        {
+          "received_s": 527387.2012424,
+          "file": "sample_11\\frame_16.png",
+          "number": 48750,
+          "sdk_end_time64": 527386953
+        },
+        {
+          "received_s": 527387.2670017,
+          "file": "sample_11\\frame_17.png",
+          "number": 48751,
+          "sdk_end_time64": 527387015
+        },
+        {
+          "received_s": 527387.3339187,
+          "file": "sample_11\\frame_18.png",
+          "number": 48752,
+          "sdk_end_time64": 527387078
+        },
+        {
+          "received_s": 527387.3998391,
+          "file": "sample_11\\frame_19.png",
+          "number": 48753,
+          "sdk_end_time64": 527387156
+        },
+        {
+          "received_s": 527387.4660701,
+          "file": "sample_11\\frame_20.png",
+          "number": 48754,
+          "sdk_end_time64": 527387218
+        },
+        {
+          "received_s": 527387.5370704,
+          "file": "sample_11\\frame_21.png",
+          "number": 48755,
+          "sdk_end_time64": 527387281
+        },
+        {
+          "received_s": 527387.6035026,
+          "file": "sample_11\\frame_22.png",
+          "number": 48756,
+          "sdk_end_time64": 527387359
+        },
+        {
+          "received_s": 527387.6681397,
+          "file": "sample_11\\frame_23.png",
+          "number": 48757,
+          "sdk_end_time64": 527387421
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "sweep": "fast_reverse",
+      "dwell_s": 0.0,
+      "target_um": 625.2,
+      "from_um": 625.4,
+      "status": "complete",
+      "cycle_s": 0.8407489999663085,
+      "move_s": 0.37706840003374964,
+      "move_started_s": 527388.8810198,
+      "in_range_s": 527389.2580882,
+      "actual_z_um": 625.2,
+      "post_frames_z_um": 625.2,
+      "early_keys": [
+        [
+          48781,
+          527389015
+        ],
+        [
+          48782,
+          527389093
+        ]
+      ],
+      "late_keys": [
+        [
+          48792,
+          527389750
+        ],
+        [
+          48793,
+          527389828
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527388.7414072,
+          "file": "sample_12\\frame_00.png",
+          "number": 48773,
+          "sdk_end_time64": 527388484
+        },
+        {
+          "received_s": 527388.8011784,
+          "file": "sample_12\\frame_01.png",
+          "number": 48774,
+          "sdk_end_time64": 527388546
+        },
+        {
+          "received_s": 527388.8698612,
+          "file": "sample_12\\frame_02.png",
+          "number": 48775,
+          "sdk_end_time64": 527388625
+        },
+        {
+          "received_s": 527388.9377058,
+          "file": "sample_12\\frame_03.png",
+          "number": 48776,
+          "sdk_end_time64": 527388687
+        },
+        {
+          "received_s": 527389.0045814,
+          "file": "sample_12\\frame_04.png",
+          "number": 48777,
+          "sdk_end_time64": 527388750
+        },
+        {
+          "received_s": 527389.0703193,
+          "file": "sample_12\\frame_05.png",
+          "number": 48778,
+          "sdk_end_time64": 527388828
+        },
+        {
+          "received_s": 527389.1356386,
+          "file": "sample_12\\frame_06.png",
+          "number": 48779,
+          "sdk_end_time64": 527388890
+        },
+        {
+          "received_s": 527389.2036105,
+          "file": "sample_12\\frame_07.png",
+          "number": 48780,
+          "sdk_end_time64": 527388953
+        },
+        {
+          "received_s": 527389.2687651,
+          "file": "sample_12\\frame_08.png",
+          "number": 48781,
+          "sdk_end_time64": 527389015
+        },
+        {
+          "received_s": 527389.3357007,
+          "file": "sample_12\\frame_09.png",
+          "number": 48782,
+          "sdk_end_time64": 527389093
+        },
+        {
+          "received_s": 527389.4034397,
+          "file": "sample_12\\frame_10.png",
+          "number": 48783,
+          "sdk_end_time64": 527389156
+        },
+        {
+          "received_s": 527389.4709419,
+          "file": "sample_12\\frame_11.png",
+          "number": 48784,
+          "sdk_end_time64": 527389218
+        },
+        {
+          "received_s": 527389.5410357,
+          "file": "sample_12\\frame_12.png",
+          "number": 48785,
+          "sdk_end_time64": 527389281
+        },
+        {
+          "received_s": 527389.6035991,
+          "file": "sample_12\\frame_13.png",
+          "number": 48786,
+          "sdk_end_time64": 527389359
+        },
+        {
+          "received_s": 527389.668618,
+          "file": "sample_12\\frame_14.png",
+          "number": 48787,
+          "sdk_end_time64": 527389421
+        },
+        {
+          "received_s": 527389.7358024,
+          "file": "sample_12\\frame_15.png",
+          "number": 48788,
+          "sdk_end_time64": 527389484
+        },
+        {
+          "received_s": 527389.8034704,
+          "file": "sample_12\\frame_16.png",
+          "number": 48789,
+          "sdk_end_time64": 527389562
+        },
+        {
+          "received_s": 527389.8697915,
+          "file": "sample_12\\frame_17.png",
+          "number": 48790,
+          "sdk_end_time64": 527389625
+        },
+        {
+          "received_s": 527389.9367672,
+          "file": "sample_12\\frame_18.png",
+          "number": 48791,
+          "sdk_end_time64": 527389687
+        },
+        {
+          "received_s": 527390.0026514,
+          "file": "sample_12\\frame_19.png",
+          "number": 48792,
+          "sdk_end_time64": 527389750
+        },
+        {
+          "received_s": 527390.0710722,
+          "file": "sample_12\\frame_20.png",
+          "number": 48793,
+          "sdk_end_time64": 527389828
+        },
+        {
+          "received_s": 527390.136504,
+          "file": "sample_12\\frame_21.png",
+          "number": 48794,
+          "sdk_end_time64": 527389890
+        },
+        {
+          "received_s": 527390.2040832,
+          "file": "sample_12\\frame_22.png",
+          "number": 48795,
+          "sdk_end_time64": 527389953
+        },
+        {
+          "received_s": 527390.2710989,
+          "file": "sample_12\\frame_23.png",
+          "number": 48796,
+          "sdk_end_time64": 527390015
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "sweep": "fast_reverse",
+      "dwell_s": 0.0,
+      "target_um": 625.0,
+      "from_um": 625.2,
+      "status": "complete",
+      "cycle_s": 0.8313663000008091,
+      "move_s": 0.37327850004658103,
+      "move_started_s": 527391.4810584,
+      "in_range_s": 527391.8543369,
+      "actual_z_um": 625.0,
+      "post_frames_z_um": 625.0,
+      "early_keys": [
+        [
+          48820,
+          527391625
+        ],
+        [
+          48821,
+          527391687
+        ]
+      ],
+      "late_keys": [
+        [
+          48831,
+          527392359
+        ],
+        [
+          48832,
+          527392421
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527391.3426922,
+          "file": "sample_13\\frame_00.png",
+          "number": 48812,
+          "sdk_end_time64": 527391093
+        },
+        {
+          "received_s": 527391.4036911,
+          "file": "sample_13\\frame_01.png",
+          "number": 48813,
+          "sdk_end_time64": 527391156
+        },
+        {
+          "received_s": 527391.4724137,
+          "file": "sample_13\\frame_02.png",
+          "number": 48814,
+          "sdk_end_time64": 527391218
+        },
+        {
+          "received_s": 527391.5392739,
+          "file": "sample_13\\frame_03.png",
+          "number": 48815,
+          "sdk_end_time64": 527391296
+        },
+        {
+          "received_s": 527391.6036252,
+          "file": "sample_13\\frame_04.png",
+          "number": 48816,
+          "sdk_end_time64": 527391359
+        },
+        {
+          "received_s": 527391.6691413,
+          "file": "sample_13\\frame_05.png",
+          "number": 48817,
+          "sdk_end_time64": 527391421
+        },
+        {
+          "received_s": 527391.7360685,
+          "file": "sample_13\\frame_06.png",
+          "number": 48818,
+          "sdk_end_time64": 527391484
+        },
+        {
+          "received_s": 527391.8034507,
+          "file": "sample_13\\frame_07.png",
+          "number": 48819,
+          "sdk_end_time64": 527391562
+        },
+        {
+          "received_s": 527391.869646,
+          "file": "sample_13\\frame_08.png",
+          "number": 48820,
+          "sdk_end_time64": 527391625
+        },
+        {
+          "received_s": 527391.9362388,
+          "file": "sample_13\\frame_09.png",
+          "number": 48821,
+          "sdk_end_time64": 527391687
+        },
+        {
+          "received_s": 527392.0043019,
+          "file": "sample_13\\frame_10.png",
+          "number": 48822,
+          "sdk_end_time64": 527391750
+        },
+        {
+          "received_s": 527392.0704238,
+          "file": "sample_13\\frame_11.png",
+          "number": 48823,
+          "sdk_end_time64": 527391828
+        },
+        {
+          "received_s": 527392.136094,
+          "file": "sample_13\\frame_12.png",
+          "number": 48824,
+          "sdk_end_time64": 527391890
+        },
+        {
+          "received_s": 527392.2037043,
+          "file": "sample_13\\frame_13.png",
+          "number": 48825,
+          "sdk_end_time64": 527391953
+        },
+        {
+          "received_s": 527392.2699274,
+          "file": "sample_13\\frame_14.png",
+          "number": 48826,
+          "sdk_end_time64": 527392031
+        },
+        {
+          "received_s": 527392.3370972,
+          "file": "sample_13\\frame_15.png",
+          "number": 48827,
+          "sdk_end_time64": 527392093
+        },
+        {
+          "received_s": 527392.4034027,
+          "file": "sample_13\\frame_16.png",
+          "number": 48828,
+          "sdk_end_time64": 527392156
+        },
+        {
+          "received_s": 527392.4703491,
+          "file": "sample_13\\frame_17.png",
+          "number": 48829,
+          "sdk_end_time64": 527392218
+        },
+        {
+          "received_s": 527392.5394134,
+          "file": "sample_13\\frame_18.png",
+          "number": 48830,
+          "sdk_end_time64": 527392296
+        },
+        {
+          "received_s": 527392.6039165,
+          "file": "sample_13\\frame_19.png",
+          "number": 48831,
+          "sdk_end_time64": 527392359
+        },
+        {
+          "received_s": 527392.6705479,
+          "file": "sample_13\\frame_20.png",
+          "number": 48832,
+          "sdk_end_time64": 527392421
+        },
+        {
+          "received_s": 527392.7373155,
+          "file": "sample_13\\frame_21.png",
+          "number": 48833,
+          "sdk_end_time64": 527392484
+        },
+        {
+          "received_s": 527392.8043843,
+          "file": "sample_13\\frame_22.png",
+          "number": 48834,
+          "sdk_end_time64": 527392562
+        },
+        {
+          "received_s": 527392.871044,
+          "file": "sample_13\\frame_23.png",
+          "number": 48835,
+          "sdk_end_time64": 527392625
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "sweep": "fast_reverse",
+      "dwell_s": 0.0,
+      "target_um": 624.8,
+      "from_um": 625.0,
+      "status": "complete",
+      "cycle_s": 0.8393661000300199,
+      "move_s": 0.3774240000639111,
+      "move_started_s": 527394.0029797,
+      "in_range_s": 527394.3804037,
+      "actual_z_um": 624.8,
+      "post_frames_z_um": 624.8,
+      "early_keys": [
+        [
+          48858,
+          527394156
+        ],
+        [
+          48859,
+          527394218
+        ]
+      ],
+      "late_keys": [
+        [
+          48869,
+          527394890
+        ],
+        [
+          48870,
+          527394953
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527393.8714746,
+          "file": "sample_14\\frame_00.png",
+          "number": 48850,
+          "sdk_end_time64": 527393625
+        },
+        {
+          "received_s": 527393.939078,
+          "file": "sample_14\\frame_01.png",
+          "number": 48851,
+          "sdk_end_time64": 527393687
+        },
+        {
+          "received_s": 527394.0063862,
+          "file": "sample_14\\frame_02.png",
+          "number": 48852,
+          "sdk_end_time64": 527393765
+        },
+        {
+          "received_s": 527394.0718407,
+          "file": "sample_14\\frame_03.png",
+          "number": 48853,
+          "sdk_end_time64": 527393828
+        },
+        {
+          "received_s": 527394.1385693,
+          "file": "sample_14\\frame_04.png",
+          "number": 48854,
+          "sdk_end_time64": 527393890
+        },
+        {
+          "received_s": 527394.2051159,
+          "file": "sample_14\\frame_05.png",
+          "number": 48855,
+          "sdk_end_time64": 527393953
+        },
+        {
+          "received_s": 527394.2717685,
+          "file": "sample_14\\frame_06.png",
+          "number": 48856,
+          "sdk_end_time64": 527394031
+        },
+        {
+          "received_s": 527394.3393551,
+          "file": "sample_14\\frame_07.png",
+          "number": 48857,
+          "sdk_end_time64": 527394093
+        },
+        {
+          "received_s": 527394.4061096,
+          "file": "sample_14\\frame_08.png",
+          "number": 48858,
+          "sdk_end_time64": 527394156
+        },
+        {
+          "received_s": 527394.4727802,
+          "file": "sample_14\\frame_09.png",
+          "number": 48859,
+          "sdk_end_time64": 527394218
+        },
+        {
+          "received_s": 527394.5416157,
+          "file": "sample_14\\frame_10.png",
+          "number": 48860,
+          "sdk_end_time64": 527394296
+        },
+        {
+          "received_s": 527394.6074663,
+          "file": "sample_14\\frame_11.png",
+          "number": 48861,
+          "sdk_end_time64": 527394359
+        },
+        {
+          "received_s": 527394.6733901,
+          "file": "sample_14\\frame_12.png",
+          "number": 48862,
+          "sdk_end_time64": 527394421
+        },
+        {
+          "received_s": 527394.7397986,
+          "file": "sample_14\\frame_13.png",
+          "number": 48863,
+          "sdk_end_time64": 527394500
+        },
+        {
+          "received_s": 527394.8061318,
+          "file": "sample_14\\frame_14.png",
+          "number": 48864,
+          "sdk_end_time64": 527394562
+        },
+        {
+          "received_s": 527394.8727889,
+          "file": "sample_14\\frame_15.png",
+          "number": 48865,
+          "sdk_end_time64": 527394625
+        },
+        {
+          "received_s": 527394.9398496,
+          "file": "sample_14\\frame_16.png",
+          "number": 48866,
+          "sdk_end_time64": 527394687
+        },
+        {
+          "received_s": 527395.0063942,
+          "file": "sample_14\\frame_17.png",
+          "number": 48867,
+          "sdk_end_time64": 527394765
+        },
+        {
+          "received_s": 527395.0734331,
+          "file": "sample_14\\frame_18.png",
+          "number": 48868,
+          "sdk_end_time64": 527394828
+        },
+        {
+          "received_s": 527395.1395709,
+          "file": "sample_14\\frame_19.png",
+          "number": 48869,
+          "sdk_end_time64": 527394890
+        },
+        {
+          "received_s": 527395.2064216,
+          "file": "sample_14\\frame_20.png",
+          "number": 48870,
+          "sdk_end_time64": 527394953
+        },
+        {
+          "received_s": 527395.273538,
+          "file": "sample_14\\frame_21.png",
+          "number": 48871,
+          "sdk_end_time64": 527395031
+        },
+        {
+          "received_s": 527395.3410694,
+          "file": "sample_14\\frame_22.png",
+          "number": 48872,
+          "sdk_end_time64": 527395093
+        },
+        {
+          "received_s": 527395.4074554,
+          "file": "sample_14\\frame_23.png",
+          "number": 48873,
+          "sdk_end_time64": 527395156
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "sweep": "fast_forward",
+      "dwell_s": 0.0,
+      "target_um": 624.8,
+      "from_um": 624.8,
+      "status": "complete",
+      "cycle_s": 0.6288604999426752,
+      "move_s": 0.18139150005299598,
+      "move_started_s": 527396.5350233,
+      "in_range_s": 527396.7164148,
+      "actual_z_um": 624.8,
+      "post_frames_z_um": 624.8,
+      "early_keys": [
+        [
+          48893,
+          527396500
+        ],
+        [
+          48894,
+          527396562
+        ]
+      ],
+      "late_keys": [
+        [
+          48904,
+          527397234
+        ],
+        [
+          48905,
+          527397296
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527396.4082176,
+          "file": "sample_15\\frame_00.png",
+          "number": 48888,
+          "sdk_end_time64": 527396156
+        },
+        {
+          "received_s": 527396.4747787,
+          "file": "sample_15\\frame_01.png",
+          "number": 48889,
+          "sdk_end_time64": 527396234
+        },
+        {
+          "received_s": 527396.5420564,
+          "file": "sample_15\\frame_02.png",
+          "number": 48890,
+          "sdk_end_time64": 527396296
+        },
+        {
+          "received_s": 527396.6079945,
+          "file": "sample_15\\frame_03.png",
+          "number": 48891,
+          "sdk_end_time64": 527396359
+        },
+        {
+          "received_s": 527396.6747427,
+          "file": "sample_15\\frame_04.png",
+          "number": 48892,
+          "sdk_end_time64": 527396421
+        },
+        {
+          "received_s": 527396.7417121,
+          "file": "sample_15\\frame_05.png",
+          "number": 48893,
+          "sdk_end_time64": 527396500
+        },
+        {
+          "received_s": 527396.8079423,
+          "file": "sample_15\\frame_06.png",
+          "number": 48894,
+          "sdk_end_time64": 527396562
+        },
+        {
+          "received_s": 527396.8747981,
+          "file": "sample_15\\frame_07.png",
+          "number": 48895,
+          "sdk_end_time64": 527396625
+        },
+        {
+          "received_s": 527396.9447356,
+          "file": "sample_15\\frame_08.png",
+          "number": 48896,
+          "sdk_end_time64": 527396703
+        },
+        {
+          "received_s": 527397.00946,
+          "file": "sample_15\\frame_09.png",
+          "number": 48897,
+          "sdk_end_time64": 527396765
+        },
+        {
+          "received_s": 527397.0768298,
+          "file": "sample_15\\frame_10.png",
+          "number": 48898,
+          "sdk_end_time64": 527396828
+        },
+        {
+          "received_s": 527397.1427006,
+          "file": "sample_15\\frame_11.png",
+          "number": 48899,
+          "sdk_end_time64": 527396890
+        },
+        {
+          "received_s": 527397.2089309,
+          "file": "sample_15\\frame_12.png",
+          "number": 48900,
+          "sdk_end_time64": 527396968
+        },
+        {
+          "received_s": 527397.2753801,
+          "file": "sample_15\\frame_13.png",
+          "number": 48901,
+          "sdk_end_time64": 527397031
+        },
+        {
+          "received_s": 527397.3425479,
+          "file": "sample_15\\frame_14.png",
+          "number": 48902,
+          "sdk_end_time64": 527397093
+        },
+        {
+          "received_s": 527397.4086518,
+          "file": "sample_15\\frame_15.png",
+          "number": 48903,
+          "sdk_end_time64": 527397156
+        },
+        {
+          "received_s": 527397.4753986,
+          "file": "sample_15\\frame_16.png",
+          "number": 48904,
+          "sdk_end_time64": 527397234
+        },
+        {
+          "received_s": 527397.5475785,
+          "file": "sample_15\\frame_17.png",
+          "number": 48905,
+          "sdk_end_time64": 527397296
+        },
+        {
+          "received_s": 527397.6102122,
+          "file": "sample_15\\frame_18.png",
+          "number": 48906,
+          "sdk_end_time64": 527397359
+        },
+        {
+          "received_s": 527397.6783983,
+          "file": "sample_15\\frame_19.png",
+          "number": 48907,
+          "sdk_end_time64": 527397437
+        },
+        {
+          "received_s": 527397.7441782,
+          "file": "sample_15\\frame_20.png",
+          "number": 48908,
+          "sdk_end_time64": 527397500
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "sweep": "fast_forward",
+      "dwell_s": 0.0,
+      "target_um": 625.0,
+      "from_um": 624.8,
+      "status": "complete",
+      "cycle_s": 0.8286323000211269,
+      "move_s": 0.381168800056912,
+      "move_started_s": 527398.827131,
+      "in_range_s": 527399.2082998,
+      "actual_z_um": 625.0,
+      "post_frames_z_um": 625.0,
+      "early_keys": [
+        [
+          48930,
+          527398968
+        ],
+        [
+          48931,
+          527399031
+        ]
+      ],
+      "late_keys": [
+        [
+          48941,
+          527399703
+        ],
+        [
+          48942,
+          527399765
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527398.6836167,
+          "file": "sample_16\\frame_00.png",
+          "number": 48922,
+          "sdk_end_time64": 527398437
+        },
+        {
+          "received_s": 527398.7443153,
+          "file": "sample_16\\frame_01.png",
+          "number": 48923,
+          "sdk_end_time64": 527398500
+        },
+        {
+          "received_s": 527398.810239,
+          "file": "sample_16\\frame_02.png",
+          "number": 48924,
+          "sdk_end_time64": 527398562
+        },
+        {
+          "received_s": 527398.877586,
+          "file": "sample_16\\frame_03.png",
+          "number": 48925,
+          "sdk_end_time64": 527398625
+        },
+        {
+          "received_s": 527398.9436173,
+          "file": "sample_16\\frame_04.png",
+          "number": 48926,
+          "sdk_end_time64": 527398703
+        },
+        {
+          "received_s": 527399.01027,
+          "file": "sample_16\\frame_05.png",
+          "number": 48927,
+          "sdk_end_time64": 527398765
+        },
+        {
+          "received_s": 527399.0769932,
+          "file": "sample_16\\frame_06.png",
+          "number": 48928,
+          "sdk_end_time64": 527398828
+        },
+        {
+          "received_s": 527399.1443818,
+          "file": "sample_16\\frame_07.png",
+          "number": 48929,
+          "sdk_end_time64": 527398890
+        },
+        {
+          "received_s": 527399.2107987,
+          "file": "sample_16\\frame_08.png",
+          "number": 48930,
+          "sdk_end_time64": 527398968
+        },
+        {
+          "received_s": 527399.2805567,
+          "file": "sample_16\\frame_09.png",
+          "number": 48931,
+          "sdk_end_time64": 527399031
+        },
+        {
+          "received_s": 527399.3463778,
+          "file": "sample_16\\frame_10.png",
+          "number": 48932,
+          "sdk_end_time64": 527399093
+        },
+        {
+          "received_s": 527399.4119332,
+          "file": "sample_16\\frame_11.png",
+          "number": 48933,
+          "sdk_end_time64": 527399171
+        },
+        {
+          "received_s": 527399.4778448,
+          "file": "sample_16\\frame_12.png",
+          "number": 48934,
+          "sdk_end_time64": 527399234
+        },
+        {
+          "received_s": 527399.5454062,
+          "file": "sample_16\\frame_13.png",
+          "number": 48935,
+          "sdk_end_time64": 527399296
+        },
+        {
+          "received_s": 527399.6116388,
+          "file": "sample_16\\frame_14.png",
+          "number": 48936,
+          "sdk_end_time64": 527399359
+        },
+        {
+          "received_s": 527399.6781091,
+          "file": "sample_16\\frame_15.png",
+          "number": 48937,
+          "sdk_end_time64": 527399437
+        },
+        {
+          "received_s": 527399.7447225,
+          "file": "sample_16\\frame_16.png",
+          "number": 48938,
+          "sdk_end_time64": 527399500
+        },
+        {
+          "received_s": 527399.8135134,
+          "file": "sample_16\\frame_17.png",
+          "number": 48939,
+          "sdk_end_time64": 527399562
+        },
+        {
+          "received_s": 527399.8790822,
+          "file": "sample_16\\frame_18.png",
+          "number": 48940,
+          "sdk_end_time64": 527399625
+        },
+        {
+          "received_s": 527399.9444888,
+          "file": "sample_16\\frame_19.png",
+          "number": 48941,
+          "sdk_end_time64": 527399703
+        },
+        {
+          "received_s": 527400.0113088,
+          "file": "sample_16\\frame_20.png",
+          "number": 48942,
+          "sdk_end_time64": 527399765
+        },
+        {
+          "received_s": 527400.0779349,
+          "file": "sample_16\\frame_21.png",
+          "number": 48943,
+          "sdk_end_time64": 527399828
+        },
+        {
+          "received_s": 527400.1449145,
+          "file": "sample_16\\frame_22.png",
+          "number": 48944,
+          "sdk_end_time64": 527399906
+        },
+        {
+          "received_s": 527400.2118171,
+          "file": "sample_16\\frame_23.png",
+          "number": 48945,
+          "sdk_end_time64": 527399968
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "sweep": "fast_forward",
+      "dwell_s": 0.0,
+      "target_um": 625.2,
+      "from_um": 625.0,
+      "status": "complete",
+      "cycle_s": 0.8378344000084326,
+      "move_s": 0.37136470002587885,
+      "move_started_s": 527401.4311113,
+      "in_range_s": 527401.802476,
+      "actual_z_um": 625.2,
+      "post_frames_z_um": 625.2,
+      "early_keys": [
+        [
+          48969,
+          527401562
+        ],
+        [
+          48970,
+          527401640
+        ]
+      ],
+      "late_keys": [
+        [
+          48980,
+          527402296
+        ],
+        [
+          48981,
+          527402375
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527401.2805126,
+          "file": "sample_17\\frame_00.png",
+          "number": 48961,
+          "sdk_end_time64": 527401031
+        },
+        {
+          "received_s": 527401.3460221,
+          "file": "sample_17\\frame_01.png",
+          "number": 48962,
+          "sdk_end_time64": 527401093
+        },
+        {
+          "received_s": 527401.4133375,
+          "file": "sample_17\\frame_02.png",
+          "number": 48963,
+          "sdk_end_time64": 527401171
+        },
+        {
+          "received_s": 527401.48063,
+          "file": "sample_17\\frame_03.png",
+          "number": 48964,
+          "sdk_end_time64": 527401234
+        },
+        {
+          "received_s": 527401.5467927,
+          "file": "sample_17\\frame_04.png",
+          "number": 48965,
+          "sdk_end_time64": 527401296
+        },
+        {
+          "received_s": 527401.6131891,
+          "file": "sample_17\\frame_05.png",
+          "number": 48966,
+          "sdk_end_time64": 527401359
+        },
+        {
+          "received_s": 527401.6799227,
+          "file": "sample_17\\frame_06.png",
+          "number": 48967,
+          "sdk_end_time64": 527401437
+        },
+        {
+          "received_s": 527401.7474567,
+          "file": "sample_17\\frame_07.png",
+          "number": 48968,
+          "sdk_end_time64": 527401500
+        },
+        {
+          "received_s": 527401.8134126,
+          "file": "sample_17\\frame_08.png",
+          "number": 48969,
+          "sdk_end_time64": 527401562
+        },
+        {
+          "received_s": 527401.8803632,
+          "file": "sample_17\\frame_09.png",
+          "number": 48970,
+          "sdk_end_time64": 527401640
+        },
+        {
+          "received_s": 527401.9476588,
+          "file": "sample_17\\frame_10.png",
+          "number": 48971,
+          "sdk_end_time64": 527401703
+        },
+        {
+          "received_s": 527402.0153241,
+          "file": "sample_17\\frame_11.png",
+          "number": 48972,
+          "sdk_end_time64": 527401765
+        },
+        {
+          "received_s": 527402.0812451,
+          "file": "sample_17\\frame_12.png",
+          "number": 48973,
+          "sdk_end_time64": 527401828
+        },
+        {
+          "received_s": 527402.1474005,
+          "file": "sample_17\\frame_13.png",
+          "number": 48974,
+          "sdk_end_time64": 527401906
+        },
+        {
+          "received_s": 527402.2136682,
+          "file": "sample_17\\frame_14.png",
+          "number": 48975,
+          "sdk_end_time64": 527401968
+        },
+        {
+          "received_s": 527402.2813485,
+          "file": "sample_17\\frame_15.png",
+          "number": 48976,
+          "sdk_end_time64": 527402031
+        },
+        {
+          "received_s": 527402.3473426,
+          "file": "sample_17\\frame_16.png",
+          "number": 48977,
+          "sdk_end_time64": 527402093
+        },
+        {
+          "received_s": 527402.4144637,
+          "file": "sample_17\\frame_17.png",
+          "number": 48978,
+          "sdk_end_time64": 527402171
+        },
+        {
+          "received_s": 527402.4809685,
+          "file": "sample_17\\frame_18.png",
+          "number": 48979,
+          "sdk_end_time64": 527402234
+        },
+        {
+          "received_s": 527402.550174,
+          "file": "sample_17\\frame_19.png",
+          "number": 48980,
+          "sdk_end_time64": 527402296
+        },
+        {
+          "received_s": 527402.6141332,
+          "file": "sample_17\\frame_20.png",
+          "number": 48981,
+          "sdk_end_time64": 527402375
+        },
+        {
+          "received_s": 527402.6809439,
+          "file": "sample_17\\frame_21.png",
+          "number": 48982,
+          "sdk_end_time64": 527402437
+        },
+        {
+          "received_s": 527402.7496506,
+          "file": "sample_17\\frame_22.png",
+          "number": 48983,
+          "sdk_end_time64": 527402500
+        },
+        {
+          "received_s": 527402.8155745,
+          "file": "sample_17\\frame_23.png",
+          "number": 48984,
+          "sdk_end_time64": 527402562
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "sweep": "fast_forward",
+      "dwell_s": 0.0,
+      "target_um": 625.4,
+      "from_um": 625.2,
+      "status": "complete",
+      "cycle_s": 0.8387565999291837,
+      "move_s": 0.37106180004775524,
+      "move_started_s": 527403.9630859,
+      "in_range_s": 527404.3341477,
+      "actual_z_um": 625.4,
+      "post_frames_z_um": 625.4,
+      "early_keys": [
+        [
+          49007,
+          527404109
+        ],
+        [
+          49008,
+          527404171
+        ]
+      ],
+      "late_keys": [
+        [
+          49018,
+          527404843
+        ],
+        [
+          49019,
+          527404906
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527403.8157894,
+          "file": "sample_18\\frame_00.png",
+          "number": 48999,
+          "sdk_end_time64": 527403562
+        },
+        {
+          "received_s": 527403.8827295,
+          "file": "sample_18\\frame_01.png",
+          "number": 49000,
+          "sdk_end_time64": 527403640
+        },
+        {
+          "received_s": 527403.9508249,
+          "file": "sample_18\\frame_02.png",
+          "number": 49001,
+          "sdk_end_time64": 527403703
+        },
+        {
+          "received_s": 527404.0163037,
+          "file": "sample_18\\frame_03.png",
+          "number": 49002,
+          "sdk_end_time64": 527403765
+        },
+        {
+          "received_s": 527404.082789,
+          "file": "sample_18\\frame_04.png",
+          "number": 49003,
+          "sdk_end_time64": 527403843
+        },
+        {
+          "received_s": 527404.1496696,
+          "file": "sample_18\\frame_05.png",
+          "number": 49004,
+          "sdk_end_time64": 527403906
+        },
+        {
+          "received_s": 527404.2157119,
+          "file": "sample_18\\frame_06.png",
+          "number": 49005,
+          "sdk_end_time64": 527403968
+        },
+        {
+          "received_s": 527404.2832731,
+          "file": "sample_18\\frame_07.png",
+          "number": 49006,
+          "sdk_end_time64": 527404031
+        },
+        {
+          "received_s": 527404.3496194,
+          "file": "sample_18\\frame_08.png",
+          "number": 49007,
+          "sdk_end_time64": 527404109
+        },
+        {
+          "received_s": 527404.4167968,
+          "file": "sample_18\\frame_09.png",
+          "number": 49008,
+          "sdk_end_time64": 527404171
+        },
+        {
+          "received_s": 527404.4850704,
+          "file": "sample_18\\frame_10.png",
+          "number": 49009,
+          "sdk_end_time64": 527404234
+        },
+        {
+          "received_s": 527404.5553111,
+          "file": "sample_18\\frame_11.png",
+          "number": 49010,
+          "sdk_end_time64": 527404296
+        },
+        {
+          "received_s": 527404.6168185,
+          "file": "sample_18\\frame_12.png",
+          "number": 49011,
+          "sdk_end_time64": 527404375
+        },
+        {
+          "received_s": 527404.6836368,
+          "file": "sample_18\\frame_13.png",
+          "number": 49012,
+          "sdk_end_time64": 527404437
+        },
+        {
+          "received_s": 527404.7502214,
+          "file": "sample_18\\frame_14.png",
+          "number": 49013,
+          "sdk_end_time64": 527404500
+        },
+        {
+          "received_s": 527404.8171534,
+          "file": "sample_18\\frame_15.png",
+          "number": 49014,
+          "sdk_end_time64": 527404578
+        },
+        {
+          "received_s": 527404.8851612,
+          "file": "sample_18\\frame_16.png",
+          "number": 49015,
+          "sdk_end_time64": 527404640
+        },
+        {
+          "received_s": 527404.9521283,
+          "file": "sample_18\\frame_17.png",
+          "number": 49016,
+          "sdk_end_time64": 527404703
+        },
+        {
+          "received_s": 527405.0179966,
+          "file": "sample_18\\frame_18.png",
+          "number": 49017,
+          "sdk_end_time64": 527404765
+        },
+        {
+          "received_s": 527405.0851482,
+          "file": "sample_18\\frame_19.png",
+          "number": 49018,
+          "sdk_end_time64": 527404843
+        },
+        {
+          "received_s": 527405.1509591,
+          "file": "sample_18\\frame_20.png",
+          "number": 49019,
+          "sdk_end_time64": 527404906
+        },
+        {
+          "received_s": 527405.2189724,
+          "file": "sample_18\\frame_21.png",
+          "number": 49020,
+          "sdk_end_time64": 527404968
+        },
+        {
+          "received_s": 527405.2861331,
+          "file": "sample_18\\frame_22.png",
+          "number": 49021,
+          "sdk_end_time64": 527405031
+        },
+        {
+          "received_s": 527405.3525307,
+          "file": "sample_18\\frame_23.png",
+          "number": 49022,
+          "sdk_end_time64": 527405109
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "sweep": "fast_forward",
+      "dwell_s": 0.0,
+      "target_um": 625.6,
+      "from_um": 625.4,
+      "status": "complete",
+      "cycle_s": 0.836702200002037,
+      "move_s": 0.381497299997136,
+      "move_started_s": 527406.697388,
+      "in_range_s": 527407.0788853,
+      "actual_z_um": 625.6,
+      "post_frames_z_um": 625.6,
+      "early_keys": [
+        [
+          49048,
+          527406843
+        ],
+        [
+          49049,
+          527406906
+        ]
+      ],
+      "late_keys": [
+        [
+          49059,
+          527407578
+        ],
+        [
+          49060,
+          527407640
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527406.5552534,
+          "file": "sample_19\\frame_00.png",
+          "number": 49040,
+          "sdk_end_time64": 527406312
+        },
+        {
+          "received_s": 527406.6210033,
+          "file": "sample_19\\frame_01.png",
+          "number": 49041,
+          "sdk_end_time64": 527406375
+        },
+        {
+          "received_s": 527406.6889319,
+          "file": "sample_19\\frame_02.png",
+          "number": 49042,
+          "sdk_end_time64": 527406437
+        },
+        {
+          "received_s": 527406.753647,
+          "file": "sample_19\\frame_03.png",
+          "number": 49043,
+          "sdk_end_time64": 527406500
+        },
+        {
+          "received_s": 527406.8234703,
+          "file": "sample_19\\frame_04.png",
+          "number": 49044,
+          "sdk_end_time64": 527406578
+        },
+        {
+          "received_s": 527406.8874947,
+          "file": "sample_19\\frame_05.png",
+          "number": 49045,
+          "sdk_end_time64": 527406640
+        },
+        {
+          "received_s": 527406.9558881,
+          "file": "sample_19\\frame_06.png",
+          "number": 49046,
+          "sdk_end_time64": 527406703
+        },
+        {
+          "received_s": 527407.022305,
+          "file": "sample_19\\frame_07.png",
+          "number": 49047,
+          "sdk_end_time64": 527406765
+        },
+        {
+          "received_s": 527407.0885487,
+          "file": "sample_19\\frame_08.png",
+          "number": 49048,
+          "sdk_end_time64": 527406843
+        },
+        {
+          "received_s": 527407.1537562,
+          "file": "sample_19\\frame_09.png",
+          "number": 49049,
+          "sdk_end_time64": 527406906
+        },
+        {
+          "received_s": 527407.2198614,
+          "file": "sample_19\\frame_10.png",
+          "number": 49050,
+          "sdk_end_time64": 527406968
+        },
+        {
+          "received_s": 527407.286795,
+          "file": "sample_19\\frame_11.png",
+          "number": 49051,
+          "sdk_end_time64": 527407046
+        },
+        {
+          "received_s": 527407.3529604,
+          "file": "sample_19\\frame_12.png",
+          "number": 49052,
+          "sdk_end_time64": 527407109
+        },
+        {
+          "received_s": 527407.4218723,
+          "file": "sample_19\\frame_13.png",
+          "number": 49053,
+          "sdk_end_time64": 527407171
+        },
+        {
+          "received_s": 527407.487295,
+          "file": "sample_19\\frame_14.png",
+          "number": 49054,
+          "sdk_end_time64": 527407234
+        },
+        {
+          "received_s": 527407.5533021,
+          "file": "sample_19\\frame_15.png",
+          "number": 49055,
+          "sdk_end_time64": 527407312
+        },
+        {
+          "received_s": 527407.6205738,
+          "file": "sample_19\\frame_16.png",
+          "number": 49056,
+          "sdk_end_time64": 527407375
+        },
+        {
+          "received_s": 527407.6868152,
+          "file": "sample_19\\frame_17.png",
+          "number": 49057,
+          "sdk_end_time64": 527407437
+        },
+        {
+          "received_s": 527407.7534553,
+          "file": "sample_19\\frame_18.png",
+          "number": 49058,
+          "sdk_end_time64": 527407500
+        },
+        {
+          "received_s": 527407.8202975,
+          "file": "sample_19\\frame_19.png",
+          "number": 49059,
+          "sdk_end_time64": 527407578
+        },
+        {
+          "received_s": 527407.8866597,
+          "file": "sample_19\\frame_20.png",
+          "number": 49060,
+          "sdk_end_time64": 527407640
+        },
+        {
+          "received_s": 527407.9533043,
+          "file": "sample_19\\frame_21.png",
+          "number": 49061,
+          "sdk_end_time64": 527407703
+        },
+        {
+          "received_s": 527408.0234325,
+          "file": "sample_19\\frame_22.png",
+          "number": 49062,
+          "sdk_end_time64": 527407765
+        },
+        {
+          "received_s": 527408.0874228,
+          "file": "sample_19\\frame_23.png",
+          "number": 49063,
+          "sdk_end_time64": 527407843
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "sweep": "fast_forward",
+      "dwell_s": 0.0,
+      "target_um": 625.8,
+      "from_um": 625.6,
+      "status": "complete",
+      "cycle_s": 0.905992400017567,
+      "move_s": 0.3660938000539318,
+      "move_started_s": 527409.3290421,
+      "in_range_s": 527409.6951359,
+      "actual_z_um": 625.8,
+      "post_frames_z_um": 625.8,
+      "early_keys": [
+        [
+          49088,
+          527409515
+        ],
+        [
+          49089,
+          527409578
+        ]
+      ],
+      "late_keys": [
+        [
+          49099,
+          527410234
+        ],
+        [
+          49100,
+          527410312
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527409.1550247,
+          "file": "sample_20\\frame_00.png",
+          "number": 49079,
+          "sdk_end_time64": 527408906
+        },
+        {
+          "received_s": 527409.2215157,
+          "file": "sample_20\\frame_01.png",
+          "number": 49080,
+          "sdk_end_time64": 527408968
+        },
+        {
+          "received_s": 527409.2882251,
+          "file": "sample_20\\frame_02.png",
+          "number": 49081,
+          "sdk_end_time64": 527409046
+        },
+        {
+          "received_s": 527409.3549139,
+          "file": "sample_20\\frame_03.png",
+          "number": 49082,
+          "sdk_end_time64": 527409109
+        },
+        {
+          "received_s": 527409.4210459,
+          "file": "sample_20\\frame_04.png",
+          "number": 49083,
+          "sdk_end_time64": 527409171
+        },
+        {
+          "received_s": 527409.4880887,
+          "file": "sample_20\\frame_05.png",
+          "number": 49084,
+          "sdk_end_time64": 527409234
+        },
+        {
+          "received_s": 527409.5549872,
+          "file": "sample_20\\frame_06.png",
+          "number": 49085,
+          "sdk_end_time64": 527409312
+        },
+        {
+          "received_s": 527409.62158,
+          "file": "sample_20\\frame_07.png",
+          "number": 49086,
+          "sdk_end_time64": 527409375
+        },
+        {
+          "received_s": 527409.6879474,
+          "file": "sample_20\\frame_08.png",
+          "number": 49087,
+          "sdk_end_time64": 527409437
+        },
+        {
+          "received_s": 527409.7549567,
+          "file": "sample_20\\frame_09.png",
+          "number": 49088,
+          "sdk_end_time64": 527409515
+        },
+        {
+          "received_s": 527409.823784,
+          "file": "sample_20\\frame_10.png",
+          "number": 49089,
+          "sdk_end_time64": 527409578
+        },
+        {
+          "received_s": 527409.8893495,
+          "file": "sample_20\\frame_11.png",
+          "number": 49090,
+          "sdk_end_time64": 527409640
+        },
+        {
+          "received_s": 527409.9573209,
+          "file": "sample_20\\frame_12.png",
+          "number": 49091,
+          "sdk_end_time64": 527409703
+        },
+        {
+          "received_s": 527410.0229716,
+          "file": "sample_20\\frame_13.png",
+          "number": 49092,
+          "sdk_end_time64": 527409781
+        },
+        {
+          "received_s": 527410.0895344,
+          "file": "sample_20\\frame_14.png",
+          "number": 49093,
+          "sdk_end_time64": 527409843
+        },
+        {
+          "received_s": 527410.1573091,
+          "file": "sample_20\\frame_15.png",
+          "number": 49094,
+          "sdk_end_time64": 527409906
+        },
+        {
+          "received_s": 527410.2236328,
+          "file": "sample_20\\frame_16.png",
+          "number": 49095,
+          "sdk_end_time64": 527409968
+        },
+        {
+          "received_s": 527410.2897013,
+          "file": "sample_20\\frame_17.png",
+          "number": 49096,
+          "sdk_end_time64": 527410046
+        },
+        {
+          "received_s": 527410.3572089,
+          "file": "sample_20\\frame_18.png",
+          "number": 49097,
+          "sdk_end_time64": 527410109
+        },
+        {
+          "received_s": 527410.4226368,
+          "file": "sample_20\\frame_19.png",
+          "number": 49098,
+          "sdk_end_time64": 527410171
+        },
+        {
+          "received_s": 527410.4895051,
+          "file": "sample_20\\frame_20.png",
+          "number": 49099,
+          "sdk_end_time64": 527410234
+        },
+        {
+          "received_s": 527410.556733,
+          "file": "sample_20\\frame_21.png",
+          "number": 49100,
+          "sdk_end_time64": 527410312
+        },
+        {
+          "received_s": 527410.6230539,
+          "file": "sample_20\\frame_22.png",
+          "number": 49101,
+          "sdk_end_time64": 527410375
+        },
+        {
+          "received_s": 527410.6908764,
+          "file": "sample_20\\frame_23.png",
+          "number": 49102,
+          "sdk_end_time64": 527410437
+        },
+        {
+          "received_s": 527410.7558776,
+          "file": "sample_20\\frame_24.png",
+          "number": 49103,
+          "sdk_end_time64": 527410515
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "sweep": "fast_forward",
+      "dwell_s": 0.0,
+      "target_um": 626.0,
+      "from_um": 625.8,
+      "status": "complete",
+      "cycle_s": 0.8385703000240028,
+      "move_s": 0.37307199998758733,
+      "move_started_s": 527411.9690933,
+      "in_range_s": 527412.3421653,
+      "actual_z_um": 626.0,
+      "post_frames_z_um": 626.0,
+      "early_keys": [
+        [
+          49127,
+          527412109
+        ],
+        [
+          49128,
+          527412171
+        ]
+      ],
+      "late_keys": [
+        [
+          49138,
+          527412843
+        ],
+        [
+          49139,
+          527412906
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527411.8254748,
+          "file": "sample_21\\frame_00.png",
+          "number": 49119,
+          "sdk_end_time64": 527411578
+        },
+        {
+          "received_s": 527411.8899423,
+          "file": "sample_21\\frame_01.png",
+          "number": 49120,
+          "sdk_end_time64": 527411640
+        },
+        {
+          "received_s": 527411.9571639,
+          "file": "sample_21\\frame_02.png",
+          "number": 49121,
+          "sdk_end_time64": 527411703
+        },
+        {
+          "received_s": 527412.0237114,
+          "file": "sample_21\\frame_03.png",
+          "number": 49122,
+          "sdk_end_time64": 527411781
+        },
+        {
+          "received_s": 527412.0906278,
+          "file": "sample_21\\frame_04.png",
+          "number": 49123,
+          "sdk_end_time64": 527411843
+        },
+        {
+          "received_s": 527412.1568726,
+          "file": "sample_21\\frame_05.png",
+          "number": 49124,
+          "sdk_end_time64": 527411906
+        },
+        {
+          "received_s": 527412.2234584,
+          "file": "sample_21\\frame_06.png",
+          "number": 49125,
+          "sdk_end_time64": 527411984
+        },
+        {
+          "received_s": 527412.2907557,
+          "file": "sample_21\\frame_07.png",
+          "number": 49126,
+          "sdk_end_time64": 527412046
+        },
+        {
+          "received_s": 527412.3571508,
+          "file": "sample_21\\frame_08.png",
+          "number": 49127,
+          "sdk_end_time64": 527412109
+        },
+        {
+          "received_s": 527412.4233643,
+          "file": "sample_21\\frame_09.png",
+          "number": 49128,
+          "sdk_end_time64": 527412171
+        },
+        {
+          "received_s": 527412.4914327,
+          "file": "sample_21\\frame_10.png",
+          "number": 49129,
+          "sdk_end_time64": 527412250
+        },
+        {
+          "received_s": 527412.558225,
+          "file": "sample_21\\frame_11.png",
+          "number": 49130,
+          "sdk_end_time64": 527412312
+        },
+        {
+          "received_s": 527412.6240728,
+          "file": "sample_21\\frame_12.png",
+          "number": 49131,
+          "sdk_end_time64": 527412375
+        },
+        {
+          "received_s": 527412.6910564,
+          "file": "sample_21\\frame_13.png",
+          "number": 49132,
+          "sdk_end_time64": 527412437
+        },
+        {
+          "received_s": 527412.7574009,
+          "file": "sample_21\\frame_14.png",
+          "number": 49133,
+          "sdk_end_time64": 527412515
+        },
+        {
+          "received_s": 527412.8245347,
+          "file": "sample_21\\frame_15.png",
+          "number": 49134,
+          "sdk_end_time64": 527412578
+        },
+        {
+          "received_s": 527412.8912827,
+          "file": "sample_21\\frame_16.png",
+          "number": 49135,
+          "sdk_end_time64": 527412640
+        },
+        {
+          "received_s": 527412.957813,
+          "file": "sample_21\\frame_17.png",
+          "number": 49136,
+          "sdk_end_time64": 527412718
+        },
+        {
+          "received_s": 527413.0270008,
+          "file": "sample_21\\frame_18.png",
+          "number": 49137,
+          "sdk_end_time64": 527412781
+        },
+        {
+          "received_s": 527413.0915527,
+          "file": "sample_21\\frame_19.png",
+          "number": 49138,
+          "sdk_end_time64": 527412843
+        },
+        {
+          "received_s": 527413.1579922,
+          "file": "sample_21\\frame_20.png",
+          "number": 49139,
+          "sdk_end_time64": 527412906
+        },
+        {
+          "received_s": 527413.2244575,
+          "file": "sample_21\\frame_21.png",
+          "number": 49140,
+          "sdk_end_time64": 527412984
+        },
+        {
+          "received_s": 527413.2926099,
+          "file": "sample_21\\frame_22.png",
+          "number": 49141,
+          "sdk_end_time64": 527413046
+        },
+        {
+          "received_s": 527413.3601984,
+          "file": "sample_21\\frame_23.png",
+          "number": 49142,
+          "sdk_end_time64": 527413109
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "sweep": "control_reverse",
+      "dwell_s": 0.1,
+      "target_um": 626.0,
+      "from_um": 626.0,
+      "status": "complete",
+      "cycle_s": 1.0987143999664113,
+      "move_s": 0.30480260006152093,
+      "move_started_s": 527414.6792107,
+      "in_range_s": 527414.9840133,
+      "actual_z_um": 626.0,
+      "post_frames_z_um": 626.0,
+      "early_keys": [
+        [
+          49167,
+          527414781
+        ],
+        [
+          49171,
+          527415046
+        ]
+      ],
+      "late_keys": [
+        [
+          49181,
+          527415718
+        ],
+        [
+          49182,
+          527415781
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527414.4329264,
+          "file": "sample_22\\frame_00.png",
+          "number": 49158,
+          "sdk_end_time64": 527414187
+        },
+        {
+          "received_s": 527414.4937745,
+          "file": "sample_22\\frame_01.png",
+          "number": 49159,
+          "sdk_end_time64": 527414250
+        },
+        {
+          "received_s": 527414.5819433,
+          "file": "sample_22\\frame_02.png",
+          "number": 49160,
+          "sdk_end_time64": 527414312
+        },
+        {
+          "received_s": 527414.6344742,
+          "file": "sample_22\\frame_03.png",
+          "number": 49161,
+          "sdk_end_time64": 527414375
+        },
+        {
+          "received_s": 527414.6939724,
+          "file": "sample_22\\frame_04.png",
+          "number": 49162,
+          "sdk_end_time64": 527414453
+        },
+        {
+          "received_s": 527414.7594056,
+          "file": "sample_22\\frame_05.png",
+          "number": 49163,
+          "sdk_end_time64": 527414515
+        },
+        {
+          "received_s": 527414.8277064,
+          "file": "sample_22\\frame_06.png",
+          "number": 49164,
+          "sdk_end_time64": 527414578
+        },
+        {
+          "received_s": 527414.8940544,
+          "file": "sample_22\\frame_07.png",
+          "number": 49165,
+          "sdk_end_time64": 527414640
+        },
+        {
+          "received_s": 527414.9594627,
+          "file": "sample_22\\frame_08.png",
+          "number": 49166,
+          "sdk_end_time64": 527414718
+        },
+        {
+          "received_s": 527415.026249,
+          "file": "sample_22\\frame_09.png",
+          "number": 49167,
+          "sdk_end_time64": 527414781
+        },
+        {
+          "received_s": 527415.0929187,
+          "file": "sample_22\\frame_10.png",
+          "number": 49168,
+          "sdk_end_time64": 527414843
+        },
+        {
+          "received_s": 527415.1605501,
+          "file": "sample_22\\frame_11.png",
+          "number": 49169,
+          "sdk_end_time64": 527414906
+        },
+        {
+          "received_s": 527415.226407,
+          "file": "sample_22\\frame_12.png",
+          "number": 49170,
+          "sdk_end_time64": 527414984
+        },
+        {
+          "received_s": 527415.2938204,
+          "file": "sample_22\\frame_13.png",
+          "number": 49171,
+          "sdk_end_time64": 527415046
+        },
+        {
+          "received_s": 527415.3597569,
+          "file": "sample_22\\frame_14.png",
+          "number": 49172,
+          "sdk_end_time64": 527415109
+        },
+        {
+          "received_s": 527415.4271769,
+          "file": "sample_22\\frame_15.png",
+          "number": 49173,
+          "sdk_end_time64": 527415187
+        },
+        {
+          "received_s": 527415.494175,
+          "file": "sample_22\\frame_16.png",
+          "number": 49174,
+          "sdk_end_time64": 527415250
+        },
+        {
+          "received_s": 527415.560753,
+          "file": "sample_22\\frame_17.png",
+          "number": 49175,
+          "sdk_end_time64": 527415312
+        },
+        {
+          "received_s": 527415.6268797,
+          "file": "sample_22\\frame_18.png",
+          "number": 49176,
+          "sdk_end_time64": 527415375
+        },
+        {
+          "received_s": 527415.6936865,
+          "file": "sample_22\\frame_19.png",
+          "number": 49177,
+          "sdk_end_time64": 527415453
+        },
+        {
+          "received_s": 527415.7613003,
+          "file": "sample_22\\frame_20.png",
+          "number": 49178,
+          "sdk_end_time64": 527415515
+        },
+        {
+          "received_s": 527415.8273748,
+          "file": "sample_22\\frame_21.png",
+          "number": 49179,
+          "sdk_end_time64": 527415578
+        },
+        {
+          "received_s": 527415.8937899,
+          "file": "sample_22\\frame_22.png",
+          "number": 49180,
+          "sdk_end_time64": 527415640
+        },
+        {
+          "received_s": 527415.9608996,
+          "file": "sample_22\\frame_23.png",
+          "number": 49181,
+          "sdk_end_time64": 527415718
+        },
+        {
+          "received_s": 527416.0272386,
+          "file": "sample_22\\frame_24.png",
+          "number": 49182,
+          "sdk_end_time64": 527415781
+        },
+        {
+          "received_s": 527416.0937977,
+          "file": "sample_22\\frame_25.png",
+          "number": 49183,
+          "sdk_end_time64": 527415843
+        },
+        {
+          "received_s": 527416.1615578,
+          "file": "sample_22\\frame_26.png",
+          "number": 49184,
+          "sdk_end_time64": 527415921
+        },
+        {
+          "received_s": 527416.2276122,
+          "file": "sample_22\\frame_27.png",
+          "number": 49185,
+          "sdk_end_time64": 527415984
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "sweep": "control_reverse",
+      "dwell_s": 0.1,
+      "target_um": 625.8,
+      "from_um": 626.0,
+      "status": "complete",
+      "cycle_s": 1.2418937999755144,
+      "move_s": 0.48755680001340806,
+      "move_started_s": 527417.673814,
+      "in_range_s": 527418.1613708,
+      "actual_z_um": 625.8,
+      "post_frames_z_um": 625.8,
+      "early_keys": [
+        [
+          49214,
+          527417921
+        ],
+        [
+          49218,
+          527418187
+        ]
+      ],
+      "late_keys": [
+        [
+          49228,
+          527418859
+        ],
+        [
+          49229,
+          527418921
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527417.4292748,
+          "file": "sample_23\\frame_00.png",
+          "number": 49203,
+          "sdk_end_time64": 527417187
+        },
+        {
+          "received_s": 527417.4968822,
+          "file": "sample_23\\frame_01.png",
+          "number": 49204,
+          "sdk_end_time64": 527417250
+        },
+        {
+          "received_s": 527417.5623603,
+          "file": "sample_23\\frame_02.png",
+          "number": 49205,
+          "sdk_end_time64": 527417312
+        },
+        {
+          "received_s": 527417.6296514,
+          "file": "sample_23\\frame_03.png",
+          "number": 49206,
+          "sdk_end_time64": 527417390
+        },
+        {
+          "received_s": 527417.6958183,
+          "file": "sample_23\\frame_04.png",
+          "number": 49207,
+          "sdk_end_time64": 527417453
+        },
+        {
+          "received_s": 527417.7627629,
+          "file": "sample_23\\frame_05.png",
+          "number": 49208,
+          "sdk_end_time64": 527417515
+        },
+        {
+          "received_s": 527417.8315855,
+          "file": "sample_23\\frame_06.png",
+          "number": 49209,
+          "sdk_end_time64": 527417578
+        },
+        {
+          "received_s": 527417.8959247,
+          "file": "sample_23\\frame_07.png",
+          "number": 49210,
+          "sdk_end_time64": 527417656
+        },
+        {
+          "received_s": 527417.9636607,
+          "file": "sample_23\\frame_08.png",
+          "number": 49211,
+          "sdk_end_time64": 527417718
+        },
+        {
+          "received_s": 527418.0302078,
+          "file": "sample_23\\frame_09.png",
+          "number": 49212,
+          "sdk_end_time64": 527417781
+        },
+        {
+          "received_s": 527418.0974336,
+          "file": "sample_23\\frame_10.png",
+          "number": 49213,
+          "sdk_end_time64": 527417843
+        },
+        {
+          "received_s": 527418.1631402,
+          "file": "sample_23\\frame_11.png",
+          "number": 49214,
+          "sdk_end_time64": 527417921
+        },
+        {
+          "received_s": 527418.2305572,
+          "file": "sample_23\\frame_12.png",
+          "number": 49215,
+          "sdk_end_time64": 527417984
+        },
+        {
+          "received_s": 527418.2990835,
+          "file": "sample_23\\frame_13.png",
+          "number": 49216,
+          "sdk_end_time64": 527418046
+        },
+        {
+          "received_s": 527418.364582,
+          "file": "sample_23\\frame_14.png",
+          "number": 49217,
+          "sdk_end_time64": 527418125
+        },
+        {
+          "received_s": 527418.4319537,
+          "file": "sample_23\\frame_15.png",
+          "number": 49218,
+          "sdk_end_time64": 527418187
+        },
+        {
+          "received_s": 527418.4979408,
+          "file": "sample_23\\frame_16.png",
+          "number": 49219,
+          "sdk_end_time64": 527418250
+        },
+        {
+          "received_s": 527418.56483,
+          "file": "sample_23\\frame_17.png",
+          "number": 49220,
+          "sdk_end_time64": 527418312
+        },
+        {
+          "received_s": 527418.6317572,
+          "file": "sample_23\\frame_18.png",
+          "number": 49221,
+          "sdk_end_time64": 527418390
+        },
+        {
+          "received_s": 527418.6996905,
+          "file": "sample_23\\frame_19.png",
+          "number": 49222,
+          "sdk_end_time64": 527418453
+        },
+        {
+          "received_s": 527418.7636475,
+          "file": "sample_23\\frame_20.png",
+          "number": 49223,
+          "sdk_end_time64": 527418515
+        },
+        {
+          "received_s": 527418.830876,
+          "file": "sample_23\\frame_21.png",
+          "number": 49224,
+          "sdk_end_time64": 527418578
+        },
+        {
+          "received_s": 527418.897799,
+          "file": "sample_23\\frame_22.png",
+          "number": 49225,
+          "sdk_end_time64": 527418656
+        },
+        {
+          "received_s": 527418.9641212,
+          "file": "sample_23\\frame_23.png",
+          "number": 49226,
+          "sdk_end_time64": 527418718
+        },
+        {
+          "received_s": 527419.0307401,
+          "file": "sample_23\\frame_24.png",
+          "number": 49227,
+          "sdk_end_time64": 527418781
+        },
+        {
+          "received_s": 527419.0975716,
+          "file": "sample_23\\frame_25.png",
+          "number": 49228,
+          "sdk_end_time64": 527418859
+        },
+        {
+          "received_s": 527419.1642565,
+          "file": "sample_23\\frame_26.png",
+          "number": 49229,
+          "sdk_end_time64": 527418921
+        },
+        {
+          "received_s": 527419.2315819,
+          "file": "sample_23\\frame_27.png",
+          "number": 49230,
+          "sdk_end_time64": 527418984
+        },
+        {
+          "received_s": 527419.29908,
+          "file": "sample_23\\frame_28.png",
+          "number": 49231,
+          "sdk_end_time64": 527419046
+        },
+        {
+          "received_s": 527419.3701428,
+          "file": "sample_23\\frame_29.png",
+          "number": 49232,
+          "sdk_end_time64": 527419125
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "sweep": "control_reverse",
+      "dwell_s": 0.1,
+      "target_um": 625.6,
+      "from_um": 625.8,
+      "status": "complete",
+      "cycle_s": 1.315054600010626,
+      "move_s": 0.5049876000266522,
+      "move_started_s": 527420.9664288,
+      "in_range_s": 527421.4714164,
+      "actual_z_um": 625.6,
+      "post_frames_z_um": 625.6,
+      "early_keys": [
+        [
+          49264,
+          527421250
+        ],
+        [
+          49268,
+          527421515
+        ]
+      ],
+      "late_keys": [
+        [
+          49278,
+          527422187
+        ],
+        [
+          49279,
+          527422250
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527420.7001645,
+          "file": "sample_24\\frame_00.png",
+          "number": 49252,
+          "sdk_end_time64": 527420453
+        },
+        {
+          "received_s": 527420.7657666,
+          "file": "sample_24\\frame_01.png",
+          "number": 49253,
+          "sdk_end_time64": 527420515
+        },
+        {
+          "received_s": 527420.8334731,
+          "file": "sample_24\\frame_02.png",
+          "number": 49254,
+          "sdk_end_time64": 527420593
+        },
+        {
+          "received_s": 527420.8992969,
+          "file": "sample_24\\frame_03.png",
+          "number": 49255,
+          "sdk_end_time64": 527420656
+        },
+        {
+          "received_s": 527420.9674346,
+          "file": "sample_24\\frame_04.png",
+          "number": 49256,
+          "sdk_end_time64": 527420718
+        },
+        {
+          "received_s": 527421.0334978,
+          "file": "sample_24\\frame_05.png",
+          "number": 49257,
+          "sdk_end_time64": 527420781
+        },
+        {
+          "received_s": 527421.1001035,
+          "file": "sample_24\\frame_06.png",
+          "number": 49258,
+          "sdk_end_time64": 527420859
+        },
+        {
+          "received_s": 527421.1664259,
+          "file": "sample_24\\frame_07.png",
+          "number": 49259,
+          "sdk_end_time64": 527420921
+        },
+        {
+          "received_s": 527421.2329669,
+          "file": "sample_24\\frame_08.png",
+          "number": 49260,
+          "sdk_end_time64": 527420984
+        },
+        {
+          "received_s": 527421.3003902,
+          "file": "sample_24\\frame_09.png",
+          "number": 49261,
+          "sdk_end_time64": 527421046
+        },
+        {
+          "received_s": 527421.3673925,
+          "file": "sample_24\\frame_10.png",
+          "number": 49262,
+          "sdk_end_time64": 527421125
+        },
+        {
+          "received_s": 527421.4329165,
+          "file": "sample_24\\frame_11.png",
+          "number": 49263,
+          "sdk_end_time64": 527421187
+        },
+        {
+          "received_s": 527421.5008268,
+          "file": "sample_24\\frame_12.png",
+          "number": 49264,
+          "sdk_end_time64": 527421250
+        },
+        {
+          "received_s": 527421.5666075,
+          "file": "sample_24\\frame_13.png",
+          "number": 49265,
+          "sdk_end_time64": 527421328
+        },
+        {
+          "received_s": 527421.6340749,
+          "file": "sample_24\\frame_14.png",
+          "number": 49266,
+          "sdk_end_time64": 527421390
+        },
+        {
+          "received_s": 527421.7014554,
+          "file": "sample_24\\frame_15.png",
+          "number": 49267,
+          "sdk_end_time64": 527421453
+        },
+        {
+          "received_s": 527421.7674403,
+          "file": "sample_24\\frame_16.png",
+          "number": 49268,
+          "sdk_end_time64": 527421515
+        },
+        {
+          "received_s": 527421.8333434,
+          "file": "sample_24\\frame_17.png",
+          "number": 49269,
+          "sdk_end_time64": 527421593
+        },
+        {
+          "received_s": 527421.9008279,
+          "file": "sample_24\\frame_18.png",
+          "number": 49270,
+          "sdk_end_time64": 527421656
+        },
+        {
+          "received_s": 527421.9677717,
+          "file": "sample_24\\frame_19.png",
+          "number": 49271,
+          "sdk_end_time64": 527421718
+        },
+        {
+          "received_s": 527422.0336909,
+          "file": "sample_24\\frame_20.png",
+          "number": 49272,
+          "sdk_end_time64": 527421781
+        },
+        {
+          "received_s": 527422.1009255,
+          "file": "sample_24\\frame_21.png",
+          "number": 49273,
+          "sdk_end_time64": 527421859
+        },
+        {
+          "received_s": 527422.1670835,
+          "file": "sample_24\\frame_22.png",
+          "number": 49274,
+          "sdk_end_time64": 527421921
+        },
+        {
+          "received_s": 527422.2340823,
+          "file": "sample_24\\frame_23.png",
+          "number": 49275,
+          "sdk_end_time64": 527421984
+        },
+        {
+          "received_s": 527422.3003786,
+          "file": "sample_24\\frame_24.png",
+          "number": 49276,
+          "sdk_end_time64": 527422046
+        },
+        {
+          "received_s": 527422.3673148,
+          "file": "sample_24\\frame_25.png",
+          "number": 49277,
+          "sdk_end_time64": 527422125
+        },
+        {
+          "received_s": 527422.4339129,
+          "file": "sample_24\\frame_26.png",
+          "number": 49278,
+          "sdk_end_time64": 527422187
+        },
+        {
+          "received_s": 527422.502344,
+          "file": "sample_24\\frame_27.png",
+          "number": 49279,
+          "sdk_end_time64": 527422250
+        },
+        {
+          "received_s": 527422.5730977,
+          "file": "sample_24\\frame_28.png",
+          "number": 49280,
+          "sdk_end_time64": 527422328
+        },
+        {
+          "received_s": 527422.6407538,
+          "file": "sample_24\\frame_29.png",
+          "number": 49281,
+          "sdk_end_time64": 527422390
+        },
+        {
+          "received_s": 527422.7048869,
+          "file": "sample_24\\frame_30.png",
+          "number": 49282,
+          "sdk_end_time64": 527422453
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "sweep": "control_reverse",
+      "dwell_s": 0.1,
+      "target_um": 625.4,
+      "from_um": 625.6,
+      "status": "complete",
+      "cycle_s": 1.235931899980642,
+      "move_s": 0.4891680999426171,
+      "move_started_s": 527424.4097848,
+      "in_range_s": 527424.8989529,
+      "actual_z_um": 625.4,
+      "post_frames_z_um": 625.4,
+      "early_keys": [
+        [
+          49315,
+          527424656
+        ],
+        [
+          49319,
+          527424921
+        ]
+      ],
+      "late_keys": [
+        [
+          49329,
+          527425593
+        ],
+        [
+          49330,
+          527425656
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527424.1729847,
+          "file": "sample_25\\frame_00.png",
+          "number": 49304,
+          "sdk_end_time64": 527423921
+        },
+        {
+          "received_s": 527424.2371661,
+          "file": "sample_25\\frame_01.png",
+          "number": 49305,
+          "sdk_end_time64": 527423984
+        },
+        {
+          "received_s": 527424.3037214,
+          "file": "sample_25\\frame_02.png",
+          "number": 49306,
+          "sdk_end_time64": 527424062
+        },
+        {
+          "received_s": 527424.3710665,
+          "file": "sample_25\\frame_03.png",
+          "number": 49307,
+          "sdk_end_time64": 527424125
+        },
+        {
+          "received_s": 527424.4370983,
+          "file": "sample_25\\frame_04.png",
+          "number": 49308,
+          "sdk_end_time64": 527424187
+        },
+        {
+          "received_s": 527424.5040906,
+          "file": "sample_25\\frame_05.png",
+          "number": 49309,
+          "sdk_end_time64": 527424250
+        },
+        {
+          "received_s": 527424.57005,
+          "file": "sample_25\\frame_06.png",
+          "number": 49310,
+          "sdk_end_time64": 527424328
+        },
+        {
+          "received_s": 527424.6362363,
+          "file": "sample_25\\frame_07.png",
+          "number": 49311,
+          "sdk_end_time64": 527424390
+        },
+        {
+          "received_s": 527424.7030441,
+          "file": "sample_25\\frame_08.png",
+          "number": 49312,
+          "sdk_end_time64": 527424453
+        },
+        {
+          "received_s": 527424.7696667,
+          "file": "sample_25\\frame_09.png",
+          "number": 49313,
+          "sdk_end_time64": 527424531
+        },
+        {
+          "received_s": 527424.8366697,
+          "file": "sample_25\\frame_10.png",
+          "number": 49314,
+          "sdk_end_time64": 527424593
+        },
+        {
+          "received_s": 527424.9028567,
+          "file": "sample_25\\frame_11.png",
+          "number": 49315,
+          "sdk_end_time64": 527424656
+        },
+        {
+          "received_s": 527424.9698946,
+          "file": "sample_25\\frame_12.png",
+          "number": 49316,
+          "sdk_end_time64": 527424718
+        },
+        {
+          "received_s": 527425.0382789,
+          "file": "sample_25\\frame_13.png",
+          "number": 49317,
+          "sdk_end_time64": 527424796
+        },
+        {
+          "received_s": 527425.1043029,
+          "file": "sample_25\\frame_14.png",
+          "number": 49318,
+          "sdk_end_time64": 527424859
+        },
+        {
+          "received_s": 527425.1722566,
+          "file": "sample_25\\frame_15.png",
+          "number": 49319,
+          "sdk_end_time64": 527424921
+        },
+        {
+          "received_s": 527425.2367371,
+          "file": "sample_25\\frame_16.png",
+          "number": 49320,
+          "sdk_end_time64": 527424984
+        },
+        {
+          "received_s": 527425.3049177,
+          "file": "sample_25\\frame_17.png",
+          "number": 49321,
+          "sdk_end_time64": 527425062
+        },
+        {
+          "received_s": 527425.3704311,
+          "file": "sample_25\\frame_18.png",
+          "number": 49322,
+          "sdk_end_time64": 527425125
+        },
+        {
+          "received_s": 527425.4380918,
+          "file": "sample_25\\frame_19.png",
+          "number": 49323,
+          "sdk_end_time64": 527425187
+        },
+        {
+          "received_s": 527425.5041274,
+          "file": "sample_25\\frame_20.png",
+          "number": 49324,
+          "sdk_end_time64": 527425265
+        },
+        {
+          "received_s": 527425.5706329,
+          "file": "sample_25\\frame_21.png",
+          "number": 49325,
+          "sdk_end_time64": 527425328
+        },
+        {
+          "received_s": 527425.6370072,
+          "file": "sample_25\\frame_22.png",
+          "number": 49326,
+          "sdk_end_time64": 527425390
+        },
+        {
+          "received_s": 527425.7052491,
+          "file": "sample_25\\frame_23.png",
+          "number": 49327,
+          "sdk_end_time64": 527425453
+        },
+        {
+          "received_s": 527425.7704938,
+          "file": "sample_25\\frame_24.png",
+          "number": 49328,
+          "sdk_end_time64": 527425531
+        },
+        {
+          "received_s": 527425.8376982,
+          "file": "sample_25\\frame_25.png",
+          "number": 49329,
+          "sdk_end_time64": 527425593
+        },
+        {
+          "received_s": 527425.9039454,
+          "file": "sample_25\\frame_26.png",
+          "number": 49330,
+          "sdk_end_time64": 527425656
+        },
+        {
+          "received_s": 527425.9708547,
+          "file": "sample_25\\frame_27.png",
+          "number": 49331,
+          "sdk_end_time64": 527425718
+        },
+        {
+          "received_s": 527426.0387234,
+          "file": "sample_25\\frame_28.png",
+          "number": 49332,
+          "sdk_end_time64": 527425796
+        },
+        {
+          "received_s": 527426.1047033,
+          "file": "sample_25\\frame_29.png",
+          "number": 49333,
+          "sdk_end_time64": 527425859
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "sweep": "control_reverse",
+      "dwell_s": 0.1,
+      "target_um": 625.2,
+      "from_um": 625.4,
+      "status": "complete",
+      "cycle_s": 1.3179232999682426,
+      "move_s": 0.48817599995527416,
+      "move_started_s": 527427.6113827,
+      "in_range_s": 527428.0995587,
+      "actual_z_um": 625.2,
+      "post_frames_z_um": 625.2,
+      "early_keys": [
+        [
+          49363,
+          527427859
+        ],
+        [
+          49368,
+          527428187
+        ]
+      ],
+      "late_keys": [
+        [
+          49378,
+          527428859
+        ],
+        [
+          49379,
+          527428921
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527427.3824352,
+          "file": "sample_26\\frame_00.png",
+          "number": 49352,
+          "sdk_end_time64": 527427125
+        },
+        {
+          "received_s": 527427.439998,
+          "file": "sample_26\\frame_01.png",
+          "number": 49353,
+          "sdk_end_time64": 527427187
+        },
+        {
+          "received_s": 527427.5081066,
+          "file": "sample_26\\frame_02.png",
+          "number": 49354,
+          "sdk_end_time64": 527427265
+        },
+        {
+          "received_s": 527427.5734399,
+          "file": "sample_26\\frame_03.png",
+          "number": 49355,
+          "sdk_end_time64": 527427328
+        },
+        {
+          "received_s": 527427.6400372,
+          "file": "sample_26\\frame_04.png",
+          "number": 49356,
+          "sdk_end_time64": 527427390
+        },
+        {
+          "received_s": 527427.7060587,
+          "file": "sample_26\\frame_05.png",
+          "number": 49357,
+          "sdk_end_time64": 527427453
+        },
+        {
+          "received_s": 527427.7728819,
+          "file": "sample_26\\frame_06.png",
+          "number": 49358,
+          "sdk_end_time64": 527427531
+        },
+        {
+          "received_s": 527427.8396564,
+          "file": "sample_26\\frame_07.png",
+          "number": 49359,
+          "sdk_end_time64": 527427593
+        },
+        {
+          "received_s": 527427.9066606,
+          "file": "sample_26\\frame_08.png",
+          "number": 49360,
+          "sdk_end_time64": 527427656
+        },
+        {
+          "received_s": 527427.9729186,
+          "file": "sample_26\\frame_09.png",
+          "number": 49361,
+          "sdk_end_time64": 527427734
+        },
+        {
+          "received_s": 527428.0429419,
+          "file": "sample_26\\frame_10.png",
+          "number": 49362,
+          "sdk_end_time64": 527427796
+        },
+        {
+          "received_s": 527428.1081135,
+          "file": "sample_26\\frame_11.png",
+          "number": 49363,
+          "sdk_end_time64": 527427859
+        },
+        {
+          "received_s": 527428.1746878,
+          "file": "sample_26\\frame_12.png",
+          "number": 49364,
+          "sdk_end_time64": 527427921
+        },
+        {
+          "received_s": 527428.2418794,
+          "file": "sample_26\\frame_13.png",
+          "number": 49365,
+          "sdk_end_time64": 527428000
+        },
+        {
+          "received_s": 527428.3075306,
+          "file": "sample_26\\frame_14.png",
+          "number": 49366,
+          "sdk_end_time64": 527428062
+        },
+        {
+          "received_s": 527428.3753837,
+          "file": "sample_26\\frame_15.png",
+          "number": 49367,
+          "sdk_end_time64": 527428125
+        },
+        {
+          "received_s": 527428.443962,
+          "file": "sample_26\\frame_16.png",
+          "number": 49368,
+          "sdk_end_time64": 527428187
+        },
+        {
+          "received_s": 527428.5089057,
+          "file": "sample_26\\frame_17.png",
+          "number": 49369,
+          "sdk_end_time64": 527428265
+        },
+        {
+          "received_s": 527428.574558,
+          "file": "sample_26\\frame_18.png",
+          "number": 49370,
+          "sdk_end_time64": 527428328
+        },
+        {
+          "received_s": 527428.6406577,
+          "file": "sample_26\\frame_19.png",
+          "number": 49371,
+          "sdk_end_time64": 527428390
+        },
+        {
+          "received_s": 527428.7093419,
+          "file": "sample_26\\frame_20.png",
+          "number": 49372,
+          "sdk_end_time64": 527428453
+        },
+        {
+          "received_s": 527428.7740688,
+          "file": "sample_26\\frame_21.png",
+          "number": 49373,
+          "sdk_end_time64": 527428531
+        },
+        {
+          "received_s": 527428.8413029,
+          "file": "sample_26\\frame_22.png",
+          "number": 49374,
+          "sdk_end_time64": 527428593
+        },
+        {
+          "received_s": 527428.9085429,
+          "file": "sample_26\\frame_23.png",
+          "number": 49375,
+          "sdk_end_time64": 527428656
+        },
+        {
+          "received_s": 527428.9743001,
+          "file": "sample_26\\frame_24.png",
+          "number": 49376,
+          "sdk_end_time64": 527428734
+        },
+        {
+          "received_s": 527429.0423492,
+          "file": "sample_26\\frame_25.png",
+          "number": 49377,
+          "sdk_end_time64": 527428796
+        },
+        {
+          "received_s": 527429.1089407,
+          "file": "sample_26\\frame_26.png",
+          "number": 49378,
+          "sdk_end_time64": 527428859
+        },
+        {
+          "received_s": 527429.1759446,
+          "file": "sample_26\\frame_27.png",
+          "number": 49379,
+          "sdk_end_time64": 527428921
+        },
+        {
+          "received_s": 527429.2428653,
+          "file": "sample_26\\frame_28.png",
+          "number": 49380,
+          "sdk_end_time64": 527429000
+        },
+        {
+          "received_s": 527429.3294053,
+          "file": "sample_26\\frame_29.png",
+          "number": 49381,
+          "sdk_end_time64": 527429062
+        },
+        {
+          "received_s": 527429.3941697,
+          "file": "sample_26\\frame_30.png",
+          "number": 49382,
+          "sdk_end_time64": 527429125
+        },
+        {
+          "received_s": 527429.4445482,
+          "file": "sample_26\\frame_31.png",
+          "number": 49383,
+          "sdk_end_time64": 527429187
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "sweep": "control_reverse",
+      "dwell_s": 0.1,
+      "target_um": 625.0,
+      "from_um": 625.2,
+      "status": "complete",
+      "cycle_s": 1.2488459999440238,
+      "move_s": 0.4934081999817863,
+      "move_started_s": 527431.0148304,
+      "in_range_s": 527431.5082386,
+      "actual_z_um": 625.0,
+      "post_frames_z_um": 625.0,
+      "early_keys": [
+        [
+          49414,
+          527431265
+        ],
+        [
+          49418,
+          527431531
+        ]
+      ],
+      "late_keys": [
+        [
+          49428,
+          527432203
+        ],
+        [
+          49429,
+          527432265
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527430.7819259,
+          "file": "sample_27\\frame_00.png",
+          "number": 49403,
+          "sdk_end_time64": 527430531
+        },
+        {
+          "received_s": 527430.8437543,
+          "file": "sample_27\\frame_01.png",
+          "number": 49404,
+          "sdk_end_time64": 527430593
+        },
+        {
+          "received_s": 527430.9101779,
+          "file": "sample_27\\frame_02.png",
+          "number": 49405,
+          "sdk_end_time64": 527430656
+        },
+        {
+          "received_s": 527430.9760511,
+          "file": "sample_27\\frame_03.png",
+          "number": 49406,
+          "sdk_end_time64": 527430734
+        },
+        {
+          "received_s": 527431.0439929,
+          "file": "sample_27\\frame_04.png",
+          "number": 49407,
+          "sdk_end_time64": 527430796
+        },
+        {
+          "received_s": 527431.1253219,
+          "file": "sample_27\\frame_05.png",
+          "number": 49408,
+          "sdk_end_time64": 527430859
+        },
+        {
+          "received_s": 527431.1855106,
+          "file": "sample_27\\frame_06.png",
+          "number": 49409,
+          "sdk_end_time64": 527430937
+        },
+        {
+          "received_s": 527431.2434611,
+          "file": "sample_27\\frame_07.png",
+          "number": 49410,
+          "sdk_end_time64": 527431000
+        },
+        {
+          "received_s": 527431.3097767,
+          "file": "sample_27\\frame_08.png",
+          "number": 49411,
+          "sdk_end_time64": 527431062
+        },
+        {
+          "received_s": 527431.3762919,
+          "file": "sample_27\\frame_09.png",
+          "number": 49412,
+          "sdk_end_time64": 527431125
+        },
+        {
+          "received_s": 527431.4435069,
+          "file": "sample_27\\frame_10.png",
+          "number": 49413,
+          "sdk_end_time64": 527431203
+        },
+        {
+          "received_s": 527431.5108412,
+          "file": "sample_27\\frame_11.png",
+          "number": 49414,
+          "sdk_end_time64": 527431265
+        },
+        {
+          "received_s": 527431.5774898,
+          "file": "sample_27\\frame_12.png",
+          "number": 49415,
+          "sdk_end_time64": 527431328
+        },
+        {
+          "received_s": 527431.6441867,
+          "file": "sample_27\\frame_13.png",
+          "number": 49416,
+          "sdk_end_time64": 527431390
+        },
+        {
+          "received_s": 527431.7105327,
+          "file": "sample_27\\frame_14.png",
+          "number": 49417,
+          "sdk_end_time64": 527431468
+        },
+        {
+          "received_s": 527431.7784052,
+          "file": "sample_27\\frame_15.png",
+          "number": 49418,
+          "sdk_end_time64": 527431531
+        },
+        {
+          "received_s": 527431.8500232,
+          "file": "sample_27\\frame_16.png",
+          "number": 49419,
+          "sdk_end_time64": 527431593
+        },
+        {
+          "received_s": 527431.9120749,
+          "file": "sample_27\\frame_17.png",
+          "number": 49420,
+          "sdk_end_time64": 527431671
+        },
+        {
+          "received_s": 527431.9792124,
+          "file": "sample_27\\frame_18.png",
+          "number": 49421,
+          "sdk_end_time64": 527431734
+        },
+        {
+          "received_s": 527432.0437306,
+          "file": "sample_27\\frame_19.png",
+          "number": 49422,
+          "sdk_end_time64": 527431796
+        },
+        {
+          "received_s": 527432.1111443,
+          "file": "sample_27\\frame_20.png",
+          "number": 49423,
+          "sdk_end_time64": 527431859
+        },
+        {
+          "received_s": 527432.1771371,
+          "file": "sample_27\\frame_21.png",
+          "number": 49424,
+          "sdk_end_time64": 527431937
+        },
+        {
+          "received_s": 527432.2441185,
+          "file": "sample_27\\frame_22.png",
+          "number": 49425,
+          "sdk_end_time64": 527432000
+        },
+        {
+          "received_s": 527432.3107557,
+          "file": "sample_27\\frame_23.png",
+          "number": 49426,
+          "sdk_end_time64": 527432062
+        },
+        {
+          "received_s": 527432.3778166,
+          "file": "sample_27\\frame_24.png",
+          "number": 49427,
+          "sdk_end_time64": 527432125
+        },
+        {
+          "received_s": 527432.4441507,
+          "file": "sample_27\\frame_25.png",
+          "number": 49428,
+          "sdk_end_time64": 527432203
+        },
+        {
+          "received_s": 527432.5115044,
+          "file": "sample_27\\frame_26.png",
+          "number": 49429,
+          "sdk_end_time64": 527432265
+        },
+        {
+          "received_s": 527432.579095,
+          "file": "sample_27\\frame_27.png",
+          "number": 49430,
+          "sdk_end_time64": 527432328
+        },
+        {
+          "received_s": 527432.6459537,
+          "file": "sample_27\\frame_28.png",
+          "number": 49431,
+          "sdk_end_time64": 527432390
+        },
+        {
+          "received_s": 527432.712895,
+          "file": "sample_27\\frame_29.png",
+          "number": 49432,
+          "sdk_end_time64": 527432468
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "sweep": "control_reverse",
+      "dwell_s": 0.1,
+      "target_um": 624.8,
+      "from_um": 625.0,
+      "status": "complete",
+      "cycle_s": 1.2408049999503419,
+      "move_s": 0.4860806999495253,
+      "move_started_s": 527434.2915432,
+      "in_range_s": 527434.7776239,
+      "actual_z_um": 624.8,
+      "post_frames_z_um": 624.8,
+      "early_keys": [
+        [
+          49463,
+          527434531
+        ],
+        [
+          49467,
+          527434796
+        ]
+      ],
+      "late_keys": [
+        [
+          49477,
+          527435468
+        ],
+        [
+          49478,
+          527435531
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527434.0611847,
+          "file": "sample_28\\frame_00.png",
+          "number": 49452,
+          "sdk_end_time64": 527433796
+        },
+        {
+          "received_s": 527434.1151628,
+          "file": "sample_28\\frame_01.png",
+          "number": 49453,
+          "sdk_end_time64": 527433859
+        },
+        {
+          "received_s": 527434.180845,
+          "file": "sample_28\\frame_02.png",
+          "number": 49454,
+          "sdk_end_time64": 527433937
+        },
+        {
+          "received_s": 527434.2475401,
+          "file": "sample_28\\frame_03.png",
+          "number": 49455,
+          "sdk_end_time64": 527434000
+        },
+        {
+          "received_s": 527434.3133688,
+          "file": "sample_28\\frame_04.png",
+          "number": 49456,
+          "sdk_end_time64": 527434062
+        },
+        {
+          "received_s": 527434.3816923,
+          "file": "sample_28\\frame_05.png",
+          "number": 49457,
+          "sdk_end_time64": 527434140
+        },
+        {
+          "received_s": 527434.446605,
+          "file": "sample_28\\frame_06.png",
+          "number": 49458,
+          "sdk_end_time64": 527434203
+        },
+        {
+          "received_s": 527434.5144415,
+          "file": "sample_28\\frame_07.png",
+          "number": 49459,
+          "sdk_end_time64": 527434265
+        },
+        {
+          "received_s": 527434.5811751,
+          "file": "sample_28\\frame_08.png",
+          "number": 49460,
+          "sdk_end_time64": 527434328
+        },
+        {
+          "received_s": 527434.6466331,
+          "file": "sample_28\\frame_09.png",
+          "number": 49461,
+          "sdk_end_time64": 527434406
+        },
+        {
+          "received_s": 527434.7138599,
+          "file": "sample_28\\frame_10.png",
+          "number": 49462,
+          "sdk_end_time64": 527434468
+        },
+        {
+          "received_s": 527434.7808395,
+          "file": "sample_28\\frame_11.png",
+          "number": 49463,
+          "sdk_end_time64": 527434531
+        },
+        {
+          "received_s": 527434.8481463,
+          "file": "sample_28\\frame_12.png",
+          "number": 49464,
+          "sdk_end_time64": 527434593
+        },
+        {
+          "received_s": 527434.9141437,
+          "file": "sample_28\\frame_13.png",
+          "number": 49465,
+          "sdk_end_time64": 527434671
+        },
+        {
+          "received_s": 527434.982758,
+          "file": "sample_28\\frame_14.png",
+          "number": 49466,
+          "sdk_end_time64": 527434734
+        },
+        {
+          "received_s": 527435.0498653,
+          "file": "sample_28\\frame_15.png",
+          "number": 49467,
+          "sdk_end_time64": 527434796
+        },
+        {
+          "received_s": 527435.1151438,
+          "file": "sample_28\\frame_16.png",
+          "number": 49468,
+          "sdk_end_time64": 527434875
+        },
+        {
+          "received_s": 527435.183834,
+          "file": "sample_28\\frame_17.png",
+          "number": 49469,
+          "sdk_end_time64": 527434937
+        },
+        {
+          "received_s": 527435.2483581,
+          "file": "sample_28\\frame_18.png",
+          "number": 49470,
+          "sdk_end_time64": 527435000
+        },
+        {
+          "received_s": 527435.3155204,
+          "file": "sample_28\\frame_19.png",
+          "number": 49471,
+          "sdk_end_time64": 527435062
+        },
+        {
+          "received_s": 527435.3805484,
+          "file": "sample_28\\frame_20.png",
+          "number": 49472,
+          "sdk_end_time64": 527435140
+        },
+        {
+          "received_s": 527435.4476561,
+          "file": "sample_28\\frame_21.png",
+          "number": 49473,
+          "sdk_end_time64": 527435203
+        },
+        {
+          "received_s": 527435.5147051,
+          "file": "sample_28\\frame_22.png",
+          "number": 49474,
+          "sdk_end_time64": 527435265
+        },
+        {
+          "received_s": 527435.5823496,
+          "file": "sample_28\\frame_23.png",
+          "number": 49475,
+          "sdk_end_time64": 527435328
+        },
+        {
+          "received_s": 527435.6472879,
+          "file": "sample_28\\frame_24.png",
+          "number": 49476,
+          "sdk_end_time64": 527435406
+        },
+        {
+          "received_s": 527435.7137768,
+          "file": "sample_28\\frame_25.png",
+          "number": 49477,
+          "sdk_end_time64": 527435468
+        },
+        {
+          "received_s": 527435.7808623,
+          "file": "sample_28\\frame_26.png",
+          "number": 49478,
+          "sdk_end_time64": 527435531
+        },
+        {
+          "received_s": 527435.8473042,
+          "file": "sample_28\\frame_27.png",
+          "number": 49479,
+          "sdk_end_time64": 527435609
+        },
+        {
+          "received_s": 527435.9146585,
+          "file": "sample_28\\frame_28.png",
+          "number": 49480,
+          "sdk_end_time64": 527435671
+        },
+        {
+          "received_s": 527435.9808639,
+          "file": "sample_28\\frame_29.png",
+          "number": 49481,
+          "sdk_end_time64": 527435734
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "sweep": "return",
+      "dwell_s": 0.1,
+      "target_um": 625.4,
+      "from_um": 624.8,
+      "status": "complete",
+      "cycle_s": 1.3409652999835089,
+      "move_s": 0.5004628000315279,
+      "move_started_s": 527437.503762,
+      "in_range_s": 527438.0042248,
+      "actual_z_um": 625.4,
+      "post_frames_z_um": 625.4,
+      "early_keys": [
+        [
+          49512,
+          527437796
+        ],
+        [
+          49516,
+          527438078
+        ]
+      ],
+      "late_keys": [
+        [
+          49527,
+          527438812
+        ],
+        [
+          49528,
+          527438875
+        ]
+      ],
+      "frames": [
+        {
+          "received_s": 527437.262972,
+          "file": "sample_29\\frame_00.png",
+          "number": 49500,
+          "sdk_end_time64": 527437000
+        },
+        {
+          "received_s": 527437.3169681,
+          "file": "sample_29\\frame_01.png",
+          "number": 49501,
+          "sdk_end_time64": 527437062
+        },
+        {
+          "received_s": 527437.3829873,
+          "file": "sample_29\\frame_02.png",
+          "number": 49502,
+          "sdk_end_time64": 527437140
+        },
+        {
+          "received_s": 527437.4499902,
+          "file": "sample_29\\frame_03.png",
+          "number": 49503,
+          "sdk_end_time64": 527437203
+        },
+        {
+          "received_s": 527437.5194914,
+          "file": "sample_29\\frame_04.png",
+          "number": 49504,
+          "sdk_end_time64": 527437265
+        },
+        {
+          "received_s": 527437.5834796,
+          "file": "sample_29\\frame_05.png",
+          "number": 49505,
+          "sdk_end_time64": 527437343
+        },
+        {
+          "received_s": 527437.649784,
+          "file": "sample_29\\frame_06.png",
+          "number": 49506,
+          "sdk_end_time64": 527437406
+        },
+        {
+          "received_s": 527437.7162173,
+          "file": "sample_29\\frame_07.png",
+          "number": 49507,
+          "sdk_end_time64": 527437468
+        },
+        {
+          "received_s": 527437.7845638,
+          "file": "sample_29\\frame_08.png",
+          "number": 49508,
+          "sdk_end_time64": 527437531
+        },
+        {
+          "received_s": 527437.8510208,
+          "file": "sample_29\\frame_09.png",
+          "number": 49509,
+          "sdk_end_time64": 527437609
+        },
+        {
+          "received_s": 527437.9169035,
+          "file": "sample_29\\frame_10.png",
+          "number": 49510,
+          "sdk_end_time64": 527437671
+        },
+        {
+          "received_s": 527437.9832564,
+          "file": "sample_29\\frame_11.png",
+          "number": 49511,
+          "sdk_end_time64": 527437734
+        },
+        {
+          "received_s": 527438.0514192,
+          "file": "sample_29\\frame_12.png",
+          "number": 49512,
+          "sdk_end_time64": 527437796
+        },
+        {
+          "received_s": 527438.1164836,
+          "file": "sample_29\\frame_13.png",
+          "number": 49513,
+          "sdk_end_time64": 527437875
+        },
+        {
+          "received_s": 527438.1833357,
+          "file": "sample_29\\frame_14.png",
+          "number": 49514,
+          "sdk_end_time64": 527437937
+        },
+        {
+          "received_s": 527438.2505816,
+          "file": "sample_29\\frame_15.png",
+          "number": 49515,
+          "sdk_end_time64": 527438000
+        },
+        {
+          "received_s": 527438.3179166,
+          "file": "sample_29\\frame_16.png",
+          "number": 49516,
+          "sdk_end_time64": 527438078
+        },
+        {
+          "received_s": 527438.3850502,
+          "file": "sample_29\\frame_17.png",
+          "number": 49517,
+          "sdk_end_time64": 527438140
+        },
+        {
+          "received_s": 527438.4504477,
+          "file": "sample_29\\frame_18.png",
+          "number": 49518,
+          "sdk_end_time64": 527438203
+        },
+        {
+          "received_s": 527438.5192313,
+          "file": "sample_29\\frame_19.png",
+          "number": 49519,
+          "sdk_end_time64": 527438265
+        },
+        {
+          "received_s": 527438.5842247,
+          "file": "sample_29\\frame_20.png",
+          "number": 49520,
+          "sdk_end_time64": 527438343
+        },
+        {
+          "received_s": 527438.6505722,
+          "file": "sample_29\\frame_21.png",
+          "number": 49521,
+          "sdk_end_time64": 527438406
+        },
+        {
+          "received_s": 527438.7173688,
+          "file": "sample_29\\frame_22.png",
+          "number": 49522,
+          "sdk_end_time64": 527438468
+        },
+        {
+          "received_s": 527438.783871,
+          "file": "sample_29\\frame_23.png",
+          "number": 49523,
+          "sdk_end_time64": 527438531
+        },
+        {
+          "received_s": 527438.8510607,
+          "file": "sample_29\\frame_24.png",
+          "number": 49524,
+          "sdk_end_time64": 527438609
+        },
+        {
+          "received_s": 527438.9178309,
+          "file": "sample_29\\frame_25.png",
+          "number": 49525,
+          "sdk_end_time64": 527438671
+        },
+        {
+          "received_s": 527438.9845199,
+          "file": "sample_29\\frame_26.png",
+          "number": 49526,
+          "sdk_end_time64": 527438734
+        },
+        {
+          "received_s": 527439.0513888,
+          "file": "sample_29\\frame_27.png",
+          "number": 49527,
+          "sdk_end_time64": 527438812
+        },
+        {
+          "received_s": 527439.1180549,
+          "file": "sample_29\\frame_28.png",
+          "number": 49528,
+          "sdk_end_time64": 527438875
+        },
+        {
+          "received_s": 527439.1845568,
+          "file": "sample_29\\frame_29.png",
+          "number": 49529,
+          "sdk_end_time64": 527438937
+        },
+        {
+          "received_s": 527439.2517737,
+          "file": "sample_29\\frame_30.png",
+          "number": 49530,
+          "sdk_end_time64": 527439000
+        },
+        {
+          "received_s": 527439.3181414,
+          "file": "sample_29\\frame_31.png",
+          "number": 49531,
+          "sdk_end_time64": 527439078
+        }
+      ]
+    }
+  ],
+  "question": "Can one in-range read plus two streamed frames safely replace the dwell and serialize fewer readbacks?",
+  "protocol": "ABBA paired bidirectional 0.2 um curves. A uses 0.1 s dwell and position checks after each frame. B accepts the first in-range read, captures two consecutive frames, then verifies position. Collect later reference frames at each same height. Use existing checked moves.",
+  "success": "Both shorter curves pass the production focus checks, remain within half a 0.2 um step of same-move late references, and save meaningful cycle time.",
+  "failure": "Stop on any motion fault, drift, controller or camera mismatch. Never retry failed motion.",
+  "initial_xy_mm": [
+    43.5349,
+    22.123
+  ],
+  "initial_z_um": 625.4,
+  "initial_cross_xy_px": [
+    1439.5,
+    1021.5
+  ],
+  "settings": {
+    "width": 2880,
+    "height": 2048,
+    "serial": 0,
+    "frame_number": 48271,
+    "exposure_us": 60000,
+    "gain": 200,
+    "exposure_mode": 2,
+    "trigger_mode": 0,
+    "roi_left": 1,
+    "roi_top": 1,
+    "mode": 1,
+    "color": 1,
+    "color_format": "RGB24",
+    "image_bytes": 17694720,
+    "frame_buffer_bytes": 17703360,
+    "source": "physical Nikon DS-Fi3",
+    "channel_order": "RGB",
+    "orientation": "top-left",
+    "sdk_image_info_hex": "8fbc00000000000060ea000048250000663f0000563f00008235000000000000000000000000000000000000000000000000000000000000a05a0000a839000003010100000000000400010107000703090e0000400b000801000100c0210e010203031000000000c80000000000010001000100400b0008000000003c0154000000640090006600b00a98070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "device_index": 0,
+    "device_name": "DS-Fi3",
+    "sdk_end_time64": 527354984,
+    "received_monotonic_s": 527355.078,
+    "frame_interval_unverified_units": 66,
+    "shutter_delay_us": 22933,
+    "remaining_frames": 0,
+    "device_serial": 120040,
+    "serial_match": false,
+    "access_errors_recovered_this_call": 0
+  },
+  "slot": 4,
+  "final_xy_mm": [
+    43.5349,
+    22.123
+  ],
+  "final_z_um": 625.4
+}

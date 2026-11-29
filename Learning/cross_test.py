@@ -1,6 +1,8 @@
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.ndimage import gaussian_laplace, correlate1d, correlate1d
+from scipy.ndimage import gaussian_laplace, correlate1d, correlate1d, gaussian_filter
+from scipy.optimize import minimize_scalar
+from scipy.special import erf
 import timeit
 from numba import (
     njit,
@@ -27,6 +29,46 @@ def generate_LoG_kernel(s):
     
     return g.astype(np.float32), g2.astype(np.float32)
 
+@njit(fastmath=True)
+def convolve_row_LoG(image, g, g2, i, A, B, C):
+    H, W = image.shape
+    k = len(g2)
+    p = k // 2
+    
+    for j in range(W):
+        v = image[i, j]
+        A[j + p] = v * g2[p]
+        B[j + p] = v * g[p]
+        
+    for m in range(p):
+        d = p - m
+        lower = abs(i - d)
+        upper = H - 1 - abs((H - 1 - i) - d)
+        
+        c = g[m]
+        c2 = g2[m]
+        
+        for j in range(W):
+            v = image[upper, j] + image[lower, j]
+            A[j + p] += v * c2
+            B[j + p] += v * c
+
+    for t in range(p):
+        A[t] = A[2*p - t]
+        B[t] = B[2*p - t]
+        
+        A[W+p+t] = A[W + p - 2 - t]
+        B[W+p+t] = B[W + p - 2 - t]
+
+    for j in range(W):
+        C[j] = A[j] * g[0] + B[j] * g2[0] 
+    
+    for m in range(1, k):
+        for j in range(W):
+            C[j] += (
+                A[j+m] * g[m] + B[j+m] * g2[m]
+            )
+
 
 @njit(fastmath=True, parallel=True)
 def convolve_LoG(image, g, g2):
@@ -41,7 +83,6 @@ def convolve_LoG(image, g, g2):
     
     n_threads = get_num_threads()
 
-
     output = np.empty((H, W), dtype=image.dtype)
     
     for chunk in prange(n_threads):
@@ -52,40 +93,7 @@ def convolve_LoG(image, g, g2):
         stop = H * (chunk + 1) // n_threads
         
         for i in range(start, stop):
-
-            for j in range(W):
-                v = image[i, j]
-                A[j + p] = v * g2[p]
-                B[j + p] = v * g[p]
-                
-            for m in range(p):
-                d = p - m
-                lower = abs(i - d)
-                upper = H - 1 - abs((H - 1 - i) - d)
-                
-                c = g[m]
-                c2 = g2[m]
-                
-                for j in range(W):
-                    v = image[upper, j] + image[lower, j]
-                    A[j + p] += v * c2
-                    B[j + p] += v * c
-
-            for t in range(p):
-                A[t] = A[2*p - t]
-                B[t] = B[2*p - t]
-                
-                A[W+p+t] = A[W + p - 2 - t]
-                B[W+p+t] = B[W + p - 2 - t]
-
-            for j in range(W):
-                output[i, j] = A[j] * g[0] + B[j] * g2[0] 
-            
-            for m in range(1, k):
-                for j in range(W):
-                    output[i, j] += (
-                        A[j+m] * g[m] + B[j+m] * g2[m]
-                    )     
+            convolve_row_LoG(image, g, g2, i, A, B, output[i])    
     return output
 
 
@@ -115,39 +123,8 @@ def focus_score_LoG(image, g, g2):
         stop = H * (chunk + 1) // n_threads
 
         for i in range(start, stop):
-            for j in range(W):
-                v = image[i, j]
-                A[j + p] = v * g2[p]
-                B[j + p] = v * g[p]
-                
-            for m in range(p):
-                d = p - m
-                lower = abs(i - d)
-                upper = H - 1 - abs((H - 1 - i) - d)
-                
-                c = g[m]
-                c2 = g2[m]
-                
-                for j in range(W):
-                    v = image[upper, j] + image[lower, j]
-                    A[j + p] += v * c2
-                    B[j + p] += v * c
-
-            for t in range(p):
-                A[t] = A[2*p - t]
-                B[t] = B[2*p - t]
-                
-                A[W+p+t] = A[W + p - 2 - t]
-                B[W+p+t] = B[W + p - 2 - t]
-                            
-            for j in range(W):
-                C[j] = A[j] * g[0] + B[j] * g2[0] 
-
-            for m in range(1, k):
-                for j in range(W):
-                    C[j] += (
-                        A[j+m] * g[m] + B[j+m] * g2[m]
-                    )   
+            convolve_row_LoG(image, g, g2, i, A, B, C)   
+            
             for j in range(W):
                 v = np.float64(C[j])
                 total += v*v
@@ -174,6 +151,58 @@ def blur_function(s, z, z0, k):
     return np.sqrt(s**2 + k * (z - z0)**2)
 
 
+def physical_focus(z, z0, w):
+    return (1 + ((z-z0)/w)**2)**(-1.5)
+
+def edge_response(x, x0, b):
+    return 0.5 * (1 + erf( (x-x0)/(np.sqrt(2)*b) ))
+
+def fit_linear(q, F):
+    q_mean = np.mean(q)
+    F_mean = np.mean(F)
+
+    dq = q - q_mean
+    dF = F - F_mean
+
+    A = np.sum(dq*dF)/ np.sum(dq**2)
+    B = F_mean - A*q_mean
+    return B, A
+
+def focus_error(z_trial, w, z, F):
+    q = physical_focus(z, z_trial, w)
+    B, A = fit_linear(q, F)
+    error = np.sum((F - B - A*q)**2)
+    return error
+
+def edge_error(b_trial, x, x0, F):
+    q = edge_response(x, x0, b_trial)
+    B, A = fit_linear(q, F)
+    error = np.sum((F - B - A*q)**2)
+    return error
+
+def fit_parabola(z, y):
+    z_ref = np.mean(z)
+
+    u = z - z_ref
+    u2 = u**2
+
+    v = u2 - np.mean(u2)
+    Y = y - np.mean(y)
+
+    a = np.sum(v*Y)/np.sum(v**2)
+    c = np.sum(u*Y)/np.sum(u**2)
+    d = np.mean(y) - a*np.mean(u2)
+
+    return a, c, d, z_ref
+
+def fit_optical_blur(z, sigmas):
+    k, c, d, z_ref = fit_parabola(z, sigmas**2)
+    z0 = z_ref - c/(2*k)
+    b0 = np.sqrt(d - c**2/(4*k))
+    
+
+    return b0, k, z0
+
 
 set_num_threads(4)
 
@@ -181,91 +210,34 @@ image_size = 1024
 arm_length = 500
 arm_width = 120
 
-image = np.zeros((image_size, image_size), dtype=float)
+image = np.zeros((image_size, image_size), dtype=np.float32)
 middle = image_size // 2
 start = middle - arm_length // 2
 stop = start + arm_length
 thickness_start = middle - arm_width // 2
 thickness_stop = thickness_start + arm_width
-image[start:stop, thickness_start:thickness_stop] = 10
-image[thickness_start:thickness_stop, start:stop] = 10
+image[
+    start:stop, 
+    thickness_start:thickness_stop
+] = 10
 
-image += np.random.normal(0, 1, size=image.shape)
-
-display_max = image.max()
-
-s = 15
-g, g2 = generate_LoG_kernel(s)
-
-image = np.ascontiguousarray(image, dtype=np.float32)
-
-blurred = convolve_2d(image, np.outer(g, g))
+image[
+    thickness_start:thickness_stop, 
+    start:stop
+] = 10
 
 
-response = convolve_LoG(blurred, g, g2)
 
-focus_score = focus_score_LoG(blurred, g, g2)
+edge_x = thickness_start
 
-print(focus_score)
-
-chunk = 50
-repeats = 5
-
-# Warm-up
-convolve_LoG(blurred, g, g2)
-
-times_numba = np.array(timeit.repeat(
-    lambda: convolve_LoG(blurred, g, g2),
-    number=chunk,
-    repeat=repeats
-)) / chunk * 1000
-
-times_scipy = np.array(timeit.repeat(
-    lambda: focus_score_LoG(blurred, g, g2),
-    number=chunk,
-    repeat=repeats
-)) / chunk * 1000
-
-for name, times in [
-    ("Numba", times_numba),
-    ("SciPy", times_scipy)
-]:
-    print(f"\chunk{name}:")
-    print(f"Minimum: {np.min(times):.3f} ms")
-    print(f"Median:  {np.median(times):.3f} ms")
-    print(f"Mean:    {np.mean(times):.3f} ms")
-    print(f"Std:     {np.std(times):.3f} ms")
-    print(f"Maximum: {np.max(times):.3f} ms")
-
-
-set_num_threads(4)
-
-
-fig, (ax0, ax1, ax2) = plt.subplots(1, 3, figsize=(10, 5))
-ax0.imshow(blurred)
-ax0.set_title("Blurred image")
-
-ax1.imshow(response)
-ax1.set_title("LoG response")
-
-response2 = gaussian_laplace(blurred, s)
-
-ax2.imshow(response2)
-ax2.set_title("LoG response2")
-
-ax0.set_aspect("equal")
-plt.tight_layout()
-plt.show()
+y0 = start + 40
+y1 = start + 120
+x0 = edge_x - 30
+x1 = edge_x + 30
 
 
 
 
-
-
-
-
-
-from scipy.ndimage import gaussian_filter
 
 # Optical parameters
 z0 = 1.3
@@ -273,35 +245,31 @@ dz = 1.0
 k = 0.09
 s0 = 2.5
 # Analysis parameters
-s_log = 2.0
+s_log = 4.0
 noise_std = 1
+
+w = np.sqrt( (s_log**2 + s0**2)/k )
 
 heights = np.arange(-10, 10 + dz, dz)
 
-# Generate fixed analysis kernels
 g, g2 = generate_LoG_kernel(s_log)
 
-# Recreate the clean cross without camera noise
-image_clean = np.zeros(
-    (image_size, image_size),
-    dtype=np.float32
-)
+kernel = np.outer(g2, g) + np.outer(g, g2)
 
-image_clean[
-    start:stop,
-    thickness_start:thickness_stop
-] = 10
-
-image_clean[
-    thickness_start:thickness_stop,
-    start:stop
-] = 10
+noise_floor = noise_std**2 * np.sum(kernel.astype(np.float64)**2)
 
 # Reproducible random noise
 rng = np.random.default_rng(42)
 
 scores = np.empty(len(heights))
 blur_sigmas = np.empty(len(heights))
+profiles = np.empty((len(heights), x1-x0),
+    dtype=np.float64
+)
+noise_variances = np.empty(len(heights))
+sigmas_fitted = np.empty(len(heights))
+
+x_edge = np.arange(x0, x1) - edge_x
 
 for i, z in enumerate(heights):
 
@@ -311,7 +279,7 @@ for i, z in enumerate(heights):
 
     # Simulate the optical image
     image_blurred = gaussian_filter(
-        image_clean,
+        image,
         sigma=sigma,
         mode="mirror"
     )
@@ -323,40 +291,121 @@ for i, z in enumerate(heights):
     ).astype(np.float32)
 
     image_blurred += noise
+    
+    blank = np.ascontiguousarray(
+        image_blurred[50:150, 50:150]
+    )
+
+    noise_variances[i] = np.var(
+        blank,
+        ddof=1,
+        dtype=np.float64
+    )
+    
+    measured_noise_floor = focus_score_LoG(
+        blank, g, g2
+    )
 
     scores[i] = focus_score_LoG(
         image_blurred, g, g2
     )
+    
+    roi = image_blurred[y0:y1, x0:x1]
+    profiles[i] = np.mean(roi, axis=0)
+    
+    
+    result = minimize_scalar(
+        edge_error,
+        args=(x_edge, -0.5, profiles[i]),
+        bounds=(0.2, 15.0),
+        method="bounded"
+    )
+    
+    q = edge_response(x_edge, -0.5, result.x)
+    B, A = fit_linear(q, profiles[i])
+    
+    sigmas_fitted[i] = result.x
 
-# Find the measured maximum
+
+
+b0_fit, k_fit, z_edge_fit = fit_optical_blur(
+    heights, sigmas_fitted
+)
+print(b0_fit, k_fit, z_edge_fit)
+
+w_fit = np.sqrt(
+    (s_log**2 + b0_fit**2) / k_fit
+)
+
+z_fine = np.linspace(
+    heights.min(), heights.max(), 200
+)
+blur_predicted = blur_function(
+    b0_fit, z_fine, z_edge_fit, k_fit
+)
+
+noise_variance = np.mean(noise_variances)
+noise_std_fit = np.sqrt(noise_variance)
+noise_floor = noise_variance * np.sum(
+    kernel.astype(np.float64)**2
+)
+
+print(noise_std_fit)
+
+scores -= noise_floor
+scores /= scores.max()
+
 peak_index = np.argmax(scores)
 z_estimated = heights[peak_index]
 
+result = minimize_scalar(
+    focus_error,
+    args=(w_fit, heights, scores),
+    bounds=(heights.min(), heights.max()),
+    method="bounded"
+)
+z_fitted = result.x
+
+x = np.linspace(heights.min(), heights.max(), 40)
+
+q = physical_focus(heights, z_fitted, w_fit)
+B, A = fit_linear(q, scores)
+predicted = B + A * physical_focus(x, z_fitted, w_fit)
+
+
+
+
 print(f"True focus:      {z0:.3f} µm")
-print(f"Estimated focus: {z_estimated:.3f} µm")
-print(f"Absolute error:  {abs(z_estimated-z0):.3f} µm")
+print(f"Fitted focus: {z_fitted:.3f} µm")
+print(f"Absolute error:  {abs(z_fitted-z0):.3f} µm")
 
 # Visualization
-fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(11, 4))
+fig, (ax0, ax1, ax2) = plt.subplots(1, 3, figsize=(14, 4))
 
-ax0.plot(heights, blur_sigmas, "o-")
+ax0.plot(heights, blur_sigmas, "-")
+ax0.plot(z_fine, blur_predicted, label="Fitted optical blur" )
+ax0.plot(heights, sigmas_fitted, "o")
 ax0.axvline(z0, linestyle="--", label="True focus")
+ax0.axvline(z_edge_fit, linestyle=":", label="Edge-based focus" )
 ax0.set_xlabel("Focus height z (µm)")
 ax0.set_ylabel("Optical blur σ (px)")
 ax0.legend()
 ax0.grid(alpha=0.2)
 
-ax1.plot(heights, scores, "o-", label="LoG score")
+ax1.plot(heights, scores, "o", label="LoG score")
+ax1.plot(x, predicted, "-", label="fitted LoG")
 ax1.axvline(z0, linestyle="--", label="True focus")
 ax1.axvline(
-    z_estimated,
+    z_fitted,
     linestyle=":",
-    label="Estimated focus"
+    label="Fitted focus"
 )
 ax1.set_xlabel("Focus height z (µm)")
 ax1.set_ylabel("Mean squared LoG response")
 ax1.legend()
 ax1.grid(alpha=0.2)
+
+ax2.imshow(gaussian_filter(image, blur_sigmas.max(), mode="mirror") + rng.normal(0, noise_std, size=image.shape))
 
 plt.tight_layout()
 plt.show()

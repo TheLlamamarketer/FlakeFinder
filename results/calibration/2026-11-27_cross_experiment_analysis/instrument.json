@@ -1,0 +1,309 @@
+{
+  "transfer": {
+    "acquisition_files": 7790,
+    "bytes": 22519599480,
+    "hash_matches": 13,
+    "hash_samples": 13,
+    "file_count_matches": true
+  },
+  "survey": {
+    "detections_total": 24,
+    "unique_crosses": 15,
+    "repeated_crosses": 9,
+    "repeat_detection_xy_median_um": 1.6105266071620001,
+    "repeat_detection_xy_max_um": 1.6105266071634956,
+    "survey_elapsed_s": 13.697121143341064,
+    "revisit_elapsed_s": 107.06231999397278,
+    "revisit": [
+      {
+        "id": "candidate_009",
+        "landing_error_um": 1.8877221203923393,
+        "predicted_minus_measured_um": 0.14290410703756606,
+        "sharpness_ratio": 0.9489387597327937,
+        "predicted_frame_numbers": [
+          49204,
+          49205
+        ],
+        "direction_gap_um": 0.013294310229184703
+      },
+      {
+        "id": "candidate_013",
+        "landing_error_um": 4.225562225658667,
+        "predicted_minus_measured_um": 0.16909957730217684,
+        "sharpness_ratio": 0.9678538917136569,
+        "predicted_frame_numbers": [
+          49997,
+          49998
+        ],
+        "direction_gap_um": 0.0246583304667638
+      }
+    ],
+    "revisit_separation_um": 901.5959205180155
+  },
+  "turret_switch": [
+    {
+      "switch": "50x to 20x",
+      "calibrated_change_um": [
+        -7.681174277728076,
+        -10.47608840367431
+      ],
+      "fixed_xy_change_um": [
+        -7.899006660150011,
+        -9.771125925877243
+      ],
+      "disagreement_um": 0.7378502842266835,
+      "automatic_z_step_um": 1.0
+    },
+    {
+      "switch": "20x to 10x",
+      "calibrated_change_um": [
+        73.79291196590998,
+        14.876986956508631
+      ],
+      "fixed_xy_change_um": [
+        70.38482877999789,
+        14.459689656838009
+      ],
+      "disagreement_um": 3.4335357925044407,
+      "automatic_z_step_um": -1.0
+    },
+    {
+      "switch": "10x to 5x",
+      "calibrated_change_um": [
+        1.5882623118130823,
+        27.627672875734532
+      ],
+      "fixed_xy_change_um": [
+        2.0139974964992025,
+        27.752452262955877
+      ],
+      "disagreement_um": 0.44364438794496114,
+      "automatic_z_step_um": 10.0
+    }
+  ],
+  "field_sizes_mm": {
+    "50": [
+      0.28125546043578,
+      0.21942857142857974
+    ],
+    "20": [
+      0.6849622450494215,
+      0.5015928971720993
+    ],
+    "10": [
+      1.3912032263820804,
+      1.0002136663074475
+    ],
+    "5": [
+      2.7517523209243633,
+      2.0160450685108424
+    ]
+  },
+  "lattice_step_sensor_px": [
+    [
+      2042.8374999999785,
+      -79.96250000000289
+    ],
+    [
+      -24.695833333341607,
+      1871.170833333252
+    ]
+  ],
+  "lattice_axis_component_overlap": [
+    0.2906814236111186,
+    0.08634236653649807
+  ],
+  "lattice_40x40_at_1_70_s_min": 45.333333333333336,
+  "lattice_40x40_paired_rgb24_gb": 56.623104,
+  "tile_budget": [
+    {
+      "width_mm": 8.0,
+      "height_mm": 8.0,
+      "overlap_pct": 0.0,
+      "columns": 29,
+      "rows": 37,
+      "tiles": 1073,
+      "at_1_70_s_min": 30.401666666666664,
+      "at_25_nov_full_route_rate_min": 72.63724279835392,
+      "paired_rgb24_gb": 37.97286912
+    },
+    {
+      "width_mm": 8.0,
+      "height_mm": 8.0,
+      "overlap_pct": 10.0,
+      "columns": 32,
+      "rows": 41,
+      "tiles": 1312,
+      "at_1_70_s_min": 37.17333333333333,
+      "at_25_nov_full_route_rate_min": 88.81646090534981,
+      "paired_rgb24_gb": 46.43094528
+    },
+    {
+      "width_mm": 8.0,
+      "height_mm": 8.0,
+      "overlap_pct": 20.0,
+      "columns": 36,
+      "rows": 46,
+      "tiles": 1656,
+      "at_1_70_s_min": 46.919999999999995,
+      "at_25_nov_full_route_rate_min": 112.10370370370372,
+      "paired_rgb24_gb": 58.60491264
+    },
+    {
+      "width_mm": 8.0,
+      "height_mm": 8.0,
+      "overlap_pct": 25.0,
+      "columns": 38,
+      "rows": 49,
+      "tiles": 1862,
+      "at_1_70_s_min": 52.75666666666667,
+      "at_25_nov_full_route_rate_min": 126.04897119341564,
+      "paired_rgb24_gb": 65.89513728
+    },
+    {
+      "width_mm": 12.2,
+      "height_mm": 12.5,
+      "overlap_pct": 0.0,
+      "columns": 44,
+      "rows": 57,
+      "tiles": 2508,
+      "at_1_70_s_min": 71.05999999999999,
+      "at_25_nov_full_route_rate_min": 169.78024691358027,
+      "paired_rgb24_gb": 88.75671552
+    },
+    {
+      "width_mm": 12.2,
+      "height_mm": 12.5,
+      "overlap_pct": 10.0,
+      "columns": 49,
+      "rows": 64,
+      "tiles": 3136,
+      "at_1_70_s_min": 88.85333333333332,
+      "at_25_nov_full_route_rate_min": 212.29300411522635,
+      "paired_rgb24_gb": 110.98128384
+    },
+    {
+      "width_mm": 12.2,
+      "height_mm": 12.5,
+      "overlap_pct": 20.0,
+      "columns": 54,
+      "rows": 71,
+      "tiles": 3834,
+      "at_1_70_s_min": 108.63000000000001,
+      "at_25_nov_full_route_rate_min": 259.5444444444445,
+      "paired_rgb24_gb": 135.68311296
+    },
+    {
+      "width_mm": 12.2,
+      "height_mm": 12.5,
+      "overlap_pct": 25.0,
+      "columns": 58,
+      "rows": 76,
+      "tiles": 4408,
+      "at_1_70_s_min": 124.89333333333333,
+      "at_25_nov_full_route_rate_min": 298.401646090535,
+      "paired_rgb24_gb": 155.99665152
+    }
+  ],
+  "timing": {
+    "pipelined pair": {
+      "z_start_um": 626.4,
+      "z_return_um": 626.4,
+      "frames": 36,
+      "heights": 18,
+      "elapsed_s": 15.511778799816966,
+      "median_all_s": 0.40154729993082583,
+      "median_move_s": 0.28124259994365275,
+      "median_pair_gap_s": 0.06200000015087426,
+      "in_block_count": 12,
+      "in_block_p50_s": 0.40077060007024556,
+      "in_block_p95_s": 0.46370121990330515,
+      "max_block_s": 0.4990868999157101,
+      "fallback_heights": 2,
+      "focus_um": {
+        "forward": 626.3440745329293,
+        "reverse": 626.2855039979466
+      },
+      "focus_accepted": {
+        "forward": true,
+        "reverse": true
+      }
+    },
+    "pipelined single": {
+      "z_start_um": 626.4,
+      "z_return_um": 626.4,
+      "frames": 18,
+      "heights": 18,
+      "elapsed_s": 14.28917960007675,
+      "median_all_s": 0.33406180003657937,
+      "median_move_s": 0.28400309989228845,
+      "median_pair_gap_s": null,
+      "in_block_count": 12,
+      "in_block_p50_s": 0.333585650078021,
+      "in_block_p95_s": 0.3367734399973415,
+      "max_block_s": 0.3368291000369936,
+      "fallback_heights": 2,
+      "focus_um": {
+        "forward": 626.3519459869758,
+        "reverse": 626.2753116261746
+      },
+      "focus_accepted": {
+        "forward": true,
+        "reverse": true
+      }
+    },
+    "stationary pair": {
+      "z_start_um": 626.4,
+      "z_return_um": 626.4,
+      "frames": 36,
+      "heights": 18,
+      "elapsed_s": 43.15859610005282,
+      "median_all_s": 2.2025703000836074,
+      "median_move_s": 1.330413999967277,
+      "median_pair_gap_s": 0.06299999984912574,
+      "in_block_count": 0,
+      "in_block_p50_s": null,
+      "in_block_p95_s": null,
+      "max_block_s": null,
+      "fallback_heights": 18,
+      "focus_um": {
+        "forward": 626.3749657441696,
+        "reverse": 626.3140470902126
+      },
+      "focus_accepted": {
+        "forward": true,
+        "reverse": true
+      }
+    },
+    "original Friday A0": {
+      "z_start_um": 626.05,
+      "z_return_um": 626.05,
+      "frames": 52,
+      "heights": 26,
+      "elapsed_s": 84.54922639997676,
+      "median_all_s": 3.1379293999634683,
+      "median_move_s": 1.3293269500136375,
+      "median_pair_gap_s": 0.06299999984912574,
+      "in_block_count": 0,
+      "in_block_p50_s": null,
+      "in_block_p95_s": null,
+      "max_block_s": null,
+      "fallback_heights": 26,
+      "focus_um": {
+        "forward": 626.3875204725921,
+        "reverse": 626.2715256878247
+      },
+      "focus_accepted": {
+        "forward": true,
+        "reverse": true
+      }
+    }
+  },
+  "stack_wall_time_speedup": 2.7823112137572563,
+  "paired_wall_cost_pct_vs_single": 8.556118923256095,
+  "paired_wall_per_height_s": 0.8617654888787203,
+  "paired_minus_stationary_focus_um": {
+    "forward": -0.03089121124025951,
+    "reverse": -0.028543092265977066
+  }
+}

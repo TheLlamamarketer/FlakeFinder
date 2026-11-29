@@ -1,0 +1,359 @@
+roi,sigma_px,method,site,series,x_mm,y_mm,selected_z_um,manual_z_um
+Chip 12–64 px,1,Upward,bottom_1,stacks,38.9128,31.0966,623.4405052651105,623.2
+Chip 12–64 px,1,Upward,left_2,stacks,49.6002,24.9456,620.0187559621438,619.65
+Chip 12–64 px,1,Upward,left_3,stacks,49.3942,19.4727,628.3236912108231,627.35
+Chip 12–64 px,1,Upward,right_1,stacks,37.5101,26.3851,632.4085370190442,632.75
+Chip 12–64 px,1,Upward,right_2,stacks,37.6774,31.0662,624.9593713507026,624.15
+Chip 12–64 px,1,Upward,right_3,stacks,37.3258,21.1778,640.6885786433353,639.9
+Chip 12–64 px,1,Upward,top_1,stacks,39.3227,18.566,641.4612421449094,641.2
+Chip 12–64 px,1,Upward,top_3,stacks,48.1115,18.3125,631.2367819762892,630.9
+Chip 12–64 px,1,Upward,bottom_2,stacks-retry,43.8653,30.9241,617.777964794097,617.25
+Chip 12–64 px,1,Upward,bottom_3,stacks-retry,47.4612,30.788,613.511769983339,612.55
+Chip 12–64 px,1,Upward,left_1,stacks-retry,49.7745,29.62,612.8648821583729,611.6
+Chip 12–64 px,1,Two-way mean,bottom_1,stacks,38.9128,31.0966,623.3867496028015,623.2
+Chip 12–64 px,1,Two-way mean,left_2,stacks,49.6002,24.9456,619.9231876001895,619.65
+Chip 12–64 px,1,Two-way mean,right_1,stacks,37.5101,26.3851,632.3427787767027,632.75
+Chip 12–64 px,1,Two-way mean,right_2,stacks,37.6774,31.0662,624.9357897766811,624.15
+Chip 12–64 px,1,Two-way mean,right_3,stacks,37.3258,21.1778,640.6825117554672,639.9
+Chip 12–64 px,1,Two-way mean,top_3,stacks,48.1115,18.3125,631.133926395238,630.9
+Chip 12–64 px,1,Two-way mean,bottom_2,stacks-retry,43.8653,30.9241,617.6803887843837,617.25
+Chip 12–64 px,1,Two-way mean,bottom_3,stacks-retry,47.4612,30.788,613.323472664252,612.55
+Chip 12–64 px,1,Two-way mean,left_1,stacks-retry,49.7745,29.62,612.742333018154,611.6
+Chip 12–128 px,1,Upward,bottom_1,stacks,38.9128,31.0966,623.4573508227129,623.2
+Chip 12–128 px,1,Upward,left_2,stacks,49.6002,24.9456,620.0354938678448,619.65
+Chip 12–128 px,1,Upward,left_3,stacks,49.3942,19.4727,627.9506290297606,627.35
+Chip 12–128 px,1,Upward,right_2,stacks,37.6774,31.0662,624.9591372219613,624.15
+Chip 12–128 px,1,Upward,right_3,stacks,37.3258,21.1778,640.6191219007275,639.9
+Chip 12–128 px,1,Upward,top_1,stacks,39.3227,18.566,641.6243566177465,641.2
+Chip 12–128 px,1,Upward,top_3,stacks,48.1115,18.3125,631.198906271814,630.9
+Chip 12–128 px,1,Upward,bottom_2,stacks-retry,43.8653,30.9241,617.8436311414235,617.25
+Chip 12–128 px,1,Upward,bottom_3,stacks-retry,47.4612,30.788,613.6273286366039,612.55
+Chip 12–128 px,1,Upward,left_1,stacks-retry,49.7745,29.62,612.8880721870531,611.6
+Chip 12–128 px,1,Upward,right_1,stacks-retry,37.5101,26.3851,632.4795294664325,632.75
+Chip 12–128 px,1,Two-way mean,bottom_1,stacks,38.9128,31.0966,623.4030816503066,623.2
+Chip 12–128 px,1,Two-way mean,left_2,stacks,49.6002,24.9456,619.9399005070898,619.65
+Chip 12–128 px,1,Two-way mean,left_3,stacks,49.3942,19.4727,627.9450931446178,627.35
+Chip 12–128 px,1,Two-way mean,right_2,stacks,37.6774,31.0662,624.9336829384134,624.15
+Chip 12–128 px,1,Two-way mean,right_3,stacks,37.3258,21.1778,640.5977682545179,639.9
+Chip 12–128 px,1,Two-way mean,top_1,stacks,39.3227,18.566,641.5916266044388,641.2
+Chip 12–128 px,1,Two-way mean,top_3,stacks,48.1115,18.3125,631.0926834475714,630.9
+Chip 12–128 px,1,Two-way mean,bottom_3,stacks-retry,47.4612,30.788,613.4732862698156,612.55
+Chip 12–128 px,1,Two-way mean,left_1,stacks-retry,49.7745,29.62,612.7834706836422,611.6
+Chip 12–256 px,1,Upward,bottom_1,stacks,38.9128,31.0966,623.441851358402,623.2
+Chip 12–256 px,1,Upward,left_3,stacks,49.3942,19.4727,628.0741289717602,627.35
+Chip 12–256 px,1,Upward,right_2,stacks,37.6774,31.0662,624.9636410008463,624.15
+Chip 12–256 px,1,Upward,right_3,stacks,37.3258,21.1778,640.5709609707425,639.9
+Chip 12–256 px,1,Upward,top_1,stacks,39.3227,18.566,641.5508045862366,641.2
+Chip 12–256 px,1,Upward,top_2,stacks,43.8084,18.4343,636.2733448705255,635.6
+Chip 12–256 px,1,Upward,top_3,stacks,48.1115,18.3125,631.1204647719751,630.9
+Chip 12–256 px,1,Upward,bottom_3,stacks-retry,47.4612,30.788,613.6496738989185,612.55
+Chip 12–256 px,1,Upward,left_1,stacks-retry,49.7745,29.62,612.895518855285,611.6
+Chip 12–256 px,1,Upward,left_2,stacks-retry,49.6002,24.9456,620.0332431024669,619.65
+Chip 12–256 px,1,Two-way mean,bottom_1,stacks,38.9128,31.0966,623.3970422919558,623.2
+Chip 12–256 px,1,Two-way mean,left_3,stacks,49.3942,19.4727,628.0271215077062,627.35
+Chip 12–256 px,1,Two-way mean,right_2,stacks,37.6774,31.0662,624.93915667852,624.15
+Chip 12–256 px,1,Two-way mean,right_3,stacks,37.3258,21.1778,640.5760790763596,639.9
+Chip 12–256 px,1,Two-way mean,top_2,stacks,43.8084,18.4343,636.2313622311437,635.6
+Chip 12–256 px,1,Two-way mean,top_3,stacks,48.1115,18.3125,631.0094566107529,630.9
+Chip 12–256 px,1,Two-way mean,bottom_3,stacks-retry,47.4612,30.788,613.5139675954204,612.55
+Chip 12–256 px,1,Two-way mean,left_1,stacks-retry,49.7745,29.62,612.7940110684463,611.6
+Chip 12–256 px,1,Two-way mean,left_2,stacks-retry,49.6002,24.9456,619.9379013231983,619.65
+Chip 64–256 px,1,Upward,bottom_1,stacks,38.9128,31.0966,623.4685679607659,623.2
+Chip 64–256 px,1,Upward,left_3,stacks,49.3942,19.4727,628.0417653055133,627.35
+Chip 64–256 px,1,Upward,right_2,stacks,37.6774,31.0662,624.9614418142528,624.15
+Chip 64–256 px,1,Upward,right_3,stacks,37.3258,21.1778,640.4692327605047,639.9
+Chip 64–256 px,1,Upward,top_1,stacks,39.3227,18.566,641.5361400188065,641.2
+Chip 64–256 px,1,Upward,top_2,stacks,43.8084,18.4343,636.3201171068112,635.6
+Chip 64–256 px,1,Upward,top_3,stacks,48.1115,18.3125,631.0762455339319,630.9
+Chip 64–256 px,1,Upward,bottom_3,stacks-retry,47.4612,30.788,613.8818014053438,612.55
+Chip 64–256 px,1,Upward,left_1,stacks-retry,49.7745,29.62,612.9375340429843,611.6
+Chip 64–256 px,1,Two-way mean,bottom_1,stacks,38.9128,31.0966,623.4218323050898,623.2
+Chip 64–256 px,1,Two-way mean,right_2,stacks,37.6774,31.0662,624.9288331722047,624.15
+Chip 64–256 px,1,Two-way mean,right_3,stacks,37.3258,21.1778,640.4785336793423,639.9
+Chip 64–256 px,1,Two-way mean,top_1,stacks,39.3227,18.566,641.4397651596796,641.2
+Chip 64–256 px,1,Two-way mean,top_2,stacks,43.8084,18.4343,636.261686083661,635.6
+Chip 64–256 px,1,Two-way mean,top_3,stacks,48.1115,18.3125,630.9599637388188,630.9
+Chip 64–256 px,1,Two-way mean,left_1,stacks-retry,49.7745,29.62,612.8370479399352,611.6
+"Original strip, one frame",1,Upward,bottom_1,stacks,38.9128,31.0966,623.2693647394418,623.2
+"Original strip, one frame",1,Upward,bottom_2,stacks,43.8653,30.9241,616.4889451306888,617.25
+"Original strip, one frame",1,Upward,bottom_3,stacks,47.4612,30.788,612.8609953599967,612.55
+"Original strip, one frame",1,Upward,left_1,stacks,49.7745,29.62,612.323010787594,611.6
+"Original strip, one frame",1,Upward,left_2,stacks,49.6002,24.9456,619.2914945310342,619.65
+"Original strip, one frame",1,Upward,left_3,stacks,49.3942,19.4727,627.4903808290569,627.35
+"Original strip, one frame",1,Upward,right_2,stacks,37.6774,31.0662,624.8583266500003,624.15
+"Original strip, one frame",1,Upward,right_3,stacks,37.3258,21.1778,640.2518014024762,639.9
+"Original strip, one frame",1,Upward,top_1,stacks,39.3227,18.566,641.1261204209286,641.2
+"Original strip, one frame",1,Upward,top_2,stacks,43.8084,18.4343,635.6001876221027,635.6
+"Original strip, one frame",1,Upward,top_3,stacks,48.1115,18.3125,630.8175495745037,630.9
+"Original strip, one frame",1,Upward,right_1,stacks-retry,37.5101,26.3851,631.9676732142498,632.75
+"Original strip, one frame",1,Two-way mean,bottom_1,stacks,38.9128,31.0966,623.2021027507676,623.2
+"Original strip, one frame",1,Two-way mean,bottom_2,stacks,43.8653,30.9241,616.4609392723291,617.25
+"Original strip, one frame",1,Two-way mean,bottom_3,stacks,47.4612,30.788,612.776286656693,612.55
+"Original strip, one frame",1,Two-way mean,left_1,stacks,49.7745,29.62,612.2796881451721,611.6
+"Original strip, one frame",1,Two-way mean,left_2,stacks,49.6002,24.9456,619.2070023799129,619.65
+"Original strip, one frame",1,Two-way mean,left_3,stacks,49.3942,19.4727,627.4225568551412,627.35
+"Original strip, one frame",1,Two-way mean,right_2,stacks,37.6774,31.0662,624.824888510705,624.15
+"Original strip, one frame",1,Two-way mean,right_3,stacks,37.3258,21.1778,640.1969130949687,639.9
+"Original strip, one frame",1,Two-way mean,top_1,stacks,39.3227,18.566,641.0212674608312,641.2
+"Original strip, one frame",1,Two-way mean,top_2,stacks,43.8084,18.4343,635.5039882627202,635.6
+"Original strip, one frame",1,Two-way mean,top_3,stacks,48.1115,18.3125,630.6958303370079,630.9
+"Original strip, one frame",1,Two-way mean,right_1,stacks-retry,37.5101,26.3851,631.808696849513,632.75
+Three chip texture windows,1,Upward,bottom_1,stacks,38.9128,31.0966,623.4646768258646,623.2
+Three chip texture windows,1,Upward,bottom_2,stacks,43.8653,30.9241,617.8577799657879,617.25
+Three chip texture windows,1,Upward,left_2,stacks,49.6002,24.9456,620.0176769871711,619.65
+Three chip texture windows,1,Upward,left_3,stacks,49.3942,19.4727,628.0115480090625,627.35
+Three chip texture windows,1,Upward,right_1,stacks,37.5101,26.3851,632.2732415479586,632.75
+Three chip texture windows,1,Upward,right_2,stacks,37.6774,31.0662,624.9562946050044,624.15
+Three chip texture windows,1,Upward,right_3,stacks,37.3258,21.1778,640.6798936406905,639.9
+Three chip texture windows,1,Upward,top_1,stacks,39.3227,18.566,641.5959891004169,641.2
+Three chip texture windows,1,Upward,top_2,stacks,43.8084,18.4343,636.3390452041514,635.6
+Three chip texture windows,1,Upward,top_3,stacks,48.1115,18.3125,631.1769512914685,630.9
+Three chip texture windows,1,Upward,bottom_3,stacks-retry,47.4612,30.788,613.5905522059097,612.55
+Three chip texture windows,1,Upward,left_1,stacks-retry,49.7745,29.62,612.8948007429707,611.6
+Three chip texture windows,1,Two-way mean,bottom_1,stacks,38.9128,31.0966,623.4015462567136,623.2
+Three chip texture windows,1,Two-way mean,bottom_2,stacks,43.8653,30.9241,617.8172269322495,617.25
+Three chip texture windows,1,Two-way mean,left_2,stacks,49.6002,24.9456,619.9213124984922,619.65
+Three chip texture windows,1,Two-way mean,right_1,stacks,37.5101,26.3851,632.1872731395922,632.75
+Three chip texture windows,1,Two-way mean,right_2,stacks,37.6774,31.0662,624.9306062554734,624.15
+Three chip texture windows,1,Two-way mean,right_3,stacks,37.3258,21.1778,640.6630825552763,639.9
+Three chip texture windows,1,Two-way mean,top_1,stacks,39.3227,18.566,641.5483528070799,641.2
+Three chip texture windows,1,Two-way mean,top_3,stacks,48.1115,18.3125,631.0709569237192,630.9
+Three chip texture windows,1,Two-way mean,bottom_3,stacks-retry,47.4612,30.788,613.439897857862,612.55
+Three chip texture windows,1,Two-way mean,left_1,stacks-retry,49.7745,29.62,612.8153458139711,611.6
+"Original strip, paired",1,Upward,bottom_1,stacks,38.9128,31.0966,623.2352508400742,623.2
+"Original strip, paired",1,Upward,bottom_2,stacks,43.8653,30.9241,616.5094205865144,617.25
+"Original strip, paired",1,Upward,bottom_3,stacks,47.4612,30.788,612.8719962561108,612.55
+"Original strip, paired",1,Upward,left_1,stacks,49.7745,29.62,612.3407119326436,611.6
+"Original strip, paired",1,Upward,left_2,stacks,49.6002,24.9456,619.2984044710273,619.65
+"Original strip, paired",1,Upward,left_3,stacks,49.3942,19.4727,627.4797912553181,627.35
+"Original strip, paired",1,Upward,right_2,stacks,37.6774,31.0662,624.8613164578238,624.15
+"Original strip, paired",1,Upward,right_3,stacks,37.3258,21.1778,640.2559779236376,639.9
+"Original strip, paired",1,Upward,top_1,stacks,39.3227,18.566,641.1123690564125,641.2
+"Original strip, paired",1,Upward,top_2,stacks,43.8084,18.4343,635.5958224467905,635.6
+"Original strip, paired",1,Upward,top_3,stacks,48.1115,18.3125,630.8180391461576,630.9
+"Original strip, paired",1,Upward,right_1,stacks-retry,37.5101,26.3851,631.964898473062,632.75
+"Original strip, paired",1,Two-way mean,bottom_1,stacks,38.9128,31.0966,623.1822765462571,623.2
+"Original strip, paired",1,Two-way mean,bottom_2,stacks,43.8653,30.9241,616.4658603337805,617.25
+"Original strip, paired",1,Two-way mean,bottom_3,stacks,47.4612,30.788,612.777060636238,612.55
+"Original strip, paired",1,Two-way mean,left_1,stacks,49.7745,29.62,612.2857231323934,611.6
+"Original strip, paired",1,Two-way mean,left_2,stacks,49.6002,24.9456,619.2028730002858,619.65
+"Original strip, paired",1,Two-way mean,left_3,stacks,49.3942,19.4727,627.4127836414696,627.35
+"Original strip, paired",1,Two-way mean,right_2,stacks,37.6774,31.0662,624.8273791763819,624.15
+"Original strip, paired",1,Two-way mean,right_3,stacks,37.3258,21.1778,640.1978874322419,639.9
+"Original strip, paired",1,Two-way mean,top_1,stacks,39.3227,18.566,641.0130974547615,641.2
+"Original strip, paired",1,Two-way mean,top_2,stacks,43.8084,18.4343,635.4982337724948,635.6
+"Original strip, paired",1,Two-way mean,top_3,stacks,48.1115,18.3125,630.6960131486467,630.9
+"Original strip, paired",1,Two-way mean,right_1,stacks-retry,37.5101,26.3851,631.8080527697487,632.75
+"Chip side of saved strip, paired",1,Upward,bottom_1,stacks,38.9128,31.0966,623.4627539260886,623.2
+"Chip side of saved strip, paired",1,Upward,bottom_2,stacks,43.8653,30.9241,617.7584672561048,617.25
+"Chip side of saved strip, paired",1,Upward,bottom_3,stacks,47.4612,30.788,613.5518410803335,612.55
+"Chip side of saved strip, paired",1,Upward,left_2,stacks,49.6002,24.9456,619.9883816322471,619.65
+"Chip side of saved strip, paired",1,Upward,right_1,stacks,37.5101,26.3851,632.2200117828418,632.75
+"Chip side of saved strip, paired",1,Upward,right_2,stacks,37.6774,31.0662,624.9489624051952,624.15
+"Chip side of saved strip, paired",1,Upward,right_3,stacks,37.3258,21.1778,640.6238588422055,639.9
+"Chip side of saved strip, paired",1,Upward,top_1,stacks,39.3227,18.566,641.4631123081705,641.2
+"Chip side of saved strip, paired",1,Upward,top_3,stacks,48.1115,18.3125,631.2058147375961,630.9
+"Chip side of saved strip, paired",1,Upward,left_1,stacks-retry,49.7745,29.62,612.8637264689407,611.6
+"Chip side of saved strip, paired",1,Two-way mean,bottom_1,stacks,38.9128,31.0966,623.4089330144042,623.2
+"Chip side of saved strip, paired",1,Two-way mean,bottom_2,stacks,43.8653,30.9241,617.6892228432629,617.25
+"Chip side of saved strip, paired",1,Two-way mean,left_2,stacks,49.6002,24.9456,619.913651838521,619.65
+"Chip side of saved strip, paired",1,Two-way mean,right_1,stacks,37.5101,26.3851,632.3359413219982,632.75
+"Chip side of saved strip, paired",1,Two-way mean,right_2,stacks,37.6774,31.0662,624.9242875179748,624.15
+"Chip side of saved strip, paired",1,Two-way mean,right_3,stacks,37.3258,21.1778,640.5857047757642,639.9
+"Chip side of saved strip, paired",1,Two-way mean,top_3,stacks,48.1115,18.3125,631.0933476245617,630.9
+"Chip side of saved strip, paired",1,Two-way mean,bottom_3,stacks-retry,47.4612,30.788,613.4713265804362,612.55
+"Chip side of saved strip, paired",1,Two-way mean,left_1,stacks-retry,49.7745,29.62,612.7711717868041,611.6
+Chip 12–64 px,2,Upward,bottom_1,stacks,38.9128,31.0966,623.5790501924298,623.2
+Chip 12–64 px,2,Upward,bottom_2,stacks,43.8653,30.9241,617.8203409172114,617.25
+Chip 12–64 px,2,Upward,left_2,stacks,49.6002,24.9456,620.0911335980823,619.65
+Chip 12–64 px,2,Upward,left_3,stacks,49.3942,19.4727,628.4494475956552,627.35
+Chip 12–64 px,2,Upward,right_1,stacks,37.5101,26.3851,632.4613560126944,632.75
+Chip 12–64 px,2,Upward,right_2,stacks,37.6774,31.0662,625.0573678542258,624.15
+Chip 12–64 px,2,Upward,right_3,stacks,37.3258,21.1778,640.7541693107748,639.9
+Chip 12–64 px,2,Upward,top_1,stacks,39.3227,18.566,641.6537881512648,641.2
+Chip 12–64 px,2,Upward,top_3,stacks,48.1115,18.3125,631.4630737745447,630.9
+Chip 12–64 px,2,Upward,bottom_3,stacks-retry,47.4612,30.788,614.038021177677,612.55
+Chip 12–64 px,2,Upward,left_1,stacks-retry,49.7745,29.62,612.9534906135292,611.6
+Chip 12–64 px,2,Two-way mean,bottom_1,stacks,38.9128,31.0966,623.5182422465687,623.2
+Chip 12–64 px,2,Two-way mean,bottom_2,stacks,43.8653,30.9241,617.7572431814782,617.25
+Chip 12–64 px,2,Two-way mean,left_2,stacks,49.6002,24.9456,620.0130602039527,619.65
+Chip 12–64 px,2,Two-way mean,left_3,stacks,49.3942,19.4727,628.4162578172532,627.35
+Chip 12–64 px,2,Two-way mean,right_1,stacks,37.5101,26.3851,632.6135515007552,632.75
+Chip 12–64 px,2,Two-way mean,right_2,stacks,37.6774,31.0662,625.0390262421913,624.15
+Chip 12–64 px,2,Two-way mean,right_3,stacks,37.3258,21.1778,640.7363282599788,639.9
+Chip 12–64 px,2,Two-way mean,top_1,stacks,39.3227,18.566,641.6443265284533,641.2
+Chip 12–64 px,2,Two-way mean,top_3,stacks,48.1115,18.3125,631.3768913822797,630.9
+Chip 12–64 px,2,Two-way mean,bottom_3,stacks-retry,47.4612,30.788,613.9341054398622,612.55
+Chip 12–64 px,2,Two-way mean,left_1,stacks-retry,49.7745,29.62,612.8633381172847,611.6
+Chip 12–128 px,2,Upward,bottom_1,stacks,38.9128,31.0966,623.5915236064213,623.2
+Chip 12–128 px,2,Upward,bottom_2,stacks,43.8653,30.9241,617.8240723677178,617.25
+Chip 12–128 px,2,Upward,left_2,stacks,49.6002,24.9456,620.0812926480943,619.65
+Chip 12–128 px,2,Upward,left_3,stacks,49.3942,19.4727,628.3819295252359,627.35
+Chip 12–128 px,2,Upward,right_1,stacks,37.5101,26.3851,632.3368029441525,632.75
+Chip 12–128 px,2,Upward,right_2,stacks,37.6774,31.0662,625.0747848308613,624.15
+Chip 12–128 px,2,Upward,right_3,stacks,37.3258,21.1778,640.7149569901461,639.9
+Chip 12–128 px,2,Upward,top_1,stacks,39.3227,18.566,641.872775097697,641.2
+Chip 12–128 px,2,Upward,top_2,stacks,43.8084,18.4343,636.4477623643127,635.6
+Chip 12–128 px,2,Upward,top_3,stacks,48.1115,18.3125,631.3941316597377,630.9
+Chip 12–128 px,2,Upward,bottom_3,stacks-retry,47.4612,30.788,614.0373069829677,612.55
+Chip 12–128 px,2,Upward,left_1,stacks-retry,49.7745,29.62,612.9760159299723,611.6
+Chip 12–128 px,2,Two-way mean,bottom_1,stacks,38.9128,31.0966,623.5316391924114,623.2
+Chip 12–128 px,2,Two-way mean,bottom_2,stacks,43.8653,30.9241,617.7568000479979,617.25
+Chip 12–128 px,2,Two-way mean,left_2,stacks,49.6002,24.9456,620.0052142179686,619.65
+Chip 12–128 px,2,Two-way mean,left_3,stacks,49.3942,19.4727,628.3483688654526,627.35
+Chip 12–128 px,2,Two-way mean,right_1,stacks,37.5101,26.3851,632.2891610537573,632.75
+Chip 12–128 px,2,Two-way mean,right_2,stacks,37.6774,31.0662,625.0583994723233,624.15
+Chip 12–128 px,2,Two-way mean,right_3,stacks,37.3258,21.1778,640.6924411635723,639.9
+Chip 12–128 px,2,Two-way mean,top_1,stacks,39.3227,18.566,641.818368689848,641.2
+Chip 12–128 px,2,Two-way mean,top_2,stacks,43.8084,18.4343,636.4369866333601,635.6
+Chip 12–128 px,2,Two-way mean,top_3,stacks,48.1115,18.3125,631.294270928559,630.9
+Chip 12–128 px,2,Two-way mean,bottom_3,stacks-retry,47.4612,30.788,613.92565200524,612.55
+Chip 12–128 px,2,Two-way mean,left_1,stacks-retry,49.7745,29.62,612.8895821455726,611.6
+Chip 12–256 px,2,Upward,bottom_1,stacks,38.9128,31.0966,623.5916829150025,623.2
+Chip 12–256 px,2,Upward,bottom_2,stacks,43.8653,30.9241,617.8982131203322,617.25
+Chip 12–256 px,2,Upward,left_3,stacks,49.3942,19.4727,628.3821194818019,627.35
+Chip 12–256 px,2,Upward,right_1,stacks,37.5101,26.3851,632.2463345037542,632.75
+Chip 12–256 px,2,Upward,right_2,stacks,37.6774,31.0662,625.0793296552232,624.15
+Chip 12–256 px,2,Upward,right_3,stacks,37.3258,21.1778,640.7085218001511,639.9
+Chip 12–256 px,2,Upward,top_1,stacks,39.3227,18.566,641.9748968173208,641.2
+Chip 12–256 px,2,Upward,top_2,stacks,43.8084,18.4343,636.454833965568,635.6
+Chip 12–256 px,2,Upward,top_3,stacks,48.1115,18.3125,631.2744730685154,630.9
+Chip 12–256 px,2,Upward,bottom_3,stacks-retry,47.4612,30.788,614.0275554286426,612.55
+Chip 12–256 px,2,Upward,left_1,stacks-retry,49.7745,29.62,613.0184694974213,611.6
+Chip 12–256 px,2,Upward,left_2,stacks-retry,49.6002,24.9456,620.0829624751786,619.65
+Chip 12–256 px,2,Two-way mean,bottom_1,stacks,38.9128,31.0966,623.5355871945651,623.2
+Chip 12–256 px,2,Two-way mean,bottom_2,stacks,43.8653,30.9241,617.8596156954752,617.25
+Chip 12–256 px,2,Two-way mean,left_3,stacks,49.3942,19.4727,628.3505733647471,627.35
+Chip 12–256 px,2,Two-way mean,right_1,stacks,37.5101,26.3851,632.1983858109036,632.75
+Chip 12–256 px,2,Two-way mean,right_2,stacks,37.6774,31.0662,625.0651735489764,624.15
+Chip 12–256 px,2,Two-way mean,right_3,stacks,37.3258,21.1778,640.687473871237,639.9
+Chip 12–256 px,2,Two-way mean,top_1,stacks,39.3227,18.566,641.9175901371229,641.2
+Chip 12–256 px,2,Two-way mean,top_2,stacks,43.8084,18.4343,636.4318342811193,635.6
+Chip 12–256 px,2,Two-way mean,top_3,stacks,48.1115,18.3125,631.166923921139,630.9
+Chip 12–256 px,2,Two-way mean,bottom_3,stacks-retry,47.4612,30.788,613.9159127380739,612.55
+Chip 12–256 px,2,Two-way mean,left_1,stacks-retry,49.7745,29.62,612.9161820156021,611.6
+Chip 12–256 px,2,Two-way mean,left_2,stacks-retry,49.6002,24.9456,619.9903660287832,619.65
+Chip 64–256 px,2,Upward,bottom_1,stacks,38.9128,31.0966,623.6032868767628,623.2
+Chip 64–256 px,2,Upward,bottom_2,stacks,43.8653,30.9241,617.9277893700076,617.25
+Chip 64–256 px,2,Upward,left_3,stacks,49.3942,19.4727,628.3637030205817,627.35
+Chip 64–256 px,2,Upward,right_1,stacks,37.5101,26.3851,632.1704131983355,632.75
+Chip 64–256 px,2,Upward,right_2,stacks,37.6774,31.0662,625.0915146383836,624.15
+Chip 64–256 px,2,Upward,right_3,stacks,37.3258,21.1778,640.6732303994432,639.9
+Chip 64–256 px,2,Upward,top_1,stacks,39.3227,18.566,642.0119908095628,641.2
+Chip 64–256 px,2,Upward,top_2,stacks,43.8084,18.4343,636.4458511843437,635.6
+Chip 64–256 px,2,Upward,top_3,stacks,48.1115,18.3125,631.1762346438858,630.9
+Chip 64–256 px,2,Upward,bottom_3,stacks-retry,47.4612,30.788,613.939111262818,612.55
+Chip 64–256 px,2,Upward,left_1,stacks-retry,49.7745,29.62,613.0527616807228,611.6
+Chip 64–256 px,2,Upward,left_2,stacks-retry,49.6002,24.9456,619.9243958910607,619.65
+Chip 64–256 px,2,Two-way mean,bottom_1,stacks,38.9128,31.0966,623.552879021694,623.2
+Chip 64–256 px,2,Two-way mean,bottom_2,stacks,43.8653,30.9241,617.903596018151,617.25
+Chip 64–256 px,2,Two-way mean,left_3,stacks,49.3942,19.4727,628.3327030428186,627.35
+Chip 64–256 px,2,Two-way mean,right_1,stacks,37.5101,26.3851,632.1319208068553,632.75
+Chip 64–256 px,2,Two-way mean,right_2,stacks,37.6774,31.0662,625.0802415600084,624.15
+Chip 64–256 px,2,Two-way mean,right_3,stacks,37.3258,21.1778,640.6368944344717,639.9
+Chip 64–256 px,2,Two-way mean,top_1,stacks,39.3227,18.566,641.969647708846,641.2
+Chip 64–256 px,2,Two-way mean,top_2,stacks,43.8084,18.4343,636.4176903948878,635.6
+Chip 64–256 px,2,Two-way mean,top_3,stacks,48.1115,18.3125,631.065162866751,630.9
+Chip 64–256 px,2,Two-way mean,bottom_3,stacks-retry,47.4612,30.788,613.8300626543444,612.55
+Chip 64–256 px,2,Two-way mean,left_1,stacks-retry,49.7745,29.62,612.9515700709585,611.6
+Chip 64–256 px,2,Two-way mean,left_2,stacks-retry,49.6002,24.9456,619.8396373907797,619.65
+"Original strip, one frame",2,Upward,bottom_1,stacks,38.9128,31.0966,623.5558352866599,623.2
+"Original strip, one frame",2,Upward,bottom_2,stacks,43.8653,30.9241,616.5552886985654,617.25
+"Original strip, one frame",2,Upward,bottom_3,stacks,47.4612,30.788,613.1673923891711,612.55
+"Original strip, one frame",2,Upward,left_1,stacks,49.7745,29.62,612.543262640197,611.6
+"Original strip, one frame",2,Upward,left_2,stacks,49.6002,24.9456,619.5597484651964,619.65
+"Original strip, one frame",2,Upward,left_3,stacks,49.3942,19.4727,627.8603998734562,627.35
+"Original strip, one frame",2,Upward,right_2,stacks,37.6774,31.0662,624.9831341915179,624.15
+"Original strip, one frame",2,Upward,right_3,stacks,37.3258,21.1778,640.4754719826724,639.9
+"Original strip, one frame",2,Upward,top_1,stacks,39.3227,18.566,641.2153414959962,641.2
+"Original strip, one frame",2,Upward,top_2,stacks,43.8084,18.4343,635.7775167052612,635.6
+"Original strip, one frame",2,Upward,top_3,stacks,48.1115,18.3125,631.3580141037454,630.9
+"Original strip, one frame",2,Upward,right_1,stacks-retry,37.5101,26.3851,632.112177102891,632.75
+"Original strip, one frame",2,Two-way mean,bottom_1,stacks,38.9128,31.0966,623.5052597622999,623.2
+"Original strip, one frame",2,Two-way mean,bottom_2,stacks,43.8653,30.9241,616.514576967093,617.25
+"Original strip, one frame",2,Two-way mean,bottom_3,stacks,47.4612,30.788,613.1010805425351,612.55
+"Original strip, one frame",2,Two-way mean,left_1,stacks,49.7745,29.62,612.5104383703535,611.6
+"Original strip, one frame",2,Two-way mean,left_2,stacks,49.6002,24.9456,619.4557598061084,619.65
+"Original strip, one frame",2,Two-way mean,left_3,stacks,49.3942,19.4727,627.8061609735862,627.35
+"Original strip, one frame",2,Two-way mean,right_2,stacks,37.6774,31.0662,624.9617446936502,624.15
+"Original strip, one frame",2,Two-way mean,right_3,stacks,37.3258,21.1778,640.423153606062,639.9
+"Original strip, one frame",2,Two-way mean,top_1,stacks,39.3227,18.566,641.1163330582734,641.2
+"Original strip, one frame",2,Two-way mean,top_2,stacks,43.8084,18.4343,635.6790208297277,635.6
+"Original strip, one frame",2,Two-way mean,top_3,stacks,48.1115,18.3125,631.261732596244,630.9
+"Original strip, one frame",2,Two-way mean,right_1,stacks-retry,37.5101,26.3851,631.9578560801364,632.75
+Three chip texture windows,2,Upward,bottom_1,stacks,38.9128,31.0966,623.6031891356189,623.2
+Three chip texture windows,2,Upward,bottom_2,stacks,43.8653,30.9241,617.8843057867227,617.25
+Three chip texture windows,2,Upward,left_2,stacks,49.6002,24.9456,620.0597823999287,619.65
+Three chip texture windows,2,Upward,left_3,stacks,49.3942,19.4727,628.3900212994212,627.35
+Three chip texture windows,2,Upward,right_1,stacks,37.5101,26.3851,632.282894437965,632.75
+Three chip texture windows,2,Upward,right_2,stacks,37.6774,31.0662,625.1270422170169,624.15
+Three chip texture windows,2,Upward,right_3,stacks,37.3258,21.1778,640.7441671951794,639.9
+Three chip texture windows,2,Upward,top_1,stacks,39.3227,18.566,641.8665795365758,641.2
+Three chip texture windows,2,Upward,top_2,stacks,43.8084,18.4343,636.4969080528406,635.6
+Three chip texture windows,2,Upward,top_3,stacks,48.1115,18.3125,631.4155303198121,630.9
+Three chip texture windows,2,Upward,bottom_3,stacks-retry,47.4612,30.788,614.0383679303878,612.55
+Three chip texture windows,2,Upward,left_1,stacks-retry,49.7745,29.62,613.0246819710986,611.6
+Three chip texture windows,2,Two-way mean,bottom_1,stacks,38.9128,31.0966,623.5434090099329,623.2
+Three chip texture windows,2,Two-way mean,bottom_2,stacks,43.8653,30.9241,617.83853082106,617.25
+Three chip texture windows,2,Two-way mean,left_2,stacks,49.6002,24.9456,619.9748076202031,619.65
+Three chip texture windows,2,Two-way mean,left_3,stacks,49.3942,19.4727,628.3539588290535,627.35
+Three chip texture windows,2,Two-way mean,right_1,stacks,37.5101,26.3851,632.2287710824153,632.75
+Three chip texture windows,2,Two-way mean,right_2,stacks,37.6774,31.0662,625.1162451985922,624.15
+Three chip texture windows,2,Two-way mean,right_3,stacks,37.3258,21.1778,640.725564167867,639.9
+Three chip texture windows,2,Two-way mean,top_1,stacks,39.3227,18.566,641.7983355119194,641.2
+Three chip texture windows,2,Two-way mean,top_2,stacks,43.8084,18.4343,636.4778309456532,635.6
+Three chip texture windows,2,Two-way mean,top_3,stacks,48.1115,18.3125,631.3157817449326,630.9
+Three chip texture windows,2,Two-way mean,bottom_3,stacks-retry,47.4612,30.788,613.9296196730138,612.55
+Three chip texture windows,2,Two-way mean,left_1,stacks-retry,49.7745,29.62,612.926393408404,611.6
+"Original strip, paired",2,Upward,bottom_1,stacks,38.9128,31.0966,623.5503051609097,623.2
+"Original strip, paired",2,Upward,bottom_2,stacks,43.8653,30.9241,616.564298180112,617.25
+"Original strip, paired",2,Upward,bottom_3,stacks,47.4612,30.788,613.167409888989,612.55
+"Original strip, paired",2,Upward,left_1,stacks,49.7745,29.62,612.5412870061568,611.6
+"Original strip, paired",2,Upward,left_2,stacks,49.6002,24.9456,619.5590007415831,619.65
+"Original strip, paired",2,Upward,left_3,stacks,49.3942,19.4727,627.8724774817684,627.35
+"Original strip, paired",2,Upward,right_2,stacks,37.6774,31.0662,624.9800737821154,624.15
+"Original strip, paired",2,Upward,right_3,stacks,37.3258,21.1778,640.4755933020111,639.9
+"Original strip, paired",2,Upward,top_1,stacks,39.3227,18.566,641.2096946962499,641.2
+"Original strip, paired",2,Upward,top_2,stacks,43.8084,18.4343,635.7746777806566,635.6
+"Original strip, paired",2,Upward,top_3,stacks,48.1115,18.3125,631.3571643613686,630.9
+"Original strip, paired",2,Upward,right_1,stacks-retry,37.5101,26.3851,632.1161305649928,632.75
+"Original strip, paired",2,Two-way mean,bottom_1,stacks,38.9128,31.0966,623.506585173033,623.2
+"Original strip, paired",2,Two-way mean,bottom_2,stacks,43.8653,30.9241,616.5182088808903,617.25
+"Original strip, paired",2,Two-way mean,bottom_3,stacks,47.4612,30.788,613.100396715889,612.55
+"Original strip, paired",2,Two-way mean,left_1,stacks,49.7745,29.62,612.506595906307,611.6
+"Original strip, paired",2,Two-way mean,left_2,stacks,49.6002,24.9456,619.4578138987924,619.65
+"Original strip, paired",2,Two-way mean,left_3,stacks,49.3942,19.4727,627.8083850773874,627.35
+"Original strip, paired",2,Two-way mean,right_2,stacks,37.6774,31.0662,624.9600362531523,624.15
+"Original strip, paired",2,Two-way mean,right_3,stacks,37.3258,21.1778,640.4231546171404,639.9
+"Original strip, paired",2,Two-way mean,top_1,stacks,39.3227,18.566,641.1137261736154,641.2
+"Original strip, paired",2,Two-way mean,top_2,stacks,43.8084,18.4343,635.679415021563,635.6
+"Original strip, paired",2,Two-way mean,top_3,stacks,48.1115,18.3125,631.2622284446593,630.9
+"Original strip, paired",2,Two-way mean,right_1,stacks-retry,37.5101,26.3851,631.956421146351,632.75
+"Chip side of saved strip, paired",2,Upward,bottom_1,stacks,38.9128,31.0966,623.5902328672171,623.2
+"Chip side of saved strip, paired",2,Upward,bottom_2,stacks,43.8653,30.9241,617.8128244763466,617.25
+"Chip side of saved strip, paired",2,Upward,left_2,stacks,49.6002,24.9456,620.0914046026766,619.65
+"Chip side of saved strip, paired",2,Upward,right_1,stacks,37.5101,26.3851,632.6697848106598,632.75
+"Chip side of saved strip, paired",2,Upward,right_2,stacks,37.6774,31.0662,625.0622934390188,624.15
+"Chip side of saved strip, paired",2,Upward,right_3,stacks,37.3258,21.1778,640.7236828578667,639.9
+"Chip side of saved strip, paired",2,Upward,top_1,stacks,39.3227,18.566,641.7998528415354,641.2
+"Chip side of saved strip, paired",2,Upward,top_2,stacks,43.8084,18.4343,636.4950477204936,635.6
+"Chip side of saved strip, paired",2,Upward,top_3,stacks,48.1115,18.3125,631.3889864768415,630.9
+"Chip side of saved strip, paired",2,Upward,bottom_3,stacks-retry,47.4612,30.788,614.0318587479592,612.55
+"Chip side of saved strip, paired",2,Upward,left_1,stacks-retry,49.7745,29.62,612.9575566257889,611.6
+"Chip side of saved strip, paired",2,Two-way mean,bottom_1,stacks,38.9128,31.0966,623.541112912867,623.2
+"Chip side of saved strip, paired",2,Two-way mean,bottom_2,stacks,43.8653,30.9241,617.7605781012957,617.25
+"Chip side of saved strip, paired",2,Two-way mean,left_2,stacks,49.6002,24.9456,620.0076957942795,619.65
+"Chip side of saved strip, paired",2,Two-way mean,right_2,stacks,37.6774,31.0662,625.0465050718203,624.15
+"Chip side of saved strip, paired",2,Two-way mean,right_3,stacks,37.3258,21.1778,640.6960592729838,639.9
+"Chip side of saved strip, paired",2,Two-way mean,top_1,stacks,39.3227,18.566,641.7374402403943,641.2
+"Chip side of saved strip, paired",2,Two-way mean,top_2,stacks,43.8084,18.4343,636.5006544983582,635.6
+"Chip side of saved strip, paired",2,Two-way mean,top_3,stacks,48.1115,18.3125,631.292313310742,630.9
+"Chip side of saved strip, paired",2,Two-way mean,bottom_3,stacks-retry,47.4612,30.788,613.9220145718623,612.55
+"Chip side of saved strip, paired",2,Two-way mean,left_1,stacks-retry,49.7745,29.62,612.8726109390375,611.6
+"Chip side of saved strip, paired",2,Two-way mean,right_1,stacks-retry,37.5101,26.3851,632.5370902675818,632.75
+Holder 12–128 px,2,Upward,bottom_3,stacks,47.4612,30.788,612.2609789127034,612.55
+Holder 12–128 px,2,Upward,right_2,stacks,37.6774,31.0662,623.2940199282264,624.15
+Holder 12–128 px,2,Upward,bottom_2,stacks-retry,43.8653,30.9241,618.6408007578757,617.25
+Holder 12–128 px,2,Two-way mean,bottom_3,stacks,47.4612,30.788,612.24053743653,612.55
+Holder 12–128 px,2,Two-way mean,bottom_2,stacks-retry,43.8653,30.9241,618.7440605088108,617.25
+Holder 12–128 px,2,Two-way mean,right_2,stacks-retry,37.6774,31.0662,622.7930016768693,624.15

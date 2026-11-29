@@ -1,0 +1,164 @@
+{
+  "stability": [
+    {
+      "count": 120,
+      "duration_s": 64.56671899999492,
+      "mean_dn": [
+        168.93606868489587,
+        163.57576334635417,
+        153.86958268229165
+      ],
+      "range_pct": [
+        0.29698734787998415,
+        0.22710233313318912,
+        0.37686643610215875
+      ],
+      "slope_dn_per_min": [
+        -0.3057440549950078,
+        -0.3080863004078639,
+        -0.2842746418321032
+      ],
+      "adjacent_difference_sd_dn_over_sqrt2": [
+        0.05563719109752792,
+        0.03517624789747128,
+        0.05686742186687014
+      ],
+      "median_sdk_tick_interval": 500.0,
+      "rgb_ratio_range_pct": [
+        0.20802268021305834,
+        0.24408152181639015
+      ]
+    },
+    {
+      "count": 120,
+      "duration_s": 64.48441810021177,
+      "mean_dn": [
+        168.69598404947922,
+        163.31374641927079,
+        153.60182291666666
+      ],
+      "range_pct": [
+        0.30607019361442533,
+        0.2864023300274986,
+        0.3872126083573143
+      ],
+      "slope_dn_per_min": [
+        -0.3648004887562336,
+        -0.38385724897088835,
+        -0.4241024207185101
+      ],
+      "adjacent_difference_sd_dn_over_sqrt2": [
+        0.05289670691671462,
+        0.03311475865167035,
+        0.05683119620884051
+      ],
+      "median_sdk_tick_interval": 500.0,
+      "rgb_ratio_range_pct": [
+        0.1987411127034052,
+        0.26223767568589157
+      ]
+    }
+  ],
+  "reopened_profile_matches": true,
+  "mean_step_across_reopen_dn": [
+    -0.24008463541665037,
+    -0.26201692708337987,
+    -0.26775976562498727
+  ],
+  "exposure": {
+    "5": {
+      "target_ms": 39.6,
+      "verified_mean_gray_dn": 119.87850189208984,
+      "verified_pair_background_gray_delta_dn": 0.0709991455078125,
+      "verified_cross_to_background_rgb": [
+        1.9200819672131146,
+        1.0604166666666668,
+        1.0322539050987327
+      ],
+      "verified_cross_clip_fraction": [
+        0.0,
+        0.0
+      ],
+      "first_measured_at_0_1pct_cross_clip_ms": 60.0,
+      "recomputed_loo_rmse_dn": {
+        "linear": 11.793771199038723,
+        "power_with_offset": 4.222481661038963
+      },
+      "largest_measured_pair_background_gray_gap_dn": 0.0709991455078125
+    },
+    "10": {
+      "target_ms": 39.3,
+      "verified_mean_gray_dn": 120.01874923706055,
+      "verified_pair_background_gray_delta_dn": 0.06249237060546875,
+      "verified_cross_to_background_rgb": [
+        1.5975609756097562,
+        0.911764705882353,
+        1.0611365369946606
+      ],
+      "verified_cross_clip_fraction": [
+        0.029185867895545316,
+        0.019969278033794162
+      ],
+      "first_measured_at_0_1pct_cross_clip_ms": 40.0,
+      "recomputed_loo_rmse_dn": {
+        "linear": 11.954593471240381,
+        "power_with_offset": 4.2865620003371765
+      },
+      "largest_measured_pair_background_gray_gap_dn": 0.1849994659423828
+    },
+    "20": {
+      "target_ms": 12.5,
+      "verified_mean_gray_dn": 120.68600463867188,
+      "verified_pair_background_gray_delta_dn": 0.0,
+      "verified_cross_to_background_rgb": [
+        2.0080645161290325,
+        1.2416666666666667,
+        0.9822218710493047
+      ],
+      "verified_cross_clip_fraction": [
+        0.0,
+        0.0
+      ],
+      "first_measured_at_0_1pct_cross_clip_ms": 16.0,
+      "recomputed_loo_rmse_dn": {
+        "linear": 7.528899288715525,
+        "power_with_offset": 2.967649610186049
+      },
+      "largest_measured_pair_background_gray_gap_dn": 0.23899078369140625
+    },
+    "50": {
+      "target_ms": 58.6,
+      "verified_mean_gray_dn": 116.5215072631836,
+      "verified_pair_background_gray_delta_dn": 0.0110015869140625,
+      "verified_cross_to_background_rgb": [
+        2.1478260869565218,
+        1.2307692307692308,
+        0.9829059829059829
+      ],
+      "verified_cross_clip_fraction": [
+        0.0,
+        0.0
+      ],
+      "first_measured_at_0_1pct_cross_clip_ms": 80.0,
+      "recomputed_loo_rmse_dn": {
+        "linear": 14.49606714767529,
+        "power_with_offset": 4.890492673675749
+      },
+      "largest_measured_pair_background_gray_gap_dn": 0.0709991455078125
+    }
+  },
+  "blank": {
+    "crop_matches_full_pixels": true,
+    "crop_rgb_median_dn": [
+      119.0,
+      121.0,
+      121.0
+    ],
+    "crop_tile_median_range_dn": [
+      2.0,
+      2.0,
+      1.0
+    ],
+    "neighbor_distance_um": 84.46335403895763
+  }
+}
