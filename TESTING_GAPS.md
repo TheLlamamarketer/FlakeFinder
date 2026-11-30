@@ -1,5 +1,7 @@
 # Remaining hardware evidence gaps
 
+30 November campaign preparation is tracked in [MONDAY_PREPARATION.md](MONDAY_PREPARATION.md). Fresh fixture clearance, actual Cross B and flake optical transfer, and real throughput for the matched faster raster remain supervised measurements. The lunch budget uses the exact pilot and its measured spread. Subsecond remains a performance objective.
+
 26 November 2026. The active experiment sequence is in [FRIDAY_LAB_PLAN.md](FRIDAY_LAB_PLAN.md). The [evidence review](Nikon_test/reports/2026-11-26_FRIDAY_EVIDENCE.md) separates report-derived results, acquired measurements and inferences.
 
 ## Demonstrated through 25 November
@@ -26,5 +28,7 @@
 | Can camera coordinates drive a useful revisit? | Predicted-Z lower-power survey, deduplicated candidate coordinates and higher-power revisit with paired predicted/autofocus evidence. |
 | Do other chips share an optical plane? | Optional separately validated A/B surfaces, geometric registration and A–B–A return via a cleared corridor. |
 | What causes rare native SDK errors and the remaining timing floor? | Preserve faults and timing evidence. Revisit only if reproducible or necessary for the first real-sample workflow. |
+
+On 27 November, the matched 50× continuous pair measured 401 ms median and 464 ms p95 inside blocks. The full run took 15.51 s versus 43.16 s for stationary pairs on the same route. The paired focus fits agreed within 0.031 µm. The current stack and revisit commands now have offline coverage for selecting the continuous path and actually collecting pairs. Timing on the updated revisit and headless map entry points remains a hardware check. Other objectives and camera profiles still require a matched validation before short moves use continuous acquisition. [Friday timing evidence](Nikon_test/reports/2026-11-27_SESSION_HANDOFF.md#friday-stack-timing-and-exposure-follow-up)
 
 The synthetic Friday dry run now hands actual saved outputs from objective teaching and stacks through sparse capture, surface analysis, survey acquisition, candidate revisit and presentation export. A separate synthetic camera run covers a 100-frame stability stream, reopen, a gain-change fault, and dark/flat references. Live instrument behavior and physical clearances remain to be checked on BOLOTIN18.

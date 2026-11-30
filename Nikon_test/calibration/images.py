@@ -1,7 +1,9 @@
-"""Lossless TIFF storage and explicitly RGB image arrays."""
+"""Lossless image storage and explicitly RGB image arrays."""
 
 import json
 from pathlib import Path
+import struct
+import zlib
 
 import cv2
 import numpy as np
@@ -67,11 +69,38 @@ def write_tiff(path, pixels, metadata=None):
                          metadata=None, description=json.dumps(metadata or {}, allow_nan=False))
 
 
+def write_png(path, pixels, metadata=None, *, compression=3):
+    """Write an exclusive lossless PNG, optionally with embedded JSON Description."""
+    pixels = validate_pixels(pixels)
+    with span("storage.png_encode"):
+        data = cv2.cvtColor(pixels, cv2.COLOR_RGB2BGR) if pixels.ndim == 3 else pixels
+        ok, encoded = cv2.imencode(".png", data, [cv2.IMWRITE_PNG_COMPRESSION, compression])
+    if not ok:
+        raise RuntimeError("PNG encoding failed")
+    data = encoded.tobytes()
+    if metadata is not None:
+        description = b"Description\0" + json.dumps(metadata, allow_nan=False).encode("ascii")
+        chunk = b"tEXt" + description
+        # The first 33 bytes are the fixed PNG signature and IHDR chunk.
+        data = data[:33] + struct.pack(">I", len(description)) + chunk + struct.pack(">I", zlib.crc32(chunk)) + data[33:]
+    with span("storage.png_write"):
+        with Path(path).open("xb") as stream:
+            stream.write(data)
+
+
 def gray(image):
     image = validate_pixels(image).astype(np.float32)
     if image.ndim == 3:
         image = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
     return image
+
+
+def frame_pair(first, second):
+    """Floating pixel mean and signed first-minus-second difference of aligned frames."""
+    first,second = (np.asarray(frame,dtype=np.float32) for frame in (first,second))
+    if first.shape != second.shape:
+        raise ValueError("Frame shapes differ")
+    return (first+second)*np.float32(.5),first-second
 
 
 def write_json(path, data):

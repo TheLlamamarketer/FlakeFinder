@@ -194,7 +194,7 @@ class FocusExperimentTests(unittest.TestCase):
 
         drive = Drive()
         args = options(objective=50, half_range=.6, step=.2, fast_short_moves=True,
-                       uncompressed_full_frames=True, full_frames=True)
+                       full_frames=True)
         pose = dict(stage_mm=[43., 25.], stage_rotation_deg=0.)
         with tempfile.TemporaryDirectory() as temp, (
             patch("Nikon_test.calibration.focus_experiment.MapPreview", Preview)
@@ -205,7 +205,8 @@ class FocusExperimentTests(unittest.TestCase):
             fast = [r for r in result["frames"] if r["fast_block"] is not None]
             self.assertEqual(len(fast), 24)
             self.assertTrue(all(r["pose_source"] == "in_range_before_capture" for r in fast))
-            self.assertEqual(len(list(out.glob("full_*.tiff"))), 14)
+            self.assertEqual(len(list(out.glob("full_*.png"))), 14)
+            self.assertFalse(list(out.glob("*.tif*")))
             first, second = fast[:2]
             pixels = [cv2.imread(str(out/r["path"])) for r in (first,second)]
             averaged = cv2.addWeighted(pixels[0], .5, pixels[1], .5, 0)

@@ -4,6 +4,7 @@ import argparse
 from datetime import datetime, timezone
 from itertools import pairwise
 from pathlib import Path
+from shutil import disk_usage
 import socket
 from time import perf_counter, sleep
 from types import SimpleNamespace
@@ -12,7 +13,7 @@ import numpy as np
 
 from .calibration.camera import ConstantSettings, NikonCamera, processing_codes, white_balance_codes
 from .calibration.focus_experiment import log_energy, save_png
-from .calibration.images import read_image, write_json
+from .calibration.images import frame_pair, read_image, write_json
 from .calibration.local_output import local_run_path
 from .calibration.map_recipe import read_recipe
 from .calibration.recover_scan import check_order
@@ -177,7 +178,7 @@ def stationary(camera, args, out, result):
                     raise
 
 
-def stability(camera, args, out, result):
+def stability(camera, args, out, result, pending=None):
     """Measure one stream while retaining a bounded number of full RGB images."""
     rows = []
     group = dict(frames=rows, settings_consistent=True, frame_order_consistent=True)
@@ -224,8 +225,11 @@ def stability(camera, args, out, result):
                     else len(rows) >= 2 and row["elapsed_s"] >= args.duration)
         if len(rows) == 1 or len(rows) % args.save_every == 0 or finished:
             row["image"] = f"stream_{index:02d}_frame_{len(rows):04d}.png"
-            save_png(out/row["image"], frame.pixels)
-            write_json(out/"results.json", result)
+            if pending is None:
+                save_png(out/row["image"], frame.pixels)
+                write_json(out/"results.json", result)
+            else:
+                pending.append(frame.pixels)
         if finished:
             break
         if args.interval:
@@ -251,11 +255,33 @@ def stability(camera, args, out, result):
                  max_clipped_rgb_fraction=np.max([row["roi_ceiling_fraction"] for row in rows], axis=0).tolist())
 
 
+def burst_noise(pixels, box, times):
+    rois = [crop(p,box).astype(np.float32) for p in pixels]
+    lags, averages = [], []
+    for n in (1,2,4,8):
+        if len(rois)>n:
+            statistics = []
+            for a,b in zip(rois,rois[n:]):
+                delta = b-a
+                statistics.append((delta.std(axis=(0,1)),delta.mean(axis=(0,1))))
+            lags.append(dict(lag_frames=n, median_lag_ms=float(1000*np.median(times[n:]-times[:-n])),
+                             median_difference_std_dn=np.median([std for std,_ in statistics],axis=0).tolist(),
+                             signed_mean_difference_dn=np.mean([mean for _,mean in statistics],axis=0).tolist()))
+        blocks = [frame_pair(a,b)[0] for a,b in zip(rois[::2],rois[1::2])] if n==2 else [
+            rois[i] if n==1 else np.mean(rois[i:i+n],axis=0) for i in range(0,len(rois)-n+1,n)]
+        if len(blocks)>=2:
+            differences = [(b-a).std(axis=(0,1)) for a,b in zip(blocks[::2],blocks[1::2])]
+            noise = np.median(differences,axis=0)/np.sqrt(2)
+            averages.append(dict(frames_per_average=n, nonoverlapping_block_pairs=len(differences), noise_dn=noise.tolist()))
+    return dict(lags=lags, averaging=averages,
+                averaging_method="Spatial SD of paired nonoverlapping block-mean differences divided by sqrt(2)")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="command", required=True)
     for name in ("simulate", "analyze", "replay-stack", "review",
-                 "white-balance", "exposure", "gain", "one-push", "stability", "dark", "flat"):
+                 "white-balance", "exposure", "gain", "one-push", "stability", "noise-burst", "dark", "flat"):
         mode = modes.add_parser(name)
         mode.add_argument("--output-root", type=Path, required=True)
         mode.add_argument("--flake-roi", type=int, nargs=4)
@@ -278,6 +304,9 @@ def main(argv=None):
                 length.add_argument("--frames", type=int, default=120)
                 length.add_argument("--duration", type=float, help="Seconds of per-stream sampling")
                 mode.add_argument("--save-every", type=int, default=30, help="Keep first, last and every Nth RGB frame")
+            elif name == "noise-burst":
+                mode.add_argument("--frames", type=int, choices=range(20,101), default=64, metavar="20–100")
+                mode.set_defaults(duration=None, save_every=1)
             else:
                 mode.add_argument("--frames", type=int, choices=range(2, 9), default=3)
             mode.add_argument("--confirm-exclusive-control", action="store_true")
@@ -295,6 +324,8 @@ def main(argv=None):
             elif name == "stability":
                 mode.add_argument("--reopen", action="store_true")
     args = parser.parse_args(argv)
+    if args.command == "noise-burst" and (args.stats_roi is None or args.interval != 0):
+        parser.error("Use --stats-roi on a uniform patch and continuous delivery for noise-burst")
     if (args.flake_roi is None) != (args.substrate_roi is None):
         parser.error("Supply both ROI boxes or omit both")
     if args.command == "review":
@@ -382,8 +413,22 @@ def main(argv=None):
                   gamma_operator_recorded=args.gamma_record, stats_roi=args.stats_roi)
     try:
         acquire = stability if args.command == "stability" else stationary
-        with NikonCamera() as camera:
-            acquire(camera, args, out, result)
+        if args.command == "noise-burst":
+            if disk_usage(out).free < args.frames*(2880*2048*3+1024**2)+128*1024**2:
+                raise RuntimeError("Insufficient local disk space for the original RGB burst")
+            pending = []
+            try:
+                with NikonCamera() as camera:
+                    stability(camera,args,out,result,pending=pending)
+            finally:
+                rows = result["settings"][0]["frames"] if result["settings"] else []
+                for row,pixels in zip(rows,pending):
+                    save_png(out/row["image"],pixels,compression=0)
+            times = np.array([row["metadata"]["received_monotonic_s"] for row in rows])
+            result["noise_burst"] = burst_noise(pending,args.stats_roi,times)
+        else:
+            with NikonCamera() as camera:
+                acquire(camera, args, out, result)
         if getattr(args, "reopen", False):
             with NikonCamera() as camera:
                 acquire(camera, args, out, result)

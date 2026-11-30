@@ -66,7 +66,7 @@ def devices(cfg, dll, moving, live=True):
 
         verify()
         from Nikon_test.calibration.map_preview import MapPreview
-        with (MapPreview(dll) if live else NikonCamera(dll)) as camera:
+        with (MapPreview(dll, show=live) if moving or live else NikonCamera(dll)) as camera:
             yield camera, xy, z, verify, slot
 
 
@@ -134,7 +134,7 @@ def parser():
             cmd.add_argument("--xy-settle", type=float, help="Override Tango stable-readback seconds")
             cmd.add_argument("--z-settle", type=float, help="Stable-readback seconds. Continuous pairing uses the 0.1 s recipe.")
             cmd.add_argument("--preview", action=argparse.BooleanOptionalAction, default=True,
-                             help="Live controls and continuous pairs in supported settings (default)")
+                             help="Show live controls (default); with --no-preview, stop with Ctrl+C")
             cmd.add_argument("--approve-motion", action="store_true",
                              help="Operator approves this exact path, exclusive control and sample clearance")
     rpt = sub.add_parser("report", help="Rebuild products from an existing or interrupted acquisition")
@@ -251,7 +251,7 @@ def main(argv=None):
             return observe(cfg,args,out)
         with devices(cfg,args.dll,True,args.preview) as (camera,xy,z,verify,slot):
             run = collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, args.cmd == "pilot",
-                          camera if args.preview else None)
+                          camera)
         summary = render(out,run,out/"products")
         print(f'{summary["accepted"]}/{len(sites)} accepted. Timings and checks in {out/"products"/"summary.json"}')
         if run["status"] == "stopped":

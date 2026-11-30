@@ -104,6 +104,39 @@ def record_point(args):
         before = read_pose(xy, z, verify)
         frame = camera.fresh_frame()
         ConstantSettings().check(frame)
+        if args.exposure_scale != 1 and not args.exposure_from:
+            raise ValueError("Exposure scaling requires a recorded reference")
+        if args.exposure_from:
+            from .calibration.imaging_profile import OBJECTIVE_MATCH_US, matched_objective_exposure
+            from .color_test import wait_for
+
+            source = observation(args.exposure_from)
+            if source["mounting_id"] != args.mounting or source["illumination"] != args.illumination:
+                raise ValueError("Use the current mounting and unchanged illumination for exposure matching")
+            reference = dict(source["metadata"])
+            reference["exposure_us"] = round(reference["exposure_us"]*args.exposure_scale)
+            requested = matched_objective_exposure(source["objective"],args.objective,reference)
+            if (requested is None or frame.metadata["gain"] != source["metadata"]["gain"]
+                    or white_balance_codes(frame.metadata) != white_balance_codes(source["metadata"])):
+                raise ValueError("Exposure match requires the qualified gain, white balance and exposure range")
+            if not .7 <= requested/OBJECTIVE_MATCH_US[args.objective] <= 1.4:
+                raise ValueError("Rounded exposure is outside the qualified range")
+            original_us = frame.metadata["exposure_us"]
+            if frame.metadata["exposure_us"] != requested:
+                camera.set_exposure(requested)
+                wait_for(camera,requested,white_balance_codes(frame.metadata),frame.metadata["gain"])
+                frame = camera.fresh_frame()
+            ConstantSettings().check(frame)
+            if frame.metadata["exposure_us"] != requested:
+                raise RuntimeError("Delivered exposure differs from the verified match")
+            if args.max_clipping is not None:
+                ceiling = np.max(np.mean(frame.pixels == 255,axis=(0,1)))
+                if ceiling >= args.max_clipping:
+                    save_png(out/"clipped-exposure.png",frame.pixels,frame.metadata)
+                    if original_us != requested:
+                        camera.set_exposure(original_us)
+                        wait_for(camera,original_us,white_balance_codes(frame.metadata),frame.metadata["gain"])
+                    raise ValueError(f"Exposure rejected at {ceiling:.2%} full-frame channel clipping")
         actual = read_pose(xy, z, verify)
         check_pose(actual, before)
         if frame.metadata["color"] != 1 or list(frame.pixels.shape[1::-1]) != cfg["frame_wh"]:
@@ -112,6 +145,16 @@ def record_point(args):
                       illumination=args.illumination, gamma=args.gamma, objective=args.objective,
                       slot=slot, frame_wh=cfg["frame_wh"], metadata=frame.metadata,
                       white_balance_rgb=white_balance_codes(frame.metadata), processing=processing_codes(frame.metadata))
+        from .calibration.imaging_profile import exposure_predictions
+
+        record["matched_exposures_us"] = exposure_predictions(args.objective,frame.metadata)
+        if args.exposure_from:
+            record.update(exposure_source=str(args.exposure_from.resolve()),requested_exposure_us=requested,
+                          exposure_scale=args.exposure_scale)
+            print(f"{args.objective}x exposure requested {requested/1000:g} ms; delivered {frame.metadata['exposure_us']/1000:g} ms")
+        if args.edge_side:
+            from .chip_edge_focus import EDGE_ROIS
+            record["stack_roi"] = list(EDGE_ROIS[args.edge_side])
         save_png(out/"observation.png", frame.pixels)
         write_json(out/"observation.json", record)
         if args.controller:
@@ -132,13 +175,18 @@ def record_point(args):
 
 
 def record_stack(args):
+    from .calibration.focus import stack_sigma
+
     point = observation(args.point)
     xy_bounds, z_bounds, approval = friday_envelope.resolve(args, point, args.scope, needs_xy=False)
     options = SimpleNamespace(allow_motion=args.approve_motion, objective=point["objective"],
                               objective_slot=point["slot"], half_range=args.half, step=args.step,
                               command_units_per_um=Z_SCALE, tolerance=Z_TOL, settle=.4, timeout=10.,
-                              sigma=FRIDAY_LOG_SIGMA_PX, repeats=args.frames, roi=args.roi, full_frames=True,
-                              fast_short_moves=not args.stationary, uncompressed_full_frames=True,
+                              sigma=stack_sigma(point["objective"],args.target_type,args.sigma,FRIDAY_LOG_SIGMA_PX),
+                              focus_metric=args.focus_metric,target_type=args.target_type,require_five=args.require_five,
+                              repeats=args.frames, roi=args.roi, full_frames=args.full_frames,
+                              upward_only=args.upward_only,
+                              fast_short_moves=not args.stationary,
                               z_min=z_bounds[0], z_max=z_bounds[1])
     validate(options)
     cfg = dict(example(point["objective"]), z_bounds_um=z_bounds,
@@ -220,6 +268,10 @@ def parser():
     root = argparse.ArgumentParser(description=__doc__)
     sub = root.add_subparsers(dest="command", required=True)
     point = sub.add_parser("point", help="Record one full RGB field and XYZ/R without a move")
+    point.add_argument("--exposure-from",type=Path,help="Apply the frozen exposure transfer from this observation")
+    point.add_argument("--exposure-scale",type=float,default=1.)
+    point.add_argument("--max-clipping",type=float,choices=(.01,),help="Reject a matched exposure if any channel clips at 1%% or more")
+    point.add_argument("--edge-side", choices=("top", "right", "bottom", "left"))
     point.add_argument("objective", type=int, choices=MAGNIFICATIONS)
     point.add_argument("output", type=Path)
     point.add_argument("--mounting", required=True)
@@ -233,6 +285,13 @@ def parser():
     point.add_argument("--controller", action="store_true")
     point.add_argument("--exclusive", action="store_true", required=True)
     stack = sub.add_parser("stack", help="Run a focus stack at a previously recorded point")
+    stack.add_argument("--upward-only", action="store_true", help="Measure increasing Z only")
+    from .calibration.focus import STACK_METRICS, TARGET_TYPES
+
+    stack.add_argument("--sigma", type=float)
+    stack.add_argument("--focus-metric", choices=STACK_METRICS, default="opencv_cached")
+    stack.add_argument("--target-type", choices=TARGET_TYPES, default="generic")
+    stack.add_argument("--require-five", action="store_true")
     stack.add_argument("point", type=Path)
     stack.add_argument("output", type=Path)
     stack.add_argument("--half", type=float, required=True)
@@ -245,6 +304,7 @@ def parser():
     stack.add_argument("--envelope", type=Path)
     stack.add_argument("--scope", choices=("local", "scan"), default="local")
     stack.add_argument("--roi", type=int, nargs=4)
+    stack.add_argument("--full-frames", action="store_true", help="Also keep one full PNG per sampled height and direction")
     stack.add_argument("--approve-motion", action="store_true", required=True)
     obj = sub.add_parser("objectives", help="Fit pixel matrix, XY/Z offsets and focus width offline")
     obj.add_argument("observations", type=Path)

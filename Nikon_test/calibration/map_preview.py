@@ -16,8 +16,9 @@ class OperatorStop(Exception):
 
 
 class MapPreview:
-    def __init__(self, dll=None):
+    def __init__(self, dll=None, *, show=True):
         self.dll = dll
+        self.show = show
         self.condition = Condition()
         self.closed = Event()
         self.stopped = Event()
@@ -140,10 +141,10 @@ class MapPreview:
         self.checkpoint()
         return self._wait(1,monotonic()+timeout)
 
-    def fresh_frame(self, timeout=10):
+    def fresh_frame(self, timeout=10, *, exposure_metadata=None):
         self.checkpoint()
         deadline = monotonic()+timeout
-        m = self._wait(1,deadline).metadata
+        m = self._wait(1,deadline).metadata if exposure_metadata is None else exposure_metadata
         delay = (2*m["exposure_us"]+m["shutter_delay_us"])/1e6
         if monotonic()+delay >= deadline:
             raise TimeoutError("Exposure exceeds fresh frame timeout")
@@ -153,13 +154,15 @@ class MapPreview:
         return self._wait(4,deadline)
 
     def __enter__(self):
+        workers = (self.display, self.capture) if self.show else (self.capture,)
         self.threads = [Thread(target=copy_context().run, args=(self.worker, fn))
-                        for fn in (self.display, self.capture)]
+                        for fn in workers]
         for thread in self.threads:
             thread.start()
         try:
-            while not self.ready.wait(.05):
-                self.checkpoint()
+            if self.show:
+                while not self.ready.wait(.05):
+                    self.checkpoint()
             self.checkpoint()
         except BaseException:
             self.__exit__(None,None,None)

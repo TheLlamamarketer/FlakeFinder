@@ -1,0 +1,16 @@
+{
+  "cross_stacks": 74,
+  "edge_stacks": 18,
+  "independent_crosses": 33,
+  "backend": "numba",
+  "skipped": [
+    {
+      "run": "2026-11-25/FlakeFinder_2026-11-25_quick_objective_stacks/quick_objective_50_baseline_20261125/focus_stack_20261125_143637_463965_88cda7/stack.json",
+      "reason": "Blank substrate or duplicate 25 November baseline"
+    },
+    {
+      "run": "2026-11-27/sio2-reference-7x7_stack/stack.json",
+      "reason": "Blank substrate or duplicate 25 November baseline"
+    }
+  ]
+}

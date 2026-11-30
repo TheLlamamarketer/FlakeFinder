@@ -238,7 +238,11 @@ def balanced_subsets(targets, points, outline, baseline):
 def capture_pair(site_dir, stem):
     images = []
     for n in (1, 2):
-        frame = tifffile.memmap(site_dir / f"{stem}_{n}.tif", mode="r")
+        png = site_dir / f"{stem}_{n}.png"
+        if png.is_file():
+            frame = load_rgb(png)
+        else:
+            frame = tifffile.memmap(site_dir / f"{stem}_{n}.tif", mode="r")
         if frame.shape != (2048, 2880, 3) or frame.dtype != np.uint8:
             raise ValueError(f"Unexpected Nikon frame format in {site_dir}")
         images.append(frame[768:1280, 1184:1696])

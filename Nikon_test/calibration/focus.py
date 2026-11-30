@@ -39,7 +39,7 @@ def score(image, metric="tenengrad"):
     return value
 
 
-def estimate_focus(z, scores, min_prominence=0.08, sample_groups=None):
+def estimate_focus(z, scores, min_prominence=0.08, sample_groups=None, *, require_five=False):
     """Repeated frames at identical Z are grouped by median.
 
     sigma_um is a heuristic random-error estimate with a sampling floor, NOT
@@ -86,19 +86,30 @@ def estimate_focus(z, scores, min_prominence=0.08, sample_groups=None):
            and min(ys[min(i,k):max(i,k)+1]) < ys[k] - 0.25 * spread for i in peaks):
         result["flags"].append("multiple_focus_peaks")
     left, right = max(0, k-2), min(len(zs), k+3)
+    if require_five and right-left != 5:
+        result["flags"].append("insufficient_five_point_support")
+        return result
     x, y = zs[left:right] - zs[k], ys[left:right]
     # Normalise score only for the fit, never the saved pixels.
     y = y / max(float(ys[k]), 1e-20)
-    coefficients, _, _, _ = np.linalg.lstsq(np.column_stack((x*x, x, np.ones(len(x)))), y, rcond=None)
+    design = np.column_stack((x*x,x,np.ones(len(x))))
+    coefficients,_,rank,_ = np.linalg.lstsq(design,y,rcond=None)
     a, b, _ = coefficients
+    norm = max(float(ys[k]),1e-20)
+    residuals = (y-design@coefficients)*norm
+    result["fit"] = dict(origin_um=float(zs[k]),z_um=zs[left:right].tolist(),coefficients=(coefficients*norm).tolist(),
+                         residuals=residuals.tolist(),rmse=float(np.sqrt(np.mean(residuals**2))),vertex_um=None)
+    if rank != 3:
+        result["flags"].append("degenerate_peak_fit")
+        return result
     step = max(zs[k] - zs[k-1], zs[k+1] - zs[k])
     sigma = float(max(step / np.sqrt(12), np.std(z[memberships[k]])))
     peak = float(zs[k])
     if a < -1e-15:
         offset = -b / (2*a)
+        result["fit"]["vertex_um"] = float(peak+offset)
         if x[0] <= offset <= x[-1] and zs[k-1] <= peak + offset <= zs[k+1]:
             peak += float(offset)
-            design = np.column_stack((x*x, x, np.ones(len(x))))
             variance = float(np.sum((y-design @ coefficients)**2) / max(1, len(x)-3))
             repeat_variance = np.mean([np.var(values[mask]) for mask in memberships[left:right]]) / max(float(ys[k])**2, 1e-20)
             covariance = np.linalg.pinv(design.T @ design) * max(variance, repeat_variance)
@@ -112,3 +123,19 @@ def estimate_focus(z, scores, min_prominence=0.08, sample_groups=None):
                   bracket_um=[float(zs[k-1]), float(zs[k+1])])
     result["accepted"] = not result["flags"]
     return result
+
+
+STACK_METRICS = ("opencv_cached","opencv","numba","tenengrad")
+TARGET_TYPES = ("generic","cross","chip-edge","flake")
+
+
+def stack_sigma(objective,target,sigma,fallback):
+    return sigma if sigma is not None else 1.0 if objective==50 and target=="cross" else fallback
+
+
+def stack_score(image, metric, sigma):
+    if metric == "tenengrad":
+        return tenengrad(image)
+    from .log_backends import grayscale_energy
+
+    return grayscale_energy(image,sigma,metric)

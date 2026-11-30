@@ -165,11 +165,11 @@ def surface(root, out):
 
     edge = read_json(root / "chip-edge-focus/manual-outline-and-plane.json")
     edge_fit = read_json(root / "chip-edge-focus/edge_plane.json")
-    groups = {f"snapshot_{number:04d}.tif": side
+    groups = {f"snapshot_{number:04d}": side
               for side, numbers in edge["groups"].items() for number in numbers}
     edge_xy = np.array([site["pose_xyz"][:2] for site in edge["edge_sites"]])
     edge_z = np.array([site["pose_xyz"][2] for site in edge["edge_sites"]])
-    side = np.array([groups[site["file"]] for site in edge["edge_sites"]])
+    side = np.array([groups[Path(site["file"]).stem] for site in edge["edge_sites"]])
     edge_sensitivity = {}
     for omitted in ("none", *sorted(set(side))):
         keep = side != omitted

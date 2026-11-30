@@ -6,7 +6,7 @@ For a direct live image, close NIS and run `python -m Nikon_test.calibration vie
 It shows exposure/gain, frame rates, frame age, a clickable focus region and a
 sharpness graph. The PyQt6 viewer also provides exposure, white balance and an opt-in Z slider.
 See [viewer setup](VIEWER_LAB.md). Space pauses the preview, and S saves one full-resolution original
-TIFF. Nothing is saved as an image automatically. Close the viewer before other
+PNG. Nothing is saved as an image automatically. Close the viewer before other
 camera tests. Pass `--output-root 'C:\src\flakefinder'` to use the lab data folder.
 
 The modular cross-grid focus application is documented in

@@ -19,7 +19,7 @@ def parser():
     root = argparse.ArgumentParser(description="Nikon cross-grid focus calibration prototype")
     commands = root.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor", help="Check Python/dependencies without loading a DLL or moving hardware")
-    p = commands.add_parser("view",help="Live DS-Fi3 viewer with selectable focus ROI and explicit TIFF snapshots and opt-in stage controls")
+    p = commands.add_parser("view",help="Live DS-Fi3 viewer with selectable focus ROI, explicit PNG snapshots and opt-in stage controls")
     p.add_argument("--backend", choices=("auto", "qt", "opencv"), default="auto",
                    type=lambda name: "qt" if name == "tk" else name,
                    help="Auto tries PyQt6 and falls back to OpenCV")
@@ -108,9 +108,9 @@ def parser():
     descriptions = {
         "capture": "Save one real DS-Fi3 frame as an uncompressed TIFF (no motion)",
         "benchmark": "Measure camera delivery and optional TIFF writing (no motion)",
-        "stack": "Collect a bounded Z stack with readback and debug TIFFs",
-        "focus": "Coarse/fine focus and return verification at the current XY",
-        "run": "Visit a taught XY plan, center crosses and measure focus heights",
+        "stack": "Legacy stationary stack with debug TIFFs; use Nikon_test.run_focus_stack for current acquisition",
+        "focus": "Legacy stationary cross focus; use Nikon_test.friday for current acquisition",
+        "run": "Legacy stationary cross grid; use Nikon_test.recover_map for current acquisition",
     }
     for name, description in descriptions.items():
         p = commands.add_parser(name, help=description, description=description)
@@ -126,6 +126,7 @@ def parser():
         if name in ("stack", "focus", "run"):
             add_profile(p)
             p.add_argument("--allow-motion", action="store_true", help="Enable configured bounded physical motion")
+            p.add_argument("--legacy-stationary", action="store_true", help="Explicitly select the historical acquisition path")
             p.add_argument("--repeats", type=int, default=3)
         if name == "stack":
             p.add_argument("--z-start", type=float, required=True)
@@ -410,6 +411,10 @@ def main(argv=None):
         return 0
     if not args.allow_motion:
         raise PermissionError("This command moves hardware. Set verified limits and explicitly pass --allow-motion")
+    if not args.legacy_stationary:
+        current = {"stack": "Nikon_test.run_focus_stack", "focus": "Nikon_test.friday stack",
+                   "run": "Nikon_test.recover_map scan"}[args.command]
+        raise ValueError(f"Use python -m {current} for current acquisition. Use --legacy-stationary to reproduce the historical procedure.")
     if not np.isfinite(args.timeout) or args.timeout <= 0 or not 1 <= args.repeats <= 100:
         raise ValueError("Timeout must be positive; repeats must be in [1,100]")
     settings.validate(xy=args.command == "run")

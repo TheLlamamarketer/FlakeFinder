@@ -123,7 +123,8 @@ def operational_edits(root, mapping):
                        b"|".join(re.escape(k) for k in sorted(names, key=len, reverse=True)) +
                        rb")(?![A-Za-z0-9_.-])")
     for path in sorted(root.rglob("*")):
-        if path.suffix.lower() not in {".json", ".jsonl", ".csv"} or AUDIT_NAME in path.parts:
+        if (path.suffix.lower() not in {".json", ".jsonl", ".csv"} or AUDIT_NAME in path.parts
+                or path.name == "TRANSFER_VERIFICATION.json"):
             continue
         original = within(root,path).read_bytes()
         changed = token.sub(lambda m: names[m[0]],original)

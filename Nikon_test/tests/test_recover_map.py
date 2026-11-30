@@ -1,5 +1,6 @@
 """Artificial grid and motion fixtures only. No serial ports or microscope access."""
 import csv
+from contextlib import nullcontext
 import io
 import json
 from pathlib import Path
@@ -14,6 +15,7 @@ from Nikon_test.calibration.camera import Frame
 from Nikon_test.calibration.crosses import cross_template
 from Nikon_test.calibration.focus_experiment import save_png
 from Nikon_test.calibration.map_products import mosaic, render
+from Nikon_test.calibration.map_preview import MapPreview
 from Nikon_test.calibration.map_recipe import example, measured_matrix, prepare, window
 from Nikon_test.calibration.recover_scan import Scan, collect
 from Nikon_test.tests.fixtures import grid_image
@@ -101,6 +103,17 @@ class RecoveryTests(unittest.TestCase):
         return collect(self.cfg,self.obj,sites or self.sites,self.radius,self.out,self.camera,
                        self.stage,self.stage,lambda: None,3,pilot)
 
+    def test_headless_preview_keeps_the_continuous_camera_reader(self):
+        with patch("Nikon_test.calibration.map_preview.NikonCamera", return_value=nullcontext(self.camera)), (
+            patch.object(MapPreview, "display", side_effect=AssertionError("unexpected preview window"))
+        ) as display:
+            with MapPreview(show=False) as stream:
+                self.assertEqual(len(stream.threads), 1)
+                first = stream.next_frame(2)
+                second = stream.next_frame(2)
+            display.assert_not_called()
+        self.assertGreater(second.metadata["frame_number"], first.metadata["frame_number"])
+
     def test_tilt_missing_cell_and_mosaic(self):
         with patch("Nikon_test.calibration.recover_scan.jog_xy",jog):
             run = self.collect()
@@ -185,6 +198,8 @@ class RecoveryTests(unittest.TestCase):
         def acquire(timeout=10):
             incoming=frame(timeout)
             incoming.metadata["sdk_end_time64"]=incoming.metadata["frame_number"]
+            incoming.metadata.update(width=2880, height=2048, color=1, shutter_delay_us=22933,
+                                     exposure_us=60000, gain=200)
             return incoming
         self.camera.next_frame=acquire
         targets=[i/5 for i in range(1,9)]

@@ -48,9 +48,9 @@ def load_template(objective):
     return template
 
 
-def detect_crosses(image, objective):
+def detect_crosses(image, objective, *, template_pixels=None):
     source = gray(image)
-    template = load_template(objective)
+    template = load_template(objective) if template_pixels is None else gray(template_pixels)
     candidates = []
     angles = np.arange(-objective.rotation_range_deg,
                        objective.rotation_range_deg + objective.rotation_step_deg/2,

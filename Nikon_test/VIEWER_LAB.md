@@ -11,7 +11,7 @@ Use the established Nikon startup sequence, then close other camera consumers be
 | Question | Small experiment | Read the outcome |
 |---|---|---|
 | How quickly is the preview usable? | Observe 15 seconds after the first frame with the field and settings fixed. | The viewer and `camera_01/startup_stability.json` show the time from camera open to first frame and the earliest one-second bin in a sustained plateau. `startup_stability.csv` has brightness, Tenengrad, frame counts, settings and clipping. |
-| How long does a full image take to save locally? | Press **S** once after startup measurement. | The viewer reports write time and destination. The log includes elapsed time and bytes. This measures one uncompressed TIFF write through the OS cache. The older local/share comparison already measured the large speed difference. |
+| How long does a full image take to save locally? | Press **S** once after startup measurement. | The viewer reports write time, destination and bytes for a lossless full-resolution PNG. The original camera and stage metadata are embedded in its Description. |
 | Can preview and stage feedback run together? | Watch XYZ during preview. If an operator-approved jog is available, try one axis at a time. | Confirm the intended readback change and inspect the image. The log records the prior readback, target and settled result. A missing axis identifies that session's readback issue. |
 | Does the cross give a repeatable focus height? | Close the viewer and run one forward/reverse Z-stack on the same cross. | Check that both curves have an interior peak. Inspect the peak difference, repeat scatter and saved crop images. Adjust the approved interval or ROI based on what the curves show. |
 

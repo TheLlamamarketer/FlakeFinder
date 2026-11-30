@@ -9,6 +9,7 @@ import pytest
 from Nikon_test.calibration.camera import Frame, NikonCamera
 from Nikon_test.calibration.focus_experiment import RelativeZ
 from Nikon_test.calibration.latency_trace import Trace
+from Nikon_test.calibration.recover_scan import CONTINUOUS_CAMERA
 from Nikon_test.performance import lab
 from Nikon_test.performance.statistics import trace_summary
 from Nikon_test.tests.fixtures import FakeSDK, grid_image, profile
@@ -157,6 +158,8 @@ def test_pair_evidence_and_no_retry_on_unexpected_z(tmp_path, monkeypatch, fault
     monkeypatch.setattr(lab, "example", lambda _: dict(footprint, frame_wh=[64, 64]))
     monkeypatch.setattr(lab, "MATCH_SETTINGS", dict(lab.MATCH_SETTINGS, width=64, height=64))
     monkeypatch.setattr(lab, "continuous_camera", lambda settings: settings == lab.MATCH_SETTINGS)
+    monkeypatch.setitem(CONTINUOUS_CAMERA, "width", 64)
+    monkeypatch.setitem(CONTINUOUS_CAMERA, "height", 64)
     monkeypatch.setattr(lab, "objective_for",
                         lambda *_: profile(magnification=50, match_threshold=.15, pixel_to_stage_um=[[1,0],[0,1]]))
 

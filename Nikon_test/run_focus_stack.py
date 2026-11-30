@@ -5,6 +5,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from Nikon_test.calibration.config import NIKON_Z_UNITS_PER_UM
+from Nikon_test.calibration.focus import STACK_METRICS, TARGET_TYPES
 
 
 def parser():
@@ -24,9 +25,14 @@ def parser():
     p.add_argument('--repeats', type=int, choices=(1, 2), default=2,
                    help='Frames per height, averaged by pixel before scoring (default: 2)')
     p.add_argument('--settle', type=float, default=0.1, help='Stable readback duration in seconds (default: 0.1)')
+    p.add_argument('--stationary', action='store_true', help='Use stationary captures for a timing comparison')
+    p.add_argument('--xy-port', default='COM7', help='Tango port for read-only XY and rotation checks (default: COM7)')
     p.add_argument('--tolerance', type=float, default=0.02, help='Readback tolerance in um')
     p.add_argument('--timeout', type=float, default=10)
-    p.add_argument('--sigma', type=float, default=1.0, help='Gaussian derivative sigma in pixels')
+    p.add_argument('--sigma', type=float, default=1., help='Gaussian derivative sigma in pixels')
+    p.add_argument('--target-type',choices=TARGET_TYPES,default="generic")
+    p.add_argument('--focus-metric',choices=STACK_METRICS,default="opencv_cached")
+    p.add_argument('--require-five',action='store_true',help='Require five samples centered on the maximum')
     p.add_argument('--roi', type=int, nargs=4, metavar=('X', 'Y', 'W', 'H'),
                    help='Fixed original-pixel crop; default is centered 512 x 512')
     p.add_argument('--output-root', type=Path, help='Defaults to a unique run under local FlakeFinder storage')

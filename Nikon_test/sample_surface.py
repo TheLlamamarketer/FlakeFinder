@@ -19,7 +19,7 @@ from .calibration.map_preview import OperatorStop
 from .calibration.map_recipe import (
     FRIDAY_LOG_SIGMA_PX, XY_TOL_MM, Z_TOL, check_xy, example, finite_array, prepare, read_recipe, snapped_z, window,
 )
-from .calibration.recover_scan import Scan, SiteRejected, check_order, continuous_camera
+from .calibration.recover_scan import Scan, SiteRejected, check_order
 from .calibration import surface_models
 from .recover_map import checked_rotation, devices
 
@@ -325,8 +325,7 @@ def preflight(scan, plan, radius, taught):
                   if np.linalg.norm(1000*(xy-center)+scan.matrix@([c.x, c.y]-mid)) < radius]
     if len(candidates) != 1:
         raise RuntimeError("Fresh frame does not uniquely identify the taught center reference")
-    scan.continuous_sweep = continuous_camera(frame.metadata)
-    return dict(xy_mm=xy.tolist(), z_um=z, camera=frame.metadata)
+    return dict(xy_mm=xy.tolist(), z_um=z, camera=frame.metadata, **scan.configure_sweep(frame.metadata))
 
 
 def acquire(plan, objective, radius, taught, out, dll=None):

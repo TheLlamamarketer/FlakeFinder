@@ -67,7 +67,11 @@ def qualify(blocks, x):
     polarity = np.sign(np.median(contrast))
     wings = np.column_stack((np.diff(left, axis=1), np.diff(right, axis=1)))
     noise = np.median(abs(wings - np.median(wings, axis=1)[:, None]), axis=1)
-    good = (contrast*polarity >= 8) & (abs(contrast) >= 5*noise)
+    strong = contrast*polarity >= 8
+    quiet = abs(contrast) >= 5*noise
+    good = strong & quiet
+    counts = dict(low_or_reversed_contrast=int((~strong).sum()), noisy_wings=int((strong & ~quiet).sum()),
+                  weak_primary_transition=0, competing_transition=0, opposite_lobe=0)
     normalized = np.divide(blocks-baseline[:, None], contrast[:, None],
                            out=np.zeros_like(blocks), where=contrast[:, None] != 0)
     for i in np.flatnonzero(good):
@@ -76,9 +80,15 @@ def qualify(blocks, x):
         in_main = np.flatnonzero(abs(x) <= 6)
         main = in_main[np.argmax(derivative[in_main])]
         competitors = (abs(peaks - main) >= 5) & (abs(x[peaks]) <= 12)
-        if derivative[main] < .055 or np.any(derivative[peaks[competitors]] > .58*derivative[main]):
+        weak = derivative[main] < .055
+        competing = np.any(derivative[peaks[competitors]] > .58*derivative[main])
+        opposite = np.min(derivative[abs(x) <= 12]) < -.50*max(derivative[main],.055)
+        counts["weak_primary_transition"] += int(weak)
+        counts["competing_transition"] += int(competing)
+        counts["opposite_lobe"] += int(opposite)
+        if weak or competing:
             good[i] = False
-    return normalized[good], good, contrast
+    return normalized[good], good, contrast, counts
 
 
 def interpolated_crossing(profile, x, level, center):
@@ -134,15 +144,15 @@ def profile_models(profile, x):
     return widths
 
 
-def measure_stack(path):
+def measure_stack(path, *, side_override=None):
     record = read_json(path)
-    site = path.parent.name
+    site = record.get("feature_id") or path.parent.name
     series = path.parents[1].name
     groups = defaultdict(list)
     for row in record["frames"]:
         groups[row["direction"], row["target_um"]].append(row)
     seed = min((k for k in groups if k[0] == "forward"), key=lambda k: abs(k[1]-record["initial_z_um"]))
-    side = site.split("_")[0]
+    side = side_override or record.get("profile_side") or site.split("_")[0]
     maps = geometry(aligned_pair(path.parent, groups[seed], side))
     rows, arrays = [], {}
     for (direction, target), pair in groups.items():
@@ -152,7 +162,7 @@ def measure_stack(path):
             for window in WINDOWS:
                 keep = abs(DISTANCE) <= window
                 x = DISTANCE[keep]
-                clean, mask, contrast = qualify(blocks[:, keep], x)
+                clean, mask, contrast, diagnostics = qualify(blocks[:, keep], x)
                 profile_key = f"{series}/{site}/{direction}/{target:.4f}/{chan}/{window}"
                 if mask.sum() >= 6:
                     normalized = np.median(clean, axis=0).astype(np.float64)
@@ -171,7 +181,7 @@ def measure_stack(path):
                                  "channel": chan, "window_half_px": window, "estimator": method,
                                  "profile_key": profile_key, "accepted_blocks": int(mask.sum()),
                                  "median_contrast_dn": float(np.median(abs(contrast))),
-                                 "width_px": width, "fit_rms": rms, "flags": flag, "parameters": params})
+                                 "width_px": width, "fit_rms": rms, "flags": flag, "parameters": params, **diagnostics})
     geo = {"series": series, "site": site, "angle_deg_from_strip_length": np.degrees(np.arctan(maps[2])),
            "center_perpendicular_px": maps[3]}
     return rows, arrays, geo

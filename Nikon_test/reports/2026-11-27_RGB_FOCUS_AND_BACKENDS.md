@@ -49,3 +49,11 @@ python -m Nikon_test.reports.log_benchmark cross_50x02.png --sizes 128 512 --num
 ```
 
 Numba and SciPy are analysis dependencies. Add `--opencv-only` to benchmark the two OpenCV paths in an analysis environment without Numba. The production acquire commands retain crops without those analysis steps.
+
+## 30 November Learning update
+
+The updated `Learning/New/autofocus.py` uses symmetric row-buffer convolution and scale-normalized derivative kernels. Its full-frame score includes reflected borders. FlakeFinder’s shared scoring keeps the established interior and divides normalized energy by σ⁴. Cached OpenCV is shared by the live focus paths. Offline RGB, Monday edge comparisons and flake channel scoring use the Numba interior reduction for ROIs of at least 65,536 pixels when available, with up to three threads. Small crops and environments without Numba use cached OpenCV. `rgb_focus --backend opencv_cached` or `--backend numba` selects a specific replay implementation.
+
+On Hematite, a warmed RGB-plus-grayscale σ=2 pass for the archived 50× image took 2.76 ms with three Numba threads and 5.88 ms with cached OpenCV on a 512×512 crop. All 192 tested timing conditions on original 20× and 50× images met the comparison tolerance. On 20 paired focus curves replayed at both σ values from archived objective and edge stacks, all accept/reject decisions agreed. The largest relative paired-score difference was 2.3×10⁻⁷ and the largest accepted peak difference was 1.6×10⁻⁶ µm. The scratch comparison with the current Learning response also agreed after excluding its reflected border and renormalizing. These are numerical and host-side timing checks. Live BOLOTIN18 timing is still a separate measurement.
+
+The RGB replay now estimates the variance of the mean of two individual LoG scores as their squared difference divided by four. It reports both repeat peak series and propagates those score variances through the fitted edge-energy curve, conditional on fixed width and independent noise across heights. LoG applied to the mean image is nonlinear, so this estimates uncertainty from the individual scores. Two frames per height leave that estimate noisy, and common systematic errors can cancel. The separate noise-burst command quantifies how the image-noise component varies with time lag and averaging depth.

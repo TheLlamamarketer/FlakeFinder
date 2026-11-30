@@ -13,9 +13,10 @@ import unittest
 from unittest.mock import Mock, patch
 
 import numpy as np
-import tifffile
+from PIL import Image
 
 from Nikon_test.calibration.camera import Frame
+from Nikon_test.calibration.images import read_image
 from Nikon_test.calibration import live_view as live
 
 
@@ -103,7 +104,7 @@ class LiveViewTests(unittest.TestCase):
                 result = json.loads((out/"result.json").read_text())
                 self.assertEqual(result["status"],"failed")
                 self.assertIn("SDK DLL missing",result["error"]["message"])
-                self.assertFalse(list(out.glob("*.tif")))
+                self.assertFalse(list(out.glob("*.png")))
             finally:
                 if process.is_alive():
                     process.terminate()
@@ -123,13 +124,13 @@ class LiveViewTests(unittest.TestCase):
 
     def test_snapshot_preserves_original_16bit_pixels_and_metadata(self):
         with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder)/"snapshot.tif"
+            path = Path(folder)/"snapshot.png"
             frame = fixture_frame(32100)
+            frame.pixels[0, 0] = [123, 32100, 59999]
             live.save_snapshot(path,frame,{"paused":True,"roi_xyxy":[0,0,5,5]})
-            with tifffile.TiffFile(path) as tif:
-                np.testing.assert_array_equal(tif.asarray(),frame.pixels)
-                self.assertEqual(tif.pages[0].compression,1)
-                self.assertTrue(json.loads(tif.pages[0].description)["viewer_snapshot"]["paused"])
+            np.testing.assert_array_equal(read_image(path),frame.pixels)
+            with Image.open(path) as png:
+                self.assertTrue(json.loads(png.info["Description"])["viewer_snapshot"]["paused"])
             self.assertNotIn("viewer_snapshot",frame.metadata)
             with self.assertRaises(FileExistsError):
                 live.save_snapshot(path,frame,{})
@@ -154,7 +155,7 @@ class LiveViewTests(unittest.TestCase):
                              {"dll":None,"index":None,"timeout":1},Path(folder))
             self.assertEqual(closed,[True])
             self.assertEqual(json.loads((Path(folder)/"result.json").read_text())["status"],"failed")
-            self.assertFalse(list(Path(folder).glob("*.tif")))
+            self.assertFalse(list(Path(folder).glob("*.png")))
 
     def test_opencv_loop_pause_snapshot_and_cleanup_without_camera(self):
         from Nikon_test.calibration import live_cv_view as cv_live
@@ -184,9 +185,10 @@ class LiveViewTests(unittest.TestCase):
                                  metric="tenengrad",roi_size=256)
             with patch.object(cv_live.mp,"get_context",return_value=Context()),patch.object(cv_live.cv2,"namedWindow"),patch.object(cv_live.cv2,"imshow"),patch.object(cv_live.cv2,"setMouseCallback"),patch.object(cv_live.cv2,"getWindowProperty",return_value=1),patch.object(cv_live.cv2,"destroyWindow"),patch.object(cv_live.cv2,"waitKey",side_effect=[32,ord("s"),32,ord("m"),ord("z"),ord("c"),ord("q")]):
                 self.assertEqual(cv_live.run(args),0)
-            images=list(args.output.glob("*.tif"))
+            images=list(args.output.glob("*.png"))
             self.assertEqual(len(images),1)
-            np.testing.assert_array_equal(tifffile.imread(images[0]),fixture_frame(32100).pixels)
+            np.testing.assert_array_equal(read_image(images[0]),fixture_frame(32100).pixels)
+            self.assertFalse(list(args.output.glob("*.tif*")))
             self.assertFalse(json.loads((args.output/"viewer.json").read_text())["automatic_image_saving"])
 
     def test_z_setup_suggests_bounds_around_live_height(self):
@@ -344,7 +346,8 @@ class LiveViewTests(unittest.TestCase):
                 viewer.snapshot()
                 self.assertEqual(viewer.snapshot_number, 1)
                 viewer.tick()
-                np.testing.assert_array_equal(tifffile.imread(Path(folder)/"snapshot_0001.tif"), first.pixels)
+                np.testing.assert_array_equal(read_image(Path(folder)/"snapshot_0001.png"), first.pixels)
+                self.assertFalse(list(Path(folder).glob("*.tif*")))
                 viewer.zoom.setChecked(True)
                 self.assertAlmostEqual(viewer.preview.image_rects()[2]*viewer.preview.devicePixelRatioF(), 1.)
                 viewer.pause_button.click()

@@ -49,7 +49,7 @@ def run(args):
             jog_buttons = [(axis,sign,12+i*68) for i,(axis,sign) in
                            enumerate((a,s) for a in 'xyz' for s in (-1,1))]
         started = time.monotonic()
-        message = "Click image: move focus ROI. S: save original TIFF. No automatic image saving."
+        message = "Click image: move focus ROI. S: save original PNG. No automatic image saving."
         ended = False
         def mouse(event,x,y,flags,unused):
             nonlocal center,pressed,released
@@ -115,7 +115,7 @@ def run(args):
                                    for i,v in enumerate(history)],np.int32)
                 cv2.polylines(panel,[points],False,(180,220,80),1,cv2.LINE_AA)
             text(message[:155],12,702)
-            text("Space: pause/resume | S: save TIFF | M: change metric | Z: native pixels | C: clear graph | Q/Esc: close",12,806)
+            text("Space: pause/resume | S: save PNG | M: change metric | Z: native pixels | C: clear graph | Q/Esc: close",12,806)
             text("Output: "+str(directory),12,829)
             alive = process.is_alive()
             if stage:
@@ -162,7 +162,7 @@ def run(args):
                     metadata = {"paused":paused,"metric":metric,"roi_xyxy":roi_bounds(frame.pixels.shape,center,args.roi_size)}
                     if stage:
                         metadata['stage_at_snapshot_request'] = stage.snapshot()
-                    saved = save_snapshot(directory/f"snapshot_{count:04d}.tif",frame,metadata)
+                    saved = save_snapshot(directory/f"snapshot_{count:04d}.png",frame,metadata)
                     evidence.log("SNAPSHOT SAVED",**saved)
                     message=f"Saved in {saved['write_s']:.3f}s to {saved['path']}"
                 except Exception as exc:

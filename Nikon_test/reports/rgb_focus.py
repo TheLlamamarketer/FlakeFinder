@@ -11,7 +11,8 @@ from scipy.optimize import OptimizeWarning, curve_fit
 
 from ..calibration.evidence_plots import manifest, plt, save_figure
 from ..calibration.images import gray, read_image, write_json
-from ..calibration.log_backends import BACKENDS, score
+from ..calibration.log_backends import ANALYSIS_BACKENDS, analysis_backend, score
+from ..calibration.focus import estimate_focus
 from ..calibration.focus_experiment import save_png
 from .autofocus_benchmark import collect_curve, describe_curve, gaussian, image_path, load_json, write_table
 
@@ -74,6 +75,7 @@ def read_stack(path, backend):
                            camera_exposure_us=metadata.get("exposure_us"), camera_gain=metadata.get("gain"),
                            camera_frame_format=metadata.get("color_format"),
                            camera_profile_bytes=normalize_shape(metadata)[-4:],
+                           log_backend=analysis_backend(values.shape) if backend=="auto" else backend,
                            score=score(values, sigma, backend), **stats)
 
 
@@ -269,6 +271,61 @@ def repeatability(curves):
                        forward_minus_reverse_um=pair[0]-pair[1] if None not in pair else None)
 
 
+def fixed_width_peak_se(z, variance, center, width, amplitude):
+    """Learning's score-variance propagation with fixed edge-energy width."""
+    u = (z-center)/width
+    shape = (1+u*u)**-1.5
+    derivative = (3*amplitude/width)*u*(1+u*u)**-2.5
+    nuisance = np.column_stack((np.ones_like(z),shape))
+    slopes,_,rank,_ = np.linalg.lstsq(nuisance,derivative,rcond=None)
+    effective = derivative-nuisance@slopes
+    information = effective@effective
+    if rank < 2 or information <= 0:
+        return None
+    return float(np.sqrt(np.dot(effective**2,variance))/information)
+
+
+def paired_uncertainty(rows, curves):
+    keys = ("run","site","objective","direction","sigma_px","band")
+    groups = defaultdict(lambda: defaultdict(list))
+    for row in rows:
+        if row.get("repeat") in (0,1) and row.get("target_um") is not None:
+            groups[tuple(row[k] for k in keys)][row["target_um"]].append(row)
+    summaries, differences = [], []
+    for curve in curves:
+        label = {k:curve[k] for k in keys}
+        samples = []
+        group = groups.get(tuple(label.values()),{})
+        for target,repeats in sorted(group.items()):
+            if len(repeats)!=2 or {r["repeat"] for r in repeats}!={0,1}:
+                continue
+            a,b = sorted(repeats,key=lambda r:r["repeat"])
+            if a["z_um"] is None or b["z_um"] is None:
+                continue
+            delta = a["score"]-b["score"]
+            sample = ((a["z_um"]+b["z_um"])/2,a["score"],b["score"],delta**2/4)
+            samples.append(sample)
+            differences.append(dict(label,target_um=target,measured_z_um=sample[0],score_difference_dn2=delta,
+                                    variance_of_mean_score_dn4=sample[3]))
+        if len(samples)<5:
+            continue
+        z,a,b,variance = np.asarray(samples).T
+        if np.any(np.diff(z)<=0):
+            continue
+        p0,p1 = [estimate_focus(z,y)["z_um"] for y in (a,b)]
+        edge = curve["fits"]["edge_energy"]
+        se = None
+        if edge["status"]=="ok":
+            support = np.array([any(np.isclose(zz,edge["support_um"],rtol=0,atol=1e-8)) for zz in z])
+            if support.sum()==len(edge["support_um"]):
+                _,amplitude,_,width = edge["coefficients"]
+                se = fixed_width_peak_se(z[support],variance[support],edge["peak_um"],width,amplitude*edge["span_dn2"])
+        summaries.append(dict(label,pairs=len(samples),first_peak_um=p0,second_peak_um=p1,
+                              first_minus_second_peak_um=p0-p1 if None not in (p0,p1) else None,
+                              conditional_fixed_width_se_um=se))
+    return summaries,differences
+
+
 def figures(out, curves, offsets, heldout, sampling, *, has_images):
     products = {}
     for objective in sorted({c["objective"] for c in curves}):
@@ -359,7 +416,7 @@ def main(argv=None):
     sources = parser.add_mutually_exclusive_group(required=True)
     sources.add_argument("--stack", type=Path, nargs="+", help="stack.json or cross_crops.json")
     sources.add_argument("--archived-scores", type=Path, nargs="+", help="Measured dense_stack_replay CSV exports")
-    parser.add_argument("--backend", choices=BACKENDS, default="opencv_cached")
+    parser.add_argument("--backend", choices=ANALYSIS_BACKENDS, default="auto")
     parser.add_argument("--z-window", type=float, nargs=2, help="Common dense interval for subsampling and held-out replay")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
@@ -371,9 +428,11 @@ def main(argv=None):
     if not curves:
         parser.error("No forward or reverse focus observations")
     offsets = list(peak_offsets(curves))
+    paired,score_differences = paired_uncertainty(rows,curves)
     args.output.mkdir(parents=True, exist_ok=False)
     write_json(args.output/"curves.json", curves)
     for name, table in (("frames", rows), ("offsets", offsets), ("repeatability", list(repeatability(curves))),
+                        ("paired_focus",paired), ("paired_score_noise",score_differences),
                         ("heldout", heldout), ("sampling", sampling)):
         write_table(args.output/f"{name}.csv", table)
     products = figures(args.output, curves, offsets, heldout, sampling, has_images=bool(args.stack))

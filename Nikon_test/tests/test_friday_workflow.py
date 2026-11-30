@@ -1,6 +1,7 @@
 """End-to-end CLI dry run with an explicitly synthetic microscope."""
 
 from contextlib import contextmanager
+import json
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -8,11 +9,13 @@ import numpy as np
 import pytest
 
 from Nikon_test import color_test, friday, sample_surface
-from Nikon_test.calibration import friday_route, map_recipe, recover_scan
+from Nikon_test.calibration import focus_experiment, friday_route, map_recipe, recover_scan
+from Nikon_test.calibration import motion, viewer_stage
 from Nikon_test.calibration.camera import Frame
 from Nikon_test.calibration.crosses import cross_template
 from Nikon_test.calibration.images import write_json
 from Nikon_test.reports import rgb_focus
+from Nikon_test.run_focus_stack import parser as stack_parser
 
 
 class SyntheticMicroscope:
@@ -114,12 +117,52 @@ def ff(*args):
     assert friday.main([str(arg) for arg in args]) == 0
 
 
+@pytest.mark.parametrize("stationary", [False, True])
+def test_standalone_stack_selects_verified_path(tmp_path, monkeypatch, stationary):
+    scope = SyntheticMicroscope([SyntheticMicroscope.origin])
+    scope.bounds = (599., 601.)
+
+    class HardwareFixture:
+        def __init__(self, _):
+            pass
+
+        def __getattr__(self, name):
+            return getattr(scope, name)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            pass
+
+    @contextmanager
+    def z_context(args, **kwargs):
+        yield scope
+
+    monkeypatch.setattr(focus_experiment, "real_z", z_context)
+    monkeypatch.setattr(focus_experiment, "MapPreview", HardwareFixture)
+    monkeypatch.setattr(motion, "TangoXY", HardwareFixture)
+    monkeypatch.setattr(viewer_stage, "verify_tango_port", lambda port: None)
+    monkeypatch.setitem(recover_scan.CONTINUOUS_CAMERA, "width", scope.width)
+    monkeypatch.setitem(recover_scan.CONTINUOUS_CAMERA, "height", scope.width)
+    args = stack_parser().parse_args([
+        "--half-range", ".6", "--step", ".2", "--z-min", "599", "--z-max", "601",
+        "--allow-motion", "--output-root", str(tmp_path), *(["--stationary"] if stationary else []),
+    ])
+    assert focus_experiment.main(args) == 0
+    run = map_recipe.read_recipe(next(tmp_path.glob("*/stack.json")))
+    assert run["sweep_frame_selection"] == ("stationary_pair" if stationary else "continuous_pair")
+    fast = [row for row in run["frames"] if row["fast_block"] is not None]
+    assert len(fast) == (0 if stationary else 24)
+
+
 def test_friday_cli_workflow_acquires_and_revisits(tmp_path, monkeypatch):
     sites = dict(zip((*sample_surface.SPARSE_TRAINING, *sample_surface.SPARSE_HOLDOUTS, "center"),
                      [(1, 1), (5, 1), (5, 5), (1, 5), (1.7, 3), (4.3, 3), (3, 1.7), (3, 4.3),
                       (2, 2), (4, 2), (4, 4), (2, 4), (2.7, 3.5), (3, 3)]))
     survey_features = np.array([[2.1, 2.1], [2.19, 2.1]])
     scope = SyntheticMicroscope(np.array([*sites.values(), *survey_features]))
+    monkeypatch.setattr(focus_experiment, "MapPreview", SyntheticMicroscope)
     for module in (friday, sample_surface, friday_route):
         monkeypatch.setattr(module, "devices", scope.devices)
         monkeypatch.setattr(module, "example",
@@ -156,6 +199,12 @@ def test_friday_cli_workflow_acquires_and_revisits(tmp_path, monkeypatch):
             if label in ("A0", "A1"):
                 ff("stack", folder/label, folder/f"{label}_stack", "--half", 1.2 if mag == 50 else 4,
                    "--step", .2 if mag == 50 else .5, "--envelope", envelope, "--approve-motion")
+                stack = folder/f"{label}_stack"
+                assert (stack/"best_sample.png").exists()
+                assert not list(stack.glob("full_*")) and not list(stack.glob("*.tif*"))
+                recorded = map_recipe.read_recipe(stack/"stack.json")
+                assert recorded["sweep_frame_selection"] == ("continuous_pair" if mag == 50 else "stationary_pair")
+                assert any(row["fast_block"] is not None for row in recorded["frames"]) == (mag == 50)
     ff("objectives", taught, optics, "--magnifications", 50, 20)
     optical_json = optics/"objectives.json"
     optical = map_recipe.read_recipe(optical_json)
@@ -220,6 +269,12 @@ def test_friday_cli_workflow_acquires_and_revisits(tmp_path, monkeypatch):
     ff("route-run", revisit_plan, revisit, "--approve-motion")
     result = map_recipe.read_recipe(revisit/"run.json")
     assert result["status"] == "complete"
+    assert result["sweep_frame_selection"] == "continuous_pair"
+    events = [json.loads(line) for line in (revisit/"events.jsonl").read_text().splitlines()]
+    for site in result["sites"]:
+        fast = [event for event in events if event["kind"] == "continuous_height" and event["site"] == site["id"]]
+        assert {event["phase"] for event in fast} >= {"coarse", "forward", "reverse"}
+        assert all(event["frames"] == 2 for event in fast)
     assert [site["status"] for site in result["sites"]] == ["verified", "verified"]
     assert all(site["sharpness_ratio"] >= .9 and (revisit/site["image"]).is_file() for site in result["sites"])
     pairs = {}
@@ -304,6 +359,12 @@ def test_camera_stability_and_references_cli(tmp_path, monkeypatch):
     monkeypatch.setattr(color_test, "perf_counter", lambda: state.clock)
     shared = ["--objective", "50", "--stats-roi", "60", "60", "70", "70",
               "--confirm-exclusive-control", "--output-root", str(tmp_path)]
+    color_test.main(["noise-burst", *shared, "--frames", "20"])
+    burst, = tmp_path.glob("noise-burst_*/results.json")
+    stats = map_recipe.read_recipe(burst)["noise_burst"]
+    assert len(list(burst.parent.glob("*.png"))) == 20
+    assert [row["lag_frames"] for row in stats["lags"]] == [1,2,4,8]
+    assert stats["averaging"][-1]["noise_dn"] == [0.,0.,0.]
     color_test.main(["stability", *shared, "--frames", "100", "--reopen"])
     first, = tmp_path.glob("stability_*/results.json")
     data = map_recipe.read_recipe(first)

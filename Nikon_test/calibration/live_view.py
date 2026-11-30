@@ -13,7 +13,7 @@ import time
 import numpy as np
 
 from .camera import Frame, NikonCamera
-from .images import validate_pixels, write_json, write_tiff
+from .images import validate_pixels, write_json, write_png, write_tiff
 from .lab_support import Evidence, error_detail
 
 
@@ -214,7 +214,8 @@ def save_snapshot(path,frame,context):
     # modify the original array passed here.
     metadata = {**frame.metadata,"viewer_snapshot":context}
     start = time.perf_counter()
-    write_tiff(path,frame.pixels,metadata)
+    writer = write_png if Path(path).suffix.lower() == ".png" else write_tiff
+    writer(path, frame.pixels, metadata)
     return {"path":str(path),"bytes":Path(path).stat().st_size,
             "write_s":time.perf_counter()-start,"metadata":metadata}
 

@@ -275,6 +275,9 @@ class AcquisitionTests(unittest.TestCase):
             config = Path(folder)/"config.json"
             main(["init-config",str(config)])
             with patch("Nikon_test.calibration.camera.NikonCamera", side_effect=AssertionError("hardware opened")):
+                args = ["focus","--config",str(config),"--objective","20","--output",str(Path(folder)/"out")]
                 with self.assertRaises(PermissionError):
-                    main(["focus","--config",str(config),"--objective","20","--output",str(Path(folder)/"out")])
+                    main(args)
+                with self.assertRaisesRegex(ValueError, "Nikon_test.friday stack"):
+                    main([*args, "--allow-motion"])
             self.assertFalse((Path(folder)/"out").exists())

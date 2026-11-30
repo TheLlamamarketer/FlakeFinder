@@ -2,6 +2,8 @@
 
 For the 27 November session, follow the [Friday lab plan](../FRIDAY_LAB_PLAN.md). The [3D focus mapping walkthrough](RECOVER_MAP.md) covers mapping commands and artifact formats.
 
+Current hardware workflows are `Nikon_test.run_focus_stack`, `Nikon_test.friday stack` and `Nikon_test.recover_map scan`. The `Nikon_test.calibration stack`, `focus` and `run` examples below reproduce the historical stationary protocol and require `--legacy-stationary` as well as motion approval.
+
 For an offline microscope visit, start with [LAB_WALKTHROUGH.md](LAB_WALKTHROUGH.md).
 Use `python Nikon_test/run_followup.py` for targeted diagnostics: detailed Nikon Z
 connection comparisons, independent XY, camera error/recovery tests and local
@@ -295,7 +297,7 @@ After camera and readback tests pass, set a manually chosen approximate focus
 and run a **small, known-safe** absolute Z range. Replace the example values:
 
 ```powershell
-python -m Nikon_test.calibration stack --config Nikon_test/configs/my_microscope.json --objective 20 --z-start 100 --z-stop 104 --z-step 0.5 --repeats 3 --allow-motion --output results/calibration/debug_20x
+python -m Nikon_test.calibration stack --config Nikon_test/configs/my_microscope.json --objective 20 --z-start 100 --z-stop 104 --z-step 0.5 --repeats 3 --allow-motion --legacy-stationary --output results/calibration/debug_20x
 ```
 
 This command physically moves Z. Every frame is saved uncompressed with requested
@@ -325,7 +327,7 @@ Set the four per-objective Z range/step values only after inspecting the first
 stack. Start close enough to focus that a cross is identifiable in the reference.
 
 ```powershell
-python -m Nikon_test.calibration focus --config Nikon_test/configs/my_microscope.json --objective 20 --repeats 3 --save-stack --allow-motion --output results/calibration/focus_20x_01
+python -m Nikon_test.calibration focus --config Nikon_test/configs/my_microscope.json --objective 20 --repeats 3 --save-stack --allow-motion --legacy-stationary --output results/calibration/focus_20x_01
 ```
 
 `focus` operates at the current XY position. It measures every detected cross in
@@ -374,7 +376,7 @@ site; this prototype does not extrapolate a partially measured plane into motion
 After verifying the matrix, limits, plan and camera acquisition:
 
 ```powershell
-python -m Nikon_test.calibration run --config Nikon_test/configs/my_microscope.json --objective 20 --plan Nikon_test/configs/my_plan.json --repeats 3 --save-stack --allow-motion --output results/calibration/grid_20x_01
+python -m Nikon_test.calibration run --config Nikon_test/configs/my_microscope.json --objective 20 --plan Nikon_test/configs/my_plan.json --repeats 3 --save-stack --allow-motion --legacy-stationary --output results/calibration/grid_20x_01
 ```
 
 The run validates the full plan, visits taught positions, centers the nearest

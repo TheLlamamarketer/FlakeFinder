@@ -22,10 +22,10 @@ from PyQt6.QtWidgets import (
     QVBoxLayout, QWidget,
 )
 
-from .camera import white_balance_codes
 from .config import NIKON_Z_UNITS_PER_UM
 from .focus import METRICS, score
 from .images import new_run_directory, write_json
+from .imaging_profile import matched_objective_exposure
 from .lab_support import Evidence, error_detail
 from .live_view import (
     LatestFrame, acquire, camera_options, exposure_label, open_stage, preview_pixels,
@@ -33,29 +33,6 @@ from .live_view import (
 )
 from .local_output import local_run_path
 from .viewer_stage import options as stage_options
-
-
-# Manual RGB24 calibration on BOLOTIN18 at gain 200, WB R322/G100/B79.
-OBJECTIVE_MATCH_US = {5: 39600, 10: 39300, 20: 12500, 50: 58600}
-
-
-def matched_objective_exposure(source, target, metadata):
-    if (source not in OBJECTIVE_MATCH_US or target not in OBJECTIVE_MATCH_US
-            or any(metadata.get(key) != value for key, value in {
-                "exposure_mode": 2, "gain": 200, "color": 1,
-                "trigger_mode": 0, "width": 2880, "height": 2048,
-            }.items())):
-        return None
-    try:
-        if white_balance_codes(metadata) != (322, 100, 79):
-            return None
-        scale = metadata["exposure_us"] / OBJECTIVE_MATCH_US[source]
-    except (KeyError, TypeError, ValueError):
-        return None
-    # Use this local approximation near the measured brightness.
-    if .7 <= scale <= 1.4:
-        return round(scale * OBJECTIVE_MATCH_US[target] / 100) * 100
-    return None
 
 
 STYLE = """
@@ -339,7 +316,7 @@ class Viewer(QWidget):
 
         frame, layout = panel("Preview")
         stack.addWidget(frame)
-        self.save_button = button("Save original TIFF", self.snapshot, enabled=False)
+        self.save_button = button("Save original PNG", self.snapshot, enabled=False)
         self.save_button.setObjectName("save")
         self.save_button.setToolTip("Save the displayed frame at its original resolution and bit depth (S)")
         layout.addWidget(self.save_button)
@@ -717,7 +694,7 @@ class Viewer(QWidget):
         if self.frame is None or self.closing or self.restarting or self.save_thread is not None:
             return
         self.snapshot_number += 1
-        path = self.directory/f"snapshot_{self.snapshot_number:04d}.tif"
+        path = self.directory/f"snapshot_{self.snapshot_number:04d}.png"
         frame = self.frame
         context = {"paused": self.paused, "metric": self.metric.currentText(),
                    "roi_xyxy": roi_bounds(frame.pixels.shape, self.center, self.args.roi_size),
@@ -725,7 +702,7 @@ class Viewer(QWidget):
         if self.stage:
             context["stage_at_snapshot_request"] = self.stage.snapshot()
         self.save_button.setEnabled(False)
-        self.message.setText("Saving full-resolution TIFF…")
+        self.message.setText("Saving full-resolution PNG…")
 
         def save():
             try:
@@ -863,7 +840,7 @@ class Viewer(QWidget):
                 self.timer.stop()
                 super().close()
                 return
-            self.set_status("Closing", "Finishing TIFF write" if self.save_thread is not None else "Closing camera")
+            self.set_status("Closing", "Finishing PNG write" if self.save_thread is not None else "Closing camera")
         spent_ms = round((time.perf_counter()-tick_started)*1000)
         self.timer.start(max(1, 25-spent_ms))
 

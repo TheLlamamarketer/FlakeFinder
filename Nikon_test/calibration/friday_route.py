@@ -265,6 +265,9 @@ def acquire(plan, path, out):
             first, _, _ = scan.frame()
             verify_profile(first.metadata, plan["profile"])
             try:
+                if plan["mode"] == "revisit":
+                    run.update(scan.configure_sweep(first.metadata))
+                    write_json(journal, run)
                 for target in plan["sites"]:
                     rotation = verify_rotation(xy, cfg)
                     site = dict(target, status="incomplete", rotation_readback=rotation)

@@ -30,6 +30,18 @@ def continuous_camera(metadata):
             and (metadata.get("exposure_us"), metadata.get("gain")) in ((40000, 100), (60000, 200)))
 
 
+def sweep_frame_selection(objective, metadata, *, continuous_requested, streaming):
+    if not continuous_requested:
+        return "stationary_pair", "stationary_requested"
+    if objective != 50:
+        return "stationary_pair", "objective_not_qualified"
+    if not streaming:
+        return "stationary_pair", "continuous_stream_unavailable"
+    if not continuous_camera(metadata):
+        return "stationary_pair", "camera_profile_not_qualified"
+    return "continuous_pair", "verified_50x_profile"
+
+
 def check_order(metadata):
     ids = [(m["frame_number"], m["sdk_end_time64"]) for m in metadata]
     if any(not 0 < (b[0]-a[0]) % 65536 < 32768 or b[1] <= a[1] for a,b in zip(ids,ids[1:])):
@@ -82,6 +94,18 @@ class Scan:
         self.preview = None
         self.continuous_sweep = False
 
+    def configure_sweep(self, metadata):
+        selection, reason = sweep_frame_selection(
+            self.cfg["objective"], metadata, continuous_requested=self.cfg["settle_s"] == .1,
+            streaming=self.preview is self.camera,
+        )
+        self.continuous_sweep = selection == "continuous_pair"
+        self.event("sweep_configuration", sweep_frame_selection=selection, sweep_selection_reason=reason)
+        print(f"Z sweep: {selection} ({reason})", flush=True)
+        return dict(sweep_frame_selection=selection, sweep_selection_reason=reason,
+                    continuous_sweep_block_size=CONTINUOUS_BLOCK_SIZE if self.continuous_sweep else None,
+                    first_in_range_max_move_um=SHORT_DWELL_MAX_UM if self.continuous_sweep else None)
+
     def event(self, kind, **data):
         row = dict(site=self.site.get("id"), elapsed_s=perf_counter()-self.started, kind=kind, **data)
         with span("journal.serialize", kind=kind):
@@ -110,9 +134,9 @@ class Scan:
             raise RuntimeError(f"Unexpected Z: expected {self.z_um} um, read {z}")
         return xy, z
 
-    def move_xy(self, target):
+    def move_xy(self, target, *, checked_start=None):
         check_xy(target, self.cfg)
-        current, _ = self.position()
+        current = self.position()[0] if checked_start is None else np.asarray(checked_start)
         for axis in (0, 1):
             delta = target[axis]-current[axis]
             if abs(delta) <= XY_TOL_MM:
@@ -138,7 +162,7 @@ class Scan:
         self.z_um = target
         self.event("z_settled", actual_um=actual, seconds=perf_counter()-start)
 
-    def frames(self, captures, phase, *, verified_pose=None):
+    def frames(self, captures, phase, *, verified_pose=None, read_position=None, exposure_metadata=None):
         if self.preview:
             self.preview.label = f'{self.site.get("id","startup")} {phase} {self.z_um:.2f} um'
         observed = []
@@ -146,15 +170,21 @@ class Scan:
         for capture in captures:
             start = perf_counter()
             with span("cycle.frame_selection", capture=capture):
-                frame = self.camera.fresh_frame(10) if capture == "fresh" else self.camera.next_frame(10)
+                if capture == "fresh":
+                    frame = self.camera.fresh_frame(10) if exposure_metadata is None else self.camera.fresh_frame(
+                        10,exposure_metadata=exposure_metadata)
+                else:
+                    frame = self.camera.next_frame(10)
             with span("cycle.frame_validation", frame_number=frame.metadata["frame_number"]):
                 self.guard.check(frame)
+                if verified_pose is not None and not continuous_camera(frame.metadata):
+                    raise RuntimeError("Fast sweep camera profile changed")
                 if list(frame.pixels.shape[1::-1]) != self.cfg["frame_wh"]:
                     raise RuntimeError("Frame dimensions differ from calibrated camera mode")
             observed.append((capture, frame, perf_counter()-start))
         if verified_pose is None:
             with span("cycle.post_frame_verification") as timing:
-                xy, z = self.position()
+                xy, z = (read_position or self.position)()
                 timing["z_um"] = z
         else:
             xy, z = verified_pose
@@ -435,12 +465,8 @@ def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=Fal
                     raise RuntimeError(f"Expected camera {key}={expected}, read {initial.metadata[key]}")
             if reference_camera is not None:
                 scan.guard.check(SimpleNamespace(metadata=reference_camera))
-            scan.continuous_sweep = (preview is camera and cfg["objective"] == 50
-                                     and cfg["settle_s"] == .1 and continuous_camera(initial.metadata))
             run.update(initial_xy_mm=initial_xy.tolist(), initial_z_um=initial_z,
-                       continuous_sweep_block_size=CONTINUOUS_BLOCK_SIZE if scan.continuous_sweep else None,
-                       initial_camera=initial.metadata, sweep_frame_selection="continuous_pair" if scan.continuous_sweep else "stationary_pair",
-                       first_in_range_max_move_um=SHORT_DWELL_MAX_UM if scan.continuous_sweep else None)
+                       initial_camera=initial.metadata, **scan.configure_sweep(initial.metadata))
             for planned in sites:
                 started = perf_counter()
                 site = {**planned, "status":"incomplete"}
