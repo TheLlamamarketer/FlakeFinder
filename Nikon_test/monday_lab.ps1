@@ -124,7 +124,8 @@ function Invoke-MondayOverview([ValidateSet(0,1,3)][int]$Compression=0) {
     Invoke-FFLab -m Nikon_test.monday_focus plane $MondayOptics $plane @seeds
     $rect = @(Get-MondayNumbers '5x approximate chip bounds Xmin Xmax Ymin Ymax in stage mm, including visible exterior margins' 4)
     $start = New-MondayStart 5 overview5
-    $plan = New-MondayPlan 5 overview5 $start $plane (@('--png-compression',"$Compression",'--native-area','--rect')+$rect)
+    $format = if ($PSBoundParameters.ContainsKey('Compression')) { @('--png-compression',"$Compression") } else { @('--image-format','tiff') }
+    $plan = New-MondayPlan 5 overview5 $start $plane ($format + @('--native-area','--rect') + $rect)
     Invoke-MondayPilot $plan "$MondayChip/overview5"
 }
 function Find-MondayTargets([switch]$Patterned, [switch]$ConfirmCorners) {
@@ -234,7 +235,8 @@ function Invoke-MondayRaster([ValidateSet(10,20,50)][int]$Mag, [switch]$PilotOnl
         Invoke-FFLab -m Nikon_test.monday_targets region (Split-Path (Get-MondayTargets) -Parent) $polygon
     }
     $start = New-MondayStart $Mag $label
-    $options = @('--polygon',$polygon,'--png-compression',"$Compression")
+    $format = if ($PSBoundParameters.ContainsKey('Compression')) { @('--png-compression',"$Compression") } else { @('--image-format','tiff') }
+    $options = @('--polygon',$polygon) + $format
     if ($Pinned) {
         $cert = Get-ChildItem "$MondayChip/*-speed.json" -File | ForEach-Object { Get-Content -Raw $_.FullName | ConvertFrom-Json } |
             Where-Object { $_.objective -eq $Mag -and $_.guard -eq 'pinned' -and $_.eligible_for_operator_review }

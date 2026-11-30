@@ -116,8 +116,15 @@ def test_monday_plan_pilot_resume_products_and_validation(tmp_path, monkeypatch)
         return baseline_fresh(timeout)
     monkeypatch.setattr(scope,"fresh_frame",profile_capture)
     invoke("speed-plan",plan,point,variant,"--count",12)
-    code = raster.approval(raster.read_recipe(variant))
+    variant_plan = raster.read_recipe(variant)
+    variant_plan.update(background_writes=True, image_format="tiff")
+    write_json(variant,variant_plan)
+    code = raster.approval(variant_plan)
     assert invoke("run",variant,rerun,"--approve",code,"--pilot",12)==0
+    overlapped = raster.read_recipe(rerun/"run.json")
+    assert len(overlapped["tiles"]) == 12
+    assert all((rerun/path).suffix == ".tif" and (rerun/path).is_file()
+               for row in overlapped["tiles"] for path in row["images"])
     assert sum(item is not None for item in captured)==12
     campaign.main(["speed",str(out),str(rerun),str(tmp_path/"speed.json")])
     assert len(raster.read_recipe(tmp_path/"speed.json")["fields"])==12

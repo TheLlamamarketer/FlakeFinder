@@ -1,6 +1,8 @@
 """Plan and acquire a bounded, resumable predicted-focus RGB raster."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -16,7 +18,7 @@ from .calibration.focus_experiment import collect
 from .calibration.focus import STACK_METRICS, stack_score, stack_sigma
 from .calibration.config import Objective
 from .calibration.crosses import detect_crosses
-from .calibration.images import read_image, write_json, write_png
+from .calibration.images import read_image, write_json, write_png, write_tiff
 from .calibration.imaging_profile import exposure_predictions
 from .calibration.map_preview import OperatorStop
 from .calibration.map_recipe import Z_SCALE, Z_TOL, check_xy, example, finite_array, read_recipe, snapped_z
@@ -176,6 +178,10 @@ def build(args):
                 focus_target_type=target_type,focus_require_five=args.require_five,
                 kind=args.kind if candidates is not None else None, template=template,
                 grid_axes=args.grid, png_compression=args.png_compression,capture_guard=args.guard)
+    if getattr(args, "image_format", "png") == "tiff":
+        plan["image_format"] = "tiff"
+    if getattr(args, "background_writes", False):
+        plan["background_writes"] = True
     if args.output.exists():
         raise FileExistsError(args.output)
     check(plan)
@@ -193,8 +199,14 @@ def check(plan):
     if (plan.get("focus_metric","opencv_cached") not in STACK_METRICS or
             not 0 < plan.get("focus_sigma_px",1.) <= 10):
         raise ValueError("Invalid local autofocus metric or sigma")
-    if plan.get("capture_guard","standard") not in ("standard","pinned"):
+    if plan.get("capture_guard","standard") not in ("standard","pinned","next"):
         raise ValueError("Unexpected camera guard selection")
+    if plan.get("image_format", "png") not in ("png", "tiff"):
+        raise ValueError("Unexpected raster image format")
+    if plan.get("background_writes") and (plan.get("focus_half_um") or plan.get("direction_diagnostic")):
+        raise ValueError("Background writes require an ordinary raster")
+    if plan.get("capture_guard") == "next" and (plan.get("focus_half_um") or plan.get("direction_diagnostic")):
+        raise ValueError("Next-frame capture is restricted to ordinary raster pilots")
     if cfg["objective"] != start["objective"]:
         raise ValueError("Plan objective differs from the starting observation")
     limits = plan["envelope"]["scopes"]["scan"]
@@ -415,12 +427,24 @@ def validate_focus(scan, plan, site, folder, predicted_pair, pose, template=None
                 ordinary_retained_sharpness=scores[2]/scores[1] if len(scores)==3 and scores[1] else None)
 
 
+def save_raster_pair(paths, pair, compression):
+    started = monotonic()
+    for path, (frame, _, _) in zip(paths, pair, strict=True):
+        if path.suffix == ".tif":
+            write_tiff(path, frame.pixels, frame.metadata)
+        else:
+            write_png(path, frame.pixels, compression=compression)
+    return monotonic()-started
+
+
 def acquire(args):
     plan = read_recipe(args.plan)
     check(plan)
     code = approval(plan)
     if args.approve != code:
         raise PermissionError("Review the complete route and supply its approval code")
+    if args.lunch and plan.get("capture_guard") == "next":
+        raise PermissionError("Next-frame capture is restricted to supervised testing")
     if args.lunch and (not args.resume or args.pilot or not args.unattended_permitted or plan.get("direction_diagnostic")):
         raise PermissionError("Lunch requires a completed supervised pilot on this run and confirmed unattended permission")
     if not 1 <= args.minutes <= 55 or (args.limit is not None and (not args.resume or args.limit < 1)):
@@ -469,9 +493,11 @@ def acquire(args):
     write_json(journal, run)
     begin = monotonic()
     stop_at = begin + 60*args.minutes - reserve if args.lunch else float("inf")
+    background = plan.get("background_writes", False)
+    writer_context = ThreadPoolExecutor(max_workers=1) if background else nullcontext()
     try:
         with devices(cfg, None, True, False) as (camera, xy, z, verify, slot), (
-            out/"events.jsonl").open("a", encoding="utf-8") as stream:
+            out/"events.jsonl").open("a", encoding="utf-8") as stream, writer_context as writer:
             if slot != plan["start"]["slot"]:
                 raise RuntimeError("Objective differs from the approved route")
             check_pose(fresh_pose(xy,z,verify), expected_pose)
@@ -487,8 +513,40 @@ def acquire(args):
             attempt["setup_s"] = monotonic()-begin
             cycle_start = monotonic()
             previous_commit = cycle_start
+            pending = None
+
+            def commit(row, folder, started):
+                nonlocal previous_commit
+                write_json(folder/"tile.json", row)
+                row["tile_s"] = monotonic()-started
+                run["tiles"].append(row)
+                operation = run["operation"]
+                if operation == row["id"]:
+                    run["operation"] = None
+                try:
+                    write_json(journal, run)
+                except BaseException:
+                    run["tiles"].pop()
+                    run["operation"] = operation
+                    raise
+                committed = monotonic()
+                cycle_intervals.append(committed-previous_commit)
+                previous_commit = committed
+
+            def finish_pending(*, wait=True):
+                nonlocal pending
+                if pending is None:
+                    return
+                future, row, folder, started = pending
+                if not wait and not future.done():
+                    return
+                pending = None
+                row["timings_s"]["storage"] = future.result()
+                commit(row, folder, started)
+
             try:
                 for site in targets:
+                    finish_pending(wait=False)
                     if monotonic() + (tile_budget or 0) >= stop_at:
                         run["status"] = "time_limit"
                         break
@@ -509,6 +567,7 @@ def acquire(args):
                         if target is not None and target != scan.z_um:
                             scan.move_z(target)
                     after_z = monotonic()
+                    finish_pending()
                     actual = None
 
                     def verify_capture_pose():
@@ -519,7 +578,9 @@ def acquire(args):
                         z.check(actual["z_um"])
                         return np.asarray(actual["stage_mm"]), actual["z_um"]
 
-                    pair = scan.frames(("fresh", "repeat"), "raster", read_position=verify_capture_pose,exposure_metadata=pinned)
+                    options = {"unguarded": True} if plan.get("capture_guard") == "next" else {}
+                    pair = scan.frames(("fresh", "repeat"), "raster", read_position=verify_capture_pose,
+                                       exposure_metadata=pinned, **options)
                     ordinary_pair = None
                     if diagnostic:
                         ordinary_pair = pair
@@ -535,33 +596,32 @@ def acquire(args):
                     after_pair = monotonic()
                     folder = out/"tiles"/f'{site["id"]}_{len(run["attempts"]):03d}'
                     folder.mkdir(parents=True, exist_ok=False)
-                    images = []
-                    for n, (frame, _, _) in enumerate(pair, 1):
-                        path = folder/f"rgb_{n}.png"
-                        write_png(path, frame.pixels, compression=plan.get("png_compression",3))
-                        images.append(path.relative_to(out).as_posix())
+                    suffix = "tif" if plan.get("image_format") == "tiff" else "png"
+                    paths = [folder/f"rgb_{n}.{suffix}" for n in range(1, len(pair)+1)]
+                    images = [path.relative_to(out).as_posix() for path in paths]
+                    row = dict(site, actual=actual, images=images, frames=[f.metadata for f, _, _ in pair],
+                               recorded_utc=utc(), timings_s=dict(xy=after_xy-started, z=after_z-after_xy,
+                                   frames=after_pair-after_z))
+                    compression = plan.get("png_compression",3)
+                    if writer is not None:
+                        pending = writer.submit(save_raster_pair, paths, pair, compression), row, folder, started
+                        expected_pose = actual
+                        continue
+                    save_raster_pair(paths, pair, compression)
                     if ordinary_pair:
                         for n,(frame,_,_) in enumerate(ordinary_pair,1):
                             write_png(folder/f"ordinary_{n}.png",frame.pixels,frame.metadata,
                                       compression=plan.get("png_compression",3))
-                    row = dict(site, actual=actual, images=images, frames=[f.metadata for f, _, _ in pair],
-                               recorded_utc=utc(), timings_s=dict(xy=after_xy-started, z=after_z-after_xy,
-                                   frames=after_pair-after_z, storage=monotonic()-after_pair))
+                    row["timings_s"]["storage"] = monotonic()-after_pair
                     if diagnostic:
                         row["ordinary_from_z_um"] = ordinary_from
                     if plan.get("focus_half_um"):
                         row["focus_check"] = validate_focus(scan,plan,site,folder,pair,actual,template,ordinary_pair)
                         row["stack_dir"] = (folder/"stack").relative_to(out).as_posix() if (folder/"stack/stack.json").is_file() else None
                         row["actual"] = fresh_pose(xy, z, verify)
-                    write_json(folder/"tile.json", row)
-                    row["tile_s"] = monotonic()-started
-                    run["tiles"].append(row)
+                    commit(row, folder, started)
                     expected_pose = row["actual"]
-                    run["operation"] = None
-                    write_json(journal, run)
-                    committed = monotonic()
-                    cycle_intervals.append(committed-previous_commit)
-                    previous_commit = committed
+                finish_pending()
             except BaseException:
                 if scan.motion_started:
                     try:
@@ -617,6 +677,8 @@ def main(argv=None):
     p.add_argument("--overlap", type=float, default=.2)
     p.add_argument("--grid", choices=("stage","camera"), default="stage", help="Grid axes (default: stage)")
     p.add_argument("--guard",choices=("standard","pinned"),default="standard")
+    p.add_argument("--image-format", choices=("png", "tiff"), default="png", help="Lossless original frame format")
+    p.add_argument("--background-writes", action="store_true", help="Overlap lossless pair writes with the next move")
     p.add_argument("--png-compression", type=int, choices=(0,1,3), default=0,
                    help="Lossless PNG compression (default 0 for acquisition speed)")
     p.add_argument("--approach", type=float, default=0.)

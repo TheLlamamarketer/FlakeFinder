@@ -162,7 +162,7 @@ class Scan:
         self.z_um = target
         self.event("z_settled", actual_um=actual, seconds=perf_counter()-start)
 
-    def frames(self, captures, phase, *, verified_pose=None, read_position=None, exposure_metadata=None):
+    def frames(self, captures, phase, *, verified_pose=None, read_position=None, exposure_metadata=None, unguarded=False):
         if self.preview:
             self.preview.label = f'{self.site.get("id","startup")} {phase} {self.z_um:.2f} um'
         observed = []
@@ -170,7 +170,7 @@ class Scan:
         for capture in captures:
             start = perf_counter()
             with span("cycle.frame_selection", capture=capture):
-                if capture == "fresh":
+                if capture == "fresh" and not unguarded:
                     frame = self.camera.fresh_frame(10) if exposure_metadata is None else self.camera.fresh_frame(
                         10,exposure_metadata=exposure_metadata)
                 else:
