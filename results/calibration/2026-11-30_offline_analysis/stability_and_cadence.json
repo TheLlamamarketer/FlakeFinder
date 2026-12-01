@@ -1,0 +1,98 @@
+{
+  "stability": [
+    {
+      "frame_count": 5313,
+      "elapsed_s": 1499.5779999999795,
+      "first_to_last_rgb_pct": [
+        1.865420073871071,
+        1.8639844880203438,
+        1.6328757706430814
+      ],
+      "peak_to_peak_rgb_pct": [
+        6.828198405778138,
+        7.158127747261624,
+        8.713106633918155
+      ],
+      "drift_rgb_dn_per_min": [
+        0.2131485275562726,
+        0.2040483648264662,
+        0.14500726172569806
+      ],
+      "median_interval_ms": 266.0000000614673,
+      "source": "sample/lunch-live-132843/first/stability_20261130_132851_014401_9dc18d/results.json",
+      "set": "first",
+      "saved_frames": 46
+    },
+    {
+      "frame_count": 5307,
+      "elapsed_s": 1499.6089999999385,
+      "first_to_last_rgb_pct": [
+        -1.5033774462450331,
+        -1.756261254315511,
+        -2.4123586561252144
+      ],
+      "peak_to_peak_rgb_pct": [
+        5.379504147996928,
+        5.816107060632991,
+        7.477859801490063
+      ],
+      "drift_rgb_dn_per_min": [
+        -0.14253067317948254,
+        -0.14455862322300997,
+        -0.1228704184382751
+      ],
+      "median_interval_ms": 266.0000000614673,
+      "source": "sample/lunch-live-132843/last/stability_20261130_140359_458517_7a5a58/results.json",
+      "set": "last",
+      "saved_frames": 46
+    }
+  ],
+  "cadence_source": "sample/lunch-live-132843/cadence/camera_rate_20261130_135355_492140_5cfa33/rate.json",
+  "camera_cadence": [
+    {
+      "exposure_us": 39300,
+      "intervals": 1799,
+      "delivered_fps": 14.984823385014481,
+      "median_ms": 66.73860014416277,
+      "p95_ms": 67.86575999576598,
+      "skipped_numbers": 0,
+      "nonincreasing_numbers": 0
+    },
+    {
+      "exposure_us": 20000,
+      "intervals": 1965,
+      "delivered_fps": 16.374266569316777,
+      "median_ms": 61.05830008164048,
+      "p95_ms": 62.09725998342037,
+      "skipped_numbers": 1631,
+      "nonincreasing_numbers": 0
+    },
+    {
+      "exposure_us": 60000,
+      "intervals": 1799,
+      "delivered_fps": 14.984821200752538,
+      "median_ms": 66.73550000414252,
+      "p95_ms": 67.43557997979224,
+      "skipped_numbers": 0,
+      "nonincreasing_numbers": 0
+    },
+    {
+      "exposure_us": 80000,
+      "intervals": 1199,
+      "delivered_fps": 9.989850287111699,
+      "median_ms": 100.11369991116226,
+      "p95_ms": 101.04253010358661,
+      "skipped_numbers": 0,
+      "nonincreasing_numbers": 0
+    },
+    {
+      "exposure_us": 39300,
+      "intervals": 1799,
+      "delivered_fps": 14.984807782991368,
+      "median_ms": 66.72230013646185,
+      "p95_ms": 67.7125398768112,
+      "skipped_numbers": 0,
+      "nonincreasing_numbers": 0
+    }
+  ]
+}

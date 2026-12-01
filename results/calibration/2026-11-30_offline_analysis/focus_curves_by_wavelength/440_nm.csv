@@ -1,0 +1,409 @@
+﻿wavelength_nm,run_id,objective_x,channel,dominant_channel,sigma_px,direction,target_z_um,measured_z_um,exposures_in_mean,log_energy,fit_accepted,peak_at_sweep_endpoint,sampled_max_z_um,accepted_fitted_peak_z_um,fit_flags,source_stack
+440,155038956,50,R,B,0.75,forward,645.2,645.2,2,1.1103638410568237,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,0.75,forward,645.4,645.4,2,1.2243051528930664,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,0.75,forward,645.6,645.6,2,1.2289202213287354,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,0.75,forward,645.8,645.8,2,1.2407079935073853,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,0.75,forward,646.0,646.0,2,1.2344411611557007,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,0.75,forward,646.2,646.2,2,1.2467241287231445,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,0.75,forward,646.4,646.4,2,1.2492254972457886,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,0.75,forward,646.6,646.6,2,1.2216919660568237,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,0.75,forward,646.8,646.8,2,1.2345187664031982,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,0.75,forward,647.0,647.0,2,1.2706093788146973,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,0.75,forward,647.2,647.2,2,1.3176122903823853,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,0.75,forward,647.4,647.4,2,1.19875967502594,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,0.75,forward,647.6,647.6,2,1.232373833656311,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,0.75,forward,647.8,647.8,2,1.2696245908737183,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,0.75,forward,648.0,648.0,2,0.8099446296691895,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,0.75,forward,648.2,648.2,2,1.2853102684020996,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,0.75,forward,648.4,648.4,2,1.2982836961746216,yes,no,647.2,647.1375935987493,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,645.2,645.2,2,0.16408932209014893,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,645.4,645.4,2,0.1818229705095291,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,645.6,645.6,2,0.18203575909137726,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,645.8,645.8,2,0.18424057960510254,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,646.0,646.0,2,0.18382762372493744,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,646.2,646.2,2,0.18487410247325897,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,646.4,646.4,2,0.18547531962394714,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,646.6,646.6,2,0.181173175573349,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,646.8,646.8,2,0.1828136295080185,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,647.0,647.0,2,0.188217431306839,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,647.2,647.2,2,0.19525185227394104,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,647.4,647.4,2,0.17668002843856812,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,647.6,647.6,2,0.18100373446941376,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,647.8,647.8,2,0.1864275485277176,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,648.0,648.0,2,0.12760235369205475,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,648.2,648.2,2,0.1981886476278305,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1,forward,648.4,648.4,2,0.19642244279384613,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,645.2,645.2,2,0.04380211606621742,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,645.4,645.4,2,0.04870380833745003,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,645.6,645.6,2,0.04844069108366966,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,645.8,645.8,2,0.04918130114674568,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,646.0,646.0,2,0.04942457750439644,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,646.2,646.2,2,0.049385640770196915,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,646.4,646.4,2,0.04965838044881821,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,646.6,646.6,2,0.048436086624860764,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,646.8,646.8,2,0.048708606511354446,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,647.0,647.0,2,0.050061121582984924,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,647.2,647.2,2,0.052113212645053864,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,647.4,647.4,2,0.04683155193924904,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,647.6,647.6,2,0.048096105456352234,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,647.8,647.8,2,0.049453284591436386,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,648.0,648.0,2,0.03552482649683952,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,648.2,648.2,2,0.05418148264288902,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.25,forward,648.4,648.4,2,0.05282000079751015,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,645.2,645.2,2,0.01507039088755846,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,645.4,645.4,2,0.016767315566539764,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,645.6,645.6,2,0.016578074544668198,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,645.8,645.8,2,0.016827980056405067,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,646.0,646.0,2,0.017077557742595673,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,646.2,646.2,2,0.01699119620025158,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,646.4,646.4,2,0.017118379473686218,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,646.6,646.6,2,0.016694145277142525,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,646.8,646.8,2,0.016649022698402405,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,647.0,647.0,2,0.01705111376941204,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,647.2,647.2,2,0.01788945309817791,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,647.4,647.4,2,0.015879366546869278,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,647.6,647.6,2,0.016426218673586845,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,647.8,647.8,2,0.016855768859386444,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,648.0,648.0,2,0.012573931366205215,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,648.2,648.2,2,0.018765786662697792,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.5,forward,648.4,648.4,2,0.01813822239637375,no,no,648.2,,multiple_focus_peaks | nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,645.2,645.2,2,0.006145244464278221,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,645.4,645.4,2,0.006827616132795811,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,645.6,645.6,2,0.006730588618665934,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,645.8,645.8,2,0.006812333129346371,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,646.0,646.0,2,0.006983744911849499,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,646.2,646.2,2,0.006931811571121216,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,646.4,646.4,2,0.0069954972714185715,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,646.6,646.6,2,0.006837863940745592,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,646.8,646.8,2,0.006743267178535461,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,647.0,647.0,2,0.006870355922728777,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,647.2,647.2,2,0.007271147798746824,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,647.4,647.4,2,0.0063678971491754055,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,647.6,647.6,2,0.006637703161686659,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,647.8,647.8,2,0.006799594033509493,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,648.0,648.0,2,0.005247961264103651,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,648.2,648.2,2,0.007657869718968868,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,1.75,forward,648.4,648.4,2,0.007375782821327448,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,645.2,645.2,2,0.0028383685275912285,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,645.4,645.4,2,0.0031447799410670996,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,645.6,645.6,2,0.0031009281519800425,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,645.8,645.8,2,0.0031295481603592634,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,646.0,646.0,2,0.0032354036811739206,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,646.2,646.2,2,0.003208939218893647,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,646.4,646.4,2,0.0032452838495373726,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,646.6,646.6,2,0.0031787294428795576,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,646.8,646.8,2,0.0031081512570381165,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,647.0,647.0,2,0.0031476423610001802,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,647.2,647.2,2,0.0033502678852528334,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,647.4,647.4,2,0.002903265180066228,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,647.6,647.6,2,0.003037775866687298,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,647.8,647.8,2,0.0031084632501006126,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,648.0,648.0,2,0.0024764358531683683,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,648.2,648.2,2,0.003546233056113124,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,R,B,2,forward,648.4,648.4,2,0.0034077423624694347,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,645.2,645.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,645.4,645.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,645.6,645.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,645.8,645.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,646.0,646.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,646.2,646.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,646.4,646.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,646.6,646.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,646.8,646.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,647.0,647.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,647.2,647.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,647.4,647.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,647.6,647.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,647.8,647.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,648.0,648.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,648.2,648.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,0.75,forward,648.4,648.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,645.2,645.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,645.4,645.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,645.6,645.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,645.8,645.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,646.0,646.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,646.2,646.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,646.4,646.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,646.6,646.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,646.8,646.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,647.0,647.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,647.2,647.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,647.4,647.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,647.6,647.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,647.8,647.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,648.0,648.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,648.2,648.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1,forward,648.4,648.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,645.2,645.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,645.4,645.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,645.6,645.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,645.8,645.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,646.0,646.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,646.2,646.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,646.4,646.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,646.6,646.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,646.8,646.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,647.0,647.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,647.2,647.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,647.4,647.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,647.6,647.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,647.8,647.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,648.0,648.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,648.2,648.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.25,forward,648.4,648.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,645.2,645.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,645.4,645.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,645.6,645.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,645.8,645.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,646.0,646.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,646.2,646.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,646.4,646.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,646.6,646.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,646.8,646.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,647.0,647.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,647.2,647.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,647.4,647.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,647.6,647.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,647.8,647.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,648.0,648.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,648.2,648.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.5,forward,648.4,648.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,645.2,645.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,645.4,645.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,645.6,645.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,645.8,645.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,646.0,646.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,646.2,646.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,646.4,646.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,646.6,646.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,646.8,646.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,647.0,647.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,647.2,647.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,647.4,647.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,647.6,647.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,647.8,647.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,648.0,648.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,648.2,648.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,1.75,forward,648.4,648.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,645.2,645.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,645.4,645.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,645.6,645.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,645.8,645.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,646.0,646.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,646.2,646.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,646.4,646.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,646.6,646.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,646.8,646.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,647.0,647.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,647.2,647.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,647.4,647.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,647.6,647.6,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,647.8,647.8,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,648.0,648.0,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,648.2,648.2,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,G,B,2,forward,648.4,648.4,2,0.0,no,yes,645.2,,flat_curve | peak_at_stack_boundary,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,645.2,645.2,2,3.853816509246826,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,645.4,645.4,2,3.9062905311584473,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,645.6,645.6,2,3.946027994155884,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,645.8,645.8,2,3.9364001750946045,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,646.0,646.0,2,3.9449942111968994,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,646.2,646.2,2,3.9507384300231934,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,646.4,646.4,2,3.9563705921173096,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,646.6,646.6,2,3.865858316421509,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,646.8,646.8,2,3.9299278259277344,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,647.0,647.0,2,3.8960440158843994,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,647.2,647.2,2,3.901611089706421,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,647.4,647.4,2,3.482459545135498,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,647.6,647.6,2,3.4141907691955566,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,647.8,647.8,2,3.726567268371582,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,648.0,648.0,2,3.3699567317962646,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,648.2,648.2,2,3.2218563556671143,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,0.75,forward,648.4,648.4,2,3.23183536529541,no,no,646.4,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,645.2,645.2,2,1.1511282920837402,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,645.4,645.4,2,1.177302360534668,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,645.6,645.6,2,1.197171926498413,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,645.8,645.8,2,1.205983281135559,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,646.0,646.0,2,1.2065482139587402,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,646.2,646.2,2,1.2090444564819336,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,646.4,646.4,2,1.2010387182235718,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,646.6,646.6,2,1.166346549987793,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,646.8,646.8,2,1.1794756650924683,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,647.0,647.0,2,1.1679751873016357,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,647.2,647.2,2,1.158928632736206,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,647.4,647.4,2,1.0204877853393555,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,647.6,647.6,2,0.9887878894805908,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,647.8,647.8,2,1.095327377319336,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,648.0,648.0,2,1.0131946802139282,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,648.2,648.2,2,0.9461762309074402,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1,forward,648.4,648.4,2,0.945233166217804,yes,no,646.2,646.0534908249253,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,645.2,645.2,2,0.4312014579772949,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,645.4,645.4,2,0.44603511691093445,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,645.6,645.6,2,0.4588908851146698,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,645.8,645.8,2,0.46840235590934753,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,646.0,646.0,2,0.4691446125507355,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,646.2,646.2,2,0.46820157766342163,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,646.4,646.4,2,0.4609924554824829,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,646.6,646.6,2,0.4435959756374359,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,646.8,646.8,2,0.44211646914482117,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,647.0,647.0,2,0.43425166606903076,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,647.2,647.2,2,0.4268316924571991,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,647.4,647.4,2,0.37878987193107605,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,647.6,647.6,2,0.3672155737876892,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,647.8,647.8,2,0.3985174298286438,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,648.0,648.0,2,0.3694922626018524,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,648.2,648.2,2,0.34134185314178467,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.25,forward,648.4,648.4,2,0.3381813168525696,yes,no,646.0,646.0159518058388,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,645.2,645.2,2,0.1929735243320465,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,645.4,645.4,2,0.20299749076366425,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,645.6,645.6,2,0.21195118129253387,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,645.8,645.8,2,0.2191886603832245,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,646.0,646.0,2,0.22054405510425568,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,646.2,646.2,2,0.21846462786197662,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,646.4,646.4,2,0.2134055644273758,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,646.6,646.6,2,0.20241449773311615,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,646.8,646.8,2,0.19713018834590912,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,647.0,647.0,2,0.19140693545341492,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,647.2,647.2,2,0.18553443253040314,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,647.4,647.4,2,0.16698431968688965,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,647.6,647.6,2,0.16231389343738556,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,647.8,647.8,2,0.16976803541183472,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,648.0,648.0,2,0.15689416229724884,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,648.2,648.2,2,0.1429654061794281,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.5,forward,648.4,648.4,2,0.13989894092082977,yes,no,646.0,646.0109127921907,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,645.2,645.2,2,0.10495191812515259,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,645.4,645.4,2,0.11251220107078552,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,645.6,645.6,2,0.11890102922916412,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,645.8,645.8,2,0.12399666756391525,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,646.0,646.0,2,0.12553541362285614,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,646.2,646.2,2,0.12329134345054626,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,646.4,646.4,2,0.12002964317798615,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,646.6,646.6,2,0.11227355897426605,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,646.8,646.8,2,0.10695234686136246,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,647.0,647.0,2,0.10244307667016983,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,647.2,647.2,2,0.09768150001764297,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,647.4,647.4,2,0.08923936635255814,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,647.6,647.6,2,0.08675047755241394,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,647.8,647.8,2,0.08712839335203171,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,648.0,648.0,2,0.08012315630912781,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,648.2,648.2,2,0.07189655303955078,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,1.75,forward,648.4,648.4,2,0.06942243874073029,yes,no,646.0,646.010599663338,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,645.2,645.2,2,0.0664551854133606,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,645.4,645.4,2,0.07224228233098984,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,645.6,645.6,2,0.07686537504196167,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,645.8,645.8,2,0.08032649010419846,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,646.0,646.0,2,0.0817512571811676,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,646.2,646.2,2,0.07986539602279663,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,646.4,646.4,2,0.07778119295835495,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,646.6,646.6,2,0.07213389873504639,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,646.8,646.8,2,0.06781210750341415,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,647.0,647.0,2,0.06409744918346405,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,647.2,647.2,2,0.0602681003510952,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,647.4,647.4,2,0.05573219433426857,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,647.6,647.6,2,0.05396183952689171,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,647.8,647.8,2,0.05245693027973175,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,648.0,648.0,2,0.047943513840436935,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,648.2,648.2,2,0.0425780788064003,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,B,B,2,forward,648.4,648.4,2,0.040639571845531464,yes,no,646.0,646.0133235415087,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,645.2,645.2,2,0.11027549207210541,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,645.4,645.4,2,0.1115160584449768,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,645.6,645.6,2,0.11180338263511658,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,645.8,645.8,2,0.11376774311065674,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,646.0,646.0,2,0.11326667666435242,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,646.2,646.2,2,0.11460714787244797,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,646.4,646.4,2,0.11439284682273865,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,646.6,646.6,2,0.11095503717660904,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,646.8,646.8,2,0.1127367839217186,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,647.0,647.0,2,0.11655393987894058,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,647.2,647.2,2,0.12105569988489151,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,647.4,647.4,2,0.10453170537948608,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,647.6,647.6,2,0.10933498293161392,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,647.8,647.8,2,0.11939546465873718,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,648.0,648.0,2,0.10554168373346329,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,648.2,648.2,2,0.13779383897781372,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,0.75,forward,648.4,648.4,2,0.13572828471660614,no,no,648.2,,nonconcave_peak,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,645.2,645.2,2,0.025038035586476326,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,645.4,645.4,2,0.02444787137210369,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,645.6,645.6,2,0.024625178426504135,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,645.8,645.8,2,0.025169750675559044,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,646.0,646.0,2,0.025163494050502777,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,646.2,646.2,2,0.02537207491695881,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,646.4,646.4,2,0.025238553062081337,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,646.6,646.6,2,0.024251487106084824,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,646.8,646.8,2,0.02464604750275612,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,647.0,647.0,2,0.02528638392686844,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,647.2,647.2,2,0.026055414229631424,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,647.4,647.4,2,0.0226041991263628,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,647.6,647.6,2,0.023725120350718498,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,647.8,647.8,2,0.025126401335000992,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,648.0,648.0,2,0.025134744122624397,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,648.2,648.2,2,0.030752025544643402,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1,forward,648.4,648.4,2,0.029608819633722305,no,no,648.2,,unstable_peak_fit,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,645.2,645.2,2,0.0086189741268754,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,645.4,645.4,2,0.00847516767680645,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,645.6,645.6,2,0.008623328059911728,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,645.8,645.8,2,0.008858359418809414,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,646.0,646.0,2,0.008909225463867188,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,646.2,646.2,2,0.008951578289270401,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,646.4,646.4,2,0.008886747993528843,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,646.6,646.6,2,0.008404196240007877,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,646.8,646.8,2,0.008469240739941597,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,647.0,647.0,2,0.00856025144457817,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,647.2,647.2,2,0.00872795656323433,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,647.4,647.4,2,0.007605415303260088,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,647.6,647.6,2,0.007898475043475628,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,647.8,647.8,2,0.008252521976828575,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,648.0,648.0,2,0.00850581843405962,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,648.2,648.2,2,0.010066225193440914,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.25,forward,648.4,648.4,2,0.009542048908770084,yes,no,648.2,648.3793146183841,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,645.2,645.2,2,0.003685716772451997,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,645.4,645.4,2,0.0037310938350856304,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,645.6,645.6,2,0.00384347653016448,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,645.8,645.8,2,0.003977115731686354,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,646.0,646.0,2,0.004031972959637642,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,646.2,646.2,2,0.004030728712677956,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,646.4,646.4,2,0.0039881751872599125,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,646.6,646.6,2,0.003717644838616252,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,646.8,646.8,2,0.0036724840756505728,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,647.0,647.0,2,0.0036345527041703463,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,647.2,647.2,2,0.0036508371122181416,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,647.4,647.4,2,0.003187076188623905,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,647.6,647.6,2,0.003239321056753397,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,647.8,647.8,2,0.0033535324037075043,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,648.0,648.0,2,0.0034398785792291164,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,648.2,648.2,2,0.003926674369722605,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.5,forward,648.4,648.4,2,0.0036725723184645176,no,no,646.0,,multiple_focus_peaks,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,645.2,645.2,2,0.0019244060385972261,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,645.4,645.4,2,0.0020192223601043224,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,645.6,645.6,2,0.002102876780554652,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,645.8,645.8,2,0.0021903894376009703,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,646.0,646.0,2,0.002240839647129178,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,646.2,646.2,2,0.0022259505931288004,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,646.4,646.4,2,0.0021953536197543144,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,646.6,646.6,2,0.0020293849520385265,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,646.8,646.8,2,0.001960701309144497,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,647.0,647.0,2,0.0018970620585605502,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,647.2,647.2,2,0.0018705567345023155,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,647.4,647.4,2,0.0016361514572054148,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,647.6,647.6,2,0.0016169429291039705,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,647.8,647.8,2,0.0016603583935648203,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,648.0,648.0,2,0.001669838558882475,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,648.2,648.2,2,0.0018278631614521146,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,1.75,forward,648.4,648.4,2,0.0016906721284613013,yes,no,646.0,646.1023750756649,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,645.2,645.2,2,0.001172778313048184,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,645.4,645.4,2,0.0012665422400459647,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,645.6,645.6,2,0.0013290700735524297,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,645.8,645.8,2,0.0013879446778446436,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,646.0,646.0,2,0.0014310964616015553,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,646.2,646.2,2,0.0014171387301757932,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,646.4,646.4,2,0.0013936599716544151,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,646.6,646.6,2,0.0012861222494393587,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,646.8,646.8,2,0.00122362922411412,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,647.0,647.0,2,0.001161089283414185,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,647.2,647.2,2,0.001124248025007546,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,647.4,647.4,2,0.00098729832097888,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,647.6,647.6,2,0.0009490958764217794,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,647.8,647.8,2,0.0009656958864070475,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,648.0,648.0,2,0.0009500336600467563,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,648.2,648.2,2,0.0009982108604162931,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json
+440,155038956,50,gray,B,2,forward,648.4,648.4,2,0.000915521290153265,yes,no,646.0,646.0999581397375,,filter-cross50/440-nm/155038956/stack/stack.json

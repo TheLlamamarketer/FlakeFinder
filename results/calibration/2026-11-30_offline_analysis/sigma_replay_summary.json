@@ -1,0 +1,560 @@
+{
+  "spectral_acquisitions": 17,
+  "total_stacks_with_originals": 55,
+  "stack_entries_without_frames": [
+    {
+      "manifest": "sample/monolayer-multiscale-171508479/50x/stack-current-profile/stack.json",
+      "status": "failed",
+      "error": "ValueError: Z 619.4 um lies outside the approved interval"
+    }
+  ],
+  "replayed_loG_curves": 1368,
+  "replayed_scores": 25056,
+  "archived_spectral_comparisons": 204,
+  "spectral_relative_score_error_max": 9.421137814366685e-07,
+  "spectral_peak_abs_error_um_max": 6.7900888325311826e-06,
+  "spectral_acceptance": [
+    {
+      "group": "dominant",
+      "sigma": 0.75,
+      "acquisitions": 15,
+      "accepted": 7,
+      "endpoint": 4
+    },
+    {
+      "group": "dominant",
+      "sigma": 1,
+      "acquisitions": 15,
+      "accepted": 10,
+      "endpoint": 3
+    },
+    {
+      "group": "dominant",
+      "sigma": 1.25,
+      "acquisitions": 15,
+      "accepted": 12,
+      "endpoint": 3
+    },
+    {
+      "group": "dominant",
+      "sigma": 1.5,
+      "acquisitions": 15,
+      "accepted": 12,
+      "endpoint": 3
+    },
+    {
+      "group": "dominant",
+      "sigma": 1.75,
+      "acquisitions": 15,
+      "accepted": 12,
+      "endpoint": 3
+    },
+    {
+      "group": "dominant",
+      "sigma": 2,
+      "acquisitions": 15,
+      "accepted": 12,
+      "endpoint": 3
+    },
+    {
+      "group": "gray",
+      "sigma": 0.75,
+      "acquisitions": 15,
+      "accepted": 6,
+      "endpoint": 4
+    },
+    {
+      "group": "gray",
+      "sigma": 1,
+      "acquisitions": 15,
+      "accepted": 9,
+      "endpoint": 3
+    },
+    {
+      "group": "gray",
+      "sigma": 1.25,
+      "acquisitions": 15,
+      "accepted": 10,
+      "endpoint": 3
+    },
+    {
+      "group": "gray",
+      "sigma": 1.5,
+      "acquisitions": 15,
+      "accepted": 11,
+      "endpoint": 3
+    },
+    {
+      "group": "gray",
+      "sigma": 1.75,
+      "acquisitions": 15,
+      "accepted": 12,
+      "endpoint": 3
+    },
+    {
+      "group": "gray",
+      "sigma": 2,
+      "acquisitions": 15,
+      "accepted": 12,
+      "endpoint": 3
+    },
+    {
+      "group": "R",
+      "sigma": 0.75,
+      "acquisitions": 15,
+      "accepted": 10,
+      "endpoint": 2
+    },
+    {
+      "group": "R",
+      "sigma": 1,
+      "acquisitions": 15,
+      "accepted": 9,
+      "endpoint": 2
+    },
+    {
+      "group": "R",
+      "sigma": 1.25,
+      "acquisitions": 15,
+      "accepted": 9,
+      "endpoint": 2
+    },
+    {
+      "group": "R",
+      "sigma": 1.5,
+      "acquisitions": 15,
+      "accepted": 9,
+      "endpoint": 2
+    },
+    {
+      "group": "R",
+      "sigma": 1.75,
+      "acquisitions": 15,
+      "accepted": 9,
+      "endpoint": 2
+    },
+    {
+      "group": "R",
+      "sigma": 2,
+      "acquisitions": 15,
+      "accepted": 10,
+      "endpoint": 2
+    },
+    {
+      "group": "G",
+      "sigma": 0.75,
+      "acquisitions": 15,
+      "accepted": 8,
+      "endpoint": 4
+    },
+    {
+      "group": "G",
+      "sigma": 1,
+      "acquisitions": 15,
+      "accepted": 10,
+      "endpoint": 4
+    },
+    {
+      "group": "G",
+      "sigma": 1.25,
+      "acquisitions": 15,
+      "accepted": 10,
+      "endpoint": 4
+    },
+    {
+      "group": "G",
+      "sigma": 1.5,
+      "acquisitions": 15,
+      "accepted": 11,
+      "endpoint": 4
+    },
+    {
+      "group": "G",
+      "sigma": 1.75,
+      "acquisitions": 15,
+      "accepted": 11,
+      "endpoint": 4
+    },
+    {
+      "group": "G",
+      "sigma": 2,
+      "acquisitions": 15,
+      "accepted": 11,
+      "endpoint": 4
+    },
+    {
+      "group": "B",
+      "sigma": 0.75,
+      "acquisitions": 15,
+      "accepted": 2,
+      "endpoint": 7
+    },
+    {
+      "group": "B",
+      "sigma": 1,
+      "acquisitions": 15,
+      "accepted": 4,
+      "endpoint": 6
+    },
+    {
+      "group": "B",
+      "sigma": 1.25,
+      "acquisitions": 15,
+      "accepted": 8,
+      "endpoint": 5
+    },
+    {
+      "group": "B",
+      "sigma": 1.5,
+      "acquisitions": 15,
+      "accepted": 7,
+      "endpoint": 6
+    },
+    {
+      "group": "B",
+      "sigma": 1.75,
+      "acquisitions": 15,
+      "accepted": 8,
+      "endpoint": 6
+    },
+    {
+      "group": "B",
+      "sigma": 2,
+      "acquisitions": 15,
+      "accepted": 8,
+      "endpoint": 6
+    }
+  ],
+  "source_stacks": [
+    {
+      "manifest": "cross-A/crosses50-edgeonly/tiles/tile_00002_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 26,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/crosses50-edgeonly/tiles/tile_00003_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 26,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/crosses50-edgeonly/tiles/tile_00004_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 26,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/crosses50-edgeonly/tiles/tile_00005_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 26,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/crosses50-edgeonly/tiles/tile_00006_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 26,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/crosses50-edgeonly/tiles/tile_00007_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 26,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/crosses50-edgeonly/tiles/tile_00009_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 26,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50/tiles/tile_00004_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 50,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50/tiles/tile_00005_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 50,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50/tiles/tile_00006_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 50,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50/tiles/tile_00010_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 50,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50/tiles/tile_00011_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 50,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50-corrected/tiles/tile_00001_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 74,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50-corrected/tiles/tile_00002_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 74,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50-corrected/tiles/tile_00004_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 74,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50-corrected/tiles/tile_00005_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 74,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50-corrected/tiles/tile_00007_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 74,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50-corrected/tiles/tile_00008_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 74,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50-corrected/tiles/tile_00009_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 74,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50-corrected/tiles/tile_00010_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 74,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50-corrected/tiles/tile_00011_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 74,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50-corrected/tiles/tile_00012_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 74,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50-top/tiles/tile_00001_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 34,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/edges50-top/tiles/tile_00002_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 34,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/mosaic10-reference-stack/stack.json",
+      "status": "complete",
+      "n_frames": 34,
+      "objective": 10
+    },
+    {
+      "manifest": "cross-A/stack-speed50-fast/stack.json",
+      "status": "complete",
+      "n_frames": 52,
+      "objective": 50
+    },
+    {
+      "manifest": "cross-A/stack-speed50-stationary/stack.json",
+      "status": "failed",
+      "n_frames": 46,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/440-nm/155038956/stack/stack.json",
+      "status": "complete",
+      "n_frames": 34,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/440-nm/155734232/stack/stack.json",
+      "status": "complete",
+      "n_frames": 22,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/460-nm/160052809/stack/stack.json",
+      "status": "complete",
+      "n_frames": 18,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/460-nm/160444199/stack/stack.json",
+      "status": "complete",
+      "n_frames": 26,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/480-nm/163323795/stack/stack.json",
+      "status": "complete",
+      "n_frames": 18,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/500-nm/163736622/stack/stack.json",
+      "status": "complete",
+      "n_frames": 18,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/520-nm/164006126/stack/stack.json",
+      "status": "complete",
+      "n_frames": 18,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/540-nm/164310649/stack/stack.json",
+      "status": "complete",
+      "n_frames": 18,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/540-nm/164516853/stack/stack.json",
+      "status": "complete",
+      "n_frames": 26,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/560-nm/164821161/stack/stack.json",
+      "status": "complete",
+      "n_frames": 18,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/580-nm/165217248/stack/stack.json",
+      "status": "complete",
+      "n_frames": 18,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/600-nm/154100971/stack/stack.json",
+      "status": "complete",
+      "n_frames": 34,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/600-nm/165527524/stack/stack.json",
+      "status": "complete",
+      "n_frames": 18,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/620-nm/154626606/stack/stack.json",
+      "status": "complete",
+      "n_frames": 34,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/620-nm/165739518/stack/stack.json",
+      "status": "complete",
+      "n_frames": 26,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/unfiltered/170144130/stack/stack.json",
+      "status": "complete",
+      "n_frames": 24,
+      "objective": 50
+    },
+    {
+      "manifest": "filter-cross50/unfiltered/170518823/stack/stack.json",
+      "status": "complete",
+      "n_frames": 24,
+      "objective": 50
+    },
+    {
+      "manifest": "sample/focus10/tiles/tile_00001_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 42,
+      "objective": 10
+    },
+    {
+      "manifest": "sample/focus10/tiles/tile_00002_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 42,
+      "objective": 10
+    },
+    {
+      "manifest": "sample/focus10/tiles/tile_00003_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 42,
+      "objective": 10
+    },
+    {
+      "manifest": "sample/focus10-recheck/tiles/tile_00001_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 30,
+      "objective": 10
+    },
+    {
+      "manifest": "sample/focus10-recheck/tiles/tile_00002_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 30,
+      "objective": 10
+    },
+    {
+      "manifest": "sample/focus10-recheck/tiles/tile_00003_001/stack/stack.json",
+      "status": "complete",
+      "n_frames": 30,
+      "objective": 10
+    },
+    {
+      "manifest": "sample/monolayer-multiscale-171508479/10x/stack/stack.json",
+      "status": "complete",
+      "n_frames": 26,
+      "objective": 10
+    },
+    {
+      "manifest": "sample/monolayer-multiscale-171508479/10x/stack-upper/stack.json",
+      "status": "complete",
+      "n_frames": 18,
+      "objective": 10
+    },
+    {
+      "manifest": "sample/monolayer-multiscale-171508479/20x/stack/stack.json",
+      "status": "complete",
+      "n_frames": 22,
+      "objective": 20
+    },
+    {
+      "manifest": "sample/monolayer-multiscale-171508479/50x/stack-1um/stack.json",
+      "status": "complete",
+      "n_frames": 22,
+      "objective": 50
+    },
+    {
+      "manifest": "sample/monolayer-multiscale-171508479/5x/stack/stack.json",
+      "status": "complete",
+      "n_frames": 18,
+      "objective": 5
+    }
+  ]
+}
