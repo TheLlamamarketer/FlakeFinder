@@ -129,12 +129,12 @@ def edge_run(result_dirs, targets, output, manual, manual_points):
             leave_one = {}
             for r in rows:
                 keep = [dict(p) for p in rows if p["site"] != r["site"]]
-                excluded = dict(r)
+                omitted = dict(r)
                 try:
-                    edge_plane(keep,[excluded])
+                    edge_plane(keep,[omitted])
                 except ValueError:
                     continue
-                leave_one[r["site"]] = excluded["residual_um"]
+                leave_one[r["site"]] = omitted["residual_um"]
             all_residuals[name] = dict(metrics(residuals),side_bias_um=side_bias,leave_one_out_um=leave_one,
                                        coverage=sides,slopes_um_per_mm=surface["coefficients"][:2])
             models[name] = dict(plane=surface,rows=rows)
@@ -145,17 +145,19 @@ def edge_run(result_dirs, targets, output, manual, manual_points):
     unresolved = {name for name in bad if name not in excluded and not (
         name+"_alt" in active or (name.endswith("_alt") and name.removesuffix("_alt") in active))}
     thin = {side for side in SIDES if sum(r["side"]==side for r in active.values())<2}
+    biased = {side for side,value in residual.get("side_bias_um",{}).items() if abs(value)>.25}
     followups = [r for r in selected["alternatives"] if r["id"] not in attempted
-                 and (r["id"].removesuffix("_alt") in bad or r["side"] in thin)]
+                 and (r["id"].removesuffix("_alt") in bad or r["side"] in thin or r["side"] in biased)]
     output.mkdir(parents=True,exist_ok=False)
     write_json(output/"edge-review.json",dict(attempts=attempted,models=all_residuals,unresolved=sorted(unresolved),
-                                              replaced_by_matched_alternative=sorted(excluded),followup_ids=[x["id"] for x in followups]))
+                                              replaced_by_matched_alternative=sorted(excluded),
+                                              thin_sides=sorted(thin),biased_sides=sorted(biased),
+                                              followup_ids=[x["id"] for x in followups]))
     write_json(output/"followups.json",dict(selected,alternatives=followups))
     if not models:
         print("No plane has all four sides. Use the reviewed alternatives or teach visible manual edges.")
         return
-    good = ("log1" in models and not thin and not unresolved and
-            max(abs(v) for v in residual["side_bias_um"].values()) <= .25)
+    good = "log1" in models and not thin and not unresolved and not biased
     method = "log1" if good else "manual" if "manual" in models else None
     if method is None:
         print("Automatic plane needs targeted remeasurement or an independent manual fallback. See edge-review.json.")

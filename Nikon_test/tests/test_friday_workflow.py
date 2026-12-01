@@ -361,8 +361,10 @@ def test_camera_stability_and_references_cli(tmp_path, monkeypatch):
               "--confirm-exclusive-control", "--output-root", str(tmp_path)]
     color_test.main(["noise-burst", *shared, "--frames", "20"])
     burst, = tmp_path.glob("noise-burst_*/results.json")
-    stats = map_recipe.read_recipe(burst)["noise_burst"]
-    assert len(list(burst.parent.glob("*.png"))) == 20
+    burst_data = map_recipe.read_recipe(burst)
+    stats = burst_data["noise_burst"]
+    assert {p.name for p in burst.parent.glob("*.tif")} == {r["image"] for r in burst_data["settings"][0]["frames"]}
+    assert len(burst_data["settings"][0]["frames"]) == 20
     assert [row["lag_frames"] for row in stats["lags"]] == [1,2,4,8]
     assert stats["averaging"][-1]["noise_dn"] == [0.,0.,0.]
     color_test.main(["stability", *shared, "--frames", "100", "--reopen"])

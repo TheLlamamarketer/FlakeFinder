@@ -181,8 +181,11 @@ def build(args):
                 kind=args.kind if candidates is not None else None, template=template,
                 grid_axes=args.grid, png_compression=0 if args.png_compression is None else args.png_compression,
                 capture_guard=args.guard)
-    if (getattr(args, "image_format", None) or ("png" if args.png_compression is not None else "tiff")) == "tiff":
-        plan["image_format"] = "tiff"
+    if getattr(args, "image_format", None) == "png" or args.png_compression is not None:
+        raise ValueError("New raster plans save TIFF. Convert losslessly after acquisition.")
+    plan["image_format"] = "tiff"
+    if getattr(args, "retry_unstable_pair", False):
+        plan["retry_unstable_pair"] = True
     coordinated = getattr(args, "coordinated", None)
     if coordinated is None and not targeted and args.guard == "standard":
         coordinated = coordinated_plan_supported(plan)
@@ -213,6 +216,9 @@ def check(plan):
         raise ValueError("Unexpected camera guard selection")
     if plan.get("image_format", "png") not in ("png", "tiff"):
         raise ValueError("Unexpected raster image format")
+    if plan.get("retry_unstable_pair") and (plan.get("image_format") != "tiff"
+            or plan.get("focus_half_um") or plan.get("direction_diagnostic")):
+        raise ValueError("Stationary pair recovery requires an ordinary TIFF raster")
     if plan.get("background_writes") and (plan.get("focus_half_um") or plan.get("direction_diagnostic")):
         raise ValueError("Background writes require an ordinary raster")
     if plan.get("capture_guard") == "next" and (plan.get("focus_half_um") or plan.get("direction_diagnostic")):
@@ -346,6 +352,8 @@ def show(plan):
           f'XY {cfg["xy_bounds_mm"]} mm, route approval code {approval(plan)}')
     if plan.get("coordinated"):
         print(f'Coordinated tile moves, {plan["capture_guard"]} frame selection and background TIFF writes.')
+    if plan.get("retry_unstable_pair"):
+        print("Experimental stationary pair check. At most one extra frame per field.")
     legs = np.abs(np.diff([plan["start"]["stage_mm"], *[s["xy_mm"] for s in sites]],axis=0)) > .0005
     print(f"XY legs {int(legs.sum())}, including {int(legs.all(axis=1).sum())} two-axis transitions. "
           "Measure sustained throughput with the exact-mode pilot.")
@@ -354,6 +362,8 @@ def show(plan):
 def speed_plan(args):
     base = read_recipe(args.baseline)
     check(base)
+    if base.get("image_format") != "tiff" or getattr(args,"png_compression",None) is not None:
+        raise ValueError("A new speed comparison requires a TIFF baseline")
     start = observation(args.start)
     check_pose(start,base["start"])
     if (start["objective"]!=base["start"]["objective"] or start["mounting_id"]!=base["start"]["mounting_id"]
@@ -363,7 +373,6 @@ def speed_plan(args):
     if args.output.exists():
         raise FileExistsError(args.output)
     variant = dict(base,start=start,sites=base["sites"][:args.count],capture_guard=args.guard,
-                   png_compression=args.png_compression if args.png_compression is not None else base.get("png_compression",3),
                    speed_baseline=approval(base),made_utc=utc())
     check(variant)
     write_json(args.output,variant)
@@ -383,6 +392,39 @@ def fresh_pose(xy, z, verify):
 def verify_camera(metadata, plan):
     if any(metadata.get(key) != value for key,value in plan["camera_identity"].items()):
         raise RuntimeError("Camera identity or shutter delay differs from the reviewed observation")
+
+
+def pair_quality(first, second):
+    """Provisional stationary-pair screen at one-third camera sampling."""
+    h,w = first.shape[:2]
+    rgb = [cv2.resize(frame,(max(1,w//3),max(1,h//3)),interpolation=cv2.INTER_AREA)
+           for frame in (first,second)]
+    scores = []
+    for pixels in rgb:
+        gray = cv2.cvtColor(pixels,cv2.COLOR_RGB2GRAY).astype(np.float32)
+        lap = cv2.Laplacian(cv2.GaussianBlur(gray,(0,0),.8),cv2.CV_32F)
+        scores.append(float(np.mean(lap**2)))
+    rms_dn = float(cv2.norm(*rgb,cv2.NORM_L2)/np.sqrt(rgb[0].size))
+    mean_delta = np.array(cv2.mean(rgb[1])[:3])-cv2.mean(rgb[0])[:3]
+    changed_sharpness = max(scores) >= 1.2*max(.1,min(scores))
+    return dict(scores=scores,rms_dn=rms_dn,mean_rgb_delta_dn=mean_delta.tolist(),
+                stable=not changed_sharpness and rms_dn <= 4. and float(np.max(np.abs(mean_delta))) <= 1.,
+                sharpness_disagreement=changed_sharpness)
+
+
+def stabilize_pair(pair, capture_one, plan):
+    before = pair_quality(*(f.pixels for f,_,_ in pair))
+    evidence = dict(initial=before, final=before, stable=before["stable"], discarded_frame_number=None)
+    if not before["stable"]:
+        extra, = capture_one()
+        frame = extra[0]
+        verify_camera(frame.metadata,plan)
+        check_order([f.metadata for f,_,_ in [*pair,extra]])
+        final = pair_quality(pair[-1][0].pixels,frame.pixels)
+        evidence.update(final=final,stable=final["stable"],
+                        discarded_frame_number=pair[0][0].metadata["frame_number"])
+        pair = [pair[-1],extra]
+    return pair,evidence
 
 
 def feature_roi(image, plan, site, template):
@@ -521,8 +563,8 @@ def acquire(args):
     code = approval(plan)
     if args.approve != code:
         raise PermissionError("Review the complete route and supply its approval code")
-    if args.lunch and plan.get("capture_guard") == "next":
-        raise PermissionError("Next-frame capture is restricted to supervised testing")
+    if args.lunch and (plan.get("capture_guard") == "next" or plan.get("retry_unstable_pair")):
+        raise PermissionError("Next-frame capture and experimental pair recovery require supervision")
     if args.lunch and (not args.resume or args.pilot or not args.unattended_permitted or plan.get("direction_diagnostic")):
         raise PermissionError("Lunch requires a completed supervised pilot on this run and confirmed unattended permission")
     if not 1 <= args.minutes <= 55 or (args.limit is not None and (not args.resume or args.limit < 1)):
@@ -682,6 +724,11 @@ def acquire(args):
                     check_order([f.metadata for f, _, _ in pair])
                     for frame, _, _ in pair:
                         verify_camera(frame.metadata,plan)
+                    pair_check = None
+                    if plan.get("retry_unstable_pair"):
+                        quality_started = monotonic()
+                        pair, pair_check = stabilize_pair(pair, lambda: scan.frames(
+                            ("repeat",),"raster_stationary_retry",read_position=verify_capture_pose),plan)
                     after_pair = monotonic()
                     folder = out/"tiles"/f'{site["id"]}_{len(run["attempts"]):03d}'
                     folder.mkdir(parents=True, exist_ok=False)
@@ -693,6 +740,9 @@ def acquire(args):
                                    frames=after_pair-after_z))
                     if concurrent:
                         row["timings_s"]["coordinated_motion"] = after_xy-started
+                    if pair_check is not None:
+                        row["pair_quality"] = pair_check
+                        row["timings_s"]["pair_quality_and_retry"] = after_pair-quality_started
                     compression = plan.get("png_compression",3)
                     if writer is not None:
                         pending = writer.submit(save_raster_pair, paths, pair, compression), row, folder, started
@@ -771,12 +821,13 @@ def main(argv=None):
     p.add_argument("--overlap", type=float, default=.2)
     p.add_argument("--grid", choices=("stage","camera"), default="stage", help="Grid axes (default: stage)")
     p.add_argument("--guard",choices=("standard","pinned"),default="standard")
-    p.add_argument("--image-format", choices=("png", "tiff"), help="Lossless original frame format (default TIFF)")
+    p.add_argument("--image-format", choices=("tiff",), help="Lossless original frame format (TIFF)")
+    p.add_argument("--retry-unstable-pair", action="store_true",
+                   help="Experimental stationary screen and at most one extra frame")
     p.add_argument("--coordinated", action=argparse.BooleanOptionalAction,
                    help="Overlap verified XY and Z and take the next pair (automatic for qualified raster plans)")
     p.add_argument("--background-writes", action="store_true", help="Overlap lossless pair writes with the next move")
-    p.add_argument("--png-compression", type=int, choices=(0,1,3),
-                   help="Select PNG instead of TIFF unless --image-format is explicit (default PNG level 0)")
+    p.add_argument("--png-compression", type=int, choices=(0,1,3),help=argparse.SUPPRESS)
     p.add_argument("--approach", type=float, default=0.)
     p.add_argument("--focus-half", type=float, help="Local focus calibration half-width at each target")
     p.add_argument("--focus-metric",choices=STACK_METRICS,default="opencv_cached")
@@ -807,7 +858,7 @@ def main(argv=None):
         p.add_argument(name,type=Path)
     p.add_argument("--count",type=int,default=16)
     p.add_argument("--guard",choices=("standard","pinned","next"),default="pinned")
-    p.add_argument("--png-compression",type=int,choices=(0,1,3))
+    p.add_argument("--png-compression",type=int,choices=(0,1,3),help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.command == "plan":
         build(args)

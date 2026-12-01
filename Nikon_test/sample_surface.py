@@ -13,7 +13,7 @@ import numpy as np
 from .calibration.crosses import detect_crosses
 from .calibration.focus import tenengrad
 from .calibration.focus_experiment import log_energy, save_png
-from .calibration.images import gray, read_image, write_json
+from .calibration.images import gray, read_image, write_json, write_tiff
 from .calibration.local_output import local_run_path
 from .calibration.map_preview import OperatorStop
 from .calibration.map_recipe import (
@@ -210,8 +210,8 @@ def optical_pair(scan, phase):
     crops = [centered_crop(frame.pixels) for frame, _, _ in frames]
     score = log_energy((gray(crops[0])+gray(crops[1]))*.5, sigma) if full else None
     for index, ((frame, xy, z), crop) in enumerate(zip(frames, crops), start=1):
-        path = f'{scan.site["id"]}_{phase}_{index}.png'
-        save_png(scan.out/path, frame.pixels if full else crop)
+        path = f'{scan.site["id"]}_{phase}_{index}.tif'
+        write_tiff(scan.out/path,frame.pixels if full else crop,frame.metadata)
         measurements.append(dict(path=path, frame=frame.metadata["frame_number"], z_um=z,
                                  xy_mm=xy.tolist(), log=log_energy(crop, sigma),
                                  tenengrad=tenengrad(crop), camera=frame.metadata))
@@ -261,8 +261,8 @@ def export_crops(out, crops):
     rows = []
     with (out/"cross_crops.jsonl").open("x", encoding="utf-8") as stream:
         for i, (metadata, pixels) in enumerate(crops):
-            path = f"cross_crops/cross_{i:04d}.png"
-            save_png(out/path, pixels)
+            path = f"cross_crops/cross_{i:04d}.tif"
+            write_tiff(out/path,pixels,metadata["metadata"])
             metadata = dict(metadata, path=path)
             stream.write(json.dumps(metadata, allow_nan=False)+"\n")
             rows.append(metadata)

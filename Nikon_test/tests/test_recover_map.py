@@ -125,7 +125,7 @@ class RecoveryTests(unittest.TestCase):
             self.assertAlmostEqual(s["height_um"], .25+.002*x-.001*y,delta=.15)
             self.assertGreater(s["error_um"],0)
         self.assertNotEqual(good[0]["seed_z_um"],good[1]["seed_z_um"])
-        self.assertEqual(len(list(self.out.glob("r*.png"))),5)
+        self.assertEqual({p.name for p in self.out.glob("r*.tif")},{s["image"] for s in good})
         summary = render(self.out,run,self.out/"products")
         self.assertEqual(summary["plane"]["status"],"fit")
         self.assertTrue(0 < summary["mosaic"]["covered_fraction"] < 1)

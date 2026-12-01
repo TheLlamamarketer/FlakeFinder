@@ -394,29 +394,51 @@ def physical_comparison(rows,out):
 
 def chart(source, result, out):
     plt = pyplot()
-    fig = plt.figure(figsize=(11,5), layout="constrained")
+    from matplotlib.colors import Normalize
+    from matplotlib.cm import ScalarMappable
+
+    fig = plt.figure(figsize=(11,6), layout="constrained")
+    fig.get_layout_engine().set(w_pad=.24,h_pad=.08)
     ax = fig.add_subplot(121, projection="3d")
     bx = fig.add_subplot(122, aspect="equal")
     model = source["models"][source["selected"]]
-    x,y = np.array([row["xy_mm"] for row in model["rows"]]).T
+    groups = [(model["rows"],"s","Edge anchors")]
+    if result["validation"]:
+        groups.append((result["validation"],"o","Independent focus"))
+    all_xy = np.array([row["xy_mm"] for rows,_,_ in groups for row in rows])
+    all_z = np.array([row["z_um"] for rows,_,_ in groups for row in rows])
     a,b,c = model["plane"]["coefficients"]
     ox,oy = model["plane"]["origin_xy_mm"]
-    xx,yy = np.meshgrid([x.min(),x.max()],[y.min(),y.max()])
-    ax.plot_surface(xx,yy,(xx-ox)*a+(yy-oy)*b+c,alpha=.4)
-    ax.scatter(x,y,[r["z_um"] for r in model["rows"]],marker="s",label="Edge focus")
-    bx.scatter(x,y,marker="s",label="Edge focus")
-    if points := result["validation"]:
-        vx,vy = np.array([p["xy_mm"] for p in points]).T
-        ax.scatter(vx,vy,[p["z_um"] for p in points], label="Independent focus")
-        errors = result["metrics"][source["selected"]]["residual_um"]
-        for px,py,pz,delta in zip(vx,vy,[p["z_um"] for p in points],errors):
-            ax.plot([px,px],[py,py],[pz-delta,pz],color="#bb4411" if delta>=0 else "#205cb0",lw=1.4)
-        limit = max(.4,max(map(abs,errors)))
-        dots = bx.scatter(vx,vy,c=errors,vmin=-limit,vmax=limit,cmap="coolwarm")
-        fig.colorbar(dots,ax=bx,label="Measured − predicted Z (µm)")
-    ax.set(xlabel="X (mm)", ylabel="Y (mm)", zlabel="Z (µm)", title="Edge-derived predicted focus surface")
-    bx.set(xlabel="X (mm)", ylabel="Y (mm)")
-    ax.legend()
+    xx,yy = np.meshgrid(*zip(all_xy.min(axis=0),all_xy.max(axis=0)))
+    limit = max(.15,float(np.max(np.abs(error(model["plane"],all_xy,all_z)))))
+    color = ScalarMappable(norm=Normalize(-limit,limit),cmap="coolwarm")
+    # Keep Z values physical and change only the display aspect.
+    plane_z = (xx-ox)*a+(yy-oy)*b+c
+    ax.plot_surface(xx,yy,plane_z,color="#83969e",alpha=.32,shade=False,edgecolor="#778b94")
+    summary = []
+    for rows,marker,label in groups:
+        xy = np.array([r["xy_mm"] for r in rows])
+        z = np.array([r["z_um"] for r in rows])
+        residual = error(model["plane"],xy,z)
+        rgb = color.to_rgba(residual)
+        for (x,y),height,delta,shade in zip(xy,z,residual,rgb,strict=True):
+            ax.plot([x,x],[y,y],[height-delta,height],color=shade,lw=2.1)
+        ax.scatter(*xy.T,z,c=rgb,marker=marker,edgecolor="#222222",s=35,depthshade=False)
+        bx.scatter(*xy.T,c=rgb,marker=marker,edgecolor="#222222",s=48,label=label)
+        e = np.abs(residual)
+        summary.append(f"{label} (n={len(e)})   MAE {e.mean():.2f}   RMSE {np.sqrt(np.mean(e**2)):.2f}"
+                       f"   Max {e.max():.2f} µm")
+    x_span,y_span = np.ptp(all_xy,axis=0)
+    z_span = max(.3,float(np.ptp(np.r_[plane_z.ravel(),all_z])))
+    exaggeration = 550*max(x_span,y_span,.1)/(1.2*z_span)
+    ax.set_box_aspect((max(x_span,.1),max(y_span,.1),1.2*z_span*exaggeration/1000))
+    ax.view_init(elev=50,azim=-54)
+    ax.set(xlabel="Stage X (mm)",ylabel="Stage Y (mm)",zlabel="Measured Z (µm)",
+           title=f"Edge-derived plane · Z displayed {exaggeration:.0f}×")
+    bx.set(xlabel="Stage X (mm)",ylabel="Stage Y (mm)",title="Deviation by position")
+    bx.legend(loc="upper center",bbox_to_anchor=(.5,-.14),ncol=len(groups),frameon=False)
+    fig.colorbar(color,ax=bx,shrink=.72,pad=.03,label="Measured − predicted Z (µm)")
+    fig.supxlabel("\n".join(summary),fontsize=10)
     fig.savefig(out/"focus-plane.png",dpi=160)
     fig.savefig(out/"focus-plane.pdf")
     plt.close(fig)

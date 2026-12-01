@@ -2,6 +2,9 @@
 import csv
 import json
 from collections import defaultdict
+from functools import lru_cache
+import struct
+import zlib
 
 import cv2
 import numpy as np
@@ -11,7 +14,7 @@ from .recover_scan import plane_for
 from .report import pyplot
 
 
-def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None):
+def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None, *, load_image=None):
     """Stage registered RGB mosaic, retaining pixels nearest their own focus site in overlaps."""
     matrix = np.asarray(cfg["pixel_to_stage_um"])
     w, h = map(int, cfg["frame_wh"])
@@ -44,7 +47,12 @@ def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None):
                 blocks[bx,by].append((site,translation,(x0,y0,x1,y1)))
     covered = 0
     files = []
-    for (bx,by), sources in blocks.items():
+    coverage = np.ones((h,w), np.uint8)
+    if load_image is None:
+        def load_image(image):
+            return read_image(source/image)
+    load = lru_cache(maxsize=12)(load_image) if tile_size else load_image
+    for (bx,by), sources in sorted(blocks.items(), key=lambda entry: (entry[0][1],entry[0][0])):
         left,top = bx*block,by*block
         bw,bh = np.minimum(size-[left,top],block)
         canvas = np.zeros((bh,bw,4),np.uint8)
@@ -53,11 +61,11 @@ def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None):
             x0,y0 = max(left,x0),max(top,y0)
             x1,y1 = min(left+bw,x1),min(top+bh,y1)
             transform = np.column_stack((linear, translation-[x0,y0]))
-            rgb = read_image(source/site["image"])
+            rgb = load(site["image"])
             if rgb.dtype != np.uint8 or list(rgb.shape) != [h,w,3]:
                 raise ValueError(f'Image differs from the recorded RGB24 geometry: {site["image"]}')
             tile = cv2.warpAffine(rgb, transform, (x1-x0,y1-y0), borderMode=cv2.BORDER_REPLICATE)
-            mask = cv2.warpAffine(np.ones((h,w), np.uint8), transform, (x1-x0,y1-y0),
+            mask = cv2.warpAffine(coverage, transform, (x1-x0,y1-y0),
                                   flags=cv2.INTER_NEAREST).astype(bool)
             fx, fy = scale@(np.array(site["cross_xy_um"])-origin)
             yy, xx = np.ogrid[y0:y1,x0:x1]
@@ -77,9 +85,53 @@ def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None):
             (dest/fname).write_bytes(encoded.tobytes())
             files.append(dict(file=fname, left_px=int(left), top_px=int(top)))
             covered += count
-    return dict(top_left_xy_um=origin.tolist(), um_per_preview_pixel=pitch,
+    return dict(top_left_xy_um=origin.tolist(), um_per_preview_pixel=pitch, um_per_pixel=pitch,
                 width_px=int(size[0]), height_px=int(size[1]), axes="right +X, up +Y",
-                covered_fraction=float(covered/(int(size[0])*int(size[1]))), files=files)
+                covered_fraction=float(covered/(int(size[0])*int(size[1]))), files=files,
+                block_size_px=tile_size, resampling="bilinear from nearest field center")
+
+
+def export_png(directory, layout, output):
+    """Pack RGBA blocks into one PNG with at most one block row in memory."""
+    w, h = layout["width_px"], layout["height_px"]
+    block = layout["block_size_px"]
+    if not block or min(w,h) < 1:
+        raise ValueError("A native block layout is required")
+    rows = defaultdict(list)
+    for tile in layout["files"]:
+        rows[tile["top_px"]].append(tile)
+    if output.exists():
+        raise FileExistsError(output)
+    temporary = output.with_name(output.name+".partial")
+    compressor = zlib.compressobj(3)
+    with temporary.open("xb") as stream:
+        def chunk(name, data):
+            stream.write(struct.pack(">I",len(data)))
+            stream.write(name)
+            stream.write(data)
+            stream.write(struct.pack(">I",zlib.crc32(data,zlib.crc32(name))))
+
+        stream.write(b"\x89PNG\r\n\x1a\n")
+        chunk(b"IHDR",struct.pack(">IIBBBBB",w,h,8,6,0,0,0))
+        filtered = np.empty(1+4*w,np.uint8)
+        filtered[0] = 1  # PNG Sub filter, reset for each row.
+        for top in range(0,h,block):
+            stripe = np.zeros((min(block,h-top),w,4),np.uint8)
+            for tile in rows[top]:
+                left = tile["left_px"]
+                pixels = cv2.imdecode(np.fromfile(directory/tile["file"],np.uint8),cv2.IMREAD_UNCHANGED)
+                if pixels is None or pixels.shape != (len(stripe),min(block,w-left),4):
+                    raise ValueError(f'Native block geometry differs from layout: {tile["file"]}')
+                stripe[:,left:left+pixels.shape[1]] = cv2.cvtColor(pixels,cv2.COLOR_BGRA2RGBA)
+            for row in stripe:
+                flat = row.ravel()
+                filtered[1:5] = flat[:4]
+                np.subtract(flat[4:],flat[:-4],out=filtered[5:])
+                if compressed := compressor.compress(filtered):
+                    chunk(b"IDAT",compressed)
+        chunk(b"IDAT",compressor.flush())
+        chunk(b"IEND",b"")
+    temporary.rename(output)
 
 
 def render(source, run, dest):

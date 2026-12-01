@@ -1,7 +1,13 @@
 ﻿# Dot-source from the repository root. Functions prepare commands, never switch the turret.
 function Invoke-FFLab {
-    python @args
+    $runtime = if ($env:FLAKEFINDER_PYTHON) { $env:FLAKEFINDER_PYTHON } else { 'python' }
+    & $runtime @args
     if ($LASTEXITCODE -ne 0) { throw "FlakeFinder exited $LASTEXITCODE. Inspect the run journal before moving again." }
+}
+function Compress-FlakeArchive {
+    param([Parameter(Mandatory)][string]$Archive, [switch]$ReclaimTiff)
+    $mode = if ($ReclaimTiff) { '--apply' } else { '--keep-tiff' }
+    Invoke-FFLab -m Nikon_test.reports.compact_tiff_archive $Archive $mode --jobs 2
 }
 function Read-MondayYes($Prompt) {
     if ((Read-Host $Prompt) -ne 'YES') { throw 'Operation deferred by operator' }
@@ -15,7 +21,7 @@ function Get-MondayNumbers($Prompt, $Count) {
 }
 function Start-Monday([string]$Friday = 'C:/src/flakefinder/friday-20261127-144324', [string]$Destination = '') {
     if (-not $Destination) { $Destination = "C:/src/flakefinder/monday-20261130-$(Get-Date -Format HHmmss)" }
-    if (-not (Test-Path "$Friday/optics-primary/objectives.json")) { throw 'Pass the local Friday acquisition directory to Start-Monday' }
+    if (-not (Test-Path "$Friday/optics-primary/objectives.json")) { throw 'Supply the local optics reference session containing optics-primary/objectives.json' }
     if (Test-Path $Destination) { throw 'Choose a new Monday session directory' }
     $script:MondayRoot = $Destination
     $script:MondayFriday = $Friday
@@ -43,6 +49,26 @@ function Set-MondayChip([ValidateSet('cross-A','cross-B','sample')][string]$Name
     $script:MondayMount = "$Name-$(Split-Path $MondayRoot -Leaf)"
     $script:MondayChip = "$MondayRoot/$Name"
     New-Item -ItemType Directory -Force -Path $MondayChip | Out-Null
+}
+function Start-FlakeSession([string]$Reference = 'C:/src/flakefinder/friday-20261127-144324', [string]$Destination = '') {
+    if (-not $Destination) { $Destination = "C:/src/flakefinder/flake-$(Get-Date -Format yyyyMMdd-HHmmss)" }
+    Start-Monday -Friday $Reference -Destination $Destination
+}
+function Open-FlakeSession([Parameter(Mandatory)][string]$Session) {
+    Open-Monday -Session $Session
+}
+function Set-FlakeChip([ValidateSet('A','B')][string]$Chip = 'A') {
+    if (-not $MondayRoot) { throw 'Start or open a FlakeFinder session first.' }
+    $folder = "flake-chip-$($Chip.ToLowerInvariant())"
+    if ($Chip -eq 'A' -and -not (Test-Path -LiteralPath "$MondayRoot/$folder") -and
+        (Test-Path -LiteralPath "$MondayRoot/sample" -PathType Container)) {
+        $folder = 'sample'
+    }
+    $script:MondayMount = "$folder-$(Split-Path $MondayRoot -Leaf)"
+    $script:MondayChip = "$MondayRoot/$folder"
+    $script:MondayTargetFile = $null
+    New-Item -ItemType Directory -Force -Path $MondayChip | Out-Null
+    Write-Host "Flake Chip ${Chip}: $MondayChip"
 }
 function Save-MondayPoint($Mag, $Path, $Feature, [string[]]$Options = @()) {
     Invoke-FFLab -m Nikon_test.friday point $Mag $Path --mounting $MondayMount --feature $Feature `
@@ -112,7 +138,7 @@ function New-MondayTemplate([int]$Mag) {
     $box = @(Get-MondayNumbers 'Centered isolated cross box X Y WIDTH HEIGHT (native sensor pixels)' 4)
     Save-MondayPoint $Mag "$MondayChip/template-$Mag" template (@('--box')+$box)
 }
-function Invoke-MondayOverview([ValidateSet(0,1,3)][int]$Compression=0) {
+function Invoke-MondayOverview {
     $seeds = @()
     foreach ($i in 1..4) {
         Read-Host "At 5x center and focus a distributed physical surface location $i, one per side or corner" | Out-Null
@@ -124,8 +150,7 @@ function Invoke-MondayOverview([ValidateSet(0,1,3)][int]$Compression=0) {
     Invoke-FFLab -m Nikon_test.monday_focus plane $MondayOptics $plane @seeds
     $rect = @(Get-MondayNumbers '5x approximate chip bounds Xmin Xmax Ymin Ymax in stage mm, including visible exterior margins' 4)
     $start = New-MondayStart 5 overview5
-    $format = if ($PSBoundParameters.ContainsKey('Compression')) { @('--png-compression',"$Compression") } else { @('--image-format','tiff') }
-    $plan = New-MondayPlan 5 overview5 $start $plane ($format + @('--native-area','--rect') + $rect)
+    $plan = New-MondayPlan 5 overview5 $start $plane (@('--native-area','--rect') + $rect)
     Invoke-MondayPilot $plan "$MondayChip/overview5"
 }
 function Find-MondayTargets([switch]$Patterned, [switch]$ConfirmCorners) {
@@ -138,15 +163,19 @@ function Find-MondayTargets([switch]$Patterned, [switch]$ConfirmCorners) {
     $script:MondayTargetFile = "$path/targets.json"
     Invoke-Item "$path/targets.png"
 }
-function Get-MondayTargets {
-    if ($MondayTargetFile -and $MondayTargetFile.StartsWith("$MondayChip/")) { return $MondayTargetFile }
+function Get-MondayTargets([switch]$IfAvailable) {
+    if ($MondayTargetFile -and $MondayTargetFile.StartsWith("$MondayChip/") -and
+        (Test-Path -LiteralPath $MondayTargetFile -PathType Leaf)) { return $MondayTargetFile }
     $file = Get-ChildItem "$MondayChip/target-review*/targets.json" -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-    if (-not $file) { throw 'Run Find-MondayTargets for this chip first' }
+    if (-not $file) {
+        if ($IfAvailable) { return }
+        throw 'Run Find-MondayTargets for this chip first'
+    }
     $file.FullName
 }
 function Get-MondayPlane {
     $file = Get-ChildItem "$MondayChip/edge-review*/edge-plane.json" -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-    if (-not $file) { throw 'Freeze the edge plane before running independent validation or higher objectives' }
+    if (-not $file) { throw 'Run Prepare-FlakeFocusPlane to qualify the edge plane before independent validation or higher objectives.' }
     $file.FullName
 }
 function Invoke-MondayEdges([switch]$Fallback, [switch]$Repeat, [switch]$Visual, [string[]]$Only = @()) {
@@ -158,7 +187,15 @@ function Invoke-MondayEdges([switch]$Fallback, [switch]$Repeat, [switch]$Visual,
     if ($Repeat) {
         $previous = Get-ChildItem "$MondayChip/edge-review*/followups.json" -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1
         if (-not $previous) { throw 'Run the primary edge review before its targeted follow-up' }
-        $marks = $previous.FullName; $kind = 'alternatives'; $label = 'edges50-recheck'; $half = '2.4'
+        $marks = $previous.FullName
+        $available = @((Get-Content -Raw -LiteralPath $marks | ConvertFrom-Json).alternatives | ForEach-Object { $_.id })
+        if (-not $available.Count) { throw 'No reviewed alternate sites remain. Inspect the edge review and consider Prepare-FlakeFocusPlane -Manual.' }
+        if (@($Only | Where-Object { $_ -notin $available }).Count) {
+            throw "Choose recheck sites from: $($available -join ', ')"
+        }
+        $kind = 'alternatives'
+        $label = "edges50-recheck-$(Get-Date -Format yyyyMMdd-HHmmssfff)"
+        $half = '2.4'
     }
     if (-not $Fallback) {
         $start = New-MondayStart 50 $label
@@ -180,7 +217,10 @@ function Invoke-MondayEdges([switch]$Fallback, [switch]$Repeat, [switch]$Visual,
     if ($Visual) { $extra += '--visual' }
     $review = "$MondayChip/edge-review-$(Get-Date -Format HHmmssfff)"
     Invoke-FFLab -m Nikon_test.monday_campaign edges $targets $review @runs @extra
-    if (Test-Path "$review/edge-review.json") { Get-Content -Raw "$review/edge-review.json" | ConvertFrom-Json | Select-Object followup_ids }
+    if (Test-Path "$review/edge-review.json") {
+        Get-Content -Raw "$review/edge-review.json" | ConvertFrom-Json |
+            Select-Object unresolved,thin_sides,biased_sides,followup_ids
+    }
 }
 function Invoke-MondayCrosses([switch]$PilotOnly, [switch]$Direction, [switch]$Manual, [string[]]$Only = @()) {
     $targets = Get-MondayTargets
@@ -226,7 +266,8 @@ function Review-MondayCrosses([switch]$Intercept, [switch]$Manual) {
     Invoke-FFLab -m Nikon_test.monday_focus review $record.plan.plane_source "$run/review-$(Get-Date -Format HHmmssfff)" @options
 }
 function Invoke-MondayRaster([ValidateSet(10,20,50)][int]$Mag, [switch]$PilotOnly, [switch]$Region, [switch]$Pinned, [switch]$ForLunch,
-                            [ValidateSet(0,1,3)][int]$Compression=0) {
+                            [switch]$RetryUnstablePair) {
+    if ($ForLunch -and $RetryUnstablePair) { throw 'Experimental stationary pair recovery requires supervision.' }
     $label = "scan$Mag"
     $polygon = Get-MondayTargets
     if ($Region) {
@@ -235,8 +276,8 @@ function Invoke-MondayRaster([ValidateSet(10,20,50)][int]$Mag, [switch]$PilotOnl
         Invoke-FFLab -m Nikon_test.monday_targets region (Split-Path (Get-MondayTargets) -Parent) $polygon
     }
     $start = New-MondayStart $Mag $label
-    $format = if ($PSBoundParameters.ContainsKey('Compression')) { @('--png-compression',"$Compression") } else { @('--image-format','tiff') }
-    $options = @('--polygon',$polygon) + $format
+    $options = @('--polygon',$polygon)
+    if ($RetryUnstablePair) { $options += '--retry-unstable-pair' }
     if ($ForLunch) { $options += '--no-coordinated' }
     if ($Pinned) {
         $cert = Get-ChildItem "$MondayChip/*-speed.json" -File | ForEach-Object { Get-Content -Raw $_.FullName | ConvertFrom-Json } |
@@ -254,6 +295,108 @@ function Invoke-MondayRaster([ValidateSet(10,20,50)][int]$Mag, [switch]$PilotOnl
         }
     }
     Invoke-MondayPilot $plan "$MondayChip/$label" -PilotOnly:$PilotOnly
+}
+function Get-MondayMosaicRecord($Label, $Objective) {
+    $folder = "$MondayChip/$Label"
+    $path = "$folder/run.json"
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+        if ((Test-Path -LiteralPath $folder) -or (Test-Path -LiteralPath "$MondayChip/$Label-plan.json")) {
+            throw "Review the existing $Label files before starting or resuming that scan."
+        }
+        return
+    }
+    $record = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
+    if ($record.plan.start.mounting_id -ne $MondayMount -or $record.plan.recipe.objective -ne $Objective) {
+        throw "The $Label run belongs to a different mounting or objective. Select the current mounting's session."
+    }
+    if ($record.status -eq 'complete' -and (@($record.tiles).Count -eq 0 -or @($record.tiles).Count -ne @($record.plan.sites).Count)) {
+        throw "The completed $Label record does not contain every planned tile. Review the run."
+    }
+    $record
+}
+function Export-FlakeMosaic {
+    param([Parameter(Mandatory)][string]$Run, [string]$Output, [string]$ImageRoot,
+          [switch]$Native, [switch]$FullPng)
+    if (-not $Output) { $Output = "$Run-map-$(Get-Date -Format yyyyMMdd-HHmmssfff)" }
+    $options = @('--sharper-pair','--average-verified-pairs')
+    if ($Native) { $options += '--native-tiles' }
+    if ($FullPng) { $options += '--full-png' }
+    if ($ImageRoot) { $options += @('--image-root',$ImageRoot) }
+    Invoke-FFLab -m Nikon_test.reports.monday_products raster $Run $Output @options | Out-Host
+    Get-Item -LiteralPath $Output
+}
+function Invoke-FlakeMosaic([ValidateSet(5,10,20,50)][int]$Objective = 5, [switch]$Region,
+                            [switch]$Native, [switch]$PilotOnly, [switch]$RetryUnstablePair) {
+    if (-not $MondayChip) { throw 'Select the mounted chip with Set-FlakeChip first.' }
+    if ($Objective -eq 5 -and ($Region -or $PilotOnly -or $RetryUnstablePair)) {
+        throw 'Use -Region, -PilotOnly or -RetryUnstablePair with a higher objective.'
+    }
+
+    $overview = Get-MondayMosaicRecord overview5 5
+    if (-not $overview) {
+        Write-Host 'No 5x overview for this mounting. Switch manually to 5x at a cleared pose to teach the overview.'
+        Invoke-MondayOverview
+    } elseif ($overview.status -ne 'complete') {
+        Write-Host 'Resume the 5x overview at its last verified pose.'
+        Resume-MondayRun overview5
+    }
+    $overview = Get-MondayMosaicRecord overview5 5
+    if ($overview.status -ne 'complete') { throw 'Complete the 5x overview before continuing' }
+
+    $label = 'overview5'
+    if ($Objective -ne 5) {
+        $label = if ($Region) { "region$Objective" } else { "scan$Objective" }
+        $scan = Get-MondayMosaicRecord $label $Objective
+        if (-not $scan) {
+            $targets = Get-MondayTargets -IfAvailable
+            $matching = $false
+            if ($targets) {
+                $marks = Get-Content -Raw -LiteralPath $targets | ConvertFrom-Json
+                $start = $overview.plan.start
+                $matching = $marks.mounting_id -eq $MondayMount -and $marks.rotation_units -eq $start.stage_rotation_unit_code -and
+                    [Math]::Abs($marks.rotation - $start.stage_rotation_deg) -le .02
+            }
+            if (-not $matching) { Find-MondayTargets -ConfirmCorners }
+            $null = Get-MondayPlane
+            Invoke-MondayRaster $Objective -Region:$Region -PilotOnly:$PilotOnly -RetryUnstablePair:$RetryUnstablePair
+        } elseif ($scan.status -ne 'complete') {
+            if (-not $PilotOnly) { Resume-MondayRun $label }
+        }
+    }
+
+    $record = Get-MondayMosaicRecord $label $Objective
+    $renderPilot = $PilotOnly -and $record.status -eq 'pilot_complete'
+    if ($record.status -ne 'complete' -and -not $renderPilot) { throw "Review the state of $label before stitching the mosaic." }
+    $run = "$MondayChip/$label"
+    $output = "$MondayChip/$label-mosaic-$(Get-Date -Format yyyyMMdd-HHmmssfff)"
+    Export-FlakeMosaic $run $output -Native:$Native | Out-Null
+    if ($PilotOnly -and $record.pilot) {
+        $record.pilot | Select-Object tiles,mean_cycle_s,median_tile_s,p95_tile_s,wall_s | Format-List | Out-Host
+        $pairs = Get-Content -Raw -LiteralPath "$output/pair-selection.json" | ConvertFrom-Json
+        $pairs = @($pairs | Select-Object -First ([int]$record.pilot.tiles))
+        $secondAhead = @($pairs | Where-Object { $_.scores[1] -ge 1.2 * $_.scores[0] -and $_.scores[1] -gt 0 }).Count
+        Write-Host "Frame 2 scored at least 20% higher in $secondAhead of $($pairs.Count) pairs. Inspect the saved pairs for visible smear."
+        $screened = @($record.tiles | Where-Object { $null -ne $_.pair_quality })
+        if ($screened.Count) {
+            $retried = @($screened | Where-Object { $null -ne $_.pair_quality.discarded_frame_number }).Count
+            $rejected = @($screened | Where-Object { -not $_.pair_quality.stable }).Count
+            Write-Host "Stationary screen: $retried extra frames, $rejected pairs still disagree out of $($screened.Count) screened."
+        }
+    }
+    $preview = "$output/illumination-corrected/mosaic.png"
+    if (-not (Test-Path -LiteralPath $preview)) { $preview = "$output/registered/mosaic.png" }
+    Write-Host "Mosaic: $output"
+    Invoke-Item -LiteralPath $preview
+}
+Set-Alias -Name Invoke-MondayMosaic -Value Invoke-FlakeMosaic
+function Prepare-FlakeFocusPlane([switch]$Retry, [switch]$Manual, [switch]$Visual, [string[]]$Only = @()) {
+    if ($Manual -and ($Retry -or $Only.Count)) {
+        throw 'Manual fallback teaches one visually focused point on each side.'
+    }
+    Invoke-MondayEdges -Repeat:$Retry -Fallback:$Manual -Visual:$Visual -Only $Only
+}
+function Test-FlakeMosaic([switch]$RetryUnstablePair) {
+    Invoke-FlakeMosaic 20 -Region -Native -PilotOnly -RetryUnstablePair:$RetryUnstablePair
 }
 function Invoke-MondayFlakes([int]$Count=4) {
     $source = @('scan20-pinned','scan20','region20','scan10','region10','overview5') | Where-Object {

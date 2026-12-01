@@ -17,6 +17,70 @@ The helper creates one timestamped local session. It generates all plan, run, pr
 
 Before moving, confirm exclusive control, usable Nikon/Tango readbacks, actual clearance over the whole X-then-Y corridor and Z interval, and physical stopping provisions. Check working distance against the holder, adjacent material and turret sweep. The focal-plane span alone supplies no clearance measurement. Close the viewer or NIS camera stream before each run. Use supervised manual turret changes and inter-chip transfers. Start with 39.6/39.3/12.5/58.6 ms at 5×/10×/20×/50×, gain 200, WB R322/G100/B79, full RGB24, manual exposure and trigger off. The established 60 ms/gain 200 profile can be used for 50× fast focus stacks when a matched exposure measurement is unnecessary.
 
+## Open a mosaic for Flake Chip A
+
+After starting or opening a session, select the mounted chip and call the mosaic helper with the desired objective.
+
+```powershell
+Set-FlakeChip A
+Invoke-FlakeMosaic 5
+Invoke-FlakeMosaic 20 -Region -Native
+```
+
+The helper accepts 5, 10, 20 and 50. It creates a missing 5× overview using four observed focus points and reviewed chip bounds, or resumes an incomplete overview after confirming the last pose. A new higher-objective scan uses the 5× outline and asks for corner review if targets need to be created. Use `-Region` to select an area on that overview. If the current mounting needs a qualified focus plane, use `Prepare-FlakeFocusPlane` after reviewing the targets, then run the same mosaic command again.
+
+The live viewer opens during raster acquisition with Pause and Stop. Switch objectives manually and review each route at the existing prompts. The helper stitches the selected frames from a completed run and opens the corrected overview when shading correction qualifies. The mosaic directory is printed in PowerShell. Use `-Native` to include the native-resolution tiled mosaic.
+
+### Build a color-analysis map offline
+
+Load the same PowerShell helper on the analysis PC. `Export-FlakeMosaic` reads only saved data. Supply `-ImageRoot` if the original frames are alongside a separate copy of the run journal. If the Python command resolves to the Windows Store alias, set `$env:FLAKEFINDER_PYTHON` to the lab Python executable.
+
+```powershell
+Export-FlakeMosaic -Run $run -Output $map -Native
+# Optional large single image from the existing blocks:
+Invoke-FFLab -m Nikon_test.reports.monday_products full-png "$map/native" "$map/mosaic-full.png"
+# Exact camera pixels at a chosen map point in stage mm:
+Invoke-FFLab -m Nikon_test.reports.monday_products source-crop $map "$map/crop-01" --xy $stageX $stageY --size 512 512
+# After the run closes, make and verify lossless PNG copies:
+Compress-FlakeArchive -Archive $run
+# Add -ReclaimTiff only when you intend to migrate the archive and remove verified TIFF copies.
+```
+
+If reclaiming TIFF space, run that step before exporting so the map indexes the PNG archive paths. The previews are about 3072 pixels on their longest side. The native map is a set of lossless PNG blocks with stage origin, pitch and positions in `native/layout.json`. Its pixels are interpolated onto a stage-aligned grid. Use `source-tiles.json` to locate the original 2880 × 2048 RGB field for quantitative work. It records each original pair, selected image, actual pose, registered center and pixel-to-stage matrix. Map a camera pixel `uv` to stage mm as `center + matrix @ (uv - (frame_wh-1)/2) / 1000`. Use the original camera pixels, optionally apply the saved shared float32 gain in camera coordinates, and compute `I/B - 1` against nearby bare substrate at the same objective and profile. Exclude saturated pixels and uncertain overlap or focus. The corrected display PNG rounds to 8 bits and caps its common gain wherever it would saturate a channel. Keep the gain and original raster journal with the data.
+
+Review `raster-review.json` for held-out overlap alignment, RGB flat-field improvement and within-attempt frame cadence. The surface fit and its per-objective focus checks are separate evidence. Valid overlaps establish relative image registration, and the stage readings give the coordinate datum. A large single PNG can exceed viewer limits. Use native blocks for browsing and camera frames for extraction; acquire TIFF, then compact the closed run offline to avoid competing with acquisition.
+
+### Supervised mosaic pilot on 2 December 2026
+
+Run on BOLOTIN18 in the lab Python environment. Start a new session if Flake Chip A was remounted or rotated. To continue a verified current mounting, open its existing session with `Open-FlakeSession -Session $session`. The loader above also provides the session-local alternative for PowerShell installations that disable script loading.
+
+```powershell
+. ./Nikon_test/monday_lab.ps1
+Start-FlakeSession
+Set-FlakeChip A
+Test-FlakeMosaic
+```
+
+The test builds or reuses the 5× overview and corner review. If the focus plane is missing, set 50× manually at a cleared pose, run `Prepare-FlakeFocusPlane`, and repeat `Test-FlakeMosaic` once the plane qualifies. For the 20× pilot, select a region containing visible flake detail and a bare patch, with enough rows to include ordinary X travel and a row transition. Use the manually verified profile. The 1 December 20× mosaic used 16 ms, gain code 200 and white balance R/G/B 322/100/79. Read the plan’s capture mode and use its existing route approval before movement.
+
+`Test-FlakeMosaic` acquires at most 16 fields at 20× and opens the stitched pilot mosaic. It prints mean, median and p95 seconds per committed tile and the count of pairs where frame 2 scores at least 20% higher. Compare the cadence with the observed 1.024 s/tile from 1 December and the roughly 1.09 s/tile projection with the discarded frame. Inspect both originals in the textured fields for directional streaks and compare the selected frames around a row turn. Use the mosaic’s registered coverage and any reported shading residuals to check stitching. Preserve the plan, run journal, original pairs and selection report. Resolve focus, blur, or landing failures on the pilot before resuming the raster.
+
+### Choose and recheck focus-plane sites
+
+The 5× outline review looks for supported color transitions near roughly 22%, 50%, and 78% along each side. It ranks locations within each neighborhood by transition strength, competing transitions and distance from the neighborhood center. Review the resulting 12 proposed positions and their alternatives for clean, separated landings on the physical chip. At 50× the existing RGB check verifies the local transition before measuring an upward focus stack.
+
+```powershell
+Prepare-FlakeFocusPlane
+# If the review lists follow-up sites, review the new route before running:
+Prepare-FlakeFocusPlane -Retry
+# To run only named follow-ups from the printed list:
+# Prepare-FlakeFocusPlane -Retry -Only top_2_alt,right_1_alt
+```
+
+The review uses site residuals relative to the plane, leave-one-out prediction errors and average residual by side. A large raw Z span can come from real tilt. The automatic plane requires at least two measured stations per side, site residuals within 0.40 µm, leave-one-out errors within 0.60 µm and side bias within 0.25 µm. A poor bracket, a discrepant station or a side with sparse support or bias can trigger a nearby alternate. Each retry creates a separate reviewed run and uses the existing wider bracket, subject to the approved envelope. A replacement from the same neighborhood keeps the spatial coverage and both original measurements remain in the journal.
+
+If reviewed alternatives run out or a side stays systematically high or low, inspect the images and compare an independent interior flake. Verify that the ROI actually follows the upper substrate surface. `Prepare-FlakeFocusPlane -Visual` can record visual choices during a primary run. `Prepare-FlakeFocusPlane -Manual` teaches a visually focused point on each side for the separate fallback. Persistent structure across the chip is evidence for an optical target mismatch or a surface that needs local focus checks.
+
 ## Acquisition order and stop points
 
 | When | Execute in this order |
@@ -33,7 +97,9 @@ Friday’s old 5× run spanned 139.75 s across 48 fields, with median interval 2
 
 **Question.** Which factors limit the full two-frame tile cycle, and can we reduce them while preserving the original images and optical quality? The first 12–20 fields of each objective’s normal overview or raster are its exact-mode pilot. Use 16 by default. Include ordinary row transitions and representative XY and Z steps. A tiny complete region can finish supervised. For a separate throughput pilot on that lens, choose a useful larger cleared region.
 
-The pilot records XY and Z, position and frame checks, writes, row transitions, setup, shutdown, and committed tile cadence. Subsecond is a performance objective. Reliable slower routes qualify for useful acquisition when they fit the measured time, variability and space budget. Use stage-axis serpentine traversal, the persistent stream and two uncompressed TIFF originals per field by default. If space is limiting, use `Invoke-MondayOverview -Compression 1` or `Invoke-MondayRaster 20 -PilotOnly -Compression 1` and pilot that configuration. The helper checks the actual local drive for all planned original pairs before the pilot, including stack estimates where applicable. Budget about 35.8 MiB per full RGB24 raster tile with overhead plus 512 MiB reserve. If space is insufficient, choose a smaller useful plan and check again. Keep `run.json` and `events.jsonl` for component attribution.
+The pilot records XY and Z, position and frame checks, writes, row transitions, setup, shutdown, and committed tile cadence. Subsecond is a performance objective. Reliable slower routes qualify for useful acquisition when they fit the measured time, variability and space budget. Use stage-axis serpentine traversal, the persistent stream and two uncompressed TIFF originals per field. The helper checks the actual local drive for all planned original pairs before the pilot, including stack estimates where applicable. Budget about 35.8 MiB per full RGB24 raster tile with overhead plus 512 MiB reserve. If space is insufficient, compact an earlier closed run or choose a smaller useful plan and check again. Keep `run.json` and `events.jsonl` for component attribution.
+
+`Test-FlakeMosaic -RetryUnstablePair` enables an experimental screen on a fresh supervised plan. It compares the two frames for LoG energy, RMS RGB difference and channel mean drift. On disagreement it gets one more stationary frame, rechecks pose and metadata, and keeps the last two images. If disagreement persists, review the field and the journal before proceeding after the pilot. The offline exporter averages only pairs accepted by the screen and otherwise selects a single frame. Review throughput and quality during the same pilot. The option remains supervised.
 
 Only if useful acquisition timing exposes a bottleneck and the primary work is secure, choose one representative objective. After its baseline pilot, return under separate supervised clearance to the displayed exact start. Run a matched speed trial of the same fields, objective, exposure and coordinates. The pinned-profile variant removes one initial camera publication wait and retains the exposure guard and post-guard frame discards. Compare saved pairs and timing before adopting it. Accept a candidate only if mean improves by at least 5%, at least four textured fields qualify, their retained LoG is ≥90%, channel means differ by ≤5 DN, and physical pairs show normal landings and no blur or added clipping. If speed does not improve, use the baseline and use medians/p95 to choose the next lever. A valid measured improvement may be used on a new exact-mode raster at the same profile.
 
@@ -64,7 +130,7 @@ Inspect `target-review*/targets.png` on the complete mosaic. Accept at least twe
 
 **E03 — Which optical feature represents the upper surface?** The Friday comparison covers all 12 sites and six wider rechecks. It uses R/G/B and grayscale, orientation-corrected normal profiles, ±14/22/32 px windows, error-function and Gaussian gradient fits, interpolated 20–80% widths, and LoG σ=1/2. Profiles retain contrast, fit residuals, block support and failures. Blue produced a cleaner step at `left_2`. Forward blue 20–80%, ±32 px, local quadratic had 0.149 µm MAE with ten sites across four sides. Blue error-function at ±32 px yielded 0.175 µm across eleven. The grayscale ±32 px direct-width result gave 0.108 µm on only six sites, with single-side support on two sides. The frozen operational method is paired upward grayscale LoG σ=1 on the original physical edge strip, which achieved 0.106 µm MAE and 33/33 within 0.40 µm across independent archived crosses. Freeze the two blue recipes as alternate comparisons. Evaluate absolute intercept and side offsets alongside slopes. Inspect halos, holder transitions and low contrast where width fits fail. [Archived LoG and manual validation](results/calibration/2026-11-27_cross_experiment_analysis/edge_only_focus/summary.json) · [RGB edge-width replays](results/calibration/2026-11-27_cross_experiment_analysis/edge_only_focus/direct_width/summary.json)
 
-**E04 — Do all four sides recover one plane?** Switch manually to 50× and record a reviewed start and scan envelope. Run the automatic targets at 0.20 µm spacing, ±1.2 µm, with paired increasing-Z captures and a .30 µm final approach. The high-power RGB strip check verifies a single supported transition before the stack. Review inlier and leave-one-out errors, side bias and rejected brackets. The offline model requires at least two automatic measurements per side, ≤0.40 µm site residual, ≤0.60 µm leave-one-out and ≤0.25 µm side bias for primary use. Obtain an independent visual focus baseline from the saved contact stacks or separately taught manual 50× positions. A single planned recheck uses nearby alternate edge positions and ±2.4 µm if the envelope clears it. If no edges can be qualified, teach one manually focused upper-surface site per side for the fallback plane. Preserve every earlier attempt and the different coordinate targets.
+**E04 — Do all four sides recover one plane?** Switch manually to 50× and record a reviewed start and scan envelope. Run the automatic targets at 0.20 µm spacing, ±1.2 µm, with paired increasing-Z captures and a .30 µm final approach. The high-power RGB strip check verifies a single supported transition before the stack. Review inlier and leave-one-out errors, side bias and rejected brackets. The offline model requires at least two automatic measurements per side, ≤0.40 µm site residual, ≤0.60 µm leave-one-out and ≤0.25 µm side bias for primary use. Obtain an independent visual focus baseline from the saved contact stacks or separately taught manual 50× positions. Each reviewed follow-up uses available nearby alternate edge positions and ±2.4 µm if the envelope clears it. If no edges can be qualified, teach one manually focused upper-surface site per side for the fallback plane. Preserve every earlier attempt and the different coordinate targets.
 
 ```powershell
 Invoke-MondayEdges -Visual

@@ -115,7 +115,10 @@ def fit_row(z, y):
 
 def dense_replay(stack):
     manifest = load_json(stack/"stack.json")
-    reference = read_image(stack/"reference.tiff")
+    reference_path = stack/"reference.tiff"
+    if not reference_path.is_file():
+        reference_path = reference_path.with_suffix(".png")
+    reference = read_image(reference_path)
     reference_crops = {name: apply_roi(reference, rect) for name, rect in BOXES.items()}
     masks_by_region = {name: masks(reference_crops[name]) for name in ("cross", "mark")}
     z = np.array([frame["z_um"] for frame in manifest["frames"]])
@@ -502,7 +505,7 @@ def main():
     plot_images(out,reference,examples,masks_by_region)
     plot_colour(out,colour,edges,profiles)
     plot_replay(out,grid,noise)
-    print(f"{len(positions)} TIFFs, {len(curves)} score curves, {len(measurements)} score values")
+    print(f"{len(positions)} original frames, {len(curves)} score curves, {len(measurements)} score values")
     print("Cross-crop mean absolute reference-to-sweep RGB difference at 624 µm:", reference_delta)
     for region, (_, core, bg) in masks_by_region.items():
         print(region, np.count_nonzero(core), "core pixels;", np.count_nonzero(bg), "background pixels")

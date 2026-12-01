@@ -6,9 +6,9 @@ from pathlib import Path
 import numpy as np
 
 from .crosses import detect_crosses
-from .focus_experiment import log_energy, save_png
+from .focus_experiment import log_energy
 from .friday_envelope import resolve
-from .images import gray, read_image, write_json
+from .images import gray, read_image, write_json, write_tiff
 from .map_recipe import FRIDAY_LOG_SIGMA_PX, check_xy, example, finite_array, objective_for, read_recipe, snapped_z
 from .objective_review import observation, verify_profile
 from .map_preview import OperatorStop
@@ -193,8 +193,8 @@ def capture_pair(scan, site):
     check_order([frame.metadata for frame, _, _ in pair])
     rows = []
     for index, (frame, xy, z) in enumerate(pair):
-        filename = f'{site["id"]}_predicted_{index+1}.png'
-        save_png(scan.out/filename, frame.pixels)
+        filename = f'{site["id"]}_predicted_{index+1}.tif'
+        write_tiff(scan.out/filename, frame.pixels, frame.metadata)
         rows.append(dict(image=filename, stage_mm=xy.tolist(), z_um=z, metadata=frame.metadata))
     site["pair"] = rows
     first, xy, _ = pair[0]

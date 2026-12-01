@@ -13,7 +13,7 @@ import numpy as np
 
 from .calibration.camera import ConstantSettings, NikonCamera, processing_codes, white_balance_codes
 from .calibration.focus_experiment import log_energy, save_png
-from .calibration.images import frame_pair, read_image, write_json
+from .calibration.images import frame_pair, read_image, write_json, write_tiff
 from .calibration.local_output import local_run_path
 from .calibration.map_recipe import read_recipe
 from .calibration.recover_scan import check_order
@@ -141,9 +141,9 @@ def stationary(camera, args, out, result):
                     raise RuntimeError("Capture geometry changed across settings")
                 if processing_codes(m) != processing_codes(metadata):
                     raise RuntimeError("Camera processing codes changed across settings")
-                image_path = f"setting_{index+offset:02d}_frame_{n:02d}.png"
+                image_path = f"setting_{index+offset:02d}_frame_{n:02d}.tif"
                 stats = sample_stats(frame.pixels, args)
-                save_png(out/image_path, frame.pixels)
+                write_tiff(out/image_path,frame.pixels,m)
                 rows.append(dict(image=image_path, metadata=m, white_balance_rgb=white_balance_codes(m),
                                  processing=processing_codes(m), **stats))
             cadence = [1000*(b["metadata"]["received_monotonic_s"]-a["metadata"]["received_monotonic_s"])
@@ -224,9 +224,9 @@ def stability(camera, args, out, result, pending=None):
         finished = (len(rows) >= args.frames if args.duration is None
                     else len(rows) >= 2 and row["elapsed_s"] >= args.duration)
         if len(rows) == 1 or len(rows) % args.save_every == 0 or finished:
-            row["image"] = f"stream_{index:02d}_frame_{len(rows):04d}.png"
+            row["image"] = f"stream_{index:02d}_frame_{len(rows):04d}.tif"
             if pending is None:
-                save_png(out/row["image"], frame.pixels)
+                write_tiff(out/row["image"],frame.pixels,metadata)
                 write_json(out/"results.json", result)
             else:
                 pending.append(frame.pixels)
@@ -423,7 +423,7 @@ def main(argv=None):
             finally:
                 rows = result["settings"][0]["frames"] if result["settings"] else []
                 for row,pixels in zip(rows,pending):
-                    save_png(out/row["image"],pixels,compression=0)
+                    write_tiff(out/row["image"],pixels,row["metadata"])
             times = np.array([row["metadata"]["received_monotonic_s"] for row in rows])
             result["noise_burst"] = burst_noise(pending,args.stats_roi,times)
         else:

@@ -11,12 +11,61 @@ import cv2
 from Nikon_test import friday, predicted_raster as raster
 from Nikon_test.calibration import focus_experiment, recover_scan
 from Nikon_test.calibration.crosses import cross_template
-from Nikon_test.calibration.images import write_json, write_png
+from Nikon_test.calibration.images import read_image, write_json, write_png
 from Nikon_test.tests.test_friday_workflow import SyntheticMicroscope
 from Nikon_test.reports.monday_products import main as products
 from Nikon_test.monday_focus import main as focus
 from Nikon_test import monday_campaign as campaign
 from Nikon_test.calibration.camera import Frame
+
+
+@pytest.mark.parametrize("side_bias", [False, True])
+def test_edge_review_targets_alternatives_and_preserves_replacements(tmp_path, monkeypatch, side_bias):
+    start = dict(mounting_id="chip-a", stage_rotation_deg=59.7, stage_rotation_unit_code=2)
+    positions = {
+        "top": [(x, 0) for x in (2, 5, 8)],
+        "right": [(10, y) for y in (2, 5, 8)],
+        "bottom": [(x, 10) for x in (2, 5, 8)],
+        "left": [(0, y) for y in (2, 5, 8)],
+    }
+
+    def tile(site, side, xy, error=0):
+        x,y = xy
+        z = 625 + .1*x - .2*y
+        return dict(feature_id=site, candidate=dict(side=side), world_xy_mm=xy, z_um=z,
+                    focus_check=dict(status="measured", fitted_um=z+error))
+
+    primary = []
+    alternatives = []
+    for side,points in positions.items():
+        bias = (.33 if side in ("top", "bottom") else -.33) if side_bias else 0
+        for i,xy in enumerate(points, 1):
+            name = f"{side}_{i}"
+            error = 1 if not side_bias and name == "top_2" else bias
+            primary.append(tile(name, side, xy, error))
+            alternatives.append(dict(id=name+"_alt", side=side))
+    runs = [tmp_path/"edges"]
+    write_json(runs[0]/"run.json", dict(plan=dict(start=start), tiles=primary))
+    if not side_bias:
+        runs.append(tmp_path/"retry")
+        write_json(runs[-1]/"run.json", dict(plan=dict(start=start), tiles=[tile("top_2_alt", "top", (5.3, 0))]))
+    targets = tmp_path/"targets.json"
+    write_json(targets, dict(mounting_id="chip-a", rotation=59.7, rotation_units=2,
+                            edges=[{"id": r["feature_id"]} for r in primary], alternatives=alternatives))
+    monkeypatch.setattr(campaign, "chart", lambda *args: None)
+    out = tmp_path/"review"
+    campaign.edge_run(runs, targets, out, False, None)
+    review = json.loads((out/"edge-review.json").read_text())
+    if side_bias:
+        assert review["unresolved"] == []
+        assert set(review["biased_sides"]) == set(positions)
+        assert len(review["followup_ids"]) == 12
+        assert not (out/"edge-plane.json").exists()
+    else:
+        assert review["replaced_by_matched_alternative"] == ["top_2"]
+        rows = json.loads((out/"edge-plane.json").read_text())["models"]["log1"]["rows"]
+        assert len(rows) == 12
+        assert "top_2_alt" in {r["site"] for r in rows}
 
 
 def test_stage_grid_covers_skewed_field_with_one_axis_transitions():
@@ -102,8 +151,22 @@ def test_monday_plan_pilot_resume_products_and_validation(tmp_path, monkeypatch)
     assert len(run["tiles"]) == len(run["plan"]["sites"])
     assert all(len(set(f["frame_number"] for f in row["frames"])) == 2 for row in run["tiles"])
     figures = tmp_path/"figures"
-    products(["raster",str(out),str(figures)])
+    products(["raster",str(out),str(figures),"--full-png"])
     assert (figures/"original/mosaic.png").is_file() and (figures/"registered/mosaic.png").is_file()
+    full = cv2.imdecode(np.fromfile(figures/"mosaic-full.png",np.uint8),cv2.IMREAD_UNCHANGED)
+    layout = raster.read_recipe(figures/"native/layout.json")
+    assert full.shape == (layout["height_px"],layout["width_px"],4)
+    for block in layout["files"]:
+        pixels = cv2.imdecode(np.fromfile(figures/"native"/block["file"],np.uint8),cv2.IMREAD_UNCHANGED)
+        x,y = block["left_px"],block["top_px"]
+        assert np.array_equal(full[y:y+len(pixels),x:x+pixels.shape[1]],pixels)
+    center = raster.read_recipe(figures/"source-tiles.json")["tiles"][0]["registered_center_mm"]
+    crop = tmp_path/"crop"
+    products(["source-crop",str(figures),str(crop),"--xy",*map(str,center),"--size","25","35"])
+    crop_record = raster.read_recipe(crop/"source.json")
+    x,y,w,h = crop_record["source_xywh"]
+    original = read_image(out/crop_record["tile"]["image"])
+    assert np.array_equal(read_image(crop/"rgb.png"),original[y:y+h,x:x+w])
     assert json.loads((figures/"raster-review.json").read_text())["tiles_per_minute"] > 0
     products(["nested",str(tmp_path/"nested.png"),str(out),"--xy","3","3"])
     assert (tmp_path/"nested.png").is_file()
@@ -118,7 +181,14 @@ def test_monday_plan_pilot_resume_products_and_validation(tmp_path, monkeypatch)
     monkeypatch.setattr(scope,"fresh_frame",profile_capture)
     invoke("speed-plan",plan,point,variant,"--count",12)
     variant_plan = raster.read_recipe(variant)
-    variant_plan.update(background_writes=True, image_format="tiff")
+    variant_plan.update(background_writes=True, image_format="tiff", retry_unstable_pair=True)
+    pair_checks = []
+    def quality(first,second):
+        measured = raster_pair_quality(first,second)
+        pair_checks.append(1)
+        return dict(measured,stable=len(pair_checks)>1)
+    raster_pair_quality = raster.pair_quality
+    monkeypatch.setattr(raster,"pair_quality",quality)
     write_json(variant,variant_plan)
     code = raster.approval(variant_plan)
     assert invoke("run",variant,rerun,"--approve",code,"--pilot",12)==0
@@ -126,7 +196,14 @@ def test_monday_plan_pilot_resume_products_and_validation(tmp_path, monkeypatch)
     assert len(overlapped["tiles"]) == 12
     assert all((rerun/path).suffix == ".tif" and (rerun/path).is_file()
                for row in overlapped["tiles"] for path in row["images"])
+    assert overlapped["tiles"][0]["pair_quality"]["discarded_frame_number"] is not None
+    assert all(row["pair_quality"]["stable"] for row in overlapped["tiles"])
+    assert len(pair_checks) == 13
     assert sum(item is not None for item in captured)==12
+    pair_map = tmp_path/"pair-map"
+    products(["raster",str(rerun),str(pair_map)])
+    pair_entries = raster.read_recipe(pair_map/"source-tiles.json")["tiles"]
+    assert all(t["rendered_from"] == t["originals"] for t in pair_entries)
     campaign.main(["speed",str(out),str(rerun),str(tmp_path/"speed.json")])
     assert len(raster.read_recipe(tmp_path/"speed.json")["fields"])==12
 

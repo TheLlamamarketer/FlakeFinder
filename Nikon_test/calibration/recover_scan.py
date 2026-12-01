@@ -13,7 +13,7 @@ from .crosses import CrossTracker, detect_crosses
 from .focus import estimate_focus
 from .focus_experiment import Z_FEEDBACK_MAX_AGE_S, log_energy, save_png
 from .geometry import fit_plane
-from .images import gray, write_json
+from .images import gray, write_json, write_tiff
 from .latency_trace import span
 from .map_recipe import XY_TOL_MM, Z_SCALE, Z_TOL, check_xy, snapped_z, window
 from .viewer_stage import jog_xy
@@ -395,10 +395,10 @@ class Scan:
             raise SiteRejected("focus_not_repeatable_on_return")
         mid = (np.array(frame.pixels.shape[1::-1])-1)/2
         offset = np.array([cross.x, cross.y])+shift-mid
-        path = site["id"]+".png"
+        path = site["id"]+".tif"
         start = perf_counter()
-        save_png(self.out/path, frame.pixels)
-        self.event("png_write", seconds=perf_counter()-start)
+        write_tiff(self.out/path, frame.pixels, frame.metadata)
+        self.event("tiff_write", seconds=perf_counter()-start)
         site.update(status="accepted", stage_xy_um=(1000*xy).tolist(),
                     cross_xy_um=(1000*xy + self.matrix@offset).tolist(),
                     height_um=forward["z_um"], image_z_um=actual, image=path,
@@ -423,8 +423,8 @@ class Scan:
             tracker, "verification", site["fixed_z_um"], pair)
         cross = crosses[0]
         measured_xy = 1000*xy + self.matrix@(np.array([cross.x, cross.y])+shift-mid)
-        path = site["id"]+".png"
-        save_png(self.out/path, frame.pixels)
+        path = site["id"]+".tif"
+        write_tiff(self.out/path, frame.pixels, frame.metadata)
         site.update(status="measured", image_z_um=actual, score=score, image=path,
                     image_metadata=frame.metadata, cross_xy_um=measured_xy.tolist())
         reference = site.get("reference")
