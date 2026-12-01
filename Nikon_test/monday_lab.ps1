@@ -1,4 +1,4 @@
-# Dot-source from the repository root. Functions prepare commands, never switch the turret.
+﻿# Dot-source from the repository root. Functions prepare commands, never switch the turret.
 function Invoke-FFLab {
     python @args
     if ($LASTEXITCODE -ne 0) { throw "FlakeFinder exited $LASTEXITCODE. Inspect the run journal before moving again." }
@@ -85,12 +85,12 @@ function Invoke-MondayPilot($Plan, $Run, [switch]$PilotOnly) {
     Invoke-FFLab -m Nikon_test.predicted_raster storage $Plan (Split-Path $Run -Parent) | Out-Host
     $code = Get-MondayCode $Plan
     Confirm-MondayPlan $Plan
-    Invoke-FFLab -m Nikon_test.predicted_raster run $Plan $Run --approve $code --pilot 16
+    Invoke-FFLab -m Nikon_test.predicted_raster run $Plan $Run --approve $code --pilot 16 --preview
     $status = Get-Content -Raw "$Run/run.json" | ConvertFrom-Json
     $status.pilot | Format-List
     if (-not $PilotOnly -and $status.status -eq 'pilot_complete') {
         Read-MondayYes 'Inspect normal row transitions, focus, camera and poses. Type YES to continue the previously approved route'
-        Invoke-FFLab -m Nikon_test.predicted_raster run $Plan $Run --approve $code --resume
+        Invoke-FFLab -m Nikon_test.predicted_raster run $Plan $Run --approve $code --resume --preview
     }
 }
 function Invoke-MondayTargets($Plan, $Run, [switch]$PilotOnly) {
@@ -225,7 +225,7 @@ function Review-MondayCrosses([switch]$Intercept, [switch]$Manual) {
     }
     Invoke-FFLab -m Nikon_test.monday_focus review $record.plan.plane_source "$run/review-$(Get-Date -Format HHmmssfff)" @options
 }
-function Invoke-MondayRaster([ValidateSet(10,20,50)][int]$Mag, [switch]$PilotOnly, [switch]$Region, [switch]$Pinned,
+function Invoke-MondayRaster([ValidateSet(10,20,50)][int]$Mag, [switch]$PilotOnly, [switch]$Region, [switch]$Pinned, [switch]$ForLunch,
                             [ValidateSet(0,1,3)][int]$Compression=0) {
     $label = "scan$Mag"
     $polygon = Get-MondayTargets
@@ -237,6 +237,7 @@ function Invoke-MondayRaster([ValidateSet(10,20,50)][int]$Mag, [switch]$PilotOnl
     $start = New-MondayStart $Mag $label
     $format = if ($PSBoundParameters.ContainsKey('Compression')) { @('--png-compression',"$Compression") } else { @('--image-format','tiff') }
     $options = @('--polygon',$polygon) + $format
+    if ($ForLunch) { $options += '--no-coordinated' }
     if ($Pinned) {
         $cert = Get-ChildItem "$MondayChip/*-speed.json" -File | ForEach-Object { Get-Content -Raw $_.FullName | ConvertFrom-Json } |
             Where-Object { $_.objective -eq $Mag -and $_.guard -eq 'pinned' -and $_.eligible_for_operator_review }
@@ -297,6 +298,9 @@ function Invoke-MondayTransfer {
 function Invoke-MondayLunch([ValidateSet('scan20','region20','region50','crosses50','scan10','region10','scan20-pinned','region50-pinned')][string]$Label, [int]$Minutes=55) {
     $plan = "$MondayChip/$Label-plan.json"
     $run = "$MondayChip/$Label"
+    if ((Get-Content -Raw $plan | ConvertFrom-Json).capture_guard -eq 'next') {
+        throw 'This is a supervised immediate-pair raster. Use Resume-MondayRun while present, or start a fresh guarded raster with -ForLunch.'
+    }
     $budget = Invoke-FFLab -m Nikon_test.predicted_raster budget $run --minutes $Minutes | ConvertFrom-Json
     $budget | Format-List | Out-Host
     if (-not $budget.fit_tiles) { throw 'No remaining tiles fit, or the route is complete' }
@@ -318,7 +322,7 @@ function Resume-MondayRun([string]$Label) {
     $code = Get-MondayCode $plan
     (Get-Content -Raw "$run/run.json" | ConvertFrom-Json).tiles | Select-Object -Last 1 | Select-Object id,actual | Format-List
     Read-MondayYes 'Type YES after resolving any fault and re-establishing the last committed pose and room to continue the approved route'
-    Invoke-FFLab -m Nikon_test.predicted_raster run $plan $run --approve $code --resume
+    Invoke-FFLab -m Nikon_test.predicted_raster run $plan $run --approve $code --resume --preview
 }
 function Compare-MondaySpeed([ValidateSet('overview5','scan10','scan20','region10','region20','region50')][string]$Label) {
     $basePlan = "$MondayChip/$Label-plan.json"

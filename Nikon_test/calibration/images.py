@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import struct
+from time import sleep
 import zlib
 
 import cv2
@@ -112,7 +113,15 @@ def write_json(path, data):
         content = json.dumps(data, indent=2, allow_nan=False) + "\n"
     with span("storage.json_write"):
         temporary.write_text(content, encoding="utf-8")
-        temporary.replace(path)
+        for attempt in range(5):
+            try:
+                temporary.replace(path)
+                break
+            except PermissionError as exc:
+                # A Windows reader can briefly block replacement of the journal.
+                if getattr(exc, "winerror", None) not in (5, 32, 33) or attempt == 4:
+                    raise
+                sleep(.025 * 2**attempt)
 
 
 def new_run_directory(path):

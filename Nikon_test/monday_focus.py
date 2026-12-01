@@ -332,7 +332,7 @@ def review(args):
             if row["focus_check"]["status"] == "measured":
                 world = np.asarray(row["world_xy_mm"])+np.asarray(fit.get("feature",{}).get("landing_offset_um",[0,0]))/1000
                 predicted = args.validation/row["images"][0]
-                fitted = predicted.with_name("fitted_1.png")
+                fitted = predicted.with_name(fit.get("fitted_images", ["fitted_1.png"])[0])
                 validated.append(dict(site=row["feature_id"], xy_mm=row["world_xy_mm"], z_um=row["focus_check"]["fitted_um"],
                                       optical_world_xy_mm=world.tolist(), predicted_image=str(predicted),fitted_image=str(fitted),
                                       z_command_um=row["z_um"], retained_sharpness=fit["retained_sharpness"],

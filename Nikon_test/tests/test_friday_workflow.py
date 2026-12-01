@@ -201,7 +201,7 @@ def test_friday_cli_workflow_acquires_and_revisits(tmp_path, monkeypatch):
                    "--step", .2 if mag == 50 else .5, "--envelope", envelope, "--approve-motion")
                 stack = folder/f"{label}_stack"
                 assert (stack/"best_sample.png").exists()
-                assert not list(stack.glob("full_*")) and not list(stack.glob("*.tif*"))
+                assert not list(stack.glob("full_*")) and list(stack.glob("roi_*.tif"))
                 recorded = map_recipe.read_recipe(stack/"stack.json")
                 assert recorded["sweep_frame_selection"] == ("continuous_pair" if mag == 50 else "stationary_pair")
                 assert any(row["fast_block"] is not None for row in recorded["frames"]) == (mag == 50)

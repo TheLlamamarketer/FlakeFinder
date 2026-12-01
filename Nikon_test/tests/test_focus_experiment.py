@@ -144,7 +144,7 @@ class FocusExperimentTests(unittest.TestCase):
             result = collect(Camera(drive), RelativeZ(drive,args), args, out)
             self.assertEqual(result["best_sample"]["image_region"], "roi")
             self.assertEqual(cv2.imread(str(out/"best_sample.png")).shape, (48,48,3))
-            self.assertFalse(list(out.glob("full_*.png")))
+            self.assertFalse(list(out.glob("full_*.tif")))
         self.assertAlmostEqual(drive.Position, 78.15)
 
     def test_explicit_sweep_rejects_live_start_outside_bounds(self):
@@ -164,8 +164,8 @@ class FocusExperimentTests(unittest.TestCase):
             self.assertEqual(result['status'],'complete')
             self.assertEqual(len(result['frames']),20)
             self.assertAlmostEqual(drive.Position,78.15)
-            self.assertEqual(len(list(out.glob('roi_*.png'))),20)
-            self.assertEqual(len(list(out.glob('full_*.png'))),10)
+            self.assertEqual(len(list(out.glob('roi_*.tif'))),20)
+            self.assertEqual(len(list(out.glob('full_*.tif'))),10)
             self.assertTrue((out/'best_sample.png').exists())
             self.assertTrue(result['focus']['log_energy']['forward']['accepted'])
             self.assertAlmostEqual(result['focus']['log_energy']['direction_difference_um'],0)
@@ -205,8 +205,8 @@ class FocusExperimentTests(unittest.TestCase):
             fast = [r for r in result["frames"] if r["fast_block"] is not None]
             self.assertEqual(len(fast), 24)
             self.assertTrue(all(r["pose_source"] == "in_range_before_capture" for r in fast))
-            self.assertEqual(len(list(out.glob("full_*.png"))), 14)
-            self.assertFalse(list(out.glob("*.tif*")))
+            self.assertEqual(len(list(out.glob("full_*.tif"))), 14)
+            self.assertEqual([p.name for p in out.glob("*.png")], ["best_sample.png"])
             first, second = fast[:2]
             pixels = [cv2.imread(str(out/r["path"])) for r in (first,second)]
             averaged = cv2.addWeighted(pixels[0], .5, pixels[1], .5, 0)
@@ -248,7 +248,7 @@ class FocusExperimentTests(unittest.TestCase):
     def test_save_failure_aborts_without_return_or_more_moves(self):
         args,drive = options(),Drive()
         with tempfile.TemporaryDirectory() as temp:
-            with patch('Nikon_test.calibration.focus_experiment.save_png',side_effect=OSError('disk full')):
+            with patch('Nikon_test.calibration.focus_experiment.write_tiff',side_effect=OSError('disk full')):
                 with self.assertRaises(OSError):
                     collect(Camera(drive),RelativeZ(drive,args),args,temp)
             self.assertEqual(drive.calls,[-20])

@@ -139,7 +139,29 @@ def overlay(path, layout, plane, review, output):
     plt.close(fig)
 
 
-def render(directory, out, validation=None, plane=None):
+def raster_images(directory, rows, choose_sharper):
+    paths, evidence = [], []
+    for row in rows:
+        images = row["images"]
+        if not choose_sharper:
+            paths.append(images[0])
+            continue
+        if len(images) != 2:
+            raise ValueError(f'Expected two original frames for {row["id"]}')
+        scores = []
+        for image in images:
+            pixels = read_image(directory/image)
+            reduced = cv2.resize(pixels, (960, 684), interpolation=cv2.INTER_AREA)
+            gray = cv2.cvtColor(reduced, cv2.COLOR_RGB2GRAY).astype(np.float32)
+            lap = cv2.Laplacian(cv2.GaussianBlur(gray, (0, 0), .8), cv2.CV_32F)
+            scores.append(float(np.mean(lap**2)))
+        picked = 0 if scores[0] > 1.2*scores[1] else 1
+        paths.append(images[picked])
+        evidence.append(dict(id=row["id"], images=images, scores=scores, selected=picked+1))
+    return paths, evidence
+
+
+def render(directory, out, validation=None, plane=None, *, choose_sharper=False):
     run,matrix,wh,pos = data(directory)
     plan = run["plan"]
     out.mkdir(parents=True,exist_ok=False)
@@ -152,7 +174,9 @@ def render(directory, out, validation=None, plane=None):
         write_json(dest/"layout.json",layout)
         return layout
 
-    originals = [row["images"][0] for row in run["tiles"]]
+    originals, frame_selection = raster_images(directory, run["tiles"], choose_sharper)
+    if frame_selection:
+        write_json(out/"pair-selection.json", frame_selection)
     assemble(out/"original",directory,pos,originals)
     # Keep the alignment solve small even for dense 20x rasters.
     divisor = max(1, int(np.ceil(max(wh)/480)))
@@ -240,6 +264,7 @@ def main(argv=None):
     p.add_argument("output",type=Path)
     p.add_argument("--validation",type=Path)
     p.add_argument("--plane",type=Path,help="Use the final edge plane as the overlaid focus evidence")
+    p.add_argument("--sharper-pair", action="store_true", help="Review both originals and select the sharper frame per tile")
     p = sub.add_parser("nested")
     p.add_argument("output",type=Path)
     source = p.add_mutually_exclusive_group(required=True)
@@ -251,7 +276,7 @@ def main(argv=None):
         p.add_argument(name,type=Path)
     args = parser.parse_args(argv)
     if args.command == "raster":
-        render(args.run,args.output,args.validation,args.plane)
+        render(args.run,args.output,args.validation,args.plane,choose_sharper=args.sharper_pair)
     elif args.command == "archive":
         archived(args.friday,args.optics,args.plane,args.output)
     elif args.targets:

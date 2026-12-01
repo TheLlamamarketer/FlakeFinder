@@ -51,7 +51,7 @@ small sweeps around the current focus.
 1. Read the initial height, verify the physical Nikon instrument and read the active objective and Z units, then start the real camera. The stack checks the objective again before each pass and before returning. The stack uses the installed Nikon IDispatch interface and connects to the selected physical controller before checking the nosepiece.
 2. At 50× with the qualified manual full-frame RGB24 settings (40 ms/gain 100 or 60 ms/gain 200, trigger off, shutter delay 22.933 ms), consecutive nonzero moves up to 0.30 µm use continuous acquisition. Open the Tango connection for XY and rotation readback on COM7 or select it with `--xy-port`. A live Z readback confirms each height and pose checks bracket blocks of up to six short moves. Other profiles, large moves and repeated heights use a stationary capture. Use `--stationary` for a matched reference or `--settle 0.4` to request a longer stable-readback interval. Readback tolerance must remain below half a step.
 3. Acquire two distinct frames at each height and check that the camera settings stay fixed. The console and `stack.json` record the selected method and reason. The `fast_block` field identifies actual continuous samples. [Measured timing comparison](reports/2026-11-27_SESSION_HANDOFF.md#friday-stack-timing-and-exposure-follow-up)
-4. Save the original RGB/gray crop from **each** measurement as lossless PNG, together with metadata, timing and sharpness. No deliberate degradation blur is applied to the real image. Gaussian-derivative convolution includes its own smoothing.
+4. Save the original RGB/gray crop from **each** measurement as uncompressed TIFF, together with metadata, timing and sharpness. No deliberate degradation blur is applied to the real image. Gaussian-derivative convolution includes its own smoothing.
 5. Repeat the same heights in reverse, then return to the initial height after a successful acquisition. This is not a backlash-compensated sweep: direction dependence is part of what we want to learn.
 6. Average the two crops pixel by pixel and fit the resulting focus score from each height separately for each direction and metric. `--repeats 1` scores a single crop. Save and plot both curves. `best_sample.png` contains the original full frame with the highest individual Gaussian-derivative score.
 
@@ -68,7 +68,7 @@ Open the printed run folder:
 | `SUMMARY.md` | Whether acquisition finished, peak positions, boundary/flat/multiple-peak flags and direction difference |
 | `focus_curves.png` | Tenengrad versus second-derivative-of-Gaussian energy across measured Z, forward and reverse |
 | `measurements.csv` | Requested and actual Z, each repeat's score, acquisition time, move/settle time, brightness and clipped channel fraction |
-| `roi_*.png` | Real cross appearance at every height/repeat; retains data for trying other metrics/sigmas at home |
+| `roi_*.tif` | Real cross appearance at every height/repeat; retains data for trying other metrics/sigmas at home |
 | `stack.json` | Complete settings, ROI coordinates, per-frame camera metadata, partial progress and errors |
 | `best_sample.png` | Best observed full frame or crop by a single LoG measurement, according to the output option |
 | `run.json` | Source hashes and run timestamp |
@@ -81,9 +81,9 @@ The LoG score is mean squared convolution with `Gxx + Gyy`, using sigma 1 pixel 
 
 ## 5. Storage and failures
 
-The example produces 66 crops plus one full PNG, not 66 full TIFFs. At RGB8 the uncompressed pixel payload is approximately 52 MB of crops plus 17.7 MB for the best full frame; PNG size depends on image content. `--repeats 1` reduces storage but removes within-height repeat information. Crops up to 1024 pixels per side are supported; use a larger ROI only when needed.
+The example produces 66 TIFF crops and one full-frame PNG preview. At RGB8 the uncompressed pixel payload is approximately 52 MB of crops plus 17.7 MB for the best full frame; PNG size depends on image content. `--repeats 1` reduces storage but removes within-height repeat information. Crops up to 1024 pixels per side are supported; use a larger ROI only when needed.
 
-Acquisition defaults to local storage. Copy useful runs into `results/focus_stacks/` afterward. Add `--full-frames` to keep one full PNG per sampled height and direction alongside the crops. Use `--crop-only` to keep the same fixed ROI in every output image, including `best_sample.png`. Timing columns distinguish move/settle and acquisition/readback from image encoding and writing. Total runtime includes writes.
+Acquisition defaults to local storage. Copy useful runs into `results/focus_stacks/` afterward. Add `--full-frames` to keep one full TIFF per sampled height and direction alongside the TIFF crops. The stack generates its PNG preview after acquisition. Use `--crop-only` to keep the same fixed ROI in every output image, including `best_sample.png`. Timing columns distinguish move/settle and acquisition/readback from image encoding and writing. Total runtime includes writes.
 
 For ordinary exceptions, a short failure summary and all completed measurements remain. For native termination, `stack.json` and the initial INCOMPLETE summary identify the last requested operation; absence of completion is not a pass. Do not infer that the microscope itself is defective. Bring the entire compact run folder home, including incomplete runs.
 

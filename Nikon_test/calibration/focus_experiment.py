@@ -14,7 +14,7 @@ import numpy as np
 
 from .camera import ConstantSettings, NikonCamera
 from .focus import estimate_focus, stack_sigma, tenengrad
-from .images import gray, write_json, write_png as save_png
+from .images import gray, write_json, write_png as save_png, write_tiff
 from .imaging_profile import exposure_predictions
 from .log_backends import grayscale_energy as log_energy
 from .local_output import local_run_path
@@ -289,18 +289,18 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
                    'log_energy':log_energy(crop,args.sigma,log_backend), 'tenengrad':tenengrad(crop),
                    'mean':float(gray(crop).mean()),
                    'clipped_channel_fraction':float(np.mean(crop == np.iinfo(crop.dtype).max)),
-                   'path':f'roi_{index:04d}.png'}
+                   'path':f'roi_{index:04d}.tif'}
             if repeat:
                 row.update(move_settle_s=0., acquire_readback_s=0.)
             if combined_log is not None:
                 row.update(combined_log_energy=combined_log, combined_tenengrad=combined_tenengrad)
             row['score_s'] = time.perf_counter()-start_scoring
-            save_png(out/row['path'], crop)
+            write_tiff(out/row['path'], crop, frame.metadata)
             if getattr(args, 'full_frames', False):
                 row['full_frame_path'] = ''
                 if repeat == 0:
-                    row['full_frame_path'] = f'full_{index:04d}.png'
-                    save_png(out/row['full_frame_path'], frame.pixels)
+                    row['full_frame_path'] = f'full_{index:04d}.tif'
+                    write_tiff(out/row['full_frame_path'], frame.pixels, frame.metadata)
             records.append((row, frame.metadata))
             if best_at_height is None or row[selected_curve] > best_at_height[0]:
                 pixels = crop if crop_only else frame.pixels

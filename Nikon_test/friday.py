@@ -304,7 +304,7 @@ def parser():
     stack.add_argument("--envelope", type=Path)
     stack.add_argument("--scope", choices=("local", "scan"), default="local")
     stack.add_argument("--roi", type=int, nargs=4)
-    stack.add_argument("--full-frames", action="store_true", help="Also keep one full PNG per sampled height and direction")
+    stack.add_argument("--full-frames", action="store_true", help="Also keep one full TIFF per sampled height and direction")
     stack.add_argument("--approve-motion", action="store_true", required=True)
     obj = sub.add_parser("objectives", help="Fit pixel matrix, XY/Z offsets and focus width offline")
     obj.add_argument("observations", type=Path)

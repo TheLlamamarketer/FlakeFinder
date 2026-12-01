@@ -22,6 +22,7 @@ from .calibration.images import read_image, write_json, write_png, write_tiff
 from .calibration.imaging_profile import exposure_predictions
 from .calibration.map_preview import OperatorStop
 from .calibration.map_recipe import Z_SCALE, Z_TOL, check_xy, example, finite_array, read_recipe, snapped_z
+from .calibration.motion import wait_at
 from .calibration.objective_review import observation, profile, verify_profile
 from .calibration.recover_scan import Scan, check_order
 from .friday import check_pose, read_pose
@@ -31,6 +32,7 @@ from .recover_map import devices
 LUNCH_SECONDS = 55 * 60
 DISK_RESERVE = 512 * 1024**2
 FOCUS_STEPS = {5:3.,10:.5,20:.25,50:.2}
+COORDINATED_PROFILES = {10: ((1.10, .80), .85, 30000), 20: ((.55, .40), .45, 35000)}
 
 
 def utc():
@@ -177,10 +179,18 @@ def build(args):
                 focus_metric=args.focus_metric,focus_sigma_px=stack_sigma(mag,target_type,args.focus_sigma,1.),
                 focus_target_type=target_type,focus_require_five=args.require_five,
                 kind=args.kind if candidates is not None else None, template=template,
-                grid_axes=args.grid, png_compression=args.png_compression,capture_guard=args.guard)
-    if getattr(args, "image_format", "png") == "tiff":
+                grid_axes=args.grid, png_compression=0 if args.png_compression is None else args.png_compression,
+                capture_guard=args.guard)
+    if (getattr(args, "image_format", None) or ("png" if args.png_compression is not None else "tiff")) == "tiff":
         plan["image_format"] = "tiff"
-    if getattr(args, "background_writes", False):
+    coordinated = getattr(args, "coordinated", None)
+    if coordinated is None and not targeted and args.guard == "standard":
+        coordinated = coordinated_plan_supported(plan)
+    if coordinated:
+        plan["coordinated"] = True
+        plan["capture_guard"] = "next"
+        plan["skip_early_frame"] = True
+    if coordinated or getattr(args, "background_writes", False):
         plan["background_writes"] = True
     if args.output.exists():
         raise FileExistsError(args.output)
@@ -206,7 +216,7 @@ def check(plan):
     if plan.get("background_writes") and (plan.get("focus_half_um") or plan.get("direction_diagnostic")):
         raise ValueError("Background writes require an ordinary raster")
     if plan.get("capture_guard") == "next" and (plan.get("focus_half_um") or plan.get("direction_diagnostic")):
-        raise ValueError("Next-frame capture is restricted to ordinary raster pilots")
+        raise ValueError("Next-frame capture requires an ordinary raster")
     if cfg["objective"] != start["objective"]:
         raise ValueError("Plan objective differs from the starting observation")
     limits = plan["envelope"]["scopes"]["scan"]
@@ -215,6 +225,8 @@ def check(plan):
     if (any(plan["envelope"][key] != start[key] for key in ("mounting_id", "slot", "objective", "stage_rotation_unit_code"))
             or abs(plan["envelope"]["stage_rotation_deg"]-start["stage_rotation_deg"]) > .02):
         raise ValueError("Plan envelope identity differs from the starting observation")
+    if plan.get("coordinated") and not coordinated_plan_supported(plan):
+        raise ValueError("Coordinated mode requires an ordinary raster within measured motion and exposure limits")
     prev = start["stage_mm"]
     check_xy(prev, cfg)
     snapped_z(start["z_um"], cfg["z_bounds_um"])
@@ -233,6 +245,63 @@ def check(plan):
                 snapped_z(bound, cfg["z_bounds_um"])
             check_xy([x, y], cfg)
         prev = x, y
+
+
+def coordinated_leg_supported(source, source_z, site, objective, allowance=1e-8):
+    xy_max, z_max, _ = COORDINATED_PROFILES[objective]
+    delta = abs(np.subtract(site["xy_mm"], source))
+    return bool(np.all(delta <= np.asarray(xy_max) + allowance)
+                and abs(site["z_um"] - source_z) <= z_max + allowance)
+
+
+def coordinated_plan_supported(plan):
+    objective = plan["recipe"]["objective"]
+    if objective not in COORDINATED_PROFILES or plan.get("focus_half_um") or plan.get("direction_diagnostic"):
+        return False
+    if plan.get("image_format") != "tiff":
+        return False
+    camera = plan["profile"]
+    if camera["exposure_mode"] != 2 or not 0 < camera["exposure_us"] <= COORDINATED_PROFILES[objective][2]:
+        return False
+    sites = plan["sites"]
+    return (all(s["approach_um"] is None for s in sites) and all(
+        coordinated_leg_supported(a["xy_mm"], a["z_um"], b, objective)
+        for a,b in zip(sites, sites[1:])))
+
+
+def move_coordinated(scan, pool, live, site):
+    source = np.asarray(live["stage_mm"])
+    target = np.asarray(site["xy_mm"])
+    z_target = site["z_um"]
+    if not coordinated_leg_supported(source, live["z_um"], site, scan.cfg["objective"], allowance=.0005):
+        raise ValueError("Live raster move exceeds the measured coordinated limits")
+    check_xy(target, scan.cfg)
+    scan.z.check(z_target)
+    lo, hi = np.minimum(source,target)-.003, np.maximum(source,target)+.003
+
+    def vector():
+        delta = target-source
+        if np.max(abs(delta)) <= .0005:
+            return
+        command = f"mor {delta[0]:.9f} {delta[1]:.9f}\r\n".encode("ascii")
+        if scan.xy.serial.write(command) != len(command):
+            raise RuntimeError("Incomplete Tango vector write")
+
+        def transit():
+            actual = np.asarray(scan.xy.position_native())
+            check_xy(actual, scan.cfg)
+            if np.any((actual < lo) | (actual > hi)):
+                raise RuntimeError(f"Unexpected Tango vector transit: {actual}")
+            return actual
+
+        wait_at(transit, target, .0005, 4., .05)
+
+    scan.motion_started = True
+    task = pool.submit(vector)
+    if abs(z_target - live["z_um"]) > Z_TOL:
+        scan.z.move(z_target, expected_z=live["z_um"], dwell_s=.1)
+    task.result(timeout=5.)
+    scan.xy_mm, scan.z_um = target, z_target
 
 
 def tile_disk_bytes(plan):
@@ -275,6 +344,8 @@ def show(plan):
     heights = [z for s in sites for z in (s["z_um"], s["approach_um"]) if z is not None]
     print(f'{cfg["objective"]}x: {len(sites)} tiles, Z {min(heights):.2f}–{max(heights):.2f} um, '
           f'XY {cfg["xy_bounds_mm"]} mm, route approval code {approval(plan)}')
+    if plan.get("coordinated"):
+        print(f'Coordinated tile moves, {plan["capture_guard"]} frame selection and background TIFF writes.')
     legs = np.abs(np.diff([plan["start"]["stage_mm"], *[s["xy_mm"] for s in sites]],axis=0)) > .0005
     print(f"XY legs {int(legs.sum())}, including {int(legs.all(axis=1).sum())} two-axis transitions. "
           "Measure sustained throughput with the exact-mode pilot.")
@@ -294,6 +365,7 @@ def speed_plan(args):
     variant = dict(base,start=start,sites=base["sites"][:args.count],capture_guard=args.guard,
                    png_compression=args.png_compression if args.png_compression is not None else base.get("png_compression",3),
                    speed_baseline=approval(base),made_utc=utc())
+    check(variant)
     write_json(args.output,variant)
     show(variant)
 
@@ -418,9 +490,15 @@ def validate_focus(scan, plan, site, folder, predicted_pair, pose, template=None
     for pair in (predicted_pair, fitted) + ((ordinary_pair,) if ordinary_pair else ()):
         a,b = [f.pixels[y:y+h,x:x+w] for f, _, _ in pair]
         scores.append(stack_score(cv2.addWeighted(a,.5,b,.5,0),settings.focus_metric,settings.sigma))
-    for index, (frame, _, _) in enumerate(fitted, 1):
-        write_png(folder/f"fitted_{index}.png", frame.pixels, frame.metadata)
+    suffix = "tif" if plan.get("image_format") == "tiff" else "png"
+    fitted_images = [f"fitted_{index}.{suffix}" for index in range(1, len(fitted)+1)]
+    for name, (frame, _, _) in zip(fitted_images, fitted, strict=True):
+        if suffix == "tif":
+            write_tiff(folder/name, frame.pixels, frame.metadata)
+        else:
+            write_png(folder/name, frame.pixels, frame.metadata)
     return dict(status="measured", fitted_um=curve["z_um"], fitted_capture_um=fitted[-1][2],
+                fitted_images=fitted_images,
                 metric=settings.focus_metric,sigma_px=settings.sigma,
                 measured_minus_predicted_um=curve["z_um"]-site["z_um"],
                 retained_sharpness=scores[0]/scores[1] if scores[1] else None,feature=feature,direction=direction,
@@ -495,9 +573,10 @@ def acquire(args):
     stop_at = begin + 60*args.minutes - reserve if args.lunch else float("inf")
     background = plan.get("background_writes", False)
     writer_context = ThreadPoolExecutor(max_workers=1) if background else nullcontext()
+    motion_context = ThreadPoolExecutor(max_workers=1) if plan.get("coordinated") else nullcontext()
     try:
-        with devices(cfg, None, True, False) as (camera, xy, z, verify, slot), (
-            out/"events.jsonl").open("a", encoding="utf-8") as stream, writer_context as writer:
+        with devices(cfg, None, True, getattr(args, "preview", False)) as (camera, xy, z, verify, slot), (
+            out/"events.jsonl").open("a", encoding="utf-8") as stream, writer_context as writer, motion_context as motion_pool:
             if slot != plan["start"]["slot"]:
                 raise RuntimeError("Objective differs from the approved route")
             check_pose(fresh_pose(xy,z,verify), expected_pose)
@@ -550,6 +629,8 @@ def acquire(args):
                     if monotonic() + (tile_budget or 0) >= stop_at:
                         run["status"] = "time_limit"
                         break
+                    if getattr(args, "preview", False):
+                        camera.checkpoint()
                     started = monotonic()
                     disk_check(out, 1, plan)
                     scan.site = site
@@ -559,13 +640,19 @@ def acquire(args):
                     check_pose(live, expected_pose)
                     check_xy(live["stage_mm"],cfg)
                     z.check(live["z_um"])
-                    scan.move_xy(np.array(site["xy_mm"]), checked_start=live["stage_mm"])
-                    after_xy = monotonic()
                     diagnostic = plan.get("direction_diagnostic")
                     ordinary_from = scan.z_um
-                    for target in (None if diagnostic else site["approach_um"], site["z_um"]):
-                        if target is not None and target != scan.z_um:
-                            scan.move_z(target)
+                    concurrent = motion_pool is not None and site["id"] != plan["sites"][0]["id"]
+                    if concurrent:
+                        move_coordinated(scan, motion_pool, live, site)
+                        after_xy = monotonic()
+                    else:
+                        scan.move_xy(np.array(site["xy_mm"]), checked_start=live["stage_mm"])
+                        after_xy = monotonic()
+                        ordinary_from = scan.z_um
+                        for target in (None if diagnostic else site["approach_um"], site["z_um"]):
+                            if target is not None and target != scan.z_um:
+                                scan.move_z(target)
                     after_z = monotonic()
                     finish_pending()
                     actual = None
@@ -579,6 +666,8 @@ def acquire(args):
                         return np.asarray(actual["stage_mm"]), actual["z_um"]
 
                     options = {"unguarded": True} if plan.get("capture_guard") == "next" else {}
+                    if options and plan.get("skip_early_frame"):
+                        camera.next_frame(10)
                     pair = scan.frames(("fresh", "repeat"), "raster", read_position=verify_capture_pose,
                                        exposure_metadata=pinned, **options)
                     ordinary_pair = None
@@ -602,6 +691,8 @@ def acquire(args):
                     row = dict(site, actual=actual, images=images, frames=[f.metadata for f, _, _ in pair],
                                recorded_utc=utc(), timings_s=dict(xy=after_xy-started, z=after_z-after_xy,
                                    frames=after_pair-after_z))
+                    if concurrent:
+                        row["timings_s"]["coordinated_motion"] = after_xy-started
                     compression = plan.get("png_compression",3)
                     if writer is not None:
                         pending = writer.submit(save_raster_pair, paths, pair, compression), row, folder, started
@@ -610,8 +701,11 @@ def acquire(args):
                     save_raster_pair(paths, pair, compression)
                     if ordinary_pair:
                         for n,(frame,_,_) in enumerate(ordinary_pair,1):
-                            write_png(folder/f"ordinary_{n}.png",frame.pixels,frame.metadata,
-                                      compression=plan.get("png_compression",3))
+                            path = folder/f"ordinary_{n}.{suffix}"
+                            if suffix == "tif":
+                                write_tiff(path,frame.pixels,frame.metadata)
+                            else:
+                                write_png(path,frame.pixels,frame.metadata,compression=compression)
                     row["timings_s"]["storage"] = monotonic()-after_pair
                     if diagnostic:
                         row["ordinary_from_z_um"] = ordinary_from
@@ -677,10 +771,12 @@ def main(argv=None):
     p.add_argument("--overlap", type=float, default=.2)
     p.add_argument("--grid", choices=("stage","camera"), default="stage", help="Grid axes (default: stage)")
     p.add_argument("--guard",choices=("standard","pinned"),default="standard")
-    p.add_argument("--image-format", choices=("png", "tiff"), default="png", help="Lossless original frame format")
+    p.add_argument("--image-format", choices=("png", "tiff"), help="Lossless original frame format (default TIFF)")
+    p.add_argument("--coordinated", action=argparse.BooleanOptionalAction,
+                   help="Overlap verified XY and Z and take the next pair (automatic for qualified raster plans)")
     p.add_argument("--background-writes", action="store_true", help="Overlap lossless pair writes with the next move")
-    p.add_argument("--png-compression", type=int, choices=(0,1,3), default=0,
-                   help="Lossless PNG compression (default 0 for acquisition speed)")
+    p.add_argument("--png-compression", type=int, choices=(0,1,3),
+                   help="Select PNG instead of TIFF unless --image-format is explicit (default PNG level 0)")
     p.add_argument("--approach", type=float, default=0.)
     p.add_argument("--focus-half", type=float, help="Local focus calibration half-width at each target")
     p.add_argument("--focus-metric",choices=STACK_METRICS,default="opencv_cached")
@@ -695,6 +791,7 @@ def main(argv=None):
     p.add_argument("--approve", required=True)
     p.add_argument("--pilot", type=int)
     p.add_argument("--resume", action="store_true")
+    p.add_argument("--preview", action="store_true", help="Show live acquisition with Pause and Stop run controls")
     p.add_argument("--lunch", action="store_true")
     p.add_argument("--unattended-permitted", action="store_true")
     p.add_argument("--limit",type=int,help="Capture this many of the next approved targets")
@@ -709,7 +806,7 @@ def main(argv=None):
     for name in ("baseline","start","output"):
         p.add_argument(name,type=Path)
     p.add_argument("--count",type=int,default=16)
-    p.add_argument("--guard",choices=("standard","pinned"),default="pinned")
+    p.add_argument("--guard",choices=("standard","pinned","next"),default="pinned")
     p.add_argument("--png-compression",type=int,choices=(0,1,3))
     args = parser.parse_args(argv)
     if args.command == "plan":

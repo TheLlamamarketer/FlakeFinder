@@ -44,6 +44,8 @@ Compare-MondaySpeed scan20
 Invoke-FFLab -m Nikon_test.monday_campaign throughput $MondayRoot "$MondayRoot/throughput-$(Get-Date -Format HHmmssfff)"
 ```
 
+The live acquisition preview provides Pause and Stop run. Space toggles pause and Esc stops the run. The raster saves two original TIFFs per field. For ordinary supervised 10x and 20x routes within the measured step and exposure limits, the planner selects simultaneous XY and Z moves, one discarded early frame after stable position readback, followed by two saved frames and background TIFF writes. The first positioning move is sequential. The plan review prints the selected mode. Use `Invoke-MondayRaster 20 -PilotOnly -ForLunch` to create a guarded plan that can continue through the later unattended workflow.
+
 The timing JSON preserves both runs and score comparisons. A fresh plan with `Invoke-MondayRaster 20 -Pinned` is available after the matched profile passes. It gets its own pilot and approval. Retain the conservative camera guard for fault recovery. Lower motion/stability waits, compensated Z changes or new coordinated moves require their own reviewed optical and controller experiment; the matched trial does not change those settings.
 
 ## E02 · Cross B overview, outline and targets
@@ -121,7 +123,7 @@ Invoke-MondayEdges -Visual
 
 ```powershell
 Invoke-MondayRaster 10
-Invoke-MondayRaster 20 -PilotOnly
+Invoke-MondayRaster 20 -PilotOnly -ForLunch
 # If 20x is complete, or for the 50x fallback candidate:
 Invoke-MondayRaster 50 -Region -PilotOnly
 ```

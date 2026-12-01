@@ -1,6 +1,7 @@
 """Mocked command execution for the Monday raster and its output consumers."""
 
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -137,6 +138,9 @@ def test_monday_plan_pilot_resume_products_and_validation(tmp_path, monkeypatch)
     assert invoke("run",validation,output,"--approve",code)==0
     assert raster.read_recipe(output/"run.json")["tiles"][0]["focus_check"]["status"] == "measured"
     focus(["review",str(plane),str(tmp_path/"focus-review"),"--validation",str(output)])
+    focus_review = raster.read_recipe(tmp_path/"focus-review"/"validation.json")
+    fitted_path = Path(focus_review["validation"][0]["fitted_image"])
+    assert fitted_path.suffix == ".tif" and fitted_path.is_file()
     assert (tmp_path/"focus-review/focus-plane.pdf").is_file()
     assert (tmp_path/"focus-review/predicted-vs-refocused.pdf").is_file()
 
@@ -158,7 +162,7 @@ def test_monday_plan_pilot_resume_products_and_validation(tmp_path, monkeypatch)
     assert len(report["validation"])==3
     first=raster.read_recipe(direction/"run.json")["tiles"][0]
     assert first["focus_check"]["feature"]["correlation"]>.9
-    assert (direction/first["images"][0]).with_name("ordinary_1.png").is_file()
+    assert (direction/first["images"][0]).with_name("ordinary_1.tif").is_file()
     monkeypatch.setattr(campaign,"view_pick",lambda *_:np.array([[100,90],[115,100]]))
     campaign.main(["flakes",str(output),str(tmp_path/"flake-review")])
     assert (tmp_path/"flake-review/contrast-and-cnr.csv").is_file()
@@ -311,3 +315,39 @@ def test_monday_exposure_switch_and_transfer_review(tmp_path,monkeypatch):
         write_json(handoff/name/"observation.json",dict(start,mounting_id=id))
     campaign.main(["handoff",str(handoff),str(handoff/"review.json")])
     assert raster.read_recipe(handoff/"review.json")["return_xy_delta_um"]==[0,0]
+
+def test_coordinated_recipe_respects_measured_step_and_exposure_limits():
+    sites = [
+        dict(xy_mm=[43., 29.], z_um=626., approach_um=None),
+        dict(xy_mm=[43.5, 29.38], z_um=625.55, approach_um=None),
+    ]
+    plan = dict(recipe={"objective": 20}, profile={"exposure_mode": 2, "exposure_us": 16000},
+                sites=sites, image_format="tiff")
+    assert raster.coordinated_plan_supported(plan)
+    assert not raster.coordinated_plan_supported(dict(plan, profile={"exposure_mode": 0, "exposure_us": 16000}))
+    assert not raster.coordinated_plan_supported(dict(plan, profile={"exposure_mode": 2, "exposure_us": 40000}))
+    assert not raster.coordinated_plan_supported(dict(plan, recipe={"objective": 50}))
+    sites[1]["z_um"] = 625.50
+    assert not raster.coordinated_plan_supported(plan)
+    sites[1]["z_um"] = 625.55
+    sites[1]["xy_mm"] = [43.56, 29.38]
+    assert not raster.coordinated_plan_supported(plan)
+
+def test_progress_manifest_retries_a_transient_windows_rename_lock(tmp_path, monkeypatch):
+    destination = tmp_path / "run.json"
+    real_replace = Path.replace
+    calls = []
+
+    def replace(src, target):
+        calls.append(target)
+        if len(calls) == 1:
+            error = PermissionError("locked by progress reader")
+            error.winerror = 5
+            raise error
+        return real_replace(src, target)
+
+    monkeypatch.setattr(Path, "replace", replace)
+    write_json(destination, {"tiles": 370})
+    assert calls == [destination, destination]
+    assert raster.read_recipe(destination) == {"tiles": 370}
+    assert not destination.with_suffix(".json.tmp").exists()
