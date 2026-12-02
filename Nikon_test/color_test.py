@@ -72,12 +72,23 @@ def sample_stats(pixels, args):
     return stats
 
 
+# DSCamFeature.h, ECamPresetsId. These are scene codes in CAM_ImageInfo.
+SCENE_PRESETS = {"wafer-ic": 16, "linear": 80}
+
+
 def stationary(camera, args, out, result):
     initial = camera.fresh_frame()
     metadata = initial.metadata
     ConstantSettings().check(initial)
     if metadata["color"] != 1:
         raise ValueError("Select RGB24 before running the color test")
+    expected = getattr(args, "expect_scene", None)
+    scene = processing_codes(metadata)["scene"]
+    if expected is not None:
+        result["expected_scene"] = expected
+        result["initial_scene_code"] = scene
+        if scene != SCENE_PRESETS[expected]:
+            raise RuntimeError(f"Expected {expected} scene code {SCENE_PRESETS[expected]}, received {scene}")
     exposure = metadata["exposure_us"]
     gain = metadata["gain"]
     rgb = white_balance_codes(metadata)
@@ -319,6 +330,8 @@ def main(argv=None):
                 mode.add_argument("--rb", type=int, nargs=2, required=True)
             elif name == "exposure":
                 mode.add_argument("--ms", type=float, nargs="+", required=True)
+                mode.add_argument("--expect-scene", choices=SCENE_PRESETS,
+                                  help="Require the scene preset in delivered metadata before the sweep")
             elif name == "gain":
                 mode.add_argument("--codes", type=int, nargs="+", required=True)
             elif name == "stability":
