@@ -1,0 +1,245 @@
+FLAKEFINDER — DEC 04 REMAINING TESTS
+Replaces dec04-next-commands-v2.txt AND dec04-edge-recovery.txt.
+Copy each numbered PowerShell block into the same terminal, in order.
+Do not execute the entire text file. No Read-Host prompts or settings to type.
+A failed block: keep its files, send the error, do not repeat motion blindly.
+
+1. SETUP + INVENTORY (no hardware motion)
+Use the microscope PC. Keep the same chip and mounting/rotation as the final
+raster. If it has changed, do not execute the motion blocks. Release other
+camera/stage clients before Python capture. Leave all interlocks enabled.
+
+cd 'Z:\PO BOX\Alexander\flakefinder'
+$ErrorActionPreference='Stop'
+if($env:COMPUTERNAME -ine 'BOLOTIN18'){throw 'Use the microscope PC'}
+$env:PYTHONPATH=$PWD.Path
+$old='C:\src\flakefinder\dec04-candidate'
+$w=Join-Path $old ('remaining-'+(Get-Date -Format yyyyMMdd-HHmmss))
+New-Item -ItemType Directory -Path $w | Out-Null
+$mount='dec04-R61.113'
+$env20=Join-Path $old 'final-raster-20x\tiff-envelope.json'
+$env50=Join-Path $old 'edge-linear-final\pilot-retry-2-envelope-live.json'
+function ff { python @args; if ($LASTEXITCODE -ne 0) { throw "Python failed: $LASTEXITCODE" } }
+function freeclients { if(Get-Process | Where-Object {$_.ProcessName -match 'LabVIEW|NIS-Elements|NISBR|KsCam'}){throw 'Close the competing acquisition client first'}; if(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {$_.CommandLine -match 'calibration\s+view|predicted_raster\s+run|recover_map.*scan|friday\s+stack'}){throw 'Another Python acquisition client is active'} }
+Get-ChildItem $old -Directory | Select-Object Name,LastWriteTime | Out-File "$w\inventory.txt" -Width 200
+Get-Content $env20,$env50
+Get-PSDrive C | Select-Object Used,Free
+
+The existing envelopes are from today's actual final raster and edge run.
+Check that the physical fixture, mount and clearance still agree; the code
+checks objective, slot, rotary readback and numeric limits on every stack.
+Do not reuse them after remounting. No new approval numbers are invented.
+Leave at least 5 GB free for the optional full-frame stacks below.
+
+2. DARKFIELD INTERFACE DISCOVERY (no camera capture or movement)
+This creates the report directly; no separate Python file needed. It only
+reads COM type declarations. No guessed setter, Connect or illumination move.
+Send darkfield-interface.json if automatic switching is wanted. A failed
+probe is not a reason to block the rest of the tests.
+
+freeclients
+@'
+import json,sys
+from pathlib import Path
+import pythoncom
+from Nikon_test.calibration.nikon_dispatch import open_nikon
+out=Path(sys.argv[1]); result={'interfaces':[], 'libraries':[], 'errors':[]}
+def describe(info):
+    row={'name':info.GetDocumentation(-1)[0], 'attributes':repr(info.GetTypeAttr()), 'members':[], 'variables':[]}
+    for getter,key in ((info.GetFuncDesc,'members'),(info.GetVarDesc,'variables')):
+        for i in range(512):
+            try: d=getter(i)
+            except Exception: break
+            try: row[key].append({'names':list(info.GetNames(d[0])), 'descriptor':repr(d), 'documentation':repr(info.GetDocumentation(d[0]))})
+            except Exception as e: row[key].append({'index':i,'error':str(e)})
+    return row
+pythoncom.CoInitialize()
+owner=device=None
+try:
+    owner=open_nikon()
+    objects=[('NikonLv',owner)]
+    try:
+        device=owner.Device
+        objects.append(('Device',device))
+    except Exception as e: result['errors'].append(str(e))
+    seen=set()
+    for label,obj in objects:
+        try:
+            info=obj._oleobj_.GetTypeInfo()
+            result['interfaces'].append({'object':label,**describe(info)})
+            lib,_=info.GetContainingTypeLib(); identity=repr(lib.GetLibAttr())
+            if identity in seen: continue
+            seen.add(identity)
+            item={'name':repr(lib.GetDocumentation(-1)), 'types':[]}; result['libraries'].append(item)
+            for i in range(lib.GetTypeInfoCount()):
+                try: item['types'].append(describe(lib.GetTypeInfo(i)))
+                except Exception as e: item['types'].append({'index':i,'error':str(e)})
+        except Exception as e: result['errors'].append([label,str(e)])
+except Exception as e: result['errors'].append(str(e))
+finally:
+    objects=[]; owner=device=None
+    pythoncom.CoUninitialize()
+    out.write_text(json.dumps(result,indent=2),encoding='utf-8')
+print(out)
+'@ | python - "$w\darkfield-interface.json"
+if($LASTEXITCODE){throw 'COM probe failed'}
+
+3. BRIGHTFIELD REFERENCE AND FOCUS (20x)
+The last raster already used 20x. If still there, use the present flake field.
+Only if necessary, manually center a feature and roughly focus it in normal
+broadband brightfield. No aperture/lamp settings to enter. Close the UI.
+The camera profile and XYZ/R are recorded from the hardware. This is the
+same field to use in darkfield. The stack is optional if time is short.
+
+freeclients
+ff -m Nikon_test.friday point 20 "$w\BF" --mounting $mount --feature matched-flake-field --illumination 'BF broadband; lamp/aperture not recorded' --exclusive
+explorer "$w\BF"
+
+Only if the observation shows a useful centered feature, and the +/-4 um
+Z range and return are physically cleared within the existing 20x envelope:
+
+ff -m Nikon_test.friday stack "$w\BF" "$w\BF-stack" --half 4 --step .5 --roi 928 512 1024 1024 --sigma 2 --stationary --full-frames --envelope $env20 --scope scan --approve-motion
+
+4. DARKFIELD REFERENCE (same field, one manual optical switch)
+Automatic BF/DF switching is NOT yet verified in the uploaded source.
+If the controller probe has not established a usable command, either skip
+this section or use the normal controller UI to select DF ON THE SAME 20x
+objective, without changing XYZ/R. Only if the objective supports DF.
+Close the UI again before copying the block. Do not refocus yet.
+
+freeclients
+ff -m Nikon_test.friday point 20 "$w\DF" --mounting $mount --feature matched-flake-field --illumination 'DF broadband; lamp/aperture not recorded' --exclusive
+$bf=Get-Content "$w\BF\observation.json" -Raw | ConvertFrom-Json
+$df=Get-Content "$w\DF\observation.json" -Raw | ConvertFrom-Json
+$bf,$df | Select-Object objective,slot,stage_mm,z_um,stage_rotation_deg,white_balance_rgb,processing | ConvertTo-Json -Depth 6
+$bf.metadata,$df.metadata | Select-Object exposure_us,gain,exposure_mode,trigger_mode | Format-Table
+explorer "$w\DF"
+python -c "from Nikon_test.friday import check_pose; from Nikon_test.calibration.objective_review import observation; from pathlib import Path; import sys; p=Path(sys.argv[1]); check_pose(observation(p/'DF'),observation(p/'BF')); print('Matched XYZ/R verified')" $w
+if($LASTEXITCODE){throw 'BF/DF poses differ; do not treat as a matched pair'}
+
+5. DARKFIELD EXPOSURE AND STACK (optional, after successful DF capture)
+The following exposure ladder automatically reads the current camera profile,
+uses the actual recorded pose and restores the original exposure afterward.
+No exposure or ROI input needed. It takes 3 full frames per exposure. This
+is not a matched-exposure comparison except for the baseline if BF/DF match.
+If the DF image has no useful signal, this is particularly valuable.
+
+freeclients
+$df=Get-Content "$w\DF\observation.json" -Raw | ConvertFrom-Json
+$pose=@($df.stage_mm[0],$df.stage_mm[1],$df.z_um,$df.stage_rotation_deg)
+ff -m Nikon_test.color_test exposure --objective 20 --pose @pose --rotation-code $df.stage_rotation_unit_code --illumination 'DF broadband; lamp/aperture not recorded' --confirm-exclusive-control --output-root "$w\DF-exposure" --ms 30 60 120 240 --frames 3 --return-baseline
+
+For the DF stack, automatically choose a useful exposure from the measured
+ladder: maximize the 99th-percentile signal while keeping it below 220 DN;
+reject if clipping is >=0.1% or signal is negligible. This only changes camera
+exposure. The original BF exposure can be restored in section 6.
+
+@'
+import json,sys
+from pathlib import Path
+from Nikon_test.calibration.camera import NikonCamera,white_balance_codes,ConstantSettings
+from Nikon_test.color_test import wait_for
+root=Path(sys.argv[1]); paths=list((root/'DF-exposure').rglob('results.json'))
+if len(paths)!=1: raise RuntimeError('Expected exactly one exposure results.json')
+r=json.loads(paths[0].read_text(encoding='utf-8-sig'))
+if r.get('status')!='complete': raise RuntimeError('Exposure test incomplete')
+# Use saved original TIFF pixels rather than relying on a particular stats key.
+from Nikon_test.calibration.images import read_image
+import numpy as np
+choices=[]
+for row in r['settings']:
+    pix=read_image(paths[0].parent/row['frames'][0]['image'])
+    q=float(np.max(np.percentile(pix,99,axis=(0,1))))
+    clip=float(np.max(np.mean(pix==255,axis=(0,1))))
+    if 8<=q<=220 and clip<.001: choices.append((q,int(row['exposure_us'])))
+if not choices: raise RuntimeError('No usable tested exposure; keep the original images and skip the DF stack')
+q,us=max(choices)
+with NikonCamera() as camera:
+    f=camera.fresh_frame(); ConstantSettings().check(f)
+    rgb=white_balance_codes(f.metadata); gain=f.metadata['gain']
+    camera.set_exposure(us); wait_for(camera,us,rgb,gain)
+print('DF exposure selected:',us/1000,'ms; measured p99:',q)
+'@ | python - $w
+if($LASTEXITCODE){throw 'Exposure selection failed; skip the DF stack'}
+ff -m Nikon_test.friday point 20 "$w\DF-stack-point" --mounting $mount --feature matched-flake-field --illumination 'DF broadband; lamp/aperture not recorded' --exclusive
+
+Only if the same XYZ/R is still present, the DF field has visible features,
+and the already-reviewed +/-4 um interval is physically cleared:
+
+python -c "from Nikon_test.friday import check_pose; from Nikon_test.calibration.objective_review import observation; from pathlib import Path; import sys; p=Path(sys.argv[1]); check_pose(observation(p/'DF-stack-point'),observation(p/'BF'))" $w
+if($LASTEXITCODE){throw 'DF stack pose differs from BF'}
+ff -m Nikon_test.friday stack "$w\DF-stack-point" "$w\DF-stack" --half 4 --step .5 --roi 928 512 1024 1024 --sigma 2 --stationary --full-frames --envelope $env20 --scope scan --approve-motion
+
+6. RESTORE BRIGHTFIELD BEFORE EDGE RECOVERY
+Use the normal controller UI to restore broadband BF. Close it again.
+If section 3 was completed, restore its exposure automatically, before the
+objective switch. This does not change gain/WB/scene or stage position.
+
+freeclients
+@'
+import json,sys
+from pathlib import Path
+from Nikon_test.calibration.camera import NikonCamera,white_balance_codes,ConstantSettings
+from Nikon_test.color_test import wait_for
+p=json.loads((Path(sys.argv[1])/'BF'/'observation.json').read_text(encoding='utf-8-sig'))
+with NikonCamera() as camera:
+    f=camera.fresh_frame(); ConstantSettings().check(f)
+    us=int(p['metadata']['exposure_us']); rgb=white_balance_codes(f.metadata); gain=f.metadata['gain']
+    camera.set_exposure(us); wait_for(camera,us,rgb,gain)
+print('Restored BF exposure:',us/1000,'ms')
+'@ | python - $w
+if($LASTEXITCODE){throw 'Exposure restoration failed'}
+
+7. BOTTOM EDGE RECOVERY (50x, important)
+The previous three bottom searches all had their maximum at the LOWER Z
+boundary. Do not repeat their old center or blindly change the seed plane.
+Use the normal cleared turret/XY transfer procedure (manual) to locate a
+clean bottom-edge section at 50x near the earlier region (approx X47.15,
+Y19.92 mm, only on the unchanged mount). Roughly focus the UPPER SiO2
+surface. Center a feature just inside the rim, not the sidewall/holder.
+This one manual focus and position is necessary: the prior automatic plane
+failed. No ROI coordinates, lamp settings or envelope numbers to enter.
+Close the controller UI, then record the actual pose. The following leaves
+the current camera profile intact and reads it automatically; no manual
+settings required. If the image is unusably dark/clipped, skip the stack.
+
+freeclients
+ff -m Nikon_test.friday point 50 "$w\edge-point" --mounting $mount --feature bottom-upper-surface --illumination 'BF broadband; lamp/aperture not recorded' --exclusive
+$p=Get-Content "$w\edge-point\observation.json" -Raw | ConvertFrom-Json
+$p | Select-Object objective,slot,stage_mm,z_um,stage_rotation_deg,white_balance_rgb,processing | ConvertTo-Json -Depth 6
+explorer "$w\edge-point"
+
+If the image shows upper-surface texture in the central area and the entire
++/-2 um stack and return are cleared by the existing 50x envelope:
+
+ff -m Nikon_test.friday stack "$w\edge-point" "$w\edge-stack" --half 2 --step .2 --roi 928 512 1024 1024 --sigma 2 --stationary --full-frames --envelope $env50 --scope scan --approve-motion
+Get-Content "$w\edge-stack\SUMMARY.md"
+
+This is a diagnostic focus stack, not a qualified edge-plane reconstruction.
+If the maximum is still at an endpoint, keep the full stack and report it;
+do not automatically extend the motion range. The full frames permit offline
+selection of a more specific substrate strip. No automatic XY travel here.
+
+8. EXPORT SMALL RESULTS (no hardware motion)
+Copy this whenever you need to send results. It saves a ZIP of the new JSON,
+CSV, TXT and MD files and selected diagnostic PNGs with their relative paths.
+Original raw TIFFs stay on the microscope PC. Transfer those separately later.
+
+$bundle=Join-Path $old ('remaining-summary-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.zip')
+@'
+import sys,zipfile
+from pathlib import Path
+root=Path(sys.argv[1]); out=Path(sys.argv[2])
+with zipfile.ZipFile(out,'x',zipfile.ZIP_DEFLATED) as z:
+    for p in root.rglob('*'):
+        if p.is_file() and (p.suffix.lower() in {'.json','.csv','.txt','.md'} or p.name in {'observation.png','focus_curves.png','best_sample.png'}):
+            z.write(p,p.relative_to(root))
+print(out)
+'@ | python - $w $bundle
+if($LASTEXITCODE){throw 'Summary ZIP failed'}
+explorer $old
+
+Send the remaining-summary ZIP. Do not delete the original acquisition data.
+If there is still lab time, the next priority is a manually established
+independent edge/interior reference or another broadband flake stack, not
+more spectral filter tests. Decide from these actual results first.
