@@ -113,7 +113,7 @@ function Invoke-Dec04Stack {
     # The existing stack CLI creates its output directory exclusively.
     $output = if ($Cross) { $root } else { Join-Path $root 'capture' }
     Invoke-FFLab -m Nikon_test.friday stack $site $output --scope scan --envelope $envelope --half $half `
-        --step $step --frames 2 --stationary @direction --full-frames --target-type $kind --require-five --roi @Roi --approve-motion | Out-Host
+        --step $step --frames 2 @direction --full-frames --target-type $kind --require-five --roi @Roi --approve-motion | Out-Host
     [pscustomobject]@{Start=$site; Stack="$output/stack.json"; Roi=$Roi}
 }
 function Invoke-Dec04Spectrum {

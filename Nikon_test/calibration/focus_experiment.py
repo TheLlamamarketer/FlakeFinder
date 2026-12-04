@@ -379,6 +379,15 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
             streaming=isinstance(camera, MapPreview) and verify_xy is not None,
         )
         fast_enabled = selection == 'continuous_pair'
+        require_fast = getattr(args, 'require_fast', False)
+        if require_fast and fast_enabled and any(abs(b-a) > SHORT_DWELL_MAX_UM + 1e-9
+                                                 for a, b in zip(positions, positions[1:])):
+            reason = 'step_exceeds_continuous_limit'
+        if require_fast and (not fast_enabled or reason == 'step_exceeds_continuous_limit'):
+            journal.update(sweep_frame_selection=selection, sweep_selection_reason=reason)
+            raise RuntimeError(f'Fast Z stack unavailable ({reason}). Stopped before motion.')
+        if require_fast and first_approach is None and abs(positions[0]-initial) > SHORT_DWELL_MAX_UM:
+            first_approach = float(positions[0])
         if args.repeats == 1:
             selection = 'continuous_single' if fast_enabled else 'stationary_single'
 
@@ -421,7 +430,8 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
             feedback = previous = measured_xy = None
             moves = 0
             for target in map(float, targets):
-                fast = fast_enabled and 0 < abs(target-last_target) <= SHORT_DWELL_MAX_UM + 1e-9
+                distance = abs(target-last_target)
+                fast = fast_enabled and (require_fast or distance > 0) and distance <= SHORT_DWELL_MAX_UM + 1e-9
                 finish_heights(wait=not fast)
                 if len(pending_heights) >= 2:
                     commit_height(pending_heights.popleft().result())

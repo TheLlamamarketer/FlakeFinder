@@ -211,7 +211,7 @@ class FocusExperimentTests(unittest.TestCase):
             fresh_frame = next_frame
 
         drive = Drive()
-        args = options(objective=50, half_range=.6, step=.2, fast_short_moves=True,
+        args = options(objective=50, half_range=.6, step=.2, fast_short_moves=True, require_fast=True,
                        full_frames=True)
         pose = dict(stage_mm=[43., 25.], stage_rotation_deg=0.)
         with tempfile.TemporaryDirectory() as temp, (
@@ -221,7 +221,7 @@ class FocusExperimentTests(unittest.TestCase):
             result = collect(Preview(drive), RelativeZ(drive,args), args, out, verify_xy=lambda:pose)
             self.assertEqual(result["score_input"], "mean_rgb_pixels")
             fast = [r for r in result["frames"] if r["fast_block"] is not None]
-            self.assertEqual(len(fast), 24)
+            self.assertEqual(len(fast), 28)
             self.assertTrue(all(r["pose_source"] == "in_range_before_capture" for r in fast))
             self.assertEqual(len(list(out.glob("full_*.tif"))), 14)
             self.assertEqual([p.name for p in out.glob("*.png")], ["best_sample.png"])
@@ -253,6 +253,17 @@ class FocusExperimentTests(unittest.TestCase):
             self.assertEqual(result['height_um'],78.)
             self.assertIsNone(result['relative_um'])
             self.assertIn('objective_or_sigma_differs_from_reference',result['flags'])
+
+    def test_required_fast_path_rejects_unqualified_objective_before_motion(self):
+        args = options(fast_short_moves=True, require_fast=True)
+        drive = Drive()
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(RuntimeError, 'objective_not_qualified'):
+                collect(Camera(drive), RelativeZ(drive, args), args, temp)
+            journal = json.loads((Path(temp)/'stack.json').read_text(encoding='utf8'))
+            self.assertEqual(journal['sweep_selection_reason'], 'objective_not_qualified')
+        self.assertEqual(drive.calls, [])
+        self.assertEqual(drive.aborts, 0)
 
     def test_invalid_roi_or_bounds_or_exposure_never_moves(self):
         for changes,auto in [(dict(roi=[40,40,40,40]),False),(dict(z_min=78),False),({},True)]:
