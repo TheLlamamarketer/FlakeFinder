@@ -1,0 +1,3961 @@
+{
+  "date": "2026-12-02",
+  "sample": "Flake Chip A, WSe2 on 90 nm SiO2/Si",
+  "layer_labels": {
+    "A": "1L",
+    "B": "2L",
+    "C": "1L"
+  },
+  "counts": {
+    "acquisition_frames": 2124,
+    "numerical_results": 1581
+  },
+  "manifest_conventions": {
+    "stage_units": "mm XY, um Z, degrees R",
+    "DN": "delivered digital number",
+    "missing": "empty fields or JSON null mean unavailable or inapplicable",
+    "source_paths": "archive-day-relative; original PNG files are outside this handoff unless represented as crops",
+    "contrast": "100*(signal DN / local bare substrate DN - 1); spectral contrast omitted below 10 substrate DN"
+  },
+  "camera_profiles": {
+    "mosaic5": {
+      "exposure_mode": 2,
+      "exposure_us": 40000,
+      "gain": 200,
+      "mode": 1,
+      "color": 1,
+      "width": 2880,
+      "height": 2048,
+      "trigger_mode": 0,
+      "roi_left": 1,
+      "roi_top": 1,
+      "white_balance_rgb": [
+        322,
+        100,
+        98
+      ],
+      "processing": {
+        "exposure_bias": 1,
+        "scene": 16,
+        "brightness": 0,
+        "sharpness": 0,
+        "hue": 0,
+        "saturation": 0
+      },
+      "illumination": "unfiltered current mounting",
+      "gamma": null
+    },
+    "mosaic10": {
+      "exposure_mode": 2,
+      "exposure_us": 30000,
+      "gain": 200,
+      "mode": 1,
+      "color": 1,
+      "width": 2880,
+      "height": 2048,
+      "trigger_mode": 0,
+      "roi_left": 1,
+      "roi_top": 1,
+      "white_balance_rgb": [
+        322,
+        100,
+        98
+      ],
+      "processing": {
+        "exposure_bias": 1,
+        "scene": 16,
+        "brightness": 0,
+        "sharpness": 0,
+        "hue": 0,
+        "saturation": 0
+      },
+      "illumination": "unfiltered current mounting",
+      "gamma": null
+    },
+    "mosaic20": {
+      "exposure_mode": 2,
+      "exposure_us": 16000,
+      "gain": 200,
+      "mode": 1,
+      "color": 1,
+      "width": 2880,
+      "height": 2048,
+      "trigger_mode": 0,
+      "roi_left": 1,
+      "roi_top": 1,
+      "white_balance_rgb": [
+        322,
+        100,
+        98
+      ],
+      "processing": {
+        "exposure_bias": 1,
+        "scene": 16,
+        "brightness": 0,
+        "sharpness": 0,
+        "hue": 0,
+        "saturation": 0
+      },
+      "illumination": "unfiltered current mounting",
+      "gamma": null
+    },
+    "mosaic50": {
+      "exposure_mode": 2,
+      "exposure_us": 60000,
+      "gain": 200,
+      "mode": 1,
+      "color": 1,
+      "width": 2880,
+      "height": 2048,
+      "trigger_mode": 0,
+      "roi_left": 1,
+      "roi_top": 1,
+      "white_balance_rgb": [
+        322,
+        100,
+        98
+      ],
+      "processing": {
+        "exposure_bias": 1,
+        "scene": 16,
+        "brightness": 0,
+        "sharpness": 0,
+        "hue": 0,
+        "saturation": 0
+      },
+      "illumination": "unfiltered current mounting",
+      "gamma": null
+    }
+  },
+  "objective_calibration": {
+    "5": {
+      "pixel_to_stage_um": [
+        [
+          -0.9550311665183256,
+          0.0289403383793432
+        ],
+        [
+          0.02894033837934162,
+          0.9839715048976151
+        ]
+      ],
+      "parcentric_vs_50_um": [
+        67.69999999999499,
+        32.02857142856885
+      ],
+      "overlap": 0.2,
+      "plane_source": "session\\plane5.json"
+    },
+    "10": {
+      "pixel_to_stage_um": [
+        [
+          -0.4827762184230588,
+          0.010972186782342247
+        ],
+        [
+          0.01645828017351473,
+          0.48826231181427027
+        ]
+      ],
+      "parcentric_vs_50_um": [
+        66.1117376881819,
+        4.40089855283432
+      ],
+      "overlap": 0.2,
+      "plane_source": "session\\plane10.json"
+    },
+    "20": {
+      "pixel_to_stage_um": [
+        [
+          -0.23765144454798276,
+          0.011649580615097195
+        ],
+        [
+          0.009319664492077757,
+          0.2446411929170411
+        ]
+      ],
+      "parcentric_vs_50_um": [
+        -7.681174277728076,
+        -10.47608840367431
+      ],
+      "overlap": 0.2,
+      "plane_source": "session\\plane20.json"
+    },
+    "50": {
+      "pixel_to_stage_um": [
+        [
+          -0.0975609756097598,
+          -0.0
+        ],
+        [
+          0.004355400696864277,
+          0.1071428571428612
+        ]
+      ],
+      "parcentric_vs_50_um": [
+        0.0,
+        0.0
+      ],
+      "overlap": 0.25,
+      "plane_source": "session\\plane50.json"
+    }
+  },
+  "objective_specs": {
+    "5": {
+      "NA": 0.15,
+      "name": "Nikon TU Plan Fluor EPI"
+    },
+    "10": {
+      "NA": 0.3,
+      "name": "Nikon TU Plan Fluor EPI"
+    },
+    "20": {
+      "NA": 0.4,
+      "name": "Nikon TU Plan EPI ELWD"
+    },
+    "50": {
+      "NA": 0.6,
+      "name": "Nikon TU Plan EPI ELWD"
+    },
+    "100": {
+      "NA": 0.9,
+      "name": "Nikon TU Plan Fluor BD"
+    }
+  },
+  "preflight": [
+    {
+      "objective_x": 5,
+      "pose": {
+        "stage_mm": [
+          42.8109,
+          25.6821
+        ],
+        "z_um": 641.0,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2,
+        "objective": 5,
+        "slot": 1
+      },
+      "camera": {
+        "exposure_ms": 40.0,
+        "gain_code": 200,
+        "wb_r": 322,
+        "wb_g": 100,
+        "wb_b": 98,
+        "scene_code": 16,
+        "width_px": 2880,
+        "height_px": 2048,
+        "pixel_format": "RGB24",
+        "frame_number": 7081,
+        "receipt_monotonic_s": 1561526.5
+      },
+      "frame_mean_rgb_dn": [
+        78.49605882432726,
+        74.82372555202907,
+        69.2505366007487
+      ],
+      "frame_clipping_fraction_rgb": [
+        4.8828125e-05,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "objective_x": 10,
+      "pose": {
+        "stage_mm": [
+          42.8109,
+          25.6821
+        ],
+        "z_um": 630.0,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2,
+        "objective": 10,
+        "slot": 2
+      },
+      "camera": {
+        "exposure_ms": 30.0,
+        "gain_code": 200,
+        "wb_r": 322,
+        "wb_g": 100,
+        "wb_b": 98,
+        "scene_code": 16,
+        "width_px": 2880,
+        "height_px": 2048,
+        "pixel_format": "RGB24",
+        "frame_number": 9065,
+        "receipt_monotonic_s": 1561767.484
+      },
+      "frame_mean_rgb_dn": [
+        67.8979246351454,
+        62.06958346896701,
+        54.73188934326172
+      ],
+      "frame_clipping_fraction_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "objective_x": 20,
+      "pose": {
+        "stage_mm": [
+          42.8109,
+          25.6821
+        ],
+        "z_um": 630.0,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2,
+        "objective": 20,
+        "slot": 3
+      },
+      "camera": {
+        "exposure_ms": 16.0,
+        "gain_code": 200,
+        "wb_r": 322,
+        "wb_g": 100,
+        "wb_b": 98,
+        "scene_code": 16,
+        "width_px": 2880,
+        "height_px": 2048,
+        "pixel_format": "RGB24",
+        "frame_number": 14148,
+        "receipt_monotonic_s": 1561997.546
+      },
+      "frame_mean_rgb_dn": [
+        104.83210601806641,
+        98.6047604031033,
+        83.40538787841797
+      ],
+      "frame_clipping_fraction_rgb": [
+        0.026698133680555555,
+        1.6954210069444445e-07,
+        0.0
+      ]
+    },
+    {
+      "objective_x": 50,
+      "pose": {
+        "stage_mm": [
+          42.8109,
+          25.6821
+        ],
+        "z_um": 626.15,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2,
+        "objective": 50,
+        "slot": 4
+      },
+      "camera": {
+        "exposure_ms": 60.0,
+        "gain_code": 200,
+        "wb_r": 322,
+        "wb_g": 100,
+        "wb_b": 98,
+        "scene_code": 16,
+        "width_px": 2880,
+        "height_px": 2048,
+        "pixel_format": "RGB24",
+        "frame_number": 38609,
+        "receipt_monotonic_s": 1563057.546
+      },
+      "frame_mean_rgb_dn": [
+        72.65613589816623,
+        72.76984439425998,
+        70.4230470445421
+      ],
+      "frame_clipping_fraction_rgb": [
+        7.476806640625e-05,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "scan_summary": [
+    {
+      "objective": 5,
+      "fields": 40,
+      "exposure_ms": 40.0,
+      "first_start_last_end_s": 103.071629,
+      "sum_attempt_wall_s": 100.09499999973923,
+      "median_contiguous_field_cadence_s": 2.530999999959022,
+      "mean_contiguous_field_cadence_s": 2.2356052631573555,
+      "p95_cadence_s": 2.7628999999025834,
+      "suspect_initial": 0,
+      "missing_initial": 0,
+      "unstable_final": 0
+    },
+    {
+      "objective": 10,
+      "fields": 150,
+      "exposure_ms": 30.0,
+      "first_start_last_end_s": 165.211193,
+      "sum_attempt_wall_s": 162.6710000000894,
+      "median_contiguous_field_cadence_s": 0.9220000000204891,
+      "mean_contiguous_field_cadence_s": 1.0069662162159394,
+      "p95_cadence_s": 1.2189999999594874,
+      "suspect_initial": 0,
+      "missing_initial": 0,
+      "unstable_final": 0
+    },
+    {
+      "objective": 20,
+      "fields": 620,
+      "exposure_ms": 16.0,
+      "first_start_last_end_s": 855.854925,
+      "sum_attempt_wall_s": 695.1579999998212,
+      "median_contiguous_field_cadence_s": 1.047000000020489,
+      "mean_contiguous_field_cadence_s": 1.347497568881619,
+      "p95_cadence_s": 1.406999999890104,
+      "suspect_initial": 10,
+      "missing_initial": 1,
+      "unstable_final": 0
+    },
+    {
+      "objective": 50,
+      "fields": 99,
+      "exposure_ms": 60.0,
+      "first_start_last_end_s": 178.949793,
+      "sum_attempt_wall_s": 176.2970000000205,
+      "median_contiguous_field_cadence_s": 1.6089999999385327,
+      "mean_contiguous_field_cadence_s": 1.6796185566981314,
+      "p95_cadence_s": 2.303200000012293,
+      "suspect_initial": 0,
+      "missing_initial": 0,
+      "unstable_final": 0
+    }
+  ],
+  "mosaic_registration": {
+    "5": {
+      "tiles_with_texture_links": 40,
+      "tiles_without_texture_links": 0,
+      "median_correction_um": 78.0766793195198,
+      "max_correction_um": 154.60023506973684,
+      "heldout_texture_links": 23,
+      "heldout_stage_median_um": 39.57170833747748,
+      "heldout_registered_median_um": 1.926425009054194,
+      "heldout_stage_max_um": 51.10434587071906,
+      "heldout_registered_max_um": 4.9820194337648545
+    },
+    "10": {
+      "tiles_with_texture_links": 150,
+      "tiles_without_texture_links": 0,
+      "median_correction_um": 51.47670295045273,
+      "max_correction_um": 109.73490315178117,
+      "heldout_texture_links": 86,
+      "heldout_stage_median_um": 14.705475484498809,
+      "heldout_registered_median_um": 2.5619142645695057,
+      "heldout_stage_max_um": 20.590374734694915,
+      "heldout_registered_max_um": 15.173271052827698
+    },
+    "20": {
+      "tiles_with_texture_links": 595,
+      "tiles_without_texture_links": 25,
+      "median_correction_um": 51.412604404982815,
+      "max_correction_um": 139.84316319787257,
+      "heldout_texture_links": 421,
+      "heldout_stage_median_um": 9.967185564055034,
+      "heldout_registered_median_um": 3.829269934655423,
+      "heldout_stage_max_um": 15.617886239119798,
+      "heldout_registered_max_um": 13.185825052514529
+    },
+    "50": {
+      "tiles_with_texture_links": 98,
+      "tiles_without_texture_links": 1,
+      "median_correction_um": 6.713632388904628,
+      "max_correction_um": 20.193339319274962,
+      "heldout_texture_links": 12,
+      "heldout_stage_median_um": 2.861805431481504,
+      "heldout_registered_median_um": 6.681315719585435,
+      "heldout_stage_max_um": 16.459373515664907,
+      "heldout_registered_max_um": 15.703706323304944
+    }
+  },
+  "focus_probes": [
+    {
+      "objective": 5,
+      "site": "5x-anchor-1",
+      "measured_z_um": 635.1,
+      "selected_z_um": 641.1,
+      "recorded_score": 9.016067504882812
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-1",
+      "measured_z_um": 638.1,
+      "selected_z_um": 641.1,
+      "recorded_score": 9.747005462646484
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-1",
+      "measured_z_um": 641.1,
+      "selected_z_um": 641.1,
+      "recorded_score": 11.118620872497559
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-1",
+      "measured_z_um": 644.1,
+      "selected_z_um": 641.1,
+      "recorded_score": 12.959203720092773
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-1",
+      "measured_z_um": 647.1,
+      "selected_z_um": 641.1,
+      "recorded_score": 15.08526611328125
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-2",
+      "measured_z_um": 639.7,
+      "selected_z_um": 645.7,
+      "recorded_score": 4.40343713760376
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-2",
+      "measured_z_um": 642.7,
+      "selected_z_um": 645.7,
+      "recorded_score": 4.066398620605469
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-2",
+      "measured_z_um": 645.7,
+      "selected_z_um": 645.7,
+      "recorded_score": 4.00110387802124
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-2",
+      "measured_z_um": 648.7,
+      "selected_z_um": 645.7,
+      "recorded_score": 4.234431266784668
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-2",
+      "measured_z_um": 651.7,
+      "selected_z_um": 645.7,
+      "recorded_score": 4.837813854217529
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-3",
+      "measured_z_um": 639.3,
+      "selected_z_um": 645.3,
+      "recorded_score": 1.6859954595565796
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-3",
+      "measured_z_um": 642.3,
+      "selected_z_um": 645.3,
+      "recorded_score": 1.805440068244934
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-3",
+      "measured_z_um": 645.3,
+      "selected_z_um": 645.3,
+      "recorded_score": 2.0353119373321533
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-3",
+      "measured_z_um": 648.3,
+      "selected_z_um": 645.3,
+      "recorded_score": 2.329803943634033
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-3",
+      "measured_z_um": 651.3,
+      "selected_z_um": 645.3,
+      "recorded_score": 2.66693377494812
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-4",
+      "measured_z_um": 633.55,
+      "selected_z_um": 639.55,
+      "recorded_score": 2.5918099880218506
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-4",
+      "measured_z_um": 636.55,
+      "selected_z_um": 639.55,
+      "recorded_score": 2.8438284397125244
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-4",
+      "measured_z_um": 639.55,
+      "selected_z_um": 639.55,
+      "recorded_score": 3.2537293434143066
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-4",
+      "measured_z_um": 642.55,
+      "selected_z_um": 639.55,
+      "recorded_score": 3.776947021484375
+    },
+    {
+      "objective": 5,
+      "site": "5x-anchor-4",
+      "measured_z_um": 645.55,
+      "selected_z_um": 639.55,
+      "recorded_score": 4.301140785217285
+    },
+    {
+      "objective": 10,
+      "site": "10x-anchor-1",
+      "measured_z_um": 628.0,
+      "selected_z_um": 630.0,
+      "recorded_score": 4.831672668457031
+    },
+    {
+      "objective": 10,
+      "site": "10x-anchor-1",
+      "measured_z_um": 629.0,
+      "selected_z_um": 630.0,
+      "recorded_score": 5.5687432289123535
+    },
+    {
+      "objective": 10,
+      "site": "10x-anchor-1",
+      "measured_z_um": 630.0,
+      "selected_z_um": 630.0,
+      "recorded_score": 6.5948357582092285
+    },
+    {
+      "objective": 10,
+      "site": "10x-anchor-1",
+      "measured_z_um": 631.0,
+      "selected_z_um": 630.0,
+      "recorded_score": 7.8569865226745605
+    },
+    {
+      "objective": 10,
+      "site": "10x-anchor-1",
+      "measured_z_um": 632.0,
+      "selected_z_um": 630.0,
+      "recorded_score": 8.985014915466309
+    },
+    {
+      "objective": 20,
+      "site": "20x-anchor-1",
+      "measured_z_um": 628.0,
+      "selected_z_um": 630,
+      "recorded_score": 3.460348606109619
+    },
+    {
+      "objective": 20,
+      "site": "20x-anchor-1",
+      "measured_z_um": 629.0,
+      "selected_z_um": 630,
+      "recorded_score": 2.990583658218384
+    },
+    {
+      "objective": 20,
+      "site": "20x-anchor-1",
+      "measured_z_um": 630.0,
+      "selected_z_um": 630,
+      "recorded_score": 2.3078091144561768
+    },
+    {
+      "objective": 20,
+      "site": "20x-anchor-1",
+      "measured_z_um": 631.0,
+      "selected_z_um": 630,
+      "recorded_score": 1.605123519897461
+    },
+    {
+      "objective": 20,
+      "site": "20x-anchor-1",
+      "measured_z_um": 632.0,
+      "selected_z_um": 630,
+      "recorded_score": 1.1665492057800293
+    },
+    {
+      "objective": 50,
+      "site": "50x-anchor-1",
+      "measured_z_um": 625.55,
+      "selected_z_um": 626.15,
+      "recorded_score": 0.7795372605323792
+    },
+    {
+      "objective": 50,
+      "site": "50x-anchor-1",
+      "measured_z_um": 625.85,
+      "selected_z_um": 626.15,
+      "recorded_score": 0.714098334312439
+    },
+    {
+      "objective": 50,
+      "site": "50x-anchor-1",
+      "measured_z_um": 626.15,
+      "selected_z_um": 626.15,
+      "recorded_score": 0.6446075439453125
+    },
+    {
+      "objective": 50,
+      "site": "50x-anchor-1",
+      "measured_z_um": 626.45,
+      "selected_z_um": 626.15,
+      "recorded_score": 0.590231716632843
+    },
+    {
+      "objective": 50,
+      "site": "50x-anchor-1",
+      "measured_z_um": 626.75,
+      "selected_z_um": 626.15,
+      "recorded_score": 0.5537393093109131
+    }
+  ],
+  "white_balance": {
+    "roi": "F1, monolayer per operator",
+    "signal": [
+      872,
+      1365,
+      44,
+      44
+    ],
+    "background": [
+      786,
+      1216,
+      44,
+      44
+    ],
+    "controls": "Stationary 50x, 60 ms, gain 200, scene 16. Two sequential acquisitions; no independent repeat of balance conditions.",
+    "rows": [
+      {
+        "label": "unfiltered-50x",
+        "signal_rgb": [
+          4.15392541885376,
+          86.82954406738281,
+          82.00826263427734
+        ],
+        "background_rgb": [
+          8.447830200195312,
+          84.40960693359375,
+          78.5986557006836
+        ],
+        "contrast_rgb": [
+          -0.5082849264144897,
+          0.028668977320194244,
+          0.04337996616959572
+        ],
+        "spatial_cnr_rgb": [
+          -2.61038875579834,
+          1.2210571765899658,
+          1.1209012269973755
+        ],
+        "temporal_cnr_rgb": [
+          -2.5218336199362468,
+          1.2800448103828186,
+          1.0929214637151017
+        ]
+      },
+      {
+        "label": "unfiltered-50x-balanced",
+        "signal_rgb": [
+          65.40753936767578,
+          75.97210693359375,
+          72.4013442993164
+        ],
+        "background_rgb": [
+          72.77427673339844,
+          72.86518859863281,
+          70.83316040039062
+        ],
+        "contrast_rgb": [
+          -0.10122721642255783,
+          0.042639266699552536,
+          0.02213912084698677
+        ],
+        "spatial_cnr_rgb": [
+          -3.4127376079559326,
+          1.5849684476852417,
+          0.9079607725143433
+        ],
+        "temporal_cnr_rgb": [
+          -3.907807524705552,
+          1.705610293912548,
+          0.9668496535172547
+        ]
+      }
+    ]
+  },
+  "spectral_conditions": [
+    {
+      "status": "complete",
+      "label": "440-nm-50x",
+      "pose": {
+        "xy_mm": [
+          42.8109,
+          25.6821
+        ],
+        "z_um": 626.15,
+        "rotation_native": 52.6464,
+        "rotation_units": 2,
+        "slot": 4,
+        "objective": 50.0
+      },
+      "exposure_us": 950000,
+      "gain": 200,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "scene": 16,
+      "roi_p99": 111.0,
+      "clipping_fraction_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nm": 440,
+      "directory": "440-nm-50x"
+    },
+    {
+      "status": "complete",
+      "label": "460-nm-50x",
+      "pose": {
+        "xy_mm": [
+          42.8109,
+          25.6821
+        ],
+        "z_um": 626.15,
+        "rotation_native": 52.6464,
+        "rotation_units": 2,
+        "slot": 4,
+        "objective": 50.0
+      },
+      "exposure_us": 950000,
+      "gain": 200,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "scene": 16,
+      "roi_p99": 71.0,
+      "clipping_fraction_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nm": 460,
+      "directory": "460-nm-50x"
+    },
+    {
+      "status": "complete",
+      "label": "480-nm-50x",
+      "pose": {
+        "xy_mm": [
+          42.8109,
+          25.6821
+        ],
+        "z_um": 626.15,
+        "rotation_native": 52.6464,
+        "rotation_units": 2,
+        "slot": 4,
+        "objective": 50.0
+      },
+      "exposure_us": 950000,
+      "gain": 800,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "scene": 16,
+      "roi_p99": 46.0,
+      "clipping_fraction_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nm": 480,
+      "directory": "480-nm-50x"
+    },
+    {
+      "status": "complete",
+      "label": "480-nm-50x-2s",
+      "pose": {
+        "xy_mm": [
+          42.8109,
+          25.6821
+        ],
+        "z_um": 626.15,
+        "rotation_native": 52.6464,
+        "rotation_units": 2,
+        "slot": 4,
+        "objective": 50.0
+      },
+      "exposure_us": 2000000,
+      "gain": 800,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "scene": 16,
+      "roi_p99": 92.0,
+      "clipping_fraction_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nm": 480,
+      "directory": "480-nm-50x-2s"
+    },
+    {
+      "status": "complete",
+      "label": "500-nm-50x-retry",
+      "pose": {
+        "xy_mm": [
+          42.8109,
+          25.6821
+        ],
+        "z_um": 626.15,
+        "rotation_native": 52.6464,
+        "rotation_units": 2,
+        "slot": 4,
+        "objective": 50.0
+      },
+      "exposure_us": 950000,
+      "gain": 800,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "scene": 16,
+      "roi_p99": 58.0,
+      "clipping_fraction_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nm": 500,
+      "directory": "500-nm-50x-retry"
+    },
+    {
+      "status": "complete",
+      "label": "520-nm-50x",
+      "pose": {
+        "xy_mm": [
+          42.8109,
+          25.6821
+        ],
+        "z_um": 626.15,
+        "rotation_native": 52.6464,
+        "rotation_units": 2,
+        "slot": 4,
+        "objective": 50.0
+      },
+      "exposure_us": 950000,
+      "gain": 800,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "scene": 16,
+      "roi_p99": 106.0,
+      "clipping_fraction_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nm": 520,
+      "directory": "520-nm-50x"
+    },
+    {
+      "status": "complete",
+      "label": "540-nm-50x",
+      "pose": {
+        "xy_mm": [
+          42.8109,
+          25.6821
+        ],
+        "z_um": 626.15,
+        "rotation_native": 52.6464,
+        "rotation_units": 2,
+        "slot": 4,
+        "objective": 50.0
+      },
+      "exposure_us": 950000,
+      "gain": 200,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "scene": 16,
+      "roi_p99": 115.0,
+      "clipping_fraction_rgb": [
+        0.0,
+        2.5431315104166665e-06,
+        0.0
+      ],
+      "nm": 540,
+      "directory": "540-nm-50x"
+    },
+    {
+      "status": "complete",
+      "label": "560-nm-50x",
+      "pose": {
+        "xy_mm": [
+          42.8109,
+          25.6821
+        ],
+        "z_um": 626.15,
+        "rotation_native": 52.6464,
+        "rotation_units": 2,
+        "slot": 4,
+        "objective": 50.0
+      },
+      "exposure_us": 950000,
+      "gain": 200,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "scene": 16,
+      "roi_p99": 94.0,
+      "clipping_fraction_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nm": 560,
+      "directory": "560-nm-50x"
+    },
+    {
+      "status": "complete",
+      "label": "580-nm-50x",
+      "pose": {
+        "xy_mm": [
+          42.8109,
+          25.6821
+        ],
+        "z_um": 626.15,
+        "rotation_native": 52.6464,
+        "rotation_units": 2,
+        "slot": 4,
+        "objective": 50.0
+      },
+      "exposure_us": 950000,
+      "gain": 200,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "scene": 16,
+      "roi_p99": 59.0,
+      "clipping_fraction_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nm": 580,
+      "directory": "580-nm-50x"
+    },
+    {
+      "status": "complete",
+      "label": "600-nm-50x",
+      "pose": {
+        "xy_mm": [
+          42.8109,
+          25.6821
+        ],
+        "z_um": 626.15,
+        "rotation_native": 52.6464,
+        "rotation_units": 2,
+        "slot": 4,
+        "objective": 50.0
+      },
+      "exposure_us": 950000,
+      "gain": 200,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "scene": 16,
+      "roi_p99": 46.0,
+      "clipping_fraction_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nm": 600,
+      "directory": "600-nm-50x"
+    },
+    {
+      "status": "complete",
+      "label": "620-nm-50x",
+      "pose": {
+        "xy_mm": [
+          42.8109,
+          25.6821
+        ],
+        "z_um": 626.15,
+        "rotation_native": 52.6464,
+        "rotation_units": 2,
+        "slot": 4,
+        "objective": 50.0
+      },
+      "exposure_us": 950000,
+      "gain": 800,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "scene": 16,
+      "roi_p99": 85.0,
+      "clipping_fraction_rgb": [
+        0.00010342068142361111,
+        0.0,
+        0.0
+      ],
+      "nm": 620,
+      "directory": "620-nm-50x"
+    },
+    {
+      "status": "complete",
+      "label": "unfiltered-50x",
+      "pose": {
+        "xy_mm": [
+          42.8109,
+          25.6821
+        ],
+        "z_um": 626.15,
+        "rotation_native": 52.6464,
+        "rotation_units": 2,
+        "slot": 4,
+        "objective": 50.0
+      },
+      "exposure_us": 60000,
+      "gain": 200,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "scene": 16,
+      "roi_p99": 105.0,
+      "clipping_fraction_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nm": null,
+      "directory": "unfiltered-50x"
+    }
+  ],
+  "flatfield": {
+    "ratio_difference_rms_pct": 0.2133370190858841,
+    "forward_raw": {
+      "pairs": 325,
+      "median_brightness_pct": 3.0212182998657227,
+      "median_rgb_pct": [
+        3.103029251098633,
+        3.032052516937256,
+        3.1817610263824463
+      ],
+      "median_rg_bg_pct": [
+        1.2391754388809204,
+        1.3315634727478027
+      ],
+      "brightness_by_sensor_zone": {
+        "center": {
+          "pairs": 277,
+          "median_pct": 3.516730546951294
+        },
+        "side": {
+          "pairs": 325,
+          "median_pct": 2.9759316444396973
+        },
+        "corner": {
+          "pairs": 325,
+          "median_pct": 6.204338550567627
+        }
+      }
+    },
+    "reverse_raw": {
+      "pairs": 325,
+      "median_brightness_pct": 3.1348862648010254,
+      "median_rgb_pct": [
+        3.154873847961426,
+        3.1105215549468994,
+        3.305187702178955
+      ],
+      "median_rg_bg_pct": [
+        1.23447847366333,
+        1.3832381963729858
+      ],
+      "brightness_by_sensor_zone": {
+        "center": {
+          "pairs": 277,
+          "median_pct": 3.5521116256713867
+        },
+        "side": {
+          "pairs": 325,
+          "median_pct": 3.0339512825012207
+        },
+        "corner": {
+          "pairs": 325,
+          "median_pct": 6.0862932205200195
+        }
+      }
+    },
+    "forward_5x5": {
+      "pairs": 325,
+      "median_brightness_pct": 0.9784798901303374,
+      "median_rgb_pct": [
+        1.2665619121673122,
+        1.1328661825639494,
+        1.3261388794398743
+      ],
+      "median_rg_bg_pct": [
+        1.23917544602025,
+        1.3315634757595811
+      ],
+      "brightness_by_sensor_zone": {
+        "center": {
+          "pairs": 277,
+          "median_pct": 0.9615576029541835
+        },
+        "side": {
+          "pairs": 325,
+          "median_pct": 0.9879879408427319
+        },
+        "corner": {
+          "pairs": 325,
+          "median_pct": 1.005074893726589
+        }
+      }
+    },
+    "forward_3x3": {
+      "pairs": 325,
+      "median_brightness_pct": 0.98332975448232,
+      "median_rgb_pct": [
+        1.2645482878136483,
+        1.1312123207120388,
+        1.3261920305092867
+      ],
+      "median_rg_bg_pct": [
+        1.23917544602025,
+        1.3315634757595811
+      ],
+      "brightness_by_sensor_zone": {
+        "center": {
+          "pairs": 277,
+          "median_pct": 0.963887364969219
+        },
+        "side": {
+          "pairs": 325,
+          "median_pct": 0.9869241867116688
+        },
+        "corner": {
+          "pairs": 325,
+          "median_pct": 1.0144726622919347
+        }
+      }
+    },
+    "reverse_5x5": {
+      "pairs": 325,
+      "median_brightness_pct": 0.9846862467178406,
+      "median_rgb_pct": [
+        1.2295458650475628,
+        1.1433271465985757,
+        1.350746617717163
+      ],
+      "median_rg_bg_pct": [
+        1.2344784818046517,
+        1.3832382679883104
+      ],
+      "brightness_by_sensor_zone": {
+        "center": {
+          "pairs": 277,
+          "median_pct": 0.9472587277198744
+        },
+        "side": {
+          "pairs": 325,
+          "median_pct": 0.9818883766772196
+        },
+        "corner": {
+          "pairs": 325,
+          "median_pct": 1.0149719851566665
+        }
+      }
+    },
+    "reverse_3x3": {
+      "pairs": 325,
+      "median_brightness_pct": 0.9787498157112798,
+      "median_rgb_pct": [
+        1.2315130690027536,
+        1.1415377039788634,
+        1.3534323983098255
+      ],
+      "median_rg_bg_pct": [
+        1.2344784818046517,
+        1.3832382679883104
+      ],
+      "brightness_by_sensor_zone": {
+        "center": {
+          "pairs": 277,
+          "median_pct": 0.9506710140815713
+        },
+        "side": {
+          "pairs": 325,
+          "median_pct": 0.9793840762176167
+        },
+        "corner": {
+          "pairs": 325,
+          "median_pct": 1.0145805127516285
+        }
+      }
+    }
+  },
+  "remount": {
+    "inliers": 264,
+    "median_residual_sensor_px": 1.0239427562899268,
+    "image_similarity": [
+      [
+        0.9993645732874894,
+        -0.044792625603045255,
+        -245.54225699687356
+      ],
+      [
+        0.044792625603045255,
+        0.9993645732874894,
+        5.691396567629561
+      ]
+    ],
+    "provisional_world_transform": [
+      [
+        1.0011854117266377,
+        0.04078678103691927
+      ],
+      [
+        -0.04927318876223488,
+        0.9975437348483412
+      ]
+    ],
+    "flake_new_position_mm": [
+      42.83941728839554,
+      25.68827548054123
+    ],
+    "provisional_50x_slopes": [
+      -0.015599981866165971,
+      -1.0655153258245527
+    ],
+    "provisional_corners_xy_mm": [
+      [
+        37.407189777117246,
+        18.95358304257623
+      ],
+      [
+        37.83891300671266,
+        30.149186644353318
+      ],
+      [
+        47.392925095162184,
+        29.67084877957315
+      ],
+      [
+        47.053288221164536,
+        18.495460010340505
+      ]
+    ]
+  },
+  "spectral_offset_check": [
+    {
+      "wavelength_nm": 460,
+      "gain": 200,
+      "wb": "100/100/100",
+      "scene": 16,
+      "channel": "B",
+      "region": "A",
+      "frames_300ms": 1,
+      "frames_950ms": 3,
+      "substrate_300ms_DN": 18.271477907151564,
+      "substrate_950ms_DN": 58.46170639576779,
+      "substrate_DN_ratio": 3.1996156355193106,
+      "flake_300ms_DN": 19.305,
+      "flake_950ms_DN": 62.887708333333336,
+      "contrast_300ms_pct": 5.656477807106719,
+      "contrast_950ms_pct": 7.570771040453161,
+      "two_exposure_difference_contrast_pct": 8.44105637687036
+    },
+    {
+      "wavelength_nm": 460,
+      "gain": 200,
+      "wb": "100/100/100",
+      "scene": 16,
+      "channel": "B",
+      "region": "B",
+      "frames_300ms": 1,
+      "frames_950ms": 3,
+      "substrate_300ms_DN": 18.111538568589342,
+      "substrate_950ms_DN": 58.19404490700814,
+      "substrate_DN_ratio": 3.2130922884670596,
+      "flake_300ms_DN": 19.844375,
+      "flake_950ms_DN": 64.24958333333333,
+      "contrast_300ms_pct": 9.567582703414823,
+      "contrast_950ms_pct": 10.40576993058604,
+      "two_exposure_difference_contrast_pct": 10.784510226026601
+    },
+    {
+      "wavelength_nm": 460,
+      "gain": 200,
+      "wb": "100/100/100",
+      "scene": 16,
+      "channel": "B",
+      "region": "C",
+      "frames_300ms": 1,
+      "frames_950ms": 3,
+      "substrate_300ms_DN": 18.48935794916466,
+      "substrate_950ms_DN": 58.62193163672486,
+      "substrate_DN_ratio": 3.170576923109078,
+      "flake_300ms_DN": 19.86625,
+      "flake_950ms_DN": 64.41395833333333,
+      "contrast_300ms_pct": 7.446943558673147,
+      "contrast_950ms_pct": 9.880306797976512,
+      "two_exposure_difference_contrast_pct": 11.001374295468324
+    },
+    {
+      "wavelength_nm": 540,
+      "gain": 200,
+      "wb": "100/100/100",
+      "scene": 16,
+      "channel": "G",
+      "region": "A",
+      "frames_300ms": 1,
+      "frames_950ms": 3,
+      "substrate_300ms_DN": 29.16334788393561,
+      "substrate_950ms_DN": 88.65868693748834,
+      "substrate_DN_ratio": 3.040072329498399,
+      "flake_300ms_DN": 31.643125,
+      "flake_950ms_DN": 96.91625,
+      "contrast_300ms_pct": 8.503060505719073,
+      "contrast_950ms_pct": 9.313879268631542,
+      "two_exposure_difference_contrast_pct": 9.711325354825862
+    },
+    {
+      "wavelength_nm": 540,
+      "gain": 200,
+      "wb": "100/100/100",
+      "scene": 16,
+      "channel": "G",
+      "region": "B",
+      "frames_300ms": 1,
+      "frames_950ms": 3,
+      "substrate_300ms_DN": 29.044431461728905,
+      "substrate_950ms_DN": 88.32350702315317,
+      "substrate_DN_ratio": 3.040979030336151,
+      "flake_300ms_DN": 30.62,
+      "flake_950ms_DN": 93.525625,
+      "contrast_300ms_pct": 5.42468369658804,
+      "contrast_950ms_pct": 5.889845356212087,
+      "two_exposure_difference_contrast_pct": 6.117756399250784
+    },
+    {
+      "wavelength_nm": 540,
+      "gain": 200,
+      "wb": "100/100/100",
+      "scene": 16,
+      "channel": "G",
+      "region": "C",
+      "frames_300ms": 1,
+      "frames_950ms": 3,
+      "substrate_300ms_DN": 29.22945648962059,
+      "substrate_950ms_DN": 88.82885496233759,
+      "substrate_DN_ratio": 3.039018361284987,
+      "flake_300ms_DN": 32.06125,
+      "flake_950ms_DN": 98.45875000000001,
+      "contrast_300ms_pct": 9.688149731367691,
+      "contrast_950ms_pct": 10.840953698823874,
+      "two_exposure_difference_contrast_pct": 11.406325737322653
+    },
+    {
+      "wavelength_nm": 560,
+      "gain": 200,
+      "wb": "100/100/100",
+      "scene": 16,
+      "channel": "G",
+      "region": "A",
+      "frames_300ms": 1,
+      "frames_950ms": 3,
+      "substrate_300ms_DN": 23.04385432146118,
+      "substrate_950ms_DN": 71.35857968305164,
+      "substrate_DN_ratio": 3.0966425445848285,
+      "flake_300ms_DN": 24.144375,
+      "flake_950ms_DN": 74.52645833333334,
+      "contrast_300ms_pct": 4.775766515386648,
+      "contrast_950ms_pct": 4.439380189953668,
+      "two_exposure_difference_contrast_pct": 4.278939715108887
+    },
+    {
+      "wavelength_nm": 560,
+      "gain": 200,
+      "wb": "100/100/100",
+      "scene": 16,
+      "channel": "G",
+      "region": "B",
+      "frames_300ms": 1,
+      "frames_950ms": 3,
+      "substrate_300ms_DN": 23.022200810603774,
+      "substrate_950ms_DN": 71.1765540519791,
+      "substrate_DN_ratio": 3.0916485629469426,
+      "flake_300ms_DN": 26.731875,
+      "flake_950ms_DN": 81.14479166666666,
+      "contrast_300ms_pct": 16.11346465055412,
+      "contrast_950ms_pct": 14.004945515355981,
+      "two_exposure_difference_contrast_pct": 12.996879833314523
+    },
+    {
+      "wavelength_nm": 560,
+      "gain": 200,
+      "wb": "100/100/100",
+      "scene": 16,
+      "channel": "G",
+      "region": "C",
+      "frames_300ms": 1,
+      "frames_950ms": 3,
+      "substrate_300ms_DN": 23.083188235538685,
+      "substrate_950ms_DN": 71.46988630486126,
+      "substrate_DN_ratio": 3.096187821872319,
+      "flake_300ms_DN": 24.643125,
+      "flake_950ms_DN": 75.423125,
+      "contrast_300ms_pct": 6.757891278032591,
+      "contrast_950ms_pct": 5.531334803410548,
+      "two_exposure_difference_contrast_pct": 4.946198079580855
+    },
+    {
+      "wavelength_nm": 580,
+      "gain": 200,
+      "wb": "100/100/100",
+      "scene": 16,
+      "channel": "G",
+      "region": "A",
+      "frames_300ms": 1,
+      "frames_950ms": 3,
+      "substrate_300ms_DN": 14.000000000000002,
+      "substrate_950ms_DN": 45.41685070051599,
+      "substrate_DN_ratio": 3.2440607643225703,
+      "flake_300ms_DN": 12.985,
+      "flake_950ms_DN": 42.922916666666666,
+      "contrast_300ms_pct": -7.250000000000012,
+      "contrast_950ms_pct": -5.491208649174317,
+      "two_exposure_difference_contrast_pct": -4.707454760336727
+    },
+    {
+      "wavelength_nm": 580,
+      "gain": 200,
+      "wb": "100/100/100",
+      "scene": 16,
+      "channel": "G",
+      "region": "B",
+      "frames_300ms": 1,
+      "frames_950ms": 3,
+      "substrate_300ms_DN": 14.000000000000002,
+      "substrate_950ms_DN": 45.314380800149436,
+      "substrate_DN_ratio": 3.2367414857249592,
+      "flake_300ms_DN": 14.83375,
+      "flake_950ms_DN": 47.740208333333335,
+      "contrast_300ms_pct": 5.955357142857132,
+      "contrast_950ms_pct": 5.353328215787734,
+      "two_exposure_difference_contrast_pct": 5.084173764586453
+    },
+    {
+      "wavelength_nm": 580,
+      "gain": 200,
+      "wb": "100/100/100",
+      "scene": 16,
+      "channel": "G",
+      "region": "C",
+      "frames_300ms": 1,
+      "frames_950ms": 3,
+      "substrate_300ms_DN": 14.000000000000004,
+      "substrate_950ms_DN": 45.67553661580484,
+      "substrate_DN_ratio": 3.2625383297003445,
+      "flake_300ms_DN": 13.14625,
+      "flake_950ms_DN": 43.49125,
+      "contrast_300ms_pct": -6.09821428571431,
+      "contrast_950ms_pct": -4.782180522973912,
+      "two_exposure_difference_contrast_pct": -4.200517995773911
+    },
+    {
+      "wavelength_nm": 600,
+      "gain": 200,
+      "wb": "100/100/100",
+      "scene": 16,
+      "channel": "R",
+      "region": "A",
+      "frames_300ms": 1,
+      "frames_950ms": 3,
+      "substrate_300ms_DN": 11.000000000000002,
+      "substrate_950ms_DN": 36.558946932301666,
+      "substrate_DN_ratio": 3.3235406302092416,
+      "flake_300ms_DN": 8.0825,
+      "flake_950ms_DN": 30.270208333333333,
+      "contrast_300ms_pct": -26.522727272727288,
+      "contrast_950ms_pct": -17.20164043732867,
+      "two_exposure_difference_contrast_pct": -13.19005281359118
+    },
+    {
+      "wavelength_nm": 600,
+      "gain": 200,
+      "wb": "100/100/100",
+      "scene": 16,
+      "channel": "R",
+      "region": "B",
+      "frames_300ms": 1,
+      "frames_950ms": 3,
+      "substrate_300ms_DN": 11.000000000000002,
+      "substrate_950ms_DN": 36.542959591864516,
+      "substrate_DN_ratio": 3.3220872356240463,
+      "flake_300ms_DN": 10.456875,
+      "flake_950ms_DN": 35.801458333333336,
+      "contrast_300ms_pct": -4.937500000000017,
+      "contrast_950ms_pct": -2.0291220711533664,
+      "two_exposure_difference_contrast_pct": -0.7766377181850248
+    },
+    {
+      "wavelength_nm": 600,
+      "gain": 200,
+      "wb": "100/100/100",
+      "scene": 16,
+      "channel": "R",
+      "region": "C",
+      "frames_300ms": 1,
+      "frames_950ms": 3,
+      "substrate_300ms_DN": 11.000000000000002,
+      "substrate_950ms_DN": 36.83843995007437,
+      "substrate_DN_ratio": 3.3489490863703963,
+      "flake_300ms_DN": 8.5475,
+      "flake_950ms_DN": 31.653958333333332,
+      "contrast_300ms_pct": -22.29545454545456,
+      "contrast_950ms_pct": -14.073564525987937,
+      "two_exposure_difference_contrast_pct": -10.573322623269178
+    }
+  ],
+  "physical_model": [
+    {
+      "nominal_wavelength_nm": 440,
+      "observed_camera_channel": "B",
+      "observed_1L_DN_contrast_pct": 3.01609349852862,
+      "observed_2L_DN_contrast_pct": -3.3243184171224627,
+      "normal_bare_R_pct": 18.677245129778058,
+      "normal_1L_R_pct": 16.03026599896819,
+      "normal_1L_WSe2_absorptance_pct": 15.78566522210862,
+      "normal_1L_Si_absorptance_pct": 68.18406877892318,
+      "normal_1L_relative_R_pct": -14.172213902090181,
+      "normal_1L_k0_counterfactual_relative_R_pct": 23.580741102108462,
+      "normal_2L_R_pct": 13.718709802074859,
+      "normal_2L_WSe2_absorptance_pct": 32.28414052439516,
+      "normal_2L_Si_absorptance_pct": 53.99714967353,
+      "normal_2L_relative_R_pct": -26.54853696703675,
+      "normal_2L_k0_counterfactual_relative_R_pct": 55.722577794339315,
+      "full_pupil_NA_0p60_bare_R_pct": 17.077718369248444,
+      "full_pupil_NA_0p60_1L_R_pct": 13.600906370716052,
+      "full_pupil_NA_0p60_1L_WSe2_absorptance_pct": 16.84465237898866,
+      "full_pupil_NA_0p60_1L_Si_absorptance_pct": 69.55444125029527,
+      "full_pupil_NA_0p60_1L_relative_R_pct": -20.358761769915525,
+      "full_pupil_NA_0p60_1L_k0_counterfactual_relative_R_pct": 21.921065086195,
+      "full_pupil_NA_0p60_2L_R_pct": 10.84529113157015,
+      "full_pupil_NA_0p60_2L_WSe2_absorptance_pct": 34.2751559047966,
+      "full_pupil_NA_0p60_2L_Si_absorptance_pct": 54.87955296363325,
+      "full_pupil_NA_0p60_2L_relative_R_pct": -36.49449594449876,
+      "full_pupil_NA_0p60_2L_k0_counterfactual_relative_R_pct": 54.43835017464278
+    },
+    {
+      "nominal_wavelength_nm": 460,
+      "observed_camera_channel": "B",
+      "observed_1L_DN_contrast_pct": 8.725531725214342,
+      "observed_2L_DN_contrast_pct": 10.405781164331225,
+      "normal_bare_R_pct": 15.356433029167318,
+      "normal_1L_R_pct": 13.318677823556344,
+      "normal_1L_WSe2_absorptance_pct": 16.677845876560514,
+      "normal_1L_Si_absorptance_pct": 70.00347629988318,
+      "normal_1L_relative_R_pct": -13.269717008764692,
+      "normal_1L_k0_counterfactual_relative_R_pct": 31.427274794910808,
+      "normal_2L_R_pct": 12.344157857347362,
+      "normal_2L_WSe2_absorptance_pct": 33.35059178664782,
+      "normal_2L_Si_absorptance_pct": 54.30525035600482,
+      "normal_2L_relative_R_pct": -19.615721737584344,
+      "normal_2L_k0_counterfactual_relative_R_pct": 77.70357961471441,
+      "full_pupil_NA_0p60_bare_R_pct": 14.259686209508935,
+      "full_pupil_NA_0p60_1L_R_pct": 11.197632911245622,
+      "full_pupil_NA_0p60_1L_WSe2_absorptance_pct": 17.510884008973314,
+      "full_pupil_NA_0p60_1L_Si_absorptance_pct": 71.29148307978103,
+      "full_pupil_NA_0p60_1L_relative_R_pct": -21.473497055085357,
+      "full_pupil_NA_0p60_1L_k0_counterfactual_relative_R_pct": 26.867567613206944,
+      "full_pupil_NA_0p60_2L_R_pct": 9.706125699206753,
+      "full_pupil_NA_0p60_2L_WSe2_absorptance_pct": 34.969479124888444,
+      "full_pupil_NA_0p60_2L_Si_absorptance_pct": 55.32439517590477,
+      "full_pupil_NA_0p60_2L_relative_R_pct": -31.93310458168206,
+      "full_pupil_NA_0p60_2L_k0_counterfactual_relative_R_pct": 72.077375729277
+    },
+    {
+      "nominal_wavelength_nm": 480,
+      "observed_camera_channel": "B",
+      "observed_1L_DN_contrast_pct": 4.664616405396149,
+      "observed_2L_DN_contrast_pct": 17.870978985117485,
+      "normal_bare_R_pct": 13.044768152330166,
+      "normal_1L_R_pct": 10.238550255171361,
+      "normal_1L_WSe2_absorptance_pct": 17.38893425498984,
+      "normal_1L_Si_absorptance_pct": 72.37251548983875,
+      "normal_1L_relative_R_pct": -21.512209833009067,
+      "normal_1L_k0_counterfactual_relative_R_pct": 28.90880553589479,
+      "normal_2L_R_pct": 11.203603442101237,
+      "normal_2L_WSe2_absorptance_pct": 27.64743680934698,
+      "normal_2L_Si_absorptance_pct": 61.14895974855177,
+      "normal_2L_relative_R_pct": -14.11420033479127,
+      "normal_2L_k0_counterfactual_relative_R_pct": 72.4343380272498,
+      "full_pupil_NA_0p60_bare_R_pct": 12.416636869460584,
+      "full_pupil_NA_0p60_1L_R_pct": 8.587269334812934,
+      "full_pupil_NA_0p60_1L_WSe2_absorptance_pct": 17.98222947380365,
+      "full_pupil_NA_0p60_1L_Si_absorptance_pct": 73.43050119138341,
+      "full_pupil_NA_0p60_1L_relative_R_pct": -30.840617913745994,
+      "full_pupil_NA_0p60_1L_k0_counterfactual_relative_R_pct": 21.35249730729778,
+      "full_pupil_NA_0p60_2L_R_pct": 8.873740172186489,
+      "full_pupil_NA_0p60_2L_WSe2_absorptance_pct": 28.7275031643098,
+      "full_pupil_NA_0p60_2L_Si_absorptance_pct": 62.39875666350372,
+      "full_pupil_NA_0p60_2L_relative_R_pct": -28.53346469355199,
+      "full_pupil_NA_0p60_2L_k0_counterfactual_relative_R_pct": 60.636418522575816
+    },
+    {
+      "nominal_wavelength_nm": 500,
+      "observed_camera_channel": "G",
+      "observed_1L_DN_contrast_pct": -1.5554125571929829,
+      "observed_2L_DN_contrast_pct": 13.811538865434573,
+      "normal_bare_R_pct": 11.533417180000963,
+      "normal_1L_R_pct": 6.9080649675670625,
+      "normal_1L_WSe2_absorptance_pct": 20.358297207184883,
+      "normal_1L_Si_absorptance_pct": 72.73363782524804,
+      "normal_1L_relative_R_pct": -40.103918381226144,
+      "normal_1L_k0_counterfactual_relative_R_pct": 21.175315152882355,
+      "normal_2L_R_pct": 7.8831068753501485,
+      "normal_2L_WSe2_absorptance_pct": 26.843131833128588,
+      "normal_2L_Si_absorptance_pct": 65.27376129152125,
+      "normal_2L_relative_R_pct": -31.64985925403342,
+      "normal_2L_k0_counterfactual_relative_R_pct": 53.5824350681583,
+      "full_pupil_NA_0p60_bare_R_pct": 11.322347228049994,
+      "full_pupil_NA_0p60_1L_R_pct": 5.834723008304312,
+      "full_pupil_NA_0p60_1L_WSe2_absorptance_pct": 20.743868025268842,
+      "full_pupil_NA_0p60_1L_Si_absorptance_pct": 73.42140896642688,
+      "full_pupil_NA_0p60_1L_relative_R_pct": -48.46719597285125,
+      "full_pupil_NA_0p60_1L_k0_counterfactual_relative_R_pct": 11.736208325103537,
+      "full_pupil_NA_0p60_2L_R_pct": 6.113554068227991,
+      "full_pupil_NA_0p60_2L_WSe2_absorptance_pct": 27.53405388990919,
+      "full_pupil_NA_0p60_2L_Si_absorptance_pct": 66.35239204186283,
+      "full_pupil_NA_0p60_2L_relative_R_pct": -46.00453470387954,
+      "full_pupil_NA_0p60_2L_k0_counterfactual_relative_R_pct": 37.605197690085525
+    },
+    {
+      "nominal_wavelength_nm": 520,
+      "observed_camera_channel": "G",
+      "observed_1L_DN_contrast_pct": 6.762862566286783,
+      "observed_2L_DN_contrast_pct": 1.5262320982244744,
+      "normal_bare_R_pct": 10.593146630496063,
+      "normal_1L_R_pct": 5.271592023250841,
+      "normal_1L_WSe2_absorptance_pct": 18.964285210350813,
+      "normal_1L_Si_absorptance_pct": 75.76412276639832,
+      "normal_1L_relative_R_pct": -50.23582503734323,
+      "normal_1L_k0_counterfactual_relative_R_pct": 6.485998355297173,
+      "normal_2L_R_pct": 4.3584661002061456,
+      "normal_2L_WSe2_absorptance_pct": 28.979127258756947,
+      "normal_2L_Si_absorptance_pct": 66.66240664103694,
+      "normal_2L_relative_R_pct": -58.85579372932701,
+      "normal_2L_k0_counterfactual_relative_R_pct": 29.993182787878748,
+      "full_pupil_NA_0p60_bare_R_pct": 10.739607504532016,
+      "full_pupil_NA_0p60_1L_R_pct": 4.999576011506723,
+      "full_pupil_NA_0p60_1L_WSe2_absorptance_pct": 19.04341824058601,
+      "full_pupil_NA_0p60_1L_Si_absorptance_pct": 75.95700574790722,
+      "full_pupil_NA_0p60_1L_relative_R_pct": -53.447311650849926,
+      "full_pupil_NA_0p60_1L_k0_counterfactual_relative_R_pct": -0.43254724409211853,
+      "full_pupil_NA_0p60_2L_R_pct": 3.338887336967114,
+      "full_pupil_NA_0p60_2L_WSe2_absorptance_pct": 29.3108066224541,
+      "full_pupil_NA_0p60_2L_Si_absorptance_pct": 67.35030604057877,
+      "full_pupil_NA_0p60_2L_relative_R_pct": -68.91052735811682,
+      "full_pupil_NA_0p60_2L_k0_counterfactual_relative_R_pct": 13.730196776886118
+    },
+    {
+      "nominal_wavelength_nm": 540,
+      "observed_camera_channel": "G",
+      "observed_1L_DN_contrast_pct": 10.077392730560412,
+      "observed_2L_DN_contrast_pct": 5.889832671762122,
+      "normal_bare_R_pct": 10.106534657621964,
+      "normal_1L_R_pct": 4.4529489222750085,
+      "normal_1L_WSe2_absorptance_pct": 19.589790569418252,
+      "normal_1L_Si_absorptance_pct": 75.95726050830672,
+      "normal_1L_relative_R_pct": -55.939903506720135,
+      "normal_1L_k0_counterfactual_relative_R_pct": 1.1377320274306824,
+      "normal_2L_R_pct": 2.896522499048738,
+      "normal_2L_WSe2_absorptance_pct": 30.40243485430526,
+      "normal_2L_Si_absorptance_pct": 66.70104264664599,
+      "normal_2L_relative_R_pct": -71.34010224895147,
+      "normal_2L_k0_counterfactual_relative_R_pct": 18.13407892207446,
+      "full_pupil_NA_0p60_bare_R_pct": 10.550184643237898,
+      "full_pupil_NA_0p60_1L_R_pct": 4.464779923318736,
+      "full_pupil_NA_0p60_1L_WSe2_absorptance_pct": 19.505611564999892,
+      "full_pupil_NA_0p60_1L_Si_absorptance_pct": 76.02960851168135,
+      "full_pupil_NA_0p60_1L_relative_R_pct": -57.68055181687819,
+      "full_pupil_NA_0p60_1L_k0_counterfactual_relative_R_pct": -6.336092057571674,
+      "full_pupil_NA_0p60_2L_R_pct": 2.248812534858827,
+      "full_pupil_NA_0p60_2L_WSe2_absorptance_pct": 30.48341470340044,
+      "full_pupil_NA_0p60_2L_Si_absorptance_pct": 67.26777276174073,
+      "full_pupil_NA_0p60_2L_relative_R_pct": -78.6846144318413,
+      "full_pupil_NA_0p60_2L_k0_counterfactual_relative_R_pct": 0.9080546784801413
+    },
+    {
+      "nominal_wavelength_nm": 560,
+      "observed_camera_channel": "G",
+      "observed_1L_DN_contrast_pct": 4.985357496682104,
+      "observed_2L_DN_contrast_pct": 14.004945515355976,
+      "normal_bare_R_pct": 9.954016545248933,
+      "normal_1L_R_pct": 4.665205137685015,
+      "normal_1L_WSe2_absorptance_pct": 17.498649032212686,
+      "normal_1L_Si_absorptance_pct": 77.83614583010232,
+      "normal_1L_relative_R_pct": -53.13243536940146,
+      "normal_1L_k0_counterfactual_relative_R_pct": -2.7047538929862225,
+      "normal_2L_R_pct": 3.3182704997687997,
+      "normal_2L_WSe2_absorptance_pct": 29.33358340839767,
+      "normal_2L_Si_absorptance_pct": 67.3481460918335,
+      "normal_2L_relative_R_pct": -66.66400457860786,
+      "normal_2L_k0_counterfactual_relative_R_pct": 18.90828617626994,
+      "full_pupil_NA_0p60_bare_R_pct": 10.638080489480286,
+      "full_pupil_NA_0p60_1L_R_pct": 4.39161907143647,
+      "full_pupil_NA_0p60_1L_WSe2_absorptance_pct": 17.393627437239576,
+      "full_pupil_NA_0p60_1L_Si_absorptance_pct": 78.21475349132396,
+      "full_pupil_NA_0p60_1L_relative_R_pct": -58.717937171285506,
+      "full_pupil_NA_0p60_1L_k0_counterfactual_relative_R_pct": -14.278278284444767,
+      "full_pupil_NA_0p60_2L_R_pct": 2.424263910961968,
+      "full_pupil_NA_0p60_2L_WSe2_absorptance_pct": 29.364608168555854,
+      "full_pupil_NA_0p60_2L_Si_absorptance_pct": 68.21112792048217,
+      "full_pupil_NA_0p60_2L_relative_R_pct": -77.2114535760539,
+      "full_pupil_NA_0p60_2L_k0_counterfactual_relative_R_pct": -3.451513205784318
+    },
+    {
+      "nominal_wavelength_nm": 580,
+      "observed_camera_channel": "G",
+      "observed_1L_DN_contrast_pct": -5.136696636614126,
+      "observed_2L_DN_contrast_pct": 5.353538069813571,
+      "normal_bare_R_pct": 10.043517722777185,
+      "normal_1L_R_pct": 5.1432768971918685,
+      "normal_1L_WSe2_absorptance_pct": 13.18845864936069,
+      "normal_1L_Si_absorptance_pct": 81.66826445344742,
+      "normal_1L_relative_R_pct": -48.79008491688433,
+      "normal_1L_k0_counterfactual_relative_R_pct": -12.365646981307298,
+      "normal_2L_R_pct": 4.0815994757444365,
+      "normal_2L_WSe2_absorptance_pct": 21.718638853508487,
+      "normal_2L_Si_absorptance_pct": 74.19976167074705,
+      "normal_2L_relative_R_pct": -59.36085753612019,
+      "normal_2L_k0_counterfactual_relative_R_pct": 1.1956071935009582,
+      "full_pupil_NA_0p60_bare_R_pct": 10.917560122379252,
+      "full_pupil_NA_0p60_1L_R_pct": 5.02290688136025,
+      "full_pupil_NA_0p60_1L_WSe2_absorptance_pct": 13.030570604118227,
+      "full_pupil_NA_0p60_1L_Si_absorptance_pct": 81.94652251452155,
+      "full_pupil_NA_0p60_1L_relative_R_pct": -53.992404666825735,
+      "full_pupil_NA_0p60_1L_k0_counterfactual_relative_R_pct": -22.421324455389623,
+      "full_pupil_NA_0p60_2L_R_pct": 3.249373812090667,
+      "full_pupil_NA_0p60_2L_WSe2_absorptance_pct": 21.640138518129177,
+      "full_pupil_NA_0p60_2L_Si_absorptance_pct": 75.11048766978013,
+      "full_pupil_NA_0p60_2L_relative_R_pct": -70.23717959262738,
+      "full_pupil_NA_0p60_2L_k0_counterfactual_relative_R_pct": -18.800894897969112
+    },
+    {
+      "nominal_wavelength_nm": 600,
+      "observed_camera_channel": "R",
+      "observed_1L_DN_contrast_pct": -15.637597283749956,
+      "observed_2L_DN_contrast_pct": -2.029122782691036,
+      "normal_bare_R_pct": 10.317913996409125,
+      "normal_1L_R_pct": 5.306768121134494,
+      "normal_1L_WSe2_absorptance_pct": 10.802677004625505,
+      "normal_1L_Si_absorptance_pct": 83.89055487424002,
+      "normal_1L_relative_R_pct": -48.56743210903508,
+      "normal_1L_k0_counterfactual_relative_R_pct": -20.603859653093526,
+      "normal_2L_R_pct": 4.250349612305084,
+      "normal_2L_WSe2_absorptance_pct": 16.085834474060224,
+      "normal_2L_Si_absorptance_pct": 79.66381591363472,
+      "normal_2L_relative_R_pct": -58.80611513350175,
+      "normal_2L_k0_counterfactual_relative_R_pct": -17.2842770477428,
+      "full_pupil_NA_0p60_bare_R_pct": 11.338887278002426,
+      "full_pupil_NA_0p60_1L_R_pct": 5.438398485253002,
+      "full_pupil_NA_0p60_1L_WSe2_absorptance_pct": 10.602003423124723,
+      "full_pupil_NA_0p60_1L_Si_absorptance_pct": 83.95959809162227,
+      "full_pupil_NA_0p60_1L_relative_R_pct": -52.03763515840255,
+      "full_pupil_NA_0p60_1L_k0_counterfactual_relative_R_pct": -28.10223363428387,
+      "full_pupil_NA_0p60_2L_R_pct": 3.7083607669878544,
+      "full_pupil_NA_0p60_2L_WSe2_absorptance_pct": 15.916121454520454,
+      "full_pupil_NA_0p60_2L_Si_absorptance_pct": 80.37551777849164,
+      "full_pupil_NA_0p60_2L_relative_R_pct": -67.29519682074874,
+      "full_pupil_NA_0p60_2L_k0_counterfactual_relative_R_pct": -32.366336716356074
+    },
+    {
+      "nominal_wavelength_nm": 620,
+      "observed_camera_channel": "R",
+      "observed_1L_DN_contrast_pct": -10.352582879714484,
+      "observed_2L_DN_contrast_pct": -3.84540650932161,
+      "normal_bare_R_pct": 10.716334869495494,
+      "normal_1L_R_pct": 6.180545726771728,
+      "normal_1L_WSe2_absorptance_pct": 6.571716583809472,
+      "normal_1L_Si_absorptance_pct": 87.24773768941876,
+      "normal_1L_relative_R_pct": -42.32593697342442,
+      "normal_1L_k0_counterfactual_relative_R_pct": -26.1605898345873,
+      "normal_2L_R_pct": 4.771243735503015,
+      "normal_2L_WSe2_absorptance_pct": 10.649494462090491,
+      "normal_2L_Si_absorptance_pct": 84.57926180240646,
+      "normal_2L_relative_R_pct": -55.4769070432414,
+      "normal_2L_k0_counterfactual_relative_R_pct": -29.846687789374716,
+      "full_pupil_NA_0p60_bare_R_pct": 11.847693198857678,
+      "full_pupil_NA_0p60_1L_R_pct": 6.5123021802220125,
+      "full_pupil_NA_0p60_1L_WSe2_absorptance_pct": 6.409642119597811,
+      "full_pupil_NA_0p60_1L_Si_absorptance_pct": 87.0780557001801,
+      "full_pupil_NA_0p60_1L_relative_R_pct": -45.03316324185446,
+      "full_pupil_NA_0p60_1L_k0_counterfactual_relative_R_pct": -31.243983785907268,
+      "full_pupil_NA_0p60_2L_R_pct": 4.436054725378042,
+      "full_pupil_NA_0p60_2L_WSe2_absorptance_pct": 10.47302025532068,
+      "full_pupil_NA_0p60_2L_Si_absorptance_pct": 85.09092501930125,
+      "full_pupil_NA_0p60_2L_relative_R_pct": -62.55765024531734,
+      "full_pupil_NA_0p60_2L_k0_counterfactual_relative_R_pct": -41.09026500849598
+    }
+  ],
+  "matched_terraces": [
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 1360.0,
+      "y_native": 1086.0,
+      "side_px": 16,
+      "channel": "R",
+      "substrate_dn": 99.847595,
+      "contrast_pct": -7.9446588,
+      "roi_frame_sd_pp": 0.69985527,
+      "single_pixel_temporal_sd_pp": 2.042893
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 1360.0,
+      "y_native": 1086.0,
+      "side_px": 16,
+      "channel": "G",
+      "substrate_dn": 94.49863,
+      "contrast_pct": 4.2394743,
+      "roi_frame_sd_pp": 0.44661123,
+      "single_pixel_temporal_sd_pp": 1.7911443
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 1360.0,
+      "y_native": 1086.0,
+      "side_px": 16,
+      "channel": "B",
+      "substrate_dn": 84.64694,
+      "contrast_pct": 3.880333,
+      "roi_frame_sd_pp": 0.5361976,
+      "single_pixel_temporal_sd_pp": 2.0015717
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 1389.0,
+      "y_native": 1114.0,
+      "side_px": 16,
+      "channel": "R",
+      "substrate_dn": 99.78786,
+      "contrast_pct": -0.66909534,
+      "roi_frame_sd_pp": 0.22943032,
+      "single_pixel_temporal_sd_pp": 1.9772065
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 1389.0,
+      "y_native": 1114.0,
+      "side_px": 16,
+      "channel": "G",
+      "substrate_dn": 94.24855,
+      "contrast_pct": 8.882129,
+      "roi_frame_sd_pp": 0.32866967,
+      "single_pixel_temporal_sd_pp": 1.9518688
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 1389.0,
+      "y_native": 1114.0,
+      "side_px": 16,
+      "channel": "B",
+      "substrate_dn": 84.4175,
+      "contrast_pct": 1.8774866,
+      "roi_frame_sd_pp": 0.41242442,
+      "single_pixel_temporal_sd_pp": 2.0230653
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1464.0,
+      "y_native": 1016.0,
+      "side_px": 16,
+      "channel": "R",
+      "substrate_dn": 99.797104,
+      "contrast_pct": -6.6674185,
+      "roi_frame_sd_pp": 0.57740796,
+      "single_pixel_temporal_sd_pp": 2.0097914
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1464.0,
+      "y_native": 1016.0,
+      "side_px": 16,
+      "channel": "G",
+      "substrate_dn": 94.28571,
+      "contrast_pct": 4.7573195,
+      "roi_frame_sd_pp": 0.4135327,
+      "single_pixel_temporal_sd_pp": 1.9757013
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1464.0,
+      "y_native": 1016.0,
+      "side_px": 16,
+      "channel": "B",
+      "substrate_dn": 84.48595,
+      "contrast_pct": 4.7381754,
+      "roi_frame_sd_pp": 0.5168459,
+      "single_pixel_temporal_sd_pp": 2.019243
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 1380.0,
+      "y_native": 925.0,
+      "side_px": 16,
+      "channel": "R",
+      "substrate_dn": 99.97963,
+      "contrast_pct": 0.58993834,
+      "roi_frame_sd_pp": 0.41268978,
+      "single_pixel_temporal_sd_pp": 1.9524167
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 1380.0,
+      "y_native": 925.0,
+      "side_px": 16,
+      "channel": "G",
+      "substrate_dn": 95.04979,
+      "contrast_pct": 0.58464605,
+      "roi_frame_sd_pp": 0.36386058,
+      "single_pixel_temporal_sd_pp": 1.8903714
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 1380.0,
+      "y_native": 925.0,
+      "side_px": 16,
+      "channel": "B",
+      "substrate_dn": 85.188965,
+      "contrast_pct": 1.0182346,
+      "roi_frame_sd_pp": 0.6266449,
+      "single_pixel_temporal_sd_pp": 2.19836
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1518.0,
+      "y_native": 1131.0,
+      "side_px": 16,
+      "channel": "R",
+      "substrate_dn": 99.62547,
+      "contrast_pct": 0.17553976,
+      "roi_frame_sd_pp": 0.47354844,
+      "single_pixel_temporal_sd_pp": 1.9942756
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1518.0,
+      "y_native": 1131.0,
+      "side_px": 16,
+      "channel": "G",
+      "substrate_dn": 93.56777,
+      "contrast_pct": 0.17468323,
+      "roi_frame_sd_pp": 0.33094707,
+      "single_pixel_temporal_sd_pp": 1.9015151
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1518.0,
+      "y_native": 1131.0,
+      "side_px": 16,
+      "channel": "B",
+      "substrate_dn": 83.814575,
+      "contrast_pct": -0.00886267,
+      "roi_frame_sd_pp": 0.30215675,
+      "single_pixel_temporal_sd_pp": 2.130092
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 1635.0,
+      "y_native": 1060.0,
+      "side_px": 16,
+      "channel": "R",
+      "substrate_dn": 99.56122,
+      "contrast_pct": -0.044057377,
+      "roi_frame_sd_pp": 0.6942038,
+      "single_pixel_temporal_sd_pp": 2.1434565
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 1635.0,
+      "y_native": 1060.0,
+      "side_px": 16,
+      "channel": "G",
+      "substrate_dn": 93.297134,
+      "contrast_pct": 0.117443874,
+      "roi_frame_sd_pp": 0.27633134,
+      "single_pixel_temporal_sd_pp": 1.8474144
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 1635.0,
+      "y_native": 1060.0,
+      "side_px": 16,
+      "channel": "B",
+      "substrate_dn": 83.60335,
+      "contrast_pct": -0.34875694,
+      "roi_frame_sd_pp": 0.5349521,
+      "single_pixel_temporal_sd_pp": 2.2474978
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 1250.0,
+      "y_native": 1010.0,
+      "side_px": 16,
+      "channel": "R",
+      "substrate_dn": 100.04515,
+      "contrast_pct": 0.36116976,
+      "roi_frame_sd_pp": 0.5651064,
+      "single_pixel_temporal_sd_pp": 1.9459056
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 1250.0,
+      "y_native": 1010.0,
+      "side_px": 16,
+      "channel": "G",
+      "substrate_dn": 95.32597,
+      "contrast_pct": -0.022382278,
+      "roi_frame_sd_pp": 0.3301251,
+      "single_pixel_temporal_sd_pp": 1.9052837
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 1250.0,
+      "y_native": 1010.0,
+      "side_px": 16,
+      "channel": "B",
+      "substrate_dn": 85.39993,
+      "contrast_pct": 0.578682,
+      "roi_frame_sd_pp": 0.5452656,
+      "single_pixel_temporal_sd_pp": 2.2081666
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1465.0,
+      "y_native": 835.0,
+      "side_px": 16,
+      "channel": "R",
+      "substrate_dn": 99.969864,
+      "contrast_pct": 0.4189734,
+      "roi_frame_sd_pp": 0.38748577,
+      "single_pixel_temporal_sd_pp": 2.0375671
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1465.0,
+      "y_native": 835.0,
+      "side_px": 16,
+      "channel": "G",
+      "substrate_dn": 95.007355,
+      "contrast_pct": -0.7303947,
+      "roi_frame_sd_pp": 0.3903418,
+      "single_pixel_temporal_sd_pp": 1.9161026
+    },
+    {
+      "dataset": "20x",
+      "frames": 10,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1465.0,
+      "y_native": 835.0,
+      "side_px": 16,
+      "channel": "B",
+      "substrate_dn": 85.18472,
+      "contrast_pct": -1.0255454,
+      "roi_frame_sd_pp": 0.38771003,
+      "single_pixel_temporal_sd_pp": 2.0998592
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 886.3467343864575,
+      "y_native": 1375.9061258921502,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 70.93352,
+      "contrast_pct": -9.817038,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 886.3467343864575,
+      "y_native": 1375.9061258921502,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 73.48853,
+      "contrast_pct": 5.211025,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 886.3467343864575,
+      "y_native": 1375.9061258921502,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 68.13469,
+      "contrast_pct": 3.2512946,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 958.4690567129569,
+      "y_native": 1445.4878764093583,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 70.80994,
+      "contrast_pct": -2.809419,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 958.4690567129569,
+      "y_native": 1445.4878764093583,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 73.257034,
+      "contrast_pct": 9.704411,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 958.4690567129569,
+      "y_native": 1445.4878764093583,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 67.935135,
+      "contrast_pct": 0.5803234,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1145.1417652757195,
+      "y_native": 1201.4249191951276,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 71.26448,
+      "contrast_pct": -8.053763,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1145.1417652757195,
+      "y_native": 1201.4249191951276,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 73.63073,
+      "contrast_pct": 6.0810804,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1145.1417652757195,
+      "y_native": 1201.4249191951276,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 68.40522,
+      "contrast_pct": 4.1587224,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 936.244407948202,
+      "y_native": 975.2536350473974,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 71.67032,
+      "contrast_pct": 0.84809333,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 936.244407948202,
+      "y_native": 975.2536350473974,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 74.36196,
+      "contrast_pct": 1.1262507,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 936.244407948202,
+      "y_native": 975.2536350473974,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 69.044525,
+      "contrast_pct": 1.2833588,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1279.38337031578,
+      "y_native": 1487.4014454900534,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 70.74571,
+      "contrast_pct": 0.18378244,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1279.38337031578,
+      "y_native": 1487.4014454900534,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 72.836845,
+      "contrast_pct": -0.15447804,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1279.38337031578,
+      "y_native": 1487.4014454900534,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 67.665794,
+      "contrast_pct": -0.23861974,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 1570.5209829400965,
+      "y_native": 1310.3932814245445,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 71.08164,
+      "contrast_pct": -0.17209196,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 1570.5209829400965,
+      "y_native": 1310.3932814245445,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 72.9504,
+      "contrast_pct": -0.008341849,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 1570.5209829400965,
+      "y_native": 1310.3932814245445,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 67.92339,
+      "contrast_pct": -0.48343337,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 612.7528119579481,
+      "y_native": 1187.1347584287914,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 71.26902,
+      "contrast_pct": -0.56326586,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 612.7528119579481,
+      "y_native": 1187.1347584287914,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 74.19901,
+      "contrast_pct": -0.009412369,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 612.7528119579481,
+      "y_native": 1187.1347584287914,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 68.721725,
+      "contrast_pct": 0.17228651,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1147.788334496979,
+      "y_native": 751.0660610526946,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 72.0892,
+      "contrast_pct": -0.46531332,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1147.788334496979,
+      "y_native": 751.0660610526946,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 74.664406,
+      "contrast_pct": -0.32152477,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x",
+      "frames": 1,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1147.788334496979,
+      "y_native": 751.0660610526946,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 69.454575,
+      "contrast_pct": -1.0349298,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 906.6514116168182,
+      "y_native": 1706.406544356312,
+      "side_px": 80,
+      "channel": "R",
+      "substrate_dn": 81.60337,
+      "contrast_pct": -13.51654,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 906.6514116168182,
+      "y_native": 1706.406544356312,
+      "side_px": 80,
+      "channel": "G",
+      "substrate_dn": 80.67924,
+      "contrast_pct": 4.07765,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 906.6514116168182,
+      "y_native": 1706.406544356312,
+      "side_px": 80,
+      "channel": "B",
+      "substrate_dn": 81.99211,
+      "contrast_pct": 4.7633038,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 1052.643932688609,
+      "y_native": 1847.0021277906794,
+      "side_px": 80,
+      "channel": "R",
+      "substrate_dn": 81.06729,
+      "contrast_pct": -6.1567383,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 1052.643932688609,
+      "y_native": 1847.0021277906794,
+      "side_px": 80,
+      "channel": "G",
+      "substrate_dn": 80.05128,
+      "contrast_pct": 7.284492,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 1052.643932688609,
+      "y_native": 1847.0021277906794,
+      "side_px": 80,
+      "channel": "B",
+      "substrate_dn": 81.22298,
+      "contrast_pct": 1.5867925,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1428.5835335429445,
+      "y_native": 1354.9911164014934,
+      "side_px": 80,
+      "channel": "R",
+      "substrate_dn": 82.86809,
+      "contrast_pct": -13.107763,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1428.5835335429445,
+      "y_native": 1354.9911164014934,
+      "side_px": 80,
+      "channel": "G",
+      "substrate_dn": 82.11461,
+      "contrast_pct": 3.1098537,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1428.5835335429445,
+      "y_native": 1354.9911164014934,
+      "side_px": 80,
+      "channel": "B",
+      "substrate_dn": 83.34897,
+      "contrast_pct": 4.5829606,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 1005.6141437548505,
+      "y_native": 898.0597404322567,
+      "side_px": 80,
+      "channel": "R",
+      "substrate_dn": 82.99159,
+      "contrast_pct": 0.24837315,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 1005.6141437548505,
+      "y_native": 898.0597404322567,
+      "side_px": 80,
+      "channel": "G",
+      "substrate_dn": 82.44565,
+      "contrast_pct": 1.1698604,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 1005.6141437548505,
+      "y_native": 898.0597404322567,
+      "side_px": 80,
+      "channel": "B",
+      "substrate_dn": 83.35035,
+      "contrast_pct": 0.990662,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1701.0319397344986,
+      "y_native": 1932.4101387443868,
+      "side_px": 80,
+      "channel": "R",
+      "substrate_dn": 79.919014,
+      "contrast_pct": 0.37879857,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1701.0319397344986,
+      "y_native": 1932.4101387443868,
+      "side_px": 80,
+      "channel": "G",
+      "substrate_dn": 78.95725,
+      "contrast_pct": 0.74973375,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1701.0319397344986,
+      "y_native": 1932.4101387443868,
+      "side_px": 80,
+      "channel": "B",
+      "substrate_dn": 79.682785,
+      "contrast_pct": 0.7685555,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 2288.279580863545,
+      "y_native": 1575.9792872893368,
+      "side_px": 80,
+      "channel": "R",
+      "substrate_dn": 79.38884,
+      "contrast_pct": 0.15199281,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 2288.279580863545,
+      "y_native": 1575.9792872893368,
+      "side_px": 80,
+      "channel": "G",
+      "substrate_dn": 78.65813,
+      "contrast_pct": 0.23959713,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 2288.279580863545,
+      "y_native": 1575.9792872893368,
+      "side_px": 80,
+      "channel": "B",
+      "substrate_dn": 79.36699,
+      "contrast_pct": 0.23088305,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 353.1751191013363,
+      "y_native": 1324.7769269905796,
+      "side_px": 80,
+      "channel": "R",
+      "substrate_dn": 81.06282,
+      "contrast_pct": -0.63625115,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 353.1751191013363,
+      "y_native": 1324.7769269905796,
+      "side_px": 80,
+      "channel": "G",
+      "substrate_dn": 80.476105,
+      "contrast_pct": 0.2790049,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 353.1751191013363,
+      "y_native": 1324.7769269905796,
+      "side_px": 80,
+      "channel": "B",
+      "substrate_dn": 81.75363,
+      "contrast_pct": -0.1994669,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1431.8801881815123,
+      "y_native": 446.21960991713365,
+      "side_px": 80,
+      "channel": "R",
+      "substrate_dn": 81.89085,
+      "contrast_pct": 0.12634398,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1431.8801881815123,
+      "y_native": 446.21960991713365,
+      "side_px": 80,
+      "channel": "G",
+      "substrate_dn": 81.235565,
+      "contrast_pct": 0.5227152,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "100x",
+      "frames": 1,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1431.8801881815123,
+      "y_native": 446.21960991713365,
+      "side_px": 80,
+      "channel": "B",
+      "substrate_dn": 81.34605,
+      "contrast_pct": 1.0267715,
+      "roi_frame_sd_pp": null,
+      "single_pixel_temporal_sd_pp": null
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 892.3089596020934,
+      "y_native": 1375.715952794491,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 72.30039,
+      "contrast_pct": -9.446524,
+      "roi_frame_sd_pp": 0.101548284,
+      "single_pixel_temporal_sd_pp": 2.3875299
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 892.3089596020934,
+      "y_native": 1375.715952794491,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 72.44412,
+      "contrast_pct": 4.766919,
+      "roi_frame_sd_pp": 0.025756445,
+      "single_pixel_temporal_sd_pp": 2.0289805
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 892.3089596020934,
+      "y_native": 1375.715952794491,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 71.02588,
+      "contrast_pct": 2.0454292,
+      "roi_frame_sd_pp": 0.20161282,
+      "single_pixel_temporal_sd_pp": 1.8542062
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 964.3910592722023,
+      "y_native": 1445.3147540683908,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 72.19079,
+      "contrast_pct": -2.2261674,
+      "roi_frame_sd_pp": 0.4481653,
+      "single_pixel_temporal_sd_pp": 2.3765082
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 964.3910592722023,
+      "y_native": 1445.3147540683908,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 72.23411,
+      "contrast_pct": 8.975853,
+      "roi_frame_sd_pp": 0.34809792,
+      "single_pixel_temporal_sd_pp": 1.9523249
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 964.3910592722023,
+      "y_native": 1445.3147540683908,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 70.82939,
+      "contrast_pct": 1.2661781,
+      "roi_frame_sd_pp": 0.15979919,
+      "single_pixel_temporal_sd_pp": 1.9517283
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1151.0877643083625,
+      "y_native": 1201.2401414638252,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 72.59617,
+      "contrast_pct": -7.756365,
+      "roi_frame_sd_pp": 0.39154086,
+      "single_pixel_temporal_sd_pp": 2.4917393
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1151.0877643083625,
+      "y_native": 1201.2401414638252,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 72.54685,
+      "contrast_pct": 6.093574,
+      "roi_frame_sd_pp": 0.05963071,
+      "single_pixel_temporal_sd_pp": 2.0090554
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1151.0877643083625,
+      "y_native": 1201.2401414638252,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 71.08615,
+      "contrast_pct": 3.879745,
+      "roi_frame_sd_pp": 0.15477857,
+      "single_pixel_temporal_sd_pp": 1.8657117
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 942.314348608757,
+      "y_native": 975.0162311848655,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 72.956245,
+      "contrast_pct": 0.8691607,
+      "roi_frame_sd_pp": 0.1424502,
+      "single_pixel_temporal_sd_pp": 1.8736236
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 942.314348608757,
+      "y_native": 975.0162311848655,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 73.208626,
+      "contrast_pct": 1.1599312,
+      "roi_frame_sd_pp": 0.20700923,
+      "single_pixel_temporal_sd_pp": 1.8140372
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 942.314348608757,
+      "y_native": 975.0162311848655,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 71.703094,
+      "contrast_pct": 1.2482115,
+      "roi_frame_sd_pp": 0.18735741,
+      "single_pixel_temporal_sd_pp": 1.7824907
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1285.20724788343,
+      "y_native": 1487.2689832499411,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 72.13523,
+      "contrast_pct": 0.06857477,
+      "roi_frame_sd_pp": 0.15501295,
+      "single_pixel_temporal_sd_pp": 2.0223312
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1285.20724788343,
+      "y_native": 1487.2689832499411,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 71.83642,
+      "contrast_pct": -0.3247531,
+      "roi_frame_sd_pp": 0.07509095,
+      "single_pixel_temporal_sd_pp": 1.9206667
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1285.20724788343,
+      "y_native": 1487.2689832499411,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 70.434845,
+      "contrast_pct": -0.73982036,
+      "roi_frame_sd_pp": 0.13675173,
+      "single_pixel_temporal_sd_pp": 1.7995273
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 1576.3207839906847,
+      "y_native": 1310.2694244433164,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 72.43555,
+      "contrast_pct": -0.21083754,
+      "roi_frame_sd_pp": 0.0689185,
+      "single_pixel_temporal_sd_pp": 2.0115612
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 1576.3207839906847,
+      "y_native": 1310.2694244433164,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 71.91205,
+      "contrast_pct": -0.22743517,
+      "roi_frame_sd_pp": 0.09031373,
+      "single_pixel_temporal_sd_pp": 1.9352454
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 1576.3207839906847,
+      "y_native": 1310.2694244433164,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 70.467,
+      "contrast_pct": -0.09244013,
+      "roi_frame_sd_pp": 0.14427008,
+      "single_pixel_temporal_sd_pp": 1.8714615
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 618.8449134315007,
+      "y_native": 1186.889792464206,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 72.59757,
+      "contrast_pct": -0.48433435,
+      "roi_frame_sd_pp": 0.40601933,
+      "single_pixel_temporal_sd_pp": 1.9133605
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 618.8449134315007,
+      "y_native": 1186.889792464206,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 73.09318,
+      "contrast_pct": -0.01754633,
+      "roi_frame_sd_pp": 0.11071825,
+      "single_pixel_temporal_sd_pp": 1.9172856
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 618.8449134315007,
+      "y_native": 1186.889792464206,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 71.63925,
+      "contrast_pct": -0.32597175,
+      "roi_frame_sd_pp": 0.028429272,
+      "single_pixel_temporal_sd_pp": 1.9567916
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1153.8696451707178,
+      "y_native": 750.822339868795,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 73.33002,
+      "contrast_pct": 0.12617141,
+      "roi_frame_sd_pp": 0.050640967,
+      "single_pixel_temporal_sd_pp": 1.8478079
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1153.8696451707178,
+      "y_native": 750.822339868795,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 73.45647,
+      "contrast_pct": -0.49457934,
+      "roi_frame_sd_pp": 0.31528124,
+      "single_pixel_temporal_sd_pp": 1.8048984
+    },
+    {
+      "dataset": "50x-balanced-burst",
+      "frames": 2,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1153.8696451707178,
+      "y_native": 750.822339868795,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 71.898796,
+      "contrast_pct": -0.86365855,
+      "roi_frame_sd_pp": 0.44317845,
+      "single_pixel_temporal_sd_pp": 1.902409
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 892.5330630483138,
+      "y_native": 1375.733185890148,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 8.096901,
+      "contrast_pct": -50.83368,
+      "roi_frame_sd_pp": 0.32793963,
+      "single_pixel_temporal_sd_pp": 16.321882
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 892.5330630483138,
+      "y_native": 1375.733185890148,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 83.87014,
+      "contrast_pct": 3.3778431,
+      "roi_frame_sd_pp": 0.06702512,
+      "single_pixel_temporal_sd_pp": 1.9022223
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 892.5330630483138,
+      "y_native": 1375.733185890148,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 78.539116,
+      "contrast_pct": 4.8828816,
+      "roi_frame_sd_pp": 0.11528563,
+      "single_pixel_temporal_sd_pp": 3.0879867
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 964.5769872705836,
+      "y_native": 1445.2581568369965,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 8.130686,
+      "contrast_pct": 19.635092,
+      "roi_frame_sd_pp": 4.4259434,
+      "single_pixel_temporal_sd_pp": 22.302588
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 964.5769872705836,
+      "y_native": 1445.2581568369965,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 83.61377,
+      "contrast_pct": 7.1779647,
+      "roi_frame_sd_pp": 0.18970461,
+      "single_pixel_temporal_sd_pp": 1.8122702
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 964.5769872705836,
+      "y_native": 1445.2581568369965,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 78.29852,
+      "contrast_pct": -5.0658855,
+      "roi_frame_sd_pp": 0.6291962,
+      "single_pixel_temporal_sd_pp": 4.2483153
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1151.2544471913384,
+      "y_native": 1201.2426167273213,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 8.25045,
+      "contrast_pct": -48.689453,
+      "roi_frame_sd_pp": 1.3930066,
+      "single_pixel_temporal_sd_pp": 16.504118
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1151.2544471913384,
+      "y_native": 1201.2426167273213,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 84.10945,
+      "contrast_pct": 4.6095448,
+      "roi_frame_sd_pp": 0.024204377,
+      "single_pixel_temporal_sd_pp": 1.9215916
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1151.2544471913384,
+      "y_native": 1201.2426167273213,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 78.68413,
+      "contrast_pct": 6.914414,
+      "roi_frame_sd_pp": 0.28896195,
+      "single_pixel_temporal_sd_pp": 2.9296515
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 942.596224605855,
+      "y_native": 975.2470789777922,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 8.154896,
+      "contrast_pct": -0.23421645,
+      "roi_frame_sd_pp": 2.1356406,
+      "single_pixel_temporal_sd_pp": 17.409496
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 942.596224605855,
+      "y_native": 975.2470789777922,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 84.923225,
+      "contrast_pct": 1.1153588,
+      "roi_frame_sd_pp": 0.15312715,
+      "single_pixel_temporal_sd_pp": 1.9735984
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 942.596224605855,
+      "y_native": 975.2470789777922,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 79.44278,
+      "contrast_pct": 1.1201106,
+      "roi_frame_sd_pp": 0.36273557,
+      "single_pixel_temporal_sd_pp": 3.1801827
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1285.2735252904463,
+      "y_native": 1487.0417568097223,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 8.301208,
+      "contrast_pct": 0.35275498,
+      "roi_frame_sd_pp": 1.2266961,
+      "single_pixel_temporal_sd_pp": 16.73213
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1285.2735252904463,
+      "y_native": 1487.0417568097223,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 83.20016,
+      "contrast_pct": -0.22423416,
+      "roi_frame_sd_pp": 0.09129916,
+      "single_pixel_temporal_sd_pp": 1.8037628
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1285.2735252904463,
+      "y_native": 1487.0417568097223,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 77.86049,
+      "contrast_pct": -0.23746438,
+      "roi_frame_sd_pp": 0.29667684,
+      "single_pixel_temporal_sd_pp": 3.4364605
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 1576.3188485049716,
+      "y_native": 1310.0142254660318,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 8.47283,
+      "contrast_pct": -2.505461,
+      "roi_frame_sd_pp": 1.4376545,
+      "single_pixel_temporal_sd_pp": 16.435028
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 1576.3188485049716,
+      "y_native": 1310.0142254660318,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 83.41418,
+      "contrast_pct": -0.12209924,
+      "roi_frame_sd_pp": 0.20123579,
+      "single_pixel_temporal_sd_pp": 1.9583031
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 1576.3188485049716,
+      "y_native": 1310.0142254660318,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 77.975426,
+      "contrast_pct": 0.0578469,
+      "roi_frame_sd_pp": 0.4020718,
+      "single_pixel_temporal_sd_pp": 3.3204038
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 619.1997311839704,
+      "y_native": 1187.1427552814903,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 7.9626646,
+      "contrast_pct": -0.20388103,
+      "roi_frame_sd_pp": 2.025763,
+      "single_pixel_temporal_sd_pp": 18.412077
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 619.1997311839704,
+      "y_native": 1187.1427552814903,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 84.64398,
+      "contrast_pct": 0.044180993,
+      "roi_frame_sd_pp": 0.118804984,
+      "single_pixel_temporal_sd_pp": 1.9174075
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 619.1997311839704,
+      "y_native": 1187.1427552814903,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 79.279205,
+      "contrast_pct": 0.31758523,
+      "roi_frame_sd_pp": 0.80416983,
+      "single_pixel_temporal_sd_pp": 3.162953
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1154.1198841112682,
+      "y_native": 751.0892297161051,
+      "side_px": 40,
+      "channel": "R",
+      "substrate_dn": 8.2866955,
+      "contrast_pct": 1.5154686,
+      "roi_frame_sd_pp": 3.2525585,
+      "single_pixel_temporal_sd_pp": 17.225954
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1154.1198841112682,
+      "y_native": 751.0892297161051,
+      "side_px": 40,
+      "channel": "G",
+      "substrate_dn": 85.34076,
+      "contrast_pct": -0.5107462,
+      "roi_frame_sd_pp": 0.1491185,
+      "single_pixel_temporal_sd_pp": 1.8680757
+    },
+    {
+      "dataset": "50x-wb100-burst",
+      "frames": 3,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1154.1198841112682,
+      "y_native": 751.0892297161051,
+      "side_px": 40,
+      "channel": "B",
+      "substrate_dn": 79.754295,
+      "contrast_pct": -0.6169844,
+      "roi_frame_sd_pp": 0.6781147,
+      "single_pixel_temporal_sd_pp": 3.1955936
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 901.1947591919661,
+      "y_native": 1700.7711033038577,
+      "side_px": 80,
+      "channel": "R",
+      "substrate_dn": 7.7807245,
+      "contrast_pct": -71.32875,
+      "roi_frame_sd_pp": 1.4508125,
+      "single_pixel_temporal_sd_pp": 14.238325
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 901.1947591919661,
+      "y_native": 1700.7711033038577,
+      "side_px": 80,
+      "channel": "G",
+      "substrate_dn": 89.02671,
+      "contrast_pct": 3.4755735,
+      "roi_frame_sd_pp": 0.031783514,
+      "single_pixel_temporal_sd_pp": 1.7941098
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "A",
+      "operator_layer": "monolayer",
+      "x_native": 901.1947591919661,
+      "y_native": 1700.7711033038577,
+      "side_px": 80,
+      "channel": "B",
+      "substrate_dn": 93.92023,
+      "contrast_pct": 6.080339,
+      "roi_frame_sd_pp": 0.13781928,
+      "single_pixel_temporal_sd_pp": 2.341345
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 1046.8704828057478,
+      "y_native": 1841.2356890457327,
+      "side_px": 80,
+      "channel": "R",
+      "substrate_dn": 7.7714043,
+      "contrast_pct": -27.88613,
+      "roi_frame_sd_pp": 0.66956556,
+      "single_pixel_temporal_sd_pp": 16.384514
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 1046.8704828057478,
+      "y_native": 1841.2356890457327,
+      "side_px": 80,
+      "channel": "G",
+      "substrate_dn": 88.659065,
+      "contrast_pct": 6.3449645,
+      "roi_frame_sd_pp": 0.056930427,
+      "single_pixel_temporal_sd_pp": 1.8178296
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "B",
+      "operator_layer": "bilayer",
+      "x_native": 1046.8704828057478,
+      "y_native": 1841.2356890457327,
+      "side_px": 80,
+      "channel": "B",
+      "substrate_dn": 93.57565,
+      "contrast_pct": 1.8012506,
+      "roi_frame_sd_pp": 0.12709787,
+      "single_pixel_temporal_sd_pp": 2.1542482
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1422.8515914669638,
+      "y_native": 1349.3307767522042,
+      "side_px": 80,
+      "channel": "R",
+      "substrate_dn": 7.966733,
+      "contrast_pct": -68.89208,
+      "roi_frame_sd_pp": 0.61424094,
+      "single_pixel_temporal_sd_pp": 14.547752
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1422.8515914669638,
+      "y_native": 1349.3307767522042,
+      "side_px": 80,
+      "channel": "G",
+      "substrate_dn": 89.59748,
+      "contrast_pct": 3.7465038,
+      "roi_frame_sd_pp": 0.03984772,
+      "single_pixel_temporal_sd_pp": 1.7643564
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "C",
+      "operator_layer": "monolayer",
+      "x_native": 1422.8515914669638,
+      "y_native": 1349.3307767522042,
+      "side_px": 80,
+      "channel": "B",
+      "substrate_dn": 94.2681,
+      "contrast_pct": 7.0265164,
+      "roi_frame_sd_pp": 0.021756975,
+      "single_pixel_temporal_sd_pp": 2.2802432
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 1000.8498123761223,
+      "y_native": 892.8046785442618,
+      "side_px": 80,
+      "channel": "R",
+      "substrate_dn": 8.006879,
+      "contrast_pct": 1.1604345,
+      "roi_frame_sd_pp": 1.2025385,
+      "single_pixel_temporal_sd_pp": 14.754377
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 1000.8498123761223,
+      "y_native": 892.8046785442618,
+      "side_px": 80,
+      "channel": "G",
+      "substrate_dn": 90.77365,
+      "contrast_pct": 2.3542416,
+      "roi_frame_sd_pp": 0.11559252,
+      "single_pixel_temporal_sd_pp": 1.7903754
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "S1",
+      "operator_layer": "bare substrate check",
+      "x_native": 1000.8498123761223,
+      "y_native": 892.8046785442618,
+      "side_px": 80,
+      "channel": "B",
+      "substrate_dn": 95.35919,
+      "contrast_pct": 2.697755,
+      "roi_frame_sd_pp": 0.20423208,
+      "single_pixel_temporal_sd_pp": 2.2225218
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1694.3925636328074,
+      "y_native": 1926.341763170815,
+      "side_px": 80,
+      "channel": "R",
+      "substrate_dn": 7.867846,
+      "contrast_pct": -0.3515904,
+      "roi_frame_sd_pp": 0.9797669,
+      "single_pixel_temporal_sd_pp": 13.988133
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1694.3925636328074,
+      "y_native": 1926.341763170815,
+      "side_px": 80,
+      "channel": "G",
+      "substrate_dn": 88.21379,
+      "contrast_pct": 0.6237309,
+      "roi_frame_sd_pp": 0.037549593,
+      "single_pixel_temporal_sd_pp": 1.7566328
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "S2",
+      "operator_layer": "bare substrate check",
+      "x_native": 1694.3925636328074,
+      "y_native": 1926.341763170815,
+      "side_px": 80,
+      "channel": "B",
+      "substrate_dn": 93.04082,
+      "contrast_pct": 0.46518406,
+      "roi_frame_sd_pp": 0.20686835,
+      "single_pixel_temporal_sd_pp": 2.170693
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 2281.2913563118486,
+      "y_native": 1569.8626684631824,
+      "side_px": 80,
+      "channel": "R",
+      "substrate_dn": 8.06677,
+      "contrast_pct": -2.6691093,
+      "roi_frame_sd_pp": 0.64012605,
+      "single_pixel_temporal_sd_pp": 14.25112
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 2281.2913563118486,
+      "y_native": 1569.8626684631824,
+      "side_px": 80,
+      "channel": "G",
+      "substrate_dn": 88.76755,
+      "contrast_pct": -0.9815519,
+      "roi_frame_sd_pp": 0.0353067,
+      "single_pixel_temporal_sd_pp": 1.7911583
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "S3",
+      "operator_layer": "bare substrate check",
+      "x_native": 2281.2913563118486,
+      "y_native": 1569.8626684631824,
+      "side_px": 80,
+      "channel": "B",
+      "substrate_dn": 93.35819,
+      "contrast_pct": -0.98984665,
+      "roi_frame_sd_pp": 0.0662277,
+      "single_pixel_temporal_sd_pp": 2.2223468
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 348.76752804215965,
+      "y_native": 1319.5595149070618,
+      "side_px": 80,
+      "channel": "R",
+      "substrate_dn": 7.777804,
+      "contrast_pct": -1.2760133,
+      "roi_frame_sd_pp": 0.80850846,
+      "single_pixel_temporal_sd_pp": 14.593592
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 348.76752804215965,
+      "y_native": 1319.5595149070618,
+      "side_px": 80,
+      "channel": "G",
+      "substrate_dn": 90.08874,
+      "contrast_pct": -0.19621722,
+      "roi_frame_sd_pp": 0.078741185,
+      "single_pixel_temporal_sd_pp": 1.7817768
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "S4",
+      "operator_layer": "bare substrate check",
+      "x_native": 348.76752804215965,
+      "y_native": 1319.5595149070618,
+      "side_px": 80,
+      "channel": "B",
+      "substrate_dn": 94.948166,
+      "contrast_pct": -0.25761047,
+      "roi_frame_sd_pp": 0.106859975,
+      "single_pixel_temporal_sd_pp": 2.2073588
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1427.0564848830513,
+      "y_native": 441.02979653848604,
+      "side_px": 80,
+      "channel": "R",
+      "substrate_dn": 8.20106,
+      "contrast_pct": 2.6983843,
+      "roi_frame_sd_pp": 0.3956939,
+      "single_pixel_temporal_sd_pp": 13.86885
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1427.0564848830513,
+      "y_native": 441.02979653848604,
+      "side_px": 80,
+      "channel": "G",
+      "substrate_dn": 91.60373,
+      "contrast_pct": -0.8462145,
+      "roi_frame_sd_pp": 0.074874364,
+      "single_pixel_temporal_sd_pp": 1.7489957
+    },
+    {
+      "dataset": "100x-wb100-burst",
+      "frames": 3,
+      "region": "S5",
+      "operator_layer": "bare substrate check",
+      "x_native": 1427.0564848830513,
+      "y_native": 441.02979653848604,
+      "side_px": 80,
+      "channel": "B",
+      "substrate_dn": 95.94835,
+      "contrast_pct": -0.90627813,
+      "roi_frame_sd_pp": 0.07438063,
+      "single_pixel_temporal_sd_pp": 2.1162634
+    }
+  ],
+  "detailed_archive": "numerical_data.zip contains raw manifests, per-frame statistics, pair audits and flat-field coefficients"
+}

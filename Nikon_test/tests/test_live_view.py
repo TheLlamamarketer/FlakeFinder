@@ -260,6 +260,51 @@ class LiveViewTests(unittest.TestCase):
             viewer.close()
             app.processEvents()
 
+    def test_objective_exposure_preset_after_two_manual_readbacks(self):
+        from Nikon_test.calibration.cli import parser
+        from Nikon_test.calibration import live_qt_view as qt
+
+        app = qt_app()
+        with tempfile.TemporaryDirectory() as folder:
+            args = parser().parse_args(["view", "--objective-exposure", "20", "16"])
+            viewer = qt.Viewer(args, Path(folder))
+            viewer.frame = SimpleNamespace(metadata={"gain": 100})
+            reading = dict(objective_slot=3, objective_slots={3: 20, 4: 50})
+            viewer.observe_objective(dict(reading, objective_slot=4))
+            viewer.observe_objective(dict(reading, objective_slot=4))
+            viewer.observe_objective(reading)
+            self.assertIsNone(viewer.pending_switch)
+            viewer.observe_objective(reading)
+            with patch.object(viewer, "camera_live", return_value=True), patch.object(
+                viewer, "request_camera_control"
+            ) as control:
+                viewer.match_switch_exposure(viewer.pending_switch, reading)
+                control.assert_called_once_with("exposure", 16000)
+            viewer.frame = None
+            viewer.close()
+            app.processEvents()
+
+    def test_preview_rotation_maps_clicked_position_to_sensor(self):
+        from PyQt6.QtCore import QPointF, Qt
+        from Nikon_test.calibration import live_qt_view as qt
+
+        app = qt_app()
+        preview = qt.Preview()
+        preview.resize(780, 500)
+        pixels = np.zeros((900, 1200, 3), dtype=np.uint8)
+        preview.set_frame(pixels, (200, 300, 240, 340), False)
+        preview.set_angle(32)
+        source, target, scale = preview.image_rects()
+        point = QPointF(target.x() + (220.5-source.x())*scale, target.y() + (320.5-source.y())*scale)
+        displayed = preview.display_transform(target).map(point)
+        selected = Mock()
+        preview.selected.connect(selected)
+        preview.mousePressEvent(SimpleNamespace(button=lambda:Qt.MouseButton.LeftButton, position=lambda:displayed))
+        selected.assert_called_once_with(220, 320)
+        self.assertIs(preview.pixels, pixels)
+        preview.close()
+        app.processEvents()
+
     def test_rotation_submits_native_target_without_second_dialog(self):
         from Nikon_test.calibration.cli import parser
         from Nikon_test.calibration import live_qt_view as qt

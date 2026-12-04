@@ -1,5 +1,14 @@
 # Results
 
+## Frequently used results
+
+- [3D edge-derived focus plane and independent cross measurements](calibration/2026-11-27_cross_experiment_analysis/edge_only_focus/edge-only-focus-3d.html) · [Numerical summary](calibration/2026-11-27_cross_experiment_analysis/edge_only_focus/summary.json)
+- [2 December microscope maps and color analysis](calibration/2026-12-02_offline_analysis/external_handoff/REPORT.md) · [Detector and flat-field follow-up](calibration/2026-12-02_offline_analysis/followup_handoff/REPORT.md)
+- [3 December directional diffraction results and figures](calibration/2026-12-03_optical_model/directional/REPORT.md)
+- [4 December candidate coordinates](calibration/2026-12-02_offline_analysis/dec04-revisits/candidate-revisit-coordinates.csv) · [Frozen 20× detector](calibration/2026-12-02_offline_analysis/detection-20x/analysis.json) · [20× flat-field profile](calibration/2026-12-02_offline_analysis/flatfield-profile-20x/profile.json) and [companion gain map](calibration/2026-12-02_offline_analysis/flatfield-profile-20x/shared-gain.npy)
+
+## Earlier results
+
 Everything under `results/` can be added and committed to Git, including images,
 measurements, logs and archives.
 

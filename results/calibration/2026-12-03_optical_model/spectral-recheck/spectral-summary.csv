@@ -1,0 +1,14 @@
+wavelength_nm,split,selected_on_omitted_heights,nominal_rms_relative,selected_rms_relative,heights
+440,matched Z overlap,Fitted circular pupil,0.015525667265909662,0.015765564860407668,16
+440,omitted heights,Fitted circular pupil,0.009498734536516444,0.00911604535927398,5
+460,matched Z overlap,Circular + spherical,0.022361054051926094,0.020651077874050558,4
+460,omitted heights,Circular + spherical,0.031671220389686366,0.02524713499081409,6
+540,matched Z overlap,Circular + spherical,0.11840923506901893,0.12077154905771449,4
+540,omitted heights,Circular + spherical,0.10828435135186867,0.09945158730013515,6
+560,omitted heights,Nominal pupil,0.1484182987034073,0.1484182987034073,4
+580,omitted heights,Circular + spherical,0.19893600577701348,0.17848792375142786,4
+600,LoG-referenced overlap,Fitted circular pupil,0.19251824372329096,0.18696781229341242,10
+600,matched Z overlap,Fitted circular pupil,0.2961178795582766,0.26124478850898325,10
+600,omitted heights,Fitted circular pupil,0.19242727324768583,0.16940298128437026,4
+620,matched Z overlap,Circular + spherical,0.2652657696795535,0.17007681363110871,8
+620,omitted heights,Circular + spherical,0.1524212253582834,0.11109914457086423,6

@@ -73,7 +73,36 @@ def sample_stats(pixels, args):
 
 
 # DSCamFeature.h, ECamPresetsId. These are scene codes in CAM_ImageInfo.
-SCENE_PRESETS = {"wafer-ic": 16, "linear": 80}
+SCENE_PRESETS = {"default": 0, "wafer-ic": 16, "linear": 80}
+
+
+def white_balance_settings(args, rgb):
+    if args.rb is not None:
+        red_codes, blue_codes = ([args.rb[0]], [args.rb[1]])
+    else:
+        red_codes, blue_codes = (args.red_codes or [], args.blue_codes or [])
+    settings = [(red, rgb[1], rgb[2]) for red in dict.fromkeys(red_codes) if red != rgb[0]]
+    settings.extend((rgb[0], rgb[1], blue) for blue in dict.fromkeys(blue_codes) if blue != rgb[2])
+    if not settings:
+        raise ValueError("Choose at least one code different from the starting profile")
+    return settings
+
+
+def check_requested_profile(metadata, args, result):
+    expected = getattr(args, "expect_scene", None)
+    scene = processing_codes(metadata)["scene"]
+    if expected is not None:
+        result["expected_scene"] = expected
+        result["initial_scene_code"] = scene
+        if scene != SCENE_PRESETS[expected]:
+            raise RuntimeError(f"Expected {expected} scene code {SCENE_PRESETS[expected]}, received {scene}")
+    expected_ms = getattr(args, "expect_ms", None)
+    for label, wanted, actual in (
+            ("WB", getattr(args, "expect_wb", None), white_balance_codes(metadata)),
+            ("gain", getattr(args, "expect_gain", None), metadata["gain"]),
+            ("exposure (us)", None if expected_ms is None else round(expected_ms * 1000), metadata["exposure_us"])):
+        if wanted is not None and wanted != actual:
+            raise RuntimeError(f"Expected delivered {label} {wanted}, received {actual}")
 
 
 def stationary(camera, args, out, result):
@@ -82,13 +111,7 @@ def stationary(camera, args, out, result):
     ConstantSettings().check(initial)
     if metadata["color"] != 1:
         raise ValueError("Select RGB24 before running the color test")
-    expected = getattr(args, "expect_scene", None)
-    scene = processing_codes(metadata)["scene"]
-    if expected is not None:
-        result["expected_scene"] = expected
-        result["initial_scene_code"] = scene
-        if scene != SCENE_PRESETS[expected]:
-            raise RuntimeError(f"Expected {expected} scene code {SCENE_PRESETS[expected]}, received {scene}")
+    check_requested_profile(metadata, args, result)
     exposure = metadata["exposure_us"]
     gain = metadata["gain"]
     rgb = white_balance_codes(metadata)
@@ -100,17 +123,13 @@ def stationary(camera, args, out, result):
             raise ValueError("Start at a manual exposure within the available restore range")
         settings.extend((round(ms*1000), rgb, gain) for ms in args.ms)
     elif args.command == "white-balance":
-        red, blue = args.rb
-        if (red, blue) == (rgb[0], rgb[2]):
-            raise ValueError("Choose at least one code different from the starting profile")
-        if red != rgb[0]:
-            settings.append((exposure, (red, rgb[1], rgb[2]), gain))
-        if blue != rgb[2]:
-            settings.append((exposure, (rgb[0], rgb[1], blue), gain))
+        settings.extend((exposure, code, gain) for code in white_balance_settings(args, rgb))
     elif args.command == "gain":
         settings.extend((exposure, rgb, code) for code in args.codes)
     elif args.command == "one-push":
         settings.append((exposure, None, gain))
+    if getattr(args, "return_baseline", False):
+        settings.append(settings[0])
     changed = False
     completed = False
     path = out/"results.json"
@@ -215,6 +234,7 @@ def stability(camera, args, out, result, pending=None):
                 group.update(frame_order_consistent=False, rejected_frame=metadata)
                 raise
         if not rows:
+            check_requested_profile(metadata, args, result)
             group.update(exposure_us=metadata["exposure_us"], gain=metadata["gain"],
                          white_balance_rgb=white_balance_codes(metadata))
             result.setdefault("initial_camera", metadata)
@@ -316,27 +336,40 @@ def main(argv=None):
                 length.add_argument("--duration", type=float, help="Seconds of per-stream sampling")
                 mode.add_argument("--save-every", type=int, default=30, help="Keep first, last and every Nth RGB frame")
             elif name == "noise-burst":
-                mode.add_argument("--frames", type=int, choices=range(20,101), default=64, metavar="20–100")
+                mode.add_argument("--frames", type=int, choices=range(20,129), default=64, metavar="20–128")
                 mode.set_defaults(duration=None, save_every=1)
+            elif name in ("white-balance", "exposure", "dark"):
+                mode.add_argument("--frames", type=int, choices=range(2, 17), default=3, metavar="2–16")
             else:
                 mode.add_argument("--frames", type=int, choices=range(2, 9), default=3)
             mode.add_argument("--confirm-exclusive-control", action="store_true")
             mode.add_argument("--stats-roi", type=int, nargs=4)
             mode.add_argument("--illumination", help="Operator record of illuminator, power and aperture")
             mode.add_argument("--pose", type=float, nargs=4, metavar=("X_MM", "Y_MM", "Z_UM", "R_DEG"))
+            mode.add_argument("--rotation-code", type=int, help="Unit code accompanying the rotary readback")
             mode.add_argument("--gamma-record", help="Gamma or other external processing displayed by the operator")
             mode.add_argument("--interval", type=float, default=0., help="Seconds between retained samples")
             if name == "white-balance":
-                mode.add_argument("--rb", type=int, nargs=2, required=True)
+                mode.add_argument("--rb", type=int, nargs=2, help="One red code and one blue code, tested separately")
+                mode.add_argument("--red-codes", type=int, nargs="+")
+                mode.add_argument("--blue-codes", type=int, nargs="+")
             elif name == "exposure":
                 mode.add_argument("--ms", type=float, nargs="+", required=True)
-                mode.add_argument("--expect-scene", choices=SCENE_PRESETS,
-                                  help="Require the scene preset in delivered metadata before the sweep")
-            elif name == "gain":
+            mode.add_argument("--expect-scene", choices=SCENE_PRESETS,
+                              help="Require the scene preset in delivered metadata")
+            mode.add_argument("--expect-wb", type=int, nargs=3)
+            mode.add_argument("--expect-gain", type=int)
+            mode.add_argument("--expect-ms", type=float)
+            if name in ("white-balance", "exposure"):
+                mode.add_argument("--return-baseline", action="store_true",
+                                  help="Save a final burst at the starting settings")
+            if name == "gain":
                 mode.add_argument("--codes", type=int, nargs="+", required=True)
             elif name == "stability":
                 mode.add_argument("--reopen", action="store_true")
     args = parser.parse_args(argv)
+    if getattr(args, "expect_wb", None) is not None:
+        args.expect_wb = tuple(args.expect_wb)
     if args.command == "noise-burst" and (args.stats_roi is None or args.interval != 0):
         parser.error("Use --stats-roi on a uniform patch and continuous delivery for noise-burst")
     if (args.flake_roi is None) != (args.substrate_roi is None):
@@ -403,12 +436,16 @@ def main(argv=None):
                    original=before, simulated=describe(simulated, args.flake_roi, args.substrate_roi)))
         print(out.resolve())
         return
-    if socket.gethostname().casefold() != "bolotin18" or not args.confirm_exclusive_control:
-        parser.error("Stationary hardware tests require BOLOTIN18 and exclusive camera control")
     if args.command == "exposure" and (len(args.ms) > 8 or not all(.1 <= ms <= 1000 for ms in args.ms)):
         parser.error("Use up to eight exposures in the range 0.1..1000 ms")
-    if args.command == "white-balance" and any(not 0 <= code <= 799 for code in args.rb):
-        parser.error("Use R/B codes in 0..799")
+    if args.command == "white-balance":
+        sweep = (args.red_codes or []) + (args.blue_codes or [])
+        if (args.rb is None) == (not sweep):
+            parser.error("Supply --rb or a --red-codes/--blue-codes sweep")
+        if max(len(args.red_codes or []), len(args.blue_codes or [])) > 5:
+            parser.error("Use at most five codes per channel")
+        if any(not 0 <= code <= 799 for code in (args.rb or sweep)):
+            parser.error("Use R/B codes in 0..799")
     if args.command == "gain" and (len(args.codes) > 4 or not all(100 <= code <= 6400 for code in args.codes)):
         parser.error("Use up to four gain codes in 100..6400")
     if not 0 <= args.interval <= 60:
@@ -417,15 +454,22 @@ def main(argv=None):
             not 2 <= args.frames <= 10000 or args.save_every < 1
             or (args.duration is not None and not .01 <= args.duration <= 1800)):
         parser.error("Use 2..10000 frames or a duration of 0.01..1800 s, and a positive --save-every")
+    if socket.gethostname().casefold() != "bolotin18" or not args.confirm_exclusive_control:
+        parser.error("Stationary hardware tests require BOLOTIN18 and exclusive camera control")
     out = local_run_path(args.command, args.output_root)
     out.mkdir(parents=True)
     print(out.resolve(), flush=True)
     result = dict(status="incomplete", started_utc=datetime.now(timezone.utc).isoformat(),
                   test=args.command, objective_operator_selected=args.objective, settings=[],
                   illumination_operator_recorded=args.illumination, xyzr_operator_recorded=args.pose,
+                  rotation_unit_code=args.rotation_code,
                   gamma_operator_recorded=args.gamma_record, stats_roi=args.stats_roi)
     try:
         acquire = stability if args.command == "stability" else stationary
+        if args.command == "stability" and args.duration is None:
+            saved_frames = min(args.frames, args.frames//args.save_every + 2)
+            if disk_usage(out).free < saved_frames*(2880*2048*3+1024**2)+128*1024**2:
+                raise RuntimeError("Insufficient local disk space for the retained stability frames")
         if args.command == "noise-burst":
             if disk_usage(out).free < args.frames*(2880*2048*3+1024**2)+128*1024**2:
                 raise RuntimeError("Insufficient local disk space for the original RGB burst")

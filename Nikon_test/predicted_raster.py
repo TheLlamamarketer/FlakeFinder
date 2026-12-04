@@ -14,6 +14,7 @@ import cv2
 import numpy as np
 
 from .calibration.friday_envelope import resolve
+from .calibration.capture_archive import CaptureArchive
 from .calibration.focus_experiment import collect
 from .calibration.focus import STACK_METRICS, stack_score, stack_sigma
 from .calibration.config import Objective
@@ -319,8 +320,8 @@ def tile_disk_bytes(plan):
     return 4*pair+6*min(w,512)*min(h,512)*heights*(3 if plan.get("direction_diagnostic") else 1)
 
 
-def disk_check(out, count, plan):
-    needed = DISK_RESERVE + count*tile_disk_bytes(plan)
+def disk_check(out, count, plan, *, copies=1):
+    needed = DISK_RESERVE + copies*count*tile_disk_bytes(plan)
     free = shutil.disk_usage(out).free
     if free < needed:
         raise RuntimeError(f"Insufficient disk space: {free/2**30:.2f} GiB free, {needed/2**30:.2f} GiB required")
@@ -431,6 +432,12 @@ def feature_roi(image, plan, site, template):
     h,w = image.shape[:2]
     center = (np.array([w,h])-1)/2
     candidate = site.get("candidate")
+    if candidate and "chip_interior_xy_mm" in candidate:
+        from .calibration.upper_chip_edge import substrate_roi
+        if plan["recipe"]["objective"] != 50:
+            raise ValueError("The upper-chip strip trial is qualified only for the 50x capture recipe")
+        return substrate_roi(image,np.asarray(plan["pixel_to_stage_um"]),candidate["tangent_xy"],
+                             np.subtract(candidate["chip_interior_xy_mm"],site["world_xy_mm"]))
     if candidate and "tangent_xy" in candidate:
         tangent = np.linalg.solve(np.asarray(plan["pixel_to_stage_um"]),candidate["tangent_xy"])
         along_x = abs(tangent[0]) > abs(tangent[1])
@@ -518,7 +525,9 @@ def validate_focus(scan, plan, site, folder, predicted_pair, pose, template=None
         if repeated["status"] != "complete":
             raise OperatorStop()
         direction = dict(first_up=curve["z_um"],repeat_up=repeated["focus"][curve_name]["forward"]["z_um"],
-                         down=repeated["focus"][curve_name]["reverse"]["z_um"])
+                         down=repeated["focus"][curve_name]["reverse"]["z_um"],
+                         repeat_up_accepted=repeated["focus"][curve_name]["forward"]["accepted"],
+                         down_accepted=repeated["focus"][curve_name]["reverse"]["accepted"])
     if not curve["accepted"]:
         return dict(status="rejected", flags=curve["flags"], feature=feature,direction=direction)
     target = snapped_z(curve["z_um"], cfg["z_bounds_um"])
@@ -588,7 +597,11 @@ def acquire(args):
     cfg = plan["recipe"]
     if not targets:
         raise ValueError("No tiles remain")
-    disk_check(out, len(targets), plan)
+    archive_png = getattr(args, "archive_png", False)
+    flatfield = getattr(args, "flatfield_profile", None)
+    if (archive_png or flatfield) and plan.get("image_format") != "tiff":
+        raise ValueError("Background processing requires a TIFF acquisition plan")
+    disk_check(out, len(targets), plan, copies=1+bool(archive_png)+bool(flatfield))
     tile_budget = None
     reserve = 60.
     if args.lunch:
@@ -616,7 +629,10 @@ def acquire(args):
     background = plan.get("background_writes", False)
     writer_context = ThreadPoolExecutor(max_workers=1) if background else nullcontext()
     motion_context = ThreadPoolExecutor(max_workers=1) if plan.get("coordinated") else nullcontext()
+    postprocess = None
     try:
+        if archive_png or flatfield:
+            postprocess = CaptureArchive(out, png=archive_png, profile=flatfield)
         with devices(cfg, None, True, getattr(args, "preview", False)) as (camera, xy, z, verify, slot), (
             out/"events.jsonl").open("a", encoding="utf-8") as stream, writer_context as writer, motion_context as motion_pool:
             if slot != plan["start"]["slot"]:
@@ -628,6 +644,8 @@ def acquire(args):
             initial, _, _ = scan.frame()
             verify_profile(initial.metadata, plan["profile"])
             verify_camera(initial.metadata,plan)
+            if postprocess:
+                postprocess.check_profile(cfg["objective"], plan["profile"]["illumination"], initial.metadata)
             if plan.get("focus_half_um") and plan.get("focus_metric")=="numba":
                 stack_score(initial.pixels[:128,:128],"numba",plan["focus_sigma_px"])
             pinned = initial.metadata if plan.get("capture_guard")=="pinned" else None
@@ -653,6 +671,9 @@ def acquire(args):
                 committed = monotonic()
                 cycle_intervals.append(committed-previous_commit)
                 previous_commit = committed
+                if postprocess:
+                    for image, metadata in zip(row["images"], row["frames"], strict=True):
+                        postprocess.submit(out/image, metadata=metadata)
 
             def finish_pending(*, wait=True):
                 nonlocal pending
@@ -796,6 +817,14 @@ def acquire(args):
             print(f"Pilot: {rate:.3f} s/tile including pair writes and journal; "
                   f"p95 tile {run['pilot']['p95_tile_s']:.3f} s", flush=True)
         write_json(journal, run)
+        if postprocess:
+            outcome = postprocess.finish(complete=run["status"] in ("complete", "pilot_complete", "segment_complete"))
+            # The verified archive updates on-disk image references.
+            run = read_recipe(journal)
+            run["attempts"][-1]["background_processing"] = outcome
+            write_json(journal, run)
+            if outcome["status"] == "failed":
+                print(f'Background processing requires review: {outcome["error"]}', flush=True)
         print(f'{run["status"]}: {len(run["tiles"])}/{len(plan["sites"])} tiles; this attempt {attempt["wall_s"]:.1f} s', flush=True)
     return 0 if run["status"] in ("complete", "pilot_complete", "segment_complete") else 2
 
@@ -843,6 +872,8 @@ def main(argv=None):
     p.add_argument("--pilot", type=int)
     p.add_argument("--resume", action="store_true")
     p.add_argument("--preview", action="store_true", help="Show live acquisition with Pause and Stop run controls")
+    p.add_argument("--archive-png", action="store_true", help="Compress and verify original TIFFs in the background, reclaim them after the run")
+    p.add_argument("--flatfield-profile", type=Path, help="Create background display PNGs with a compatible validated profile")
     p.add_argument("--lunch", action="store_true")
     p.add_argument("--unattended-permitted", action="store_true")
     p.add_argument("--limit",type=int,help="Capture this many of the next approved targets")
@@ -853,6 +884,8 @@ def main(argv=None):
     p = sub.add_parser("storage")
     p.add_argument("plan",type=Path)
     p.add_argument("destination",type=Path)
+    p.add_argument("--archive-png", action="store_true")
+    p.add_argument("--flatfield-profile", type=Path)
     p = sub.add_parser("speed-plan")
     for name in ("baseline","start","output"):
         p.add_argument(name,type=Path)
@@ -875,7 +908,8 @@ def main(argv=None):
         plan = read_recipe(args.plan)
         check(plan)
         tiles = len(plan["sites"])
-        needed = disk_check(args.destination,tiles,plan)
+        needed = disk_check(args.destination,tiles,plan,
+                            copies=1+bool(args.archive_png)+bool(args.flatfield_profile))
         print(f"Storage preflight: {2*tiles} planned original RGB frames, "
               f"{needed/2**30:.2f} GiB required including reserve, "
               f"{shutil.disk_usage(args.destination).free/2**30:.2f} GiB free on {args.destination}")

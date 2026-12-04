@@ -1,0 +1,81 @@
+model,scope,registration,z_measured_um,frames,edges,z_estimated_um,error_um,accepted,flags,interval_width_um
+Pooled,complete repeat,Single-frame XY,645.6,1,8,645.76,0.15999999999996817,True,,0.2400000000000091
+Directional empirical,complete repeat,Single-frame XY,645.6,1,8,645.68,0.07999999999992724,True,,0.36000000000001364
+Pooled,complete repeat,Sweep-level XY,645.6,1,8,645.76,0.15999999999996817,True,,0.2400000000000091
+Directional empirical,complete repeat,Sweep-level XY,645.6,1,8,645.7199999999999,0.11999999999989086,True,,0.2799999999999727
+Pooled,complete repeat,Single-frame XY,645.6,1,8,645.76,0.15999999999996817,True,,0.2400000000000091
+Directional empirical,complete repeat,Single-frame XY,645.6,1,8,645.68,0.07999999999992724,True,,0.36000000000001364
+Pooled,complete repeat,Sweep-level XY,645.6,1,8,645.76,0.15999999999996817,True,,0.2400000000000091
+Directional empirical,complete repeat,Sweep-level XY,645.6,1,8,645.7199999999999,0.11999999999989086,True,,0.2799999999999727
+Pooled,complete repeat,Single-frame XY,646.0,1,8,646.12,0.12000000000000455,True,,0.1999999999999318
+Directional empirical,complete repeat,Single-frame XY,646.0,1,8,646.0799999999999,0.07999999999992724,True,,0.36000000000001364
+Pooled,complete repeat,Sweep-level XY,646.0,1,8,646.12,0.12000000000000455,True,,0.2800000000000864
+Directional empirical,complete repeat,Sweep-level XY,646.0,1,8,646.12,0.12000000000000455,True,,0.1999999999999318
+Pooled,complete repeat,Single-frame XY,646.0,1,8,646.12,0.12000000000000455,True,,0.1999999999999318
+Directional empirical,complete repeat,Single-frame XY,646.0,1,8,646.0799999999999,0.07999999999992724,True,,0.36000000000001364
+Pooled,complete repeat,Sweep-level XY,646.0,1,8,646.12,0.12000000000000455,True,,0.2400000000000091
+Directional empirical,complete repeat,Sweep-level XY,646.0,1,8,646.12,0.12000000000000455,True,,0.2400000000000091
+Pooled,complete repeat,Single-frame XY,646.4,1,8,646.4799999999999,0.07999999999992724,True,,0.1999999999999318
+Directional empirical,complete repeat,Single-frame XY,646.4,1,8,646.4,0.0,True,,0.44000000000005457
+Pooled,complete repeat,Sweep-level XY,646.4,1,8,646.52,0.12000000000000455,True,,0.36000000000001364
+Directional empirical,complete repeat,Sweep-level XY,646.4,1,8,646.4799999999999,0.07999999999992724,True,,0.1999999999999318
+Pooled,complete repeat,Single-frame XY,646.4,1,8,646.4799999999999,0.07999999999992724,True,,0.2399999999998954
+Directional empirical,complete repeat,Single-frame XY,646.4,1,8,646.4,0.0,True,,0.39999999999997726
+Pooled,complete repeat,Sweep-level XY,646.4,1,8,646.4799999999999,0.07999999999992724,True,,0.32000000000005
+Directional empirical,complete repeat,Sweep-level XY,646.4,1,8,646.4399999999999,0.03999999999996362,True,,0.1999999999999318
+Pooled,complete repeat,Single-frame XY,646.8,1,8,646.8,0.0,False,boundary,0.08000000000004093
+Directional empirical,complete repeat,Single-frame XY,646.8,1,8,646.7199999999999,-0.08000000000004093,True,,0.36000000000001364
+Pooled,complete repeat,Sweep-level XY,646.8,1,8,646.8,0.0,False,boundary,0.15999999999996817
+Directional empirical,complete repeat,Sweep-level XY,646.8,1,8,646.8,0.0,False,boundary,0.08000000000004093
+Pooled,complete repeat,Single-frame XY,646.8,1,8,646.8,0.0,False,boundary,0.08000000000004093
+Directional empirical,complete repeat,Single-frame XY,646.8,1,8,646.7199999999999,-0.08000000000004093,True,,0.32000000000005
+Pooled,complete repeat,Sweep-level XY,646.8,1,8,646.8,0.0,False,boundary,0.12000000000000455
+Directional empirical,complete repeat,Sweep-level XY,646.8,1,8,646.8,0.0,False,boundary,0.08000000000004093
+Pooled,held-out Z,Single-frame XY,642.4,1,8,,,False,"Cross XY registration failed, response=0.707, shift=(-26.692610876522167, -0.20506698336674845)",
+Directional empirical,held-out Z,Single-frame XY,642.4,1,8,,,False,"Cross XY registration failed, response=0.707, shift=(-26.692610876522167, -0.20506698336674845)",
+Pooled,held-out Z,Sweep-level XY,642.4,1,8,642.36,-0.03999999999996362,True,,0.2799999999999727
+Directional empirical,held-out Z,Sweep-level XY,642.4,1,8,642.36,-0.03999999999996362,True,,0.03999999999996362
+Pooled,held-out Z,Single-frame XY,642.4,1,8,,,False,"Cross XY registration failed, response=0.706, shift=(1.3400147646937626, -26.301016879821475)",
+Directional empirical,held-out Z,Single-frame XY,642.4,1,8,,,False,"Cross XY registration failed, response=0.706, shift=(1.3400147646937626, -26.301016879821475)",
+Pooled,held-out Z,Sweep-level XY,642.4,1,8,642.36,-0.03999999999996362,True,,0.2400000000000091
+Directional empirical,held-out Z,Sweep-level XY,642.4,1,8,642.32,-0.07999999999992724,True,,0.03999999999996362
+Pooled,held-out Z,Single-frame XY,643.2,1,8,,,False,"Cross XY registration failed, response=0.791, shift=(-4.456978997872682, 0.9982043110956909)",
+Directional empirical,held-out Z,Single-frame XY,643.2,1,8,,,False,"Cross XY registration failed, response=0.791, shift=(-4.456978997872682, 0.9982043110956909)",
+Pooled,held-out Z,Sweep-level XY,643.2,1,8,643.2,0.0,True,,0.2799999999999727
+Directional empirical,held-out Z,Sweep-level XY,643.2,1,8,643.2,0.0,True,,0.04000000000007731
+Pooled,held-out Z,Single-frame XY,643.2,1,8,,,False,"Cross XY registration failed, response=0.789, shift=(0.03884109857489193, -1.5077022547038723)",
+Directional empirical,held-out Z,Single-frame XY,643.2,1,8,,,False,"Cross XY registration failed, response=0.789, shift=(0.03884109857489193, -1.5077022547038723)",
+Pooled,held-out Z,Sweep-level XY,643.2,1,8,643.2,0.0,True,,0.2799999999999727
+Directional empirical,held-out Z,Sweep-level XY,643.2,1,8,643.2,0.0,True,,0.04000000000007731
+Pooled,held-out Z,Single-frame XY,644.0,1,8,643.96,-0.03999999999996362,True,,0.36000000000001364
+Directional empirical,held-out Z,Single-frame XY,644.0,1,8,644.0,0.0,True,,0.07999999999992724
+Pooled,held-out Z,Sweep-level XY,644.0,1,8,644.0,0.0,True,,0.2799999999999727
+Directional empirical,held-out Z,Sweep-level XY,644.0,1,8,644.0,0.0,True,,0.03999999999996362
+Pooled,held-out Z,Single-frame XY,644.0,1,8,644.0,0.0,True,,0.36000000000001364
+Directional empirical,held-out Z,Single-frame XY,644.0,1,8,644.0,0.0,True,,0.07999999999992724
+Pooled,held-out Z,Sweep-level XY,644.0,1,8,644.0,0.0,True,,0.2400000000000091
+Directional empirical,held-out Z,Sweep-level XY,644.0,1,8,644.0,0.0,True,,0.0
+Pooled,held-out Z,Single-frame XY,644.8,1,8,644.8,0.0,True,,0.2799999999999727
+Directional empirical,held-out Z,Single-frame XY,644.8,1,8,644.76,-0.03999999999996362,True,,0.11999999999989086
+Pooled,held-out Z,Sweep-level XY,644.8,1,8,644.8,0.0,True,,0.36000000000001364
+Directional empirical,held-out Z,Sweep-level XY,644.8,1,8,644.8,0.0,True,,0.03999999999996362
+Pooled,held-out Z,Single-frame XY,644.8,1,8,644.8,0.0,True,,0.2799999999999727
+Directional empirical,held-out Z,Single-frame XY,644.8,1,8,644.8,0.0,True,,0.11999999999989086
+Pooled,held-out Z,Sweep-level XY,644.8,1,8,644.8,0.0,True,,0.36000000000001364
+Directional empirical,held-out Z,Sweep-level XY,644.8,1,8,644.8,0.0,True,,0.03999999999996362
+Pooled,held-out Z,Single-frame XY,645.6,1,8,645.5999999999999,-1.1368683772161603e-13,True,,0.1999999999999318
+Directional empirical,held-out Z,Single-frame XY,645.6,1,8,645.56,-0.04000000000007731,True,,0.31999999999993634
+Pooled,held-out Z,Sweep-level XY,645.6,1,8,645.64,0.03999999999996362,True,,0.4399999999999409
+Directional empirical,held-out Z,Sweep-level XY,645.6,1,8,645.5999999999999,-1.1368683772161603e-13,True,,0.04000000000007731
+Pooled,held-out Z,Single-frame XY,645.6,1,8,645.5999999999999,-1.1368683772161603e-13,True,,0.2399999999998954
+Directional empirical,held-out Z,Single-frame XY,645.6,1,8,645.56,-0.04000000000007731,True,,0.31999999999993634
+Pooled,held-out Z,Sweep-level XY,645.6,1,8,645.64,0.03999999999996362,True,,0.4399999999999409
+Directional empirical,held-out Z,Sweep-level XY,645.6,1,8,645.5999999999999,-1.1368683772161603e-13,True,,0.04000000000007731
+Pooled,held-out Z,Single-frame XY,646.4,1,8,646.4399999999999,0.03999999999996362,True,,0.2400000000000091
+Directional empirical,held-out Z,Single-frame XY,646.4,1,8,646.4,0.0,True,,0.39999999999997726
+Pooled,held-out Z,Sweep-level XY,646.4,1,8,646.4799999999999,0.07999999999992724,True,,0.5199999999999818
+Directional empirical,held-out Z,Sweep-level XY,646.4,1,8,646.4799999999999,0.07999999999992724,True,,0.03999999999996362
+Pooled,held-out Z,Single-frame XY,646.4,1,8,646.4399999999999,0.03999999999996362,True,,0.20000000000004547
+Directional empirical,held-out Z,Single-frame XY,646.4,1,8,646.36,-0.03999999999996362,True,,0.39999999999997726
+Pooled,held-out Z,Sweep-level XY,646.4,1,8,646.4399999999999,0.03999999999996362,True,,0.5199999999999818
+Directional empirical,held-out Z,Sweep-level XY,646.4,1,8,646.4399999999999,0.03999999999996362,True,,0.03999999999996362

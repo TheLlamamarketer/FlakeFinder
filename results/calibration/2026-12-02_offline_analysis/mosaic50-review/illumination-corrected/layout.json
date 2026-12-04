@@ -1,0 +1,21 @@
+{
+  "top_left_xy_um": [
+    41830.7935493962,
+    26407.624174839293
+  ],
+  "um_per_preview_pixel": 0.6573001325216803,
+  "um_per_pixel": 0.6573001325216803,
+  "width_px": 3071,
+  "height_px": 2197,
+  "axes": "right +X, up +Y",
+  "covered_fraction": 0.9820050046042774,
+  "files": [
+    {
+      "file": "mosaic.png",
+      "left_px": 0,
+      "top_px": 0
+    }
+  ],
+  "block_size_px": null,
+  "resampling": "bilinear from nearest field center"
+}

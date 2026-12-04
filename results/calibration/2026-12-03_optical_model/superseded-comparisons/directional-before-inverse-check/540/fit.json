@@ -1,0 +1,576 @@
+{
+  "band": "540",
+  "wavelength_used_um": 0.54,
+  "wavelength_is_proxy": false,
+  "matrix": [
+    [
+      -0.0975609756097598,
+      -0.0
+    ],
+    [
+      0.004355400696864277,
+      0.1071428571428612
+    ]
+  ],
+  "common_focus_coordinate_origin_um": 644.4,
+  "material_ratio": 1.2965212369593844,
+  "reference": "2026-11-30/filter-cross50/540-nm/164516853/stack/stack.json#forward",
+  "repeat": "2026-11-30/filter-cross50/540-nm/164310649/stack/stack.json#forward",
+  "sampling": {
+    "width": 2880,
+    "height": 2048,
+    "roi_left": 1,
+    "roi_top": 1,
+    "mode": 1,
+    "color": 1,
+    "binning": null,
+    "crop_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "objective": 50,
+    "evidence": "original saved crop matched logged native ROI",
+    "profile_ceiling_fraction_by_edge": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "xy_registration_px": [
+      0.3818398714065552,
+      -0.6730514168739319
+    ],
+    "image_offset_from_single_reserved_z_um": 644.4
+  },
+  "repeat_sampling": {
+    "width": 2880,
+    "height": 2048,
+    "roi_left": 1,
+    "roi_top": 1,
+    "mode": 1,
+    "color": 1,
+    "binning": null,
+    "crop_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "objective": 50,
+    "evidence": "original saved crop matched logged native ROI",
+    "profile_ceiling_fraction_by_edge": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "xy_registration_px": [
+      -0.590268611907959,
+      -0.6271350383758545
+    ],
+    "image_offset_from_single_reserved_z_um": 645.2
+  },
+  "models": {
+    "A": {
+      "all": {
+        "parameters": {
+          "na": 0.5268374231990315,
+          "fill": 0.40581745258705126,
+          "z0_um": 0.9446691637980563,
+          "phase_rad": 2.1484063830832816,
+          "outline_um": 0.19598789501874783,
+          "dx_camera_px": -1.0431657507136982,
+          "dy_camera_px": 0.25943598256823275
+        },
+        "cost": 11.970482595682732,
+        "evaluations": 7,
+        "converged": true,
+        "active_bounds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jacobian_singular_values": [
+          59.78734861450015,
+          45.793873820638986,
+          31.940878730566507,
+          8.41718799793142,
+          6.433435860893115,
+          4.447004151947781,
+          4.054207597057362
+        ]
+      },
+      "first": {
+        "parameters": {
+          "na": 0.5276054386293396,
+          "fill": 0.40206737537498133,
+          "z0_um": 0.9437189999359463,
+          "phase_rad": 2.150723171751987,
+          "outline_um": 0.18997123509422603,
+          "dx_camera_px": -0.996882363361936,
+          "dy_camera_px": 0.19010208803869258
+        },
+        "cost": 5.69343763394126,
+        "evaluations": 8,
+        "converged": true,
+        "active_bounds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jacobian_singular_values": [
+          42.32444993585181,
+          30.34485455588039,
+          22.639989353677077,
+          5.986277761251635,
+          4.619219676349619,
+          3.1641363403505025,
+          2.8815001477920137
+        ]
+      },
+      "second": {
+        "parameters": {
+          "na": 0.5260214750516207,
+          "fill": 0.40928564099645887,
+          "z0_um": 0.9416743482565502,
+          "phase_rad": 2.147992401942159,
+          "outline_um": 0.20233979982484493,
+          "dx_camera_px": -1.0932076431000926,
+          "dy_camera_px": 0.33610104717840095
+        },
+        "cost": 6.1492903026067,
+        "evaluations": 8,
+        "converged": true,
+        "active_bounds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jacobian_singular_values": [
+          42.19279080835758,
+          33.656266707669886,
+          22.68327777071923,
+          5.924983666212777,
+          4.491322557474613,
+          3.129782932284825,
+          2.8480702932717983
+        ]
+      }
+    },
+    "B": {
+      "all": {
+        "parameters": {
+          "outline_um": 0.19598789501874783,
+          "dx_camera_px": -1.0431657507136982,
+          "dy_camera_px": 0.25943598256823275,
+          "na": 0.5279291183665963,
+          "fill": 0.4074149832417944,
+          "z0_um": 0.9378777196351291,
+          "phase_rad": 2.156257635679153,
+          "source_x": 0.47211097045970757,
+          "source_y": -0.033872890758479005
+        },
+        "free_parameters": [
+          "na",
+          "fill",
+          "z0_um",
+          "phase_rad",
+          "source_x",
+          "source_y"
+        ],
+        "cost": 9.875833571233777,
+        "evaluations": 6,
+        "converged": true,
+        "active_bounds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jacobian_singular_values": [
+          45.51773044182358,
+          32.614202286787204,
+          8.600792985735957,
+          7.358535074316316,
+          4.401384846845687,
+          4.224328212614312
+        ]
+      },
+      "first": {
+        "parameters": {
+          "outline_um": 0.18997123509422603,
+          "dx_camera_px": -0.996882363361936,
+          "dy_camera_px": 0.19010208803869258,
+          "na": 0.5287229259819732,
+          "fill": 0.4041042041509657,
+          "z0_um": 0.9372457429787308,
+          "phase_rad": 2.162039720342841,
+          "source_x": 0.4565125206074597,
+          "source_y": -0.0542621846418243
+        },
+        "free_parameters": [
+          "na",
+          "fill",
+          "z0_um",
+          "phase_rad",
+          "source_x",
+          "source_y"
+        ],
+        "cost": 4.708434633788564,
+        "evaluations": 5,
+        "converged": true,
+        "active_bounds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jacobian_singular_values": [
+          30.421649231438714,
+          22.93070682827071,
+          6.098185374411159,
+          5.262692961146045,
+          3.118007047273468,
+          2.9867831156580418
+        ]
+      },
+      "second": {
+        "parameters": {
+          "outline_um": 0.20233979982484493,
+          "dx_camera_px": -1.0932076431000926,
+          "dy_camera_px": 0.33610104717840095,
+          "na": 0.5267199981358679,
+          "fill": 0.4104362681884337,
+          "z0_um": 0.9380122440290027,
+          "phase_rad": 2.1500775834309693,
+          "source_x": 0.48737512241619435,
+          "source_y": -0.012019855084048016
+        },
+        "free_parameters": [
+          "na",
+          "fill",
+          "z0_um",
+          "phase_rad",
+          "source_x",
+          "source_y"
+        ],
+        "cost": 5.034363880799602,
+        "evaluations": 7,
+        "converged": true,
+        "active_bounds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jacobian_singular_values": [
+          34.6330216633477,
+          22.908284333244154,
+          6.067559738590696,
+          5.1414722031351605,
+          3.1027311434647378,
+          2.9841354391387718
+        ]
+      }
+    },
+    "C": {
+      "all": {
+        "parameters": {
+          "outline_um": 0.19598789501874783,
+          "dx_camera_px": -1.0431657507136982,
+          "dy_camera_px": 0.25943598256823275,
+          "na": 0.5258132946999755,
+          "fill": 0.4046517778025042,
+          "z0_um": 0.9409834686935062,
+          "phase_rad": 2.1484153703043916,
+          "coma_x": -0.014774277617627486,
+          "coma_y": -0.0035326838134123965
+        },
+        "free_parameters": [
+          "na",
+          "fill",
+          "z0_um",
+          "phase_rad",
+          "coma_x",
+          "coma_y"
+        ],
+        "cost": 11.651777237352697,
+        "evaluations": 4,
+        "converged": true,
+        "active_bounds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jacobian_singular_values": [
+          54.81204613625109,
+          52.836069889904536,
+          48.8405465917231,
+          31.947819988385817,
+          8.495094182157342,
+          7.206512159456845
+        ]
+      },
+      "first": {
+        "parameters": {
+          "outline_um": 0.18997123509422603,
+          "dx_camera_px": -0.996882363361936,
+          "dy_camera_px": 0.19010208803869258,
+          "na": 0.5272592372585718,
+          "fill": 0.4010959053298889,
+          "z0_um": 0.9391304630536239,
+          "phase_rad": 2.1513832099580608,
+          "coma_x": -0.01551201636374829,
+          "coma_y": -0.004122781688088935
+        },
+        "free_parameters": [
+          "na",
+          "fill",
+          "z0_um",
+          "phase_rad",
+          "coma_x",
+          "coma_y"
+        ],
+        "cost": 5.513126803498788,
+        "evaluations": 4,
+        "converged": true,
+        "active_bounds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jacobian_singular_values": [
+          39.05361879760787,
+          37.57156546816187,
+          31.277075953482516,
+          22.696321292849078,
+          6.03958647175999,
+          5.170880193180513
+        ]
+      },
+      "second": {
+        "parameters": {
+          "outline_um": 0.20233979982484493,
+          "dx_camera_px": -1.0932076431000926,
+          "dy_camera_px": 0.33610104717840095,
+          "na": 0.5256909756016096,
+          "fill": 0.407863547519066,
+          "z0_um": 0.9395912442834863,
+          "phase_rad": 2.147329318007048,
+          "coma_x": -0.014046865908163146,
+          "coma_y": -0.002953043545765486
+        },
+        "free_parameters": [
+          "na",
+          "fill",
+          "z0_um",
+          "phase_rad",
+          "coma_x",
+          "coma_y"
+        ],
+        "cost": 6.009757906179502,
+        "evaluations": 4,
+        "converged": true,
+        "active_bounds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jacobian_singular_values": [
+          38.45706038518908,
+          37.118547292921036,
+          35.294882419454765,
+          22.650642261674033,
+          5.980411775059067,
+          5.054050341179035
+        ]
+      }
+    },
+    "D": {
+      "all": {
+        "parameters": {
+          "outline_um": 0.19598789501874783,
+          "dx_camera_px": -1.0431657507136982,
+          "dy_camera_px": 0.25943598256823275,
+          "na": 0.5271867796795098,
+          "fill": 0.38974311419953434,
+          "z0_um": 0.9050161388288082,
+          "phase_rad": 2.198840813477781,
+          "astig_0": -0.013021170783056434,
+          "astig_45": 0.22999989443885208
+        },
+        "free_parameters": [
+          "na",
+          "fill",
+          "z0_um",
+          "phase_rad",
+          "astig_0",
+          "astig_45"
+        ],
+        "cost": 10.798446276985834,
+        "evaluations": 7,
+        "converged": true,
+        "active_bounds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "jacobian_singular_values": [
+          34.59790353736183,
+          34.27353386412333,
+          25.504785820640453,
+          8.733567243633884,
+          7.347945290494044,
+          6.13962491556286
+        ]
+      },
+      "first": {
+        "parameters": {
+          "outline_um": 0.18997123509422603,
+          "dx_camera_px": -0.996882363361936,
+          "dy_camera_px": 0.19010208803869258,
+          "na": 0.5272889611705222,
+          "fill": 0.3856498098791896,
+          "z0_um": 0.9075374428951224,
+          "phase_rad": 2.1968299177571375,
+          "astig_0": -0.014482567720027933,
+          "astig_45": 0.2299563450939671
+        },
+        "free_parameters": [
+          "na",
+          "fill",
+          "z0_um",
+          "phase_rad",
+          "astig_0",
+          "astig_45"
+        ],
+        "cost": 5.138250459233997,
+        "evaluations": 8,
+        "converged": true,
+        "active_bounds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "jacobian_singular_values": [
+          24.46286858430539,
+          22.581896804345575,
+          18.22661226175662,
+          6.1495421281870515,
+          5.238228649490897,
+          4.268714132297501
+        ]
+      },
+      "second": {
+        "parameters": {
+          "outline_um": 0.20233979982484493,
+          "dx_camera_px": -1.0932076431000926,
+          "dy_camera_px": 0.33610104717840095,
+          "na": 0.5269158746781638,
+          "fill": 0.3932396106401056,
+          "z0_um": 0.9614011923228558,
+          "phase_rad": 2.200378621010864,
+          "astig_0": -0.006078134799168543,
+          "astig_45": -0.2299999998179104
+        },
+        "free_parameters": [
+          "na",
+          "fill",
+          "z0_um",
+          "phase_rad",
+          "astig_0",
+          "astig_45"
+        ],
+        "cost": 5.559244285114627,
+        "evaluations": 7,
+        "converged": true,
+        "active_bounds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        "jacobian_singular_values": [
+          26.589588393503366,
+          24.30275022708373,
+          17.892642944169364,
+          6.2202045786046956,
+          4.811426274097486,
+          4.685309927427153
+        ]
+      }
+    }
+  },
+  "combined_gate": "At least two variants reduce both RMS and LoG by 5% on each primary split",
+  "directional_geometry": "fixed to A per split",
+  "combined_qualifiers": [],
+  "repeat_log_offset_um": null,
+  "training_z_um": [
+    642.0,
+    642.8,
+    643.6,
+    644.4,
+    645.2,
+    646.0,
+    646.8
+  ],
+  "omitted_z_um": [
+    642.4,
+    643.2,
+    644.0,
+    644.8,
+    645.6,
+    646.4
+  ],
+  "repeat_scored_z_um": [
+    645.6,
+    646.0,
+    646.4,
+    646.8
+  ]
+}

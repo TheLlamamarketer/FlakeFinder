@@ -13,12 +13,14 @@ import cv2
 import numpy as np
 
 from .camera import ConstantSettings, NikonCamera
+from .capture_archive import CaptureArchive
 from .focus import estimate_focus, stack_sigma, tenengrad
 from .images import gray, write_json, write_png as save_png, write_tiff
 from .imaging_profile import exposure_predictions
 from .log_backends import grayscale_energy as log_energy
 from .local_output import local_run_path
 from .map_preview import MapPreview, OperatorStop
+from .map_recipe import read_recipe
 from .motion import wait_at
 from .latency_trace import span
 from .z_diagnostics import open_owner, read_property
@@ -272,6 +274,7 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
     image_writer = stream = writer = None
     pending_heights = deque()
     start_time = time.perf_counter()
+    postprocess = None
 
     def write_height(first_index, common, pair, crops):
         start_scoring = time.perf_counter()
@@ -317,6 +320,10 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
         for row, metadata in records:
             writer.writerow(row)
             rows.append({**row, 'metadata':metadata})
+            if postprocess:
+                postprocess.submit(out/row["path"], roi=journal["roi_xywh"], metadata=metadata)
+                if row.get("full_frame_path"):
+                    postprocess.submit(out/row["full_frame_path"], metadata=metadata)
         stream.flush()
         if best is None or best_at_height[0] > best[0]:
             best = best_at_height
@@ -353,6 +360,12 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
         guard = ConstantSettings()
         reference = camera.next_frame(args.timeout)
         guard.check(reference)
+        archive_png = getattr(args, "archive_png", False)
+        flatfield = getattr(args, "flatfield_profile", None)
+        if archive_png or flatfield:
+            postprocess = CaptureArchive(out, png=archive_png, profile=flatfield)
+            postprocess.check_profile(args.objective, journal.get("illumination") or getattr(args, "illumination", None),
+                                      reference.metadata)
         h, w = reference.pixels.shape[:2]
         x, y, rw, rh = args.roi or (max(0,(w-512)//2), max(0,(h-512)//2), min(w,512), min(h,512))
         if x+rw > w or y+rh > h:
@@ -532,6 +545,13 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
             image_writer.shutdown(wait=True)
         if stream is not None:
             stream.close()
+        if postprocess:
+            outcome = postprocess.finish(complete=journal["status"] == "complete")
+            journal.update(read_recipe(out/"stack.json"))
+            journal["background_processing"] = outcome
+            write_json(out/"stack.json", journal)
+            if outcome["status"] == "failed":
+                print(f'Background processing requires review: {outcome["error"]}', flush=True)
     return journal
 
 

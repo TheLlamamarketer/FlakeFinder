@@ -1,0 +1,5668 @@
+{
+  "image_root": "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\mosaic50",
+  "run": "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\mosaic50\\run.json",
+  "frame_wh": [
+    2880,
+    2048
+  ],
+  "pixel_to_stage_um": [
+    [
+      -0.0975609756097598,
+      -0.0
+    ],
+    [
+      0.004355400696864277,
+      0.1071428571428612
+    ]
+  ],
+  "stage_rotation_deg": 52.6464,
+  "reference": "50x-equivalent stage coordinates",
+  "pixel_origin": "center at (frame_wh - 1) / 2",
+  "gain_file": "flatfield-gain.npy",
+  "gain_upsampling": "OpenCV INTER_LINEAR to frame_wh",
+  "tiles": [
+    {
+      "id": "tile_00001",
+      "image": "tiles\\tile_00001_001\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00001_001\\rgb_1.png",
+        "tiles\\tile_00001_001\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        41.976000030935396,
+        25.091933415058882
+      ],
+      "actual": {
+        "stage_mm": [
+          41.986,
+          25.094
+        ],
+        "z_um": 626.8,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00001_001\\rgb_1.png",
+        "tiles\\tile_00001_001\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            2.780784845352173,
+            2.7982804775238037
+          ],
+          "rms_dn": 1.6123331409421113,
+          "mean_rgb_delta_dn": [
+            0.004078079178896132,
+            0.0015838831867114322,
+            0.0009637707722447431
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            2.780784845352173,
+            2.7982804775238037
+          ],
+          "rms_dn": 1.6123331409421113,
+          "mean_rgb_delta_dn": [
+            0.004078079178896132,
+            0.0015838831867114322,
+            0.0009637707722447431
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00002",
+      "image": "tiles\\tile_00002_001\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00002_001\\rgb_1.png",
+        "tiles\\tile_00002_001\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.14923872959005,
+        25.09081897053383
+      ],
+      "actual": {
+        "stage_mm": [
+          42.1568,
+          25.094
+        ],
+        "z_um": 626.8,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00002_001\\rgb_1.png",
+        "tiles\\tile_00002_001\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            3.657623052597046,
+            3.6372601985931396
+          ],
+          "rms_dn": 1.6077736327260999,
+          "mean_rgb_delta_dn": [
+            0.0003329667644180745,
+            -0.0018206256109607466,
+            -0.0014876588465284613
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            3.657623052597046,
+            3.6372601985931396
+          ],
+          "rms_dn": 1.6077736327260999,
+          "mean_rgb_delta_dn": [
+            0.0003329667644180745,
+            -0.0018206256109607466,
+            -0.0014876588465284613
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00003",
+      "image": "tiles\\tile_00003_001\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00003_001\\rgb_1.png",
+        "tiles\\tile_00003_001\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.32288158197942,
+        25.089560362498702
+      ],
+      "actual": {
+        "stage_mm": [
+          42.3276,
+          25.094
+        ],
+        "z_um": 626.8,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00003_001\\rgb_1.png",
+        "tiles\\tile_00003_001\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            5.872437000274658,
+            5.86798095703125
+          ],
+          "rms_dn": 1.6088155935481425,
+          "mean_rgb_delta_dn": [
+            0.002546126588455877,
+            -0.004052113880746333,
+            0.0043972996089962635
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            5.872437000274658,
+            5.86798095703125
+          ],
+          "rms_dn": 1.6088155935481425,
+          "mean_rgb_delta_dn": [
+            0.002546126588455877,
+            -0.004052113880746333,
+            0.0043972996089962635
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00004",
+      "image": "tiles\\tile_00004_001\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00004_001\\rgb_1.png",
+        "tiles\\tile_00004_001\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.49605488466035,
+        25.088364540215675
+      ],
+      "actual": {
+        "stage_mm": [
+          42.4984,
+          25.094
+        ],
+        "z_um": 626.8,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00004_001\\rgb_1.png",
+        "tiles\\tile_00004_001\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            5.886810302734375,
+            5.905628204345703
+          ],
+          "rms_dn": 1.6140794983758466,
+          "mean_rgb_delta_dn": [
+            -0.0063676075268830346,
+            0.0007927052785987598,
+            -0.004039894916900266
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            5.886810302734375,
+            5.905628204345703
+          ],
+          "rms_dn": 1.6140794983758466,
+          "mean_rgb_delta_dn": [
+            -0.0063676075268830346,
+            0.0007927052785987598,
+            -0.004039894916900266
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00005",
+      "image": "tiles\\tile_00005_001\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00005_001\\rgb_1.png",
+        "tiles\\tile_00005_001\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.66912074738,
+        25.087241663989907
+      ],
+      "actual": {
+        "stage_mm": [
+          42.6692,
+          25.094
+        ],
+        "z_um": 626.8,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00005_001\\rgb_1.png",
+        "tiles\\tile_00005_001\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            5.963080406188965,
+            5.978814125061035
+          ],
+          "rms_dn": 1.63283960633801,
+          "mean_rgb_delta_dn": [
+            0.0010615224828995906,
+            -0.0027798142717472274,
+            0.0008125610948184203
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            5.963080406188965,
+            5.978814125061035
+          ],
+          "rms_dn": 1.63283960633801,
+          "mean_rgb_delta_dn": [
+            0.0010615224828995906,
+            -0.0027798142717472274,
+            0.0008125610948184203
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00006",
+      "image": "tiles\\tile_00006_001\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00006_001\\rgb_1.png",
+        "tiles\\tile_00006_001\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.84237589757798,
+        25.086091439931717
+      ],
+      "actual": {
+        "stage_mm": [
+          42.84,
+          25.094
+        ],
+        "z_um": 626.8,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00006_001\\rgb_1.png",
+        "tiles\\tile_00006_001\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            26.349857330322266,
+            26.30954933166504
+          ],
+          "rms_dn": 1.6525264655831053,
+          "mean_rgb_delta_dn": [
+            -0.0004322458455447986,
+            -0.005463404203325695,
+            -0.00025354349951101085
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            26.349857330322266,
+            26.30954933166504
+          ],
+          "rms_dn": 1.6525264655831053,
+          "mean_rgb_delta_dn": [
+            -0.0004322458455447986,
+            -0.005463404203325695,
+            -0.00025354349951101085
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00007",
+      "image": "tiles\\tile_00007_001\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00007_001\\rgb_1.png",
+        "tiles\\tile_00007_001\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.01543084408137,
+        25.084914691487814
+      ],
+      "actual": {
+        "stage_mm": [
+          43.0108,
+          25.094
+        ],
+        "z_um": 626.8,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00007_001\\rgb_1.png",
+        "tiles\\tile_00007_001\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            17.044086456298828,
+            16.97821617126465
+          ],
+          "rms_dn": 1.649700114438687,
+          "mean_rgb_delta_dn": [
+            0.009568976050829292,
+            0.012266312316711492,
+            0.014021260997068907
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            17.044086456298828,
+            16.97821617126465
+          ],
+          "rms_dn": 1.649700114438687,
+          "mean_rgb_delta_dn": [
+            0.009568976050829292,
+            0.012266312316711492,
+            0.014021260997068907
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00008",
+      "image": "tiles\\tile_00008_001\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00008_001\\rgb_1.png",
+        "tiles\\tile_00008_001\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.18890734893757,
+        25.083752954817644
+      ],
+      "actual": {
+        "stage_mm": [
+          43.1816,
+          25.094
+        ],
+        "z_um": 626.75,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00008_001\\rgb_1.png",
+        "tiles\\tile_00008_001\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            13.335556030273438,
+            13.404619216918945
+          ],
+          "rms_dn": 1.6301249797162638,
+          "mean_rgb_delta_dn": [
+            -0.007531463831867313,
+            -0.004705828445750626,
+            -0.007754459921798684
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            13.335556030273438,
+            13.404619216918945
+          ],
+          "rms_dn": 1.6301249797162638,
+          "mean_rgb_delta_dn": [
+            -0.007531463831867313,
+            -0.004705828445750626,
+            -0.007754459921798684
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00009",
+      "image": "tiles\\tile_00009_001\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00009_001\\rgb_1.png",
+        "tiles\\tile_00009_001\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.36180286682534,
+        25.082612921554436
+      ],
+      "actual": {
+        "stage_mm": [
+          43.3524,
+          25.094
+        ],
+        "z_um": 626.75,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00009_001\\rgb_1.png",
+        "tiles\\tile_00009_001\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            7.608623504638672,
+            7.613118648529053
+          ],
+          "rms_dn": 1.6202879271180226,
+          "mean_rgb_delta_dn": [
+            -0.007187805474089259,
+            -0.0063859359726308185,
+            -0.00737567204301115
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            7.608623504638672,
+            7.613118648529053
+          ],
+          "rms_dn": 1.6202879271180226,
+          "mean_rgb_delta_dn": [
+            -0.007187805474089259,
+            -0.0063859359726308185,
+            -0.00737567204301115
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00010",
+      "image": "tiles\\tile_00010_001\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00010_001\\rgb_1.png",
+        "tiles\\tile_00010_001\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.53527886939214,
+        25.081515979945475
+      ],
+      "actual": {
+        "stage_mm": [
+          43.5232,
+          25.094
+        ],
+        "z_um": 626.75,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00010_001\\rgb_1.png",
+        "tiles\\tile_00010_001\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            2.3635752201080322,
+            2.3963229656219482
+          ],
+          "rms_dn": 1.6107837114390846,
+          "mean_rgb_delta_dn": [
+            -0.0036885997067486187,
+            0.008380681818181301,
+            0.009226845063537326
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            2.3635752201080322,
+            2.3963229656219482
+          ],
+          "rms_dn": 1.6107837114390846,
+          "mean_rgb_delta_dn": [
+            -0.0036885997067486187,
+            0.008380681818181301,
+            0.009226845063537326
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00011",
+      "image": "tiles\\tile_00011_001\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00011_001\\rgb_1.png",
+        "tiles\\tile_00011_001\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.70826593184751,
+        25.0805139188571
+      ],
+      "actual": {
+        "stage_mm": [
+          43.694,
+          25.094
+        ],
+        "z_um": 626.75,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00011_001\\rgb_1.png",
+        "tiles\\tile_00011_001\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            1.7794228792190552,
+            1.7676105499267578
+          ],
+          "rms_dn": 1.6087353692987278,
+          "mean_rgb_delta_dn": [
+            -0.014143450635373256,
+            -0.003454912023471479,
+            -0.00890456989247923
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            1.7794228792190552,
+            1.7676105499267578
+          ],
+          "rms_dn": 1.6087353692987278,
+          "mean_rgb_delta_dn": [
+            -0.014143450635373256,
+            -0.003454912023471479,
+            -0.00890456989247923
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00012",
+      "image": "tiles\\tile_00012_001\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00012_001\\rgb_1.png",
+        "tiles\\tile_00012_001\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.703336723674894,
+        25.245013185610265
+      ],
+      "actual": {
+        "stage_mm": [
+          43.694,
+          25.243
+        ],
+        "z_um": 626.6,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00012_001\\rgb_1.png",
+        "tiles\\tile_00012_001\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            5.608440399169922,
+            5.6037116050720215
+          ],
+          "rms_dn": 1.6249498701443814,
+          "mean_rgb_delta_dn": [
+            0.005811644672533589,
+            0.010254765395899312,
+            0.006181268328447231
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            5.608440399169922,
+            5.6037116050720215
+          ],
+          "rms_dn": 1.6249498701443814,
+          "mean_rgb_delta_dn": [
+            0.005811644672533589,
+            0.010254765395899312,
+            0.006181268328447231
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00013",
+      "image": "tiles\\tile_00013_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00013_002\\rgb_1.png",
+        "tiles\\tile_00013_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.530606664868415,
+        25.24625333479145
+      ],
+      "actual": {
+        "stage_mm": [
+          43.5232,
+          25.243
+        ],
+        "z_um": 626.6,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00013_002\\rgb_1.png",
+        "tiles\\tile_00013_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            6.0635223388671875,
+            6.059518337249756
+          ],
+          "rms_dn": 1.622850233514194,
+          "mean_rgb_delta_dn": [
+            0.011079545454549589,
+            0.006650171065501809,
+            0.007120601173014052
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            6.0635223388671875,
+            6.059518337249756
+          ],
+          "rms_dn": 1.622850233514194,
+          "mean_rgb_delta_dn": [
+            0.011079545454549589,
+            0.006650171065501809,
+            0.007120601173014052
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00014",
+      "image": "tiles\\tile_00014_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00014_002\\rgb_1.png",
+        "tiles\\tile_00014_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.35700633849668,
+        25.24739628220674
+      ],
+      "actual": {
+        "stage_mm": [
+          43.3524,
+          25.243
+        ],
+        "z_um": 626.6,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00014_002\\rgb_1.png",
+        "tiles\\tile_00014_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            2.0826594829559326,
+            2.081798791885376
+          ],
+          "rms_dn": 1.6131151090869333,
+          "mean_rgb_delta_dn": [
+            -0.007076307429130679,
+            0.005266373411544123,
+            -0.001186766862176114
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            2.0826594829559326,
+            2.081798791885376
+          ],
+          "rms_dn": 1.6131151090869333,
+          "mean_rgb_delta_dn": [
+            -0.007076307429130679,
+            0.005266373411544123,
+            -0.001186766862176114
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00015",
+      "image": "tiles\\tile_00015_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00015_002\\rgb_1.png",
+        "tiles\\tile_00015_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.184113679237605,
+        25.248533528792642
+      ],
+      "actual": {
+        "stage_mm": [
+          43.1816,
+          25.243
+        ],
+        "z_um": 626.6,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00015_002\\rgb_1.png",
+        "tiles\\tile_00015_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            7.877244472503662,
+            7.902745246887207
+          ],
+          "rms_dn": 1.6208531065745018,
+          "mean_rgb_delta_dn": [
+            -0.0045271260997026275,
+            -0.0016052663734171801,
+            0.0009057306940292165
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            7.877244472503662,
+            7.902745246887207
+          ],
+          "rms_dn": 1.6208531065745018,
+          "mean_rgb_delta_dn": [
+            -0.0045271260997026275,
+            -0.0016052663734171801,
+            0.0009057306940292165
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00016",
+      "image": "tiles\\tile_00016_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00016_002\\rgb_1.png",
+        "tiles\\tile_00016_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.01097042498091,
+        25.249711468928574
+      ],
+      "actual": {
+        "stage_mm": [
+          43.0108,
+          25.243
+        ],
+        "z_um": 626.6,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00016_002\\rgb_1.png",
+        "tiles\\tile_00016_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            15.978775978088379,
+            16.00416374206543
+          ],
+          "rms_dn": 1.6409473889596013,
+          "mean_rgb_delta_dn": [
+            -0.008512035679373753,
+            -0.010127993646136701,
+            -0.01445197947214183
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            15.978775978088379,
+            16.00416374206543
+          ],
+          "rms_dn": 1.6409473889596013,
+          "mean_rgb_delta_dn": [
+            -0.008512035679373753,
+            -0.010127993646136701,
+            -0.01445197947214183
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00017",
+      "image": "tiles\\tile_00017_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00017_002\\rgb_1.png",
+        "tiles\\tile_00017_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.83799262165357,
+        25.250907847138112
+      ],
+      "actual": {
+        "stage_mm": [
+          42.84,
+          25.243
+        ],
+        "z_um": 626.6,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00017_002\\rgb_1.png",
+        "tiles\\tile_00017_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            24.666996002197266,
+            24.892024993896484
+          ],
+          "rms_dn": 1.646223907156213,
+          "mean_rgb_delta_dn": [
+            -0.015307306940371745,
+            -0.006037695503422924,
+            -0.014108321114377986
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            24.666996002197266,
+            24.892024993896484
+          ],
+          "rms_dn": 1.646223907156213,
+          "mean_rgb_delta_dn": [
+            -0.015307306940371745,
+            -0.006037695503422924,
+            -0.014108321114377986
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00018",
+      "image": "tiles\\tile_00018_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00018_002\\rgb_1.png",
+        "tiles\\tile_00018_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.664596729848824,
+        25.252040705748527
+      ],
+      "actual": {
+        "stage_mm": [
+          42.6692,
+          25.243
+        ],
+        "z_um": 626.6,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00018_002\\rgb_1.png",
+        "tiles\\tile_00018_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            37.96231460571289,
+            37.727901458740234
+          ],
+          "rms_dn": 1.6439360576521052,
+          "mean_rgb_delta_dn": [
+            -0.0042017961876723575,
+            0.001840481427180407,
+            0.0011714931573720833
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            37.96231460571289,
+            37.727901458740234
+          ],
+          "rms_dn": 1.6439360576521052,
+          "mean_rgb_delta_dn": [
+            -0.0042017961876723575,
+            0.001840481427180407,
+            0.0011714931573720833
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00019",
+      "image": "tiles\\tile_00019_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00019_002\\rgb_1.png",
+        "tiles\\tile_00019_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.49138770387763,
+        25.253171624298535
+      ],
+      "actual": {
+        "stage_mm": [
+          42.4984,
+          25.243
+        ],
+        "z_um": 626.6,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00019_002\\rgb_1.png",
+        "tiles\\tile_00019_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            45.40971374511719,
+            45.64580154418945
+          ],
+          "rms_dn": 1.6549385742642575,
+          "mean_rgb_delta_dn": [
+            0.005721529814266546,
+            0.007833883186705748,
+            0.005420637829914199
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            45.40971374511719,
+            45.64580154418945
+          ],
+          "rms_dn": 1.6549385742642575,
+          "mean_rgb_delta_dn": [
+            0.005721529814266546,
+            0.007833883186705748,
+            0.005420637829914199
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00020",
+      "image": "tiles\\tile_00020_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00020_002\\rgb_1.png",
+        "tiles\\tile_00020_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.31852690726108,
+        25.254371501595635
+      ],
+      "actual": {
+        "stage_mm": [
+          42.3276,
+          25.243
+        ],
+        "z_um": 626.65,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00020_002\\rgb_1.png",
+        "tiles\\tile_00020_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            23.1480770111084,
+            23.074172973632812
+          ],
+          "rms_dn": 1.635173650777834,
+          "mean_rgb_delta_dn": [
+            -0.001744257086997436,
+            -0.001174547898344258,
+            0.004114736070377489
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            23.1480770111084,
+            23.074172973632812
+          ],
+          "rms_dn": 1.635173650777834,
+          "mean_rgb_delta_dn": [
+            -0.001744257086997436,
+            -0.001174547898344258,
+            0.004114736070377489
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00021",
+      "image": "tiles\\tile_00021_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00021_002\\rgb_1.png",
+        "tiles\\tile_00021_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.14487189910682,
+        25.25550671475054
+      ],
+      "actual": {
+        "stage_mm": [
+          42.1568,
+          25.243
+        ],
+        "z_um": 626.65,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00021_002\\rgb_1.png",
+        "tiles\\tile_00021_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            6.617665767669678,
+            6.561385154724121
+          ],
+          "rms_dn": 1.6142212763736654,
+          "mean_rgb_delta_dn": [
+            0.0044370112414355845,
+            -0.0029478250244352466,
+            -0.005020466764420917
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            6.617665767669678,
+            6.561385154724121
+          ],
+          "rms_dn": 1.6142212763736654,
+          "mean_rgb_delta_dn": [
+            0.0044370112414355845,
+            -0.0029478250244352466,
+            -0.005020466764420917
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00022",
+      "image": "tiles\\tile_00022_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00022_002\\rgb_1.png",
+        "tiles\\tile_00022_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        41.97123257378645,
+        25.256772947247804
+      ],
+      "actual": {
+        "stage_mm": [
+          41.986,
+          25.243
+        ],
+        "z_um": 626.65,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00022_002\\rgb_1.png",
+        "tiles\\tile_00022_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            5.227985382080078,
+            5.155574321746826
+          ],
+          "rms_dn": 1.6088992946643543,
+          "mean_rgb_delta_dn": [
+            -0.010897788367543626,
+            -0.003302174975559069,
+            -0.008130193059628255
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            5.227985382080078,
+            5.155574321746826
+          ],
+          "rms_dn": 1.6088992946643543,
+          "mean_rgb_delta_dn": [
+            -0.010897788367543626,
+            -0.003302174975559069,
+            -0.008130193059628255
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00023",
+      "image": "tiles\\tile_00023_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00023_002\\rgb_1.png",
+        "tiles\\tile_00023_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        41.9739113467385,
+        25.39770953120003
+      ],
+      "actual": {
+        "stage_mm": [
+          41.986,
+          25.392
+        ],
+        "z_um": 626.45,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00023_002\\rgb_1.png",
+        "tiles\\tile_00023_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            9.255220413208008,
+            9.279230117797852
+          ],
+          "rms_dn": 1.6093563303826526,
+          "mean_rgb_delta_dn": [
+            0.0004780669599142584,
+            0.0004078079178952976,
+            -0.0016938538611981357
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            9.255220413208008,
+            9.279230117797852
+          ],
+          "rms_dn": 1.6093563303826526,
+          "mean_rgb_delta_dn": [
+            0.0004780669599142584,
+            0.0004078079178952976,
+            -0.0016938538611981357
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00024",
+      "image": "tiles\\tile_00024_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00024_002\\rgb_1.png",
+        "tiles\\tile_00024_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.14704316815934,
+        25.396590712271905
+      ],
+      "actual": {
+        "stage_mm": [
+          42.1568,
+          25.392
+        ],
+        "z_um": 626.45,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00024_002\\rgb_1.png",
+        "tiles\\tile_00024_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            15.680363655090332,
+            15.658446311950684
+          ],
+          "rms_dn": 1.6135605383081455,
+          "mean_rgb_delta_dn": [
+            0.001651087487772429,
+            0.000783541055710657,
+            -0.007232099217986843
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            15.680363655090332,
+            15.658446311950684
+          ],
+          "rms_dn": 1.6135605383081455,
+          "mean_rgb_delta_dn": [
+            0.001651087487772429,
+            0.000783541055710657,
+            -0.007232099217986843
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00025",
+      "image": "tiles\\tile_00025_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00025_002\\rgb_1.png",
+        "tiles\\tile_00025_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.32041327741993,
+        25.39537814047326
+      ],
+      "actual": {
+        "stage_mm": [
+          42.3276,
+          25.392
+        ],
+        "z_um": 626.45,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00025_002\\rgb_1.png",
+        "tiles\\tile_00025_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            36.578346252441406,
+            36.560611724853516
+          ],
+          "rms_dn": 1.6250855304959104,
+          "mean_rgb_delta_dn": [
+            -0.01461388074289971,
+            -0.011221590909087809,
+            -0.00854869257086932
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            36.578346252441406,
+            36.560611724853516
+          ],
+          "rms_dn": 1.6250855304959104,
+          "mean_rgb_delta_dn": [
+            -0.01461388074289971,
+            -0.011221590909087809,
+            -0.00854869257086932
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00026",
+      "image": "tiles\\tile_00026_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00026_002\\rgb_1.png",
+        "tiles\\tile_00026_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.49373772724487,
+        25.394213612123906
+      ],
+      "actual": {
+        "stage_mm": [
+          42.4984,
+          25.392
+        ],
+        "z_um": 626.45,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00026_002\\rgb_1.png",
+        "tiles\\tile_00026_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            64.383544921875,
+            63.88734817504883
+          ],
+          "rms_dn": 1.654452279525299,
+          "mean_rgb_delta_dn": [
+            -0.001681634897352069,
+            -0.009510935972627976,
+            0.003658052297168979
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            64.383544921875,
+            63.88734817504883
+          ],
+          "rms_dn": 1.654452279525299,
+          "mean_rgb_delta_dn": [
+            -0.001681634897352069,
+            -0.009510935972627976,
+            0.003658052297168979
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00027",
+      "image": "tiles\\tile_00027_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00027_002\\rgb_1.png",
+        "tiles\\tile_00027_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.66671412820468,
+        25.39313270785612
+      ],
+      "actual": {
+        "stage_mm": [
+          42.6692,
+          25.392
+        ],
+        "z_um": 626.45,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00027_002\\rgb_1.png",
+        "tiles\\tile_00027_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            35.280582427978516,
+            35.0940055847168
+          ],
+          "rms_dn": 1.6600836818445694,
+          "mean_rgb_delta_dn": [
+            -0.007519244868035457,
+            -0.005012829912033112,
+            -0.005541300097746671
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            35.280582427978516,
+            35.0940055847168
+          ],
+          "rms_dn": 1.6600836818445694,
+          "mean_rgb_delta_dn": [
+            -0.007519244868035457,
+            -0.005012829912033112,
+            -0.005541300097746671
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00028",
+      "image": "tiles\\tile_00028_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00028_002\\rgb_1.png",
+        "tiles\\tile_00028_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.84016028983526,
+        25.391986689715747
+      ],
+      "actual": {
+        "stage_mm": [
+          42.84,
+          25.392
+        ],
+        "z_um": 626.45,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00028_002\\rgb_1.png",
+        "tiles\\tile_00028_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            33.0245361328125,
+            32.72477340698242
+          ],
+          "rms_dn": 1.6621462402023575,
+          "mean_rgb_delta_dn": [
+            0.0007300830889533927,
+            -0.004609604105581866,
+            0.003082233626585662
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            33.0245361328125,
+            32.72477340698242
+          ],
+          "rms_dn": 1.6621462402023575,
+          "mean_rgb_delta_dn": [
+            0.0007300830889533927,
+            -0.004609604105581866,
+            0.003082233626585662
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00029",
+      "image": "tiles\\tile_00029_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00029_002\\rgb_1.png",
+        "tiles\\tile_00029_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.01304627906984,
+        25.390868583770082
+      ],
+      "actual": {
+        "stage_mm": [
+          43.0108,
+          25.392
+        ],
+        "z_um": 626.45,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00029_002\\rgb_1.png",
+        "tiles\\tile_00029_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            19.875003814697266,
+            19.40163230895996
+          ],
+          "rms_dn": 1.653413212879724,
+          "mean_rgb_delta_dn": [
+            0.0066119868035201534,
+            0.0013150659824106015,
+            -0.0011546920821103868
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            19.875003814697266,
+            19.40163230895996
+          ],
+          "rms_dn": 1.653413212879724,
+          "mean_rgb_delta_dn": [
+            0.0066119868035201534,
+            0.0013150659824106015,
+            -0.0011546920821103868
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00030",
+      "image": "tiles\\tile_00030_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00030_002\\rgb_1.png",
+        "tiles\\tile_00030_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.18647342831077,
+        25.38970038995588
+      ],
+      "actual": {
+        "stage_mm": [
+          43.1816,
+          25.392
+        ],
+        "z_um": 626.45,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00030_002\\rgb_1.png",
+        "tiles\\tile_00030_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            2.4050285816192627,
+            2.3919003009796143
+          ],
+          "rms_dn": 1.6183711638602367,
+          "mean_rgb_delta_dn": [
+            -0.01208455522970553,
+            -0.006227089442816691,
+            -0.004148338220915093
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            2.4050285816192627,
+            2.3919003009796143
+          ],
+          "rms_dn": 1.6183711638602367,
+          "mean_rgb_delta_dn": [
+            -0.01208455522970553,
+            -0.006227089442816691,
+            -0.004148338220915093
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00031",
+      "image": "tiles\\tile_00031_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00031_002\\rgb_1.png",
+        "tiles\\tile_00031_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.35933896551639,
+        25.38864127082013
+      ],
+      "actual": {
+        "stage_mm": [
+          43.3524,
+          25.392
+        ],
+        "z_um": 626.45,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00031_002\\rgb_1.png",
+        "tiles\\tile_00031_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            3.8692004680633545,
+            3.864699363708496
+          ],
+          "rms_dn": 1.6150526113027976,
+          "mean_rgb_delta_dn": [
+            -0.015562377810368844,
+            -0.004100989736073757,
+            -0.00568945503421503
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            3.8692004680633545,
+            3.864699363708496
+          ],
+          "rms_dn": 1.6150526113027976,
+          "mean_rgb_delta_dn": [
+            -0.015562377810368844,
+            -0.004100989736073757,
+            -0.00568945503421503
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00032",
+      "image": "tiles\\tile_00032_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00032_002\\rgb_1.png",
+        "tiles\\tile_00032_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.533019286283796,
+        25.387470335961222
+      ],
+      "actual": {
+        "stage_mm": [
+          43.5232,
+          25.392
+        ],
+        "z_um": 626.45,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00032_002\\rgb_1.png",
+        "tiles\\tile_00032_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            7.443864345550537,
+            7.484766960144043
+          ],
+          "rms_dn": 1.6218241957426776,
+          "mean_rgb_delta_dn": [
+            -0.006088098729236435,
+            -0.00608504398826426,
+            -0.00826460166177867
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            7.443864345550537,
+            7.484766960144043
+          ],
+          "rms_dn": 1.6218241957426776,
+          "mean_rgb_delta_dn": [
+            -0.006088098729236435,
+            -0.00608504398826426,
+            -0.00826460166177867
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00033",
+      "image": "tiles\\tile_00033_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00033_002\\rgb_1.png",
+        "tiles\\tile_00033_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.706142103216614,
+        25.38630802585171
+      ],
+      "actual": {
+        "stage_mm": [
+          43.694,
+          25.392
+        ],
+        "z_um": 626.45,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00033_002\\rgb_1.png",
+        "tiles\\tile_00033_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            8.219246864318848,
+            8.217249870300293
+          ],
+          "rms_dn": 1.6205787097052555,
+          "mean_rgb_delta_dn": [
+            -0.011650782013688854,
+            -0.010187561094824105,
+            -0.004724156891484199
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            8.219246864318848,
+            8.217249870300293
+          ],
+          "rms_dn": 1.6205787097052555,
+          "mean_rgb_delta_dn": [
+            -0.011650782013688854,
+            -0.010187561094824105,
+            -0.004724156891484199
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00034",
+      "image": "tiles\\tile_00034_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00034_002\\rgb_1.png",
+        "tiles\\tile_00034_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.70118946427603,
+        25.537371636186545
+      ],
+      "actual": {
+        "stage_mm": [
+          43.694,
+          25.541
+        ],
+        "z_um": 626.3,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00034_002\\rgb_1.png",
+        "tiles\\tile_00034_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            4.730533123016357,
+            4.762577533721924
+          ],
+          "rms_dn": 1.6125748433632556,
+          "mean_rgb_delta_dn": [
+            -0.0004414100684329014,
+            -0.004557673509282267,
+            -0.009552174975567596
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            4.730533123016357,
+            4.762577533721924
+          ],
+          "rms_dn": 1.6125748433632556,
+          "mean_rgb_delta_dn": [
+            -0.0004414100684329014,
+            -0.004557673509282267,
+            -0.009552174975567596
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00035",
+      "image": "tiles\\tile_00035_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00035_002\\rgb_1.png",
+        "tiles\\tile_00035_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.52848437897542,
+        25.53849617320599
+      ],
+      "actual": {
+        "stage_mm": [
+          43.5232,
+          25.541
+        ],
+        "z_um": 626.3,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00035_002\\rgb_1.png",
+        "tiles\\tile_00035_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            10.718017578125,
+            10.64973258972168
+          ],
+          "rms_dn": 1.6351316169822545,
+          "mean_rgb_delta_dn": [
+            0.0038734115346983344,
+            0.003485459433051119,
+            0.0016633064516184959
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            10.718017578125,
+            10.64973258972168
+          ],
+          "rms_dn": 1.6351316169822545,
+          "mean_rgb_delta_dn": [
+            0.0038734115346983344,
+            0.003485459433051119,
+            0.0016633064516184959
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00036",
+      "image": "tiles\\tile_00036_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00036_002\\rgb_1.png",
+        "tiles\\tile_00036_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.35471101232576,
+        25.53977983145178
+      ],
+      "actual": {
+        "stage_mm": [
+          43.3524,
+          25.541
+        ],
+        "z_um": 626.3,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00036_002\\rgb_1.png",
+        "tiles\\tile_00036_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            10.010805130004883,
+            10.052310943603516
+          ],
+          "rms_dn": 1.6244933039639333,
+          "mean_rgb_delta_dn": [
+            -0.020416361192559407,
+            -0.00485092864124681,
+            -0.013378238025424594
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            10.010805130004883,
+            10.052310943603516
+          ],
+          "rms_dn": 1.6244933039639333,
+          "mean_rgb_delta_dn": [
+            -0.020416361192559407,
+            -0.00485092864124681,
+            -0.013378238025424594
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00037",
+      "image": "tiles\\tile_00037_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00037_002\\rgb_1.png",
+        "tiles\\tile_00037_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.18166178794583,
+        25.540986212669523
+      ],
+      "actual": {
+        "stage_mm": [
+          43.1816,
+          25.541
+        ],
+        "z_um": 626.3,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00037_002\\rgb_1.png",
+        "tiles\\tile_00037_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            28.893434524536133,
+            29.056020736694336
+          ],
+          "rms_dn": 1.6383793582793065,
+          "mean_rgb_delta_dn": [
+            -0.0030089198435945264,
+            0.0009057306940292165,
+            0.006864002932545077
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            28.893434524536133,
+            29.056020736694336
+          ],
+          "rms_dn": 1.6383793582793065,
+          "mean_rgb_delta_dn": [
+            -0.0030089198435945264,
+            0.0009057306940292165,
+            0.006864002932545077
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00038",
+      "image": "tiles\\tile_00038_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00038_002\\rgb_1.png",
+        "tiles\\tile_00038_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.008399457832375,
+        25.54221936095728
+      ],
+      "actual": {
+        "stage_mm": [
+          43.0108,
+          25.541
+        ],
+        "z_um": 626.3,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00038_002\\rgb_1.png",
+        "tiles\\tile_00038_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            49.68959426879883,
+            49.771514892578125
+          ],
+          "rms_dn": 1.661532904685575,
+          "mean_rgb_delta_dn": [
+            0.009680474095802083,
+            0.009170332355822097,
+            0.0065096529814212545
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            49.68959426879883,
+            49.771514892578125
+          ],
+          "rms_dn": 1.661532904685575,
+          "mean_rgb_delta_dn": [
+            0.009680474095802083,
+            0.009170332355822097,
+            0.0065096529814212545
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00039",
+      "image": "tiles\\tile_00039_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00039_002\\rgb_1.png",
+        "tiles\\tile_00039_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.835214438778,
+        25.54345694613066
+      ],
+      "actual": {
+        "stage_mm": [
+          42.84,
+          25.541
+        ],
+        "z_um": 626.3,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00039_002\\rgb_1.png",
+        "tiles\\tile_00039_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            24.3175106048584,
+            24.34712791442871
+          ],
+          "rms_dn": 1.6418989966153057,
+          "mean_rgb_delta_dn": [
+            0.0010554130009694518,
+            -0.007861375855327424,
+            -0.010581622678387248
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            24.3175106048584,
+            24.34712791442871
+          ],
+          "rms_dn": 1.6418989966153057,
+          "mean_rgb_delta_dn": [
+            0.0010554130009694518,
+            -0.007861375855327424,
+            -0.010581622678387248
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00040",
+      "image": "tiles\\tile_00040_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00040_002\\rgb_1.png",
+        "tiles\\tile_00040_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.661539459866596,
+        25.544689839398227
+      ],
+      "actual": {
+        "stage_mm": [
+          42.6692,
+          25.541
+        ],
+        "z_um": 626.3,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00040_002\\rgb_1.png",
+        "tiles\\tile_00040_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            6.102932453155518,
+            6.128795146942139
+          ],
+          "rms_dn": 1.6110401833804773,
+          "mean_rgb_delta_dn": [
+            9.164222873891958e-06,
+            -0.003978800097755197,
+            -0.007177113880743491
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            6.102932453155518,
+            6.128795146942139
+          ],
+          "rms_dn": 1.6110401833804773,
+          "mean_rgb_delta_dn": [
+            9.164222873891958e-06,
+            -0.003978800097755197,
+            -0.007177113880743491
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00041",
+      "image": "tiles\\tile_00041_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00041_002\\rgb_1.png",
+        "tiles\\tile_00041_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.50245160612122,
+        25.539061055843316
+      ],
+      "actual": {
+        "stage_mm": [
+          42.4984,
+          25.541
+        ],
+        "z_um": 626.3,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00041_002\\rgb_1.png",
+        "tiles\\tile_00041_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            4.22900915145874,
+            4.2300238609313965
+          ],
+          "rms_dn": 1.5981945203860055,
+          "mean_rgb_delta_dn": [
+            -0.0006170576735087252,
+            0.0035954301075236117,
+            0.011052052785913702
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            4.22900915145874,
+            4.2300238609313965
+          ],
+          "rms_dn": 1.5981945203860055,
+          "mean_rgb_delta_dn": [
+            -0.0006170576735087252,
+            0.0035954301075236117,
+            0.011052052785913702
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00042",
+      "image": "tiles\\tile_00042_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00042_002\\rgb_1.png",
+        "tiles\\tile_00042_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.329267648653904,
+        25.54034917038667
+      ],
+      "actual": {
+        "stage_mm": [
+          42.3276,
+          25.541
+        ],
+        "z_um": 626.3,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00042_002\\rgb_1.png",
+        "tiles\\tile_00042_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            9.324213027954102,
+            9.309741973876953
+          ],
+          "rms_dn": 1.6003109169641716,
+          "mean_rgb_delta_dn": [
+            0.005403836754652502,
+            -0.00012829912023448742,
+            -0.001093597262951107
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            9.324213027954102,
+            9.309741973876953
+          ],
+          "rms_dn": 1.6003109169641716,
+          "mean_rgb_delta_dn": [
+            0.005403836754652502,
+            -0.00012829912023448742,
+            -0.001093597262951107
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00043",
+      "image": "tiles\\tile_00043_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00043_002\\rgb_1.png",
+        "tiles\\tile_00043_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.15541810467725,
+        25.54164893967949
+      ],
+      "actual": {
+        "stage_mm": [
+          42.1568,
+          25.541
+        ],
+        "z_um": 626.3,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00043_002\\rgb_1.png",
+        "tiles\\tile_00043_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            23.055206298828125,
+            23.094642639160156
+          ],
+          "rms_dn": 1.611760235688817,
+          "mean_rgb_delta_dn": [
+            -0.008363880742905394,
+            -0.006943426197466351,
+            0.00010080645161281154
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            23.055206298828125,
+            23.094642639160156
+          ],
+          "rms_dn": 1.611760235688817,
+          "mean_rgb_delta_dn": [
+            -0.008363880742905394,
+            -0.006943426197466351,
+            0.00010080645161281154
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00044",
+      "image": "tiles\\tile_00044_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00044_002\\rgb_1.png",
+        "tiles\\tile_00044_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        41.981662640547604,
+        25.542940834090526
+      ],
+      "actual": {
+        "stage_mm": [
+          41.986,
+          25.541
+        ],
+        "z_um": 626.3,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00044_002\\rgb_1.png",
+        "tiles\\tile_00044_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            16.15692901611328,
+            16.12386131286621
+          ],
+          "rms_dn": 1.6026014789986807,
+          "mean_rgb_delta_dn": [
+            -0.006204178885639067,
+            0.0022666177908092777,
+            -0.00980877321603657
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            16.15692901611328,
+            16.12386131286621
+          ],
+          "rms_dn": 1.6026014789986807,
+          "mean_rgb_delta_dn": [
+            -0.006204178885639067,
+            0.0022666177908092777,
+            -0.00980877321603657
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00045",
+      "image": "tiles\\tile_00045_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00045_002\\rgb_1.png",
+        "tiles\\tile_00045_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        41.97421800397276,
+        25.69559671866911
+      ],
+      "actual": {
+        "stage_mm": [
+          41.986,
+          25.69
+        ],
+        "z_um": 626.15,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00045_002\\rgb_1.png",
+        "tiles\\tile_00045_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            6.916601181030273,
+            6.928343296051025
+          ],
+          "rms_dn": 1.5956813228214786,
+          "mean_rgb_delta_dn": [
+            -0.008916788856296876,
+            -0.003679435483860516,
+            -0.009211571358747506
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            6.916601181030273,
+            6.928343296051025
+          ],
+          "rms_dn": 1.5956813228214786,
+          "mean_rgb_delta_dn": [
+            -0.008916788856296876,
+            -0.003679435483860516,
+            -0.009211571358747506
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00046",
+      "image": "tiles\\tile_00046_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00046_002\\rgb_1.png",
+        "tiles\\tile_00046_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.14741616026263,
+        25.694477812105212
+      ],
+      "actual": {
+        "stage_mm": [
+          42.1568,
+          25.69
+        ],
+        "z_um": 626.15,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00046_002\\rgb_1.png",
+        "tiles\\tile_00046_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            12.948060035705566,
+            12.946142196655273
+          ],
+          "rms_dn": 1.599330107808857,
+          "mean_rgb_delta_dn": [
+            -0.017838159824052013,
+            -0.0046264051808435624,
+            -0.009634652981432623
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            12.948060035705566,
+            12.946142196655273
+          ],
+          "rms_dn": 1.599330107808857,
+          "mean_rgb_delta_dn": [
+            -0.017838159824052013,
+            -0.0046264051808435624,
+            -0.009634652981432623
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00047",
+      "image": "tiles\\tile_00047_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00047_002\\rgb_1.png",
+        "tiles\\tile_00047_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.320501670807,
+        25.69331350386888
+      ],
+      "actual": {
+        "stage_mm": [
+          42.3276,
+          25.69
+        ],
+        "z_um": 626.15,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00047_002\\rgb_1.png",
+        "tiles\\tile_00047_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            18.542680740356445,
+            18.460479736328125
+          ],
+          "rms_dn": 1.602465186059207,
+          "mean_rgb_delta_dn": [
+            0.0003940615835773542,
+            0.0021795576735144095,
+            -0.001675525415436141
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            18.542680740356445,
+            18.460479736328125
+          ],
+          "rms_dn": 1.602465186059207,
+          "mean_rgb_delta_dn": [
+            0.0003940615835773542,
+            0.0021795576735144095,
+            -0.001675525415436141
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00048",
+      "image": "tiles\\tile_00048_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00048_002\\rgb_1.png",
+        "tiles\\tile_00048_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.49387375391806,
+        25.692171638442442
+      ],
+      "actual": {
+        "stage_mm": [
+          42.4984,
+          25.69
+        ],
+        "z_um": 626.15,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00048_002\\rgb_1.png",
+        "tiles\\tile_00048_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            22.19451141357422,
+            22.283849716186523
+          ],
+          "rms_dn": 1.6123713484385533,
+          "mean_rgb_delta_dn": [
+            -0.006237781036176671,
+            -0.0077239125122048335,
+            -0.01289253421310832
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            22.19451141357422,
+            22.283849716186523
+          ],
+          "rms_dn": 1.6123713484385533,
+          "mean_rgb_delta_dn": [
+            -0.006237781036176671,
+            -0.0077239125122048335,
+            -0.01289253421310832
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00049",
+      "image": "tiles\\tile_00049_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00049_002\\rgb_1.png",
+        "tiles\\tile_00049_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.66685781577182,
+        25.6910516902058
+      ],
+      "actual": {
+        "stage_mm": [
+          42.6692,
+          25.69
+        ],
+        "z_um": 626.15,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00049_002\\rgb_1.png",
+        "tiles\\tile_00049_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            15.548103332519531,
+            15.586366653442383
+          ],
+          "rms_dn": 1.621811324960446,
+          "mean_rgb_delta_dn": [
+            -0.006978555718475832,
+            -0.00895039100683448,
+            -0.00711143695014016
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            15.548103332519531,
+            15.586366653442383
+          ],
+          "rms_dn": 1.621811324960446,
+          "mean_rgb_delta_dn": [
+            -0.006978555718475832,
+            -0.00895039100683448,
+            -0.00711143695014016
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00050",
+      "image": "tiles\\tile_00050_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00050_002\\rgb_1.png",
+        "tiles\\tile_00050_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.839921378517445,
+        25.690084438279175
+      ],
+      "actual": {
+        "stage_mm": [
+          42.84,
+          25.69
+        ],
+        "z_um": 626.15,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00050_002\\rgb_1.png",
+        "tiles\\tile_00050_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            10.778853416442871,
+            10.688509941101074
+          ],
+          "rms_dn": 1.6266383950438075,
+          "mean_rgb_delta_dn": [
+            -0.017132514662762333,
+            -0.006981610459433796,
+            -0.010376955034217872
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            10.778853416442871,
+            10.688509941101074
+          ],
+          "rms_dn": 1.6266383950438075,
+          "mean_rgb_delta_dn": [
+            -0.017132514662762333,
+            -0.006981610459433796,
+            -0.010376955034217872
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00051",
+      "image": "tiles\\tile_00051_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00051_002\\rgb_1.png",
+        "tiles\\tile_00051_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.01277517491087,
+        25.688963926924842
+      ],
+      "actual": {
+        "stage_mm": [
+          43.0108,
+          25.69
+        ],
+        "z_um": 626.15,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00051_002\\rgb_1.png",
+        "tiles\\tile_00051_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            59.7982177734375,
+            59.876007080078125
+          ],
+          "rms_dn": 1.68068926878659,
+          "mean_rgb_delta_dn": [
+            -0.005029630987294809,
+            0.011528592375370295,
+            0.006366080156396947
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            59.7982177734375,
+            59.876007080078125
+          ],
+          "rms_dn": 1.68068926878659,
+          "mean_rgb_delta_dn": [
+            -0.005029630987294809,
+            0.011528592375370295,
+            0.006366080156396947
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00052",
+      "image": "tiles\\tile_00052_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00052_002\\rgb_1.png",
+        "tiles\\tile_00052_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.18626621099026,
+        25.687791006418404
+      ],
+      "actual": {
+        "stage_mm": [
+          43.1816,
+          25.69
+        ],
+        "z_um": 626.15,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00052_002\\rgb_1.png",
+        "tiles\\tile_00052_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            70.2177963256836,
+            70.15281677246094
+          ],
+          "rms_dn": 1.6839910931934987,
+          "mean_rgb_delta_dn": [
+            -0.011456805962851035,
+            0.0006231671554246532,
+            0.0037191471163282586
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            70.2177963256836,
+            70.15281677246094
+          ],
+          "rms_dn": 1.6839910931934987,
+          "mean_rgb_delta_dn": [
+            -0.011456805962851035,
+            0.0006231671554246532,
+            0.0037191471163282586
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00053",
+      "image": "tiles\\tile_00053_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00053_002\\rgb_1.png",
+        "tiles\\tile_00053_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.35917622675897,
+        25.68670435403819
+      ],
+      "actual": {
+        "stage_mm": [
+          43.3524,
+          25.69
+        ],
+        "z_um": 626.15,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00053_002\\rgb_1.png",
+        "tiles\\tile_00053_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            12.215137481689453,
+            12.204869270324707
+          ],
+          "rms_dn": 1.6353156236102318,
+          "mean_rgb_delta_dn": [
+            -0.009599523460408932,
+            -0.002471285434992865,
+            -0.008678519061575685
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            12.215137481689453,
+            12.204869270324707
+          ],
+          "rms_dn": 1.6353156236102318,
+          "mean_rgb_delta_dn": [
+            -0.009599523460408932,
+            -0.002471285434992865,
+            -0.008678519061575685
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00054",
+      "image": "tiles\\tile_00054_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00054_002\\rgb_1.png",
+        "tiles\\tile_00054_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.532909415244205,
+        25.685515435626534
+      ],
+      "actual": {
+        "stage_mm": [
+          43.5232,
+          25.69
+        ],
+        "z_um": 626.15,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00054_002\\rgb_1.png",
+        "tiles\\tile_00054_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            12.30058765411377,
+            12.306289672851562
+          ],
+          "rms_dn": 1.6522237414432879,
+          "mean_rgb_delta_dn": [
+            -0.008774743401758656,
+            0.004768450635381782,
+            0.0025323802541521445
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            12.30058765411377,
+            12.306289672851562
+          ],
+          "rms_dn": 1.6522237414432879,
+          "mean_rgb_delta_dn": [
+            -0.008774743401758656,
+            0.004768450635381782,
+            0.0025323802541521445
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00055",
+      "image": "tiles\\tile_00055_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00055_002\\rgb_1.png",
+        "tiles\\tile_00055_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.70608418884599,
+        25.684329475421425
+      ],
+      "actual": {
+        "stage_mm": [
+          43.694,
+          25.69
+        ],
+        "z_um": 626.15,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00055_002\\rgb_1.png",
+        "tiles\\tile_00055_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            8.489326477050781,
+            8.551759719848633
+          ],
+          "rms_dn": 1.6312856226502346,
+          "mean_rgb_delta_dn": [
+            -0.0026560972629425805,
+            0.001880193059619728,
+            0.00852883675464966
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            8.489326477050781,
+            8.551759719848633
+          ],
+          "rms_dn": 1.6312856226502346,
+          "mean_rgb_delta_dn": [
+            -0.0026560972629425805,
+            0.001880193059619728,
+            0.00852883675464966
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00056",
+      "image": "tiles\\tile_00056_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00056_002\\rgb_1.png",
+        "tiles\\tile_00056_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.69895791236807,
+        25.836499771176538
+      ],
+      "actual": {
+        "stage_mm": [
+          43.694,
+          25.839
+        ],
+        "z_um": 625.95,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00056_002\\rgb_1.png",
+        "tiles\\tile_00056_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            15.121315956115723,
+            15.0978422164917
+          ],
+          "rms_dn": 1.6333990401131087,
+          "mean_rgb_delta_dn": [
+            0.002440738025413225,
+            -0.006589076246342529,
+            -0.011635508308899034
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            15.121315956115723,
+            15.0978422164917
+          ],
+          "rms_dn": 1.6333990401131087,
+          "mean_rgb_delta_dn": [
+            0.002440738025413225,
+            -0.006589076246342529,
+            -0.011635508308899034
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00057",
+      "image": "tiles\\tile_00057_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00057_002\\rgb_1.png",
+        "tiles\\tile_00057_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.526158560260406,
+        25.837732894333666
+      ],
+      "actual": {
+        "stage_mm": [
+          43.5232,
+          25.839
+        ],
+        "z_um": 625.95,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00057_002\\rgb_1.png",
+        "tiles\\tile_00057_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            16.66068458557129,
+            16.699342727661133
+          ],
+          "rms_dn": 1.6409141905979827,
+          "mean_rgb_delta_dn": [
+            0.006899132453568768,
+            0.005370234604100688,
+            0.002472812805478952
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            16.66068458557129,
+            16.699342727661133
+          ],
+          "rms_dn": 1.6409141905979827,
+          "mean_rgb_delta_dn": [
+            0.006899132453568768,
+            0.005370234604100688,
+            0.002472812805478952
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00058",
+      "image": "tiles\\tile_00058_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00058_002\\rgb_1.png",
+        "tiles\\tile_00058_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.35218817697663,
+        25.838987982573066
+      ],
+      "actual": {
+        "stage_mm": [
+          43.3524,
+          25.839
+        ],
+        "z_um": 626.0,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00058_002\\rgb_1.png",
+        "tiles\\tile_00058_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            32.028282165527344,
+            32.24431228637695
+          ],
+          "rms_dn": 1.6522197355612354,
+          "mean_rgb_delta_dn": [
+            0.010076063049851314,
+            0.0017946603128109473,
+            0.007085471652004571
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            32.028282165527344,
+            32.24431228637695
+          ],
+          "rms_dn": 1.6522197355612354,
+          "mean_rgb_delta_dn": [
+            0.010076063049851314,
+            0.0017946603128109473,
+            0.007085471652004571
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00059",
+      "image": "tiles\\tile_00059_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00059_002\\rgb_1.png",
+        "tiles\\tile_00059_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.17901934886152,
+        25.840238837858237
+      ],
+      "actual": {
+        "stage_mm": [
+          43.1816,
+          25.839
+        ],
+        "z_um": 626.0,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00059_002\\rgb_1.png",
+        "tiles\\tile_00059_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            103.27092742919922,
+            103.02108764648438
+          ],
+          "rms_dn": 1.7140127144714614,
+          "mean_rgb_delta_dn": [
+            0.007086999022476448,
+            -0.004159029814275073,
+            -0.00783235581621966
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            103.27092742919922,
+            103.02108764648438
+          ],
+          "rms_dn": 1.7140127144714614,
+          "mean_rgb_delta_dn": [
+            0.007086999022476448,
+            -0.004159029814275073,
+            -0.00783235581621966
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00060",
+      "image": "tiles\\tile_00060_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00060_002\\rgb_1.png",
+        "tiles\\tile_00060_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.00567600153338,
+        25.841540514058487
+      ],
+      "actual": {
+        "stage_mm": [
+          43.0108,
+          25.839
+        ],
+        "z_um": 626.0,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00060_002\\rgb_1.png",
+        "tiles\\tile_00060_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            52.926082611083984,
+            53.14061737060547
+          ],
+          "rms_dn": 1.6573640678219335,
+          "mean_rgb_delta_dn": [
+            -0.0015976295210151648,
+            0.001901576246325476,
+            0.0034778225806491037
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            52.926082611083984,
+            53.14061737060547
+          ],
+          "rms_dn": 1.6573640678219335,
+          "mean_rgb_delta_dn": [
+            -0.0015976295210151648,
+            0.001901576246325476,
+            0.0034778225806491037
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00061",
+      "image": "tiles\\tile_00061_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00061_002\\rgb_1.png",
+        "tiles\\tile_00061_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.84,
+        25.839
+      ],
+      "actual": {
+        "stage_mm": [
+          42.84,
+          25.839
+        ],
+        "z_um": 626.0,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00061_002\\rgb_1.png",
+        "tiles\\tile_00061_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            1.5797970294952393,
+            1.5816662311553955
+          ],
+          "rms_dn": 1.6117979829564546,
+          "mean_rgb_delta_dn": [
+            -0.007754459921798684,
+            -0.00222996089931371,
+            0.0018969941348956354
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            1.5797970294952393,
+            1.5816662311553955
+          ],
+          "rms_dn": 1.6117979829564546,
+          "mean_rgb_delta_dn": [
+            -0.007754459921798684,
+            -0.00222996089931371,
+            0.0018969941348956354
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00062",
+      "image": "tiles\\tile_00062_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00062_002\\rgb_1.png",
+        "tiles\\tile_00062_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.674643379359786,
+        25.836481657737266
+      ],
+      "actual": {
+        "stage_mm": [
+          42.6692,
+          25.839
+        ],
+        "z_um": 626.0,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00062_002\\rgb_1.png",
+        "tiles\\tile_00062_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            24.761308670043945,
+            24.71006965637207
+          ],
+          "rms_dn": 1.6309797364219747,
+          "mean_rgb_delta_dn": [
+            0.006975500977517868,
+            -0.005829973118281373,
+            -0.010703812316705807
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            24.761308670043945,
+            24.71006965637207
+          ],
+          "rms_dn": 1.6309797364219747,
+          "mean_rgb_delta_dn": [
+            0.006975500977517868,
+            -0.005829973118281373,
+            -0.010703812316705807
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00063",
+      "image": "tiles\\tile_00063_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00063_002\\rgb_1.png",
+        "tiles\\tile_00063_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.501024989770904,
+        25.83772615791503
+      ],
+      "actual": {
+        "stage_mm": [
+          42.4984,
+          25.839
+        ],
+        "z_um": 626.0,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00063_002\\rgb_1.png",
+        "tiles\\tile_00063_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            34.514068603515625,
+            34.40582275390625
+          ],
+          "rms_dn": 1.6402825180943228,
+          "mean_rgb_delta_dn": [
+            -0.01655516862169293,
+            -0.008748778103608856,
+            -0.0012738269794709822
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            34.514068603515625,
+            34.40582275390625
+          ],
+          "rms_dn": 1.6402825180943228,
+          "mean_rgb_delta_dn": [
+            -0.01655516862169293,
+            -0.008748778103608856,
+            -0.0012738269794709822
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00064",
+      "image": "tiles\\tile_00064_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00064_002\\rgb_1.png",
+        "tiles\\tile_00064_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.32789603187662,
+        25.83898503153552
+      ],
+      "actual": {
+        "stage_mm": [
+          42.3276,
+          25.839
+        ],
+        "z_um": 626.0,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00064_002\\rgb_1.png",
+        "tiles\\tile_00064_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            18.749412536621094,
+            18.700729370117188
+          ],
+          "rms_dn": 1.6222163917016053,
+          "mean_rgb_delta_dn": [
+            -0.004356060606056644,
+            -0.003587793255135807,
+            0.0019168499511295067
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            18.749412536621094,
+            18.700729370117188
+          ],
+          "rms_dn": 1.6222163917016053,
+          "mean_rgb_delta_dn": [
+            -0.004356060606056644,
+            -0.003587793255135807,
+            0.0019168499511295067
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00065",
+      "image": "tiles\\tile_00065_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00065_002\\rgb_1.png",
+        "tiles\\tile_00065_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.15410468262835,
+        25.840265152358267
+      ],
+      "actual": {
+        "stage_mm": [
+          42.1568,
+          25.839
+        ],
+        "z_um": 626.0,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00065_002\\rgb_1.png",
+        "tiles\\tile_00065_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            12.908632278442383,
+            12.906691551208496
+          ],
+          "rms_dn": 1.615468197126459,
+          "mean_rgb_delta_dn": [
+            0.01281616568915922,
+            0.009966092375378821,
+            0.01334921798631683
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            12.908632278442383,
+            12.906691551208496
+          ],
+          "rms_dn": 1.615468197126459,
+          "mean_rgb_delta_dn": [
+            0.01281616568915922,
+            0.009966092375378821,
+            0.01334921798631683
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00066",
+      "image": "tiles\\tile_00066_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00066_002\\rgb_1.png",
+        "tiles\\tile_00066_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        41.98033091636432,
+        25.841542000453916
+      ],
+      "actual": {
+        "stage_mm": [
+          41.986,
+          25.839
+        ],
+        "z_um": 626.0,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00066_002\\rgb_1.png",
+        "tiles\\tile_00066_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            11.653434753417969,
+            11.659276962280273
+          ],
+          "rms_dn": 1.608750559996186,
+          "mean_rgb_delta_dn": [
+            -0.0018190982404746592,
+            0.00045210166177866995,
+            -0.0046080767350957785
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            11.653434753417969,
+            11.659276962280273
+          ],
+          "rms_dn": 1.608750559996186,
+          "mean_rgb_delta_dn": [
+            -0.0018190982404746592,
+            0.00045210166177866995,
+            -0.0046080767350957785
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00067",
+      "image": "tiles\\tile_00067_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00067_002\\rgb_1.png",
+        "tiles\\tile_00067_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        41.97440300764994,
+        25.993466363614733
+      ],
+      "actual": {
+        "stage_mm": [
+          41.986,
+          25.988
+        ],
+        "z_um": 625.85,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00067_002\\rgb_1.png",
+        "tiles\\tile_00067_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            11.540057182312012,
+            11.539313316345215
+          ],
+          "rms_dn": 1.6168824681375604,
+          "mean_rgb_delta_dn": [
+            0.008160740469207894,
+            -0.00011302541544466749,
+            -0.002236070381229638
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            11.540057182312012,
+            11.539313316345215
+          ],
+          "rms_dn": 1.6168824681375604,
+          "mean_rgb_delta_dn": [
+            0.008160740469207894,
+            -0.00011302541544466749,
+            -0.002236070381229638
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00068",
+      "image": "tiles\\tile_00068_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00068_002\\rgb_1.png",
+        "tiles\\tile_00068_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.147599330842986,
+        25.992403332507383
+      ],
+      "actual": {
+        "stage_mm": [
+          42.1568,
+          25.988
+        ],
+        "z_um": 625.85,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00068_002\\rgb_1.png",
+        "tiles\\tile_00068_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            17.644237518310547,
+            17.682199478149414
+          ],
+          "rms_dn": 1.6211613746043176,
+          "mean_rgb_delta_dn": [
+            -0.0019718352883728585,
+            0.00819892473118955,
+            -0.004652370478979151
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            17.644237518310547,
+            17.682199478149414
+          ],
+          "rms_dn": 1.6211613746043176,
+          "mean_rgb_delta_dn": [
+            -0.0019718352883728585,
+            0.00819892473118955,
+            -0.004652370478979151
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00069",
+      "image": "tiles\\tile_00069_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00069_002\\rgb_1.png",
+        "tiles\\tile_00069_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.32069460086931,
+        25.991240889937536
+      ],
+      "actual": {
+        "stage_mm": [
+          42.3276,
+          25.988
+        ],
+        "z_um": 625.85,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00069_002\\rgb_1.png",
+        "tiles\\tile_00069_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            23.4415283203125,
+            23.543529510498047
+          ],
+          "rms_dn": 1.6347963977127502,
+          "mean_rgb_delta_dn": [
+            0.007174059139785527,
+            0.00478983382208753,
+            0.005472568426199587
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            23.4415283203125,
+            23.543529510498047
+          ],
+          "rms_dn": 1.6347963977127502,
+          "mean_rgb_delta_dn": [
+            0.007174059139785527,
+            0.00478983382208753,
+            0.005472568426199587
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00070",
+      "image": "tiles\\tile_00070_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00070_002\\rgb_1.png",
+        "tiles\\tile_00070_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.49405139760742,
+        25.99006117033469
+      ],
+      "actual": {
+        "stage_mm": [
+          42.4984,
+          25.988
+        ],
+        "z_um": 625.85,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00070_002\\rgb_1.png",
+        "tiles\\tile_00070_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            35.05361557006836,
+            34.926849365234375
+          ],
+          "rms_dn": 1.650978677091999,
+          "mean_rgb_delta_dn": [
+            -0.005616141251209683,
+            0.003790933528833307,
+            -0.0016342864125107326
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            35.05361557006836,
+            34.926849365234375
+          ],
+          "rms_dn": 1.650978677091999,
+          "mean_rgb_delta_dn": [
+            -0.005616141251209683,
+            0.003790933528833307,
+            -0.0016342864125107326
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00071",
+      "image": "tiles\\tile_00071_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00071_002\\rgb_1.png",
+        "tiles\\tile_00071_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.66705848544202,
+        25.9888877903531
+      ],
+      "actual": {
+        "stage_mm": [
+          42.6692,
+          25.988
+        ],
+        "z_um": 625.8,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00071_002\\rgb_1.png",
+        "tiles\\tile_00071_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            10.035269737243652,
+            9.947556495666504
+          ],
+          "rms_dn": 1.6284566401463547,
+          "mean_rgb_delta_dn": [
+            -0.020339992668624518,
+            -0.0035175342130884246,
+            -0.0006949535679297014
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            10.035269737243652,
+            9.947556495666504
+          ],
+          "rms_dn": 1.6284566401463547,
+          "mean_rgb_delta_dn": [
+            -0.020339992668624518,
+            -0.0035175342130884246,
+            -0.0006949535679297014
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00072",
+      "image": "tiles\\tile_00072_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00072_002\\rgb_1.png",
+        "tiles\\tile_00072_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.84012424723972,
+        25.9879731544016
+      ],
+      "actual": {
+        "stage_mm": [
+          42.84,
+          25.988
+        ],
+        "z_um": 625.8,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00072_002\\rgb_1.png",
+        "tiles\\tile_00072_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            4.4118523597717285,
+            4.393115997314453
+          ],
+          "rms_dn": 1.6122046181725684,
+          "mean_rgb_delta_dn": [
+            -0.004016984359722642,
+            0.0027905058651072068,
+            0.0021367913001029137
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            4.4118523597717285,
+            4.393115997314453
+          ],
+          "rms_dn": 1.6122046181725684,
+          "mean_rgb_delta_dn": [
+            -0.004016984359722642,
+            0.0027905058651072068,
+            0.0021367913001029137
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00073",
+      "image": "tiles\\tile_00073_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00073_002\\rgb_1.png",
+        "tiles\\tile_00073_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.01251250546579,
+        25.987130064340548
+      ],
+      "actual": {
+        "stage_mm": [
+          43.0108,
+          25.988
+        ],
+        "z_um": 625.8,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00073_002\\rgb_1.png",
+        "tiles\\tile_00073_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            46.60468673706055,
+            46.4984130859375
+          ],
+          "rms_dn": 1.6626878521278594,
+          "mean_rgb_delta_dn": [
+            -0.006960227272728048,
+            0.0026377688171947966,
+            -4.429374388337237e-05
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            46.60468673706055,
+            46.4984130859375
+          ],
+          "rms_dn": 1.6626878521278594,
+          "mean_rgb_delta_dn": [
+            -0.006960227272728048,
+            0.0026377688171947966,
+            -4.429374388337237e-05
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00074",
+      "image": "tiles\\tile_00074_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00074_002\\rgb_1.png",
+        "tiles\\tile_00074_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.18601288719386,
+        25.9859764633855
+      ],
+      "actual": {
+        "stage_mm": [
+          43.1816,
+          25.988
+        ],
+        "z_um": 625.8,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00074_002\\rgb_1.png",
+        "tiles\\tile_00074_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            99.39878845214844,
+            99.09358215332031
+          ],
+          "rms_dn": 1.7095029732190494,
+          "mean_rgb_delta_dn": [
+            0.0005559628543494455,
+            0.01158663245357161,
+            0.0016770527859222284
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            99.39878845214844,
+            99.09358215332031
+          ],
+          "rms_dn": 1.7095029732190494,
+          "mean_rgb_delta_dn": [
+            0.0005559628543494455,
+            0.01158663245357161,
+            0.0016770527859222284
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00075",
+      "image": "tiles\\tile_00075_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00075_002\\rgb_1.png",
+        "tiles\\tile_00075_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.358988336980474,
+        25.984821776234764
+      ],
+      "actual": {
+        "stage_mm": [
+          43.3524,
+          25.988
+        ],
+        "z_um": 625.8,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00075_002\\rgb_1.png",
+        "tiles\\tile_00075_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            43.737586975097656,
+            43.75356674194336
+          ],
+          "rms_dn": 1.6598421494904734,
+          "mean_rgb_delta_dn": [
+            0.0009576612903288151,
+            0.005124327956991692,
+            0.0036870723362625313
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            43.737586975097656,
+            43.75356674194336
+          ],
+          "rms_dn": 1.6598421494904734,
+          "mean_rgb_delta_dn": [
+            0.0009576612903288151,
+            0.005124327956991692,
+            0.0036870723362625313
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00076",
+      "image": "tiles\\tile_00076_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00076_002\\rgb_1.png",
+        "tiles\\tile_00076_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.53269416010298,
+        25.983631025109407
+      ],
+      "actual": {
+        "stage_mm": [
+          43.5232,
+          25.988
+        ],
+        "z_um": 625.8,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00076_002\\rgb_1.png",
+        "tiles\\tile_00076_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            34.39656066894531,
+            34.272945404052734
+          ],
+          "rms_dn": 1.6471928662262831,
+          "mean_rgb_delta_dn": [
+            0.007681146138807549,
+            0.005996456500483305,
+            0.005164039589445224
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            34.39656066894531,
+            34.272945404052734
+          ],
+          "rms_dn": 1.6471928662262831,
+          "mean_rgb_delta_dn": [
+            0.007681146138807549,
+            0.005996456500483305,
+            0.005164039589445224
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00077",
+      "image": "tiles\\tile_00077_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00077_002\\rgb_1.png",
+        "tiles\\tile_00077_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.70586104060549,
+        25.98240796978073
+      ],
+      "actual": {
+        "stage_mm": [
+          43.694,
+          25.988
+        ],
+        "z_um": 625.8,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00077_002\\rgb_1.png",
+        "tiles\\tile_00077_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            24.04315948486328,
+            23.949756622314453
+          ],
+          "rms_dn": 1.6469887025758592,
+          "mean_rgb_delta_dn": [
+            0.0014051808406634336,
+            0.0048494012707749334,
+            0.0016923264907120483
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            24.04315948486328,
+            23.949756622314453
+          ],
+          "rms_dn": 1.6469887025758592,
+          "mean_rgb_delta_dn": [
+            0.0014051808406634336,
+            0.0048494012707749334,
+            0.0016923264907120483
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00078",
+      "image": "tiles\\tile_00078_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00078_002\\rgb_1.png",
+        "tiles\\tile_00078_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.705691710319385,
+        26.131208243284213
+      ],
+      "actual": {
+        "stage_mm": [
+          43.694,
+          26.137
+        ],
+        "z_um": 625.65,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00078_002\\rgb_1.png",
+        "tiles\\tile_00078_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            12.650252342224121,
+            12.654507637023926
+          ],
+          "rms_dn": 1.6290880540193193,
+          "mean_rgb_delta_dn": [
+            0.00782777370478982,
+            -0.001840481427180407,
+            0.005118218475075764
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            12.650252342224121,
+            12.654507637023926
+          ],
+          "rms_dn": 1.6290880540193193,
+          "mean_rgb_delta_dn": [
+            0.00782777370478982,
+            -0.001840481427180407,
+            0.005118218475075764
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00079",
+      "image": "tiles\\tile_00079_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00079_002\\rgb_1.png",
+        "tiles\\tile_00079_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.53298256515771,
+        26.13239845666303
+      ],
+      "actual": {
+        "stage_mm": [
+          43.5232,
+          26.137
+        ],
+        "z_um": 625.65,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00079_002\\rgb_1.png",
+        "tiles\\tile_00079_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            27.23967170715332,
+            27.369752883911133
+          ],
+          "rms_dn": 1.652729020997053,
+          "mean_rgb_delta_dn": [
+            -0.004925769794724033,
+            -0.0018603372434000676,
+            0.0034304740957935564
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            27.23967170715332,
+            27.369752883911133
+          ],
+          "rms_dn": 1.652729020997053,
+          "mean_rgb_delta_dn": [
+            -0.004925769794724033,
+            -0.0018603372434000676,
+            0.0034304740957935564
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00080",
+      "image": "tiles\\tile_00080_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00080_002\\rgb_1.png",
+        "tiles\\tile_00080_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.359263268413976,
+        26.133610507663082
+      ],
+      "actual": {
+        "stage_mm": [
+          43.3524,
+          26.137
+        ],
+        "z_um": 625.65,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00080_002\\rgb_1.png",
+        "tiles\\tile_00080_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            16.26074981689453,
+            16.307964324951172
+          ],
+          "rms_dn": 1.6298048184780627,
+          "mean_rgb_delta_dn": [
+            -0.004539345063534483,
+            -0.0016495601173005525,
+            0.004207905669602496
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            16.26074981689453,
+            16.307964324951172
+          ],
+          "rms_dn": 1.6298048184780627,
+          "mean_rgb_delta_dn": [
+            -0.004539345063534483,
+            -0.0016495601173005525,
+            0.004207905669602496
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00081",
+      "image": "tiles\\tile_00081_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00081_002\\rgb_1.png",
+        "tiles\\tile_00081_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.186309854596914,
+        26.134750957303016
+      ],
+      "actual": {
+        "stage_mm": [
+          43.1816,
+          26.137
+        ],
+        "z_um": 625.65,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00081_002\\rgb_1.png",
+        "tiles\\tile_00081_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            37.32956314086914,
+            37.11882400512695
+          ],
+          "rms_dn": 1.6497676999107929,
+          "mean_rgb_delta_dn": [
+            0.014025843108498748,
+            0.0027859237536631554,
+            0.00018175708699175175
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            37.32956314086914,
+            37.11882400512695
+          ],
+          "rms_dn": 1.6497676999107929,
+          "mean_rgb_delta_dn": [
+            0.014025843108498748,
+            0.0027859237536631554,
+            0.00018175708699175175
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00082",
+      "image": "tiles\\tile_00082_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00082_002\\rgb_1.png",
+        "tiles\\tile_00082_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.01330905991868,
+        26.135885236510322
+      ],
+      "actual": {
+        "stage_mm": [
+          43.0108,
+          26.137
+        ],
+        "z_um": 625.65,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00082_002\\rgb_1.png",
+        "tiles\\tile_00082_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            44.86530303955078,
+            45.109825134277344
+          ],
+          "rms_dn": 1.6627761899513152,
+          "mean_rgb_delta_dn": [
+            0.005185422776136761,
+            -0.004246089931584152,
+            0.0010340298142637039
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            44.86530303955078,
+            45.109825134277344
+          ],
+          "rms_dn": 1.6627761899513152,
+          "mean_rgb_delta_dn": [
+            0.005185422776136761,
+            -0.004246089931584152,
+            0.0010340298142637039
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00083",
+      "image": "tiles\\tile_00083_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00083_002\\rgb_1.png",
+        "tiles\\tile_00083_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.84040005530113,
+        26.136957933971757
+      ],
+      "actual": {
+        "stage_mm": [
+          42.84,
+          26.137
+        ],
+        "z_um": 625.65,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00083_002\\rgb_1.png",
+        "tiles\\tile_00083_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            22.643762588500977,
+            22.559412002563477
+          ],
+          "rms_dn": 1.6364186066352537,
+          "mean_rgb_delta_dn": [
+            0.0011623289345124022,
+            -0.003937561094829789,
+            0.005675708699911297
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            22.643762588500977,
+            22.559412002563477
+          ],
+          "rms_dn": 1.6364186066352537,
+          "mean_rgb_delta_dn": [
+            0.0011623289345124022,
+            -0.003937561094829789,
+            0.005675708699911297
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00084",
+      "image": "tiles\\tile_00084_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00084_002\\rgb_1.png",
+        "tiles\\tile_00084_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.66699617597829,
+        26.1380954907206
+      ],
+      "actual": {
+        "stage_mm": [
+          42.6692,
+          26.137
+        ],
+        "z_um": 625.65,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00084_002\\rgb_1.png",
+        "tiles\\tile_00084_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            22.94631576538086,
+            23.189868927001953
+          ],
+          "rms_dn": 1.6315301343152955,
+          "mean_rgb_delta_dn": [
+            -0.008930535190614819,
+            -0.0049761730205233334,
+            -0.0071267106549441905
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            22.94631576538086,
+            23.189868927001953
+          ],
+          "rms_dn": 1.6315301343152955,
+          "mean_rgb_delta_dn": [
+            -0.008930535190614819,
+            -0.0049761730205233334,
+            -0.0071267106549441905
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00085",
+      "image": "tiles\\tile_00085_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00085_002\\rgb_1.png",
+        "tiles\\tile_00085_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.493690924317285,
+        26.139236924322347
+      ],
+      "actual": {
+        "stage_mm": [
+          42.4984,
+          26.137
+        ],
+        "z_um": 625.65,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00085_002\\rgb_1.png",
+        "tiles\\tile_00085_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            30.567028045654297,
+            30.588233947753906
+          ],
+          "rms_dn": 1.6450218095297728,
+          "mean_rgb_delta_dn": [
+            -0.008382209188653178,
+            -0.005281647116319732,
+            -0.006123228250245916
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            30.567028045654297,
+            30.588233947753906
+          ],
+          "rms_dn": 1.6450218095297728,
+          "mean_rgb_delta_dn": [
+            -0.008382209188653178,
+            -0.005281647116319732,
+            -0.006123228250245916
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00086",
+      "image": "tiles\\tile_00086_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00086_002\\rgb_1.png",
+        "tiles\\tile_00086_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.32077575074366,
+        26.14037296715008
+      ],
+      "actual": {
+        "stage_mm": [
+          42.3276,
+          26.137
+        ],
+        "z_um": 625.65,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00086_002\\rgb_1.png",
+        "tiles\\tile_00086_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            24.15079689025879,
+            24.2099666595459
+          ],
+          "rms_dn": 1.6291354001944804,
+          "mean_rgb_delta_dn": [
+            0.0017076001955018683,
+            -0.00036504154448380177,
+            0.0060651881720446
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            24.15079689025879,
+            24.2099666595459
+          ],
+          "rms_dn": 1.6291354001944804,
+          "mean_rgb_delta_dn": [
+            0.0017076001955018683,
+            -0.00036504154448380177,
+            0.0060651881720446
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00087",
+      "image": "tiles\\tile_00087_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00087_002\\rgb_1.png",
+        "tiles\\tile_00087_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.14712893112397,
+        26.14162245680776
+      ],
+      "actual": {
+        "stage_mm": [
+          42.1568,
+          26.137
+        ],
+        "z_um": 625.65,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00087_002\\rgb_1.png",
+        "tiles\\tile_00087_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            15.17223834991455,
+            15.17047119140625
+          ],
+          "rms_dn": 1.6181743758089242,
+          "mean_rgb_delta_dn": [
+            0.009995112414472374,
+            0.003890212609974242,
+            0.008988575268816135
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            15.17223834991455,
+            15.17047119140625
+          ],
+          "rms_dn": 1.6181743758089242,
+          "mean_rgb_delta_dn": [
+            0.009995112414472374,
+            0.003890212609974242,
+            0.008988575268816135
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00088",
+      "image": "tiles\\tile_00088_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00088_002\\rgb_1.png",
+        "tiles\\tile_00088_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        41.97345170412899,
+        26.142860825603805
+      ],
+      "actual": {
+        "stage_mm": [
+          41.986,
+          26.137
+        ],
+        "z_um": 625.65,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00088_002\\rgb_1.png",
+        "tiles\\tile_00088_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            9.62646198272705,
+            9.621030807495117
+          ],
+          "rms_dn": 1.619611274659319,
+          "mean_rgb_delta_dn": [
+            -0.013868523949170708,
+            -0.012148704789822773,
+            -0.00970185728250783
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            9.62646198272705,
+            9.621030807495117
+          ],
+          "rms_dn": 1.619611274659319,
+          "mean_rgb_delta_dn": [
+            -0.013868523949170708,
+            -0.012148704789822773,
+            -0.00970185728250783
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00089",
+      "image": "tiles\\tile_00089_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00089_002\\rgb_1.png",
+        "tiles\\tile_00089_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        41.9740949902633,
+        26.291693861250437
+      ],
+      "actual": {
+        "stage_mm": [
+          41.986,
+          26.286
+        ],
+        "z_um": 625.5,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00089_002\\rgb_1.png",
+        "tiles\\tile_00089_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            7.808901309967041,
+            7.8094377517700195
+          ],
+          "rms_dn": 1.6200935716814582,
+          "mean_rgb_delta_dn": [
+            -0.006346224340177287,
+            -0.0006140029325507612,
+            0.0023613147605061613
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            7.808901309967041,
+            7.8094377517700195
+          ],
+          "rms_dn": 1.6200935716814582,
+          "mean_rgb_delta_dn": [
+            -0.006346224340177287,
+            -0.0006140029325507612,
+            0.0023613147605061613
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00090",
+      "image": "tiles\\tile_00090_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00090_002\\rgb_1.png",
+        "tiles\\tile_00090_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.147235720958214,
+        26.290536236770674
+      ],
+      "actual": {
+        "stage_mm": [
+          42.1568,
+          26.286
+        ],
+        "z_um": 625.5,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00090_002\\rgb_1.png",
+        "tiles\\tile_00090_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            5.481002330780029,
+            5.480529308319092
+          ],
+          "rms_dn": 1.6135322983070484,
+          "mean_rgb_delta_dn": [
+            0.002630131964806992,
+            0.009497189638324244,
+            0.009237536656897305
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            5.481002330780029,
+            5.480529308319092
+          ],
+          "rms_dn": 1.6135322983070484,
+          "mean_rgb_delta_dn": [
+            0.002630131964806992,
+            0.009497189638324244,
+            0.009237536656897305
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00091",
+      "image": "tiles\\tile_00091_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00091_002\\rgb_1.png",
+        "tiles\\tile_00091_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.32034058993478,
+        26.28940183588508
+      ],
+      "actual": {
+        "stage_mm": [
+          42.3276,
+          26.286
+        ],
+        "z_um": 625.5,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00091_002\\rgb_1.png",
+        "tiles\\tile_00091_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            17.094942092895508,
+            17.049869537353516
+          ],
+          "rms_dn": 1.6247419713933158,
+          "mean_rgb_delta_dn": [
+            0.007520772238507334,
+            -0.0029722629520989585,
+            0.0011684384164283301
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            17.094942092895508,
+            17.049869537353516
+          ],
+          "rms_dn": 1.6247419713933158,
+          "mean_rgb_delta_dn": [
+            0.007520772238507334,
+            -0.0029722629520989585,
+            0.0011684384164283301
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00092",
+      "image": "tiles\\tile_00092_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00092_002\\rgb_1.png",
+        "tiles\\tile_00092_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.493743125531324,
+        26.28825132816896
+      ],
+      "actual": {
+        "stage_mm": [
+          42.4984,
+          26.286
+        ],
+        "z_um": 625.5,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00092_002\\rgb_1.png",
+        "tiles\\tile_00092_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            14.987787246704102,
+            14.85197639465332
+          ],
+          "rms_dn": 1.6221528369702756,
+          "mean_rgb_delta_dn": [
+            -0.010389173998049728,
+            -0.0038581378299227254,
+            -0.005332050342133243
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            14.987787246704102,
+            14.85197639465332
+          ],
+          "rms_dn": 1.6221528369702756,
+          "mean_rgb_delta_dn": [
+            -0.010389173998049728,
+            -0.0038581378299227254,
+            -0.005332050342133243
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00093",
+      "image": "tiles\\tile_00093_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00093_002\\rgb_1.png",
+        "tiles\\tile_00093_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.66672120639679,
+        26.28711959437636
+      ],
+      "actual": {
+        "stage_mm": [
+          42.6692,
+          26.286
+        ],
+        "z_um": 625.5,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00093_002\\rgb_1.png",
+        "tiles\\tile_00093_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            11.409636497497559,
+            11.410734176635742
+          ],
+          "rms_dn": 1.6224925512473227,
+          "mean_rgb_delta_dn": [
+            0.0016877443792822078,
+            0.0018389540567085305,
+            0.00568945503421503
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            11.409636497497559,
+            11.410734176635742
+          ],
+          "rms_dn": 1.6224925512473227,
+          "mean_rgb_delta_dn": [
+            0.0016877443792822078,
+            0.0018389540567085305,
+            0.00568945503421503
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00094",
+      "image": "tiles\\tile_00094_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00094_002\\rgb_1.png",
+        "tiles\\tile_00094_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        42.84013997758805,
+        26.28601116511757
+      ],
+      "actual": {
+        "stage_mm": [
+          42.84,
+          26.286
+        ],
+        "z_um": 625.5,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00094_002\\rgb_1.png",
+        "tiles\\tile_00094_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            36.46162796020508,
+            36.506202697753906
+          ],
+          "rms_dn": 1.6698666433429243,
+          "mean_rgb_delta_dn": [
+            -0.005390090420334559,
+            -0.0044843597263053425,
+            -0.0017167644183757602
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            36.46162796020508,
+            36.506202697753906
+          ],
+          "rms_dn": 1.6698666433429243,
+          "mean_rgb_delta_dn": [
+            -0.005390090420334559,
+            -0.0044843597263053425,
+            -0.0017167644183757602
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00095",
+      "image": "tiles\\tile_00095_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00095_002\\rgb_1.png",
+        "tiles\\tile_00095_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.01301474617606,
+        26.284894100107138
+      ],
+      "actual": {
+        "stage_mm": [
+          43.0108,
+          26.286
+        ],
+        "z_um": 625.5,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00095_002\\rgb_1.png",
+        "tiles\\tile_00095_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            34.24259567260742,
+            34.529380798339844
+          ],
+          "rms_dn": 1.6648545255961102,
+          "mean_rgb_delta_dn": [
+            0.01090542521993143,
+            0.010856549364618218,
+            0.018496456500486147
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            34.24259567260742,
+            34.529380798339844
+          ],
+          "rms_dn": 1.6648545255961102,
+          "mean_rgb_delta_dn": [
+            0.01090542521993143,
+            0.010856549364618218,
+            0.018496456500486147
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00096",
+      "image": "tiles\\tile_00096_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00096_002\\rgb_1.png",
+        "tiles\\tile_00096_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.186393979041135,
+        26.283759843378284
+      ],
+      "actual": {
+        "stage_mm": [
+          43.1816,
+          26.286
+        ],
+        "z_um": 625.5,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00096_002\\rgb_1.png",
+        "tiles\\tile_00096_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            10.62874984741211,
+            10.73605728149414
+          ],
+          "rms_dn": 1.6226969731790402,
+          "mean_rgb_delta_dn": [
+            0.004886058162270501,
+            0.009892778592373475,
+            0.004491996578693147
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            10.62874984741211,
+            10.73605728149414
+          ],
+          "rms_dn": 1.6226969731790402,
+          "mean_rgb_delta_dn": [
+            0.004886058162270501,
+            0.009892778592373475,
+            0.004491996578693147
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00097",
+      "image": "tiles\\tile_00097_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00097_002\\rgb_1.png",
+        "tiles\\tile_00097_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.35924709527679,
+        26.28265652862596
+      ],
+      "actual": {
+        "stage_mm": [
+          43.3524,
+          26.286
+        ],
+        "z_um": 625.5,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00097_002\\rgb_1.png",
+        "tiles\\tile_00097_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            7.20928955078125,
+            7.147464752197266
+          ],
+          "rms_dn": 1.6063072862670549,
+          "mean_rgb_delta_dn": [
+            -0.004569892473128334,
+            -0.0030807062560995746,
+            -0.014409213098730334
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            7.20928955078125,
+            7.147464752197266
+          ],
+          "rms_dn": 1.6063072862670549,
+          "mean_rgb_delta_dn": [
+            -0.004569892473128334,
+            -0.0030807062560995746,
+            -0.014409213098730334
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00098",
+      "image": "tiles\\tile_00098_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00098_002\\rgb_1.png",
+        "tiles\\tile_00098_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.53293858264067,
+        26.281448603472462
+      ],
+      "actual": {
+        "stage_mm": [
+          43.5232,
+          26.286
+        ],
+        "z_um": 625.5,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00098_002\\rgb_1.png",
+        "tiles\\tile_00098_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            10.516404151916504,
+            10.505338668823242
+          ],
+          "rms_dn": 1.6209947632496824,
+          "mean_rgb_delta_dn": [
+            0.0033968719452701635,
+            0.004553091397852427,
+            -0.0013761608015556703
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            10.516404151916504,
+            10.505338668823242
+          ],
+          "rms_dn": 1.6209947632496824,
+          "mean_rgb_delta_dn": [
+            0.0033968719452701635,
+            0.004553091397852427,
+            -0.0013761608015556703
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    },
+    {
+      "id": "tile_00099",
+      "image": "tiles\\tile_00099_002\\rgb_2.png",
+      "originals": [
+        "tiles\\tile_00099_002\\rgb_1.png",
+        "tiles\\tile_00099_002\\rgb_2.png"
+      ],
+      "registered_center_mm": [
+        43.70612998619289,
+        26.280226902847087
+      ],
+      "actual": {
+        "stage_mm": [
+          43.694,
+          26.286
+        ],
+        "z_um": 625.5,
+        "stage_rotation_deg": 52.6464,
+        "stage_rotation_unit_code": 2
+      },
+      "rendered_from": [
+        "tiles\\tile_00099_002\\rgb_1.png",
+        "tiles\\tile_00099_002\\rgb_2.png"
+      ],
+      "pair_quality": {
+        "initial": {
+          "scores": [
+            10.67022705078125,
+            10.660099983215332
+          ],
+          "rms_dn": 1.6286720360496467,
+          "mean_rgb_delta_dn": [
+            -0.0009714076246325476,
+            0.006308040078195631,
+            -0.001623594819164964
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "final": {
+          "scores": [
+            10.67022705078125,
+            10.660099983215332
+          ],
+          "rms_dn": 1.6286720360496467,
+          "mean_rgb_delta_dn": [
+            -0.0009714076246325476,
+            0.006308040078195631,
+            -0.001623594819164964
+          ],
+          "stable": true,
+          "sharpness_disagreement": false
+        },
+        "stable": true,
+        "discarded_frame_number": null
+      }
+    }
+  ]
+}

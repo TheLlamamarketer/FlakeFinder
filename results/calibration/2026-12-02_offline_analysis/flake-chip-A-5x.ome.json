@@ -1,0 +1,44 @@
+{
+  "objective": 5,
+  "fields": 40,
+  "width_px": 10699,
+  "height_px": 12683,
+  "um_per_pixel": 0.9554630156870504,
+  "top_left_stage_xy_um": [
+    37289.53354721974,
+    30382.223857762765
+  ],
+  "axes": "right +X, up +Y",
+  "source_archive": "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\mosaic5",
+  "registration": "recorded registered centers",
+  "resampling": "bilinear from nearest field center",
+  "uncovered_pixels": "black",
+  "flatfield": null,
+  "pyramid_shapes": [
+    [
+      12683,
+      10699,
+      3
+    ],
+    [
+      6342,
+      5350,
+      3
+    ],
+    [
+      3171,
+      2675,
+      3
+    ],
+    [
+      1586,
+      1338,
+      3
+    ],
+    [
+      793,
+      669,
+      3
+    ]
+  ]
+}

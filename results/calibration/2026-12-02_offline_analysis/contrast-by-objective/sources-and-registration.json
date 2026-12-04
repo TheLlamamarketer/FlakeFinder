@@ -1,0 +1,307 @@
+[
+  {
+    "dataset": "20x",
+    "objective": 20,
+    "frames": 10,
+    "profile": {
+      "exposure_ms": 16.0,
+      "gain": 200,
+      "wb": [
+        322,
+        100,
+        98
+      ],
+      "scene": 16,
+      "frameshape": [
+        2048,
+        2880
+      ],
+      "snapshot_objective": null
+    },
+    "correlation": null,
+    "canonical_to_image": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "source_frame_paths": [
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\dither20\\blue-flake\\01-1.png",
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\dither20\\blue-flake\\01-2.png",
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\dither20\\blue-flake\\01-3.png",
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\dither20\\blue-flake\\01-4.png",
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\dither20\\blue-flake\\01-5.png",
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\dither20\\blue-flake\\26-1.png",
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\dither20\\blue-flake\\26-2.png",
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\dither20\\blue-flake\\26-3.png",
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\dither20\\blue-flake\\26-4.png",
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\dither20\\blue-flake\\26-5.png"
+    ],
+    "correction": "20x common dither flat field",
+    "substrate_model": "local plane",
+    "frame_origin_native_px": [
+      1190,
+      760
+    ],
+    "crop_xyxy": [
+      30,
+      40,
+      491,
+      435
+    ],
+    "mask_floor_pct": [
+      2.0,
+      2.0,
+      2.1723954677581787
+    ],
+    "edge_veto_radius_px": 1,
+    "edge_veto_percent": 12.2282325159944
+  },
+  {
+    "dataset": "50x",
+    "objective": 50,
+    "frames": 1,
+    "profile": {
+      "exposure_ms": 60.0,
+      "gain": 200,
+      "wb": [
+        307,
+        100,
+        94
+      ],
+      "scene": 16,
+      "frameshape": [
+        2048,
+        2880
+      ],
+      "snapshot_objective": 50.0
+    },
+    "correlation": 0.8672645106233252,
+    "canonical_to_image": [
+      [
+        2.487823437424992,
+        -0.0008770485294713123,
+        463.7026678448164
+      ],
+      [
+        -0.0029848748102149665,
+        2.4881539959537173,
+        565.2753519289749
+      ]
+    ],
+    "source_frame_paths": [
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\snapshot_0001.png"
+    ],
+    "correction": null,
+    "substrate_model": "local plane",
+    "frame_origin_native_px": [
+      0,
+      0
+    ],
+    "crop_xyxy": [
+      537,
+      663,
+      1685,
+      1648
+    ],
+    "mask_floor_pct": [
+      3.9738552570343018,
+      3.480487585067749,
+      3.7785651683807373
+    ],
+    "edge_veto_radius_px": 2,
+    "edge_veto_percent": 11.692990679000335
+  },
+  {
+    "dataset": "100x",
+    "objective": 100,
+    "frames": 1,
+    "profile": {
+      "exposure_ms": 60.0,
+      "gain": 200,
+      "wb": [
+        307,
+        100,
+        94
+      ],
+      "scene": 16,
+      "frameshape": [
+        2048,
+        2880
+      ],
+      "snapshot_objective": 100.0
+    },
+    "correlation": 0.8580848687424572,
+    "canonical_to_image": [
+      [
+        5.02500523855866,
+        0.009548898342490508,
+        49.28758020219409
+      ],
+      [
+        0.0004166041422115213,
+        5.020839354080121,
+        69.54209222201641
+      ]
+    ],
+    "source_frame_paths": [
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\snapshot_00001.png"
+    ],
+    "correction": null,
+    "substrate_model": "local quadratic",
+    "frame_origin_native_px": [
+      0,
+      0
+    ],
+    "crop_xyxy": [
+      200,
+      270,
+      2517,
+      2048
+    ],
+    "mask_floor_pct": [
+      2.374697208404541,
+      2.4669485092163086,
+      2.248594284057617
+    ],
+    "edge_veto_radius_px": 3,
+    "edge_veto_percent": 7.3708147292982416
+  },
+  {
+    "dataset": "50x-balanced-burst",
+    "objective": 50,
+    "frames": 2,
+    "profile": {
+      "exposure_ms": 60.0,
+      "gain": 200,
+      "wb": [
+        322,
+        100,
+        98
+      ],
+      "scene": 16,
+      "frameshape": [
+        2048,
+        2880
+      ],
+      "snapshot_objective": null
+    },
+    "correlation": 0.8741354012614391,
+    "canonical_to_image": [
+      [
+        2.4871617783656714,
+        -0.0016282822319877432,
+        470.0222772875573
+      ],
+      [
+        -0.0027127940278557916,
+        2.4884811535966977,
+        564.932271706703
+      ]
+    ],
+    "source_frame_paths": [
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\unfiltered-50x-balanced\\rgb_1.png",
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\unfiltered-50x-balanced\\rgb_2.png"
+    ],
+    "correction": null,
+    "substrate_model": "local plane",
+    "frame_origin_native_px": [
+      0,
+      0
+    ]
+  },
+  {
+    "dataset": "50x-wb100-burst",
+    "objective": 50,
+    "frames": 3,
+    "profile": {
+      "exposure_ms": 60.0,
+      "gain": 200,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "scene": 16,
+      "frameshape": [
+        2048,
+        2880
+      ],
+      "snapshot_objective": null
+    },
+    "correlation": 0.8745585267828301,
+    "canonical_to_image": [
+      [
+        2.4862957206725134,
+        -0.002094702758328598,
+        470.54566363320174
+      ],
+      [
+        -0.0038421631484736873,
+        2.4870140599340758,
+        565.6197700868797
+      ]
+    ],
+    "source_frame_paths": [
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\unfiltered-50x\\rgb_1.png",
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\unfiltered-50x\\rgb_2.png",
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\unfiltered-50x\\rgb_3.png"
+    ],
+    "correction": null,
+    "substrate_model": "local plane",
+    "frame_origin_native_px": [
+      0,
+      0
+    ]
+  },
+  {
+    "dataset": "100x-wb100-burst",
+    "objective": 100,
+    "frames": 3,
+    "profile": {
+      "exposure_ms": 60.0,
+      "gain": 200,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "scene": 16,
+      "frameshape": [
+        2048,
+        2880
+      ],
+      "snapshot_objective": null
+    },
+    "correlation": 0.8520024851912265,
+    "canonical_to_image": [
+      [
+        5.018958307702273,
+        0.004497596086269151,
+        46.50563055845601
+      ],
+      [
+        -0.001579955790178167,
+        5.018228730706785,
+        65.09712957777609
+      ]
+    ],
+    "source_frame_paths": [
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\unfiltered-100x\\rgb_1.png",
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\unfiltered-100x\\rgb_2.png",
+      "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\unfiltered-100x\\rgb_3.png"
+    ],
+    "correction": null,
+    "substrate_model": "local plane",
+    "frame_origin_native_px": [
+      0,
+      0
+    ]
+  }
+]

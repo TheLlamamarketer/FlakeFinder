@@ -1,0 +1,5 @@
+objective,wavelength_nm,region,layer,source,measured_interior_dn_contrast_pct,modeled_interior_reflectance_contrast_pct,profile_rmse_pp,magnification_pitch_um,model_defocus_um,model_na
+50,440,A,1,C:\Users\Alexander\Documents\Uni\Bachelor\FlakeFinder Data\2026-12-02\flake-session-20261202\440-nm-50x\rgb_1.png,2.09018097586553,-15.612879240817069,20.166454672634075,0.09687194108083477,0.0,0.5157474225164338
+50,440,B,2,C:\Users\Alexander\Documents\Uni\Bachelor\FlakeFinder Data\2026-12-02\flake-session-20261202\440-nm-50x\rgb_1.png,-3.214263890931701,-28.897506929347827,20.166454672634075,0.09687194108083477,0.0,0.5157474225164338
+100,440,A,1,C:\Users\Alexander\Documents\Uni\Bachelor\FlakeFinder Data\2026-12-02\flake-session-20261202\440-nm-100x-retry\rgb_1.png,2.4387335899824336,-17.51670375187766,22.298789097911673,0.0480214159040426,0.0,0.7736211337746508
+100,440,B,2,C:\Users\Alexander\Documents\Uni\Bachelor\FlakeFinder Data\2026-12-02\flake-session-20261202\440-nm-100x-retry\rgb_1.png,-3.7160631319152704,-31.99447109472998,22.298789097911673,0.0480214159040426,0.0,0.7736211337746508

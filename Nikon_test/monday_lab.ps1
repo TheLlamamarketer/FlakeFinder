@@ -50,9 +50,14 @@ function Set-MondayChip([ValidateSet('cross-A','cross-B','sample')][string]$Name
     $script:MondayChip = "$MondayRoot/$Name"
     New-Item -ItemType Directory -Force -Path $MondayChip | Out-Null
 }
-function Start-FlakeSession([string]$Reference = 'C:/src/flakefinder/friday-20261127-144324', [string]$Destination = '') {
+function Start-FlakeSession([string]$Reference = 'C:/src/flakefinder/friday-20261127-144324', [string]$Destination = '',
+                            [ValidateSet('A','B')][string]$InitializeChip) {
     if (-not $Destination) { $Destination = "C:/src/flakefinder/flake-$(Get-Date -Format yyyyMMdd-HHmmss)" }
     Start-Monday -Friday $Reference -Destination $Destination
+    if ($InitializeChip) {
+        Set-FlakeChip $InitializeChip
+        Initialize-FlakeChip
+    }
 }
 function Open-FlakeSession([Parameter(Mandatory)][string]$Session) {
     Open-Monday -Session $Session
@@ -107,16 +112,16 @@ function Confirm-MondayPlan($Plan) {
     $payload.sites | Select-Object id,feature_id,xy_mm,z_um,approach_um | Format-Table | Out-Host
     Read-MondayYes 'Type YES after reviewing the full XY/Z path, optical targets, clearance and exclusive control'
 }
-function Invoke-MondayPilot($Plan, $Run, [switch]$PilotOnly) {
-    Invoke-FFLab -m Nikon_test.predicted_raster storage $Plan (Split-Path $Run -Parent) | Out-Host
+function Invoke-MondayPilot($Plan, $Run, [switch]$PilotOnly, [string[]]$Processing = @()) {
+    Invoke-FFLab -m Nikon_test.predicted_raster storage $Plan (Split-Path $Run -Parent) @Processing | Out-Host
     $code = Get-MondayCode $Plan
     Confirm-MondayPlan $Plan
-    Invoke-FFLab -m Nikon_test.predicted_raster run $Plan $Run --approve $code --pilot 16 --preview
+    Invoke-FFLab -m Nikon_test.predicted_raster run $Plan $Run --approve $code --pilot 16 --preview @Processing
     $status = Get-Content -Raw "$Run/run.json" | ConvertFrom-Json
     $status.pilot | Format-List
     if (-not $PilotOnly -and $status.status -eq 'pilot_complete') {
         Read-MondayYes 'Inspect normal row transitions, focus, camera and poses. Type YES to continue the previously approved route'
-        Invoke-FFLab -m Nikon_test.predicted_raster run $Plan $Run --approve $code --resume --preview
+        Invoke-FFLab -m Nikon_test.predicted_raster run $Plan $Run --approve $code --resume --preview @Processing
     }
 }
 function Invoke-MondayTargets($Plan, $Run, [switch]$PilotOnly) {
@@ -138,10 +143,10 @@ function New-MondayTemplate([int]$Mag) {
     $box = @(Get-MondayNumbers 'Centered isolated cross box X Y WIDTH HEIGHT (native sensor pixels)' 4)
     Save-MondayPoint $Mag "$MondayChip/template-$Mag" template (@('--box')+$box)
 }
-function Invoke-MondayOverview {
+function Invoke-MondayOverview([string[]]$Processing = @()) {
     $seeds = @()
     foreach ($i in 1..4) {
-        Read-Host "At 5x center and focus a distributed physical surface location $i, one per side or corner" | Out-Null
+        Read-Host "At 5x center and focus the upper chip surface just inside the rim at location $i, one near each side" | Out-Null
         $path = "$MondayChip/overview-seed-$i"
         Save-MondayPoint 5 $path "seed_$i"
         $seeds += $path
@@ -151,15 +156,15 @@ function Invoke-MondayOverview {
     $rect = @(Get-MondayNumbers '5x approximate chip bounds Xmin Xmax Ymin Ymax in stage mm, including visible exterior margins' 4)
     $start = New-MondayStart 5 overview5
     $plan = New-MondayPlan 5 overview5 $start $plane (@('--native-area','--rect') + $rect)
-    Invoke-MondayPilot $plan "$MondayChip/overview5"
+    Invoke-MondayPilot $plan "$MondayChip/overview5" -Processing $Processing
 }
-function Find-MondayTargets([switch]$Patterned, [switch]$ConfirmCorners) {
+function Find-MondayTargets([switch]$Patterned, [switch]$ConfirmCorners, [ValidateRange(1,3)][int]$EdgeReserves = 1) {
     $path = "$MondayChip/target-review"
     if (Test-Path $path) { $path = "$path-$(Get-Date -Format HHmmssfff)" }
     $options = @()
     if ($Patterned) { $options = @('--template',(Get-MondayTemplate 5),'--count','16') }
     if ($ConfirmCorners) { $options += '--confirm-corners' }
-    Invoke-FFLab -m Nikon_test.monday_targets find "$MondayChip/overview5" $path @options
+    Invoke-FFLab -m Nikon_test.monday_targets find "$MondayChip/overview5" $path --edge-reserves $EdgeReserves @options
     $script:MondayTargetFile = "$path/targets.json"
     Invoke-Item "$path/targets.png"
 }
@@ -173,9 +178,19 @@ function Get-MondayTargets([switch]$IfAvailable) {
     }
     $file.FullName
 }
-function Get-MondayPlane {
-    $file = Get-ChildItem "$MondayChip/edge-review*/edge-plane.json" -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-    if (-not $file) { throw 'Run Prepare-FlakeFocusPlane to qualify the edge plane before independent validation or higher objectives.' }
+function Get-MondayPlane([switch]$IfAvailable) {
+    $targetPath = Get-MondayTargets -IfAvailable
+    $targets = if ($targetPath) { Get-Content -Raw -LiteralPath $targetPath | ConvertFrom-Json }
+    $file = Get-ChildItem "$MondayChip/edge-review*/edge-plane.json" -File | Where-Object {
+        $plane = Get-Content -Raw -LiteralPath $_.FullName | ConvertFrom-Json
+        $plane.mounting_id -eq $MondayMount -and (-not $targets -or
+            ($plane.stage_rotation_unit_code -eq $targets.rotation_units -and
+             [Math]::Abs($plane.stage_rotation_deg - $targets.rotation) -le .02))
+    } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    if (-not $file) {
+        if ($IfAvailable) { return }
+        throw 'Run Initialize-FlakeChip to qualify the edge plane before independent validation or higher objectives.'
+    }
     $file.FullName
 }
 function Invoke-MondayEdges([switch]$Fallback, [switch]$Repeat, [switch]$Visual, [string[]]$Only = @()) {
@@ -266,7 +281,7 @@ function Review-MondayCrosses([switch]$Intercept, [switch]$Manual) {
     Invoke-FFLab -m Nikon_test.monday_focus review $record.plan.plane_source "$run/review-$(Get-Date -Format HHmmssfff)" @options
 }
 function Invoke-MondayRaster([ValidateSet(10,20,50)][int]$Mag, [switch]$PilotOnly, [switch]$Region, [switch]$Pinned, [switch]$ForLunch,
-                            [switch]$RetryUnstablePair) {
+                            [switch]$RetryUnstablePair, [string[]]$Processing = @()) {
     if ($ForLunch -and $RetryUnstablePair) { throw 'Experimental stationary pair recovery requires supervision.' }
     $label = "scan$Mag"
     $polygon = Get-MondayTargets
@@ -294,7 +309,7 @@ function Invoke-MondayRaster([ValidateSet(10,20,50)][int]$Mag, [switch]$PilotOnl
             throw 'The active camera profile differs from the measured speed comparison'
         }
     }
-    Invoke-MondayPilot $plan "$MondayChip/$label" -PilotOnly:$PilotOnly
+    Invoke-MondayPilot $plan "$MondayChip/$label" -PilotOnly:$PilotOnly -Processing $Processing
 }
 function Get-MondayMosaicRecord($Label, $Objective) {
     $folder = "$MondayChip/$Label"
@@ -326,19 +341,25 @@ function Export-FlakeMosaic {
     Get-Item -LiteralPath $Output
 }
 function Invoke-FlakeMosaic([ValidateSet(5,10,20,50)][int]$Objective = 5, [switch]$Region,
-                            [switch]$Native, [switch]$PilotOnly, [switch]$RetryUnstablePair) {
+                            [switch]$Native, [switch]$PilotOnly, [switch]$RetryUnstablePair,
+                            [switch]$ArchivePng, [string]$FlatfieldProfile) {
     if (-not $MondayChip) { throw 'Select the mounted chip with Set-FlakeChip first.' }
     if ($Objective -eq 5 -and ($Region -or $PilotOnly -or $RetryUnstablePair)) {
         throw 'Use -Region, -PilotOnly or -RetryUnstablePair with a higher objective.'
     }
+    $processing = @()
+    if ($ArchivePng) { $processing += '--archive-png' }
+    if ($FlatfieldProfile) { $processing += @('--flatfield-profile', (Resolve-Path -LiteralPath $FlatfieldProfile).Path) }
 
     $overview = Get-MondayMosaicRecord overview5 5
     if (-not $overview) {
         Write-Host 'No 5x overview for this mounting. Switch manually to 5x at a cleared pose to teach the overview.'
-        Invoke-MondayOverview
+        $overviewProcessing = if ($Objective -eq 5) { $processing } else { @($processing | Where-Object { $_ -eq '--archive-png' }) }
+        Invoke-MondayOverview -Processing $overviewProcessing
     } elseif ($overview.status -ne 'complete') {
         Write-Host 'Resume the 5x overview at its last verified pose.'
-        Resume-MondayRun overview5
+        $overviewProcessing = if ($Objective -eq 5) { $processing } else { @($processing | Where-Object { $_ -eq '--archive-png' }) }
+        Resume-MondayRun overview5 -Processing $overviewProcessing
     }
     $overview = Get-MondayMosaicRecord overview5 5
     if ($overview.status -ne 'complete') { throw 'Complete the 5x overview before continuing' }
@@ -356,11 +377,12 @@ function Invoke-FlakeMosaic([ValidateSet(5,10,20,50)][int]$Objective = 5, [switc
                 $matching = $marks.mounting_id -eq $MondayMount -and $marks.rotation_units -eq $start.stage_rotation_unit_code -and
                     [Math]::Abs($marks.rotation - $start.stage_rotation_deg) -le .02
             }
-            if (-not $matching) { Find-MondayTargets -ConfirmCorners }
-            $null = Get-MondayPlane
-            Invoke-MondayRaster $Objective -Region:$Region -PilotOnly:$PilotOnly -RetryUnstablePair:$RetryUnstablePair
+            if (-not $matching -or -not (Get-MondayPlane -IfAvailable)) {
+                Initialize-FlakeChip
+            }
+            Invoke-MondayRaster $Objective -Region:$Region -PilotOnly:$PilotOnly -RetryUnstablePair:$RetryUnstablePair -Processing $processing
         } elseif ($scan.status -ne 'complete') {
-            if (-not $PilotOnly) { Resume-MondayRun $label }
+            if (-not $PilotOnly) { Resume-MondayRun $label -Processing $processing }
         }
     }
 
@@ -395,8 +417,153 @@ function Prepare-FlakeFocusPlane([switch]$Retry, [switch]$Manual, [switch]$Visua
     }
     Invoke-MondayEdges -Repeat:$Retry -Fallback:$Manual -Visual:$Visual -Only $Only
 }
-function Test-FlakeMosaic([switch]$RetryUnstablePair) {
-    Invoke-FlakeMosaic 20 -Region -Native -PilotOnly -RetryUnstablePair:$RetryUnstablePair
+function Invoke-FlakeEdgeTrialRoute($Root, $Label, $Targets, $Kind, [string[]]$Ids, [switch]$Diagnostic, [switch]$Wider, $Start = '') {
+    if (-not $Ids.Count) { throw 'No reviewed edge targets for this route.' }
+    if (-not $Start) { $Start = New-MondayStart 50 "edge-$Label" }
+    $envelope = Get-MondayEnvelope 50 $Start
+    $plan = "$Root/$Label-plan.json"
+    $half = if ($Wider) { '4.0' } else { '2.4' }
+    $options = @('--candidates',$Targets,'--kind',$Kind,'--focus-half',$half,'--approach','.3','--require-five')
+    if ($Diagnostic) { $options += '--direction-diagnostic' }
+    Invoke-FFLab -m Nikon_test.predicted_raster plan $Start $MondayOptics "$Root/seed-plane.json" $plan --envelope $envelope @options --ids @Ids | Out-Host
+    Invoke-MondayTargets $plan "$Root/$Label" | Out-Host
+    if ((Get-Content -Raw "$Root/$Label/run.json" | ConvertFrom-Json).status -ne 'complete') {
+        throw 'Edge acquisition stopped. Inspect the journal before any additional motion.'
+    }
+    "$Root/$Label"
+}
+function Test-FlakeChipEdges([string]$SeedPlane = '', [datetime]$Deadline = [datetime]::MaxValue) {
+    if (-not $MondayChip) { throw 'Select Flake Chip A with Set-FlakeChip first.' }
+    $targets = Get-MondayTargets
+    if (-not $SeedPlane) { $SeedPlane = "$MondayChip/provisional-plane.json" }
+    $token = Get-Date -Format yyyyMMdd-HHmmssfff
+    $root = "$MondayChip/upper-edge-trial-$token"
+    New-Item -ItemType Directory -Path $root -ErrorAction Stop | Out-Null
+    Invoke-FFLab -m Nikon_test.edge_focus_trial prepare $targets "$root/targets.json"
+    $reviewed = Get-Content -Raw "$root/targets.json" | ConvertFrom-Json
+    Read-Host 'At 50x center a visible rim of the selected chip and visually focus the upper surface just inside it' | Out-Null
+    $start = New-MondayStart 50 edge-anchor
+    Invoke-FFLab -m Nikon_test.edge_focus_trial anchor $SeedPlane $start $MondayOptics "$root/seed-plane.json"
+    if ((Get-Date) -ge $Deadline) { Write-Warning "Edge time box elapsed before pilot. See $root"; return }
+    $runs = @(Invoke-FlakeEdgeTrialRoute $root pilot "$root/targets.json" edges $reviewed.pilot_ids -Diagnostic -Start $start)
+    $review = "$root/pilot-review"
+    Invoke-FFLab -m Nikon_test.edge_focus_trial review "$root/targets.json" $review @runs
+    foreach ($round in 1..2) {
+        $status = Get-Content -Raw "$review/edge-review.json" | ConvertFrom-Json
+        if (-not $status.pilot_missing.Count -or (Get-Date) -ge $Deadline) { break }
+        if (-not $status.followup_ids.Count) { throw "No pilot replacement remains. Review $review and revise the 5x edge marks." }
+        $runs += Invoke-FlakeEdgeTrialRoute $root "pilot-retry-$round" "$review/followups.json" alternatives $status.followup_ids -Diagnostic -Wider
+        $review = "$root/pilot-retry-review-$round"
+        Invoke-FFLab -m Nikon_test.edge_focus_trial review "$root/targets.json" $review @runs
+    }
+    if ((Get-Content -Raw "$review/edge-review.json" | ConvertFrom-Json).pilot_missing.Count) {
+        throw "The separated pilot did not qualify. Review $review before planning more motion."
+    }
+    if ((Get-Date) -ge $Deadline) { Write-Warning "Edge time box elapsed before perimeter. See $review"; return }
+    $remaining = @($reviewed.edges | Where-Object { $_.id -notin $reviewed.pilot_ids } | ForEach-Object { $_.id })
+    $runs += Invoke-FlakeEdgeTrialRoute $root perimeter "$root/targets.json" edges $remaining
+    $review = "$root/perimeter-review"
+    Invoke-FFLab -m Nikon_test.edge_focus_trial review "$root/targets.json" $review @runs
+    foreach ($round in 1..2) {
+        $status = Get-Content -Raw "$review/edge-review.json" | ConvertFrom-Json
+        if ($status.status -eq 'qualified' -or -not $status.followup_ids.Count -or (Get-Date) -ge $Deadline) { break }
+        $runs += Invoke-FlakeEdgeTrialRoute $root "perimeter-retry-$round" "$review/followups.json" alternatives $status.followup_ids -Wider
+        $review = "$root/perimeter-retry-review-$round"
+        Invoke-FFLab -m Nikon_test.edge_focus_trial review "$root/targets.json" $review @runs
+    }
+    if (Test-Path -LiteralPath "$review/edge-plane.json") {
+        $approved = "$MondayChip/edge-review-upper-$token"
+        New-Item -ItemType Directory -Path $approved -ErrorAction Stop | Out-Null
+        Copy-Item -LiteralPath "$review/edge-plane.json" -Destination $approved
+        Write-Host "Qualified edge plane: $approved/edge-plane.json"
+    } else {
+        Write-Warning "No edge plane qualified. Inspect $review/edge-review.json for rejected sites and independent residuals."
+    }
+}
+function Initialize-FlakeChip([ValidateRange(0,120)][int]$EdgeMinutes = 0) {
+    if (-not $MondayChip) { throw 'Select the chip in the current FlakeFinder session first.' }
+    $overview = Get-MondayMosaicRecord overview5 5
+    if (-not $overview) {
+        Invoke-MondayOverview
+    } elseif ($overview.status -ne 'complete') {
+        Resume-MondayRun overview5
+    }
+    $overview = Get-MondayMosaicRecord overview5 5
+    if (-not $overview -or $overview.status -ne 'complete') { throw 'Complete the 5x overview before fitting the chip outline.' }
+    $path = Get-MondayTargets -IfAvailable
+    $start = $overview.plan.start
+    if ($path) { $marks = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json }
+    if (-not $path -or $marks.mounting_id -ne $MondayMount -or $marks.rotation_units -ne $start.stage_rotation_unit_code -or
+        [Math]::Abs($marks.rotation - $start.stage_rotation_deg) -gt .02) {
+        Find-MondayTargets -ConfirmCorners -EdgeReserves 3
+    }
+    if (-not (Get-MondayPlane -IfAvailable)) {
+        if ($EdgeMinutes) { Test-FlakeChipEdges -Deadline (Get-Date).AddMinutes($EdgeMinutes) }
+        else { Test-FlakeChipEdges }
+    }
+    $planePath = Get-MondayPlane -IfAvailable:($EdgeMinutes -gt 0)
+    Write-Host "Chip outline: $(Get-MondayTargets). Focus plane: $planePath"
+}
+function Test-FlakeMosaic([switch]$RetryUnstablePair, [switch]$ArchivePng, [string]$FlatfieldProfile) {
+    Invoke-FlakeMosaic 20 -Region -Native -PilotOnly -RetryUnstablePair:$RetryUnstablePair -ArchivePng:$ArchivePng -FlatfieldProfile $FlatfieldProfile
+}
+function Test-FlakeBackgroundProcessing {
+    param([Parameter(Mandatory)][string]$Plan, [string]$FlatfieldProfile)
+    if (-not $MondayChip) { throw 'Select the chip in the current FlakeFinder session first.' }
+    $Plan = (Resolve-Path -LiteralPath $Plan).Path
+    $record = Get-Content -Raw -LiteralPath $Plan | ConvertFrom-Json
+    if ($record.image_format -ne 'tiff' -or $record.focus_half_um) {
+        throw 'Use an ordinary TIFF raster plan from the current mounting.'
+    }
+    if ($record.start.mounting_id -ne $MondayMount) { throw 'Use the current chip mounting plan.' }
+    $root = "$MondayChip/background-pilot-$(Get-Date -Format yyyyMMdd-HHmmssfff)"
+    New-Item -ItemType Directory -Path $root -ErrorAction Stop | Out-Null
+    $modes = @('tiff', 'png')
+    if ($FlatfieldProfile) {
+        $FlatfieldProfile = (Resolve-Path -LiteralPath $FlatfieldProfile).Path
+        $modes += 'png-flatfield'
+    }
+    $measurements = foreach ($mode in $modes) {
+        $options = @()
+        if ($mode -ne 'tiff') { $options += '--archive-png' }
+        if ($mode -eq 'png-flatfield') { $options += @('--flatfield-profile', $FlatfieldProfile) }
+        $pose = $record.start.stage_mm -join ', '
+        Read-Host "For $mode, restore $($record.recipe.objective)x, XY $pose mm and Z $($record.start.z_um) um at the approved start. Close other camera and stage clients" | Out-Null
+        Invoke-MondayPilot $Plan "$root/$mode" -PilotOnly -Processing $options | Out-Host
+        $run = Get-Content -Raw -LiteralPath "$root/$mode/run.json" | ConvertFrom-Json
+        if ($run.status -notin @('complete', 'pilot_complete')) { throw "The $mode acquisition stopped. Review its journal." }
+        $post = $run.attempts[-1].background_processing
+        if ($post -and $post.status -eq 'failed') { throw "The $mode background worker failed. Review its journal." }
+        [pscustomobject]@{Mode=$mode; Tiles=$run.tiles.Count; MeanTile_s=$run.pilot.mean_cycle_s;
+            P95Tile_s=$run.pilot.p95_tile_s; BackgroundP95_s=$post.p95_background_s; Closeout_s=$post.closeout_s}
+    }
+    $measurements | Export-Csv -NoTypeInformation -Path "$root/timing.csv"
+    $measurements | Format-Table -AutoSize
+    Write-Host "Timing and original captures: $root"
+}
+function Invoke-FlakeDiagnosticStack([ValidateSet(20,50)][int]$Objective = 50,
+    [ValidateSet('unfiltered','540nm','560nm','600nm')][string]$Band = 'unfiltered',
+    [int[]]$Roi = @(), [switch]$ArchivePng, [string]$FlatfieldProfile) {
+    if (-not $MondayChip) { throw 'Select the chip in the current FlakeFinder session first.' }
+    if ($Roi.Count -ne 4) { throw 'Supply a native-pixel X Y width height crop containing the labelled terraces and adjoining oxide.' }
+    $tag = "flake-stack-$($Objective)x-$Band-$(Get-Date -Format yyyyMMdd-HHmmssfff)"
+    Read-Host "Set and record filter $Band, exposure, gain and fixed WB. Center the traceable flake and visually focus with $($Objective)x" | Out-Null
+    $start = New-MondayStart $Objective $tag
+    $envelope = Get-MondayEnvelope $Objective $start
+    $half = if ($Objective -eq 20) { '4.0' } else { '3.2' }
+    $step = if ($Objective -eq 20) { '.25' } else { '.20' }
+    $initial = Get-Content -Raw "$start/observation.json" | ConvertFrom-Json
+    $limits = (Get-Content -Raw $envelope | ConvertFrom-Json).scopes.scan.z_um
+    $halfWidth = [double]::Parse($half,[Globalization.CultureInfo]::InvariantCulture)
+    if ($initial.z_um-$halfWidth -lt $limits[0] -or $initial.z_um+$halfWidth -gt $limits[1]) {
+        throw 'The wider stationary stack leaves the approved Z envelope.'
+    }
+    Write-Host "Measured center Z $($initial.z_um) um, half range $half um, step $step um, approved bounds $limits"
+    Read-MondayYes 'Type YES after verifying the filter, exclusive control, fixed XY, and full Z bracket clearance'
+    $processing = @()
+    if ($ArchivePng) { $processing += '--archive-png' }
+    if ($FlatfieldProfile) { $processing += @('--flatfield-profile', (Resolve-Path -LiteralPath $FlatfieldProfile).Path) }
+    Invoke-FFLab -m Nikon_test.friday stack $start "$MondayChip/$tag" --scope scan --envelope $envelope --half $half --step $step --frames 2 --stationary --full-frames --target-type flake --require-five --roi @Roi --approve-motion @processing
 }
 function Invoke-MondayFlakes([int]$Count=4) {
     $source = @('scan20-pinned','scan20','region20','scan10','region10','overview5') | Where-Object {
@@ -459,13 +626,13 @@ function Invoke-MondayLunch([ValidateSet('scan20','region20','region50','crosses
         Write-Host "Lunch $($record.status). $(@($record.tiles).Count) committed tiles in $run"
     }
 }
-function Resume-MondayRun([string]$Label) {
+function Resume-MondayRun([string]$Label, [string[]]$Processing = @()) {
     $plan = "$MondayChip/$Label-plan.json"
     $run = "$MondayChip/$Label"
     $code = Get-MondayCode $plan
     (Get-Content -Raw "$run/run.json" | ConvertFrom-Json).tiles | Select-Object -Last 1 | Select-Object id,actual | Format-List
     Read-MondayYes 'Type YES after resolving any fault and re-establishing the last committed pose and room to continue the approved route'
-    Invoke-FFLab -m Nikon_test.predicted_raster run $plan $run --approve $code --resume --preview
+    Invoke-FFLab -m Nikon_test.predicted_raster run $plan $run --approve $code --resume --preview @Processing
 }
 function Compare-MondaySpeed([ValidateSet('overview5','scan10','scan20','region10','region20','region50')][string]$Label) {
     $basePlan = "$MondayChip/$Label-plan.json"

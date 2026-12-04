@@ -1,6 +1,6 @@
 # Offline flat-field calibration and dither test
 
-Run this from the repository. The Python commands in this document read saved files or write an offline plan. They do not open the camera, connect to COM, or move the stage.
+Run this from the repository. Planning and evaluation use saved files. The explicitly labelled manual capture steps open the camera and read the microscope position while the operator positions the stage.
 
 ## What to compare
 
@@ -19,7 +19,69 @@ Run this from the repository. The Python commands in this document read saved fi
 5. Where a spatially uniform reference is available, capture a separate burst and compare its gain on the same independent dither. Report the stage-only placement residual and the held-out texture-registration residual in native pixels or micrometres. A mismatch can include calibration and registration error. Compare signed residuals per axis before attributing it to the stage.
 6. Repeat for 5x, 10x, 20x and 50x. Use the installed 100x only when its pixel geometry and a separate cleared route have been established. A dedicated 5x5 native-resolution hardware dither and an independent 3x3 run remain pending for all objectives. The saved 5x dither is a 3x3 plus a repeat. The saved 10x and 20x data are adjacent mosaic fields, with a different spacing from the planned dither.
 
-## Nikon Linear scene A/B
+## Prepared independent 3×3 captures
+
+For the first independent 3×3 trials at 5×, 10× and 50×, use a textured fit
+field and a different validation field with the same camera and illumination
+settings. Use current calibrated geometry and the actual live centers. The
+capture command prints each requested XY so the operator can position it
+through the existing lab controls within the reviewed clearance and bounds.
+It reads back XYZ and objective with the verified interfaces, records three
+or five original frames per visit and checks the starting and ending centers.
+
+~~~powershell
+python -m Nikon_test.flatfield_review plan-grid $optics $mag "$out/fit-grid.json" --center-mm @fitCenter --size 3
+python -m Nikon_test.flatfield_review plan-grid $optics $mag "$out/check-grid.json" --center-mm @checkCenter --size 3
+python -m Nikon_test.flatfield_profiles capture-manual "$out/fit-grid.json" "$out/fit" --mounting $mount --illumination $light --region fit --exclusive
+python -m Nikon_test.flatfield_profiles capture-manual "$out/check-grid.json" "$out/check" --mounting $mount --illumination $light --region independent --exclusive
+python -m Nikon_test.flatfield_review evaluate "$out/fit/manifest.json" "$out/review" --validation "$out/check/manifest.json"
+~~~
+
+The validated 20× gain can be copied into an acquisition profile with
+`python -m Nikon_test.flatfield_profiles package-20x $session20 $profileDir`.
+Use `flatfield_profiles apply` with that profile JSON, one original frame,
+the objective and the recorded illumination string. It verifies the
+frame's camera settings and exports floating-point corrected RGB.
+
+## Background processing pilot
+
+Compare a TIFF-only acquisition with the same route or focus bracket using
+`-ArchivePng`, then repeat with the compatible `-FlatfieldProfile`. Use a short
+region or one stack, fixed camera settings and the same retained frames per
+position. Measure the median and 95th-percentile capture cadence and the time
+spent finishing the background queue. A storage pilot passes when every frame
+is readable by its manifest path, the reversible PNG reconstructs each original
+TIFF and its metadata byte for byte, and timing is acceptable against the
+TIFF-only baseline. Disable the optional processing during capture if the
+writer falls behind measurably. The archive converter can run after acquisition.
+
+The PowerShell helper runs the first 16 tiles of the same approved raster in
+each mode and saves `timing.csv` with the original captures. Use a short
+representative 20× route with a normal X move and a row transition. Restore the
+recorded start before each replay.
+
+~~~powershell
+Test-FlakeBackgroundProcessing -Plan $plan20 -FlatfieldProfile $profile20
+~~~
+
+The worker produces PNGs from completed TIFFs while acquisition continues.
+Space is reclaimed at a successful pause or closeout after verification and
+manifest migration. Budget disk space for both formats during capture. An
+explicit flat-field profile must match the objective, frame settings and
+recorded illumination. It creates separate 8-bit PNGs in `flatfield-display`.
+Use original RGB and the same gain in floating point for contrast analysis.
+Focus metrics and acceptance checks use original camera pixels.
+
+At 50×, start with a fit on mostly bare oxide with unclipped texture for
+registration. Cross A is suitable when the background dominates. Independently
+revisit the same terrace and adjoining bare oxide on Flake A at the center,
+sides and corners. Compare the before and after brightness mismatch, the
+per-channel contrast spread and the mean contrast change against repeat-frame
+uncertainty. A map that improves uniformity but shifts the measured contrast
+beyond repeatability needs more calibration. Use a larger grid if the 3×3
+misses the corner behavior.
+
+## Stationary camera response and Linear scene
 
 Nikon's NIS-Elements BR DS-Fi3 camera panel lists Linear under Scene Mode. The installed SDK headers identify the public scene preset as ePresets (feature 26), with ecpiOther_Linear = 80. The saved 20x exposure sweep and 10x/20x mosaics reported scene 16, Industrial Wafer/IC.
 

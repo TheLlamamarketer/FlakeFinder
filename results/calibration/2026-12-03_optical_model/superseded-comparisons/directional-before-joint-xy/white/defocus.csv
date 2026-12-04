@@ -1,0 +1,145 @@
+model,scope,registration,z_measured_um,frames,edges,z_estimated_um,error_um,accepted,flags,interval_width_um
+Pooled,complete repeat,Single-frame XY,624.85,1,8,624.89,0.03999999999996362,True,,0.4800000000000182
+Directional empirical,complete repeat,Single-frame XY,624.85,1,8,624.89,0.03999999999996362,True,,0.4800000000000182
+Pooled,complete repeat,Sweep-level XY,624.85,1,8,624.85,0.0,False,boundary,0.15999999999996817
+Directional empirical,complete repeat,Sweep-level XY,624.85,1,8,624.85,0.0,False,boundary,0.03999999999996362
+Pooled,complete repeat,Single-frame XY,624.85,1,8,624.89,0.03999999999996362,True,,0.4800000000000182
+Directional empirical,complete repeat,Single-frame XY,624.85,1,8,624.85,0.0,False,boundary,0.4800000000000182
+Pooled,complete repeat,Sweep-level XY,624.85,1,8,624.85,0.0,False,boundary,0.15999999999996817
+Directional empirical,complete repeat,Sweep-level XY,624.85,1,8,624.85,0.0,False,boundary,0.08000000000004093
+Pooled,complete repeat,Single-frame XY,625.05,1,8,625.09,0.04000000000007731,True,,0.5599999999999454
+Directional empirical,complete repeat,Single-frame XY,625.05,1,8,625.21,0.16000000000008185,True,,0.36000000000001364
+Pooled,complete repeat,Sweep-level XY,625.05,1,8,625.09,0.04000000000007731,True,,0.31999999999993634
+Directional empirical,complete repeat,Sweep-level XY,625.05,1,8,625.09,0.04000000000007731,True,,0.12000000000000455
+Pooled,complete repeat,Single-frame XY,625.05,1,8,625.09,0.04000000000007731,False,broad_match,0.6000000000000227
+Directional empirical,complete repeat,Single-frame XY,625.05,1,8,625.21,0.16000000000008185,True,,0.39999999999997726
+Pooled,complete repeat,Sweep-level XY,625.05,1,8,625.09,0.04000000000007731,True,,0.36000000000001364
+Directional empirical,complete repeat,Sweep-level XY,625.05,1,8,625.0500000000001,1.1368683772161603e-13,True,,0.15999999999996817
+Pooled,complete repeat,Single-frame XY,625.25,1,8,625.25,0.0,False,broad_match,0.7200000000000273
+Directional empirical,complete repeat,Single-frame XY,625.25,1,8,625.33,0.08000000000004093,True,,0.2799999999999727
+Pooled,complete repeat,Sweep-level XY,625.25,1,8,625.33,0.08000000000004093,True,,0.32000000000005
+Directional empirical,complete repeat,Sweep-level XY,625.25,1,8,625.29,0.03999999999996362,True,,0.15999999999996817
+Pooled,complete repeat,Single-frame XY,625.25,1,8,625.25,0.0,False,broad_match,0.7200000000000273
+Directional empirical,complete repeat,Single-frame XY,625.25,1,8,625.33,0.08000000000004093,True,,0.31999999999993634
+Pooled,complete repeat,Sweep-level XY,625.25,1,8,625.33,0.08000000000004093,True,,0.32000000000005
+Directional empirical,complete repeat,Sweep-level XY,625.25,1,8,625.29,0.03999999999996362,True,,0.1999999999999318
+Pooled,complete repeat,Single-frame XY,625.45,1,8,625.41,-0.04000000000007731,False,broad_match,0.67999999999995
+Directional empirical,complete repeat,Single-frame XY,625.45,1,8,625.49,0.03999999999996362,True,,0.2799999999999727
+Pooled,complete repeat,Sweep-level XY,625.45,1,8,625.49,0.03999999999996362,True,,0.36000000000001364
+Directional empirical,complete repeat,Sweep-level XY,625.45,1,8,625.49,0.03999999999996362,True,,0.12000000000000455
+Pooled,complete repeat,Single-frame XY,625.45,1,8,625.41,-0.04000000000007731,False,broad_match,0.6399999999999864
+Directional empirical,complete repeat,Single-frame XY,625.45,1,8,625.53,0.07999999999992724,True,,0.2799999999999727
+Pooled,complete repeat,Sweep-level XY,625.45,1,8,625.49,0.03999999999996362,True,,0.36000000000001364
+Directional empirical,complete repeat,Sweep-level XY,625.45,1,8,625.49,0.03999999999996362,True,,0.12000000000000455
+Pooled,complete repeat,Single-frame XY,625.65,1,8,625.65,0.0,False,broad_match,0.7199999999999136
+Directional empirical,complete repeat,Single-frame XY,625.65,1,8,625.69,0.04000000000007731,True,,0.1999999999999318
+Pooled,complete repeat,Sweep-level XY,625.65,1,8,625.73,0.08000000000004093,True,,0.5199999999999818
+Directional empirical,complete repeat,Sweep-level XY,625.65,1,8,625.69,0.04000000000007731,True,,0.15999999999996817
+Pooled,complete repeat,Single-frame XY,625.65,1,8,625.61,-0.03999999999996362,False,broad_match,0.67999999999995
+Directional empirical,complete repeat,Single-frame XY,625.65,1,8,625.65,0.0,True,,0.1999999999999318
+Pooled,complete repeat,Sweep-level XY,625.65,1,8,625.69,0.04000000000007731,True,,0.4800000000000182
+Directional empirical,complete repeat,Sweep-level XY,625.65,1,8,625.69,0.04000000000007731,True,,0.15999999999996817
+Pooled,complete repeat,Single-frame XY,625.85,1,8,625.89,0.03999999999996362,True,,0.599999999999909
+Directional empirical,complete repeat,Single-frame XY,625.85,1,8,625.97,0.12000000000000455,True,,0.12000000000000455
+Pooled,complete repeat,Sweep-level XY,625.85,1,8,625.89,0.03999999999996362,True,,0.4800000000000182
+Directional empirical,complete repeat,Sweep-level XY,625.85,1,8,625.85,0.0,True,,0.12000000000000455
+Pooled,complete repeat,Single-frame XY,625.85,1,8,625.89,0.03999999999996362,False,broad_match,0.6399999999999864
+Directional empirical,complete repeat,Single-frame XY,625.85,1,8,625.9300000000001,0.08000000000004093,True,,0.15999999999996817
+Pooled,complete repeat,Sweep-level XY,625.85,1,8,625.85,0.0,True,,0.5199999999999818
+Directional empirical,complete repeat,Sweep-level XY,625.85,1,8,625.85,0.0,True,,0.12000000000000455
+Pooled,complete repeat,Single-frame XY,626.25,1,8,626.33,0.08000000000004093,True,,0.4399999999999409
+Directional empirical,complete repeat,Single-frame XY,626.25,1,8,626.33,0.08000000000004093,True,,0.12000000000000455
+Pooled,complete repeat,Sweep-level XY,626.25,1,8,626.33,0.08000000000004093,True,,0.4800000000000182
+Directional empirical,complete repeat,Sweep-level XY,626.25,1,8,626.33,0.08000000000004093,True,,0.12000000000000455
+Pooled,complete repeat,Single-frame XY,626.25,1,8,626.29,0.03999999999996362,True,,0.5199999999999818
+Directional empirical,complete repeat,Single-frame XY,626.25,1,8,626.29,0.03999999999996362,True,,0.15999999999996817
+Pooled,complete repeat,Sweep-level XY,626.25,1,8,626.29,0.03999999999996362,True,,0.5199999999999818
+Directional empirical,complete repeat,Sweep-level XY,626.25,1,8,626.29,0.03999999999996362,True,,0.12000000000000455
+Pooled,complete repeat,Single-frame XY,626.45,1,8,626.49,0.03999999999996362,True,,0.44000000000005457
+Directional empirical,complete repeat,Single-frame XY,626.45,1,8,626.45,0.0,True,,0.12000000000000455
+Pooled,complete repeat,Sweep-level XY,626.45,1,8,626.49,0.03999999999996362,True,,0.4800000000000182
+Directional empirical,complete repeat,Sweep-level XY,626.45,1,8,626.49,0.03999999999996362,True,,0.12000000000000455
+Pooled,complete repeat,Single-frame XY,626.45,1,8,626.49,0.03999999999996362,True,,0.36000000000001364
+Directional empirical,complete repeat,Single-frame XY,626.45,1,8,626.45,0.0,True,,0.12000000000000455
+Pooled,complete repeat,Sweep-level XY,626.45,1,8,626.49,0.03999999999996362,True,,0.4800000000000182
+Directional empirical,complete repeat,Sweep-level XY,626.45,1,8,626.49,0.03999999999996362,True,,0.12000000000000455
+Pooled,complete repeat,Single-frame XY,626.65,1,8,626.65,0.0,True,,0.39999999999997726
+Directional empirical,complete repeat,Single-frame XY,626.65,1,8,626.61,-0.03999999999996362,True,,0.16000000000008185
+Pooled,complete repeat,Sweep-level XY,626.65,1,8,626.65,0.0,True,,0.4800000000000182
+Directional empirical,complete repeat,Sweep-level XY,626.65,1,8,626.65,0.0,True,,0.08000000000004093
+Pooled,complete repeat,Single-frame XY,626.65,1,8,626.65,0.0,True,,0.36000000000001364
+Directional empirical,complete repeat,Single-frame XY,626.65,1,8,626.61,-0.03999999999996362,True,,0.20000000000004547
+Pooled,complete repeat,Sweep-level XY,626.65,1,8,626.65,0.0,True,,0.4800000000000182
+Directional empirical,complete repeat,Sweep-level XY,626.65,1,8,626.65,0.0,True,,0.12000000000000455
+Pooled,complete repeat,Single-frame XY,626.85,1,8,626.8100000000001,-0.03999999999996362,True,,0.32000000000005
+Directional empirical,complete repeat,Single-frame XY,626.85,1,8,626.8100000000001,-0.03999999999996362,True,,0.15999999999996817
+Pooled,complete repeat,Sweep-level XY,626.85,1,8,626.8100000000001,-0.03999999999996362,True,,0.4799999999999045
+Directional empirical,complete repeat,Sweep-level XY,626.85,1,8,626.85,0.0,True,,0.07999999999992724
+Pooled,complete repeat,Single-frame XY,626.85,1,8,626.8100000000001,-0.03999999999996362,True,,0.32000000000005
+Directional empirical,complete repeat,Single-frame XY,626.85,1,8,626.8100000000001,-0.03999999999996362,True,,0.15999999999996817
+Pooled,complete repeat,Sweep-level XY,626.85,1,8,626.8100000000001,-0.03999999999996362,True,,0.4799999999999045
+Directional empirical,complete repeat,Sweep-level XY,626.85,1,8,626.85,0.0,True,,0.07999999999992724
+Pooled,complete repeat,Single-frame XY,627.05,1,8,627.01,-0.03999999999996362,True,,0.31999999999993634
+Directional empirical,complete repeat,Single-frame XY,627.05,1,8,626.97,-0.07999999999992724,True,,0.1999999999999318
+Pooled,complete repeat,Sweep-level XY,627.05,1,8,627.05,0.0,True,,0.4399999999999409
+Directional empirical,complete repeat,Sweep-level XY,627.05,1,8,627.05,0.0,True,,0.08000000000004093
+Pooled,complete repeat,Single-frame XY,627.05,1,8,627.01,-0.03999999999996362,True,,0.31999999999993634
+Directional empirical,complete repeat,Single-frame XY,627.05,1,8,626.97,-0.07999999999992724,True,,0.2400000000000091
+Pooled,complete repeat,Sweep-level XY,627.05,1,8,627.05,0.0,True,,0.4399999999999409
+Directional empirical,complete repeat,Sweep-level XY,627.05,1,8,627.05,0.0,True,,0.08000000000004093
+Pooled,complete repeat,Single-frame XY,627.25,1,8,627.21,-0.03999999999996362,True,,0.20000000000004547
+Directional empirical,complete repeat,Single-frame XY,627.25,1,8,627.17,-0.08000000000004093,True,,0.2400000000000091
+Pooled,complete repeat,Sweep-level XY,627.25,1,8,627.21,-0.03999999999996362,True,,0.2400000000000091
+Directional empirical,complete repeat,Sweep-level XY,627.25,1,8,627.21,-0.03999999999996362,True,,0.08000000000004093
+Pooled,complete repeat,Single-frame XY,627.25,1,8,627.21,-0.03999999999996362,True,,0.20000000000004547
+Directional empirical,complete repeat,Single-frame XY,627.25,1,8,627.13,-0.12000000000000455,True,,0.2400000000000091
+Pooled,complete repeat,Sweep-level XY,627.25,1,8,627.21,-0.03999999999996362,True,,0.2400000000000091
+Directional empirical,complete repeat,Sweep-level XY,627.25,1,8,627.21,-0.03999999999996362,True,,0.08000000000004093
+Pooled,held-out Z,Single-frame XY,625.05,1,8,625.0500000000001,1.1368683772161603e-13,False,broad_match,0.6000000000000227
+Directional empirical,held-out Z,Single-frame XY,625.05,1,8,625.1700000000001,0.12000000000011823,True,,0.4800000000000182
+Pooled,held-out Z,Sweep-level XY,625.05,1,8,625.0500000000001,1.1368683772161603e-13,True,,0.36000000000001364
+Directional empirical,held-out Z,Sweep-level XY,625.05,1,8,625.0500000000001,1.1368683772161603e-13,True,,0.08000000000004093
+Pooled,held-out Z,Single-frame XY,625.05,1,8,625.0500000000001,1.1368683772161603e-13,True,,0.5599999999999454
+Directional empirical,held-out Z,Single-frame XY,625.05,1,8,625.13,0.08000000000004093,True,,0.39999999999997726
+Pooled,held-out Z,Sweep-level XY,625.05,1,8,625.0500000000001,1.1368683772161603e-13,True,,0.36000000000001364
+Directional empirical,held-out Z,Sweep-level XY,625.05,1,8,625.0500000000001,1.1368683772161603e-13,True,,0.08000000000004093
+Pooled,held-out Z,Single-frame XY,625.45,1,8,625.41,-0.04000000000007731,False,broad_match,0.6399999999999864
+Directional empirical,held-out Z,Single-frame XY,625.45,1,8,625.45,0.0,True,,0.2400000000000091
+Pooled,held-out Z,Sweep-level XY,625.45,1,8,625.45,0.0,True,,0.39999999999997726
+Directional empirical,held-out Z,Sweep-level XY,625.45,1,8,625.45,0.0,True,,0.08000000000004093
+Pooled,held-out Z,Single-frame XY,625.45,1,8,625.41,-0.04000000000007731,False,broad_match,0.67999999999995
+Directional empirical,held-out Z,Single-frame XY,625.45,1,8,625.45,0.0,True,,0.2799999999999727
+Pooled,held-out Z,Sweep-level XY,625.45,1,8,625.45,0.0,True,,0.44000000000005457
+Directional empirical,held-out Z,Sweep-level XY,625.45,1,8,625.45,0.0,True,,0.12000000000000455
+Pooled,held-out Z,Single-frame XY,625.85,1,8,625.85,0.0,False,broad_match,0.6399999999999864
+Directional empirical,held-out Z,Single-frame XY,625.85,1,8,625.89,0.03999999999996362,True,,0.15999999999996817
+Pooled,held-out Z,Sweep-level XY,625.85,1,8,625.85,0.0,True,,0.5199999999999818
+Directional empirical,held-out Z,Sweep-level XY,625.85,1,8,625.85,0.0,True,,0.12000000000000455
+Pooled,held-out Z,Single-frame XY,625.85,1,8,625.85,0.0,True,,0.599999999999909
+Directional empirical,held-out Z,Single-frame XY,625.85,1,8,625.89,0.03999999999996362,True,,0.12000000000000455
+Pooled,held-out Z,Sweep-level XY,625.85,1,8,625.85,0.0,True,,0.5199999999999818
+Directional empirical,held-out Z,Sweep-level XY,625.85,1,8,625.85,0.0,True,,0.16000000000008185
+Pooled,held-out Z,Single-frame XY,626.25,1,8,626.25,0.0,True,,0.4800000000000182
+Directional empirical,held-out Z,Single-frame XY,626.25,1,8,626.25,0.0,True,,0.12000000000000455
+Pooled,held-out Z,Sweep-level XY,626.25,1,8,626.25,0.0,True,,0.5199999999999818
+Directional empirical,held-out Z,Sweep-level XY,626.25,1,8,626.25,0.0,True,,0.07999999999992724
+Pooled,held-out Z,Single-frame XY,626.25,1,8,626.25,0.0,True,,0.4800000000000182
+Directional empirical,held-out Z,Single-frame XY,626.25,1,8,626.25,0.0,True,,0.07999999999992724
+Pooled,held-out Z,Sweep-level XY,626.25,1,8,626.25,0.0,True,,0.5199999999999818
+Directional empirical,held-out Z,Sweep-level XY,626.25,1,8,626.25,0.0,True,,0.07999999999992724
+Pooled,held-out Z,Single-frame XY,626.65,1,8,626.65,0.0,True,,0.39999999999997726
+Directional empirical,held-out Z,Single-frame XY,626.65,1,8,626.65,0.0,True,,0.12000000000000455
+Pooled,held-out Z,Sweep-level XY,626.65,1,8,626.65,0.0,True,,0.4800000000000182
+Directional empirical,held-out Z,Sweep-level XY,626.65,1,8,626.65,0.0,True,,0.08000000000004093
+Pooled,held-out Z,Single-frame XY,626.65,1,8,626.65,0.0,True,,0.36000000000001364
+Directional empirical,held-out Z,Single-frame XY,626.65,1,8,626.65,0.0,True,,0.12000000000000455
+Pooled,held-out Z,Sweep-level XY,626.65,1,8,626.69,0.04000000000007731,True,,0.4800000000000182
+Directional empirical,held-out Z,Sweep-level XY,626.65,1,8,626.69,0.04000000000007731,True,,0.12000000000000455
+Pooled,held-out Z,Single-frame XY,627.05,1,8,627.05,0.0,True,,0.2799999999999727
+Directional empirical,held-out Z,Single-frame XY,627.05,1,8,627.01,-0.03999999999996362,True,,0.20000000000004547
+Pooled,held-out Z,Sweep-level XY,627.05,1,8,627.05,0.0,True,,0.4399999999999409
+Directional empirical,held-out Z,Sweep-level XY,627.05,1,8,627.09,0.04000000000007731,True,,0.04000000000007731
+Pooled,held-out Z,Single-frame XY,627.05,1,8,627.05,0.0,True,,0.2799999999999727
+Directional empirical,held-out Z,Single-frame XY,627.05,1,8,626.97,-0.07999999999992724,True,,0.2400000000000091
+Pooled,held-out Z,Sweep-level XY,627.05,1,8,627.05,0.0,True,,0.4399999999999409
+Directional empirical,held-out Z,Sweep-level XY,627.05,1,8,627.05,0.0,True,,0.08000000000004093

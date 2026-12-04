@@ -1,0 +1,10 @@
+split,description,model,profile_count,median_rms_pct,p90_rms_pct
+excluded_z,Omitted heights,A_independent,212,22.048724897371788,47.20376843588894
+excluded_z,Omitted heights,B_shared,212,22.70349013673928,46.34698296774228
+excluded_z,Omitted heights,D,212,1.752435010905566,4.624391838699518
+excluded_orientation,Omitted orientation,A_independent,445,20.848965057983822,39.47560342756329
+excluded_orientation,Omitted orientation,B_shared,445,21.51924049891466,39.282014364320744
+excluded_orientation,Omitted orientation,D,445,3.903936931609443,10.128978271523005
+excluded_sweep,Omitted sweeps,A_independent,240,20.22157136446078,47.743794514495264
+excluded_sweep,Omitted sweeps,B_shared,240,19.833279722109747,47.63263590942281
+excluded_sweep,Omitted sweeps,D,240,7.8243832452097255,28.939422726116547

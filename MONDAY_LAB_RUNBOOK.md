@@ -1,5 +1,7 @@
 # Monday 30 November · microscope campaign
 
+This is the historical 30 November campaign plan. For the current experiment order, use the [Friday, 4 December lab plan](Nikon_test/DECEMBER_04_LAB_PLAN.md). The existing PowerShell helper is shared by both sessions.
+
 Tuesday’s presentation needs the two patterned chips and the exfoliated SiO₂ sample. Use Friday’s originals for Cross A. Acquire Cross B independently and protect the complete real-sample 5× overview. Three supervised hours precede lunch, with another 30 supervised minutes afterward. Finish experiments early when their acceptance criteria are met and advance to the next ready experiment.
 
 ## Start once on BOLOTIN18
@@ -23,11 +25,12 @@ After starting or opening a session, select the mounted chip and call the mosaic
 
 ```powershell
 Set-FlakeChip A
+Initialize-FlakeChip
 Invoke-FlakeMosaic 5
 Invoke-FlakeMosaic 20 -Region -Native
 ```
 
-The helper accepts 5, 10, 20 and 50. It creates a missing 5× overview using four observed focus points and reviewed chip bounds, or resumes an incomplete overview after confirming the last pose. A new higher-objective scan uses the 5× outline and asks for corner review if targets need to be created. Use `-Region` to select an area on that overview. If the current mounting needs a qualified focus plane, use `Prepare-FlakeFocusPlane` after reviewing the targets, then run the same mosaic command again.
+On a new mounting, `Start-FlakeSession -InitializeChip A` also starts this setup. The helper creates or resumes the 5× overview using four upper-rim focus marks and reviewed chip bounds. Review the four visible corners. The result records each side length and the mean of each opposite pair in millimetres. At 50× the edge trial checks a separated pilot, measures the perimeter and rechecks failed sites at reviewed alternatives. The plane must pass the independent perimeter checks. A higher-objective mosaic invokes this setup if the outline or plane is missing. Use `-Region` to select part of the overview.
 
 The live viewer opens during raster acquisition with Pause and Stop. Switch objectives manually and review each route at the existing prompts. The helper stitches the selected frames from a completed run and opens the corrected overview when shading correction qualifies. The mosaic directory is printed in PowerShell. Use `-Native` to include the native-resolution tiled mosaic.
 
@@ -48,7 +51,17 @@ Compress-FlakeArchive -Archive $run
 
 If reclaiming TIFF space, run that step before exporting so the map indexes the PNG archive paths. The previews are about 3072 pixels on their longest side. The native map is a set of lossless PNG blocks with stage origin, pitch and positions in `native/layout.json`. Its pixels are interpolated onto a stage-aligned grid. Use `source-tiles.json` to locate the original 2880 × 2048 RGB field for quantitative work. It records each original pair, selected image, actual pose, registered center and pixel-to-stage matrix. Map a camera pixel `uv` to stage mm as `center + matrix @ (uv - (frame_wh-1)/2) / 1000`. Use the original camera pixels, optionally apply the saved shared float32 gain in camera coordinates, and compute `I/B - 1` against nearby bare substrate at the same objective and profile. Exclude saturated pixels and uncertain overlap or focus. The corrected display PNG rounds to 8 bits and caps its common gain wherever it would saturate a channel. Keep the gain and original raster journal with the data.
 
-Review `raster-review.json` for held-out overlap alignment, RGB flat-field improvement and within-attempt frame cadence. The surface fit and its per-objective focus checks are separate evidence. Valid overlaps establish relative image registration, and the stage readings give the coordinate datum. A large single PNG can exceed viewer limits. Use native blocks for browsing and camera frames for extraction; acquire TIFF, then compact the closed run offline to avoid competing with acquisition.
+Review `raster-review.json` for held-out overlap alignment, RGB flat-field improvement and within-attempt frame cadence. The surface fit and its per-objective focus checks are separate evidence. Valid overlaps establish relative image registration, and the stage readings give the coordinate datum. A large single PNG can exceed viewer limits. Use native blocks for browsing and original camera frames for extraction.
+
+The mosaic exporter matches several patches in each textured overlap before
+stitching the preview and native blocks. A finer placement must improve both
+median and 90th-percentile error on held-out overlaps. See
+`registration.patch_validation` in `raster-review.json` for the selected method,
+residual errors and tiles with no verified overlap. If texture or overlap is
+insufficient, the export reports the available fallback. A visible seam in that
+case is a reason to check the source fields and coverage.
+
+Use `-ArchivePng` on a supervised mosaic or diagnostic stack to test background compression. Use `-FlatfieldProfile $profile` to add separate corrected display tiles or stack images when the saved profile matches the camera and optics. Compare the same pilot with both options omitted. Read the capture cadence and `background_processing` in the run or stack journal, including queue closeout time. The ordinary TIFF-only mode and the closed-run converter remain available. [Flat-field timing and color checks](Nikon_test/FLATFIELD_WALKTHROUGH.md)
 
 ### Supervised mosaic pilot on 2 December 2026
 
@@ -56,12 +69,11 @@ Run on BOLOTIN18 in the lab Python environment. Start a new session if Flake Chi
 
 ```powershell
 . ./Nikon_test/monday_lab.ps1
-Start-FlakeSession
-Set-FlakeChip A
+Start-FlakeSession -InitializeChip A
 Test-FlakeMosaic
 ```
 
-The test builds or reuses the 5× overview and corner review. If the focus plane is missing, set 50× manually at a cleared pose, run `Prepare-FlakeFocusPlane`, and repeat `Test-FlakeMosaic` once the plane qualifies. For the 20× pilot, select a region containing visible flake detail and a bare patch, with enough rows to include ordinary X travel and a row transition. Use the manually verified profile. The 1 December 20× mosaic used 16 ms, gain code 200 and white balance R/G/B 322/100/79. Read the plan’s capture mode and use its existing route approval before movement.
+For the 20× pilot, select a region containing visible flake detail and a bare patch, with enough rows to include ordinary X travel and a row transition. Use the manually verified profile. The 1 December 20× mosaic used 16 ms, gain code 200 and white balance R/G/B 322/100/79. Read the plan’s capture mode and use its existing route approval before movement.
 
 `Test-FlakeMosaic` acquires at most 16 fields at 20× and opens the stitched pilot mosaic. It prints mean, median and p95 seconds per committed tile and the count of pairs where frame 2 scores at least 20% higher. Compare the cadence with the observed 1.024 s/tile from 1 December and the roughly 1.09 s/tile projection with the discarded frame. Inspect both originals in the textured fields for directional streaks and compare the selected frames around a row turn. Use the mosaic’s registered coverage and any reported shading residuals to check stitching. Preserve the plan, run journal, original pairs and selection report. Resolve focus, blur, or landing failures on the pilot before resuming the raster.
 

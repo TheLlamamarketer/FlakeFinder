@@ -1,0 +1,202 @@
+wavelength_nm,split,model,z_stage_um,camera_settings_match,rms_relative
+440,omitted heights,Nominal pupil,645.2,True,0.009498734536516444
+440,omitted heights,Nominal pupil,646.0,True,0.007031410783908078
+440,omitted heights,Nominal pupil,646.8,True,0.010044777873342441
+440,omitted heights,Nominal pupil,647.6,True,0.009625430226704163
+440,omitted heights,Nominal pupil,648.4,True,0.009203116790293155
+440,omitted heights,Fitted circular pupil,645.2,True,0.008476352531899871
+440,omitted heights,Fitted circular pupil,646.0,True,0.00545967045173541
+440,omitted heights,Fitted circular pupil,646.8,True,0.009226205425142674
+440,omitted heights,Fitted circular pupil,647.6,True,0.009460360436446175
+440,omitted heights,Fitted circular pupil,648.4,True,0.00911604535927398
+440,omitted heights,Circular + spherical,645.2,True,0.008240687041769642
+440,omitted heights,Circular + spherical,646.0,True,0.005277123313845706
+440,omitted heights,Circular + spherical,646.8,True,0.00916966918715509
+440,omitted heights,Circular + spherical,647.6,True,0.009484834691233759
+440,omitted heights,Circular + spherical,648.4,True,0.00914884072400305
+440,matched Z overlap,Nominal pupil,645.2,True,0.022012227539694916
+440,matched Z overlap,Nominal pupil,645.4,True,0.02069096805721821
+440,matched Z overlap,Nominal pupil,645.8,True,0.018068321082763853
+440,matched Z overlap,Nominal pupil,646.0,True,0.015515718788619235
+440,matched Z overlap,Nominal pupil,646.2,True,0.015535615743200091
+440,matched Z overlap,Nominal pupil,646.4,True,0.015303204961725743
+440,matched Z overlap,Nominal pupil,646.6,True,0.016291971782248116
+440,matched Z overlap,Nominal pupil,646.8,True,0.01718256585154516
+440,matched Z overlap,Nominal pupil,647.0,True,0.01771967119189162
+440,matched Z overlap,Nominal pupil,647.2,True,0.017423529955755076
+440,matched Z overlap,Nominal pupil,647.4,True,0.015213252095289079
+440,matched Z overlap,Nominal pupil,647.6,True,0.014176352644205503
+440,matched Z overlap,Nominal pupil,647.8,True,0.013729650808840093
+440,matched Z overlap,Nominal pupil,648.0,True,0.010039690766139142
+440,matched Z overlap,Nominal pupil,648.2,True,0.010522840954975188
+440,matched Z overlap,Nominal pupil,648.4,True,0.01048839285776178
+440,matched Z overlap,Fitted circular pupil,645.2,True,0.02113256142950394
+440,matched Z overlap,Fitted circular pupil,645.4,True,0.019111573714111044
+440,matched Z overlap,Fitted circular pupil,645.8,True,0.016852295184174932
+440,matched Z overlap,Fitted circular pupil,646.0,True,0.015218915742493531
+440,matched Z overlap,Fitted circular pupil,646.2,True,0.015837976907036193
+440,matched Z overlap,Fitted circular pupil,646.4,True,0.015498459965138059
+440,matched Z overlap,Fitted circular pupil,646.6,True,0.016059083471922937
+440,matched Z overlap,Fitted circular pupil,646.8,True,0.01673354160405783
+440,matched Z overlap,Fitted circular pupil,647.0,True,0.01738499538030106
+440,matched Z overlap,Fitted circular pupil,647.2,True,0.0175236162032651
+440,matched Z overlap,Fitted circular pupil,647.4,True,0.015693152813779143
+440,matched Z overlap,Fitted circular pupil,647.6,True,0.014639739564461482
+440,matched Z overlap,Fitted circular pupil,647.8,True,0.014009315888211847
+440,matched Z overlap,Fitted circular pupil,648.0,True,0.00959545212162946
+440,matched Z overlap,Fitted circular pupil,648.2,True,0.010194374197224854
+440,matched Z overlap,Fitted circular pupil,648.4,True,0.010053820235144291
+440,matched Z overlap,Circular + spherical,645.2,True,0.02069485621674447
+440,matched Z overlap,Circular + spherical,645.4,True,0.01865691306365705
+440,matched Z overlap,Circular + spherical,645.8,True,0.01667568500255946
+440,matched Z overlap,Circular + spherical,646.0,True,0.015336604209849641
+440,matched Z overlap,Circular + spherical,646.2,True,0.01609094024424593
+440,matched Z overlap,Circular + spherical,646.4,True,0.01575649942160023
+440,matched Z overlap,Circular + spherical,646.6,True,0.016175852082710156
+440,matched Z overlap,Circular + spherical,646.8,True,0.016749045330791825
+440,matched Z overlap,Circular + spherical,647.0,True,0.017317480600222236
+440,matched Z overlap,Circular + spherical,647.2,True,0.017442137563191743
+440,matched Z overlap,Circular + spherical,647.4,True,0.015643486765385135
+440,matched Z overlap,Circular + spherical,647.6,True,0.014655660887722684
+440,matched Z overlap,Circular + spherical,647.8,True,0.01401837994388557
+440,matched Z overlap,Circular + spherical,648.0,True,0.009570503624087071
+440,matched Z overlap,Circular + spherical,648.2,True,0.010147168941314642
+440,matched Z overlap,Circular + spherical,648.4,True,0.009992509321401196
+560,omitted heights,Nominal pupil,644.4,True,0.15219135708928594
+560,omitted heights,Nominal pupil,645.2,True,0.1792590720083134
+560,omitted heights,Nominal pupil,646.0,True,0.14464524031752868
+560,omitted heights,Nominal pupil,646.8,True,0.11708442848498357
+560,omitted heights,Fitted circular pupil,644.4,True,0.14831473809483697
+560,omitted heights,Fitted circular pupil,645.2,True,0.17743427222567806
+560,omitted heights,Fitted circular pupil,646.0,True,0.1516369448016974
+560,omitted heights,Fitted circular pupil,646.8,True,0.1077530446378406
+560,omitted heights,Circular + spherical,644.4,True,0.14902657615107331
+560,omitted heights,Circular + spherical,645.2,True,0.17803557720785942
+560,omitted heights,Circular + spherical,646.0,True,0.15237803388034826
+560,omitted heights,Circular + spherical,646.8,True,0.10742384056591056
+580,omitted heights,Nominal pupil,644.4,True,0.17148496415512798
+580,omitted heights,Nominal pupil,645.2,True,0.20943068474091928
+580,omitted heights,Nominal pupil,646.0,True,0.21431469872675737
+580,omitted heights,Nominal pupil,646.8,True,0.1884413268131077
+580,omitted heights,Fitted circular pupil,644.4,True,0.18708119341743482
+580,omitted heights,Fitted circular pupil,645.2,True,0.23088473358398556
+580,omitted heights,Fitted circular pupil,646.0,True,0.19893557829068673
+580,omitted heights,Fitted circular pupil,646.8,True,0.17063177979551106
+580,omitted heights,Circular + spherical,644.4,True,0.16125293482393885
+580,omitted heights,Circular + spherical,645.2,True,0.19572291267891687
+580,omitted heights,Circular + spherical,646.0,True,0.20830686044866353
+580,omitted heights,Circular + spherical,646.8,True,0.1569528970137455
+600,omitted heights,Nominal pupil,644.4,True,0.1594142064075653
+600,omitted heights,Nominal pupil,645.2,True,0.21261582329622425
+600,omitted heights,Nominal pupil,646.0,True,0.18994180693435517
+600,omitted heights,Nominal pupil,646.8,True,0.19491273956101648
+600,omitted heights,Fitted circular pupil,644.4,True,0.16452950828405433
+600,omitted heights,Fitted circular pupil,645.2,True,0.22903785183467462
+600,omitted heights,Fitted circular pupil,646.0,True,0.1742764542846862
+600,omitted heights,Fitted circular pupil,646.8,True,0.16279715568912362
+600,omitted heights,Circular + spherical,644.4,True,0.14914222136311253
+600,omitted heights,Circular + spherical,645.2,True,0.2246080480339126
+600,omitted heights,Circular + spherical,646.0,True,0.20323656720337746
+600,omitted heights,Circular + spherical,646.8,True,0.13018366927716618
+600,matched Z overlap,Nominal pupil,645.2,True,0.2284239211375745
+600,matched Z overlap,Nominal pupil,645.4,True,0.2357786800344915
+600,matched Z overlap,Nominal pupil,645.8,True,0.25919422482993226
+600,matched Z overlap,Nominal pupil,646.0,True,0.27342307414410927
+600,matched Z overlap,Nominal pupil,646.2,True,0.2862639701046531
+600,matched Z overlap,Nominal pupil,646.4,True,0.3059717890119001
+600,matched Z overlap,Nominal pupil,646.6,True,0.3132514311083121
+600,matched Z overlap,Nominal pupil,646.8,True,0.31414268606261575
+600,matched Z overlap,Nominal pupil,647.0,True,0.31593979314886866
+600,matched Z overlap,Nominal pupil,647.2,True,0.3135814199982417
+600,matched Z overlap,Fitted circular pupil,645.2,True,0.22171260109548785
+600,matched Z overlap,Fitted circular pupil,645.4,True,0.2346449637930294
+600,matched Z overlap,Fitted circular pupil,645.8,True,0.26212271428676687
+600,matched Z overlap,Fitted circular pupil,646.0,True,0.26803093506739895
+600,matched Z overlap,Fitted circular pupil,646.2,True,0.2628509871841903
+600,matched Z overlap,Fitted circular pupil,646.4,True,0.2665953226837084
+600,matched Z overlap,Fitted circular pupil,646.6,True,0.2588248897800335
+600,matched Z overlap,Fitted circular pupil,646.8,True,0.2534356837710265
+600,matched Z overlap,Fitted circular pupil,647.0,True,0.26036686273119963
+600,matched Z overlap,Fitted circular pupil,647.2,True,0.27366663514473205
+600,matched Z overlap,Circular + spherical,645.2,True,0.22725888705714517
+600,matched Z overlap,Circular + spherical,645.4,True,0.235620272979906
+600,matched Z overlap,Circular + spherical,645.8,True,0.26820914210948055
+600,matched Z overlap,Circular + spherical,646.0,True,0.2824818065391952
+600,matched Z overlap,Circular + spherical,646.2,True,0.28747609266162677
+600,matched Z overlap,Circular + spherical,646.4,True,0.29767145331364836
+600,matched Z overlap,Circular + spherical,646.6,True,0.2895130685806077
+600,matched Z overlap,Circular + spherical,646.8,True,0.273716646192904
+600,matched Z overlap,Circular + spherical,647.0,True,0.2613503947005851
+600,matched Z overlap,Circular + spherical,647.2,True,0.24456353052691768
+600,LoG-referenced overlap,Nominal pupil,645.2,True,0.19924101702170174
+600,LoG-referenced overlap,Nominal pupil,645.4,True,0.2111778024729917
+600,LoG-referenced overlap,Nominal pupil,645.8,True,0.22731530475672398
+600,LoG-referenced overlap,Nominal pupil,646.0,True,0.21504301950807672
+600,LoG-referenced overlap,Nominal pupil,646.2,True,0.20279689931261163
+600,LoG-referenced overlap,Nominal pupil,646.4,True,0.18579547042488018
+600,LoG-referenced overlap,Nominal pupil,646.6,True,0.1709867407961461
+600,LoG-referenced overlap,Nominal pupil,646.8,True,0.1598659767843256
+600,LoG-referenced overlap,Nominal pupil,647.0,True,0.16358612434551278
+600,LoG-referenced overlap,Nominal pupil,647.2,True,0.18210067432636548
+600,LoG-referenced overlap,Fitted circular pupil,645.2,True,0.222158750682505
+600,LoG-referenced overlap,Fitted circular pupil,645.4,True,0.231155161988219
+600,LoG-referenced overlap,Fitted circular pupil,645.8,True,0.2394763047217065
+600,LoG-referenced overlap,Fitted circular pupil,646.0,True,0.22410609562016393
+600,LoG-referenced overlap,Fitted circular pupil,646.2,True,0.19893418401958637
+600,LoG-referenced overlap,Fitted circular pupil,646.4,True,0.17500144056723846
+600,LoG-referenced overlap,Fitted circular pupil,646.6,True,0.14265749434729888
+600,LoG-referenced overlap,Fitted circular pupil,646.8,True,0.11523632850155484
+600,LoG-referenced overlap,Fitted circular pupil,647.0,True,0.11316776469062531
+600,LoG-referenced overlap,Fitted circular pupil,647.2,True,0.14142071419506222
+600,LoG-referenced overlap,Circular + spherical,645.2,True,0.20505176145009327
+600,LoG-referenced overlap,Circular + spherical,645.4,True,0.2206705459247928
+600,LoG-referenced overlap,Circular + spherical,645.8,True,0.2412952615989541
+600,LoG-referenced overlap,Circular + spherical,646.0,True,0.2330495736798171
+600,LoG-referenced overlap,Circular + spherical,646.2,True,0.22073367642453848
+600,LoG-referenced overlap,Circular + spherical,646.4,True,0.2060383185838839
+600,LoG-referenced overlap,Circular + spherical,646.6,True,0.1834376957070904
+600,LoG-referenced overlap,Circular + spherical,646.8,True,0.15663888300922693
+600,LoG-referenced overlap,Circular + spherical,647.0,True,0.1383619791948867
+600,LoG-referenced overlap,Circular + spherical,647.2,True,0.12902189075487983
+620,omitted heights,Nominal pupil,642.4,True,0.15403976281314644
+620,omitted heights,Nominal pupil,643.2,True,0.12727560228712553
+620,omitted heights,Nominal pupil,644.0,True,0.15080268790342038
+620,omitted heights,Nominal pupil,644.8,True,0.18295789510794752
+620,omitted heights,Nominal pupil,645.6,True,0.14980558855825246
+620,omitted heights,Nominal pupil,646.4,True,0.19273439714920146
+620,omitted heights,Fitted circular pupil,642.4,True,0.1004966630023582
+620,omitted heights,Fitted circular pupil,643.2,True,0.12281394229212425
+620,omitted heights,Fitted circular pupil,644.0,True,0.13881396317127823
+620,omitted heights,Fitted circular pupil,644.8,True,0.17491451224800347
+620,omitted heights,Fitted circular pupil,645.6,True,0.14932538801304845
+620,omitted heights,Fitted circular pupil,646.4,True,0.0855527402554441
+620,omitted heights,Circular + spherical,642.4,True,0.09916075767404778
+620,omitted heights,Circular + spherical,643.2,True,0.10681117620550463
+620,omitted heights,Circular + spherical,644.0,True,0.1228312358198098
+620,omitted heights,Circular + spherical,644.8,True,0.1558369732203246
+620,omitted heights,Circular + spherical,645.6,True,0.11538711293622383
+620,omitted heights,Circular + spherical,646.4,True,0.09144308694888283
+620,matched Z overlap,Nominal pupil,645.4,True,0.157358079795966
+620,matched Z overlap,Nominal pupil,645.6,True,0.17231315906952668
+620,matched Z overlap,Nominal pupil,645.8,True,0.2054938841255258
+620,matched Z overlap,Nominal pupil,646.0,True,0.24806453774889423
+620,matched Z overlap,Nominal pupil,646.2,True,0.28246700161021276
+620,matched Z overlap,Nominal pupil,646.4,True,0.3043641529217736
+620,matched Z overlap,Nominal pupil,646.6,True,0.3133696688867299
+620,matched Z overlap,Nominal pupil,646.8,True,0.3069218999877724
+620,matched Z overlap,Fitted circular pupil,645.4,True,0.1889991068903628
+620,matched Z overlap,Fitted circular pupil,645.6,True,0.18727023787011005
+620,matched Z overlap,Fitted circular pupil,645.8,True,0.18591179223822715
+620,matched Z overlap,Fitted circular pupil,646.0,True,0.189592739124739
+620,matched Z overlap,Fitted circular pupil,646.2,True,0.18784101833250658
+620,matched Z overlap,Fitted circular pupil,646.4,True,0.1854205407675183
+620,matched Z overlap,Fitted circular pupil,646.6,True,0.1855610199762802
+620,matched Z overlap,Fitted circular pupil,646.8,True,0.18752367870617684
+620,matched Z overlap,Circular + spherical,645.4,True,0.16844020532113743
+620,matched Z overlap,Circular + spherical,645.6,True,0.16491206672360498
+620,matched Z overlap,Circular + spherical,645.8,True,0.16160518110038857
+620,matched Z overlap,Circular + spherical,646.0,True,0.16789056606621283
+620,matched Z overlap,Circular + spherical,646.2,True,0.17171342194108002
+620,matched Z overlap,Circular + spherical,646.4,True,0.17629921242912755
+620,matched Z overlap,Circular + spherical,646.6,True,0.18937328315102525
+620,matched Z overlap,Circular + spherical,646.8,True,0.20389613579744964

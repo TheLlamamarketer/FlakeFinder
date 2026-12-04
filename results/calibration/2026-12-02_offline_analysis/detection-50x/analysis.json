@@ -1,0 +1,239 @@
+{
+  "objective": 50,
+  "fields": 99,
+  "analyzed": 99,
+  "valid_pixels": 579563127,
+  "pixels_in_histogram": 549635473,
+  "candidate_counts": {
+    "pixel_rgb_distance": {
+      "candidate": 0,
+      "unknown": 15003,
+      "rejected": 56
+    },
+    "pixel_covariance": {
+      "candidate": 13,
+      "unknown": 15464,
+      "rejected": 42
+    },
+    "region_first": {
+      "candidate": 4,
+      "unknown": 15881,
+      "rejected": 102
+    }
+  },
+  "duplicate_count": 0,
+  "matrix_um_per_px": [
+    [
+      -0.0975609756097598,
+      -0.0
+    ],
+    [
+      0.004355400696864277,
+      0.1071428571428612
+    ]
+  ],
+  "calibration_paths": [
+    "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\unfiltered-50x-balanced\\rgb_1.png",
+    "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\unfiltered-50x-balanced\\rgb_2.png"
+  ],
+  "centers_pct": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -8.609999656677246,
+      5.429999828338623,
+      2.9700000286102295
+    ],
+    [
+      -2.2300000190734863,
+      8.979999542236328,
+      1.2699999809265137
+    ]
+  ],
+  "inverse_covariance": [
+    [
+      [
+        0.4339679777622223,
+        -0.14235186576843262,
+        -0.1181475967168808
+      ],
+      [
+        -0.14235186576843262,
+        0.4878610074520111,
+        -0.1719622015953064
+      ],
+      [
+        -0.1181475967168808,
+        -0.1719622015953064,
+        0.4982864558696747
+      ]
+    ],
+    [
+      [
+        0.29452231526374817,
+        -0.10600166022777557,
+        -0.07895828038454056
+      ],
+      [
+        -0.10600166022777557,
+        0.4277496635913849,
+        -0.19385263323783875
+      ],
+      [
+        -0.07895828038454056,
+        -0.19385263323783875,
+        0.4719638228416443
+      ]
+    ],
+    [
+      [
+        0.32913637161254883,
+        -0.10974303632974625,
+        -0.10245881229639053
+      ],
+      [
+        -0.10974303632974625,
+        0.37153488397598267,
+        -0.1311916708946228
+      ],
+      [
+        -0.10245881229639053,
+        -0.1311916708946228,
+        0.44285112619400024
+      ]
+    ]
+  ],
+  "substrate_anchor_dn": [
+    72.5,
+    72.5,
+    71.0
+  ],
+  "known_field_fit": {
+    "blocks": 64,
+    "fraction": 0.9807508680555556,
+    "fit_median_residual_dn": 1.2878896364575643,
+    "coefficients": [
+      [
+        71.11322784423828,
+        71.0373306274414,
+        69.67178344726562
+      ],
+      [
+        -0.624225378036499,
+        -1.0973466634750366,
+        -0.896996259689331
+      ],
+      [
+        -0.6777869462966919,
+        -0.7751225829124451,
+        -0.6150931119918823
+      ]
+    ],
+    "valid_pixels": 5898032,
+    "inside_histogram": 5692920
+  },
+  "known_field_count": 376,
+  "known_field_validation": [
+    {
+      "role": "1L",
+      "x_px": 892,
+      "y_px": 1376,
+      "rgb_contrast_pct": [
+        -7.896602630615234,
+        6.727519989013672,
+        3.8623619079589844
+      ],
+      "distance": "1L-like",
+      "covariance": "1L-like"
+    },
+    {
+      "role": "2L",
+      "x_px": 964,
+      "y_px": 1445,
+      "rgb_contrast_pct": [
+        -0.7556381225585938,
+        10.468151092529297,
+        2.589935302734375
+      ],
+      "distance": "2L-like",
+      "covariance": "2L-like"
+    },
+    {
+      "role": "1L",
+      "x_px": 1151,
+      "y_px": 1201,
+      "rgb_contrast_pct": [
+        -5.794727325439453,
+        8.252456665039062,
+        6.085075378417969
+      ],
+      "distance": "1L-like",
+      "covariance": "1L-like"
+    },
+    {
+      "role": "bare_substrate",
+      "x_px": 1178,
+      "y_px": 912,
+      "rgb_contrast_pct": [
+        3.0861740112304688,
+        2.3687057495117188,
+        2.282299041748047
+      ],
+      "distance": "substrate",
+      "covariance": "substrate"
+    },
+    {
+      "role": "bare_substrate",
+      "x_px": 1414,
+      "y_px": 1445,
+      "rgb_contrast_pct": [
+        1.6423721313476562,
+        1.7693138122558594,
+        1.5323104858398438
+      ],
+      "distance": "substrate",
+      "covariance": "substrate"
+    },
+    {
+      "role": "bare_substrate",
+      "x_px": 1652,
+      "y_px": 1012,
+      "rgb_contrast_pct": [
+        2.0755844116210938,
+        1.5612869262695312,
+        1.3628273010253906
+      ],
+      "distance": "substrate",
+      "covariance": "substrate"
+    },
+    {
+      "role": "bare_substrate",
+      "x_px": 1286,
+      "y_px": 1487,
+      "rgb_contrast_pct": [
+        1.6031303405761719,
+        0.9990653991699219,
+        0.7304725646972656
+      ],
+      "distance": "substrate",
+      "covariance": "substrate"
+    },
+    {
+      "role": "bare_substrate",
+      "x_px": 620,
+      "y_px": 1187,
+      "rgb_contrast_pct": [
+        0.9113845825195312,
+        2.040088653564453,
+        2.0050277709960938
+      ],
+      "distance": "substrate",
+      "covariance": "substrate"
+    }
+  ],
+  "segmentation_step_native_px": 4,
+  "source_corrections": "local substrate model only"
+}

@@ -114,6 +114,7 @@ def acquire(slot,stop,options,directory,controls=None):
             count = skipped = 0
             previous = None
             control_result = None
+            exposure_pending = None
             while not stop.is_set():
                 if controls is not None:
                     try:
@@ -121,20 +122,43 @@ def acquire(slot,stop,options,directory,controls=None):
                     except queue.Empty:
                         pass
                     else:
+                        control_result = None
                         try:
                             if action == "exposure":
                                 camera.set_exposure(value)
+                                exposure_pending = (request_id, value, time.monotonic() + 5, 0)
                             elif action == "white_balance":
                                 camera.command("CAM_CMD_ONEPUSH_WHITEBALANCE")
+                                control_result = {"id": request_id, "message": "Camera accepted the white balance request."}
                             else:
                                 raise ValueError("Unknown camera control")
                             frame_times.clear()
-                            control_result = {"id": request_id, "message": "Camera accepted the setting."}
                         except Exception as exc:
+                            exposure_pending = None
                             control_result = {"id": request_id, "message": f"Camera setting failed: {exc}"}
-                        evidence.log("Camera control", action_name=action, value=value, **control_result)
+                        evidence.log("Camera control requested", id=request_id, action_name=action, value=value,
+                                     immediate_result=control_result)
                 frame = camera.next_frame(options["timeout"])
                 now = time.monotonic()
+                if exposure_pending is not None:
+                    request_id, value, deadline, streak = exposure_pending
+                    mode = frame.metadata["exposure_mode"]
+                    delivered = frame.metadata["exposure_us"]
+                    matches = mode == 0 if value is None else mode == 2 and delivered == value
+                    streak = streak + 1 if matches else 0
+                    if streak >= 2:
+                        control_result = dict(id=request_id, verified_exposure_us=value,
+                                              message=f"Verified exposure on camera frames: {exposure_label(frame.metadata)}.")
+                    elif now >= deadline:
+                        requested = "Auto" if value is None else f"{value/1000:g} ms manual"
+                        control_result = dict(id=request_id, message=f"Requested {requested}, camera reports "
+                                              f"{exposure_label(frame.metadata)}.")
+                    if control_result is not None:
+                        evidence.log("Exposure readback", requested_us=value, delivered_us=delivered,
+                                     mode=mode, **control_result)
+                        exposure_pending = None
+                    else:
+                        exposure_pending = (request_id, value, deadline, streak)
                 count += 1
                 number = frame.metadata["frame_number"]
                 if previous is not None:

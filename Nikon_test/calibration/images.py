@@ -70,12 +70,13 @@ def write_tiff(path, pixels, metadata=None):
                          metadata=None, description=json.dumps(metadata or {}, allow_nan=False))
 
 
-def write_png(path, pixels, metadata=None, *, compression=3):
+def write_png(path, pixels, metadata=None, *, compression=3, encoder_parameters=None):
     """Write an exclusive lossless PNG, optionally with embedded JSON Description."""
     pixels = validate_pixels(pixels)
     with span("storage.png_encode"):
         data = cv2.cvtColor(pixels, cv2.COLOR_RGB2BGR) if pixels.ndim == 3 else pixels
-        ok, encoded = cv2.imencode(".png", data, [cv2.IMWRITE_PNG_COMPRESSION, compression])
+        parameters = [cv2.IMWRITE_PNG_COMPRESSION, compression] if encoder_parameters is None else encoder_parameters
+        ok, encoded = cv2.imencode(".png", data, parameters)
     if not ok:
         raise RuntimeError("PNG encoding failed")
     data = encoded.tobytes()

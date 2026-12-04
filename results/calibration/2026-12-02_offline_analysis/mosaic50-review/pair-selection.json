@@ -1,0 +1,1190 @@
+[
+  {
+    "id": "tile_00001",
+    "images": [
+      "tiles\\tile_00001_001\\rgb_1.png",
+      "tiles\\tile_00001_001\\rgb_2.png"
+    ],
+    "scores": [
+      2.7810890674591064,
+      2.803199291229248
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00002",
+    "images": [
+      "tiles\\tile_00002_001\\rgb_1.png",
+      "tiles\\tile_00002_001\\rgb_2.png"
+    ],
+    "scores": [
+      3.6437971591949463,
+      3.625553607940674
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00003",
+    "images": [
+      "tiles\\tile_00003_001\\rgb_1.png",
+      "tiles\\tile_00003_001\\rgb_2.png"
+    ],
+    "scores": [
+      5.838625907897949,
+      5.8371710777282715
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00004",
+    "images": [
+      "tiles\\tile_00004_001\\rgb_1.png",
+      "tiles\\tile_00004_001\\rgb_2.png"
+    ],
+    "scores": [
+      5.878748893737793,
+      5.89331579208374
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00005",
+    "images": [
+      "tiles\\tile_00005_001\\rgb_1.png",
+      "tiles\\tile_00005_001\\rgb_2.png"
+    ],
+    "scores": [
+      5.954173564910889,
+      5.971332550048828
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00006",
+    "images": [
+      "tiles\\tile_00006_001\\rgb_1.png",
+      "tiles\\tile_00006_001\\rgb_2.png"
+    ],
+    "scores": [
+      26.240293502807617,
+      26.198257446289062
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00007",
+    "images": [
+      "tiles\\tile_00007_001\\rgb_1.png",
+      "tiles\\tile_00007_001\\rgb_2.png"
+    ],
+    "scores": [
+      17.005128860473633,
+      16.941953659057617
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00008",
+    "images": [
+      "tiles\\tile_00008_001\\rgb_1.png",
+      "tiles\\tile_00008_001\\rgb_2.png"
+    ],
+    "scores": [
+      13.295083999633789,
+      13.360854148864746
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00009",
+    "images": [
+      "tiles\\tile_00009_001\\rgb_1.png",
+      "tiles\\tile_00009_001\\rgb_2.png"
+    ],
+    "scores": [
+      7.56289005279541,
+      7.568937301635742
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00010",
+    "images": [
+      "tiles\\tile_00010_001\\rgb_1.png",
+      "tiles\\tile_00010_001\\rgb_2.png"
+    ],
+    "scores": [
+      2.3522164821624756,
+      2.384251832962036
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00011",
+    "images": [
+      "tiles\\tile_00011_001\\rgb_1.png",
+      "tiles\\tile_00011_001\\rgb_2.png"
+    ],
+    "scores": [
+      1.7737315893173218,
+      1.76181161403656
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00012",
+    "images": [
+      "tiles\\tile_00012_001\\rgb_1.png",
+      "tiles\\tile_00012_001\\rgb_2.png"
+    ],
+    "scores": [
+      5.602768421173096,
+      5.595753192901611
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00013",
+    "images": [
+      "tiles\\tile_00013_002\\rgb_1.png",
+      "tiles\\tile_00013_002\\rgb_2.png"
+    ],
+    "scores": [
+      6.050366401672363,
+      6.045485496520996
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00014",
+    "images": [
+      "tiles\\tile_00014_002\\rgb_1.png",
+      "tiles\\tile_00014_002\\rgb_2.png"
+    ],
+    "scores": [
+      2.0773603916168213,
+      2.0778326988220215
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00015",
+    "images": [
+      "tiles\\tile_00015_002\\rgb_1.png",
+      "tiles\\tile_00015_002\\rgb_2.png"
+    ],
+    "scores": [
+      7.86070442199707,
+      7.890017509460449
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00016",
+    "images": [
+      "tiles\\tile_00016_002\\rgb_1.png",
+      "tiles\\tile_00016_002\\rgb_2.png"
+    ],
+    "scores": [
+      15.9330472946167,
+      15.962489128112793
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00017",
+    "images": [
+      "tiles\\tile_00017_002\\rgb_1.png",
+      "tiles\\tile_00017_002\\rgb_2.png"
+    ],
+    "scores": [
+      24.6751651763916,
+      24.895605087280273
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00018",
+    "images": [
+      "tiles\\tile_00018_002\\rgb_1.png",
+      "tiles\\tile_00018_002\\rgb_2.png"
+    ],
+    "scores": [
+      37.87311935424805,
+      37.6365852355957
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00019",
+    "images": [
+      "tiles\\tile_00019_002\\rgb_1.png",
+      "tiles\\tile_00019_002\\rgb_2.png"
+    ],
+    "scores": [
+      45.28600311279297,
+      45.51934051513672
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00020",
+    "images": [
+      "tiles\\tile_00020_002\\rgb_1.png",
+      "tiles\\tile_00020_002\\rgb_2.png"
+    ],
+    "scores": [
+      23.094152450561523,
+      23.00096893310547
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00021",
+    "images": [
+      "tiles\\tile_00021_002\\rgb_1.png",
+      "tiles\\tile_00021_002\\rgb_2.png"
+    ],
+    "scores": [
+      6.651060581207275,
+      6.598399639129639
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00022",
+    "images": [
+      "tiles\\tile_00022_002\\rgb_1.png",
+      "tiles\\tile_00022_002\\rgb_2.png"
+    ],
+    "scores": [
+      5.212012767791748,
+      5.1404523849487305
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00023",
+    "images": [
+      "tiles\\tile_00023_002\\rgb_1.png",
+      "tiles\\tile_00023_002\\rgb_2.png"
+    ],
+    "scores": [
+      9.222692489624023,
+      9.240777015686035
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00024",
+    "images": [
+      "tiles\\tile_00024_002\\rgb_1.png",
+      "tiles\\tile_00024_002\\rgb_2.png"
+    ],
+    "scores": [
+      15.62535285949707,
+      15.611831665039062
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00025",
+    "images": [
+      "tiles\\tile_00025_002\\rgb_1.png",
+      "tiles\\tile_00025_002\\rgb_2.png"
+    ],
+    "scores": [
+      36.54705810546875,
+      36.53097152709961
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00026",
+    "images": [
+      "tiles\\tile_00026_002\\rgb_1.png",
+      "tiles\\tile_00026_002\\rgb_2.png"
+    ],
+    "scores": [
+      64.26139831542969,
+      63.74739456176758
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00027",
+    "images": [
+      "tiles\\tile_00027_002\\rgb_1.png",
+      "tiles\\tile_00027_002\\rgb_2.png"
+    ],
+    "scores": [
+      35.136531829833984,
+      34.961669921875
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00028",
+    "images": [
+      "tiles\\tile_00028_002\\rgb_1.png",
+      "tiles\\tile_00028_002\\rgb_2.png"
+    ],
+    "scores": [
+      32.88957214355469,
+      32.59599685668945
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00029",
+    "images": [
+      "tiles\\tile_00029_002\\rgb_1.png",
+      "tiles\\tile_00029_002\\rgb_2.png"
+    ],
+    "scores": [
+      19.826656341552734,
+      19.35978889465332
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00030",
+    "images": [
+      "tiles\\tile_00030_002\\rgb_1.png",
+      "tiles\\tile_00030_002\\rgb_2.png"
+    ],
+    "scores": [
+      2.4082319736480713,
+      2.3949077129364014
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00031",
+    "images": [
+      "tiles\\tile_00031_002\\rgb_1.png",
+      "tiles\\tile_00031_002\\rgb_2.png"
+    ],
+    "scores": [
+      3.8548996448516846,
+      3.8547236919403076
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00032",
+    "images": [
+      "tiles\\tile_00032_002\\rgb_1.png",
+      "tiles\\tile_00032_002\\rgb_2.png"
+    ],
+    "scores": [
+      7.414263725280762,
+      7.456128120422363
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00033",
+    "images": [
+      "tiles\\tile_00033_002\\rgb_1.png",
+      "tiles\\tile_00033_002\\rgb_2.png"
+    ],
+    "scores": [
+      8.18410587310791,
+      8.178572654724121
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00034",
+    "images": [
+      "tiles\\tile_00034_002\\rgb_1.png",
+      "tiles\\tile_00034_002\\rgb_2.png"
+    ],
+    "scores": [
+      4.719210624694824,
+      4.753942966461182
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00035",
+    "images": [
+      "tiles\\tile_00035_002\\rgb_1.png",
+      "tiles\\tile_00035_002\\rgb_2.png"
+    ],
+    "scores": [
+      10.701587677001953,
+      10.634832382202148
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00036",
+    "images": [
+      "tiles\\tile_00036_002\\rgb_1.png",
+      "tiles\\tile_00036_002\\rgb_2.png"
+    ],
+    "scores": [
+      9.995565414428711,
+      10.042139053344727
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00037",
+    "images": [
+      "tiles\\tile_00037_002\\rgb_1.png",
+      "tiles\\tile_00037_002\\rgb_2.png"
+    ],
+    "scores": [
+      28.837339401245117,
+      28.997962951660156
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00038",
+    "images": [
+      "tiles\\tile_00038_002\\rgb_1.png",
+      "tiles\\tile_00038_002\\rgb_2.png"
+    ],
+    "scores": [
+      49.627567291259766,
+      49.70415115356445
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00039",
+    "images": [
+      "tiles\\tile_00039_002\\rgb_1.png",
+      "tiles\\tile_00039_002\\rgb_2.png"
+    ],
+    "scores": [
+      24.261367797851562,
+      24.28585433959961
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00040",
+    "images": [
+      "tiles\\tile_00040_002\\rgb_1.png",
+      "tiles\\tile_00040_002\\rgb_2.png"
+    ],
+    "scores": [
+      6.100025653839111,
+      6.12205171585083
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00041",
+    "images": [
+      "tiles\\tile_00041_002\\rgb_1.png",
+      "tiles\\tile_00041_002\\rgb_2.png"
+    ],
+    "scores": [
+      4.221437931060791,
+      4.222692966461182
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00042",
+    "images": [
+      "tiles\\tile_00042_002\\rgb_1.png",
+      "tiles\\tile_00042_002\\rgb_2.png"
+    ],
+    "scores": [
+      9.325307846069336,
+      9.316442489624023
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00043",
+    "images": [
+      "tiles\\tile_00043_002\\rgb_1.png",
+      "tiles\\tile_00043_002\\rgb_2.png"
+    ],
+    "scores": [
+      23.07730484008789,
+      23.100433349609375
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00044",
+    "images": [
+      "tiles\\tile_00044_002\\rgb_1.png",
+      "tiles\\tile_00044_002\\rgb_2.png"
+    ],
+    "scores": [
+      16.206369400024414,
+      16.178136825561523
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00045",
+    "images": [
+      "tiles\\tile_00045_002\\rgb_1.png",
+      "tiles\\tile_00045_002\\rgb_2.png"
+    ],
+    "scores": [
+      6.908712387084961,
+      6.916671276092529
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00046",
+    "images": [
+      "tiles\\tile_00046_002\\rgb_1.png",
+      "tiles\\tile_00046_002\\rgb_2.png"
+    ],
+    "scores": [
+      12.91354751586914,
+      12.913919448852539
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00047",
+    "images": [
+      "tiles\\tile_00047_002\\rgb_1.png",
+      "tiles\\tile_00047_002\\rgb_2.png"
+    ],
+    "scores": [
+      18.482988357543945,
+      18.41522216796875
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00048",
+    "images": [
+      "tiles\\tile_00048_002\\rgb_1.png",
+      "tiles\\tile_00048_002\\rgb_2.png"
+    ],
+    "scores": [
+      22.163448333740234,
+      22.248613357543945
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00049",
+    "images": [
+      "tiles\\tile_00049_002\\rgb_1.png",
+      "tiles\\tile_00049_002\\rgb_2.png"
+    ],
+    "scores": [
+      15.508057594299316,
+      15.53483772277832
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00050",
+    "images": [
+      "tiles\\tile_00050_002\\rgb_1.png",
+      "tiles\\tile_00050_002\\rgb_2.png"
+    ],
+    "scores": [
+      10.75561809539795,
+      10.673127174377441
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00051",
+    "images": [
+      "tiles\\tile_00051_002\\rgb_1.png",
+      "tiles\\tile_00051_002\\rgb_2.png"
+    ],
+    "scores": [
+      59.63201904296875,
+      59.69895935058594
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00052",
+    "images": [
+      "tiles\\tile_00052_002\\rgb_1.png",
+      "tiles\\tile_00052_002\\rgb_2.png"
+    ],
+    "scores": [
+      69.98082733154297,
+      69.926025390625
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00053",
+    "images": [
+      "tiles\\tile_00053_002\\rgb_1.png",
+      "tiles\\tile_00053_002\\rgb_2.png"
+    ],
+    "scores": [
+      12.173672676086426,
+      12.162379264831543
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00054",
+    "images": [
+      "tiles\\tile_00054_002\\rgb_1.png",
+      "tiles\\tile_00054_002\\rgb_2.png"
+    ],
+    "scores": [
+      12.263814926147461,
+      12.266336441040039
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00055",
+    "images": [
+      "tiles\\tile_00055_002\\rgb_1.png",
+      "tiles\\tile_00055_002\\rgb_2.png"
+    ],
+    "scores": [
+      8.451045036315918,
+      8.514546394348145
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00056",
+    "images": [
+      "tiles\\tile_00056_002\\rgb_1.png",
+      "tiles\\tile_00056_002\\rgb_2.png"
+    ],
+    "scores": [
+      15.070117950439453,
+      15.045053482055664
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00057",
+    "images": [
+      "tiles\\tile_00057_002\\rgb_1.png",
+      "tiles\\tile_00057_002\\rgb_2.png"
+    ],
+    "scores": [
+      16.59174919128418,
+      16.63580322265625
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00058",
+    "images": [
+      "tiles\\tile_00058_002\\rgb_1.png",
+      "tiles\\tile_00058_002\\rgb_2.png"
+    ],
+    "scores": [
+      31.939924240112305,
+      32.165199279785156
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00059",
+    "images": [
+      "tiles\\tile_00059_002\\rgb_1.png",
+      "tiles\\tile_00059_002\\rgb_2.png"
+    ],
+    "scores": [
+      102.97003173828125,
+      102.73091125488281
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00060",
+    "images": [
+      "tiles\\tile_00060_002\\rgb_1.png",
+      "tiles\\tile_00060_002\\rgb_2.png"
+    ],
+    "scores": [
+      52.7838134765625,
+      52.99222183227539
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00061",
+    "images": [
+      "tiles\\tile_00061_002\\rgb_1.png",
+      "tiles\\tile_00061_002\\rgb_2.png"
+    ],
+    "scores": [
+      1.5731825828552246,
+      1.5771485567092896
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00062",
+    "images": [
+      "tiles\\tile_00062_002\\rgb_1.png",
+      "tiles\\tile_00062_002\\rgb_2.png"
+    ],
+    "scores": [
+      24.696866989135742,
+      24.642763137817383
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00063",
+    "images": [
+      "tiles\\tile_00063_002\\rgb_1.png",
+      "tiles\\tile_00063_002\\rgb_2.png"
+    ],
+    "scores": [
+      34.42525863647461,
+      34.3261604309082
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00064",
+    "images": [
+      "tiles\\tile_00064_002\\rgb_1.png",
+      "tiles\\tile_00064_002\\rgb_2.png"
+    ],
+    "scores": [
+      18.721843719482422,
+      18.67157745361328
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00065",
+    "images": [
+      "tiles\\tile_00065_002\\rgb_1.png",
+      "tiles\\tile_00065_002\\rgb_2.png"
+    ],
+    "scores": [
+      12.920392990112305,
+      12.917996406555176
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00066",
+    "images": [
+      "tiles\\tile_00066_002\\rgb_1.png",
+      "tiles\\tile_00066_002\\rgb_2.png"
+    ],
+    "scores": [
+      11.653675079345703,
+      11.659667015075684
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00067",
+    "images": [
+      "tiles\\tile_00067_002\\rgb_1.png",
+      "tiles\\tile_00067_002\\rgb_2.png"
+    ],
+    "scores": [
+      11.547354698181152,
+      11.54527473449707
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00068",
+    "images": [
+      "tiles\\tile_00068_002\\rgb_1.png",
+      "tiles\\tile_00068_002\\rgb_2.png"
+    ],
+    "scores": [
+      17.628562927246094,
+      17.679412841796875
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00069",
+    "images": [
+      "tiles\\tile_00069_002\\rgb_1.png",
+      "tiles\\tile_00069_002\\rgb_2.png"
+    ],
+    "scores": [
+      23.356380462646484,
+      23.447803497314453
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00070",
+    "images": [
+      "tiles\\tile_00070_002\\rgb_1.png",
+      "tiles\\tile_00070_002\\rgb_2.png"
+    ],
+    "scores": [
+      34.91747283935547,
+      34.79560852050781
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00071",
+    "images": [
+      "tiles\\tile_00071_002\\rgb_1.png",
+      "tiles\\tile_00071_002\\rgb_2.png"
+    ],
+    "scores": [
+      10.000673294067383,
+      9.914260864257812
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00072",
+    "images": [
+      "tiles\\tile_00072_002\\rgb_1.png",
+      "tiles\\tile_00072_002\\rgb_2.png"
+    ],
+    "scores": [
+      4.394176483154297,
+      4.3775553703308105
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00073",
+    "images": [
+      "tiles\\tile_00073_002\\rgb_1.png",
+      "tiles\\tile_00073_002\\rgb_2.png"
+    ],
+    "scores": [
+      46.39945602416992,
+      46.29148483276367
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00074",
+    "images": [
+      "tiles\\tile_00074_002\\rgb_1.png",
+      "tiles\\tile_00074_002\\rgb_2.png"
+    ],
+    "scores": [
+      99.05233001708984,
+      98.74263000488281
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00075",
+    "images": [
+      "tiles\\tile_00075_002\\rgb_1.png",
+      "tiles\\tile_00075_002\\rgb_2.png"
+    ],
+    "scores": [
+      43.570499420166016,
+      43.585716247558594
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00076",
+    "images": [
+      "tiles\\tile_00076_002\\rgb_1.png",
+      "tiles\\tile_00076_002\\rgb_2.png"
+    ],
+    "scores": [
+      34.28411865234375,
+      34.164634704589844
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00077",
+    "images": [
+      "tiles\\tile_00077_002\\rgb_1.png",
+      "tiles\\tile_00077_002\\rgb_2.png"
+    ],
+    "scores": [
+      23.959447860717773,
+      23.86695671081543
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00078",
+    "images": [
+      "tiles\\tile_00078_002\\rgb_1.png",
+      "tiles\\tile_00078_002\\rgb_2.png"
+    ],
+    "scores": [
+      12.632554054260254,
+      12.635024070739746
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00079",
+    "images": [
+      "tiles\\tile_00079_002\\rgb_1.png",
+      "tiles\\tile_00079_002\\rgb_2.png"
+    ],
+    "scores": [
+      27.183290481567383,
+      27.323715209960938
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00080",
+    "images": [
+      "tiles\\tile_00080_002\\rgb_1.png",
+      "tiles\\tile_00080_002\\rgb_2.png"
+    ],
+    "scores": [
+      16.240617752075195,
+      16.296363830566406
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00081",
+    "images": [
+      "tiles\\tile_00081_002\\rgb_1.png",
+      "tiles\\tile_00081_002\\rgb_2.png"
+    ],
+    "scores": [
+      37.25437545776367,
+      37.0302619934082
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00082",
+    "images": [
+      "tiles\\tile_00082_002\\rgb_1.png",
+      "tiles\\tile_00082_002\\rgb_2.png"
+    ],
+    "scores": [
+      44.81031799316406,
+      45.059635162353516
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00083",
+    "images": [
+      "tiles\\tile_00083_002\\rgb_1.png",
+      "tiles\\tile_00083_002\\rgb_2.png"
+    ],
+    "scores": [
+      22.539812088012695,
+      22.462623596191406
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00084",
+    "images": [
+      "tiles\\tile_00084_002\\rgb_1.png",
+      "tiles\\tile_00084_002\\rgb_2.png"
+    ],
+    "scores": [
+      22.83363151550293,
+      23.077049255371094
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00085",
+    "images": [
+      "tiles\\tile_00085_002\\rgb_1.png",
+      "tiles\\tile_00085_002\\rgb_2.png"
+    ],
+    "scores": [
+      30.5810489654541,
+      30.594327926635742
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00086",
+    "images": [
+      "tiles\\tile_00086_002\\rgb_1.png",
+      "tiles\\tile_00086_002\\rgb_2.png"
+    ],
+    "scores": [
+      24.19141960144043,
+      24.235858917236328
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00087",
+    "images": [
+      "tiles\\tile_00087_002\\rgb_1.png",
+      "tiles\\tile_00087_002\\rgb_2.png"
+    ],
+    "scores": [
+      15.120017051696777,
+      15.115110397338867
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00088",
+    "images": [
+      "tiles\\tile_00088_002\\rgb_1.png",
+      "tiles\\tile_00088_002\\rgb_2.png"
+    ],
+    "scores": [
+      9.607014656066895,
+      9.605854988098145
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00089",
+    "images": [
+      "tiles\\tile_00089_002\\rgb_1.png",
+      "tiles\\tile_00089_002\\rgb_2.png"
+    ],
+    "scores": [
+      7.81176233291626,
+      7.813741207122803
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00090",
+    "images": [
+      "tiles\\tile_00090_002\\rgb_1.png",
+      "tiles\\tile_00090_002\\rgb_2.png"
+    ],
+    "scores": [
+      5.491285800933838,
+      5.48954963684082
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00091",
+    "images": [
+      "tiles\\tile_00091_002\\rgb_1.png",
+      "tiles\\tile_00091_002\\rgb_2.png"
+    ],
+    "scores": [
+      17.050579071044922,
+      17.014205932617188
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00092",
+    "images": [
+      "tiles\\tile_00092_002\\rgb_1.png",
+      "tiles\\tile_00092_002\\rgb_2.png"
+    ],
+    "scores": [
+      14.928143501281738,
+      14.797213554382324
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00093",
+    "images": [
+      "tiles\\tile_00093_002\\rgb_1.png",
+      "tiles\\tile_00093_002\\rgb_2.png"
+    ],
+    "scores": [
+      11.389272689819336,
+      11.385784149169922
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00094",
+    "images": [
+      "tiles\\tile_00094_002\\rgb_1.png",
+      "tiles\\tile_00094_002\\rgb_2.png"
+    ],
+    "scores": [
+      36.35794448852539,
+      36.39856719970703
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00095",
+    "images": [
+      "tiles\\tile_00095_002\\rgb_1.png",
+      "tiles\\tile_00095_002\\rgb_2.png"
+    ],
+    "scores": [
+      34.099483489990234,
+      34.38515090942383
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00096",
+    "images": [
+      "tiles\\tile_00096_002\\rgb_1.png",
+      "tiles\\tile_00096_002\\rgb_2.png"
+    ],
+    "scores": [
+      10.597249984741211,
+      10.710765838623047
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00097",
+    "images": [
+      "tiles\\tile_00097_002\\rgb_1.png",
+      "tiles\\tile_00097_002\\rgb_2.png"
+    ],
+    "scores": [
+      7.18808650970459,
+      7.1264824867248535
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00098",
+    "images": [
+      "tiles\\tile_00098_002\\rgb_1.png",
+      "tiles\\tile_00098_002\\rgb_2.png"
+    ],
+    "scores": [
+      10.47286319732666,
+      10.460525512695312
+    ],
+    "selected": 2
+  },
+  {
+    "id": "tile_00099",
+    "images": [
+      "tiles\\tile_00099_002\\rgb_1.png",
+      "tiles\\tile_00099_002\\rgb_2.png"
+    ],
+    "scores": [
+      10.633330345153809,
+      10.619402885437012
+    ],
+    "selected": 2
+  }
+]

@@ -1,0 +1,164 @@
+{
+  "comparisons": 90,
+  "max_absolute_reflectance_error": 3.608224830031759e-16,
+  "method": "Independent complex Fresnel amplitude recursion versus power-budget transfer matrix; +ik and exp(+ikz)",
+  "sources": {
+    "wse2": "Hsu et al. doi:10.1002/adom.201900239",
+    "silica": "Malitson doi:10.1364/JOSA.55.001205",
+    "silicon": "Green doi:10.1016/j.solmat.2008.06.009"
+  },
+  "mono_thickness_nm": 0.649,
+  "nominal_oxide_nm": 90,
+  "oxide_thickness_sensitivity_example": [
+    {
+      "wavelength_nm": 540,
+      "oxide_nm": 85,
+      "layers": 0,
+      "R_frac": 0.10631447869174344,
+      "flake_abs_frac": 0.0,
+      "Si_abs_frac": 0.8936855213082565
+    },
+    {
+      "wavelength_nm": 540,
+      "oxide_nm": 90,
+      "layers": 0,
+      "R_frac": 0.10106534657621964,
+      "flake_abs_frac": 0.0,
+      "Si_abs_frac": 0.8989346534237804
+    },
+    {
+      "wavelength_nm": 540,
+      "oxide_nm": 95,
+      "layers": 0,
+      "R_frac": 0.10132154251210178,
+      "flake_abs_frac": 0.0,
+      "Si_abs_frac": 0.8986784574878982
+    },
+    {
+      "wavelength_nm": 540,
+      "oxide_nm": 85,
+      "layers": 1,
+      "R_frac": 0.04415215742649398,
+      "flake_abs_frac": 0.19423107410244966,
+      "Si_abs_frac": 0.7616167684710567
+    },
+    {
+      "wavelength_nm": 540,
+      "oxide_nm": 90,
+      "layers": 1,
+      "R_frac": 0.04452948922275008,
+      "flake_abs_frac": 0.19589790569418253,
+      "Si_abs_frac": 0.7595726050830671
+    },
+    {
+      "wavelength_nm": 540,
+      "oxide_nm": 95,
+      "layers": 1,
+      "R_frac": 0.051085080040700774,
+      "flake_abs_frac": 0.19433725888401232,
+      "Si_abs_frac": 0.7545776610752869
+    },
+    {
+      "wavelength_nm": 540,
+      "oxide_nm": 85,
+      "layers": 2,
+      "R_frac": 0.019794484206295183,
+      "flake_abs_frac": 0.30470529912544264,
+      "Si_abs_frac": 0.6755002166682617
+    },
+    {
+      "wavelength_nm": 540,
+      "oxide_nm": 90,
+      "layers": 2,
+      "R_frac": 0.028965224990487377,
+      "flake_abs_frac": 0.3040243485430526,
+      "Si_abs_frac": 0.6670104264664598
+    },
+    {
+      "wavelength_nm": 540,
+      "oxide_nm": 95,
+      "layers": 2,
+      "R_frac": 0.043947173315210086,
+      "flake_abs_frac": 0.2988773557989457,
+      "Si_abs_frac": 0.6571754708858442
+    },
+    {
+      "wavelength_nm": 600,
+      "oxide_nm": 85,
+      "layers": 0,
+      "R_frac": 0.1154011425532683,
+      "flake_abs_frac": 0.0,
+      "Si_abs_frac": 0.884598857446732
+    },
+    {
+      "wavelength_nm": 600,
+      "oxide_nm": 90,
+      "layers": 0,
+      "R_frac": 0.10317913996409124,
+      "flake_abs_frac": 0.0,
+      "Si_abs_frac": 0.8968208600359089
+    },
+    {
+      "wavelength_nm": 600,
+      "oxide_nm": 95,
+      "layers": 0,
+      "R_frac": 0.09460534336990797,
+      "flake_abs_frac": 0.0,
+      "Si_abs_frac": 0.905394656630092
+    },
+    {
+      "wavelength_nm": 600,
+      "oxide_nm": 85,
+      "layers": 1,
+      "R_frac": 0.05435170589542021,
+      "flake_abs_frac": 0.10501657281552812,
+      "Si_abs_frac": 0.8406317212890512
+    },
+    {
+      "wavelength_nm": 600,
+      "oxide_nm": 90,
+      "layers": 1,
+      "R_frac": 0.05306768121134495,
+      "flake_abs_frac": 0.10802677004625505,
+      "Si_abs_frac": 0.8389055487424003
+    },
+    {
+      "wavelength_nm": 600,
+      "oxide_nm": 95,
+      "layers": 1,
+      "R_frac": 0.05678862713039337,
+      "flake_abs_frac": 0.10952713390271429,
+      "Si_abs_frac": 0.8336842389668923
+    },
+    {
+      "wavelength_nm": 600,
+      "oxide_nm": 85,
+      "layers": 2,
+      "R_frac": 0.03507952717538655,
+      "flake_abs_frac": 0.15814682959439508,
+      "Si_abs_frac": 0.8067736432302188
+    },
+    {
+      "wavelength_nm": 600,
+      "oxide_nm": 90,
+      "layers": 2,
+      "R_frac": 0.04250349612305084,
+      "flake_abs_frac": 0.16085834474060223,
+      "Si_abs_frac": 0.7966381591363472
+    },
+    {
+      "wavelength_nm": 600,
+      "oxide_nm": 95,
+      "layers": 2,
+      "R_frac": 0.054983891200551534,
+      "flake_abs_frac": 0.16133730530724255,
+      "Si_abs_frac": 0.7836788034922061
+    }
+  ],
+  "unknowns": [
+    "filter transmission functions",
+    "pupil weighting",
+    "camera response under each band",
+    "actual local oxide uncertainty"
+  ]
+}

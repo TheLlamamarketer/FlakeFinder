@@ -58,7 +58,15 @@ def reconstruct(png, info):
     return original
 
 
-def pack(source, root, level):
+def png_parameters(level, *, fast=False):
+    parameters = [cv2.IMWRITE_PNG_COMPRESSION, level]
+    if fast and hasattr(cv2, "IMWRITE_PNG_FILTER"):
+        parameters.extend((cv2.IMWRITE_PNG_STRATEGY, cv2.IMWRITE_PNG_STRATEGY_HUFFMAN_ONLY,
+                           cv2.IMWRITE_PNG_FILTER, cv2.IMWRITE_PNG_FILTER_SUB))
+    return parameters
+
+
+def pack(source, root, level, *, fast=False):
     source_bytes = source.read_bytes()
     with tifffile.TiffFile(source) as tif:
         if len(tif.pages) != 1:
@@ -81,7 +89,7 @@ def pack(source, root, level):
         description = page.description
     rgb = np.frombuffer(source_bytes, np.uint8, end-start, start).reshape(shape)
     ok, encoded = cv2.imencode(".png", cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR),
-                              [cv2.IMWRITE_PNG_COMPRESSION, level])
+                              png_parameters(level, fast=fast))
     if not ok:
         raise ValueError(f"PNG encoding failed for {source}")
     info = {"path": source.relative_to(root).as_posix(), "shape": shape,
@@ -148,43 +156,42 @@ def archived_pngs(root):
                 stream.seek(length+4,os.SEEK_CUR)
 
 
-def compact(root, sources, jobs, level, keep):
-    mapping = [(p,p.with_suffix(".png")) for p in sources]
-    if len(set(new for _,new in mapping)) != len(mapping):
-        raise ValueError("Multiple TIFFs map to the same PNG filename")
-    for old,new in mapping:
-        if new.exists():
-            info = recovery(within(root,new).read_bytes())
-            if info is None or info["path"] != old.relative_to(root).as_posix():
-                raise FileExistsError(new)
+def convert_frame(root, old, level, *, fast=False):
+    """Write and verify one reversible PNG while the TIFF remains available."""
+    old = within(root, old)
+    new = within(root, old.with_suffix(".png"))
+    if new.exists():
+        png = new.read_bytes()
+        info = recovery(png)
+        if info is None or info["path"] != old.relative_to(root).as_posix():
+            raise FileExistsError(new)
+        reconstruct(png,info)
+        if info["sha256"] != digest(old.read_bytes()):
+            raise ValueError(f"Existing PNG belongs to different TIFF bytes: {new}")
+    else:
+        png,info = pack(old,root,level,fast=fast)
+
+        def verify_saved(saved):
+            if recovery(saved) != json.loads(json.dumps(info)):
+                raise ValueError(f"Saved PNG recovery metadata differs at {new}")
+            reconstruct(saved,info)
+
+        durable_write(new,png,verify_saved)
+    return {"tiff":info["path"], "png":new.relative_to(root).as_posix(),
+            "tiff_sha256":info["sha256"], "png_sha256":digest(png),
+            "tiff_bytes":info["bytes"],"png_bytes":len(png)}
+
+
+def finalize(root, converted, keep):
+    mapping = [(within(root,root/r["tiff"]), within(root,root/r["png"])) for r in converted]
+    if not keep:
+        for (old,new),entry in zip(mapping,converted,strict=True):
+            if digest(old.read_bytes()) != entry["tiff_sha256"] or digest(new.read_bytes()) != entry["png_sha256"]:
+                raise ValueError(f"Image changed after verification: {old}")
     edits = list(operational_edits(root,mapping))
     audit = root / AUDIT_NAME
     within(root,audit).mkdir(exist_ok=True)
 
-    def convert(pair):
-        old,new = pair
-        if new.exists():
-            png = new.read_bytes()
-            info = recovery(png)
-            reconstruct(png,info)
-            if info["sha256"] != digest(old.read_bytes()):
-                raise ValueError(f"Existing PNG belongs to different TIFF bytes: {new}")
-        else:
-            png,info = pack(old,root,level)
-            def verify_saved(saved):
-                if recovery(saved) != json.loads(json.dumps(info)):
-                    raise ValueError(f"Saved PNG recovery metadata differs at {new}")
-                reconstruct(saved,info)
-            durable_write(new,png,verify_saved)
-        return {"tiff":info["path"], "png":new.relative_to(root).as_posix(),
-                "tiff_sha256":info["sha256"],"tiff_bytes":info["bytes"],"png_bytes":len(png)}
-
-    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
-        converted = []
-        for entry in pool.map(convert,mapping):
-            converted.append(entry)
-            if len(converted)%50 == 0:
-                print(f"Verified {len(converted)}/{len(mapping)} PNGs",flush=True)
     if edits:
         # Always keep the pre-conversion versions of operational manifests.
         backup = audit / "original_manifests.zip"
@@ -207,14 +214,24 @@ def compact(root, sources, jobs, level, keep):
             if path.read_bytes() != original:
                 raise ValueError(f"Manifest changed concurrently: {path}")
             durable_write(path,changed,replace=True)
-        for (old,_),entry in zip(mapping,converted,strict=True):
-            if digest(old.read_bytes()) != entry["tiff_sha256"]:
-                raise ValueError(f"TIFF changed concurrently: {old}")
+        for old,_ in mapping:
             old.unlink()
     total = sum(r["tiff_bytes"] for r in converted)
     png_total = sum(r["png_bytes"] for r in converted)
     print(f"{len(converted)} verified replacements: {total:,} TIFF bytes -> {png_total:,} PNG bytes. "
           f"TIFFs {'retained' if keep else 'removed after verification'}.")
+
+
+def compact(root, sources, jobs, level, keep):
+    if len({path.with_suffix(".png") for path in sources}) != len(sources):
+        raise ValueError("Multiple TIFFs map to the same PNG filename")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+        converted = []
+        for entry in pool.map(lambda path: convert_frame(root, path, level), sources):
+            converted.append(entry)
+            if len(converted) % 50 == 0:
+                print(f"Verified {len(converted)}/{len(sources)} PNGs", flush=True)
+    finalize(root, converted, keep)
 
 
 def main():

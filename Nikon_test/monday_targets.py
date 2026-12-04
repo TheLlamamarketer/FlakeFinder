@@ -27,7 +27,7 @@ def sample(canvas, xy, origin, pitch):
                      cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT)
 
 
-def outline(canvas, polygon, origin, pitch):
+def outline(canvas, polygon, origin, pitch, reserves=1):
     """Fit four color transitions inside a corridor about a reviewed seed."""
     polygon = np.asarray(polygon)
     # Order each physical side by proximity to one of four cardinal positions.
@@ -92,15 +92,26 @@ def outline(canvas, polygon, origin, pitch):
         corners.append(a+u*np.linalg.solve(mat,b-a)[0])
     edges, alternatives = [], []
     for side,_,_,tangent,picks in assigned:
+        used = []
         for i,center in enumerate((.22,.50,.78),1):
             nearby = sorted((p for p in picks if abs(p[0][0]-center)<.15),
                             key=lambda r:r[0][2]*(1-.6*min(1.,r[0][3]))/(1+8*abs(r[0][0]-center)),reverse=True)
-            for j,((frac,delta,contrast,competition,xy),error) in enumerate(nearby[:2]):
+            chosen = []
+            for entry in nearby:
+                frac = entry[0][0]
+                if reserves > 1 and any(abs(frac-previous)<.035 for previous in used):
+                    continue
+                chosen.append(entry)
+                used.append(frac)
+                if len(chosen)==reserves+1:
+                    break
+            for j,((frac,delta,contrast,competition,xy),error) in enumerate(chosen):
                 seed = np.asarray(polygon)
                 a,b = min(zip(seed,np.roll(seed,-1,axis=0)),key=lambda ab:np.linalg.norm(ab[0]+frac*(ab[1]-ab[0])-xy))
                 axis = (b-a)/np.linalg.norm(b-a)
                 point = xy+delta*np.array([-axis[1],axis[0]])
-                row = dict(id=f"{side}_{i}"+("_alt" if j else ""), side=side, world_xy_mm=point.tolist(),
+                suffix = "" if j==0 else "_alt" if j==1 else f"_alt{j}"
+                row = dict(id=f"{side}_{i}"+suffix, side=side, world_xy_mm=point.tolist(),
                            tangent_xy=tangent.tolist(), contrast_dn=contrast, competing_transition=competition,
                            boundary_residual_mm=float(error))
                 (alternatives if j else edges).append(row)
@@ -166,7 +177,7 @@ def make_candidates(args):
         low,high = seed.min(axis=0),seed.max(axis=0)
         seed = np.array([[low[0],low[1]],[high[0],low[1]],[high[0],high[1]],[low[0],high[1]]])
     try:
-        corners,edges,alternatives = outline(canvas,seed,origin,pitch)
+        corners,edges,alternatives = outline(canvas,seed,origin,pitch,args.edge_reserves)
         boundary_source = "RGB transition fit"
     except ValueError:
         if not args.confirm_corners:
@@ -181,9 +192,11 @@ def make_candidates(args):
                 "bottom" if mid[1]>0 else "top")
             tangent=(b-a)/np.linalg.norm(b-a)
             for j,frac in enumerate((.22,.50,.78),1):
-                for dest,suffix,delta in ((edges,"",0.),(alternatives,"_alt",.065)):
-                    dest.append(dict(id=f"{side}_{j}{suffix}",side=side,world_xy_mm=(a+(frac+delta)*(b-a)).tolist(),
-                                     tangent_xy=tangent.tolist(),boundary_residual_mm=None))
+                edges.append(dict(id=f"{side}_{j}",side=side,world_xy_mm=(a+frac*(b-a)).tolist(),
+                                  tangent_xy=tangent.tolist(),boundary_residual_mm=None))
+                for suffix,delta in (("_alt",.065),("_alt2",-.065),("_alt3",.105))[:args.edge_reserves]:
+                    alternatives.append(dict(edges[-1],id=f"{side}_{j}{suffix}",
+                                             world_xy_mm=(a+(frac+delta)*(b-a)).tolist()))
         if {r["side"] for r in edges}!=set(SIDES):
             raise ValueError("Review the marked order and geometry")
     targets = crosses(images,positions,matrix,wh,corners,args.template,args.count) if args.template else []
@@ -193,12 +206,16 @@ def make_candidates(args):
         row["image"] = str(images[src].resolve())
         pixel = 1000*np.linalg.solve(matrix,np.subtract(row["world_xy_mm"],positions[src]))+(wh-1)/2
         row["pixel"] = pixel.tolist()
+    side_lengths = np.linalg.norm(np.roll(corners, -1, axis=0) - corners, axis=1)
+    dimensions = ((side_lengths[:2] + side_lengths[2:]) / 2).tolist()
     result = dict(mounting_id=plan["start"]["mounting_id"],rotation=plan["start"].get("stage_rotation_deg"),
                   rotation_units=plan["start"].get("stage_rotation_unit_code"),corners_xy_mm=corners.tolist(),
+                  side_lengths_mm=side_lengths.tolist(), opposite_side_means_mm=dimensions,
                   edges=edges,alternatives=alternatives,crosses=targets,registration_links=links,
                   overview=str(args.overview.resolve()),layout=layout,boundary_source=boundary_source)
     write_json(args.output/"targets.json",result)
     target_figure(canvas,origin,pitch,result,args.output)
+    print(f"Chip footprint: {dimensions[0]:.3f} by {dimensions[1]:.3f} mm (mean opposite edge lengths).")
     print(f"{len(edges)} edge sites, {len(alternatives)} alternatives, {len(targets)} cross sites. Review targets.png before motion.")
 
 
@@ -283,6 +300,7 @@ def main(argv=None):
     p=sub.choices["find"]
     p.add_argument("--template",type=Path)
     p.add_argument("--confirm-corners",action="store_true")
+    p.add_argument("--edge-reserves",type=int,choices=(1,2,3),default=1)
     p=sub.add_parser("region")
     p.add_argument("source",type=Path)
     p.add_argument("output",type=Path)

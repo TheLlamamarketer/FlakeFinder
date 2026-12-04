@@ -1,0 +1,1801 @@
+[
+  {
+    "sweep": "2026-11-23/lab_results/dense_z_20261123_172549_004375/stack.json#unknown",
+    "manifest": "2026-11-23/lab_results/dense_z_20261123_172549_004375/stack.json",
+    "direction": "unknown",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": null,
+    "journal_feature": null,
+    "mounting": null,
+    "acquisition_mode": null,
+    "roi_xywh": null,
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 125,
+    "usable_frames": 125,
+    "heights": 125,
+    "duplicate_of": null,
+    "profile": "profiles-000.npz",
+    "extracted_frames": 64,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/cross-footprint-check/corner_1/up_1.2/stack.json#up",
+    "manifest": "2026-11-27/cross-footprint-check/corner_1/up_1.2/stack.json",
+    "direction": "up",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "corner_1",
+    "journal_feature": "corner_1",
+    "mounting": "Friday cross chip",
+    "acquisition_mode": "recorded paired heights",
+    "roi_xywh": null,
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-001.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/cross-footprint-check/corner_1_opposite/up_1.2/stack.json#up",
+    "manifest": "2026-11-27/cross-footprint-check/corner_1_opposite/up_1.2/stack.json",
+    "direction": "up",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "corner_1_opposite",
+    "journal_feature": "corner_1_opposite",
+    "mounting": "Friday cross chip",
+    "acquisition_mode": "recorded paired heights",
+    "roi_xywh": null,
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-002.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/cross-footprint-check/corner_2/up_1.2/stack.json#up",
+    "manifest": "2026-11-27/cross-footprint-check/corner_2/up_1.2/stack.json",
+    "direction": "up",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "corner_2",
+    "journal_feature": "corner_2",
+    "mounting": "Friday cross chip",
+    "acquisition_mode": "recorded paired heights",
+    "roi_xywh": null,
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-003.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/cross-footprint-check/corner_3/up_1.2/stack.json#up",
+    "manifest": "2026-11-27/cross-footprint-check/corner_3/up_1.2/stack.json",
+    "direction": "up",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "corner_3",
+    "journal_feature": "corner_3",
+    "mounting": "Friday cross chip",
+    "acquisition_mode": "recorded paired heights",
+    "roi_xywh": null,
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-004.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/cross-footprint-check/corner_4/up_1.2/stack.json#up",
+    "manifest": "2026-11-27/cross-footprint-check/corner_4/up_1.2/stack.json",
+    "direction": "up",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "corner_4",
+    "journal_feature": "corner_4",
+    "mounting": "Friday cross chip",
+    "acquisition_mode": "recorded paired heights",
+    "roi_xywh": null,
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-005.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/cross-footprint-check/reference_after/up_1.2/stack.json#up",
+    "manifest": "2026-11-27/cross-footprint-check/reference_after/up_1.2/stack.json",
+    "direction": "up",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "reference_after",
+    "journal_feature": "reference_after",
+    "mounting": "Friday cross chip",
+    "acquisition_mode": "recorded paired heights",
+    "roi_xywh": null,
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-006.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/cross-footprint-check/reference_before/up_1.2/stack.json#up",
+    "manifest": "2026-11-27/cross-footprint-check/reference_before/up_1.2/stack.json",
+    "direction": "up",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "reference_before",
+    "journal_feature": "reference_before",
+    "mounting": "Friday cross chip",
+    "acquisition_mode": "recorded paired heights",
+    "roi_xywh": null,
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-007.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/cross-footprint-check/row_edge_1/up_1.2/stack.json#up",
+    "manifest": "2026-11-27/cross-footprint-check/row_edge_1/up_1.2/stack.json",
+    "direction": "up",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "row_edge_1",
+    "journal_feature": "row_edge_1",
+    "mounting": "Friday cross chip",
+    "acquisition_mode": "recorded paired heights",
+    "roi_xywh": null,
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-008.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/cross-footprint-check/row_edge_2/up_1.2/stack.json#up",
+    "manifest": "2026-11-27/cross-footprint-check/row_edge_2/up_1.2/stack.json",
+    "direction": "up",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "row_edge_2",
+    "journal_feature": "row_edge_2",
+    "mounting": "Friday cross chip",
+    "acquisition_mode": "recorded paired heights",
+    "roi_xywh": null,
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-009.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/cross-footprint-check/row_edge_3/up_1.2/stack.json#up",
+    "manifest": "2026-11-27/cross-footprint-check/row_edge_3/up_1.2/stack.json",
+    "direction": "up",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "row_edge_3",
+    "journal_feature": "row_edge_3",
+    "mounting": "Friday cross chip",
+    "acquisition_mode": "recorded paired heights",
+    "roi_xywh": null,
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-010.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/cross-footprint-check/row_edge_4/up_1.2/stack.json#up",
+    "manifest": "2026-11-27/cross-footprint-check/row_edge_4/up_1.2/stack.json",
+    "direction": "up",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "row_edge_4",
+    "journal_feature": "row_edge_4",
+    "mounting": "Friday cross chip",
+    "acquisition_mode": "recorded paired heights",
+    "roi_xywh": null,
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-011.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-points/10/A0_stack/stack.json#forward",
+    "manifest": "2026-11-27/objective-points/10/A0_stack/stack.json",
+    "direction": "forward",
+    "objective": 10,
+    "na_nominal": 0.3,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1344,
+      928,
+      192,
+      192
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.4827762184230588,
+        0.010972186782342247
+      ],
+      [
+        0.01645828017351473,
+        0.48826231181427027
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-012.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-points/10/A0_stack/stack.json#reverse",
+    "manifest": "2026-11-27/objective-points/10/A0_stack/stack.json",
+    "direction": "reverse",
+    "objective": 10,
+    "na_nominal": 0.3,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1344,
+      928,
+      192,
+      192
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.4827762184230588,
+        0.010972186782342247
+      ],
+      [
+        0.01645828017351473,
+        0.48826231181427027
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-013.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-points/10/A1_stack/stack.json#forward",
+    "manifest": "2026-11-27/objective-points/10/A1_stack/stack.json",
+    "direction": "forward",
+    "objective": 10,
+    "na_nominal": 0.3,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1345,
+      926,
+      192,
+      192
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.4827762184230588,
+        0.010972186782342247
+      ],
+      [
+        0.01645828017351473,
+        0.48826231181427027
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-014.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-points/10/A1_stack/stack.json#reverse",
+    "manifest": "2026-11-27/objective-points/10/A1_stack/stack.json",
+    "direction": "reverse",
+    "objective": 10,
+    "na_nominal": 0.3,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1345,
+      926,
+      192,
+      192
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.4827762184230588,
+        0.010972186782342247
+      ],
+      [
+        0.01645828017351473,
+        0.48826231181427027
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-015.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-points/20/A0_stack/stack.json#forward",
+    "manifest": "2026-11-27/objective-points/20/A0_stack/stack.json",
+    "direction": "forward",
+    "objective": 20,
+    "na_nominal": 0.4,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1312,
+      896,
+      256,
+      256
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.23765144454798276,
+        0.011649580615097195
+      ],
+      [
+        0.009319664492077757,
+        0.2446411929170411
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-016.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-points/20/A0_stack/stack.json#reverse",
+    "manifest": "2026-11-27/objective-points/20/A0_stack/stack.json",
+    "direction": "reverse",
+    "objective": 20,
+    "na_nominal": 0.4,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1312,
+      896,
+      256,
+      256
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.23765144454798276,
+        0.011649580615097195
+      ],
+      [
+        0.009319664492077757,
+        0.2446411929170411
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-017.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-points/20/A1_stack/stack.json#forward",
+    "manifest": "2026-11-27/objective-points/20/A1_stack/stack.json",
+    "direction": "forward",
+    "objective": 20,
+    "na_nominal": 0.4,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1310,
+      896,
+      256,
+      256
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.23765144454798276,
+        0.011649580615097195
+      ],
+      [
+        0.009319664492077757,
+        0.2446411929170411
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-018.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-points/20/A1_stack/stack.json#reverse",
+    "manifest": "2026-11-27/objective-points/20/A1_stack/stack.json",
+    "direction": "reverse",
+    "objective": 20,
+    "na_nominal": 0.4,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1310,
+      896,
+      256,
+      256
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.23765144454798276,
+        0.011649580615097195
+      ],
+      [
+        0.009319664492077757,
+        0.2446411929170411
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-019.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-points/5/A0_stack/stack.json#forward",
+    "manifest": "2026-11-27/objective-points/5/A0_stack/stack.json",
+    "direction": "forward",
+    "objective": 5,
+    "na_nominal": 0.15,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1376,
+      960,
+      128,
+      128
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.9550311665183256,
+        0.0289403383793432
+      ],
+      [
+        0.02894033837934162,
+        0.9839715048976151
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-020.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-points/5/A0_stack/stack.json#reverse",
+    "manifest": "2026-11-27/objective-points/5/A0_stack/stack.json",
+    "direction": "reverse",
+    "objective": 5,
+    "na_nominal": 0.15,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1376,
+      960,
+      128,
+      128
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.9550311665183256,
+        0.0289403383793432
+      ],
+      [
+        0.02894033837934162,
+        0.9839715048976151
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-021.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-points/5/A1_stack/stack.json#forward",
+    "manifest": "2026-11-27/objective-points/5/A1_stack/stack.json",
+    "direction": "forward",
+    "objective": 5,
+    "na_nominal": 0.15,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1376,
+      958,
+      128,
+      128
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.9550311665183256,
+        0.0289403383793432
+      ],
+      [
+        0.02894033837934162,
+        0.9839715048976151
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-022.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-points/5/A1_stack/stack.json#reverse",
+    "manifest": "2026-11-27/objective-points/5/A1_stack/stack.json",
+    "direction": "reverse",
+    "objective": 5,
+    "na_nominal": 0.15,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1376,
+      958,
+      128,
+      128
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.9550311665183256,
+        0.0289403383793432
+      ],
+      [
+        0.02894033837934162,
+        0.9839715048976151
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "rejection": "fewer than two straight edges"
+  },
+  {
+    "sweep": "2026-11-27/objective-points/50/A0_stack/stack.json#forward",
+    "manifest": "2026-11-27/objective-points/50/A0_stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-024.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-points/50/A0_stack/stack.json#reverse",
+    "manifest": "2026-11-27/objective-points/50/A0_stack/stack.json",
+    "direction": "reverse",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-025.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-points/50/A1_stack/stack.json#forward",
+    "manifest": "2026-11-27/objective-points/50/A1_stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-026.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-points/50/A1_stack/stack.json#reverse",
+    "manifest": "2026-11-27/objective-points/50/A1_stack/stack.json",
+    "direction": "reverse",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-027.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-recovery/5/A0_stack/stack.json#forward",
+    "manifest": "2026-11-27/objective-recovery/5/A0_stack/stack.json",
+    "direction": "forward",
+    "objective": 5,
+    "na_nominal": 0.15,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1376,
+      960,
+      128,
+      128
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.9550311665183256,
+        0.0289403383793432
+      ],
+      [
+        0.02894033837934162,
+        0.9839715048976151
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "rejection": "fewer than two straight edges"
+  },
+  {
+    "sweep": "2026-11-27/objective-recovery/5/A0_stack/stack.json#reverse",
+    "manifest": "2026-11-27/objective-recovery/5/A0_stack/stack.json",
+    "direction": "reverse",
+    "objective": 5,
+    "na_nominal": 0.15,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1376,
+      960,
+      128,
+      128
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.9550311665183256,
+        0.0289403383793432
+      ],
+      [
+        0.02894033837934162,
+        0.9839715048976151
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-029.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-recovery/5/A1_stack/stack.json#forward",
+    "manifest": "2026-11-27/objective-recovery/5/A1_stack/stack.json",
+    "direction": "forward",
+    "objective": 5,
+    "na_nominal": 0.15,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1376,
+      960,
+      128,
+      128
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.9550311665183256,
+        0.0289403383793432
+      ],
+      [
+        0.02894033837934162,
+        0.9839715048976151
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-030.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-27/objective-recovery/5/A1_stack/stack.json#reverse",
+    "manifest": "2026-11-27/objective-recovery/5/A1_stack/stack.json",
+    "direction": "reverse",
+    "objective": 5,
+    "na_nominal": 0.15,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "center",
+    "journal_feature": "center",
+    "mounting": "12L-20261127-R69.4312",
+    "acquisition_mode": null,
+    "roi_xywh": [
+      1376,
+      960,
+      128,
+      128
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.9550311665183256,
+        0.0289403383793432
+      ],
+      [
+        0.02894033837934162,
+        0.9839715048976151
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-031.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/440-nm/155038956/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/440-nm/155038956/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": 440,
+    "journal_nm": 440,
+    "wavelength_nm": 440,
+    "wavelength_source": "archive directory",
+    "feature": "same_cross_440nm",
+    "journal_feature": "same_cross_440nm",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-032.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/440-nm/155734232/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/440-nm/155734232/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": 440,
+    "journal_nm": 440,
+    "wavelength_nm": 440,
+    "wavelength_source": "archive directory",
+    "feature": "same_cross_440nm",
+    "journal_feature": "same_cross_440nm",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 22,
+    "usable_frames": 22,
+    "heights": 11,
+    "duplicate_of": null,
+    "profile": "profiles-033.npz",
+    "extracted_frames": 22,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/460-nm/160052809/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/460-nm/160052809/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": 460,
+    "journal_nm": 460,
+    "wavelength_nm": 460,
+    "wavelength_source": "archive directory",
+    "feature": "same_cross_460nm",
+    "journal_feature": "same_cross_460nm",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 18,
+    "usable_frames": 18,
+    "heights": 9,
+    "duplicate_of": null,
+    "profile": "profiles-034.npz",
+    "extracted_frames": 18,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/460-nm/160444199/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/460-nm/160444199/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": 460,
+    "journal_nm": 460,
+    "wavelength_nm": 460,
+    "wavelength_source": "archive directory",
+    "feature": "same_cross_460nm_lower",
+    "journal_feature": "same_cross_460nm_lower",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-035.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/480-nm/163323795/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/480-nm/163323795/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": 480,
+    "journal_nm": 480,
+    "wavelength_nm": 480,
+    "wavelength_source": "archive directory",
+    "feature": "same_cross_480nm",
+    "journal_feature": "same_cross_480nm",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 18,
+    "usable_frames": 18,
+    "heights": 9,
+    "duplicate_of": null,
+    "profile": "profiles-036.npz",
+    "extracted_frames": 18,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/500-nm/163736622/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/500-nm/163736622/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": 500,
+    "journal_nm": 500,
+    "wavelength_nm": 500,
+    "wavelength_source": "archive directory",
+    "feature": "same_cross_500nm",
+    "journal_feature": "same_cross_500nm",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 18,
+    "usable_frames": 18,
+    "heights": 9,
+    "duplicate_of": null,
+    "profile": "profiles-037.npz",
+    "extracted_frames": 18,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/520-nm/164006126/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/520-nm/164006126/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": 520,
+    "journal_nm": 520,
+    "wavelength_nm": 520,
+    "wavelength_source": "archive directory",
+    "feature": "same_cross_520nm",
+    "journal_feature": "same_cross_520nm",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 18,
+    "usable_frames": 18,
+    "heights": 9,
+    "duplicate_of": null,
+    "profile": "profiles-038.npz",
+    "extracted_frames": 18,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/540-nm/164310649/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/540-nm/164310649/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": 540,
+    "journal_nm": 540,
+    "wavelength_nm": 540,
+    "wavelength_source": "archive directory",
+    "feature": "same_cross_540nm",
+    "journal_feature": "same_cross_540nm",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 18,
+    "usable_frames": 18,
+    "heights": 9,
+    "duplicate_of": null,
+    "profile": "profiles-039.npz",
+    "extracted_frames": 18,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/540-nm/164516853/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/540-nm/164516853/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": 540,
+    "journal_nm": 540,
+    "wavelength_nm": 540,
+    "wavelength_source": "archive directory",
+    "feature": "same_cross_540nm_lower",
+    "journal_feature": "same_cross_540nm_lower",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-040.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/560-nm/164821161/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/560-nm/164821161/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": 560,
+    "journal_nm": 560,
+    "wavelength_nm": 560,
+    "wavelength_source": "Operator confirmed the 560 nm filter was used. The 580 nm journal text was a typo.",
+    "feature": "same_cross_560nm",
+    "journal_feature": "same_cross_560nm",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 18,
+    "usable_frames": 18,
+    "heights": 9,
+    "duplicate_of": null,
+    "profile": "profiles-041.npz",
+    "extracted_frames": 18,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep",
+    "original_journal_nm": 580
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/580-nm/165217248/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/580-nm/165217248/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": 580,
+    "journal_nm": 580,
+    "wavelength_nm": 580,
+    "wavelength_source": "archive directory",
+    "feature": "same_cross_580nm",
+    "journal_feature": "same_cross_580nm",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 18,
+    "usable_frames": 18,
+    "heights": 9,
+    "duplicate_of": null,
+    "profile": "profiles-042.npz",
+    "extracted_frames": 18,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/600-nm/154100971/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/600-nm/154100971/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": 600,
+    "journal_nm": 600,
+    "wavelength_nm": 600,
+    "wavelength_source": "archive directory",
+    "feature": "same_cross_600nm",
+    "journal_feature": "same_cross_600nm",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-043.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/600-nm/165527524/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/600-nm/165527524/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": 600,
+    "journal_nm": 600,
+    "wavelength_nm": 600,
+    "wavelength_source": "archive directory",
+    "feature": "same_cross_600nm",
+    "journal_feature": "same_cross_600nm",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 18,
+    "usable_frames": 18,
+    "heights": 9,
+    "duplicate_of": null,
+    "profile": "profiles-044.npz",
+    "extracted_frames": 18,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/620-nm/154626606/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/620-nm/154626606/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": 620,
+    "journal_nm": 620,
+    "wavelength_nm": 620,
+    "wavelength_source": "archive directory",
+    "feature": "same_cross_620nm",
+    "journal_feature": "same_cross_620nm",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 34,
+    "usable_frames": 34,
+    "heights": 17,
+    "duplicate_of": null,
+    "profile": "profiles-045.npz",
+    "extracted_frames": 34,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/620-nm/165739518/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/620-nm/165739518/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": 620,
+    "journal_nm": 620,
+    "wavelength_nm": 620,
+    "wavelength_source": "archive directory",
+    "feature": "same_cross_620nm",
+    "journal_feature": "same_cross_620nm",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 26,
+    "usable_frames": 26,
+    "heights": 13,
+    "duplicate_of": null,
+    "profile": "profiles-046.npz",
+    "extracted_frames": 26,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/unfiltered/170144130/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/unfiltered/170144130/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "same_cross_unfiltered",
+    "journal_feature": "same_cross_unfiltered",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 24,
+    "usable_frames": 24,
+    "heights": 12,
+    "duplicate_of": null,
+    "profile": "profiles-047.npz",
+    "extracted_frames": 24,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  },
+  {
+    "sweep": "2026-11-30/filter-cross50/unfiltered/170518823/stack/stack.json#forward",
+    "manifest": "2026-11-30/filter-cross50/unfiltered/170518823/stack/stack.json",
+    "direction": "forward",
+    "objective": 50,
+    "na_nominal": 0.6,
+    "nominal_nm": null,
+    "journal_nm": null,
+    "wavelength_nm": null,
+    "wavelength_source": "unfiltered or unspecified",
+    "feature": "same_cross_unfiltered_one_push",
+    "journal_feature": "same_cross_unfiltered_one_push",
+    "mounting": "filter-cross50-20261130",
+    "acquisition_mode": "stationary_pair",
+    "roi_xywh": [
+      1184,
+      768,
+      512,
+      512
+    ],
+    "pixel_to_stage_um": [
+      [
+        -0.0975609756097598,
+        -0.0
+      ],
+      [
+        0.004355400696864277,
+        0.1071428571428612
+      ]
+    ],
+    "frames": 24,
+    "usable_frames": 24,
+    "heights": 12,
+    "duplicate_of": null,
+    "profile": "profiles-048.npz",
+    "extracted_frames": 24,
+    "reference_setup": "geometry from one high-edge-energy frame of this sweep"
+  }
+]

@@ -1,0 +1,317 @@
+{
+  "terrace_A_B_C_substrate_xywh": [
+    [
+      872,
+      1356,
+      40,
+      40
+    ],
+    [
+      944,
+      1425,
+      40,
+      40
+    ],
+    [
+      1131,
+      1181,
+      40,
+      40
+    ],
+    [
+      761,
+      1225,
+      40,
+      40
+    ]
+  ],
+  "boundary_endpoints": [
+    833,
+    1455,
+    993,
+    1365
+  ],
+  "stack": "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\probe50\\run.json",
+  "fits": [
+    {
+      "channel": "R",
+      "direction": "forward",
+      "metric": "log_sigma_1",
+      "accepted": false,
+      "flags": [
+        "peak_at_stack_boundary"
+      ],
+      "z_um": null,
+      "sigma_um": null,
+      "sampled_z_um": 625.55,
+      "bracket_um": null,
+      "prominence": 0.21879805817258008,
+      "z_positions_um": [
+        625.55,
+        625.85,
+        626.15,
+        626.45,
+        626.75
+      ],
+      "scores": [
+        0.9755035042762756,
+        0.9123783707618713,
+        0.8464524745941162,
+        0.7893447875976562,
+        0.7620652318000793
+      ],
+      "repeats": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "readback_std_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "channel": "R",
+      "direction": "forward",
+      "metric": "log_sigma_2",
+      "accepted": false,
+      "flags": [
+        "peak_at_stack_boundary"
+      ],
+      "z_um": null,
+      "sigma_um": null,
+      "sampled_z_um": 625.55,
+      "bracket_um": null,
+      "prominence": 0.32032082547781,
+      "z_positions_um": [
+        625.55,
+        625.85,
+        626.15,
+        626.45,
+        626.75
+      ],
+      "scores": [
+        0.24484267830848694,
+        0.22378703951835632,
+        0.2020164579153061,
+        0.17806854844093323,
+        0.16641446948051453
+      ],
+      "repeats": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "readback_std_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "channel": "G",
+      "direction": "forward",
+      "metric": "log_sigma_1",
+      "accepted": false,
+      "flags": [
+        "peak_at_stack_boundary"
+      ],
+      "z_um": null,
+      "sigma_um": null,
+      "sampled_z_um": 625.55,
+      "bracket_um": null,
+      "prominence": 0.10073325251535095,
+      "z_positions_um": [
+        625.55,
+        625.85,
+        626.15,
+        626.45,
+        626.75
+      ],
+      "scores": [
+        0.8084662556648254,
+        0.7858820557594299,
+        0.7470331788063049,
+        0.7322462201118469,
+        0.7270268201828003
+      ],
+      "repeats": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "readback_std_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "channel": "G",
+      "direction": "forward",
+      "metric": "log_sigma_2",
+      "accepted": false,
+      "flags": [
+        "peak_at_stack_boundary"
+      ],
+      "z_um": null,
+      "sigma_um": null,
+      "sampled_z_um": 625.55,
+      "bracket_um": null,
+      "prominence": 0.2122443022910365,
+      "z_positions_um": [
+        625.55,
+        625.85,
+        626.15,
+        626.45,
+        626.75
+      ],
+      "scores": [
+        0.1630626767873764,
+        0.15360982716083527,
+        0.13944728672504425,
+        0.12893016636371613,
+        0.1284535527229309
+      ],
+      "repeats": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "readback_std_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "channel": "B",
+      "direction": "forward",
+      "metric": "log_sigma_1",
+      "accepted": false,
+      "flags": [
+        "flat_curve",
+        "unstable_peak_fit"
+      ],
+      "z_um": 626.15,
+      "sigma_um": 0.08660254037846356,
+      "sampled_z_um": 626.15,
+      "bracket_um": [
+        625.85,
+        626.45
+      ],
+      "prominence": 0.04874924992129153,
+      "z_positions_um": [
+        625.55,
+        625.85,
+        626.15,
+        626.45,
+        626.75
+      ],
+      "scores": [
+        0.405178427696228,
+        0.4007183611392975,
+        0.40770265460014343,
+        0.3908877372741699,
+        0.38782745599746704
+      ],
+      "repeats": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "readback_std_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fit": {
+        "origin_um": 626.15,
+        "z_um": [
+          625.55,
+          625.85,
+          626.15,
+          626.45,
+          626.75
+        ],
+        "coefficients": [
+          -0.01666638113203518,
+          -0.014844189087549468,
+          0.4014628759452279
+        ],
+        "residuals": [
+          0.0008089355060032659,
+          -0.0036977972303118252,
+          0.006239778654915563,
+          -0.004621907642908262,
+          0.0012709907123023443
+        ],
+        "rmse": 0.0039048781369473507,
+        "vertex_um": 625.7046666978887
+      }
+    },
+    {
+      "channel": "B",
+      "direction": "forward",
+      "metric": "log_sigma_2",
+      "accepted": false,
+      "flags": [
+        "peak_at_stack_boundary"
+      ],
+      "z_um": null,
+      "sigma_um": null,
+      "sampled_z_um": 625.55,
+      "bracket_um": null,
+      "prominence": 0.15912442577274993,
+      "z_positions_um": [
+        625.55,
+        625.85,
+        626.15,
+        626.45,
+        626.75
+      ],
+      "scores": [
+        0.03623908758163452,
+        0.03345561400055885,
+        0.03454791009426117,
+        0.03248930349946022,
+        0.030472563579678535
+      ],
+      "repeats": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "readback_std_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

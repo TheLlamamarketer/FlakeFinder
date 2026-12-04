@@ -191,11 +191,13 @@ def test_monday_plan_pilot_resume_products_and_validation(tmp_path, monkeypatch)
     monkeypatch.setattr(raster,"pair_quality",quality)
     write_json(variant,variant_plan)
     code = raster.approval(variant_plan)
-    assert invoke("run",variant,rerun,"--approve",code,"--pilot",12)==0
+    assert invoke("run",variant,rerun,"--approve",code,"--pilot",12,"--archive-png")==0
     overlapped = raster.read_recipe(rerun/"run.json")
     assert len(overlapped["tiles"]) == 12
-    assert all((rerun/path).suffix == ".tif" and (rerun/path).is_file()
+    assert all((rerun/path).suffix == ".png" and (rerun/path).is_file()
                for row in overlapped["tiles"] for path in row["images"])
+    assert not list(rerun.rglob("rgb_*.tif"))
+    assert overlapped["attempts"][-1]["background_processing"]["verified_pngs"] == 24
     assert overlapped["tiles"][0]["pair_quality"]["discarded_frame_number"] is not None
     assert all(row["pair_quality"]["stable"] for row in overlapped["tiles"])
     assert len(pair_checks) == 13

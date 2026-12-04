@@ -10,6 +10,8 @@ The selected matrix uses one acquisition per wavelength from 440 to 620 nm. Sele
 
 The full comparison includes 15 filtered acquisitions and two unfiltered references, with a separate row for each acquisition. The dominant sensor channel is blue at 440–480 nm, green at 500–580 nm and red at 600–620 nm. Accepted cells report the fitted peak in measured Nikon Z. Cells marked E or R report the measured height with the largest sampled score when the maximum was at an endpoint or the fit failed another check. Each run's measured Z grid is visible in the curves on pages 2–4 of the full comparison PDF. The counts below refer to all filtered acquisitions. [Full matrix and curves](wavelength_sigma_focus_matrix.pdf) · [All channel values](spectral_matrix_values.csv)
 
+Run `164821161` used the **560 nm** filter. The operator confirmed that the 580 nm text was a typo. The active journal now records 560 nm, with the original retained as `stack.before-wavelength-correction.json`. The separate 580 nm acquisition `165217248` retains its 580 nm label. [Run-specific correction](../../../optical_model/wavelength_corrections.json)
+
 | LoG sigma in pixels | 0.75 | 1 | 1.25 | 1.5 | 1.75 | 2 |
 |---|---:|---:|---:|---:|---:|---:|
 | Dominant-channel accepted fits | 7/15 | 10/15 | 12/15 | 12/15 | 12/15 | 12/15 |

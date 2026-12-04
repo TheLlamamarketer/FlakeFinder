@@ -15,6 +15,7 @@ from ..calibration.map_products import export_png, mosaic
 from ..calibration.map_recipe import read_recipe
 from ..calibration.report import pyplot
 from ..monday_focus import ARCHIVE_ANALYSIS
+from .overlap_registration import refine_raster
 
 
 def data(directory):
@@ -113,6 +114,8 @@ def registration_evidence(links, shifts, ratio, matrix):
         after = np.linalg.norm((np.array([d-(fitted[j]-fitted[i]) for i,j,d,_ in test])*ratio)@matrix.T,axis=1)
         diagnostics.update(heldout_stage_median_um=float(np.median(before)),
                            heldout_registered_median_um=float(np.median(after)),
+                           heldout_stage_p90_um=float(np.percentile(before,90)),
+                           heldout_registered_p90_um=float(np.percentile(after,90)),
                            heldout_stage_max_um=float(before.max()),heldout_registered_max_um=float(after.max()))
     return diagnostics
 
@@ -243,6 +246,11 @@ def render(directory, out, validation=None, plane=None, *, choose_sharper=True,
     run,matrix,wh,pos = data(directory)
     plan = run["plan"]
     source = directory if image_root is None else image_root
+    for row in run["tiles"]:
+        # Older compactions preserved the TIFF names in their journals.
+        row["images"] = [str(Path(name).with_suffix(".png"))
+                         if not (source/name).is_file() and (source/Path(name).with_suffix(".png")).is_file()
+                         else name for name in row["images"]]
     out.mkdir(parents=True,exist_ok=False)
     cfg = dict(pixel_to_stage_um=matrix,frame_wh=wh.tolist())
 
@@ -274,13 +282,37 @@ def render(directory, out, validation=None, plane=None, *, choose_sharper=True,
     tiles = [cv2.resize(map_pixels(image),tuple(small_wh),interpolation=cv2.INTER_AREA) for image in originals]
     coordinates = np.linalg.solve(matrix, (1000*(pos-pos[0])).T).T/ratio
     shifts,links,seams = registration(tiles,coordinates)
-    registered = pos + (shifts*ratio)@matrix.T/1000
+    coarse = pos + (shifts*ratio)@matrix.T/1000
     alignment = registration_evidence(links,shifts,ratio,matrix)
+    if plan.get("kind") in (None, "raster"):
+        registered, patch_review, _ = refine_raster(lambda index: map_pixels(originals[index]),
+                                                     pos, matrix, run, prior_centers=coarse)
+    else:
+        registered, patch_review = None, dict(status="targeted acquisition")
+    if registered is None:
+        use_coarse = alignment["heldout_texture_links"] > 0 and all(
+            alignment[f"heldout_registered_{key}_um"] < alignment[f"heldout_stage_{key}_um"]
+            for key in ("median", "p90"))
+        registered = coarse if use_coarse else pos
+        patch_review["selected"] = "coarse" if use_coarse else "stage"
+        print(f"Mosaic placement: {patch_review['selected']} ({patch_review['status']}).", flush=True)
+    else:
+        error = patch_review["models"][patch_review["selected"]]
+        pitch = float(np.linalg.svd(matrix, compute_uv=False).min())
+        patch_review["heldout_p90_native_px"] = error["p90_um"] / pitch
+        print(f"Mosaic placement: {patch_review['selected']} on {patch_review['locked_test_pairs']} "
+              f"held-out overlaps, median {error['median_um']:.2f} um, p90 {error['p90_um']:.2f} um.", flush=True)
+        if patch_review["tiles_without_verified_links"] or patch_review["heldout_p90_native_px"] > 4:
+            print("Some seams still need visual review; see registration.patch_validation in raster-review.json.",
+                  flush=True)
+    alignment["patch_validation"] = patch_review
+    corrected_coordinates = np.linalg.solve(matrix, (1000*(registered-pos[0])).T).T/ratio
     layout = assemble(out/"registered",registered,originals,load=map_pixels)
-    gain,flat = shading(tiles,coordinates+shifts,seams)
+    gain,flat = shading(tiles,corrected_coordinates,seams)
     write_json(out/"source-tiles.json",dict(image_root=str(source.resolve()), run=str((directory/"run.json").resolve()),
         frame_wh=wh.tolist(), pixel_to_stage_um=matrix.tolist(), stage_rotation_deg=plan["start"]["stage_rotation_deg"],
         reference="50x-equivalent stage coordinates", pixel_origin="center at (frame_wh - 1) / 2",
+        registration=patch_review,
         gain_file="flatfield-gain.npy" if gain is not None else None,
         gain_upsampling="OpenCV INTER_LINEAR to frame_wh",
         tiles=[dict(id=row["id"],image=image,originals=row["images"],registered_center_mm=center.tolist(),

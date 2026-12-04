@@ -71,6 +71,87 @@ function Read-StartPose {
 }
 ```
 
+## Flake Chip A edge autofocus pilot
+
+Test the physical perimeter at 50× before using a focus plane for a mosaic.
+The 5× overview supplies XY candidates. The 50× focus score comes from a
+strip on the upper silicon chip just inside the rim. Use the same brightfield
+holder and color profile as the December 1 acquisition so the red-minus-blue
+transition can distinguish chip from holder.
+
+Run on BOLOTIN18 from the checkout. Open the live lab session if the chip is
+still mounted as recorded. For a fresh mounting, start a new session with
+`Start-FlakeSession -Reference $reference` using the calibration session on
+the lab PC. Select the chip before preparing its overview.
+
+```powershell
+. .\Nikon_test\monday_lab.ps1
+Open-FlakeSession -Session $session
+Set-FlakeChip A
+# Run Invoke-MondayOverview at 5x if this mounting has no overview.
+Find-MondayTargets -ConfirmCorners -EdgeReserves 3
+# Review the targets.png overlay before switching manually to 50x.
+Test-FlakeChipEdges
+```
+
+Set `$session` to the current session folder. The 5× overview creates
+`provisional-plane.json`. If it has a different filename, use
+`Test-FlakeChipEdges -SeedPlane $path` with that same-mount plane. The first
+50× pause asks for a visually focused upper-chip edge. Its observed height
+anchors the initial Z bracket. Close the viewer before recording the pose.
+Review the live XY/Z envelope, the objective clearance and each displayed
+route using the existing approval prompts.
+
+The pilot measures two separated perimeter sites. Each uses paired images
+at 0.20 µm steps over an initial ±2.4 µm bracket. The pilot also repeats the
+upward sweep and records the downward result. Require two accepted upward
+fits within 0.20 µm before expanding to the rest of the chip. Weak or
+competing landmarks can be replaced by reviewed reserve positions. An
+endpoint peak can trigger a wider ±4.0 µm bracket within the approved
+limits. The script stops on acquisition or motion faults.
+
+Use the outer two sites on each side for fitting and hold out the middle
+site on each side. The pilot cutoffs are 0.60 µm for fit leave-one-out
+error and 0.40 µm for each independent holdout. A distant holdout remains
+in the record if a reserve is measured. Inspect `edge-review.json` for the
+attempts, updated positions and errors. Only a qualified result is copied
+to the mosaic workflow's `edge-plane.json` location. These cutoffs are
+provisional for the physical trial. Perimeter checks qualify perimeter
+prediction at 50×. More evidence is needed for an interior surface or
+another objective.
+
+## Follow-up after the edge trial
+
+The commands here are supervised diagnostics for the labelled flake. Keep
+the edge workflow as the source of the raster focus plane.
+
+- Use the stationary camera tests at 50× on the same flake and oxide field.
+  Run the WB sweep and exposure sweep in the current scene and compare with
+  Linear once code 80 is verified in delivered frames. For the dark series,
+  block the beam while leaving the camera and exposure ladder unchanged.
+  Use the absolute live XYZ/R readbacks and keep XY, Z and aperture fixed.
+  The existing `Run-ColorCalibration.ps1` launcher captures 16 originals
+  per condition, independent R/B changes, and a return to the start.
+- After registering the flake at its current objective, use
+  `Invoke-FlakeDiagnosticStack -Objective 20 -Roi $roi` and repeat at 50×.
+  The stationary trial captures a ±4.0 µm bracket at 20× and ±3.2 µm at
+  50× using 0.25 and 0.20 µm steps respectively. Transfer the flake ROIs
+  separately for each objective. Inspect the preview and verified bounds.
+- For the targeted wavelength stacks, use the same 50× field and fixed
+  approved profile. Swap 540, 560 or 600 nm filters manually, check
+  exposure without changing WB/gain across a stack, and invoke
+  `Invoke-FlakeDiagnosticStack -Objective 50 -Band 540nm -Roi $roi`
+  with the matching band label. Compare profile readbacks before comparing
+  amplitudes between stacks.
+
+The offline `Nikon_test.reports.flake_focus_metrics` module takes the
+saved stack, an output directory, four `--roi X Y W H` boxes in A, B,
+C, bare oxide order, and `--boundary X0 Y0 X1 Y1` for one straight
+terrace boundary. Its CSV reports both RGB LoG scales, the local terrace
+contrast, layer separability and the 20–80% edge width when there are
+unique crossings. Use coordinates in the actual saved image. The report
+records endpoint and weak peaks as unresolved.
+
 ## 1. Change white balance on a stationary field
 
 **Offline simulation.** Choose a saved RGB PNG with a flake and some bare SiO₂. Each ROI is four space-separated original-image coordinates `X Y width height`. This deliberately multiplies the saved 8-bit channels by 1.3, 1.0 and 0.7. Review the clipping and contrast changes in `results.json`. The simulated image is marked as such by its output folder.

@@ -15,9 +15,9 @@ import traceback
 
 import numpy as np
 from PyQt6.QtCore import QRect, QRectF, Qt, QTimer, pyqtSignal
-from PyQt6.QtGui import QColor, QImage, QKeySequence, QPainter, QPainterPath, QPen, QShortcut
+from PyQt6.QtGui import QColor, QImage, QKeySequence, QPainter, QPainterPath, QPen, QShortcut, QTransform
 from PyQt6.QtWidgets import (
-    QApplication, QCheckBox, QComboBox, QFrame, QGridLayout, QHBoxLayout, QInputDialog,
+    QApplication, QCheckBox, QComboBox, QDoubleSpinBox, QFrame, QGridLayout, QHBoxLayout, QInputDialog,
     QLabel, QLineEdit, QMessageBox, QPushButton, QScrollArea, QSizePolicy, QSlider,
     QVBoxLayout, QWidget,
 )
@@ -89,6 +89,7 @@ class Preview(QWidget):
         super().__init__()
         self.pixels = self.bounds = None
         self.native_pixels = False
+        self.angle = 0.
         self.setMinimumSize(300, 220)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self.setCursor(Qt.CursorShape.CrossCursor)
@@ -110,12 +111,27 @@ class Preview(QWidget):
             x = max(0, min(width-w, (x0+x1)//2-w//2))
             y = max(0, min(height-h, (y0+y1)//2-h//2))
             source = QRect(x, y, w, h)
-        scale = min(self.width()/source.width(), self.height()/source.height(), 1/dpr)
+        if self.native_pixels:
+            scale = 1 / dpr
+        else:
+            angle = math.radians(self.angle)
+            c, s = abs(math.cos(angle)), abs(math.sin(angle))
+            fit_width = c * source.width() + s * source.height()
+            fit_height = s * source.width() + c * source.height()
+            scale = min(self.width()/fit_width, self.height()/fit_height, 1/dpr)
         w, h = source.width()*scale, source.height()*scale
         # Align the image to physical pixels at 1:1, including on HiDPI displays.
         x = math.floor((self.width()-w)*dpr/2)/dpr
         y = math.floor((self.height()-h)*dpr/2)/dpr
         return source, QRectF(x, y, w, h), scale
+
+    def set_angle(self, angle):
+        self.angle = angle
+        self.update()
+
+    def display_transform(self, target):
+        center = target.center()
+        return QTransform().translate(center.x(), center.y()).rotate(self.angle).translate(-center.x(), -center.y())
 
     def paintEvent(self, event):
         painter = QPainter(self)
@@ -133,6 +149,7 @@ class Preview(QWidget):
         # QImage borrows the array through drawImage, within this paint event.
         row_bytes = pixels.nbytes//source.height()
         image = QImage(pixels.data, source.width(), source.height(), row_bytes, image_format)
+        painter.setWorldTransform(self.display_transform(target))
         painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform, not self.native_pixels)
         painter.drawImage(target, image)
         x0, y0, x1, y1 = self.bounds
@@ -145,7 +162,8 @@ class Preview(QWidget):
         if event.button() != Qt.MouseButton.LeftButton or self.pixels is None:
             return
         source, target, scale = self.image_rects()
-        point = event.position()
+        inverse, _ = self.display_transform(target).inverted()
+        point = inverse.map(event.position())
         if target.left() <= point.x() < target.right() and target.top() <= point.y() < target.bottom():
             x = source.x()+int((point.x()-target.x())/scale)
             y = source.y()+int((point.y()-target.y())/scale)
@@ -239,6 +257,13 @@ class Viewer(QWidget):
         self.jog_buttons = []
         self.z_drag_start = None
         self.objective_slot = None
+        self.observed_slot = self.stable_slot = self.pending_switch = None
+        self.exposure_presets = {}
+        for power, milliseconds in getattr(args, "objective_exposure", ()):
+            if not math.isfinite(power) or power <= 0 or not .1 <= milliseconds <= 1000:
+                raise ValueError("Objective presets require a positive magnification and 0.1–1000 ms")
+            self.exposure_presets[power] = round(milliseconds * 1000)
+        self.save_exposure_for = None
         self.objective_choices = {}
         self.objective_selector = None
         self.rotation_button = None
@@ -330,6 +355,18 @@ class Viewer(QWidget):
         self.zoom = QCheckBox("Focus region at 1:1")
         self.zoom.toggled.connect(self.render)
         layout.addWidget(self.zoom)
+        rotate_row = QHBoxLayout()
+        angle = QDoubleSpinBox()
+        angle.setRange(-180, 180)
+        angle.setDecimals(1)
+        angle.setSuffix("°")
+        angle.setAccessibleName("Preview rotation")
+        angle.setToolTip("Rotate the preview around its center. Saved images and the stage stay in their original coordinates.")
+        angle.valueChanged.connect(self.preview.set_angle)
+        rotate_row.addWidget(label("Preview rotation"))
+        rotate_row.addWidget(angle, 1)
+        rotate_row.addWidget(button("Reset", lambda: angle.setValue(0)))
+        layout.addLayout(rotate_row)
         focus_row = QHBoxLayout()
         self.metric = QComboBox()
         self.metric.addItems(list(METRICS))
@@ -360,10 +397,11 @@ class Viewer(QWidget):
         layout.addLayout(exposure)
         layout.addWidget(self.exposure_button)
         layout.addWidget(self.white_button)
-        self.match_brightness = QCheckBox("Match brightness on objective switch")
+        self.match_brightness = QCheckBox("Apply objective exposure on switch")
+        self.match_brightness.setChecked(bool(self.exposure_presets))
         self.match_brightness.setToolTip(
-            "Use the measured 5×, 10×, 20× and 50× ratios near the reference brightness "
-            "in manual RGB24 at gain 200 and white balance R322/G100/B79."
+            "Apply a verified preset for this objective or use the measured brightness ratios when settings match. "
+            "With this enabled, Apply exposure remembers a verified manual setting for the current objective."
         )
         layout.addWidget(self.match_brightness)
         self.build_stage_controls(stack)
@@ -518,18 +556,23 @@ class Viewer(QWidget):
         except (ValueError, OverflowError):
             self.message.setText("Enter a manual exposure from 0.1 to 1000 ms.")
             return
-        self.request_camera_control("exposure", value)
+        if self.request_camera_control("exposure", value) and value is not None and self.match_brightness.isChecked():
+            reading = self.stage.latest if self.stage else None
+            if reading and self.stable_slot == reading.get("objective_slot"):
+                self.save_exposure_for = reading["objective_slots"].get(self.stable_slot)
 
     def request_camera_control(self, action, value=None):
         if self.control_pending or not self.camera_live():
-            return
+            return False
         self.control_id += 1
         try:
             self.camera_controls.put_nowait((self.control_id, action, value))
         except queue.Full:
-            return
+            return False
         self.control_pending = True
+        self.save_exposure_for = None
         self.message.setText("Applying camera setting…")
+        return True
 
     def configure_z(self):
         if not self.z_setup_available():
@@ -640,6 +683,7 @@ class Viewer(QWidget):
             self.camera_controls.close()
         self.camera_controls = self.context.Queue(maxsize=1)
         self.control_pending = False
+        self.save_exposure_for = None
         process = self.context.Process(
             target=acquire, args=(self.slot, self.stop, camera_options(self.args), self.session_dir,
                                   self.camera_controls)
@@ -697,6 +741,7 @@ class Viewer(QWidget):
         path = self.directory/f"snapshot_{self.snapshot_number:04d}.png"
         frame = self.frame
         context = {"paused": self.paused, "metric": self.metric.currentText(),
+                   "preview_rotation_deg": self.preview.angle,
                    "roi_xyxy": roi_bounds(frame.pixels.shape, self.center, self.args.roi_size),
                    "saved_at": datetime.now().astimezone().isoformat()}
         if self.stage:
@@ -765,20 +810,41 @@ class Viewer(QWidget):
                 or move.get("actual") != move.get("target")):
             return
         slots = reading["objective_slots"]
-        value = matched_objective_exposure(
-            slots.get(move.get("start")), slots.get(move.get("target")), self.frame.metadata
-        )
+        target = slots.get(move["target"])
+        value = self.exposure_presets.get(target)
         if value is None:
-            self.message.setText("Brightness match unavailable for this objective or camera profile.")
+            value = matched_objective_exposure(slots.get(move.get("start")), target, self.frame.metadata)
+        if value is None:
+            self.message.setText("Set a manual exposure and click Apply to remember it for this objective.")
             return
         self.request_camera_control("exposure", value)
+
+    def observe_objective(self, reading):
+        slot = reading.get("objective_slot")
+        if slot not in reading.get("objective_slots", {}) or reading.get("motion_fault"):
+            self.observed_slot = self.pending_switch = None
+            return
+        move = reading.get("move") or {}
+        if move.get("axis") == "objective" and move.get("actual") == move.get("target") == slot:
+            self.stable_slot = slot
+            self.pending_switch = move
+        elif self.observed_slot == slot and self.stable_slot != slot:
+            if self.stable_slot is not None:
+                self.pending_switch = dict(axis="objective", start=self.stable_slot, target=slot, actual=slot)
+            self.stable_slot = slot
+        self.observed_slot = slot
 
     def update_stage(self, live):
         previous = self.stage.latest
         self.stage_text.setText(self.stage.tick(live))
         current = self.stage.latest
-        if current is not previous and current and current.get("move"):
-            self.match_switch_exposure(current["move"], current)
+        if current is not previous and current:
+            self.observe_objective(current)
+        if (self.pending_switch and current and live and not self.control_pending
+                and current.get("objective_slot") == self.pending_switch["target"]
+                and not (self.stage.queued_jog or isinstance(self.stage.pending, tuple))):
+            self.match_switch_exposure(self.pending_switch, current)
+            self.pending_switch = None
         stage_idle = self.z_setup_available()
         self.stage_reconnect_button.setEnabled(stage_idle)
         self.z_setup_button.setEnabled(stage_idle and self.stage.latest is not None
@@ -814,6 +880,15 @@ class Viewer(QWidget):
                     self.control_pending = False
                     self.message.setText(reply["message"])
                     self.history.clear()
+                    if "verified_exposure_us" in reply:
+                        value = reply["verified_exposure_us"]
+                        self.exposure_mode.setCurrentText("Auto" if value is None else "Manual")
+                        if value is not None:
+                            self.exposure_ms.setText(f"{value/1000:g}")
+                            if self.save_exposure_for is not None:
+                                self.exposure_presets[self.save_exposure_for] = value
+                                self.message.setText(f"Verified {value/1000:g} ms and remembered it for {self.save_exposure_for:g}×.")
+                    self.save_exposure_for = None
                 self.measure()
                 self.render()
                 self.display_times.append(time.monotonic())

@@ -178,6 +178,24 @@ class FocusExperimentTests(unittest.TestCase):
             report(out,result)
             self.assertTrue((out/'focus_curves.png').exists())
 
+    def test_completed_stack_archives_images_and_keeps_measurement_metadata(self):
+        from Nikon_test.reports.compact_tiff_archive import reconstruct, recovery
+        import io as binary_io
+        import tifffile
+
+        args = options(full_frames=True, archive_png=True)
+        drive = Drive()
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)
+            result = collect(Camera(drive),RelativeZ(drive,args),args,out)
+            self.assertEqual(result["background_processing"]["verified_pngs"], 30)
+            self.assertFalse(list(out.glob("*.tif")))
+            row = result["frames"][0]
+            self.assertIn(row["path"], (out/"measurements.csv").read_text())
+            png = (out/row["path"]).read_bytes()
+            with tifffile.TiffFile(binary_io.BytesIO(reconstruct(png, recovery(png)))) as source:
+                self.assertEqual(json.loads(source.pages[0].description), row["metadata"])
+
     def test_fast_pair_uses_verified_blocks_and_scores_the_pixel_mean(self):
         class Preview(Camera):
             def checkpoint(self):

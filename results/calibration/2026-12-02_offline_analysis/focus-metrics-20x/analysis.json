@@ -1,0 +1,289 @@
+{
+  "terrace_A_B_C_substrate_xywh": [
+    [
+      1232,
+      1113,
+      16,
+      16
+    ],
+    [
+      1261,
+      1141,
+      16,
+      16
+    ],
+    [
+      1336,
+      1043,
+      16,
+      16
+    ],
+    [
+      1132,
+      1023,
+      16,
+      16
+    ]
+  ],
+  "boundary_endpoints": [
+    1222,
+    1151,
+    1287,
+    1117
+  ],
+  "stack": "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-12-02\\flake-session-20261202\\probe20\\run.json",
+  "fits": [
+    {
+      "channel": "R",
+      "direction": "forward",
+      "metric": "log_sigma_1",
+      "accepted": false,
+      "flags": [
+        "peak_at_stack_boundary"
+      ],
+      "z_um": null,
+      "sigma_um": null,
+      "sampled_z_um": 628.0,
+      "bracket_um": null,
+      "prominence": 0.7652085553918538,
+      "z_positions_um": [
+        628.0,
+        629.0,
+        630.0,
+        631.0,
+        632.0
+      ],
+      "scores": [
+        23.874942779541016,
+        22.415138244628906,
+        16.38818359375,
+        9.559220314025879,
+        5.605632305145264
+      ],
+      "repeats": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "readback_std_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "channel": "R",
+      "direction": "forward",
+      "metric": "log_sigma_2",
+      "accepted": false,
+      "flags": [
+        "insufficient_five_point_support"
+      ],
+      "z_um": null,
+      "sigma_um": null,
+      "sampled_z_um": 629.0,
+      "bracket_um": null,
+      "prominence": 0.5954035532106454,
+      "z_positions_um": [
+        628.0,
+        629.0,
+        630.0,
+        631.0,
+        632.0
+      ],
+      "scores": [
+        3.7968056201934814,
+        3.9366726875305176,
+        3.4207305908203125,
+        2.355489492416382,
+        1.5927637815475464
+      ],
+      "repeats": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "readback_std_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "channel": "G",
+      "direction": "forward",
+      "metric": "log_sigma_1",
+      "accepted": false,
+      "flags": [
+        "peak_at_stack_boundary"
+      ],
+      "z_um": null,
+      "sigma_um": null,
+      "sampled_z_um": 628.0,
+      "bracket_um": null,
+      "prominence": 0.8023235996716235,
+      "z_positions_um": [
+        628.0,
+        629.0,
+        630.0,
+        631.0,
+        632.0
+      ],
+      "scores": [
+        24.850738525390625,
+        21.700984954833984,
+        14.938429832458496,
+        8.511870384216309,
+        4.912404537200928
+      ],
+      "repeats": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "readback_std_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "channel": "G",
+      "direction": "forward",
+      "metric": "log_sigma_2",
+      "accepted": false,
+      "flags": [
+        "peak_at_stack_boundary"
+      ],
+      "z_um": null,
+      "sigma_um": null,
+      "sampled_z_um": 628.0,
+      "bracket_um": null,
+      "prominence": 0.6492945561516701,
+      "z_positions_um": [
+        628.0,
+        629.0,
+        630.0,
+        631.0,
+        632.0
+      ],
+      "scores": [
+        3.8601367473602295,
+        3.709730863571167,
+        3.073333263397217,
+        2.0925724506378174,
+        1.3537709712982178
+      ],
+      "repeats": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "readback_std_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "channel": "B",
+      "direction": "forward",
+      "metric": "log_sigma_1",
+      "accepted": false,
+      "flags": [
+        "peak_at_stack_boundary"
+      ],
+      "z_um": null,
+      "sigma_um": null,
+      "sampled_z_um": 628.0,
+      "bracket_um": null,
+      "prominence": 0.7611568793889099,
+      "z_positions_um": [
+        628.0,
+        629.0,
+        630.0,
+        631.0,
+        632.0
+      ],
+      "scores": [
+        7.562910556793213,
+        6.908047676086426,
+        4.794505596160889,
+        2.7588343620300293,
+        1.8063491582870483
+      ],
+      "repeats": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "readback_std_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "channel": "B",
+      "direction": "forward",
+      "metric": "log_sigma_2",
+      "accepted": false,
+      "flags": [
+        "insufficient_five_point_support"
+      ],
+      "z_um": null,
+      "sigma_um": null,
+      "sampled_z_um": 629.0,
+      "bracket_um": null,
+      "prominence": 0.5990104382930818,
+      "z_positions_um": [
+        628.0,
+        629.0,
+        630.0,
+        631.0,
+        632.0
+      ],
+      "scores": [
+        0.7738903164863586,
+        0.8193666934967041,
+        0.6941682696342468,
+        0.47454833984375,
+        0.32855749130249023
+      ],
+      "repeats": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "readback_std_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

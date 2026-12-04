@@ -24,7 +24,9 @@ the microscope controller from LabVIEW or NIS-Elements, then click **Reconnect
 stage**. Check that the Z height and active objective reappear. **Set Z bounds**
 controls the jog and slider range.
 
-## Physical stage rotation
+## Preview and stage rotation
+
+Set **Preview rotation** to make a chip edge horizontal or vertical on screen. **Reset** returns to the native view. Clicks still select the corresponding sensor pixels for focus, and **Save original PNG** preserves the native orientation. This control sends no motion command.
 
 In the Stage panel, click **Rotate stage…**, enter one absolute target in the units shown, and press **OK** to start the move. Check sample and objective clearance along the path before entering the target. The viewer checks the current XYZ and rotary readbacks, enforces the displayed limits, and monitors the move.
 
@@ -36,8 +38,18 @@ After a physical angle change, re-teach the A/B/C lattice and update the templat
 
 ## Exposure, white balance and frame rates
 
-Enable **Match brightness on objective switch** to apply the measured exposure ratio
-after a confirmed turret change. The Friday reference exposures were 39.6 ms at
+Enable **Apply objective exposure on switch**. With the new objective settled, enter
+a manual exposure and click **Apply exposure**. When two fresh frames agree with
+the request, the viewer remembers that value for the objective until the viewer
+closes. Presets can also be supplied on launch. Replace these examples with values
+measured for the sample and lighting in use.
+
+```powershell
+python -m Nikon_test.calibration view --backend qt --xyz --objective-exposure 20 16 --objective-exposure 50 60
+```
+
+In the absence of a preset, the viewer tries the measured exposure ratio.
+The Friday reference exposures were 39.6 ms at
 5×, 39.3 ms at 10×, 12.5 ms at 20× and 58.6 ms at 50×. Matching uses the current
 manual exposure near those reference values at gain 200, full RGB24 and
 white balance R322/G100/B79. The setting matches substrate brightness while

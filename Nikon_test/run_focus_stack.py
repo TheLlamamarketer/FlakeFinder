@@ -37,8 +37,11 @@ def parser():
                    help='Fixed original-pixel crop; default is centered 512 x 512')
     p.add_argument('--output-root', type=Path, help='Defaults to a unique run under local FlakeFinder storage')
     images = p.add_mutually_exclusive_group()
-    images.add_argument('--full-frames', action='store_true', help='Keep one full lossless PNG per sampled height and sweep')
+    images.add_argument('--full-frames', action='store_true', help='Keep one full lossless frame per sampled height and sweep')
     images.add_argument('--crop-only', action='store_true', help='Save only the fixed ROI, including in best_sample.png')
+    p.add_argument('--archive-png', action='store_true', help='Verify and archive TIFFs as lossless PNGs after capture')
+    p.add_argument('--flatfield-profile', type=Path, help='Generate background display PNGs with a compatible profile')
+    p.add_argument('--illumination', help='Recorded illumination string required with --flatfield-profile')
     p.add_argument('--dll', type=Path)
     return p
 

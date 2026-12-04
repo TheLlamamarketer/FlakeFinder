@@ -1,0 +1,29 @@
+{
+  "data_kind": "physical measurements",
+  "git_head": "ae1edcc25cc5ce7f333cadf7d7ccc97c0b9a09f8",
+  "working_tree_has_changes": true,
+  "analysis_sha256": {
+    "evidence_plots.py": "40dfb1eada20c3c3ee528bb69f0918f8a4c707e83ad3734d7c90d12c6a00931c",
+    "color_test.py": "3da838d1bae8720afb39a932d89ec1243f7b6f4d915ad217791ea6794f24d087"
+  },
+  "sources": [
+    {
+      "path": "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-11-25\\FlakeFinder_2026-11-25_lab_results\\lab_results\\white-balance_20261125_122126_501020_b0869c\\results.json",
+      "relative_to_manifest": "..\\..\\..\\..\\..\\..\\Uni\\Bachelor\\FlakeFinder Data\\2026-11-25\\FlakeFinder_2026-11-25_lab_results\\lab_results\\white-balance_20261125_122126_501020_b0869c\\results.json"
+    },
+    {
+      "path": "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-11-25\\FlakeFinder_2026-11-25_lab_results\\lab_results\\white-balance_20261125_122126_501020_b0869c\\setting_00_frame_00.png",
+      "relative_to_manifest": "..\\..\\..\\..\\..\\..\\Uni\\Bachelor\\FlakeFinder Data\\2026-11-25\\FlakeFinder_2026-11-25_lab_results\\lab_results\\white-balance_20261125_122126_501020_b0869c\\setting_00_frame_00.png"
+    },
+    {
+      "path": "C:\\Users\\Alexander\\Documents\\Uni\\Bachelor\\FlakeFinder Data\\2026-11-25\\FlakeFinder_2026-11-25_lab_results\\lab_results\\white-balance_20261125_122126_501020_b0869c\\setting_01_frame_02.png",
+      "relative_to_manifest": "..\\..\\..\\..\\..\\..\\Uni\\Bachelor\\FlakeFinder Data\\2026-11-25\\FlakeFinder_2026-11-25_lab_results\\lab_results\\white-balance_20261125_122126_501020_b0869c\\setting_01_frame_02.png"
+    }
+  ],
+  "figures": {
+    "camera_response": [
+      "camera_response.svg",
+      "camera_response.pdf"
+    ]
+  }
+}

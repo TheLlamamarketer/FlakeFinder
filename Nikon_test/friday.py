@@ -185,6 +185,8 @@ def record_stack(args):
                               sigma=stack_sigma(point["objective"],args.target_type,args.sigma,FRIDAY_LOG_SIGMA_PX),
                               focus_metric=args.focus_metric,target_type=args.target_type,require_five=args.require_five,
                               repeats=args.frames, roi=args.roi, full_frames=args.full_frames,
+                              archive_png=getattr(args, "archive_png", False),
+                              flatfield_profile=getattr(args, "flatfield_profile", None),
                               upward_only=args.upward_only,
                               fast_short_moves=not args.stationary,
                               z_min=z_bounds[0], z_max=z_bounds[1])
@@ -305,6 +307,8 @@ def parser():
     stack.add_argument("--scope", choices=("local", "scan"), default="local")
     stack.add_argument("--roi", type=int, nargs=4)
     stack.add_argument("--full-frames", action="store_true", help="Also keep one full TIFF per sampled height and direction")
+    stack.add_argument("--archive-png", action="store_true", help="Verify and archive TIFFs as lossless PNGs after capture")
+    stack.add_argument("--flatfield-profile", type=Path, help="Generate background display PNGs with a compatible profile")
     stack.add_argument("--approve-motion", action="store_true", required=True)
     obj = sub.add_parser("objectives", help="Fit pixel matrix, XY/Z offsets and focus width offline")
     obj.add_argument("observations", type=Path)

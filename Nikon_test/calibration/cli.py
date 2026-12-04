@@ -32,6 +32,8 @@ def parser():
     p.add_argument("--rotation-bounds",type=float,nargs=2,metavar=("RMIN","RMAX"),
                    help="Optional Qt launch limits in the displayed rotary units")
     p.add_argument("--allow-objective-switch",action="store_true",help="Enable objective switches in the PyQt6 viewer")
+    p.add_argument("--objective-exposure", action="append", nargs=2, default=[], type=float,
+                   metavar=("MAG", "MS"), help="Manual exposure preset applied after a stable switch to this objective")
     p.add_argument("--allow-jog",action="store_true",help="Enable jog buttons after approval and clearance checks")
     p.add_argument("--xy-bounds",type=float,nargs=4,metavar=("XMIN","XMAX","YMIN","YMAX"),help="Approved XY bounds in verified mm")
     p.add_argument("--z-bounds",type=float,nargs=2,metavar=("ZMIN","ZMAX"),help="Approved Nikon Z bounds in um")

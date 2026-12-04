@@ -1,0 +1,93 @@
+{
+  "objective": 20,
+  "frame_wh": [
+    2880,
+    2048
+  ],
+  "camera": {
+    "exposure_mode": 2,
+    "exposure_us": 16000,
+    "gain": 200,
+    "mode": 1,
+    "color": 1,
+    "width": 2880,
+    "height": 2048,
+    "trigger_mode": 0,
+    "roi_left": 1,
+    "roi_top": 1,
+    "white_balance_rgb": [
+      322,
+      100,
+      98
+    ],
+    "processing": {
+      "exposure_bias": 1,
+      "scene": 16,
+      "brightness": 0,
+      "sharpness": 0,
+      "hue": 0,
+      "saturation": 0
+    },
+    "illumination": "unfiltered current mounting",
+    "gamma": null
+  },
+  "gain_file": "shared-gain.npy",
+  "sha256": "773e844abd1df117032f987e5ce0c1698b32b5df9e9783334bfbf8e52ce1ce19",
+  "source": "2 December 2026 Flake Chip A physical blue-flake dither, center 3x3 fit",
+  "independent_validation": "2 December physical quiet-substrate dither, 325 pairs",
+  "uncorrected": {
+    "pairs": 325,
+    "median_brightness_pct": 3.0212182998657227,
+    "median_rgb_pct": [
+      3.103029251098633,
+      3.032052516937256,
+      3.1817610263824463
+    ],
+    "median_rg_bg_pct": [
+      1.2391754388809204,
+      1.3315634727478027
+    ],
+    "brightness_by_sensor_zone": {
+      "center": {
+        "pairs": 277,
+        "median_pct": 3.516730546951294
+      },
+      "side": {
+        "pairs": 325,
+        "median_pct": 2.9759316444396973
+      },
+      "corner": {
+        "pairs": 325,
+        "median_pct": 6.204338550567627
+      }
+    }
+  },
+  "corrected": {
+    "pairs": 325,
+    "median_brightness_pct": 0.98332975448232,
+    "median_rgb_pct": [
+      1.2645482878136483,
+      1.1312123207120388,
+      1.3261920305092867
+    ],
+    "median_rg_bg_pct": [
+      1.23917544602025,
+      1.3315634757595811
+    ],
+    "brightness_by_sensor_zone": {
+      "center": {
+        "pairs": 277,
+        "median_pct": 0.963887364969219
+      },
+      "side": {
+        "pairs": 325,
+        "median_pct": 0.9869241867116688
+      },
+      "corner": {
+        "pairs": 325,
+        "median_pct": 1.0144726622919347
+      }
+    }
+  },
+  "policy": "Same original channels multiplied by one gain before stitching, float32"
+}

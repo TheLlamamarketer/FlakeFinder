@@ -1,0 +1,73 @@
+model,scope,z_measured_um,z_estimated_um,error_um,accepted,flags,frames,edges
+Pooled,complete repeat,624.85,624.85,0.0,False,boundary,1,8
+Directional empirical,complete repeat,624.85,624.85,0.0,False,boundary,1,8
+Pooled,complete repeat,624.85,624.85,0.0,False,boundary,1,8
+Directional empirical,complete repeat,624.85,624.85,0.0,False,boundary,1,8
+Pooled,complete repeat,625.05,625.09,0.04000000000007731,True,,1,8
+Directional empirical,complete repeat,625.05,625.09,0.04000000000007731,True,,1,8
+Pooled,complete repeat,625.05,625.09,0.04000000000007731,True,,1,8
+Directional empirical,complete repeat,625.05,625.0500000000001,1.1368683772161603e-13,True,,1,8
+Pooled,complete repeat,625.25,625.33,0.08000000000004093,True,,1,8
+Directional empirical,complete repeat,625.25,625.29,0.03999999999996362,True,,1,8
+Pooled,complete repeat,625.25,625.33,0.08000000000004093,True,,1,8
+Directional empirical,complete repeat,625.25,625.29,0.03999999999996362,True,,1,8
+Pooled,complete repeat,625.45,625.49,0.03999999999996362,True,,1,8
+Directional empirical,complete repeat,625.45,625.49,0.03999999999996362,True,,1,8
+Pooled,complete repeat,625.45,625.49,0.03999999999996362,True,,1,8
+Directional empirical,complete repeat,625.45,625.49,0.03999999999996362,True,,1,8
+Pooled,complete repeat,625.65,625.73,0.08000000000004093,True,,1,8
+Directional empirical,complete repeat,625.65,625.69,0.04000000000007731,True,,1,8
+Pooled,complete repeat,625.65,625.69,0.04000000000007731,True,,1,8
+Directional empirical,complete repeat,625.65,625.69,0.04000000000007731,True,,1,8
+Pooled,complete repeat,625.85,625.89,0.03999999999996362,True,,1,8
+Directional empirical,complete repeat,625.85,625.85,0.0,True,,1,8
+Pooled,complete repeat,625.85,625.85,0.0,True,,1,8
+Directional empirical,complete repeat,625.85,625.85,0.0,True,,1,8
+Pooled,complete repeat,626.25,626.33,0.08000000000004093,True,,1,8
+Directional empirical,complete repeat,626.25,626.33,0.08000000000004093,True,,1,8
+Pooled,complete repeat,626.25,626.29,0.03999999999996362,True,,1,8
+Directional empirical,complete repeat,626.25,626.29,0.03999999999996362,True,,1,8
+Pooled,complete repeat,626.45,626.49,0.03999999999996362,True,,1,8
+Directional empirical,complete repeat,626.45,626.49,0.03999999999996362,True,,1,8
+Pooled,complete repeat,626.45,626.49,0.03999999999996362,True,,1,8
+Directional empirical,complete repeat,626.45,626.49,0.03999999999996362,True,,1,8
+Pooled,complete repeat,626.65,626.65,0.0,True,,1,8
+Directional empirical,complete repeat,626.65,626.65,0.0,True,,1,8
+Pooled,complete repeat,626.65,626.65,0.0,True,,1,8
+Directional empirical,complete repeat,626.65,626.65,0.0,True,,1,8
+Pooled,complete repeat,626.85,626.8100000000001,-0.03999999999996362,True,,1,8
+Directional empirical,complete repeat,626.85,626.85,0.0,True,,1,8
+Pooled,complete repeat,626.85,626.8100000000001,-0.03999999999996362,True,,1,8
+Directional empirical,complete repeat,626.85,626.85,0.0,True,,1,8
+Pooled,complete repeat,627.05,627.05,0.0,True,,1,8
+Directional empirical,complete repeat,627.05,627.05,0.0,True,,1,8
+Pooled,complete repeat,627.05,627.05,0.0,True,,1,8
+Directional empirical,complete repeat,627.05,627.05,0.0,True,,1,8
+Pooled,complete repeat,627.25,627.21,-0.03999999999996362,True,,1,8
+Directional empirical,complete repeat,627.25,627.21,-0.03999999999996362,True,,1,8
+Pooled,complete repeat,627.25,627.21,-0.03999999999996362,True,,1,8
+Directional empirical,complete repeat,627.25,627.21,-0.03999999999996362,True,,1,8
+Pooled,held-out Z,625.05,625.0500000000001,1.1368683772161603e-13,True,,1,8
+Directional empirical,held-out Z,625.05,625.0500000000001,1.1368683772161603e-13,True,,1,8
+Pooled,held-out Z,625.05,625.0500000000001,1.1368683772161603e-13,True,,1,8
+Directional empirical,held-out Z,625.05,625.0500000000001,1.1368683772161603e-13,True,,1,8
+Pooled,held-out Z,625.45,625.45,0.0,True,,1,8
+Directional empirical,held-out Z,625.45,625.45,0.0,True,,1,8
+Pooled,held-out Z,625.45,625.45,0.0,True,,1,8
+Directional empirical,held-out Z,625.45,625.45,0.0,True,,1,8
+Pooled,held-out Z,625.85,625.85,0.0,True,,1,8
+Directional empirical,held-out Z,625.85,625.85,0.0,True,,1,8
+Pooled,held-out Z,625.85,625.85,0.0,True,,1,8
+Directional empirical,held-out Z,625.85,625.85,0.0,True,,1,8
+Pooled,held-out Z,626.25,626.25,0.0,True,,1,8
+Directional empirical,held-out Z,626.25,626.25,0.0,True,,1,8
+Pooled,held-out Z,626.25,626.25,0.0,True,,1,8
+Directional empirical,held-out Z,626.25,626.25,0.0,True,,1,8
+Pooled,held-out Z,626.65,626.65,0.0,True,,1,8
+Directional empirical,held-out Z,626.65,626.65,0.0,True,,1,8
+Pooled,held-out Z,626.65,626.69,0.04000000000007731,True,,1,8
+Directional empirical,held-out Z,626.65,626.69,0.04000000000007731,True,,1,8
+Pooled,held-out Z,627.05,627.05,0.0,True,,1,8
+Directional empirical,held-out Z,627.05,627.09,0.04000000000007731,True,,1,8
+Pooled,held-out Z,627.05,627.05,0.0,True,,1,8
+Directional empirical,held-out Z,627.05,627.05,0.0,True,,1,8

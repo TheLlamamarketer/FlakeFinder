@@ -1,0 +1,12 @@
+{
+  "2026-11-30/filter-cross50/560-nm/164821161/stack/stack.json": {
+    "wavelength_nm": 560,
+    "journal_wavelength_nm": 580,
+    "reason": "Operator confirmed the 560 nm filter was used. The 580 nm journal text was a typo."
+  },
+  "560(1).zip": {
+    "wavelength_nm": 560,
+    "journal_wavelength_nm": 580,
+    "reason": "Operator confirmed the 560 nm filter was used. The 580 nm journal text was a typo."
+  }
+}
