@@ -6,6 +6,7 @@
 - [2 December microscope maps and color analysis](calibration/2026-12-02_offline_analysis/external_handoff/REPORT.md) · [Detector and flat-field follow-up](calibration/2026-12-02_offline_analysis/followup_handoff/REPORT.md)
 - [3 December directional diffraction results and figures](calibration/2026-12-03_optical_model/directional/REPORT.md)
 - [4 December candidate coordinates](calibration/2026-12-02_offline_analysis/dec04-revisits/candidate-revisit-coordinates.csv) · [Frozen 20× detector](calibration/2026-12-02_offline_analysis/detection-20x/analysis.json) · [20× flat-field profile](calibration/2026-12-02_offline_analysis/flatfield-profile-20x/profile.json) and [companion gain map](calibration/2026-12-02_offline_analysis/flatfield-profile-20x/shared-gain.npy)
+- Full detector candidate tables are available as [20× CSV ZIP](calibration/2026-12-02_offline_analysis/detection-20x/candidates.csv.zip) and [50× CSV ZIP](calibration/2026-12-02_offline_analysis/detection-50x/candidates.csv.zip). Each archive contains the original `candidates.csv`.
 
 ## Earlier results
 
