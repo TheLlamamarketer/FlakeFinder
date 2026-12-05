@@ -198,7 +198,8 @@ def test_friday_cli_workflow_acquires_and_revisits(tmp_path, monkeypatch):
                    "--local-xy", *limits, "--local-z", *zrange)
             if label in ("A0", "A1"):
                 ff("stack", folder/label, folder/f"{label}_stack", "--half", 1.2 if mag == 50 else 4,
-                   "--step", .2 if mag == 50 else .5, "--envelope", envelope, "--approve-motion")
+                   "--step", .2 if mag == 50 else .5, "--envelope", envelope, "--approve-motion",
+                   *(("--stationary",) if mag == 20 else ()))
                 stack = folder/f"{label}_stack"
                 assert (stack/"best_sample.png").exists()
                 assert not list(stack.glob("full_*")) and list(stack.glob("roi_*.tif"))
