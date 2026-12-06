@@ -17,6 +17,12 @@ By default, the checkout's parent contains `flakefinder-data` for new runs, `fla
 
 ## Boundaries and focus
 
+Register reusable substrate JSON with `substrate-profile PROFILE.json`, then pass its ID to `register --substrate-profile ID`. The JSON uses `schema_version: 1` and requires `id` and `base_material`. Optional fields include oxide material, oxide thickness and its uncertainty in nanometres, surface treatment, fabrication notes, optical model references and default imaging profiles.
+
+Run `session-check MOUNT OBSERVATION` to compare a supplied recorded pose with the latest qualified surface. The command separately reports an unmeasured surface, mismatched mounting or optical profile, or XY outside the calibrated hull. A compatible observation supports an interpolated height in the recorded profile. Motion approval and clearance follow the existing workflow.
+
+The launcher also exposes `focus-stack`, `cross-map`, `surface-survey` and `camera-rate` through the attended service. Run `cross-map-plan` or `surface-survey-plan` offline to review a saved plan.
+
 For a prepared optics calibration and marked edge images, run `.\ff.ps1 boundary $mount $points $optics --objective 5`. The analyzer checks the mounting, objective, optical profile and rotary pose. Two sufficiently separated marks per side support corner inference. Partial geometry remains visible in session status.
 
 Use `edge-candidates OVERVIEW OUTPUT` to find perimeter candidates in a saved coarse overview. It reuses the measured image-to-stage transform and records whether the boundary came from the image fit or operator-confirmed corners. Review the output before using its edge targets. `objective-calibration`, `motion-envelope`, `raster-plan` and `route-plan` expose the existing preparation commands through the same launcher.

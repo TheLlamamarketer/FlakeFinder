@@ -9,6 +9,7 @@ import numpy as np
 from flakefinder.hardware.camera import NikonCamera
 from flakefinder.imaging.images import write_json
 from flakefinder.storage.local_output import local_run_path
+from flakefinder.runtime import checkpoint
 
 
 def measure(camera, exposure, seconds):
@@ -22,7 +23,11 @@ def measure(camera, exposure, seconds):
         raise RuntimeError(f"Camera did not report requested exposure {exposure} us")
     times = [perf_counter()]
     ids = [first["frame_number"]]
+    next_checkpoint = times[0] + .5
     while times[-1]-times[0] < seconds:
+        if times[-1] >= next_checkpoint:
+            checkpoint("measuring camera rate")
+            next_checkpoint = times[-1] + .5
         m = camera.next_frame().metadata
         times.append(perf_counter())
         if any(m[k] != first[k] for k in ("exposure_us","exposure_mode","gain","mode","width","height","color")):
@@ -37,12 +42,12 @@ def measure(camera, exposure, seconds):
                 arrival_ms=(1000*(np.array(times)-times[0])).tolist())
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--ms", type=float, nargs="+", default=[40,20,10,5,2,80,40])
     p.add_argument("--seconds", type=float, default=10)
     p.add_argument("--output-root", type=Path)
-    args = p.parse_args()
+    args = p.parse_args(argv)
     if not 1 <= args.seconds <= 300 or not all(.1 <= t <= 1000 for t in args.ms):
         p.error("Use 1..300 seconds and exposures of 0.1..1000 ms")
     out = local_run_path("camera_rate",args.output_root)
@@ -58,6 +63,7 @@ def main():
                 raise ValueError("Set manual exposure and trigger off in the project viewer first")
             try:
                 for ms in args.ms:
+                    checkpoint("before camera exposure change")
                     row = measure(camera,round(ms*1000),args.seconds)
                     result["runs"].append(row)
                     write_json(path,result)

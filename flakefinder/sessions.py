@@ -27,6 +27,9 @@ def database(path=None):
         db.executescript('''
           CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, started TEXT NOT NULL, note TEXT);
           CREATE TABLE IF NOT EXISTS chips(id TEXT PRIMARY KEY, substrate TEXT, material TEXT);
+          CREATE TABLE IF NOT EXISTS substrate_profiles(id TEXT PRIMARY KEY, profile TEXT NOT NULL);
+          CREATE TABLE IF NOT EXISTS chip_substrates(chip TEXT PRIMARY KEY REFERENCES chips,
+            profile TEXT NOT NULL REFERENCES substrate_profiles);
           CREATE TABLE IF NOT EXISTS mounts(id TEXT PRIMARY KEY, session TEXT REFERENCES sessions,
             chip TEXT REFERENCES chips, support TEXT, x_mm REAL, y_mm REAL, created TEXT NOT NULL);
           CREATE TABLE IF NOT EXISTS boundaries(id INTEGER PRIMARY KEY, mount TEXT REFERENCES mounts,
@@ -46,7 +49,28 @@ def start(db,note):
     return uid
 
 
-def register(db,session,chip,mount,support,xy,substrate=None,material=None):
+def store_substrate_profile(db, path):
+    profile = json.loads(Path(path).read_bytes())
+    if not isinstance(profile,dict) or profile.get('schema_version')!=1:
+        raise ValueError('Provide a substrate profile with schema_version 1')
+    for key in ('id','base_material'):
+        if not isinstance(profile.get(key),str) or not profile[key].strip():
+            raise ValueError(f'Substrate profile requires a nonempty {key}')
+    for key in ('oxide_thickness_nm','oxide_thickness_uncertainty_nm'):
+        value=profile.get(key)
+        if value is not None and (type(value) not in (int,float) or not math.isfinite(value) or value<0):
+            raise ValueError(f'{key} must be a nonnegative finite number or null')
+    if profile.get('oxide_thickness_nm') is not None and not profile.get('oxide_material'):
+        raise ValueError('Specify oxide_material when a thickness is recorded')
+    payload=json.dumps(profile,sort_keys=True,allow_nan=False)
+    old=db.execute('SELECT profile FROM substrate_profiles WHERE id=?',(profile['id'],)).fetchone()
+    if old and old[0]!=payload:
+        raise ValueError('This substrate profile ID already exists. Use a new ID for a changed profile.')
+    db.execute('INSERT OR IGNORE INTO substrate_profiles VALUES(?,?)',(profile['id'],payload))
+    return profile
+
+
+def register(db,session,chip,mount,support,xy,substrate=None,material=None, *, substrate_profile=None):
     if not all(s and s.strip() for s in (chip,mount,support)) or not all(map(math.isfinite,xy)):
         raise ValueError('Enter chip, mounting, support and a finite approximate XY in mm')
     old = db.execute('SELECT substrate,material FROM chips WHERE id=?',(chip,)).fetchone()
@@ -57,10 +81,17 @@ def register(db,session,chip,mount,support,xy,substrate=None,material=None):
     else:
         db.execute('UPDATE chips SET substrate=coalesce(substrate,?), material=coalesce(material,?) WHERE id=?',
                    (substrate,material,chip))
+    if substrate_profile:
+        link=db.execute('SELECT profile FROM chip_substrates WHERE chip=?',(chip,)).fetchone()
+        if link and link[0]!=substrate_profile:
+            raise ValueError('Physical chip already has a different substrate profile')
+        if not db.execute('SELECT 1 FROM substrate_profiles WHERE id=?',(substrate_profile,)).fetchone():
+            raise ValueError('Unknown substrate profile')
+        db.execute('INSERT OR IGNORE INTO chip_substrates VALUES(?,?)',(chip,substrate_profile))
     db.execute('INSERT INTO mounts VALUES(?,?,?,?,?,?,?)',(mount,session,chip,support,*xy,timestamp()))
 
 
-def register_point(db,session,chip,mount,support,point,substrate,material):
+def register_point(db,session,chip,mount,support,point,substrate,material, *, substrate_profile=None):
     point=Path(point)
     if point.is_dir():
         point=point/'observation.json'
@@ -68,7 +99,7 @@ def register_point(db,session,chip,mount,support,point,substrate,material):
     d=json.loads(raw)
     if d['mounting_id']!=mount:
         raise ValueError('Selected observation belongs to another mounting')
-    register(db,session,chip,mount,support,d['stage_mm'],substrate,material)
+    register(db,session,chip,mount,support,d['stage_mm'],substrate,material,substrate_profile=substrate_profile)
     db.execute('INSERT INTO supplies VALUES(?,?,?)',(mount,str(point.resolve()),hashlib.sha256(raw).hexdigest()))
 
 
@@ -172,6 +203,7 @@ def describe(db,session):
     for path in sorted(folder.glob('*/events.jsonl')):
         first = last = {}
         survey = None
+        destinations = []
         with path.open(encoding='utf8') as stream:
             for line in stream:
                 try:
@@ -185,6 +217,8 @@ def describe(db,session):
                 last = row
                 if row.get('event')=='optics_readback':
                     survey=row['readback']
+                if row.get('event')=='dataset_destination':
+                    destinations.append(row['path'])
         if not first:
             continue
         state = last.get('event')
@@ -192,8 +226,9 @@ def describe(db,session):
         latest = max(latest,updated)
         workflows.append(dict(directory=str(path.parent), workflow=first.get('workflow'),
                               host=first.get('host'), argv=first.get('argv'), updated=updated,
+                              working_directory=first.get('working_directory'),
                               status=state if state in ('completed','cancelled','failed') else 'no_terminal_event',
-                              historical_optics_readback=survey))
+                              historical_optics_readback=survey, dataset_destinations=destinations))
     for table in ('mounts','boundaries','surfaces'):
         source = 'mounts' if table=='mounts' else f'{table} JOIN mounts ON mounts.id={table}.mount'
         date = db.execute(f'SELECT max({table}.created) FROM {source} WHERE mounts.session=?',(session,)).fetchone()[0]
@@ -212,12 +247,67 @@ def status(db,session):
         row=db.execute('SELECT result FROM boundaries WHERE mount=? ORDER BY id DESC LIMIT 1',(mount,)).fetchone()
         perimeter=json.loads(row[0]) if row else {}
         recorded_surface = json.loads(surface[1]) if surface else {}
+        profile=db.execute('SELECT p.profile FROM chip_substrates c JOIN substrate_profiles p ON c.profile=p.id '
+                           'WHERE c.chip=?',(chip,)).fetchone()
         result.append(dict(boundary='four_sides' if perimeter.get('chip_to_stage') else
                            ('partial' if perimeter.get('verified_sides') else 'unmeasured'),mount=mount,chip=chip,support=support, approximate_xy_mm=[x,y],
-                           substrate=substrate,material=material,
+                           substrate=substrate,material=material,substrate_profile=json.loads(profile[0]) if profile else None,
                            boundary_evidence=perimeter or None,
                            surface=recorded_surface.get('status','unmeasured'),
                            surface_evidence=recorded_surface or None,
                            profile=json.loads(surface[0]) if surface else None,
                            current_hardware='requires live readback'))
     return result
+
+
+def check_observation(db, mount, path):
+    """Evaluate profile and interpolation coverage using a supplied pose journal."""
+    from flakefinder.hardware.camera import processing_codes, white_balance_codes
+
+    if not db.execute('SELECT 1 FROM mounts WHERE id=?',(mount,)).fetchone():
+        raise ValueError('Unknown mounting')
+    source = Path(path)
+    if source.is_dir():
+        source = source/'observation.json'
+    raw = source.read_bytes()
+    obs = json.loads(raw)
+    record = db.execute('SELECT profile,result FROM surfaces WHERE mount=? ORDER BY id DESC LIMIT 1',
+                        (mount,)).fetchone()
+    result = dict(mount=mount, observation=str(source.resolve()),
+                  observation_sha256=hashlib.sha256(raw).hexdigest(),
+                  observation_utc=obs.get('utc'), mismatches=[], predicted_z_um=None)
+    if not record or obs.get('mounting_id')!=mount:
+        result['status']='unmeasured' if not record else 'mounting_mismatch'
+        return result
+    expected, evidence = map(json.loads,record)
+    if evidence['status']!='interior_verified':
+        return {**result, 'status':'surface_review_needed'}
+    meta = obs['metadata']
+    actual = dict(objective=obs['objective'],slot=obs['slot'],illumination=obs.get('illumination'),
+                  rotation=obs.get('stage_rotation_deg'),rotation_unit=obs.get('stage_rotation_unit_code'),
+                  gamma=obs.get('gamma'),exposure_us=meta.get('exposure_us'),gain=meta.get('gain'),
+                  format=meta.get('color_format'),wb=list(white_balance_codes(meta)),processing=processing_codes(meta),
+                  image_profile={key:meta.get(key) for key in expected.get('image_profile',{})})
+    for key in actual:
+        if key == 'rotation' and actual[key] is not None and expected.get(key) is not None:
+            if abs(actual[key]-expected[key]) <= .02:
+                continue
+        if actual[key] != expected.get(key):
+            result['mismatches'].append(key)
+    if not expected.get('image_profile') or any(v is None for v in expected['image_profile'].values()):
+        result['mismatches'].append('incomplete_recorded_image_profile')
+    if result['mismatches']:
+        return {**result, 'status':'profile_mismatch'}
+
+    model = evidence['model']
+    edge = np.array([site['xy'] for site in evidence['sites'] if site['role']=='edge'])
+    hull = ConvexHull(edge[model['inliers']])
+    xy = np.asarray(obs['stage_mm'],float)
+    if xy.shape!=(2,) or not np.isfinite(xy).all():
+        raise ValueError('Observation must contain finite XY readback in mm')
+    if np.any(hull.equations[:,:2] @ xy + hull.equations[:,2] > 1e-9):
+        return {**result, 'status':'outside_calibrated_hull'}
+    a,b,c = model['coefficients']
+    dx,dy = xy-model['origin_xy']
+    return {**result, 'status':'compatible_observation', 'predicted_z_um':float(a*dx+b*dy+c),
+            'scope':'Recorded optical profile and spatial coverage'}

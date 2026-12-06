@@ -27,6 +27,10 @@ def attended():
     return _active is not None
 
 
+def run_directory():
+    return _active['directory'] if _active else None
+
+
 def atomic_operation(label):
     """Keep coordinated native operations together until both axes settle."""
     def decorate(function):
@@ -80,7 +84,7 @@ def request(db, uid, action):
 def event(name, **detail):
     if _active:
         with _gate, (_active['directory']/'events.jsonl').open('a',encoding='utf8') as stream:
-            stream.write(json.dumps(dict(time_unix=time.time(),event=name,**detail),allow_nan=False)+'\n')
+            stream.write(json.dumps(dict(schema_version=1,time_unix=time.time(),event=name,**detail),allow_nan=False)+'\n')
 
 
 class Cancelled(RuntimeError):
@@ -217,7 +221,8 @@ def run(label, directory, function, *, retain_owner=False, argv=None):
                 db.execute("UPDATE runs SET status='failed',operation='previous owner exited' WHERE id=?",(old['id'],))
             db.execute('INSERT INTO runs VALUES(?,?,?,?,?,?,?,?)',
                        (uid,label,'starting','waiting for viewer',None,0,str(directory),time.time()))
-        event('starting',workflow=label,argv=list(argv if argv is not None else sys.argv),host=socket.gethostname())
+        event('starting',workflow=label,argv=list(argv if argv is not None else sys.argv),
+              host=socket.gethostname(),working_directory=str(Path.cwd()))
         status='failed'
         try:
             ensure_viewer()

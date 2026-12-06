@@ -13,7 +13,9 @@ from . import ownership
 from .runtime import connection
 from .workspace import ROOT
 
-LIVE = {'capture','manual','point','stack','route','raster','optics-status','camera-series','spectra','flatfield'}
+from .cli import LIVE_WORKFLOWS
+
+LIVE = {'capture', 'optics-status', *LIVE_WORKFLOWS}
 
 
 def job_arguments(argv):

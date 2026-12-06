@@ -14,6 +14,23 @@ OFFLINE_WORKFLOWS = {
     'objective-calibration': ('flakefinder.workflows.friday', 'objectives'),
     'raster-plan': ('flakefinder.workflows.predicted_raster', 'plan'),
     'route-plan': ('flakefinder.workflows.friday', 'route-plan'),
+    'surface-survey-plan': ('flakefinder.workflows.sample_surface', 'plan'),
+    'cross-map-plan': ('flakefinder.workflows.recover_map', 'plan'),
+}
+
+LIVE_WORKFLOWS = {
+    'manual': ('flakefinder.diagnostics.cli', 'view'),
+    'spectra': ('flakefinder.workflows.filter_reflectance', None),
+    'flatfield': ('flakefinder.workflows.flatfield_profiles', 'capture-manual'),
+    'camera-series': ('flakefinder.workflows.color_test', None),
+    'raster': ('flakefinder.workflows.predicted_raster', 'run'),
+    'route': ('flakefinder.workflows.friday', 'route-run'),
+    'point': ('flakefinder.workflows.friday', 'point'),
+    'stack': ('flakefinder.workflows.friday', 'stack'),
+    'focus-stack': ('flakefinder.workflows.run_focus_stack', None),
+    'cross-map': ('flakefinder.workflows.recover_map', 'scan'),
+    'surface-survey': ('flakefinder.workflows.sample_surface', 'capture'),
+    'camera-rate': ('flakefinder.workflows.camera_rate', None),
 }
 
 
@@ -40,7 +57,7 @@ def capture(directory,count,timeout, *, dll=None, index=None, raw=False):
                 if (white_balance_codes(frame.metadata),processing_codes(frame.metadata))!=profile:
                     raise RuntimeError('Delivered color profile changed during the burst')
             name=f'frame_{i+1:04d}'
-            metadata={**frame.metadata,'segment':segment,'frame_index':i+1}
+            metadata={**frame.metadata,'schema_version':1,'segment':segment,'frame_index':i+1}
             write_tiff(directory/(name+'.tif'),frame.pixels,metadata)
             write_json(directory/(name+'.json'),metadata)
             if raw:
@@ -78,8 +95,14 @@ def parser():
     pose.add_argument('--point',type=Path,help='Use recorded stage XY and mounting from a stationary observation')
     p.add_argument('--substrate')
     p.add_argument('--material')
+    p.add_argument('--substrate-profile',help='Link the physical chip to a registered substrate profile ID')
+    p=commands.add_parser('substrate-profile',help='Register a reusable versioned substrate profile from JSON')
+    p.add_argument('source',type=Path)
     p=commands.add_parser('session-show',help='Inspect mounting and surface evidence')
     p.add_argument('session')
+    p=commands.add_parser('session-check',help='Compare a fresh observation with a recorded surface')
+    p.add_argument('mount')
+    p.add_argument('observation',type=Path)
     p=commands.add_parser('boundary',help='Measure mounting corners from marked edges and matching optics')
     p.add_argument('mount')
     p.add_argument('points',type=Path)
@@ -101,12 +124,18 @@ def parser():
                            ('objective-calibration','Evaluate measured objective offsets from saved data'),
                            ('raster-plan','Prepare a predicted raster from saved observations'),
                            ('route-plan','Prepare a survey or revisit from saved observations'),
+                           ('surface-survey-plan','Review a saved surface-survey recipe'),
+                           ('cross-map-plan','Review a saved cross-grid recipe'),
                            ('manual','Open established interactive DS-Fi3 and stage controls'),
                            ('spectra','Acquire the existing filter-reflectance sequence'),
                            ('flatfield','Acquire an operator-positioned flat-field grid'),
                            ('camera-series','Measure stationary exposure, gain, white balance, noise or stability'),
                            ('point','Record a stationary mounted sample and instrument pose'),
                            ('stack','Acquire the existing motion-envelope-checked single-site stack'),
+                           ('focus-stack','Acquire a standalone bounded focus stack'),
+                           ('cross-map','Acquire a reviewed cross grid'),
+                           ('surface-survey','Acquire a reviewed sample-surface survey'),
+                           ('camera-rate','Measure delivered full-frame rate at specified exposures'),
                            ('raster','Execute an existing approved predicted-raster plan'),
                            ('route','Execute a previously prepared survey or revisit route')]:
         commands.add_parser(name,help=help_text,add_help=False)
@@ -121,8 +150,7 @@ def main(argv=None, *, in_service=False):
     else:
         attached = None
     command=argv[0] if argv else None
-    forwarded=command in OFFLINE_WORKFLOWS or command in (
-        'manual','point','stack','raster','route','camera-series','spectra','flatfield')
+    forwarded=command in OFFLINE_WORKFLOWS or command in LIVE_WORKFLOWS
     a=parser().parse_args(argv[:1] if forwarded else argv)
     command=a.command
     from . import service
@@ -163,21 +191,27 @@ def main(argv=None, *, in_service=False):
         with a.output.open('x',encoding='utf8') as stream:
             json.dump(result,stream,indent=2,allow_nan=False)
         print(a.output)
-    elif command in ('session-new','register','session-show','surface','boundary'):
+    elif command in ('session-new','register','session-show','session-check','surface','boundary','substrate-profile'):
         from . import sessions
         with sessions.database() as db:
             if command=='session-new':
                 print(sessions.start(db,a.note))
+            elif command=='substrate-profile':
+                emit(sessions.store_substrate_profile(db,a.source))
             elif command=='register':
                 if a.point:
-                    sessions.register_point(db,a.session,a.chip,a.mount,a.support,a.point,a.substrate,a.material)
+                    sessions.register_point(db,a.session,a.chip,a.mount,a.support,a.point,a.substrate,a.material,
+                                            substrate_profile=a.substrate_profile)
                 else:
-                    sessions.register(db,a.session,a.chip,a.mount,a.support,a.xy_mm,a.substrate,a.material)
+                    sessions.register(db,a.session,a.chip,a.mount,a.support,a.xy_mm,a.substrate,a.material,
+                                      substrate_profile=a.substrate_profile)
                 emit(sessions.describe(db,a.session))
             elif command=='boundary':
                 emit(sessions.boundary(db,a.mount,a.points,a.optics,a.objective))
             elif command=='surface':
                 emit(sessions.calibrate(db,a.mount,a.layout))
+            elif command=='session-check':
+                emit(sessions.check_observation(db,a.mount,a.observation))
             else:
                 emit(sessions.describe(db,a.session))
     elif command=='view':
@@ -196,26 +230,13 @@ def main(argv=None, *, in_service=False):
             def workflow(directory):
                 return capture(directory,a.frames,a.timeout,dll=a.dll,index=a.index,raw=a.raw)
         else:
-            if command=='manual':
-                from flakefinder.diagnostics.cli import main as execute
-                args=['view',*argv[1:]]
-            elif command=='spectra':
-                from flakefinder.workflows.filter_reflectance import main as execute
-                args=argv[1:]
-            elif command=='flatfield':
-                from flakefinder.workflows.flatfield_profiles import main as execute
-                args=['capture-manual',*argv[1:]]
-            elif command=='camera-series':
-                from flakefinder.workflows.color_test import main as execute
-                args=argv[1:]
-                if args and args[0] not in ('--help','-h','exposure','gain','white-balance','one-push','noise-burst','dark','flat','stability'):
-                    raise ValueError('Select a physical camera-series mode or use --help')
-            elif command=='raster':
-                from flakefinder.workflows.predicted_raster import main as execute
-                args=['run',*argv[1:]]
-            else:
-                from flakefinder.workflows.friday import main as execute
-                args=['route-run' if command=='route' else command,*argv[1:]]
+            from importlib import import_module
+            module, action = LIVE_WORKFLOWS[command]
+            execute = import_module(module).main
+            args = ([action] if action else []) + argv[1:]
+            if command=='camera-series' and args and args[0] not in (
+                    '--help','-h','exposure','gain','white-balance','one-push','noise-burst','dark','flat','stability'):
+                raise ValueError('Select a physical camera-series mode or use --help')
             if any(arg in ('--help','-h') for arg in args):
                 return execute(args)
             if command=='manual':

@@ -46,7 +46,10 @@ def parser():
     return p
 
 
+def main(argv=None):
+    from flakefinder.workflows.focus_experiment import main as collect
+    return collect(parser().parse_args(argv))
+
+
 if __name__ == '__main__':
-    args = parser().parse_args()
-    from flakefinder.workflows.focus_experiment import main
-    raise SystemExit(main(args))
+    raise SystemExit(main())

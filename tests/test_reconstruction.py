@@ -24,8 +24,13 @@ def test_import_compatibility_and_runtime_dll():
 def test_sessions_require_independent_matching_evidence(tmp_path):
     with sessions.database(tmp_path/'sessions.db') as db:
         session=sessions.start(db,'synthetic offline test')
-        sessions.register(db,session,'chip','mount-A','fixture',[0.,0.])
+        substrate=tmp_path/'substrate.json'
+        substrate.write_text(json.dumps(dict(schema_version=1,id='synthetic-profile',base_material='Si',
+                                            oxide_material='SiO2',oxide_thickness_nm=90)))
+        sessions.store_substrate_profile(db,substrate)
+        sessions.register(db,session,'chip','mount-A','fixture',[0.,0.],substrate_profile='synthetic-profile')
         sessions.register(db,session,'chip','mount-B','fixture',[1.,1.])
+        assert all(m['substrate_profile']['id']=='synthetic-profile' for m in sessions.status(db,session))
         sites=[]
         for i,(x,y) in enumerate([(0,0),(1,0),(1,1),(0,1),(.4,.6)]):
             z=2*x+3*y
@@ -33,7 +38,8 @@ def test_sessions_require_independent_matching_evidence(tmp_path):
             data=dict(mounting_id='mount-A',status='complete',stage_mm=[x,y],objective=50,objective_slot=4,
                       illumination='synthetic BF',log_sigma_px=2.,stage_rotation_deg=0.,stage_rotation_unit_code=2,
                       log_backend='opencv_cached',reference_metadata=dict(exposure_us=100,gain=2,color_format='RGB24',
-                      sdk_image_info_hex='00'*256),focus={'log_energy':peaks},
+                      sdk_image_info_hex='00'*256,width=32,height=32,mode=1,roi_left=1,roi_top=1,
+                      exposure_mode=2,trigger_mode=0),focus={'log_energy':peaks},
                       frames=[dict(x_mm=x,y_mm=y),dict(x_mm=x,y_mm=y)])
             path=tmp_path/f'stack-{i}.json'
             path.write_text(json.dumps(data))
@@ -43,6 +49,18 @@ def test_sessions_require_independent_matching_evidence(tmp_path):
         layout.write_text(json.dumps(spec))
         assert sessions.calibrate(db,'mount-A',layout)['status']=='interior_verified'
         assert [x['surface'] for x in sessions.status(db,session)]==['interior_verified','unmeasured']
+        point=tmp_path/'observation.json'
+        reading=dict(mounting_id='mount-A',objective=50,slot=4,illumination='synthetic BF',
+                     stage_rotation_deg=0.,stage_rotation_unit_code=2,stage_mm=[.4,.6],
+                     metadata=data['reference_metadata'])
+        point.write_text(json.dumps(reading))
+        checked=sessions.check_observation(db,'mount-A',point)
+        assert checked['status']=='compatible_observation'
+        assert checked['predicted_z_um']==pytest.approx(2.6)
+        point.write_text(json.dumps({**reading,'stage_mm':[2.,.6]}))
+        assert sessions.check_observation(db,'mount-A',point)['status']=='outside_calibrated_hull'
+        point.write_text(json.dumps({**reading,'illumination':'synthetic DF'}))
+        assert sessions.check_observation(db,'mount-A',point)['mismatches']==['illumination']
         with pytest.raises(ValueError):
             sessions.calibrate(db,'mount-B',layout)
         spec['sites'][-1]['stack']=spec['sites'][0]['stack']
