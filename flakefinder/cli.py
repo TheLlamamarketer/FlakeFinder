@@ -86,6 +86,10 @@ def parser():
     p=commands.add_parser('view',help='Observe a live experiment or review saved images and journals')
     p.add_argument('--saved',type=Path,nargs='?',const=True,
                    help='Browse the configured history or open a saved folder, image or journal offline')
+    p=commands.add_parser('optics-compare',help='Compare saved read-only Nikon surveys without hardware')
+    p.add_argument('before',type=Path)
+    p.add_argument('after',type=Path)
+    p.add_argument('--restored',type=Path,help='Optional survey after returning to the starting setting')
     p=commands.add_parser('tango-status',help='Read Tango firmware identity, axis units, state, and native position')
     p.add_argument('--port',default='COM7')
     p.add_argument('--baud',type=int,default=9600)
@@ -185,6 +189,9 @@ def main(argv=None, *, in_service=False):
         return service.submit((['--session',attached] if attached else [])+argv)
     if command=='serve':
         service.serve()
+    elif command=='optics-compare':
+        from .hardware.optics import compare
+        emit(compare(a.before,a.after,a.restored))
     elif command=='service-status':
         emit(service.status())
     elif command=='service-stop':

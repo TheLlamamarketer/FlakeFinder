@@ -12,3 +12,18 @@ Each step uses a new output directory. Record the mounting, optics, camera setti
 | Surface-guided raster and 20x to 50x revisit | Use `raster-plan` and `route-plan` with reviewed mounting-specific evidence, verified cross-objective calibration and an approved route. Run a small attended pilot first. | Compare predicted and refocused heights with held-out targets, check physically reacquired landing and report overlap registration. Record the full timing and profile. |
 
 Stop on unexpected movement, stale or absent position feedback, a profile mismatch, or loss of exclusive ownership. A pause in a motion workflow still requires a new start with fresh preflight. Runtime-mediated manual intervention and automatic BF/DF actuation remain separate qualification work. [Hardware evidence](hardware_capabilities.md) ? [Operating procedure](operation.md)
+
+
+## Aperture and illumination readback
+
+Run `optics-status` in the same session before and after each operator change. Save the before, changed and returned run directories. The observer's **Review saved files** opens each `optics.json`. Compare the saved surveys on either workstation with this command.
+
+```powershell
+.\ff.cmd optics-compare BEFORE AFTER --restored RETURNED
+```
+
+- **Epi aperture.** In confirmed brightfield, check that `EpiApertureStop.IsMounted` reads true and that `Value`, `ApertureStop`, their reported unit and limits are available. At a cleared stationary pose, use the microscope's A.S. control for one small change and return to the original setting. Compare aperture readbacks, lamp, objective and Z. Record the observed pupil or image change at fixed camera settings.
+- **Darkfield.** Record a fresh BF baseline. With clearance verified and the focus interlock in effect, use the established attended microscope control to select DF. Verify the optical state independently, then take another survey. Return to BF under the approved procedure if the instrument state and clearance still permit it. Compare `Presets.ObservationMode`, aperture, cassette, lamp, shutter, objective and Z. A preset code can change while the reported hardware stays unchanged. Stop the sequence if Z or the objective changes unexpectedly.
+- **Other accessories.** A mounted lamp, ND filter, cassette, shutter or DIC prism can report state through the existing survey. Record unavailable and unchanged fields. Qualify an accessory individually before enabling software writes.
+
+The Nikon type information declares a writable `IEpiApertureStop.ApertureStop` and a writable `IPresets.ObservationMode`. It also declares `ApplyPresets` as a separate method. These checks qualify the physical hardware and report effects of the operator change. Direct aperture and BF/DF writes through FlakeFinder still need an attended test under separate approval. [Nikon and LabVIEW evidence](labview_analysis/OFFLINE_VENDOR_AUDIT.md)

@@ -14,7 +14,7 @@ ACCESSORIES = {
     'EpiLamp': ('IsOn','Voltage'),
     'DiaLamp': ('IsOn','Voltage'),
     'NDFilter': ('Position','Transmission'),
-    'EpiApertureStop': ('ApertureStop',),
+    'EpiApertureStop': ('ApertureStop','Value','Unit','LowerLimit','UpperLimit','ValuePerUnit','CompensationRatio'),
     'EpiShutter': ('IsOpened','IsSupportedOpenWithTimer'),
     'DICPrism': ('DICPosition','IsOutOfPosition','PhaseDifference'),
 }
@@ -71,6 +71,43 @@ def snapshot(owner):
     result['preset_observation_mode']=mode
     result['physical_illumination']='unverified'
     return result
+
+
+def compare(before_path, after_path, restored_path=None):
+    """Compare reported values from an attended optical experiment offline."""
+    paths = dict(before=before_path, after=after_path)
+    if restored_path is not None:
+        paths['restored'] = restored_path
+    records = {}
+    sources = {}
+    for label, path in paths.items():
+        path = Path(path)
+        if path.is_dir():
+            path /= 'optics.json'
+        record = json.loads(path.read_bytes())
+        if record['connected'].get('value') != 1 or record['simulation'].get('value') != 0:
+            raise ValueError(f'Physical Nikon controller not confirmed in {path}')
+        records[label] = record
+        sources[label] = dict(path=str(path.resolve()), utc=record['utc'])
+
+    fields = [('preset_observation_mode', None)]
+    fields.extend((name, prop) for name, props in ACCESSORIES.items() for prop in ('IsMounted', *props))
+    readings = {}
+    for name, prop in fields:
+        values = {label: row.get(name, {})
+                  for label, row in records.items()}
+        if prop is not None:
+            values = {label: row.get(prop, {'status':'unavailable'}) for label, row in values.items()}
+        values = {label: row or {'status':'unavailable'} for label, row in values.items()}
+        before, after = (values[key] for key in ('before','after'))
+        compared = before.get('status') == after.get('status') == 'read'
+        change = ('changed' if before['value'] != after['value'] else 'unchanged') if compared else 'unavailable'
+        item = dict(change=change, readings=values)
+        if 'restored' in values and before.get('status') == values['restored'].get('status') == 'read':
+            item['matches_baseline_after_return'] = before['value'] == values['restored']['value']
+        readings[name + ('.' + prop if prop else '')] = item
+    return dict(sources=sources, changed_fields=[key for key, row in readings.items() if row['change']=='changed'],
+                readings=readings, physical_illumination='requires independent observation')
 
 
 def survey(directory):
