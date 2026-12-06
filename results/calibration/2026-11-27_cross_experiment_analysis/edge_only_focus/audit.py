@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from analyze import (cv2, design, edges, estimate_focus, fit_model, load_rgb, metrics,
                      read_csv, read_json, serialize, stats, write_csv)
 from map_view import cross_lattice, map_data
-from Nikon_test.calibration.objective_review import width_at_ratio
+from flakefinder.calibration.objective_review import width_at_ratio
 
 MANUAL = "Manual · 12 edges"
 STRICT = "Original gate · 6 edges"

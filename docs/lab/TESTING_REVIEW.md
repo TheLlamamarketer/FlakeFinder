@@ -1,7 +1,7 @@
 # Review of microscope testing and the 17 November results
 
 Subsequent work: a new compact focus experiment is described in
-[FOCUS_STACK_WALKTHROUGH.md](../../Nikon_test/FOCUS_STACK_WALKTHROUGH.md). The audit
+[FOCUS_STACK_WALKTHROUGH.md](FOCUS_STACK_WALKTHROUGH.md). The audit
 below records findings before that implementation; no new hardware outcome is
 implied by the later code changes.
 
@@ -25,7 +25,7 @@ The successful ±1 µm experiment is described in the user's supplied review req
 
 The three `deployed_source.zip` files in the first visit were compared with current source, ignoring CRLF/LF differences. The only substantive difference is `calibration/lab_commission.py`: the deployed storage benchmark guards division by zero when a write duration is zero; the current repository copy does not. The saved archive matters: attributing the current unguarded expression to the successful lab storage run would be wrong. These archives include NikonLV.py but do not snapshot NikonFocus.py, TangoStage.py or the command sequence used in the operator's separate movement experiment.
 
-Earlier results are summarized in [the 16 November report](../../Nikon_test/reports/2026-11-16/RESULTS.md). They are historical evidence, not a substitute for the new measurements. Dates/times in JSONL use UTC; the visit names use local time, so apparent one-hour offsets should not be interpreted as a sequencing error.
+Earlier results are summarized in [the 16 November report](reports/2026-11-16/RESULTS.md). They are historical evidence, not a substitute for the new measurements. Dates/times in JSONL use UTC; the visit names use local time, so apparent one-hour offsets should not be interpreted as a sequencing error.
 
 ## What the new results actually say
 
@@ -45,7 +45,7 @@ Initial readout was **1549.1**, later comparisons **66.65**. These are observati
 
 Before explicit connection, `Device.Connected=0` coexists with readable Z. With `--connect`, `Device.Connect()` succeeds and `Connected` changes to 1 while position stays 66.65; `LastResponse` after connecting is `aVEN2:V3.20`. Thus `Connected=0` alone is not an appropriate veto of all coordinate evidence. Static readback might still be cached; these reports do not prove its freshness. The user-reported move/readback experiment is stronger evidence of functional control than these status flags.
 
-The current guide already says GetActiveObject can legitimately fail, but [lab_commission.py](../../Nikon_test/calibration/lab_commission.py), `lab_check`, returns failure unless **every** route is complete. A documented optional route becomes an effective mandatory success condition. The summary should have said “Z readable using generated and Dispatch; active-object attachment unavailable.”
+The current guide already says GetActiveObject can legitimately fail, but [lab_commission.py](../../flakefinder/diagnostics/lab_commission.py), `lab_check`, returns failure unless **every** route is complete. A documented optional route becomes an effective mandatory success condition. The summary should have said “Z readable using generated and Dispatch; active-object attachment unavailable.”
 
 ### Z-watch: two successes, one genuinely failed session
 
@@ -63,7 +63,7 @@ Repeated identical errors did not add 135 independent pieces of information. Aft
 
 ### “Timeout” traces are not automatically hangs
 
-In the reviewed version, [lab_commission.py](../../Nikon_test/calibration/lab_commission.py), `worker`, installed `faulthandler.dump_traceback_later(30, repeat=True)` unconditionally. That version dumped a traceback every 30 seconds regardless of progress. The successful first Z watch contains two such “Timeout” messages, pointing at the watch's ordinary sleep. Its final result is complete. The [18 November investigation](../../Nikon_test/reports/2026-11-18_CAMERA_CRASH.md) identified Python traceback routines in the Windows crash records and removed periodic sampling. Fatal logging and the parent timeout are still enabled.
+In the reviewed version, [lab_commission.py](../../flakefinder/diagnostics/lab_commission.py), `worker`, installed `faulthandler.dump_traceback_later(30, repeat=True)` unconditionally. That version dumped a traceback every 30 seconds regardless of progress. The successful first Z watch contains two such “Timeout” messages, pointing at the watch's ordinary sleep. Its final result is complete. The [18 November investigation](reports/2026-11-18_CAMERA_CRASH.md) identified Python traceback routines in the Windows crash records and removed periodic sampling. Fatal logging and the parent timeout are still enabled.
 
 A periodic trace is a debugging sample, not a proof of a stalled operation. Calling the file `hang_trace.txt` and describing last-START/timeout inspection without this distinction makes the evidence misleading. The parent subprocess deadline is a different mechanism and does enforce a duration bound.
 
@@ -128,7 +128,7 @@ Local caching and three repeated writes per mode are insufficient to certify sus
 
 ### It did not establish a behavioral baseline first
 
-The original wrapper preferred a separate COM path and mount-state gating. The follow-up did improve matters: [z_diagnostics.py](../../Nikon_test/calibration/z_diagnostics.py), `open_owner`, explicitly uses the same generated `NikonLv()` constructor as NikonFocus. It would be inaccurate to say it never tried the existing interface. But it stopped at broad getters/route comparisons and did not give the operator a concise, authorized test of the actual existing NikonFocus functions.
+The original wrapper preferred a separate COM path and mount-state gating. The follow-up did improve matters: [z_diagnostics.py](../../flakefinder/hardware/z_diagnostics.py), `open_owner`, explicitly uses the same generated `NikonLv()` constructor as NikonFocus. It would be inaccurate to say it never tried the existing interface. But it stopped at broad getters/route comparisons and did not give the operator a concise, authorized test of the actual existing NikonFocus functions.
 
 Avoiding imports that create hardware objects at home was reasonable. Turning that into a reason to replace the working lab sequence with extensive introspection was not. The `motion.py` docstring says never to import NikonFocus because it creates a COM object on import; that is a context-specific execution concern, not evidence that its runtime behavior is unsuitable. The old TangoStage module defines serial helper functions; its mere import does not itself open COM7. The guide's broad “Tango import side effects” explanation overstates what this file currently does.
 
@@ -138,15 +138,15 @@ The suite was designed to issue no movement. It therefore could not establish mo
 
 [NikonFocus.py](../../2d-finder/shared/hardware/NikonFocus.py), `MoveZRelative`/`MoveZAbsolute`, multiplies micrometre command values by 20. `ZPosition` returns `Position()` unchanged. The new readouts show `Unit=um`, `ValuePerUnit=20`, and the reported move experiment is consistent with command and readback values using different scales.
 
-[motion.py](../../Nikon_test/calibration/motion.py), `NikonZ.position_um`, divides Position by `z_units_per_um`; `check_target` multiplies commands by that same factor. With factor 20, a readback of 78.15 is interpreted as 3.9075 µm. Factor 1 would avoid that division but would no longer preserve the existing movement-command scaling. **A single factor cannot express the observed asymmetric convention.** Exact absolute-command semantics still deserve explicit confirmation; do not “fix” this by guessing a configuration value.
+[motion.py](../../flakefinder/hardware/motion.py), `NikonZ.position_um`, divides Position by `z_units_per_um`; `check_target` multiplies commands by that same factor. With factor 20, a readback of 78.15 is interpreted as 3.9075 µm. Factor 1 would avoid that division but would no longer preserve the existing movement-command scaling. **A single factor cannot express the observed asymmetric convention.** Exact absolute-command semantics still deserve explicit confirmation; do not “fix” this by guessing a configuration value.
 
-[test_motion_acquisition.py](../../Nikon_test/tests/test_motion_acquisition.py), `test_z_property_units_and_quantization`, sets fake `drive.Position = raw` after a raw command. It verifies the wrapper's assumption against a fake built from the same assumption. This is why a passing mock test did not protect against a hardware-unit mismatch. No automated motion should be promoted on the strength of that test.
+[test_motion_acquisition.py](../../tests/instrument/test_motion_acquisition.py), `test_z_property_units_and_quantization`, sets fake `drive.Position = raw` after a raw command. It verifies the wrapper's assumption against a fake built from the same assumption. This is why a passing mock test did not protect against a hardware-unit mismatch. No automated motion should be promoted on the strength of that test.
 
 The old implementation is not automatically correct in every function either: `ZAbort` calls `Abort()`, while the generated interface/current wrapper exposes `AbortZ`; `ZSpeed` uses `Zdrive` spelling. Neither abort nor speed was demonstrated by the successful ±1 µm test. Preserve working movement behavior and validate other methods individually.
 
 ### Infrastructure criticisms: what is supported and what is not
 
-- **Hardcoded C: output:** not supported as stated for the follow-up runner. [run_followup.py](../../Nikon_test/run_followup.py) defaults to environment-derived `LOCALAPPDATA` (fallback OS temp) and accepts `--output`. The problem is fragmented storage conventions, not a literal username-specific C: path. Small durable reports should default into the repository; large scratch images need a separate configurable location.
+- **Hardcoded C: output:** not supported as stated for the follow-up runner. [run_followup.py](../../flakefinder/workflows/run_followup.py) defaults to environment-derived `LOCALAPPDATA` (fallback OS temp) and accepts `--output`. The problem is fragmented storage conventions, not a literal username-specific C: path. Small durable reports should default into the repository; large scratch images need a separate configurable location.
 - **Network image writes:** confirmed. Saved arguments select `Z:\...\results\...`; reference/snapshot images were saved there. The new guide recommended local output, but the saved execution used repository output. The API offers one output directory rather than separately routing reports and images. The intentional storage comparison is not an accidental network write.
 - **Reruns:** exclusive image creation and `new_run_directory(... exist_ok=False)` correctly prevent overwriting. Fixed child names require manually choosing a new visit/subfolder; defaults timestamp only to seconds. This is an ergonomics defect, not evidence that safe reruns are impossible.
 - **Verbosity:** `Evidence.attempt` emits START and OK/FAILED for each getter, flushes console output and opens/appends/closes the JSONL file every time. The two successful watches each generate 435 event records; the failed watch generates 272, including 135 full exception records. Network log writes and traceback construction add observer overhead. The nominal 0.5 s watch loop achieved only 72 samples over roughly a minute because sleep is added after calls/logging.

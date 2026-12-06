@@ -1,8 +1,8 @@
 # Offline microscope diffraction calibration
 
-The [signed-edge diffraction follow-up](directional/REPORT.md) keeps the eight cross segments separate and tests source imbalance, coma and astigmatism. The [Friday, 4 December execution plan](../../../Nikon_test/DECEMBER_04_LAB_PLAN.md) specifies the experiments that can separate the remaining physical explanations.
+The [signed-edge diffraction follow-up](directional/REPORT.md) keeps the eight cross segments separate and tests source imbalance, coma and astigmatism. The [Friday, 4 December execution plan](../../../docs/lab/DECEMBER_04_LAB_PLAN.md) specifies the experiments that can separate the remaining physical explanations.
 
-The archive confirms **560 nm** for run `164821161`. The erroneous 580 nm text was corrected in the active `stack.json`. Its previous bytes are preserved in `stack.before-wavelength-correction.json`, and the separately acquired `165217248` remains **580 nm**. The correction registry also covers the exact legacy name `560(1).zip`. [Wavelength metadata](../../../optical_model/wavelength_corrections.json)
+The archive confirms **560 nm** for run `164821161`. The erroneous 580 nm text was corrected in the active `stack.json`. Its previous bytes are preserved in `stack.before-wavelength-correction.json`, and the separately acquired `165217248` remains **580 nm**. The correction registry also covers the exact legacy name `560(1).zip`. [Wavelength metadata](../../../flakefinder/optics/wavelength_corrections.json)
 
 ## What the archive supports
 
@@ -77,13 +77,13 @@ Use the project Python environment from the repository root. Choose a new output
 $archive = 'C:/Users/Alexander/Documents/Uni/Bachelor/FlakeFinder Data'
 $result = 'results/calibration/optical-replay'
 $material = 'results/calibration/2026-12-02_offline_analysis'
-python -m optical_model.prepare $archive "$result/profiles"
-python -m optical_model.validate "$result/profiles" "$result/validation" --archive $archive
-python -m optical_model.summarize "$result/profiles" "$result/validation" "$result/figures"
-python -m optical_model.same_cross $archive "$result/same-cross-baseline"
-python -m optical_model.same_cross $archive "$result/same-cross" --baseline "$result/same-cross-baseline"
-python -m optical_model.spectral_check $archive "$result/spectral-recheck"
-python -m optical_model.scene "$result/validation/fit.json" "$result/material-contrasts" --material-reference $material
-python -m optical_model.flake_trial $material "$result/validation/fit.json" "$result/flake"
-python -m pytest Nikon_test/tests/test_optical_model.py -q
+python -m flakefinder.optics.prepare $archive "$result/profiles"
+python -m flakefinder.optics.validate "$result/profiles" "$result/validation" --archive $archive
+python -m flakefinder.optics.summarize "$result/profiles" "$result/validation" "$result/figures"
+python -m flakefinder.optics.same_cross $archive "$result/same-cross-baseline"
+python -m flakefinder.optics.same_cross $archive "$result/same-cross" --baseline "$result/same-cross-baseline"
+python -m flakefinder.optics.spectral_check $archive "$result/spectral-recheck"
+python -m flakefinder.optics.scene "$result/validation/fit.json" "$result/material-contrasts" --material-reference $material
+python -m flakefinder.optics.flake_trial $material "$result/validation/fit.json" "$result/flake"
+python -m pytest tests/instrument/test_optical_model.py -q
 ```

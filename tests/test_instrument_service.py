@@ -21,7 +21,7 @@ from pathlib import Path
 from flakefinder import cli, runtime, service
 import sys
 socket.gethostname=lambda:'bolotin18'
-def synthetic_frame_job(directory,count,timeout):
+def synthetic_frame_job(directory,count,timeout,**options):
     assert count==2
     runtime.event('synthetic_protocol_test',frames=count)
     (directory/'synthetic.txt').write_text('Synthetic protocol fixture; no acquisition performed.')

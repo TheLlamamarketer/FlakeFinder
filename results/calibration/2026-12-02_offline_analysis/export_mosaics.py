@@ -1,4 +1,4 @@
-﻿import argparse
+import argparse
 import hashlib
 import json
 import sys
@@ -10,8 +10,8 @@ import numpy as np
 import tifffile
 
 sys.path.insert(0, str(Path.cwd()))
-from Nikon_test.reports.monday_products import render
-from Nikon_test.reports.overlap_registration import refine_raster, saved_field
+from flakefinder.analysis.monday_products import render
+from flakefinder.analysis.overlap_registration import refine_raster, saved_field
 
 
 def source_map(archive, output, mag):

@@ -2,7 +2,7 @@
 
 The fast 50× grid's saved images reveal two effects. Increasing the LoG filter scale preserved focus fits under injected noise and shifted the clean-data peaks. Measuring each RGB channel independently exposed a repeatable **0.60 µm median gap between the red and green score peaks** on the archived crosses. That gap is three times the fast recipe's Z spacing.
 
-[Comparison figure](noise_and_color.png) · [Per-sweep results](noise_and_color.json) · [Replay script](../../../Nikon_test/reports/replay_noise_and_color.py)
+[Comparison figure](noise_and_color.png) · [Per-sweep results](noise_and_color.json) · [Replay script](../../../flakefinder/analysis/replay_noise_and_color.py)
 
 ## Synthetic measurements with known answers
 
@@ -34,5 +34,5 @@ The replay used **324 scored 512 × 512 crops** from the 18 forward and reverse 
 From the repository root, point the module at the saved fast-grid directory and give it a new output path.
 
 ```powershell
-python -m Nikon_test.reports.replay_noise_and_color "C:/Users/Alexander/Documents/Uni/Bachelor/FlakeFinder_2026-11-20/take_home/03_fast_3x3" "results/calibration/2026-11-20_session/noise_and_color_repeat.json"
+python -m flakefinder.analysis.replay_noise_and_color "C:/Users/Alexander/Documents/Uni/Bachelor/FlakeFinder_2026-11-20/take_home/03_fast_3x3" "results/calibration/2026-11-20_session/noise_and_color_repeat.json"
 ```

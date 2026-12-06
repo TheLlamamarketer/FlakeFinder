@@ -20,11 +20,11 @@ from scipy.optimize import least_squares
 from scipy.spatial import ConvexHull, Delaunay
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from Nikon_test.calibration.focus import estimate_focus, tenengrad
-from Nikon_test.calibration.focus_experiment import log_energy
-from Nikon_test.calibration.friday_route import detect, patch_energy, survey_candidates
-from Nikon_test.calibration.images import gray
-from Nikon_test.calibration.map_recipe import objective_for
+from flakefinder.imaging.focus import estimate_focus, tenengrad
+from flakefinder.workflows.focus_experiment import log_energy
+from flakefinder.workflows.friday_route import detect, patch_energy, survey_candidates
+from flakefinder.imaging.images import gray
+from flakefinder.calibration.map_recipe import objective_for
 
 
 def read_json(path):

@@ -1,4 +1,4 @@
-﻿# Physical Z timing and 3 × 3 grid review
+# Physical Z timing and 3 × 3 grid review
 
 20 November 2026, BOLOTIN18, Nikon DS-Fi3 RGB24 at 2880 × 2048, 60 ms manual exposure, gain 200, slot 4 at 50×. All timing trials started on grid site r002_c002 at X 43.5349 mm, Y 22.1230 mm and Z 625.40 µm. The stage returned to that position.
 

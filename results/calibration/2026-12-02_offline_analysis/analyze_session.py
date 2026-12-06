@@ -1,4 +1,4 @@
-﻿"""Offline summaries of the 2 December Flake Chip A archive."""
+"""Offline summaries of the 2 December Flake Chip A archive."""
 import csv
 from datetime import datetime
 import json
@@ -14,9 +14,9 @@ import numpy as np
 OUT = Path(__file__).resolve().parent
 ARCHIVE = Path(sys.argv[1])
 sys.path.insert(0, str(Path.cwd()))
-from Nikon_test.calibration.images import read_image
-from Nikon_test.reports.monday_products import frame_cadence
-from Nikon_test.predicted_raster import pair_quality
+from flakefinder.imaging.images import read_image
+from flakefinder.analysis.monday_products import frame_cadence
+from flakefinder.workflows.predicted_raster import pair_quality
 
 
 def load(name):

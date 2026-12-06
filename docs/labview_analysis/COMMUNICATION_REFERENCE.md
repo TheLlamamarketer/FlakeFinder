@@ -47,7 +47,7 @@ Historical XML values are not specimen-specific safe limits or measured pixel sc
 
 ## Camera via NIS, operator input and heating
 
-All 16 `.mac` files remain. They include `AutoCapture`, document selection, `CameraSet_Average`, auto-exposure and objective-position commands. Both batch files are retained, including their unresolved references to external ShowStatus.vbs and missing auto_capture.mac. NIS macro execution is a different route from direct DSCam acquisition. The working direct SDK files already live under `KsCamExample/` and `Nikon_test/`, outside the removed folder.
+All 16 `.mac` files remain. They include `AutoCapture`, document selection, `CameraSet_Average`, auto-exposure and objective-position commands. Both batch files are retained, including their unresolved references to external ShowStatus.vbs and missing auto_capture.mac. NIS macro execution is a different route from direct DSCam acquisition. The working direct SDK files already live under `KsCamExample/` and `flakefinder/`, outside the removed folder.
 
 Joystick main versions, shared Shuttle VI, the Shuttle button-mapping screenshot and driver installer are retained. The historical Device Manager screenshot is also retained; it shows a different camera/port configuration from the current microscope.
 

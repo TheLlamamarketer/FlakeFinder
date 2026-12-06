@@ -1,6 +1,6 @@
 # Monday preparation and offline verification
 
-[Runbook and experiment queue](MONDAY_LAB_RUNBOOK.md) · [PowerShell acquisition commands](../../Nikon_test/monday_lab.ps1)
+[Runbook and experiment queue](MONDAY_LAB_RUNBOOK.md) · [PowerShell acquisition commands](../../tools/lab/monday_lab.ps1)
 
 ## Complete paths exercised
 

@@ -2,6 +2,8 @@
 
 ## Storage
 
+The checkout holds source and documentation. Its untracked `.local/workspace.json` holds path settings, `.local/transfer.json` holds the transfer ledger, and `.local/scratch/` holds temporary development work. Open `flakefinder-archive` for historical files, `hardware-reference` for preserved vendor material, and `flakefinder-data` for new runs. Your dated lab data stays at the configured `history` location.
+
 By default, the checkout's parent contains `flakefinder-data` for new runs, `flakefinder-archive` for historical files, and `hardware-reference` for reference copies. The archived checkout is under `e0f5e44` in the latter two roots. A separate `history` location points at date-named lab acquisitions. Copy `config/workspace.example.json` to `.local/workspace.json` and edit the paths for each computer. Relative values resolve against the configuration file's directory. Environment variables `FLAKEFINDER_DATA`, `FLAKEFINDER_HISTORY`, `FLAKEFINDER_ARCHIVE` and `FLAKEFINDER_REFERENCE` override individual values. Restart an idle service after changing its configuration.
 
 ## Start a session and register a mounting

@@ -1,4 +1,4 @@
-﻿# Flake Chip A · offline follow-up
+# Flake Chip A · offline follow-up
 
 Acquired 2 December 2026. WSe₂ on 90 nm SiO₂/Si. A and C are operator-labelled monolayer and B is bilayer. The upper-edge autofocus workflow remains the first hardware priority. All work here used saved files.
 

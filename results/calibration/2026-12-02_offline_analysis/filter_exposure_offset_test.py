@@ -1,4 +1,4 @@
-﻿"""Use archived matched-filter exposure pairs to test an additive-offset explanation."""
+"""Use archived matched-filter exposure pairs to test an additive-offset explanation."""
 import csv
 from collections import defaultdict
 from pathlib import Path

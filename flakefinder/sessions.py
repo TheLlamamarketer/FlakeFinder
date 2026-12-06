@@ -73,7 +73,7 @@ def register_point(db,session,chip,mount,support,point,substrate,material):
 
 
 def boundary(db,mount,points,optics,objective):
-    from Nikon_test.calibration.chip_edges import analyze
+    from flakefinder.calibration.chip_edges import analyze
     raw=Path(optics).read_bytes()
     calibration=json.loads(raw)
     if calibration['mounting_id']!=mount:

@@ -1,4 +1,4 @@
-"""DS-Fi3 streaming using the reviewed ABI in Nikon_test/probing.py.
+"""DS-Fi3 streaming using the reviewed ABI in flakefinder/hardware/probing.py.
 
 SDK sequence follows DlgCamera.cpp: open, callback, size query, start transfer,
 image event, CAM_GetImage, stop, close, close device list.
@@ -16,7 +16,7 @@ import warnings
 import cv2
 import numpy as np
 
-from Nikon_test import probing as abi
+from flakefinder.hardware import probing as abi
 from flakefinder.trace import active_trace, span
 from flakefinder.telemetry import frame_received
 

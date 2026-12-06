@@ -17,13 +17,13 @@ test = ["pytest"]
 ff = "flakefinder.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["flakefinder*", "Nikon_test*", "optical_model*", "new_functions*"]
-exclude = ["Nikon_test.reports.2026*", "Nikon_test.tests*"]
+include = ["flakefinder*"]
 
 [tool.setuptools.package-data]
 flakefinder = ["methods.json"]
-optical_model = ["wavelength_corrections.json"]
-Nikon_test = ["DSCam.dll", "configs/*.json", "configs/*.png"]
+"flakefinder.optics" = ["wavelength_corrections.json"]
+"flakefinder.hardware" = ["DSCam.dll"]
+"flakefinder.calibration" = ["assets/*.json", "assets/*.png"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "Nikon_test/tests"]
+testpaths = ["tests"]

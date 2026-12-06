@@ -9,11 +9,11 @@ import uuid
 from .workspace import roots
 
 OFFLINE_WORKFLOWS = {
-    'edge-candidates': ('Nikon_test.monday_targets', 'find'),
-    'motion-envelope': ('Nikon_test.friday', 'envelope'),
-    'objective-calibration': ('Nikon_test.friday', 'objectives'),
-    'raster-plan': ('Nikon_test.predicted_raster', 'plan'),
-    'route-plan': ('Nikon_test.friday', 'route-plan'),
+    'edge-candidates': ('flakefinder.workflows.monday_targets', 'find'),
+    'motion-envelope': ('flakefinder.workflows.friday', 'envelope'),
+    'objective-calibration': ('flakefinder.workflows.friday', 'objectives'),
+    'raster-plan': ('flakefinder.workflows.predicted_raster', 'plan'),
+    'route-plan': ('flakefinder.workflows.friday', 'route-plan'),
 }
 
 
@@ -21,12 +21,12 @@ def emit(value):
     print(json.dumps(value,indent=2,ensure_ascii=True,allow_nan=False,default=str))
 
 
-def capture(directory,count,timeout):
+def capture(directory,count,timeout, *, dll=None, index=None, raw=False):
     from flakefinder.hardware.camera import ConstantSettings,NikonCamera,processing_codes,white_balance_codes
     from flakefinder.imaging.images import write_tiff,write_json
     from .runtime import checkpoint,event
     revision=None
-    with NikonCamera() as camera:
+    with NikonCamera(dll, index, retain_raw=raw) as camera:
         for i in range(count):
             segment=checkpoint(f'capture {i+1}/{count}',segmented=True)
             frame=camera.fresh_frame(timeout)
@@ -43,6 +43,9 @@ def capture(directory,count,timeout):
             metadata={**frame.metadata,'segment':segment,'frame_index':i+1}
             write_tiff(directory/(name+'.tif'),frame.pixels,metadata)
             write_json(directory/(name+'.json'),metadata)
+            if raw:
+                with (directory/(name+'.bin')).open('xb') as stream:
+                    stream.write(frame.raw)
             event('saved',frame=name,segment=segment)
 
 
@@ -89,6 +92,10 @@ def parser():
     p.add_argument('--frames',type=int,default=1)
     p.add_argument('--timeout',type=float,default=10)
     p.add_argument('--session',help='Attach output to an existing session')
+    p.add_argument('--output', type=Path, help='Explicit new output directory for a standalone capture')
+    p.add_argument('--dll', type=Path, help='Explicit camera SDK DLL')
+    p.add_argument('--index', type=int, help='Physical DS-Fi3 device index')
+    p.add_argument('--raw', action='store_true', help='Also retain the complete original SDK buffer')
     for name,help_text in [('edge-candidates','Find chip edges in a saved coarse overview for review'),
                            ('motion-envelope','Record operator-reviewed limits for a mounted chip'),
                            ('objective-calibration','Evaluate measured objective offsets from saved data'),
@@ -174,7 +181,7 @@ def main(argv=None, *, in_service=False):
             else:
                 emit(sessions.describe(db,a.session))
     elif command=='view':
-        from .observer import show
+        from .ui.observer import show
         show()
     else:
         from .runtime import run
@@ -184,28 +191,30 @@ def main(argv=None, *, in_service=False):
         elif command=='capture':
             if not (1<=a.frames<=1000 and 0<a.timeout<=120):
                 raise ValueError('Capture requires 1..1000 frames and a finite timeout in (0,120] s')
+            if a.output and (attached or a.session):
+                raise ValueError('A session capture uses its session directory. For an explicit output, omit --session.')
             def workflow(directory):
-                return capture(directory,a.frames,a.timeout)
+                return capture(directory,a.frames,a.timeout,dll=a.dll,index=a.index,raw=a.raw)
         else:
             if command=='manual':
-                from Nikon_test.calibration.cli import main as execute
+                from flakefinder.diagnostics.cli import main as execute
                 args=['view',*argv[1:]]
             elif command=='spectra':
-                from Nikon_test.filter_reflectance import main as execute
+                from flakefinder.workflows.filter_reflectance import main as execute
                 args=argv[1:]
             elif command=='flatfield':
-                from Nikon_test.flatfield_profiles import main as execute
+                from flakefinder.workflows.flatfield_profiles import main as execute
                 args=['capture-manual',*argv[1:]]
             elif command=='camera-series':
-                from Nikon_test.color_test import main as execute
+                from flakefinder.workflows.color_test import main as execute
                 args=argv[1:]
                 if args and args[0] not in ('--help','-h','exposure','gain','white-balance','one-push','noise-burst','dark','flat','stability'):
                     raise ValueError('Select a physical camera-series mode or use --help')
             elif command=='raster':
-                from Nikon_test.predicted_raster import main as execute
+                from flakefinder.workflows.predicted_raster import main as execute
                 args=['run',*argv[1:]]
             else:
-                from Nikon_test.friday import main as execute
+                from flakefinder.workflows.friday import main as execute
                 args=['route-run' if command=='route' else command,*argv[1:]]
             if any(arg in ('--help','-h') for arg in args):
                 return execute(args)
@@ -223,7 +232,8 @@ def main(argv=None, *, in_service=False):
             with database() as db:
                 require_session(db,session)
             location=location/'sessions'/session
-        run_dir=location/(command+'_'+datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:8])
+        run_dir=getattr(a,'output',None) or location/(command+'_'+datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:8])
+        run_dir=run_dir.resolve()
         journal_args = (['--session',attached] if attached else [])+argv
         print(run(command,run_dir,workflow,retain_owner=in_service,argv=journal_args))
     return 0

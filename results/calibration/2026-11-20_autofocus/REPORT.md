@@ -93,7 +93,7 @@ The two-image pair at each identical height measures frame-to-frame score scatte
 From the repository root, use a new output directory. The archive remains read-only.
 
 ```powershell
-python -m Nikon_test.reports.autofocus_benchmark --archive "C:/Users/Alexander/Documents/Uni/Bachelor/FlakeFinder_2026-11-20" --output "results/calibration/autofocus_replay"
+python -m flakefinder.analysis.autofocus_benchmark --archive "C:/Users/Alexander/Documents/Uni/Bachelor/FlakeFinder_2026-11-20" --output "results/calibration/autofocus_replay"
 ```
 
 Additional `--stack` paths can point to saved stack manifests. If measured Z is missing, curves use manifest frame indices and the estimates carry that unit. `--roi X Y W H` selects a different fixed feature rectangle. `frames.csv` gives measured Z, order, metadata provenance, dimensions and image load times. Join it to `scores.csv` on `run,index` for raw values. `estimates.csv` includes each fit, rejection reason and score runtime. `roi_definitions.csv` records the fixed geometry and the reference image.

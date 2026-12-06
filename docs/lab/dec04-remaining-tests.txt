@@ -42,7 +42,7 @@ freeclients
 import json,sys
 from pathlib import Path
 import pythoncom
-from Nikon_test.calibration.nikon_dispatch import open_nikon
+from flakefinder.hardware.nikon_dispatch import open_nikon
 out=Path(sys.argv[1]); result={'interfaces':[], 'libraries':[], 'errors':[]}
 def describe(info):
     row={'name':info.GetDocumentation(-1)[0], 'attributes':repr(info.GetTypeAttr()), 'members':[], 'variables':[]}
@@ -92,13 +92,13 @@ The camera profile and XYZ/R are recorded from the hardware. This is the
 same field to use in darkfield. The stack is optional if time is short.
 
 freeclients
-ff -m Nikon_test.friday point 20 "$w\BF" --mounting $mount --feature matched-flake-field --illumination 'BF broadband; lamp/aperture not recorded' --exclusive
+ff -m flakefinder.workflows.friday point 20 "$w\BF" --mounting $mount --feature matched-flake-field --illumination 'BF broadband; lamp/aperture not recorded' --exclusive
 explorer "$w\BF"
 
 Only if the observation shows a useful centered feature, and the +/-4 um
 Z range and return are physically cleared within the existing 20x envelope:
 
-ff -m Nikon_test.friday stack "$w\BF" "$w\BF-stack" --half 4 --step .5 --roi 928 512 1024 1024 --sigma 2 --stationary --full-frames --envelope $env20 --scope scan --approve-motion
+ff -m flakefinder.workflows.friday stack "$w\BF" "$w\BF-stack" --half 4 --step .5 --roi 928 512 1024 1024 --sigma 2 --stationary --full-frames --envelope $env20 --scope scan --approve-motion
 
 4. DARKFIELD REFERENCE (same field, one manual optical switch)
 Automatic BF/DF switching is NOT yet verified in the uploaded source.
@@ -108,13 +108,13 @@ objective, without changing XYZ/R. Only if the objective supports DF.
 Close the UI again before copying the block. Do not refocus yet.
 
 freeclients
-ff -m Nikon_test.friday point 20 "$w\DF" --mounting $mount --feature matched-flake-field --illumination 'DF broadband; lamp/aperture not recorded' --exclusive
+ff -m flakefinder.workflows.friday point 20 "$w\DF" --mounting $mount --feature matched-flake-field --illumination 'DF broadband; lamp/aperture not recorded' --exclusive
 $bf=Get-Content "$w\BF\observation.json" -Raw | ConvertFrom-Json
 $df=Get-Content "$w\DF\observation.json" -Raw | ConvertFrom-Json
 $bf,$df | Select-Object objective,slot,stage_mm,z_um,stage_rotation_deg,white_balance_rgb,processing | ConvertTo-Json -Depth 6
 $bf.metadata,$df.metadata | Select-Object exposure_us,gain,exposure_mode,trigger_mode | Format-Table
 explorer "$w\DF"
-python -c "from Nikon_test.friday import check_pose; from Nikon_test.calibration.objective_review import observation; from pathlib import Path; import sys; p=Path(sys.argv[1]); check_pose(observation(p/'DF'),observation(p/'BF')); print('Matched XYZ/R verified')" $w
+python -c "from flakefinder.workflows.friday import check_pose; from flakefinder.calibration.objective_review import observation; from pathlib import Path; import sys; p=Path(sys.argv[1]); check_pose(observation(p/'DF'),observation(p/'BF')); print('Matched XYZ/R verified')" $w
 if($LASTEXITCODE){throw 'BF/DF poses differ; do not treat as a matched pair'}
 
 5. DARKFIELD EXPOSURE AND STACK (optional, after successful DF capture)
@@ -127,7 +127,7 @@ If the DF image has no useful signal, this is particularly valuable.
 freeclients
 $df=Get-Content "$w\DF\observation.json" -Raw | ConvertFrom-Json
 $pose=@($df.stage_mm[0],$df.stage_mm[1],$df.z_um,$df.stage_rotation_deg)
-ff -m Nikon_test.color_test exposure --objective 20 --pose @pose --rotation-code $df.stage_rotation_unit_code --illumination 'DF broadband; lamp/aperture not recorded' --confirm-exclusive-control --output-root "$w\DF-exposure" --ms 30 60 120 240 --frames 3 --return-baseline
+ff -m flakefinder.workflows.color_test exposure --objective 20 --pose @pose --rotation-code $df.stage_rotation_unit_code --illumination 'DF broadband; lamp/aperture not recorded' --confirm-exclusive-control --output-root "$w\DF-exposure" --ms 30 60 120 240 --frames 3 --return-baseline
 
 For the DF stack, automatically choose a useful exposure from the measured
 ladder: maximize the 99th-percentile signal while keeping it below 220 DN;
@@ -137,14 +137,14 @@ exposure. The original BF exposure can be restored in section 6.
 @'
 import json,sys
 from pathlib import Path
-from Nikon_test.calibration.camera import NikonCamera,white_balance_codes,ConstantSettings
-from Nikon_test.color_test import wait_for
+from flakefinder.hardware.camera import NikonCamera,white_balance_codes,ConstantSettings
+from flakefinder.workflows.color_test import wait_for
 root=Path(sys.argv[1]); paths=list((root/'DF-exposure').rglob('results.json'))
 if len(paths)!=1: raise RuntimeError('Expected exactly one exposure results.json')
 r=json.loads(paths[0].read_text(encoding='utf-8-sig'))
 if r.get('status')!='complete': raise RuntimeError('Exposure test incomplete')
 # Use saved original TIFF pixels rather than relying on a particular stats key.
-from Nikon_test.calibration.images import read_image
+from flakefinder.imaging.images import read_image
 import numpy as np
 choices=[]
 for row in r['settings']:
@@ -161,14 +161,14 @@ with NikonCamera() as camera:
 print('DF exposure selected:',us/1000,'ms; measured p99:',q)
 '@ | python - $w
 if($LASTEXITCODE){throw 'Exposure selection failed; skip the DF stack'}
-ff -m Nikon_test.friday point 20 "$w\DF-stack-point" --mounting $mount --feature matched-flake-field --illumination 'DF broadband; lamp/aperture not recorded' --exclusive
+ff -m flakefinder.workflows.friday point 20 "$w\DF-stack-point" --mounting $mount --feature matched-flake-field --illumination 'DF broadband; lamp/aperture not recorded' --exclusive
 
 Only if the same XYZ/R is still present, the DF field has visible features,
 and the already-reviewed +/-4 um interval is physically cleared:
 
-python -c "from Nikon_test.friday import check_pose; from Nikon_test.calibration.objective_review import observation; from pathlib import Path; import sys; p=Path(sys.argv[1]); check_pose(observation(p/'DF-stack-point'),observation(p/'BF'))" $w
+python -c "from flakefinder.workflows.friday import check_pose; from flakefinder.calibration.objective_review import observation; from pathlib import Path; import sys; p=Path(sys.argv[1]); check_pose(observation(p/'DF-stack-point'),observation(p/'BF'))" $w
 if($LASTEXITCODE){throw 'DF stack pose differs from BF'}
-ff -m Nikon_test.friday stack "$w\DF-stack-point" "$w\DF-stack" --half 4 --step .5 --roi 928 512 1024 1024 --sigma 2 --stationary --full-frames --envelope $env20 --scope scan --approve-motion
+ff -m flakefinder.workflows.friday stack "$w\DF-stack-point" "$w\DF-stack" --half 4 --step .5 --roi 928 512 1024 1024 --sigma 2 --stationary --full-frames --envelope $env20 --scope scan --approve-motion
 
 6. RESTORE BRIGHTFIELD BEFORE EDGE RECOVERY
 Use the normal controller UI to restore broadband BF. Close it again.
@@ -179,8 +179,8 @@ freeclients
 @'
 import json,sys
 from pathlib import Path
-from Nikon_test.calibration.camera import NikonCamera,white_balance_codes,ConstantSettings
-from Nikon_test.color_test import wait_for
+from flakefinder.hardware.camera import NikonCamera,white_balance_codes,ConstantSettings
+from flakefinder.workflows.color_test import wait_for
 p=json.loads((Path(sys.argv[1])/'BF'/'observation.json').read_text(encoding='utf-8-sig'))
 with NikonCamera() as camera:
     f=camera.fresh_frame(); ConstantSettings().check(f)
@@ -204,7 +204,7 @@ the current camera profile intact and reads it automatically; no manual
 settings required. If the image is unusably dark/clipped, skip the stack.
 
 freeclients
-ff -m Nikon_test.friday point 50 "$w\edge-point" --mounting $mount --feature bottom-upper-surface --illumination 'BF broadband; lamp/aperture not recorded' --exclusive
+ff -m flakefinder.workflows.friday point 50 "$w\edge-point" --mounting $mount --feature bottom-upper-surface --illumination 'BF broadband; lamp/aperture not recorded' --exclusive
 $p=Get-Content "$w\edge-point\observation.json" -Raw | ConvertFrom-Json
 $p | Select-Object objective,slot,stage_mm,z_um,stage_rotation_deg,white_balance_rgb,processing | ConvertTo-Json -Depth 6
 explorer "$w\edge-point"
@@ -212,7 +212,7 @@ explorer "$w\edge-point"
 If the image shows upper-surface texture in the central area and the entire
 +/-2 um stack and return are cleared by the existing 50x envelope:
 
-ff -m Nikon_test.friday stack "$w\edge-point" "$w\edge-stack" --half 2 --step .2 --roi 928 512 1024 1024 --sigma 2 --stationary --full-frames --envelope $env50 --scope scan --approve-motion
+ff -m flakefinder.workflows.friday stack "$w\edge-point" "$w\edge-stack" --half 2 --step .2 --roi 928 512 1024 1024 --sigma 2 --stationary --full-frames --envelope $env50 --scope scan --approve-motion
 Get-Content "$w\edge-stack\SUMMARY.md"
 
 This is a diagnostic focus stack, not a qualified edge-plane reconstruction.

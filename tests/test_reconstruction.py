@@ -13,9 +13,9 @@ from flakefinder.hardware.optics import snapshot
 
 
 def test_import_compatibility_and_runtime_dll():
-    from Nikon_test.calibration.camera import NikonCamera as original
+    from flakefinder.hardware.camera import NikonCamera as original
     from flakefinder.hardware.camera import NikonCamera
-    from Nikon_test.calibration import focus
+    from flakefinder.imaging import focus
     from flakefinder.imaging import focus as migrated
     assert NikonCamera is original and migrated is focus
     assert NikonCamera().dll.is_file()

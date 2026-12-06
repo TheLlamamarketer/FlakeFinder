@@ -1,4 +1,4 @@
-﻿# Flake Chip A · 2 December 2026
+# Flake Chip A · 2 December 2026
 
 ## Scope and sample
 

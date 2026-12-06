@@ -1,4 +1,4 @@
-﻿"""Fresnel power budget for WSe2 / 90 nm SiO2 / Si at the filter labels.
+"""Fresnel power budget for WSe2 / 90 nm SiO2 / Si at the filter labels.
 
 WSe2 n,k from Hsu et al. (doi:10.1002/adom.201900239), authors' data via
 refractiveindex.info WSe2/Hsu-{1L,2L}, linearly interpolated. Si n,k from

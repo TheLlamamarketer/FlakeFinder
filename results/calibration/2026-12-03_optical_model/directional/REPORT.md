@@ -61,7 +61,7 @@ The full-image LoG replay renders all omitted heights and all scored repeat heig
 - **Specimen structure versus camera-fixed optics.** Rotate the same physical cross under a separately cleared route and rematch its physical edges. If oblique astigmatism is the priority, an approximately 45° orientation samples a part of the angular model that near-axis edges constrain poorly.
 - **Repeatability and reference Z.** Acquire the missing complete 560 nm repeat and a matched white-light repeat. Keep a common measured Z bracket, both approach directions and interleaved reference images. Record geometry, aperture and delivered camera settings.
 
-Use the [Friday, 4 December execution plan](../../../../Nikon_test/DECEMBER_04_LAB_PLAN.md#directional-diffraction-at-50). All analysis was offline.
+Use the [Friday, 4 December execution plan](../../../../docs/lab/DECEMBER_04_LAB_PLAN.md#directional-diffraction-at-50). All analysis was offline.
 
 ## Reproduce from the saved archive
 
@@ -70,7 +70,7 @@ $archive = 'C:/Users/Alexander/Documents/Uni/Bachelor/FlakeFinder Data'
 $input = 'results/calibration/2026-12-03_optical_model/profiles'
 $output = 'results/calibration/directional-replay'
 foreach ($band in @('white','540','560','600')) {
-    python -m optical_model.directional_replay $archive $input "$output/$band" --band $band
+    python -m flakefinder.optics.directional_replay $archive $input "$output/$band" --band $band
 }
-python -m optical_model.directional_figures $archive $input $output --image-focus
+python -m flakefinder.optics.directional_figures $archive $input $output --image-focus
 ~~~

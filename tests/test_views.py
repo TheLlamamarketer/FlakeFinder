@@ -5,7 +5,7 @@ import unittest
 import cv2
 import numpy as np
 
-from new_functions.compare_views import (template_registration, image_stats,
+from flakefinder.detection.compare_views import (template_registration, image_stats,
                                       calibrated_candidates)
 
 

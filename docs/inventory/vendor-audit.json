@@ -1,0 +1,4578 @@
+{
+  "labview": {
+    "binary_components": 42,
+    "indexed_components": 42,
+    "graph": {
+      "Nikon Main v5-3.vi": {
+        "sha256": "8452ba8fccf0755f201f9212d53bba89e98fe52e06780da8c139f98f0fb3152a",
+        "references": {
+          "nikong.vi": [
+            "Transfer system 5-3/Transfer System/NikonG.vi"
+          ],
+          "joystickg_shuttlepro.vi": [
+            "Transfer system 5-3/Transfer System/JoystickG_shuttlepro.vi"
+          ],
+          "quickposab-g.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/QuickPosAB-G.vi",
+            "Transfer system 5-3/Transfer System/QuickPosAB-G.vi"
+          ],
+          "nikon initial setup sa.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/Nikon Initial Setup SA.vi"
+          ],
+          "signalsg.vi": [
+            "Transfer system 5-3/Transfer System/SignalsG.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/01_ Joystick Main v1.vi": {
+        "sha256": "bc58580cca67d58b0fd944eea16955cf4fe50b8112afa2808e931e2a10373004",
+        "references": {
+          "joystickg_shuttlepro.vi": [
+            "Transfer system 5-3/Transfer System/JoystickG_shuttlepro.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/01_ Joystick Main v2.vi": {
+        "sha256": "dfe9ad49b210e2da6ef018970c4afa5b9b31298363313190126732c116d466b3",
+        "references": {
+          "joystickg_shuttlepro.vi": [
+            "Transfer system 5-3/Transfer System/JoystickG_shuttlepro.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/01_ Joystick Main v3.vi": {
+        "sha256": "3358100d61cdd71963a4129718cc77ce3832e095d1cf94c9f2b742f7a483f0b1",
+        "references": {
+          "signalsg.vi": [
+            "Transfer system 5-3/Transfer System/SignalsG.vi"
+          ],
+          "joystickg_shuttlepro.vi": [
+            "Transfer system 5-3/Transfer System/JoystickG_shuttlepro.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PID_mod.vi": {
+        "sha256": "2ea6ccea845fafa1eb910d6213d37982333bec805624642ca0799c9d8bd8b73d",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/Temperature Control MainVI v2.vi": {
+        "sha256": "5a5b075d5ad4d9f82dcf7135dce6e560ffb2441e8f9c574c1b1a7f2932cfb3ac",
+        "references": {
+          "pid_mod.vi": [
+            "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PID_mod.vi"
+          ],
+          "tti psu read v and i v2.vi": [
+            "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/TTi PSU Read V and I v2.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/Temperature Control MainVI v3.vi": {
+        "sha256": "3357edb09744c9ded763628eee6f014964afa073903ca5591a394db5ac80efbb",
+        "references": {
+          "pid_mod.vi": [
+            "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PID_mod.vi"
+          ],
+          "tti psu read v and i v3.vi": [
+            "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/TTi PSU Read V and I v3.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/Temperature Control MainVI v5.vi": {
+        "sha256": "df5204bd21fa781736795feee33d66caa83673c6264990c39dae537fec14bb90",
+        "references": {
+          "pid_mod.vi": [
+            "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PID_mod.vi"
+          ],
+          "tti psu read v and i v3.vi": [
+            "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/TTi PSU Read V and I v3.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/Temperature Control MainVI.vi": {
+        "sha256": "8a846f9476dc5d7ae2b8be1394ecc2626141243a4318735efa2c50741e73bad1",
+        "references": {
+          "tti psu read v and i v2.vi": [
+            "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/TTi PSU Read V and I v2.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/TTi PSU Read V and I v2.vi": {
+        "sha256": "d50f7f79c73380a5b28a05753d6735a1dbda6f335682e1ae53ce288f2fc2c8ac",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/TTi PSU Read V and I v3.vi": {
+        "sha256": "868d246d99a5df781091d85d6b52523751fd13fe90b8c5c2c9b6d525a6eeecb5",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/TTi PSU Read V and I.vi": {
+        "sha256": "7b6c228b76973244e0944e878322ad29f45c494014bdc371522b488e1c443131",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/JoystickG_shuttlepro.vi": {
+        "sha256": "66021de097a7d9e646f860092665ec8c9518d3318432493c9aacf724ae7bd406",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Marzhauzer stage/Calibrate sub.vi": {
+        "sha256": "f1ec0283c51e0ffff8008b8fb8b21000ee0ffb817644c984b6e7a2750ecd5451",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Marzhauzer stage/COM scanner.vi": {
+        "sha256": "097fd46be02e6d91b8499d5c1577a8886de82ac2ed749586d3ace8e99fe3b835",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Marzhauzer stage/Control 1.ctl": {
+        "sha256": "cc4b34d5a98723900f7a5c294cd20b59f990d02f45af1892c962e1dd40f91728",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Marzhauzer stage/GoTo XY sub.vi": {
+        "sha256": "c6cebe032988f67c6ab2f06ac3141a5366b54317c963436b634236d53109bb06",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Marzhauzer stage/Initialize sub.vi": {
+        "sha256": "8db73c62cd0174b2f5fdaf059161ad3dc7cf543deff68e2d0cd1d73232e28666",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Marzhauzer stage/MarzStage XYR v02.vi": {
+        "sha256": "011f04ffe70e5bd0ca8c0cf9abb60125887542afaf7f8b2a2d7e39f3b9f0f3df",
+        "references": {
+          "initialize sub.vi": [
+            "Transfer system 5-3/Transfer System/Marzhauzer stage/Initialize sub.vi"
+          ],
+          "nikong.vi": [
+            "Transfer system 5-3/Transfer System/NikonG.vi"
+          ],
+          "quickposab-g.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/QuickPosAB-G.vi",
+            "Transfer system 5-3/Transfer System/QuickPosAB-G.vi"
+          ],
+          "read xy sub.vi": [
+            "Transfer system 5-3/Transfer System/Marzhauzer stage/Old Vis/Read XY sub.vi"
+          ],
+          "goto xy sub.vi": [
+            "Transfer system 5-3/Transfer System/Marzhauzer stage/GoTo XY sub.vi"
+          ],
+          "calibrate sub.vi": [
+            "Transfer system 5-3/Transfer System/Marzhauzer stage/Calibrate sub.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/Marzhauzer stage/MarzStage XYR v03.vi": {
+        "sha256": "8755aeefb648c703db17b75407eb84b77dcbb224444c247e1c0d021319847214",
+        "references": {
+          "nikong.vi": [
+            "Transfer system 5-3/Transfer System/NikonG.vi"
+          ],
+          "quickposab-g.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/QuickPosAB-G.vi",
+            "Transfer system 5-3/Transfer System/QuickPosAB-G.vi"
+          ],
+          "goto xy sub.vi": [
+            "Transfer system 5-3/Transfer System/Marzhauzer stage/GoTo XY sub.vi"
+          ],
+          "calibrate sub.vi": [
+            "Transfer system 5-3/Transfer System/Marzhauzer stage/Calibrate sub.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/Marzhauzer stage/MarzStage XYR v04.vi": {
+        "sha256": "a05fe1ad1474637674c9750d7c7a7cc694a622aaf4b9df5baf35fef9b948433c",
+        "references": {
+          "nikong.vi": [
+            "Transfer system 5-3/Transfer System/NikonG.vi"
+          ],
+          "quickposab-g.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/QuickPosAB-G.vi",
+            "Transfer system 5-3/Transfer System/QuickPosAB-G.vi"
+          ],
+          "joystickg_shuttlepro.vi": [
+            "Transfer system 5-3/Transfer System/JoystickG_shuttlepro.vi"
+          ],
+          "standard reply list.vi": [
+            "Transfer system 5-3/Transfer System/Marzhauzer stage/Standard reply list.vi"
+          ],
+          "goto xy sub.vi": [
+            "Transfer system 5-3/Transfer System/Marzhauzer stage/GoTo XY sub.vi"
+          ],
+          "calibrate sub.vi": [
+            "Transfer system 5-3/Transfer System/Marzhauzer stage/Calibrate sub.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/Marzhauzer stage/MarzStage XYR v05.vi": {
+        "sha256": "41de23f7ede8855ef8978906d8c7be206ba002381aa710d76702e010633787af",
+        "references": {
+          "control 1.ctl": [
+            "Transfer system 5-3/Transfer System/Marzhauzer stage/Control 1.ctl"
+          ],
+          "nikong.vi": [
+            "Transfer system 5-3/Transfer System/NikonG.vi"
+          ],
+          "quickposab-g.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/QuickPosAB-G.vi",
+            "Transfer system 5-3/Transfer System/QuickPosAB-G.vi"
+          ],
+          "joystickg_shuttlepro.vi": [
+            "Transfer system 5-3/Transfer System/JoystickG_shuttlepro.vi"
+          ],
+          "standard reply list.vi": [
+            "Transfer system 5-3/Transfer System/Marzhauzer stage/Standard reply list.vi"
+          ],
+          "signalsg.vi": [
+            "Transfer system 5-3/Transfer System/SignalsG.vi"
+          ],
+          "goto xy sub.vi": [
+            "Transfer system 5-3/Transfer System/Marzhauzer stage/GoTo XY sub.vi"
+          ],
+          "calibrate sub.vi": [
+            "Transfer system 5-3/Transfer System/Marzhauzer stage/Calibrate sub.vi"
+          ],
+          "01_ joystick main v3.vi": [
+            "Transfer system 5-3/Transfer System/01_ Joystick Main v3.vi"
+          ],
+          "nikon main v5.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/Nikon Main v5.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/Marzhauzer stage/Old Vis/Read Speed sub.vi": {
+        "sha256": "c4f68b492379e71f047f536348f2502f391e74da58de5aacd786b73100ee6c26",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Marzhauzer stage/Old Vis/Read XY sub.vi": {
+        "sha256": "25f9354c13cbd1747b820e8bc8db41300124cd51a4a414c347399d69e92b401c",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Marzhauzer stage/Standard reply list pos.vi": {
+        "sha256": "aab0d195ce46ab5f760df2e72947c51da19e0ba2ecc8b4bd7eded0ed0cd38591",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Marzhauzer stage/Standard reply list.vi": {
+        "sha256": "604783555efe7a70879506937484dfc460fe908d1955225be52e4b30bad80136",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Nikon/NewPCtest.vi": {
+        "sha256": "12a8a852f2a7f4930ade8637db38c3e0d526a63c6ef7f729929bb1d62ebf3a4c",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Nikon/Nikon Initial Setup SA.vi": {
+        "sha256": "ca876dad90aa7929420deaff8bfeeee1f9ce87faa87a3430a048200edaefc92f",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Nikon/Nikon Main v3.vi": {
+        "sha256": "a71867cbd83fa09022f009c61c775742a896461cce7ff4b5fc34bd432ad52f10",
+        "references": {
+          "quickposab-g.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/QuickPosAB-G.vi",
+            "Transfer system 5-3/Transfer System/QuickPosAB-G.vi"
+          ],
+          "nikong.vi": [
+            "Transfer system 5-3/Transfer System/NikonG.vi"
+          ],
+          "joystickg_shuttlepro.vi": [
+            "Transfer system 5-3/Transfer System/JoystickG_shuttlepro.vi"
+          ],
+          "nikon initial setup sa.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/Nikon Initial Setup SA.vi"
+          ],
+          "signalsg.vi": [
+            "Transfer system 5-3/Transfer System/SignalsG.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/Nikon/Nikon Main v4.vi": {
+        "sha256": "dc9b3637cae8ce5a6bc239ae945ad50c36752b4080ac6a718c3816d701394a5d",
+        "references": {
+          "quickposab-g.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/QuickPosAB-G.vi",
+            "Transfer system 5-3/Transfer System/QuickPosAB-G.vi"
+          ],
+          "nikong.vi": [
+            "Transfer system 5-3/Transfer System/NikonG.vi"
+          ],
+          "joystickg_shuttlepro.vi": [
+            "Transfer system 5-3/Transfer System/JoystickG_shuttlepro.vi"
+          ],
+          "nikon initial setup sa.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/Nikon Initial Setup SA.vi"
+          ],
+          "signalsg.vi": [
+            "Transfer system 5-3/Transfer System/SignalsG.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/Nikon/Nikon Main v5.vi": {
+        "sha256": "2035ef80fcddcd7c09588a53b18556e5215602edcaea3f0f684543b45529ef13",
+        "references": {
+          "quickposab-g.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/QuickPosAB-G.vi",
+            "Transfer system 5-3/Transfer System/QuickPosAB-G.vi"
+          ],
+          "nikong.vi": [
+            "Transfer system 5-3/Transfer System/NikonG.vi"
+          ],
+          "joystickg_shuttlepro.vi": [
+            "Transfer system 5-3/Transfer System/JoystickG_shuttlepro.vi"
+          ],
+          "nikon initial setup sa.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/Nikon Initial Setup SA.vi"
+          ],
+          "signalsg.vi": [
+            "Transfer system 5-3/Transfer System/SignalsG.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/Nikon/Nikon Main.vi": {
+        "sha256": "2b35d214ddd35ebb7b4d8468596ec87e9999f4c248e2f32fbe01d6148408dee5",
+        "references": {
+          "quickposab-g.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/QuickPosAB-G.vi",
+            "Transfer system 5-3/Transfer System/QuickPosAB-G.vi"
+          ],
+          "nikong.vi": [
+            "Transfer system 5-3/Transfer System/NikonG.vi"
+          ],
+          "nikon initial setup sa.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/Nikon Initial Setup SA.vi"
+          ],
+          "signalsg.vi": [
+            "Transfer system 5-3/Transfer System/SignalsG.vi"
+          ],
+          "nikon state update sa.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/Nikon State Update SA.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/Nikon/Nikon State Update SA v2.vi": {
+        "sha256": "35b2c5818154de2af75e572cef18b8f06d65be5249829335f9cfb6eb79ba9107",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Nikon/Nikon State Update SA.vi": {
+        "sha256": "4d67bd6844635c415af543b3e224d89ef9e6ef7c111abb371e1e1cef977d066b",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Nikon/OLD VIs/Close_NikonLV.vi": {
+        "sha256": "9d8106518b91af0548adcdbac59656fc0b63f4aa7e4e06732e020b3a63aade15",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Nikon/OLD VIs/Init_NikonLV.vi": {
+        "sha256": "3569c657283b1531667a05f48bc05ef290561b86afa8b85bec363ce6e0e5b960",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Nikon/OLD VIs/Nikon Initial Setup.vi": {
+        "sha256": "59fb0566eb8a36a2b87d4eca34257271aa13e02ad80157765e0bc4ca095fbafe",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/Nikon/OLD VIs/Nosepice.vi": {
+        "sha256": "66093536c01515f3c647961487899799ae022e32bf1647a0c56233ae1f30cfd3",
+        "references": {
+          "init_nikonlv.vi": [
+            "Transfer system 5-3/Transfer System/Nikon/OLD VIs/Init_NikonLV.vi"
+          ]
+        }
+      },
+      "Transfer system 5-3/Transfer System/Nikon/QuickPosAB-G.vi": {
+        "sha256": "782a39cb3d4a931c61ff7c728c4f22b3a520e404663e980452ad541fad460ebf",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/NikonG.vi": {
+        "sha256": "562882d10daae71e4c5ec96da15803e412c6511c960b9b8d303783fb887834fe",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/QuickPosAB-G.vi": {
+        "sha256": "5ba34524155187215032544f5194d712a1eab2ee8fbb9c94d1aebf0ae7319a6e",
+        "references": {}
+      },
+      "Transfer system 5-3/Transfer System/SignalsG.vi": {
+        "sha256": "c65052f0939c8a0ad49abfc77239b95bb6729b16a06d845f3f983619d246db28",
+        "references": {}
+      }
+    },
+    "duplicate_binary_names": {
+      "quickposab-g.vi": [
+        "Transfer system 5-3/Transfer System/Nikon/QuickPosAB-G.vi",
+        "Transfer system 5-3/Transfer System/QuickPosAB-G.vi"
+      ]
+    },
+    "macro_calls": {
+      "Transfer system 5-3/Transfer System/AEswich.mac": [
+        "CameraCmd_AutoExposure"
+      ],
+      "Transfer system 5-3/Transfer System/average_16.mac": [
+        "CameraSet_Average"
+      ],
+      "Transfer system 5-3/Transfer System/average_2(1).mac": [
+        "CameraSet_Average"
+      ],
+      "Transfer system 5-3/Transfer System/average_2.mac": [
+        "CameraSet_Average"
+      ],
+      "Transfer system 5-3/Transfer System/average_32.mac": [
+        "CameraSet_Average"
+      ],
+      "Transfer system 5-3/Transfer System/average_4.mac": [
+        "CameraSet_Average"
+      ],
+      "Transfer system 5-3/Transfer System/average_no(1).mac": [
+        "CameraSet_Average"
+      ],
+      "Transfer system 5-3/Transfer System/average_no.mac": [
+        "CameraSet_Average"
+      ],
+      "Transfer system 5-3/Transfer System/capture(1).mac": [
+        "ActivateDocument",
+        "AutoCapture"
+      ],
+      "Transfer system 5-3/Transfer System/capture.mac": [
+        "ActivateDocument",
+        "AutoCapture"
+      ],
+      "Transfer system 5-3/Transfer System/Nikon/lens.mac": [
+        "Stg_SetNosepieceObjectiveName"
+      ],
+      "Transfer system 5-3/Transfer System/Nikon/runCapture.bat": [],
+      "Transfer system 5-3/Transfer System/Nikon/runscript.bat": [],
+      "Transfer system 5-3/Transfer System/Nikon/SET_NIS_nosepiece100x.mac": [
+        "Stg_SetNosepiecePosition"
+      ],
+      "Transfer system 5-3/Transfer System/Nikon/SET_NIS_nosepiece10x.mac": [
+        "Stg_SetNosepiecePosition"
+      ],
+      "Transfer system 5-3/Transfer System/Nikon/SET_NIS_nosepiece20x.mac": [
+        "Stg_SetNosepiecePosition"
+      ],
+      "Transfer system 5-3/Transfer System/Nikon/SET_NIS_nosepiece50x.mac": [
+        "Stg_SetNosepiecePosition"
+      ],
+      "Transfer system 5-3/Transfer System/Nikon/SET_NIS_nosepiece5x.mac": [
+        "Stg_SetNosepiecePosition"
+      ]
+    },
+    "archived_presets": {
+      "BF": [
+        {
+          "OBSERVATION": "BF",
+          "LAMP": "EPI,---",
+          "OPTIONAL": "",
+          "MODE": "ON",
+          "NOSEPIECE": "1",
+          "APERTURE": "5.80",
+          "ILLUMINANTPRESETS": "0",
+          "APERTUREPRESETS": "0",
+          "FILTERPOSITION": "0",
+          "ISDEFAULT": "OFF",
+          "OBJECTIVELOCK": "OFF",
+          "NOSEPIECENO": "-1"
+        },
+        {
+          "OBSERVATION": "BF",
+          "LAMP": "EPI,---",
+          "OPTIONAL": "",
+          "MODE": "ON",
+          "NOSEPIECE": "2",
+          "APERTURE": "5.80",
+          "ILLUMINANTPRESETS": "0",
+          "APERTUREPRESETS": "0",
+          "FILTERPOSITION": "0",
+          "ISDEFAULT": "OFF",
+          "OBJECTIVELOCK": "OFF",
+          "NOSEPIECENO": "-1"
+        },
+        {
+          "OBSERVATION": "BF",
+          "LAMP": "EPI,---",
+          "OPTIONAL": "",
+          "MODE": "ON",
+          "NOSEPIECE": "3",
+          "APERTURE": "5.80",
+          "ILLUMINANTPRESETS": "0",
+          "APERTUREPRESETS": "0",
+          "FILTERPOSITION": "0",
+          "ISDEFAULT": "OFF",
+          "OBJECTIVELOCK": "OFF",
+          "NOSEPIECENO": "-1"
+        },
+        {
+          "OBSERVATION": "BF",
+          "LAMP": "EPI,---",
+          "OPTIONAL": "",
+          "MODE": "ON",
+          "NOSEPIECE": "4",
+          "APERTURE": "5.80",
+          "ILLUMINANTPRESETS": "0",
+          "APERTUREPRESETS": "0",
+          "FILTERPOSITION": "0",
+          "ISDEFAULT": "OFF",
+          "OBJECTIVELOCK": "OFF",
+          "NOSEPIECENO": "-1"
+        },
+        {
+          "OBSERVATION": "BF",
+          "LAMP": "EPI,---",
+          "OPTIONAL": "",
+          "MODE": "ON",
+          "NOSEPIECE": "5",
+          "APERTURE": "5.80",
+          "ILLUMINANTPRESETS": "0",
+          "APERTUREPRESETS": "0",
+          "FILTERPOSITION": "0",
+          "ISDEFAULT": "OFF",
+          "OBJECTIVELOCK": "OFF",
+          "NOSEPIECENO": "-1"
+        },
+        {
+          "OBSERVATION": "BF",
+          "LAMP": "EPI,---",
+          "OPTIONAL": "",
+          "MODE": "ON",
+          "NOSEPIECE": "6",
+          "APERTURE": "-1.00",
+          "ILLUMINANTPRESETS": "0",
+          "APERTUREPRESETS": "0",
+          "FILTERPOSITION": "0",
+          "ISDEFAULT": "OFF",
+          "OBJECTIVELOCK": "OFF",
+          "NOSEPIECENO": "-1"
+        },
+        {
+          "OBSERVATION": "BF",
+          "LAMP": "EPI,---",
+          "OPTIONAL": "",
+          "MODE": "ON",
+          "NOSEPIECE": "7",
+          "APERTURE": "-1.00",
+          "ILLUMINANTPRESETS": "0",
+          "APERTUREPRESETS": "0",
+          "FILTERPOSITION": "0",
+          "ISDEFAULT": "OFF",
+          "OBJECTIVELOCK": "OFF",
+          "NOSEPIECENO": "-1"
+        }
+      ],
+      "DF": [
+        {
+          "OBSERVATION": "DF",
+          "LAMP": "EPI,---",
+          "OPTIONAL": "",
+          "MODE": "ON",
+          "NOSEPIECE": "1",
+          "APERTURE": "5.80",
+          "ILLUMINANTPRESETS": "0",
+          "APERTUREPRESETS": "0",
+          "FILTERPOSITION": "0",
+          "ISDEFAULT": "OFF",
+          "OBJECTIVELOCK": "OFF",
+          "NOSEPIECENO": "-1"
+        },
+        {
+          "OBSERVATION": "DF",
+          "LAMP": "EPI,---",
+          "OPTIONAL": "",
+          "MODE": "ON",
+          "NOSEPIECE": "2",
+          "APERTURE": "5.80",
+          "ILLUMINANTPRESETS": "0",
+          "APERTUREPRESETS": "0",
+          "FILTERPOSITION": "0",
+          "ISDEFAULT": "OFF",
+          "OBJECTIVELOCK": "OFF",
+          "NOSEPIECENO": "-1"
+        },
+        {
+          "OBSERVATION": "DF",
+          "LAMP": "EPI,---",
+          "OPTIONAL": "",
+          "MODE": "ON",
+          "NOSEPIECE": "3",
+          "APERTURE": "5.80",
+          "ILLUMINANTPRESETS": "0",
+          "APERTUREPRESETS": "0",
+          "FILTERPOSITION": "0",
+          "ISDEFAULT": "OFF",
+          "OBJECTIVELOCK": "OFF",
+          "NOSEPIECENO": "-1"
+        },
+        {
+          "OBSERVATION": "DF",
+          "LAMP": "EPI,---",
+          "OPTIONAL": "",
+          "MODE": "ON",
+          "NOSEPIECE": "4",
+          "APERTURE": "5.80",
+          "ILLUMINANTPRESETS": "0",
+          "APERTUREPRESETS": "0",
+          "FILTERPOSITION": "0",
+          "ISDEFAULT": "OFF",
+          "OBJECTIVELOCK": "OFF",
+          "NOSEPIECENO": "-1"
+        },
+        {
+          "OBSERVATION": "DF",
+          "LAMP": "EPI,---",
+          "OPTIONAL": "",
+          "MODE": "ON",
+          "NOSEPIECE": "5",
+          "APERTURE": "5.80",
+          "ILLUMINANTPRESETS": "0",
+          "APERTUREPRESETS": "0",
+          "FILTERPOSITION": "0",
+          "ISDEFAULT": "OFF",
+          "OBJECTIVELOCK": "OFF",
+          "NOSEPIECENO": "-1"
+        },
+        {
+          "OBSERVATION": "DF",
+          "LAMP": "EPI,---",
+          "OPTIONAL": "",
+          "MODE": "ON",
+          "NOSEPIECE": "6",
+          "APERTURE": "-1.00",
+          "ILLUMINANTPRESETS": "0",
+          "APERTUREPRESETS": "0",
+          "FILTERPOSITION": "0",
+          "ISDEFAULT": "OFF",
+          "OBJECTIVELOCK": "OFF",
+          "NOSEPIECENO": "-1"
+        },
+        {
+          "OBSERVATION": "DF",
+          "LAMP": "EPI,---",
+          "OPTIONAL": "",
+          "MODE": "ON",
+          "NOSEPIECE": "7",
+          "APERTURE": "-1.00",
+          "ILLUMINANTPRESETS": "0",
+          "APERTUREPRESETS": "0",
+          "FILTERPOSITION": "0",
+          "ISDEFAULT": "OFF",
+          "OBJECTIVELOCK": "OFF",
+          "NOSEPIECENO": "-1"
+        }
+      ]
+    }
+  },
+  "nikon": {
+    "zip_entries": 4548,
+    "suffix_counts": {
+      "": 252,
+      ".bin": 4,
+      ".exe": 27,
+      ".dll": 324,
+      ".qml": 464,
+      ".qmlc": 65,
+      ".dat": 2,
+      ".svg": 2291,
+      ".xml": 196,
+      ".chm": 3,
+      ".chw": 1,
+      ".bat": 4,
+      ".msi": 3,
+      ".cab": 13,
+      ".cat": 21,
+      ".inf": 5,
+      ".sys": 4,
+      ".00": 4,
+      ".txt": 139,
+      ".21": 2,
+      ".10": 7,
+      ".30": 1,
+      ".20": 2,
+      ".ini": 5,
+      ".bmp": 1,
+      ".nlf": 1,
+      ".mac": 52,
+      ".fx": 3,
+      ".html": 2,
+      ".tif": 18,
+      ".mp4": 1,
+      ".nd2": 1,
+      ".qmltypes": 27,
+      ".conf": 6,
+      ".2": 6,
+      ".js": 5,
+      ".jsc": 3,
+      ".png": 208,
+      ".metainfo": 2,
+      ".ttf": 1,
+      ".pak": 57,
+      ".php": 15,
+      ".css": 2,
+      ".list": 1,
+      ".gif": 1,
+      ".log": 1,
+      ".ico": 1,
+      ".rtt": 2,
+      ".mdb": 1,
+      ".qm": 290,
+      ".ax": 1
+    },
+    "driver_binaries": {
+      "NIS-Elements/Drivers/LV_series/Shared/Bin/MipDeviceMsg.dll": {
+        "sha256": "31b83e9b064f4bc6bbe10b5ebc2ec11990e2850a7928c40bd8b29fec05d74823",
+        "format": "pei-x86-64",
+        "dependencies": [],
+        "exports": []
+      },
+      "NIS-Elements/Drivers/LV_series/Shared/Bin/MipParam2.dll": {
+        "sha256": "c3f3ae651df3a8299f6bee973efbb1ad8dd1eb165e9c5e55776765217c8be946",
+        "format": "pei-x86-64",
+        "dependencies": [
+          "KERNEL32.dll",
+          "USER32.dll",
+          "GDI32.dll",
+          "ADVAPI32.dll",
+          "ole32.dll",
+          "OLEAUT32.dll",
+          "COMCTL32.dll"
+        ],
+        "exports": [
+          "DllCanUnloadNow",
+          "DllGetClassObject",
+          "DllRegisterServer",
+          "DllUnregisterServer"
+        ]
+      },
+      "NIS-Elements/Drivers/LV_series/Shared/Bin/NikonLV.dll": {
+        "sha256": "515895909ba7fb834252972eed2f1b479875930c4e393c71bf1a7d7b39699c3f",
+        "format": "pei-x86-64",
+        "dependencies": [
+          "SETUPAPI.dll",
+          "VERSION.dll",
+          "imagehlp.dll",
+          "SHLWAPI.dll",
+          "KERNEL32.dll",
+          "USER32.dll",
+          "ADVAPI32.dll",
+          "ole32.dll",
+          "SHELL32.dll",
+          "OLEAUT32.dll"
+        ],
+        "exports": [
+          "DllCanUnloadNow",
+          "DllGetClassObject",
+          "DllRegisterServer",
+          "DllUnregisterServer"
+        ]
+      },
+      "NIS-Elements/v6_w32_grabber_nikon_DS-Fi3.dll": {
+        "sha256": "42d87bc3751c18522f9e5e0dc0c4d72ce3ee2845a0ca25efaf49efe36d96ba25",
+        "format": "pei-x86-64",
+        "dependencies": [
+          "v6_gnr_picture.dll",
+          "v6_gnr_picturebase.dll",
+          "v6_w32_baseui.dll",
+          "v6_w32_grabbersupport.dll",
+          "v6_gnr_grabbermanager01.dll",
+          "v6_w32_system.dll",
+          "v6_gnr_system.dll",
+          "KsCam.dll",
+          "KERNEL32.dll",
+          "USER32.dll",
+          "GDI32.dll",
+          "ADVAPI32.dll",
+          "MSVCP140.dll",
+          "COMCTL32.dll",
+          "VCRUNTIME140.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-convert-l1-1-0.dll"
+        ],
+        "exports": [
+          "??0ILxGrabberCore01@@QEAA@AEBV0@@Z",
+          "??0ILxGrabberCore01@@QEAA@XZ",
+          "??0ILxGrabberDriver01@@QEAA@$$QEAV0@@Z",
+          "??0ILxGrabberDriver01@@QEAA@AEBV0@@Z",
+          "??0ILxGrabberDriver01@@QEAA@XZ",
+          "??0SLxRTTICacheEntry@@QEAA@$$QEAV0@@Z",
+          "??0SLxRTTICacheEntry@@QEAA@AEBV0@@Z",
+          "??0SLxRTTICacheEntry@@QEAA@XZ",
+          "??0SLxRTTIClass@@QEAA@$$QEAV0@@Z",
+          "??0SLxRTTIClass@@QEAA@AEBV0@@Z",
+          "??0SLxRTTIClass@@QEAA@XZ",
+          "??1ILxGrabberCore01@@MEAA@XZ",
+          "??1ILxGrabberDriver01@@UEAA@XZ",
+          "??1SLxRTTICacheEntry@@QEAA@XZ",
+          "??1SLxRTTIClass@@QEAA@XZ",
+          "??4ILxGrabberCore01@@QEAAAEAV0@AEBV0@@Z",
+          "??4ILxGrabberDriver01@@QEAAAEAV0@$$QEAV0@@Z",
+          "??4ILxGrabberDriver01@@QEAAAEAV0@AEBV0@@Z",
+          "??4SLxRTTICacheEntry@@QEAAAEAV0@$$QEAV0@@Z",
+          "??4SLxRTTICacheEntry@@QEAAAEAV0@AEBV0@@Z",
+          "??4SLxRTTIClass@@QEAAAEAV0@$$QEAV0@@Z",
+          "??4SLxRTTIClass@@QEAAAEAV0@AEBV0@@Z",
+          "??_7ILxGrabberCore01@@6B@",
+          "??_7ILxGrabberDriver01@@6B0@@",
+          "??_7ILxGrabberDriver01@@6BILxInterface@@@",
+          "LX_ConstructorForCLxGrabberFi3Driver",
+          "LX_ConstructorForCLxGrabberFi3SimDriver",
+          "LX_ConstructorForCLxGrabberUI_Hokulea",
+          "LX_ConstructorForCLxGrabberUI_HokuleaSim"
+        ]
+      },
+      "SDK sample/DSCam.dll": {
+        "sha256": "e80682749425d870cb696e638709f5bbbe8fe0ca2708420acdc0f35f93565e29",
+        "format": "pei-x86-64",
+        "dependencies": [
+          "VERSION.dll",
+          "imagehlp.dll",
+          "SETUPAPI.dll",
+          "WINMM.dll",
+          "KERNEL32.dll",
+          "USER32.dll",
+          "SHELL32.dll",
+          "VCRUNTIME140.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll",
+          "api-ms-win-crt-utility-l1-1-0.dll"
+        ],
+        "exports": [
+          "CAM_Close",
+          "CAM_CloseDevices",
+          "CAM_Command",
+          "CAM_EventPolling",
+          "CAM_GetAllFeatures",
+          "CAM_GetFeatureDesc",
+          "CAM_GetFeatures",
+          "CAM_GetImage",
+          "CAM_Open",
+          "CAM_OpenDevices",
+          "CAM_SetEventCallback",
+          "CAM_SetFeatures",
+          "CAM_SetNoticeCallback"
+        ]
+      },
+      "FlakeFinder runtime/DSCam.dll": {
+        "sha256": "e80682749425d870cb696e638709f5bbbe8fe0ca2708420acdc0f35f93565e29",
+        "format": "pei-x86-64",
+        "dependencies": [
+          "VERSION.dll",
+          "imagehlp.dll",
+          "SETUPAPI.dll",
+          "WINMM.dll",
+          "KERNEL32.dll",
+          "USER32.dll",
+          "SHELL32.dll",
+          "VCRUNTIME140.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll",
+          "api-ms-win-crt-utility-l1-1-0.dll"
+        ],
+        "exports": [
+          "CAM_Close",
+          "CAM_CloseDevices",
+          "CAM_Command",
+          "CAM_EventPolling",
+          "CAM_GetAllFeatures",
+          "CAM_GetFeatureDesc",
+          "CAM_GetFeatures",
+          "CAM_GetImage",
+          "CAM_Open",
+          "CAM_OpenDevices",
+          "CAM_SetEventCallback",
+          "CAM_SetFeatures",
+          "CAM_SetNoticeCallback"
+        ]
+      }
+    },
+    "help_files": [
+      "NIS_br_ENG.CHM",
+      "nis_br_fr_eng.chm",
+      "nis_settingsMT_eng.chm"
+    ],
+    "catalog_definitions": {
+      "NIS-Elements/DeviceDefinitions/Catalog/NikonLV100/Definition.xml": [
+        "Field Stop EPI",
+        "Filter Turret1",
+        "Nosepiece"
+      ]
+    }
+  },
+  "installed_com": {
+    "sha256": "425101f54e31fb74ae655dce2c85ea41d85014b923c0201797b1efb8202e4f29",
+    "interfaces": {
+      "INikonLvDevice": {
+        "members": [
+          {
+            "name": "QueryInterface",
+            "args": [
+              "riid",
+              "ppvObj"
+            ],
+            "dispid": 1610612736,
+            "invkind": 1
+          },
+          {
+            "name": "AddRef",
+            "args": [],
+            "dispid": 1610612737,
+            "invkind": 1
+          },
+          {
+            "name": "Release",
+            "args": [],
+            "dispid": 1610612738,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfoCount",
+            "args": [
+              "pctinfo"
+            ],
+            "dispid": 1610678272,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfo",
+            "args": [
+              "itinfo",
+              "lcid",
+              "pptinfo"
+            ],
+            "dispid": 1610678273,
+            "invkind": 1
+          },
+          {
+            "name": "GetIDsOfNames",
+            "args": [
+              "riid",
+              "rgszNames",
+              "cNames",
+              "lcid",
+              "rgdispid"
+            ],
+            "dispid": 1610678274,
+            "invkind": 1
+          },
+          {
+            "name": "Invoke",
+            "args": [
+              "dispidMember",
+              "riid",
+              "lcid",
+              "wFlags",
+              "pdispparams",
+              "pvarResult",
+              "pexcepinfo",
+              "puArgErr"
+            ],
+            "dispid": 1610678275,
+            "invkind": 1
+          },
+          {
+            "name": "Address",
+            "args": [],
+            "dispid": 1,
+            "invkind": 2
+          },
+          {
+            "name": "Connect",
+            "args": [],
+            "dispid": 10,
+            "invkind": 1
+          },
+          {
+            "name": "Disconnect",
+            "args": [],
+            "dispid": 11,
+            "invkind": 1
+          },
+          {
+            "name": "Connected",
+            "args": [],
+            "dispid": 12,
+            "invkind": 2
+          },
+          {
+            "name": "Connected",
+            "args": [],
+            "dispid": 12,
+            "invkind": 4
+          },
+          {
+            "name": "LastResponse",
+            "args": [],
+            "dispid": 15,
+            "invkind": 2
+          },
+          {
+            "name": "GetStringData",
+            "args": [
+              "LockCookie",
+              "strCommand",
+              "pVal"
+            ],
+            "dispid": 20,
+            "invkind": 1
+          },
+          {
+            "name": "GetStatusData",
+            "args": [
+              "LockCookie",
+              "strCommand",
+              "pVal"
+            ],
+            "dispid": 21,
+            "invkind": 1
+          },
+          {
+            "name": "GetLongData",
+            "args": [
+              "LockCookie",
+              "strCommand",
+              "pVal"
+            ],
+            "dispid": 22,
+            "invkind": 1
+          },
+          {
+            "name": "SendStringData",
+            "args": [
+              "LockCookie",
+              "strCommand",
+              "strArgument"
+            ],
+            "dispid": 23,
+            "invkind": 1
+          },
+          {
+            "name": "SendStatusData",
+            "args": [
+              "LockCookie",
+              "strCommand",
+              "statusArgument"
+            ],
+            "dispid": 24,
+            "invkind": 1
+          },
+          {
+            "name": "SendLongData",
+            "args": [
+              "LockCookie",
+              "strCommand",
+              "lArgument"
+            ],
+            "dispid": 25,
+            "invkind": 1
+          },
+          {
+            "name": "Overlapped",
+            "args": [],
+            "dispid": 34,
+            "invkind": 2
+          },
+          {
+            "name": "Overlapped",
+            "args": [],
+            "dispid": 34,
+            "invkind": 4
+          },
+          {
+            "name": "WaitForDevice",
+            "args": [
+              "lMaxTimeouts"
+            ],
+            "dispid": 35,
+            "invkind": 1
+          },
+          {
+            "name": "IsAvailable",
+            "args": [],
+            "dispid": 37,
+            "invkind": 2
+          },
+          {
+            "name": "IsSimulation",
+            "args": [],
+            "dispid": 38,
+            "invkind": 2
+          },
+          {
+            "name": "LvDeviceType",
+            "args": [],
+            "dispid": 84,
+            "invkind": 2
+          },
+          {
+            "name": "DeviceIndex",
+            "args": [],
+            "dispid": 43,
+            "invkind": 2
+          },
+          {
+            "name": "Index",
+            "args": [],
+            "dispid": 44,
+            "invkind": 2
+          }
+        ],
+        "enum": []
+      },
+      "IDICPrism": {
+        "members": [
+          {
+            "name": "QueryInterface",
+            "args": [
+              "riid",
+              "ppvObj"
+            ],
+            "dispid": 1610612736,
+            "invkind": 1
+          },
+          {
+            "name": "AddRef",
+            "args": [],
+            "dispid": 1610612737,
+            "invkind": 1
+          },
+          {
+            "name": "Release",
+            "args": [],
+            "dispid": 1610612738,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfoCount",
+            "args": [
+              "pctinfo"
+            ],
+            "dispid": 1610678272,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfo",
+            "args": [
+              "itinfo",
+              "lcid",
+              "pptinfo"
+            ],
+            "dispid": 1610678273,
+            "invkind": 1
+          },
+          {
+            "name": "GetIDsOfNames",
+            "args": [
+              "riid",
+              "rgszNames",
+              "cNames",
+              "lcid",
+              "rgdispid"
+            ],
+            "dispid": 1610678274,
+            "invkind": 1
+          },
+          {
+            "name": "Invoke",
+            "args": [
+              "dispidMember",
+              "riid",
+              "lcid",
+              "wFlags",
+              "pdispparams",
+              "pvarResult",
+              "pexcepinfo",
+              "puArgErr"
+            ],
+            "dispid": 1610678275,
+            "invkind": 1
+          },
+          {
+            "name": "Type",
+            "args": [],
+            "dispid": 10,
+            "invkind": 2
+          },
+          {
+            "name": "Name",
+            "args": [],
+            "dispid": 11,
+            "invkind": 2
+          },
+          {
+            "name": "Unit",
+            "args": [],
+            "dispid": 12,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 4
+          },
+          {
+            "name": "LowerLimit",
+            "args": [],
+            "dispid": 194,
+            "invkind": 2
+          },
+          {
+            "name": "UpperLimit",
+            "args": [],
+            "dispid": 196,
+            "invkind": 2
+          },
+          {
+            "name": "ValuePerUnit",
+            "args": [],
+            "dispid": 198,
+            "invkind": 2
+          },
+          {
+            "name": "IsMounted",
+            "args": [],
+            "dispid": 200,
+            "invkind": 2
+          },
+          {
+            "name": "Increase",
+            "args": [],
+            "dispid": 22,
+            "invkind": 1
+          },
+          {
+            "name": "Decrease",
+            "args": [],
+            "dispid": 23,
+            "invkind": 1
+          },
+          {
+            "name": "GoOutOfPosition",
+            "args": [],
+            "dispid": 31,
+            "invkind": 1
+          },
+          {
+            "name": "Limitation",
+            "args": [],
+            "dispid": 208,
+            "invkind": 2
+          },
+          {
+            "name": "DICPosition",
+            "args": [],
+            "dispid": 220,
+            "invkind": 2
+          },
+          {
+            "name": "DICPosition",
+            "args": [],
+            "dispid": 220,
+            "invkind": 4
+          },
+          {
+            "name": "IsOutOfPosition",
+            "args": [],
+            "dispid": 222,
+            "invkind": 2
+          },
+          {
+            "name": "PhaseDifference",
+            "args": [],
+            "dispid": 448,
+            "invkind": 2
+          },
+          {
+            "name": "PhaseDifference",
+            "args": [],
+            "dispid": 448,
+            "invkind": 4
+          },
+          {
+            "name": "ReadDicCalibration",
+            "args": [],
+            "dispid": 225,
+            "invkind": 1
+          },
+          {
+            "name": "AdjustDicCalibration",
+            "args": [],
+            "dispid": 226,
+            "invkind": 1
+          },
+          {
+            "name": "InitializeDicCalibration",
+            "args": [],
+            "dispid": 227,
+            "invkind": 1
+          },
+          {
+            "name": "SetDicCalibration",
+            "args": [
+              "lValue"
+            ],
+            "dispid": 228,
+            "invkind": 1
+          },
+          {
+            "name": "IsCalibration",
+            "args": [],
+            "dispid": 458,
+            "invkind": 2
+          }
+        ],
+        "enum": []
+      },
+      "IZDrive": {
+        "members": [
+          {
+            "name": "QueryInterface",
+            "args": [
+              "riid",
+              "ppvObj"
+            ],
+            "dispid": 1610612736,
+            "invkind": 1
+          },
+          {
+            "name": "AddRef",
+            "args": [],
+            "dispid": 1610612737,
+            "invkind": 1
+          },
+          {
+            "name": "Release",
+            "args": [],
+            "dispid": 1610612738,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfoCount",
+            "args": [
+              "pctinfo"
+            ],
+            "dispid": 1610678272,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfo",
+            "args": [
+              "itinfo",
+              "lcid",
+              "pptinfo"
+            ],
+            "dispid": 1610678273,
+            "invkind": 1
+          },
+          {
+            "name": "GetIDsOfNames",
+            "args": [
+              "riid",
+              "rgszNames",
+              "cNames",
+              "lcid",
+              "rgdispid"
+            ],
+            "dispid": 1610678274,
+            "invkind": 1
+          },
+          {
+            "name": "Invoke",
+            "args": [
+              "dispidMember",
+              "riid",
+              "lcid",
+              "wFlags",
+              "pdispparams",
+              "pvarResult",
+              "pexcepinfo",
+              "puArgErr"
+            ],
+            "dispid": 1610678275,
+            "invkind": 1
+          },
+          {
+            "name": "Type",
+            "args": [],
+            "dispid": 10,
+            "invkind": 2
+          },
+          {
+            "name": "Name",
+            "args": [],
+            "dispid": 11,
+            "invkind": 2
+          },
+          {
+            "name": "Unit",
+            "args": [],
+            "dispid": 12,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 4
+          },
+          {
+            "name": "LowerLimit",
+            "args": [],
+            "dispid": 194,
+            "invkind": 2
+          },
+          {
+            "name": "UpperLimit",
+            "args": [],
+            "dispid": 196,
+            "invkind": 2
+          },
+          {
+            "name": "ValuePerUnit",
+            "args": [],
+            "dispid": 198,
+            "invkind": 2
+          },
+          {
+            "name": "IsMounted",
+            "args": [],
+            "dispid": 200,
+            "invkind": 2
+          },
+          {
+            "name": "MoveAbsolute",
+            "args": [
+              "Pos"
+            ],
+            "dispid": 20,
+            "invkind": 1
+          },
+          {
+            "name": "MoveRelative",
+            "args": [
+              "Pos"
+            ],
+            "dispid": 21,
+            "invkind": 1
+          },
+          {
+            "name": "Position",
+            "args": [],
+            "dispid": 202,
+            "invkind": 2
+          },
+          {
+            "name": "Speed",
+            "args": [],
+            "dispid": 204,
+            "invkind": 2
+          },
+          {
+            "name": "Speed",
+            "args": [],
+            "dispid": 204,
+            "invkind": 4
+          },
+          {
+            "name": "Tolerance",
+            "args": [],
+            "dispid": 206,
+            "invkind": 2
+          },
+          {
+            "name": "Tolerance",
+            "args": [],
+            "dispid": 206,
+            "invkind": 4
+          },
+          {
+            "name": "Limitation",
+            "args": [],
+            "dispid": 208,
+            "invkind": 2
+          },
+          {
+            "name": "AbortZ",
+            "args": [],
+            "dispid": 38,
+            "invkind": 1
+          },
+          {
+            "name": "InitSoftwareLowerLimit",
+            "args": [],
+            "dispid": 39,
+            "invkind": 1
+          },
+          {
+            "name": "CurrentToSoftwareLowerLimit",
+            "args": [],
+            "dispid": 40,
+            "invkind": 1
+          },
+          {
+            "name": "InitSoftwareUpperLimit",
+            "args": [],
+            "dispid": 41,
+            "invkind": 1
+          },
+          {
+            "name": "CurrentToSoftwareUpperLimit",
+            "args": [],
+            "dispid": 42,
+            "invkind": 1
+          },
+          {
+            "name": "Refocus",
+            "args": [],
+            "dispid": 43,
+            "invkind": 1
+          },
+          {
+            "name": "ZEscape",
+            "args": [],
+            "dispid": 44,
+            "invkind": 1
+          },
+          {
+            "name": "IsSupportedAF",
+            "args": [],
+            "dispid": 45,
+            "invkind": 2
+          },
+          {
+            "name": "SoftwareLowerLimit",
+            "args": [],
+            "dispid": 226,
+            "invkind": 2
+          },
+          {
+            "name": "SoftwareLowerLimit",
+            "args": [],
+            "dispid": 226,
+            "invkind": 4
+          },
+          {
+            "name": "SoftwareUpperLimit",
+            "args": [],
+            "dispid": 228,
+            "invkind": 2
+          },
+          {
+            "name": "SoftwareUpperLimit",
+            "args": [],
+            "dispid": 228,
+            "invkind": 4
+          },
+          {
+            "name": "IsZEscape",
+            "args": [],
+            "dispid": 230,
+            "invkind": 2
+          },
+          {
+            "name": "IsZEscape",
+            "args": [],
+            "dispid": 230,
+            "invkind": 4
+          },
+          {
+            "name": "ZDriveType",
+            "args": [],
+            "dispid": 232,
+            "invkind": 2
+          },
+          {
+            "name": "AfStatus",
+            "args": [],
+            "dispid": 466,
+            "invkind": 2
+          },
+          {
+            "name": "AfStatus",
+            "args": [],
+            "dispid": 466,
+            "invkind": 4
+          },
+          {
+            "name": "AF",
+            "args": [],
+            "dispid": 468,
+            "invkind": 2
+          },
+          {
+            "name": "AF",
+            "args": [],
+            "dispid": 468,
+            "invkind": 4
+          },
+          {
+            "name": "SearchAF",
+            "args": [
+              "lValue"
+            ],
+            "dispid": 235,
+            "invkind": 1
+          },
+          {
+            "name": "StopAF",
+            "args": [],
+            "dispid": 236,
+            "invkind": 1
+          },
+          {
+            "name": "AfOffset",
+            "args": [],
+            "dispid": 474,
+            "invkind": 2
+          },
+          {
+            "name": "AfOffset",
+            "args": [],
+            "dispid": 474,
+            "invkind": 4
+          },
+          {
+            "name": "IsAfSearch",
+            "args": [],
+            "dispid": 476,
+            "invkind": 2
+          },
+          {
+            "name": "AfOffsetMode",
+            "args": [],
+            "dispid": 478,
+            "invkind": 2
+          },
+          {
+            "name": "AfOffsetMode",
+            "args": [],
+            "dispid": 478,
+            "invkind": 4
+          },
+          {
+            "name": "AfSearchMode",
+            "args": [],
+            "dispid": 480,
+            "invkind": 2
+          }
+        ],
+        "enum": []
+      },
+      "IDiaLamp": {
+        "members": [
+          {
+            "name": "QueryInterface",
+            "args": [
+              "riid",
+              "ppvObj"
+            ],
+            "dispid": 1610612736,
+            "invkind": 1
+          },
+          {
+            "name": "AddRef",
+            "args": [],
+            "dispid": 1610612737,
+            "invkind": 1
+          },
+          {
+            "name": "Release",
+            "args": [],
+            "dispid": 1610612738,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfoCount",
+            "args": [
+              "pctinfo"
+            ],
+            "dispid": 1610678272,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfo",
+            "args": [
+              "itinfo",
+              "lcid",
+              "pptinfo"
+            ],
+            "dispid": 1610678273,
+            "invkind": 1
+          },
+          {
+            "name": "GetIDsOfNames",
+            "args": [
+              "riid",
+              "rgszNames",
+              "cNames",
+              "lcid",
+              "rgdispid"
+            ],
+            "dispid": 1610678274,
+            "invkind": 1
+          },
+          {
+            "name": "Invoke",
+            "args": [
+              "dispidMember",
+              "riid",
+              "lcid",
+              "wFlags",
+              "pdispparams",
+              "pvarResult",
+              "pexcepinfo",
+              "puArgErr"
+            ],
+            "dispid": 1610678275,
+            "invkind": 1
+          },
+          {
+            "name": "Type",
+            "args": [],
+            "dispid": 10,
+            "invkind": 2
+          },
+          {
+            "name": "Name",
+            "args": [],
+            "dispid": 11,
+            "invkind": 2
+          },
+          {
+            "name": "Unit",
+            "args": [],
+            "dispid": 12,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 4
+          },
+          {
+            "name": "LowerLimit",
+            "args": [],
+            "dispid": 194,
+            "invkind": 2
+          },
+          {
+            "name": "UpperLimit",
+            "args": [],
+            "dispid": 196,
+            "invkind": 2
+          },
+          {
+            "name": "ValuePerUnit",
+            "args": [],
+            "dispid": 198,
+            "invkind": 2
+          },
+          {
+            "name": "IsMounted",
+            "args": [],
+            "dispid": 200,
+            "invkind": 2
+          },
+          {
+            "name": "Increase",
+            "args": [],
+            "dispid": 22,
+            "invkind": 1
+          },
+          {
+            "name": "Decrease",
+            "args": [],
+            "dispid": 23,
+            "invkind": 1
+          },
+          {
+            "name": "On",
+            "args": [],
+            "dispid": 20,
+            "invkind": 1
+          },
+          {
+            "name": "Off",
+            "args": [],
+            "dispid": 21,
+            "invkind": 1
+          },
+          {
+            "name": "IsOn",
+            "args": [],
+            "dispid": 202,
+            "invkind": 2
+          },
+          {
+            "name": "IsOn",
+            "args": [],
+            "dispid": 202,
+            "invkind": 4
+          },
+          {
+            "name": "SetVoltageForCamera",
+            "args": [],
+            "dispid": 32,
+            "invkind": 1
+          },
+          {
+            "name": "Voltage",
+            "args": [],
+            "dispid": 220,
+            "invkind": 2
+          },
+          {
+            "name": "Voltage",
+            "args": [],
+            "dispid": 220,
+            "invkind": 4
+          },
+          {
+            "name": "LampType",
+            "args": [],
+            "dispid": 232,
+            "invkind": 2
+          }
+        ],
+        "enum": []
+      },
+      "IEpiLamp": {
+        "members": [
+          {
+            "name": "QueryInterface",
+            "args": [
+              "riid",
+              "ppvObj"
+            ],
+            "dispid": 1610612736,
+            "invkind": 1
+          },
+          {
+            "name": "AddRef",
+            "args": [],
+            "dispid": 1610612737,
+            "invkind": 1
+          },
+          {
+            "name": "Release",
+            "args": [],
+            "dispid": 1610612738,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfoCount",
+            "args": [
+              "pctinfo"
+            ],
+            "dispid": 1610678272,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfo",
+            "args": [
+              "itinfo",
+              "lcid",
+              "pptinfo"
+            ],
+            "dispid": 1610678273,
+            "invkind": 1
+          },
+          {
+            "name": "GetIDsOfNames",
+            "args": [
+              "riid",
+              "rgszNames",
+              "cNames",
+              "lcid",
+              "rgdispid"
+            ],
+            "dispid": 1610678274,
+            "invkind": 1
+          },
+          {
+            "name": "Invoke",
+            "args": [
+              "dispidMember",
+              "riid",
+              "lcid",
+              "wFlags",
+              "pdispparams",
+              "pvarResult",
+              "pexcepinfo",
+              "puArgErr"
+            ],
+            "dispid": 1610678275,
+            "invkind": 1
+          },
+          {
+            "name": "Type",
+            "args": [],
+            "dispid": 10,
+            "invkind": 2
+          },
+          {
+            "name": "Name",
+            "args": [],
+            "dispid": 11,
+            "invkind": 2
+          },
+          {
+            "name": "Unit",
+            "args": [],
+            "dispid": 12,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 4
+          },
+          {
+            "name": "LowerLimit",
+            "args": [],
+            "dispid": 194,
+            "invkind": 2
+          },
+          {
+            "name": "UpperLimit",
+            "args": [],
+            "dispid": 196,
+            "invkind": 2
+          },
+          {
+            "name": "ValuePerUnit",
+            "args": [],
+            "dispid": 198,
+            "invkind": 2
+          },
+          {
+            "name": "IsMounted",
+            "args": [],
+            "dispid": 200,
+            "invkind": 2
+          },
+          {
+            "name": "Increase",
+            "args": [],
+            "dispid": 22,
+            "invkind": 1
+          },
+          {
+            "name": "Decrease",
+            "args": [],
+            "dispid": 23,
+            "invkind": 1
+          },
+          {
+            "name": "On",
+            "args": [],
+            "dispid": 20,
+            "invkind": 1
+          },
+          {
+            "name": "Off",
+            "args": [],
+            "dispid": 21,
+            "invkind": 1
+          },
+          {
+            "name": "IsOn",
+            "args": [],
+            "dispid": 202,
+            "invkind": 2
+          },
+          {
+            "name": "IsOn",
+            "args": [],
+            "dispid": 202,
+            "invkind": 4
+          },
+          {
+            "name": "SetVoltageForCamera",
+            "args": [],
+            "dispid": 32,
+            "invkind": 1
+          },
+          {
+            "name": "Voltage",
+            "args": [],
+            "dispid": 220,
+            "invkind": 2
+          },
+          {
+            "name": "Voltage",
+            "args": [],
+            "dispid": 220,
+            "invkind": 4
+          },
+          {
+            "name": "LampType",
+            "args": [],
+            "dispid": 232,
+            "invkind": 2
+          }
+        ],
+        "enum": []
+      },
+      "INDFilter": {
+        "members": [
+          {
+            "name": "QueryInterface",
+            "args": [
+              "riid",
+              "ppvObj"
+            ],
+            "dispid": 1610612736,
+            "invkind": 1
+          },
+          {
+            "name": "AddRef",
+            "args": [],
+            "dispid": 1610612737,
+            "invkind": 1
+          },
+          {
+            "name": "Release",
+            "args": [],
+            "dispid": 1610612738,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfoCount",
+            "args": [
+              "pctinfo"
+            ],
+            "dispid": 1610678272,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfo",
+            "args": [
+              "itinfo",
+              "lcid",
+              "pptinfo"
+            ],
+            "dispid": 1610678273,
+            "invkind": 1
+          },
+          {
+            "name": "GetIDsOfNames",
+            "args": [
+              "riid",
+              "rgszNames",
+              "cNames",
+              "lcid",
+              "rgdispid"
+            ],
+            "dispid": 1610678274,
+            "invkind": 1
+          },
+          {
+            "name": "Invoke",
+            "args": [
+              "dispidMember",
+              "riid",
+              "lcid",
+              "wFlags",
+              "pdispparams",
+              "pvarResult",
+              "pexcepinfo",
+              "puArgErr"
+            ],
+            "dispid": 1610678275,
+            "invkind": 1
+          },
+          {
+            "name": "Type",
+            "args": [],
+            "dispid": 10,
+            "invkind": 2
+          },
+          {
+            "name": "Name",
+            "args": [],
+            "dispid": 11,
+            "invkind": 2
+          },
+          {
+            "name": "Unit",
+            "args": [],
+            "dispid": 12,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 4
+          },
+          {
+            "name": "LowerLimit",
+            "args": [],
+            "dispid": 194,
+            "invkind": 2
+          },
+          {
+            "name": "UpperLimit",
+            "args": [],
+            "dispid": 196,
+            "invkind": 2
+          },
+          {
+            "name": "ValuePerUnit",
+            "args": [],
+            "dispid": 198,
+            "invkind": 2
+          },
+          {
+            "name": "IsMounted",
+            "args": [],
+            "dispid": 200,
+            "invkind": 2
+          },
+          {
+            "name": "Increase",
+            "args": [],
+            "dispid": 22,
+            "invkind": 1
+          },
+          {
+            "name": "Decrease",
+            "args": [],
+            "dispid": 23,
+            "invkind": 1
+          },
+          {
+            "name": "Transmission",
+            "args": [],
+            "dispid": 220,
+            "invkind": 2
+          },
+          {
+            "name": "Position",
+            "args": [],
+            "dispid": 222,
+            "invkind": 2
+          },
+          {
+            "name": "Position",
+            "args": [],
+            "dispid": 222,
+            "invkind": 4
+          },
+          {
+            "name": "FiberType",
+            "args": [],
+            "dispid": 232,
+            "invkind": 2
+          }
+        ],
+        "enum": []
+      },
+      "INosepiece": {
+        "members": [
+          {
+            "name": "QueryInterface",
+            "args": [
+              "riid",
+              "ppvObj"
+            ],
+            "dispid": 1610612736,
+            "invkind": 1
+          },
+          {
+            "name": "AddRef",
+            "args": [],
+            "dispid": 1610612737,
+            "invkind": 1
+          },
+          {
+            "name": "Release",
+            "args": [],
+            "dispid": 1610612738,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfoCount",
+            "args": [
+              "pctinfo"
+            ],
+            "dispid": 1610678272,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfo",
+            "args": [
+              "itinfo",
+              "lcid",
+              "pptinfo"
+            ],
+            "dispid": 1610678273,
+            "invkind": 1
+          },
+          {
+            "name": "GetIDsOfNames",
+            "args": [
+              "riid",
+              "rgszNames",
+              "cNames",
+              "lcid",
+              "rgdispid"
+            ],
+            "dispid": 1610678274,
+            "invkind": 1
+          },
+          {
+            "name": "Invoke",
+            "args": [
+              "dispidMember",
+              "riid",
+              "lcid",
+              "wFlags",
+              "pdispparams",
+              "pvarResult",
+              "pexcepinfo",
+              "puArgErr"
+            ],
+            "dispid": 1610678275,
+            "invkind": 1
+          },
+          {
+            "name": "Type",
+            "args": [],
+            "dispid": 10,
+            "invkind": 2
+          },
+          {
+            "name": "Name",
+            "args": [],
+            "dispid": 11,
+            "invkind": 2
+          },
+          {
+            "name": "Unit",
+            "args": [],
+            "dispid": 12,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 4
+          },
+          {
+            "name": "LowerLimit",
+            "args": [],
+            "dispid": 194,
+            "invkind": 2
+          },
+          {
+            "name": "UpperLimit",
+            "args": [],
+            "dispid": 196,
+            "invkind": 2
+          },
+          {
+            "name": "ValuePerUnit",
+            "args": [],
+            "dispid": 198,
+            "invkind": 2
+          },
+          {
+            "name": "IsMounted",
+            "args": [],
+            "dispid": 200,
+            "invkind": 2
+          },
+          {
+            "name": "Forward",
+            "args": [],
+            "dispid": 22,
+            "invkind": 1
+          },
+          {
+            "name": "Reverse",
+            "args": [],
+            "dispid": 23,
+            "invkind": 1
+          },
+          {
+            "name": "Position",
+            "args": [],
+            "dispid": 202,
+            "invkind": 2
+          },
+          {
+            "name": "Position",
+            "args": [],
+            "dispid": 202,
+            "invkind": 4
+          },
+          {
+            "name": "Objectives",
+            "args": [],
+            "dispid": 30,
+            "invkind": 2
+          },
+          {
+            "name": "EnableInterlock",
+            "args": [],
+            "dispid": 31,
+            "invkind": 1
+          },
+          {
+            "name": "DisableInterlock",
+            "args": [],
+            "dispid": 32,
+            "invkind": 1
+          },
+          {
+            "name": "IsNosepieceControlError",
+            "args": [],
+            "dispid": 33,
+            "invkind": 2
+          },
+          {
+            "name": "NosepieceControl",
+            "args": [],
+            "dispid": 220,
+            "invkind": 2
+          },
+          {
+            "name": "NosepieceControl",
+            "args": [],
+            "dispid": 220,
+            "invkind": 4
+          },
+          {
+            "name": "IsInterlockEnabled",
+            "args": [],
+            "dispid": 222,
+            "invkind": 2
+          },
+          {
+            "name": "IsInterlockEnabled",
+            "args": [],
+            "dispid": 222,
+            "invkind": 4
+          },
+          {
+            "name": "LimitedReverse",
+            "args": [],
+            "dispid": 224,
+            "invkind": 1
+          }
+        ],
+        "enum": []
+      },
+      "INosepiece1": {
+        "members": [
+          {
+            "name": "QueryInterface",
+            "args": [
+              "riid",
+              "ppvObj"
+            ],
+            "dispid": 1610612736,
+            "invkind": 1
+          },
+          {
+            "name": "AddRef",
+            "args": [],
+            "dispid": 1610612737,
+            "invkind": 1
+          },
+          {
+            "name": "Release",
+            "args": [],
+            "dispid": 1610612738,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfoCount",
+            "args": [
+              "pctinfo"
+            ],
+            "dispid": 1610678272,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfo",
+            "args": [
+              "itinfo",
+              "lcid",
+              "pptinfo"
+            ],
+            "dispid": 1610678273,
+            "invkind": 1
+          },
+          {
+            "name": "GetIDsOfNames",
+            "args": [
+              "riid",
+              "rgszNames",
+              "cNames",
+              "lcid",
+              "rgdispid"
+            ],
+            "dispid": 1610678274,
+            "invkind": 1
+          },
+          {
+            "name": "Invoke",
+            "args": [
+              "dispidMember",
+              "riid",
+              "lcid",
+              "wFlags",
+              "pdispparams",
+              "pvarResult",
+              "pexcepinfo",
+              "puArgErr"
+            ],
+            "dispid": 1610678275,
+            "invkind": 1
+          },
+          {
+            "name": "Type",
+            "args": [],
+            "dispid": 10,
+            "invkind": 2
+          },
+          {
+            "name": "Name",
+            "args": [],
+            "dispid": 11,
+            "invkind": 2
+          },
+          {
+            "name": "Unit",
+            "args": [],
+            "dispid": 12,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 4
+          },
+          {
+            "name": "LowerLimit",
+            "args": [],
+            "dispid": 194,
+            "invkind": 2
+          },
+          {
+            "name": "UpperLimit",
+            "args": [],
+            "dispid": 196,
+            "invkind": 2
+          },
+          {
+            "name": "ValuePerUnit",
+            "args": [],
+            "dispid": 198,
+            "invkind": 2
+          },
+          {
+            "name": "IsMounted",
+            "args": [],
+            "dispid": 200,
+            "invkind": 2
+          },
+          {
+            "name": "Forward",
+            "args": [],
+            "dispid": 22,
+            "invkind": 1
+          },
+          {
+            "name": "Reverse",
+            "args": [],
+            "dispid": 23,
+            "invkind": 1
+          },
+          {
+            "name": "Position",
+            "args": [],
+            "dispid": 202,
+            "invkind": 2
+          },
+          {
+            "name": "Position",
+            "args": [],
+            "dispid": 202,
+            "invkind": 4
+          },
+          {
+            "name": "Objectives",
+            "args": [],
+            "dispid": 30,
+            "invkind": 2
+          },
+          {
+            "name": "EnableInterlock",
+            "args": [],
+            "dispid": 31,
+            "invkind": 1
+          },
+          {
+            "name": "DisableInterlock",
+            "args": [],
+            "dispid": 32,
+            "invkind": 1
+          },
+          {
+            "name": "IsNosepieceControlError",
+            "args": [],
+            "dispid": 33,
+            "invkind": 2
+          },
+          {
+            "name": "NosepieceControl",
+            "args": [],
+            "dispid": 220,
+            "invkind": 2
+          },
+          {
+            "name": "NosepieceControl",
+            "args": [],
+            "dispid": 220,
+            "invkind": 4
+          },
+          {
+            "name": "IsInterlockEnabled",
+            "args": [],
+            "dispid": 222,
+            "invkind": 2
+          },
+          {
+            "name": "IsInterlockEnabled",
+            "args": [],
+            "dispid": 222,
+            "invkind": 4
+          }
+        ],
+        "enum": []
+      },
+      "IObjective": {
+        "members": [
+          {
+            "name": "QueryInterface",
+            "args": [
+              "riid",
+              "ppvObj"
+            ],
+            "dispid": 1610612736,
+            "invkind": 1
+          },
+          {
+            "name": "AddRef",
+            "args": [],
+            "dispid": 1610612737,
+            "invkind": 1
+          },
+          {
+            "name": "Release",
+            "args": [],
+            "dispid": 1610612738,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfoCount",
+            "args": [
+              "pctinfo"
+            ],
+            "dispid": 1610678272,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfo",
+            "args": [
+              "itinfo",
+              "lcid",
+              "pptinfo"
+            ],
+            "dispid": 1610678273,
+            "invkind": 1
+          },
+          {
+            "name": "GetIDsOfNames",
+            "args": [
+              "riid",
+              "rgszNames",
+              "cNames",
+              "lcid",
+              "rgdispid"
+            ],
+            "dispid": 1610678274,
+            "invkind": 1
+          },
+          {
+            "name": "Invoke",
+            "args": [
+              "dispidMember",
+              "riid",
+              "lcid",
+              "wFlags",
+              "pdispparams",
+              "pvarResult",
+              "pexcepinfo",
+              "puArgErr"
+            ],
+            "dispid": 1610678275,
+            "invkind": 1
+          },
+          {
+            "name": "CanModify",
+            "args": [],
+            "dispid": 13,
+            "invkind": 2
+          },
+          {
+            "name": "Name",
+            "args": [],
+            "dispid": 15,
+            "invkind": 2
+          },
+          {
+            "name": "Name",
+            "args": [],
+            "dispid": 15,
+            "invkind": 4
+          },
+          {
+            "name": "Position",
+            "args": [],
+            "dispid": 0,
+            "invkind": 2
+          },
+          {
+            "name": "Data",
+            "args": [],
+            "dispid": 12,
+            "invkind": 2
+          },
+          {
+            "name": "Code",
+            "args": [],
+            "dispid": 14,
+            "invkind": 2
+          },
+          {
+            "name": "Code",
+            "args": [],
+            "dispid": 14,
+            "invkind": 4
+          },
+          {
+            "name": "Description",
+            "args": [],
+            "dispid": 31,
+            "invkind": 2
+          },
+          {
+            "name": "Magnification",
+            "args": [],
+            "dispid": 34,
+            "invkind": 2
+          },
+          {
+            "name": "NumericalAperture",
+            "args": [],
+            "dispid": 35,
+            "invkind": 2
+          },
+          {
+            "name": "WorkingDistance",
+            "args": [],
+            "dispid": 36,
+            "invkind": 2
+          },
+          {
+            "name": "ObjectiveData",
+            "args": [],
+            "dispid": 37,
+            "invkind": 2
+          },
+          {
+            "name": "ObjectiveData",
+            "args": [],
+            "dispid": 37,
+            "invkind": 4
+          },
+          {
+            "name": "ObjectiveType",
+            "args": [],
+            "dispid": 38,
+            "invkind": 2
+          },
+          {
+            "name": "ObjectiveModel",
+            "args": [],
+            "dispid": 39,
+            "invkind": 2
+          },
+          {
+            "name": "SetObjectiveData",
+            "args": [
+              "lObjectiveModel",
+              "lObjectiveType",
+              "dMagnification",
+              "dWorkingDistance",
+              "dNumericalAperture",
+              "lCondenserType",
+              "lDICPrismPosition"
+            ],
+            "dispid": 40,
+            "invkind": 1
+          },
+          {
+            "name": "CondenserType",
+            "args": [],
+            "dispid": 41,
+            "invkind": 2
+          },
+          {
+            "name": "DICPrismPosition",
+            "args": [],
+            "dispid": 42,
+            "invkind": 2
+          }
+        ],
+        "enum": []
+      },
+      "IFilterBlockCassette": {
+        "members": [
+          {
+            "name": "QueryInterface",
+            "args": [
+              "riid",
+              "ppvObj"
+            ],
+            "dispid": 1610612736,
+            "invkind": 1
+          },
+          {
+            "name": "AddRef",
+            "args": [],
+            "dispid": 1610612737,
+            "invkind": 1
+          },
+          {
+            "name": "Release",
+            "args": [],
+            "dispid": 1610612738,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfoCount",
+            "args": [
+              "pctinfo"
+            ],
+            "dispid": 1610678272,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfo",
+            "args": [
+              "itinfo",
+              "lcid",
+              "pptinfo"
+            ],
+            "dispid": 1610678273,
+            "invkind": 1
+          },
+          {
+            "name": "GetIDsOfNames",
+            "args": [
+              "riid",
+              "rgszNames",
+              "cNames",
+              "lcid",
+              "rgdispid"
+            ],
+            "dispid": 1610678274,
+            "invkind": 1
+          },
+          {
+            "name": "Invoke",
+            "args": [
+              "dispidMember",
+              "riid",
+              "lcid",
+              "wFlags",
+              "pdispparams",
+              "pvarResult",
+              "pexcepinfo",
+              "puArgErr"
+            ],
+            "dispid": 1610678275,
+            "invkind": 1
+          },
+          {
+            "name": "Type",
+            "args": [],
+            "dispid": 10,
+            "invkind": 2
+          },
+          {
+            "name": "Name",
+            "args": [],
+            "dispid": 11,
+            "invkind": 2
+          },
+          {
+            "name": "Unit",
+            "args": [],
+            "dispid": 12,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 4
+          },
+          {
+            "name": "LowerLimit",
+            "args": [],
+            "dispid": 194,
+            "invkind": 2
+          },
+          {
+            "name": "UpperLimit",
+            "args": [],
+            "dispid": 196,
+            "invkind": 2
+          },
+          {
+            "name": "ValuePerUnit",
+            "args": [],
+            "dispid": 198,
+            "invkind": 2
+          },
+          {
+            "name": "IsMounted",
+            "args": [],
+            "dispid": 200,
+            "invkind": 2
+          },
+          {
+            "name": "Forward",
+            "args": [],
+            "dispid": 22,
+            "invkind": 1
+          },
+          {
+            "name": "Reverse",
+            "args": [],
+            "dispid": 23,
+            "invkind": 1
+          },
+          {
+            "name": "Position",
+            "args": [],
+            "dispid": 202,
+            "invkind": 2
+          },
+          {
+            "name": "Position",
+            "args": [],
+            "dispid": 202,
+            "invkind": 4
+          },
+          {
+            "name": "FilterBlocks",
+            "args": [],
+            "dispid": 30,
+            "invkind": 2
+          },
+          {
+            "name": "EnableInterlock",
+            "args": [],
+            "dispid": 31,
+            "invkind": 1
+          },
+          {
+            "name": "DisableInterlock",
+            "args": [],
+            "dispid": 32,
+            "invkind": 1
+          },
+          {
+            "name": "IsInterlockEnabled",
+            "args": [],
+            "dispid": 222,
+            "invkind": 2
+          },
+          {
+            "name": "IsInterlockEnabled",
+            "args": [],
+            "dispid": 222,
+            "invkind": 4
+          }
+        ],
+        "enum": []
+      },
+      "IEpiApertureStop": {
+        "members": [
+          {
+            "name": "QueryInterface",
+            "args": [
+              "riid",
+              "ppvObj"
+            ],
+            "dispid": 1610612736,
+            "invkind": 1
+          },
+          {
+            "name": "AddRef",
+            "args": [],
+            "dispid": 1610612737,
+            "invkind": 1
+          },
+          {
+            "name": "Release",
+            "args": [],
+            "dispid": 1610612738,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfoCount",
+            "args": [
+              "pctinfo"
+            ],
+            "dispid": 1610678272,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfo",
+            "args": [
+              "itinfo",
+              "lcid",
+              "pptinfo"
+            ],
+            "dispid": 1610678273,
+            "invkind": 1
+          },
+          {
+            "name": "GetIDsOfNames",
+            "args": [
+              "riid",
+              "rgszNames",
+              "cNames",
+              "lcid",
+              "rgdispid"
+            ],
+            "dispid": 1610678274,
+            "invkind": 1
+          },
+          {
+            "name": "Invoke",
+            "args": [
+              "dispidMember",
+              "riid",
+              "lcid",
+              "wFlags",
+              "pdispparams",
+              "pvarResult",
+              "pexcepinfo",
+              "puArgErr"
+            ],
+            "dispid": 1610678275,
+            "invkind": 1
+          },
+          {
+            "name": "Type",
+            "args": [],
+            "dispid": 10,
+            "invkind": 2
+          },
+          {
+            "name": "Name",
+            "args": [],
+            "dispid": 11,
+            "invkind": 2
+          },
+          {
+            "name": "Unit",
+            "args": [],
+            "dispid": 12,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 4
+          },
+          {
+            "name": "LowerLimit",
+            "args": [],
+            "dispid": 194,
+            "invkind": 2
+          },
+          {
+            "name": "UpperLimit",
+            "args": [],
+            "dispid": 196,
+            "invkind": 2
+          },
+          {
+            "name": "ValuePerUnit",
+            "args": [],
+            "dispid": 198,
+            "invkind": 2
+          },
+          {
+            "name": "IsMounted",
+            "args": [],
+            "dispid": 200,
+            "invkind": 2
+          },
+          {
+            "name": "Increase",
+            "args": [],
+            "dispid": 22,
+            "invkind": 1
+          },
+          {
+            "name": "Decrease",
+            "args": [],
+            "dispid": 23,
+            "invkind": 1
+          },
+          {
+            "name": "SetApertureDefaults",
+            "args": [],
+            "dispid": 30,
+            "invkind": 1
+          },
+          {
+            "name": "ApertureStop",
+            "args": [],
+            "dispid": 220,
+            "invkind": 2
+          },
+          {
+            "name": "ApertureStop",
+            "args": [],
+            "dispid": 220,
+            "invkind": 4
+          },
+          {
+            "name": "CompensationRatio",
+            "args": [],
+            "dispid": 222,
+            "invkind": 2
+          }
+        ],
+        "enum": []
+      },
+      "IEpiShutter": {
+        "members": [
+          {
+            "name": "QueryInterface",
+            "args": [
+              "riid",
+              "ppvObj"
+            ],
+            "dispid": 1610612736,
+            "invkind": 1
+          },
+          {
+            "name": "AddRef",
+            "args": [],
+            "dispid": 1610612737,
+            "invkind": 1
+          },
+          {
+            "name": "Release",
+            "args": [],
+            "dispid": 1610612738,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfoCount",
+            "args": [
+              "pctinfo"
+            ],
+            "dispid": 1610678272,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfo",
+            "args": [
+              "itinfo",
+              "lcid",
+              "pptinfo"
+            ],
+            "dispid": 1610678273,
+            "invkind": 1
+          },
+          {
+            "name": "GetIDsOfNames",
+            "args": [
+              "riid",
+              "rgszNames",
+              "cNames",
+              "lcid",
+              "rgdispid"
+            ],
+            "dispid": 1610678274,
+            "invkind": 1
+          },
+          {
+            "name": "Invoke",
+            "args": [
+              "dispidMember",
+              "riid",
+              "lcid",
+              "wFlags",
+              "pdispparams",
+              "pvarResult",
+              "pexcepinfo",
+              "puArgErr"
+            ],
+            "dispid": 1610678275,
+            "invkind": 1
+          },
+          {
+            "name": "Type",
+            "args": [],
+            "dispid": 10,
+            "invkind": 2
+          },
+          {
+            "name": "Name",
+            "args": [],
+            "dispid": 11,
+            "invkind": 2
+          },
+          {
+            "name": "Unit",
+            "args": [],
+            "dispid": 12,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 2
+          },
+          {
+            "name": "Value",
+            "args": [],
+            "dispid": 192,
+            "invkind": 4
+          },
+          {
+            "name": "LowerLimit",
+            "args": [],
+            "dispid": 194,
+            "invkind": 2
+          },
+          {
+            "name": "UpperLimit",
+            "args": [],
+            "dispid": 196,
+            "invkind": 2
+          },
+          {
+            "name": "ValuePerUnit",
+            "args": [],
+            "dispid": 198,
+            "invkind": 2
+          },
+          {
+            "name": "IsMounted",
+            "args": [],
+            "dispid": 200,
+            "invkind": 2
+          },
+          {
+            "name": "Open",
+            "args": [],
+            "dispid": 20,
+            "invkind": 1
+          },
+          {
+            "name": "Close",
+            "args": [],
+            "dispid": 21,
+            "invkind": 1
+          },
+          {
+            "name": "IsOpened",
+            "args": [],
+            "dispid": 202,
+            "invkind": 2
+          },
+          {
+            "name": "IsOpened",
+            "args": [],
+            "dispid": 202,
+            "invkind": 4
+          },
+          {
+            "name": "OpenWithTimer",
+            "args": [
+              "lTimer"
+            ],
+            "dispid": 30,
+            "invkind": 1
+          },
+          {
+            "name": "IsSupportedOpenWithTimer",
+            "args": [],
+            "dispid": 31,
+            "invkind": 2
+          },
+          {
+            "name": "IsShutterOpen",
+            "args": [],
+            "dispid": 32,
+            "invkind": 2
+          },
+          {
+            "name": "FiberType",
+            "args": [],
+            "dispid": 232,
+            "invkind": 2
+          }
+        ],
+        "enum": []
+      },
+      "IPresets": {
+        "members": [
+          {
+            "name": "QueryInterface",
+            "args": [
+              "riid",
+              "ppvObj"
+            ],
+            "dispid": 1610612736,
+            "invkind": 1
+          },
+          {
+            "name": "AddRef",
+            "args": [],
+            "dispid": 1610612737,
+            "invkind": 1
+          },
+          {
+            "name": "Release",
+            "args": [],
+            "dispid": 1610612738,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfoCount",
+            "args": [
+              "pctinfo"
+            ],
+            "dispid": 1610678272,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfo",
+            "args": [
+              "itinfo",
+              "lcid",
+              "pptinfo"
+            ],
+            "dispid": 1610678273,
+            "invkind": 1
+          },
+          {
+            "name": "GetIDsOfNames",
+            "args": [
+              "riid",
+              "rgszNames",
+              "cNames",
+              "lcid",
+              "rgdispid"
+            ],
+            "dispid": 1610678274,
+            "invkind": 1
+          },
+          {
+            "name": "Invoke",
+            "args": [
+              "dispidMember",
+              "riid",
+              "lcid",
+              "wFlags",
+              "pdispparams",
+              "pvarResult",
+              "pexcepinfo",
+              "puArgErr"
+            ],
+            "dispid": 1610678275,
+            "invkind": 1
+          },
+          {
+            "name": "ApplyPresets",
+            "args": [
+              "ObservationMode"
+            ],
+            "dispid": 30,
+            "invkind": 1
+          },
+          {
+            "name": "ReadMemorizedPresets",
+            "args": [
+              "Accessory",
+              "ObservationMode",
+              "ObjectivePosition"
+            ],
+            "dispid": 31,
+            "invkind": 1
+          },
+          {
+            "name": "AdjustMemorizedPresets",
+            "args": [
+              "Accessory"
+            ],
+            "dispid": 32,
+            "invkind": 1
+          },
+          {
+            "name": "InitializeMemorizedPresets",
+            "args": [
+              "Accessory"
+            ],
+            "dispid": 33,
+            "invkind": 1
+          },
+          {
+            "name": "SetMemorizedPresets",
+            "args": [
+              "Accessory",
+              "dValue"
+            ],
+            "dispid": 34,
+            "invkind": 1
+          },
+          {
+            "name": "ReadPresetModes",
+            "args": [
+              "ObservationMode",
+              "pOptionalObservationMode",
+              "pInterlock"
+            ],
+            "dispid": 35,
+            "invkind": 1
+          },
+          {
+            "name": "SetPresetModes",
+            "args": [
+              "ObservationMode",
+              "OptionalObservationMode",
+              "Interlock"
+            ],
+            "dispid": 36,
+            "invkind": 1
+          },
+          {
+            "name": "ReadInterlockMode",
+            "args": [
+              "Accessory"
+            ],
+            "dispid": 37,
+            "invkind": 1
+          },
+          {
+            "name": "SetInterlockMode",
+            "args": [
+              "Accessory",
+              "lMode"
+            ],
+            "dispid": 38,
+            "invkind": 1
+          },
+          {
+            "name": "ReadLampPresets",
+            "args": [
+              "ObservationMode",
+              "pLampPreset"
+            ],
+            "dispid": 39,
+            "invkind": 1
+          },
+          {
+            "name": "SetLampPresets",
+            "args": [
+              "ObservationMode",
+              "LampPreset"
+            ],
+            "dispid": 40,
+            "invkind": 1
+          },
+          {
+            "name": "ReadDefaultPresets",
+            "args": [
+              "Accessory",
+              "ObjectivePosition"
+            ],
+            "dispid": 41,
+            "invkind": 1
+          },
+          {
+            "name": "AdjustMemorizedPresetsEx",
+            "args": [
+              "Accessory",
+              "ObservationMode",
+              "ObjectivePosition"
+            ],
+            "dispid": 42,
+            "invkind": 1
+          },
+          {
+            "name": "InitializeMemorizedPresetsEx",
+            "args": [
+              "Accessory",
+              "ObservationMode",
+              "ObjectivePosition"
+            ],
+            "dispid": 43,
+            "invkind": 1
+          },
+          {
+            "name": "SetMemorizedPresetsEx",
+            "args": [
+              "Accessory",
+              "ObservationMode",
+              "ObjectivePosition",
+              "dValue"
+            ],
+            "dispid": 44,
+            "invkind": 1
+          },
+          {
+            "name": "ReadUserPresets",
+            "args": [
+              "Accessory",
+              "ObservationMode",
+              "ObjectivePosition"
+            ],
+            "dispid": 45,
+            "invkind": 1
+          },
+          {
+            "name": "AdjustUserPresets",
+            "args": [
+              "Accessory"
+            ],
+            "dispid": 46,
+            "invkind": 1
+          },
+          {
+            "name": "InitializeUserPresets",
+            "args": [
+              "Accessory"
+            ],
+            "dispid": 47,
+            "invkind": 1
+          },
+          {
+            "name": "SetUserPresets",
+            "args": [
+              "Accessory",
+              "dValue"
+            ],
+            "dispid": 48,
+            "invkind": 1
+          },
+          {
+            "name": "AdjustUserPresetsEx",
+            "args": [
+              "Accessory",
+              "ObservationMode",
+              "ObjectivePosition"
+            ],
+            "dispid": 49,
+            "invkind": 1
+          },
+          {
+            "name": "InitializeUserPresetsEx",
+            "args": [
+              "Accessory",
+              "ObservationMode",
+              "ObjectivePosition"
+            ],
+            "dispid": 50,
+            "invkind": 1
+          },
+          {
+            "name": "SetUserPresetsEx",
+            "args": [
+              "Accessory",
+              "ObservationMode",
+              "ObjectivePosition",
+              "dValue"
+            ],
+            "dispid": 51,
+            "invkind": 1
+          },
+          {
+            "name": "UpdateObservationInfo",
+            "args": [],
+            "dispid": 52,
+            "invkind": 1
+          },
+          {
+            "name": "ObservationMode",
+            "args": [],
+            "dispid": 202,
+            "invkind": 2
+          },
+          {
+            "name": "ObservationMode",
+            "args": [],
+            "dispid": 202,
+            "invkind": 4
+          },
+          {
+            "name": "EpiDiaLampMode",
+            "args": [],
+            "dispid": 204,
+            "invkind": 2
+          },
+          {
+            "name": "EpiDiaLampMode",
+            "args": [],
+            "dispid": 204,
+            "invkind": 4
+          },
+          {
+            "name": "InitialMode",
+            "args": [],
+            "dispid": 206,
+            "invkind": 2
+          },
+          {
+            "name": "InitialMode",
+            "args": [],
+            "dispid": 206,
+            "invkind": 4
+          },
+          {
+            "name": "SetPresetModesEx",
+            "args": [
+              "ObservationMode",
+              "OptionalObservationMode",
+              "Interlock",
+              "ObjectivePosition"
+            ],
+            "dispid": 208,
+            "invkind": 1
+          },
+          {
+            "name": "ReadPresetModesEx",
+            "args": [
+              "ObservationMode",
+              "pOptionalObservationMode",
+              "pInterlock",
+              "pObjectivePosition"
+            ],
+            "dispid": 209,
+            "invkind": 1
+          },
+          {
+            "name": "AfObservationMode",
+            "args": [],
+            "dispid": 420,
+            "invkind": 2
+          },
+          {
+            "name": "AfObservationMode",
+            "args": [],
+            "dispid": 420,
+            "invkind": 4
+          },
+          {
+            "name": "AfRecipeMode",
+            "args": [],
+            "dispid": 422,
+            "invkind": 2
+          },
+          {
+            "name": "AfRecipeMode",
+            "args": [],
+            "dispid": 422,
+            "invkind": 4
+          },
+          {
+            "name": "SetPresetsToDefault",
+            "args": [
+              "ObservationMode",
+              "ObjectivePosition"
+            ],
+            "dispid": 424,
+            "invkind": 1
+          },
+          {
+            "name": "IsDefault",
+            "args": [
+              "ObservationMode",
+              "ObjectivePosition"
+            ],
+            "dispid": 425,
+            "invkind": 1
+          },
+          {
+            "name": "SetLastValue",
+            "args": [
+              "ObservationMode",
+              "ObjectivePosition",
+              "dEPI",
+              "dDIA",
+              "dEpiApertureStop"
+            ],
+            "dispid": 426,
+            "invkind": 1
+          },
+          {
+            "name": "GetLastValue",
+            "args": [
+              "ObservationMode",
+              "ObjectivePosition",
+              "pdEPI",
+              "pdDIA",
+              "pdEpiApertureStop"
+            ],
+            "dispid": 427,
+            "invkind": 1
+          },
+          {
+            "name": "SetPresets",
+            "args": [
+              "ObservationMode",
+              "ObjectivePosition",
+              "IlluminantPresets",
+              "AperturePresets",
+              "FilterPosition"
+            ],
+            "dispid": 428,
+            "invkind": 1
+          },
+          {
+            "name": "ReadPresets",
+            "args": [
+              "ObservationMode",
+              "ObjectivePosition",
+              "pIlluminantPresets",
+              "pAperturePresets",
+              "pFilterPosition"
+            ],
+            "dispid": 429,
+            "invkind": 1
+          }
+        ],
+        "enum": []
+      },
+      "IPresets1": {
+        "members": [
+          {
+            "name": "QueryInterface",
+            "args": [
+              "riid",
+              "ppvObj"
+            ],
+            "dispid": 1610612736,
+            "invkind": 1
+          },
+          {
+            "name": "AddRef",
+            "args": [],
+            "dispid": 1610612737,
+            "invkind": 1
+          },
+          {
+            "name": "Release",
+            "args": [],
+            "dispid": 1610612738,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfoCount",
+            "args": [
+              "pctinfo"
+            ],
+            "dispid": 1610678272,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfo",
+            "args": [
+              "itinfo",
+              "lcid",
+              "pptinfo"
+            ],
+            "dispid": 1610678273,
+            "invkind": 1
+          },
+          {
+            "name": "GetIDsOfNames",
+            "args": [
+              "riid",
+              "rgszNames",
+              "cNames",
+              "lcid",
+              "rgdispid"
+            ],
+            "dispid": 1610678274,
+            "invkind": 1
+          },
+          {
+            "name": "Invoke",
+            "args": [
+              "dispidMember",
+              "riid",
+              "lcid",
+              "wFlags",
+              "pdispparams",
+              "pvarResult",
+              "pexcepinfo",
+              "puArgErr"
+            ],
+            "dispid": 1610678275,
+            "invkind": 1
+          },
+          {
+            "name": "ApplyPresets",
+            "args": [
+              "ObservationMode"
+            ],
+            "dispid": 30,
+            "invkind": 1
+          },
+          {
+            "name": "ReadMemorizedPresets",
+            "args": [
+              "Accessory",
+              "ObservationMode",
+              "ObjectivePosition"
+            ],
+            "dispid": 31,
+            "invkind": 1
+          },
+          {
+            "name": "AdjustMemorizedPresets",
+            "args": [
+              "Accessory"
+            ],
+            "dispid": 32,
+            "invkind": 1
+          },
+          {
+            "name": "InitializeMemorizedPresets",
+            "args": [
+              "Accessory"
+            ],
+            "dispid": 33,
+            "invkind": 1
+          },
+          {
+            "name": "SetMemorizedPresets",
+            "args": [
+              "Accessory",
+              "dValue"
+            ],
+            "dispid": 34,
+            "invkind": 1
+          },
+          {
+            "name": "ReadPresetModes",
+            "args": [
+              "ObservationMode",
+              "pOptionalObservationMode",
+              "pInterlock"
+            ],
+            "dispid": 35,
+            "invkind": 1
+          },
+          {
+            "name": "SetPresetModes",
+            "args": [
+              "ObservationMode",
+              "OptionalObservationMode",
+              "Interlock"
+            ],
+            "dispid": 36,
+            "invkind": 1
+          },
+          {
+            "name": "ReadInterlockMode",
+            "args": [
+              "Accessory"
+            ],
+            "dispid": 37,
+            "invkind": 1
+          },
+          {
+            "name": "SetInterlockMode",
+            "args": [
+              "Accessory",
+              "lMode"
+            ],
+            "dispid": 38,
+            "invkind": 1
+          },
+          {
+            "name": "ReadLampPresets",
+            "args": [
+              "ObservationMode",
+              "pLampPreset"
+            ],
+            "dispid": 39,
+            "invkind": 1
+          },
+          {
+            "name": "SetLampPresets",
+            "args": [
+              "ObservationMode",
+              "LampPreset"
+            ],
+            "dispid": 40,
+            "invkind": 1
+          },
+          {
+            "name": "ReadDefaultPresets",
+            "args": [
+              "Accessory",
+              "ObjectivePosition"
+            ],
+            "dispid": 41,
+            "invkind": 1
+          },
+          {
+            "name": "AdjustMemorizedPresetsEx",
+            "args": [
+              "Accessory",
+              "ObservationMode",
+              "ObjectivePosition"
+            ],
+            "dispid": 42,
+            "invkind": 1
+          },
+          {
+            "name": "InitializeMemorizedPresetsEx",
+            "args": [
+              "Accessory",
+              "ObservationMode",
+              "ObjectivePosition"
+            ],
+            "dispid": 43,
+            "invkind": 1
+          },
+          {
+            "name": "SetMemorizedPresetsEx",
+            "args": [
+              "Accessory",
+              "ObservationMode",
+              "ObjectivePosition",
+              "dValue"
+            ],
+            "dispid": 44,
+            "invkind": 1
+          },
+          {
+            "name": "ReadUserPresets",
+            "args": [
+              "Accessory",
+              "ObservationMode",
+              "ObjectivePosition"
+            ],
+            "dispid": 45,
+            "invkind": 1
+          },
+          {
+            "name": "AdjustUserPresets",
+            "args": [
+              "Accessory"
+            ],
+            "dispid": 46,
+            "invkind": 1
+          },
+          {
+            "name": "InitializeUserPresets",
+            "args": [
+              "Accessory"
+            ],
+            "dispid": 47,
+            "invkind": 1
+          },
+          {
+            "name": "SetUserPresets",
+            "args": [
+              "Accessory",
+              "dValue"
+            ],
+            "dispid": 48,
+            "invkind": 1
+          },
+          {
+            "name": "AdjustUserPresetsEx",
+            "args": [
+              "Accessory",
+              "ObservationMode",
+              "ObjectivePosition"
+            ],
+            "dispid": 49,
+            "invkind": 1
+          },
+          {
+            "name": "InitializeUserPresetsEx",
+            "args": [
+              "Accessory",
+              "ObservationMode",
+              "ObjectivePosition"
+            ],
+            "dispid": 50,
+            "invkind": 1
+          },
+          {
+            "name": "SetUserPresetsEx",
+            "args": [
+              "Accessory",
+              "ObservationMode",
+              "ObjectivePosition",
+              "dValue"
+            ],
+            "dispid": 51,
+            "invkind": 1
+          },
+          {
+            "name": "UpdateObservationInfo",
+            "args": [],
+            "dispid": 52,
+            "invkind": 1
+          },
+          {
+            "name": "ObservationMode",
+            "args": [],
+            "dispid": 202,
+            "invkind": 2
+          },
+          {
+            "name": "ObservationMode",
+            "args": [],
+            "dispid": 202,
+            "invkind": 4
+          },
+          {
+            "name": "EpiDiaLampMode",
+            "args": [],
+            "dispid": 204,
+            "invkind": 2
+          },
+          {
+            "name": "EpiDiaLampMode",
+            "args": [],
+            "dispid": 204,
+            "invkind": 4
+          },
+          {
+            "name": "InitialMode",
+            "args": [],
+            "dispid": 206,
+            "invkind": 2
+          },
+          {
+            "name": "InitialMode",
+            "args": [],
+            "dispid": 206,
+            "invkind": 4
+          },
+          {
+            "name": "SetPresetModesEx",
+            "args": [
+              "ObservationMode",
+              "OptionalObservationMode",
+              "Interlock",
+              "ObjectivePosition"
+            ],
+            "dispid": 208,
+            "invkind": 1
+          },
+          {
+            "name": "ReadPresetModesEx",
+            "args": [
+              "ObservationMode",
+              "pOptionalObservationMode",
+              "pInterlock",
+              "pObjectivePosition"
+            ],
+            "dispid": 209,
+            "invkind": 1
+          },
+          {
+            "name": "AfObservationMode",
+            "args": [],
+            "dispid": 420,
+            "invkind": 2
+          },
+          {
+            "name": "AfObservationMode",
+            "args": [],
+            "dispid": 420,
+            "invkind": 4
+          },
+          {
+            "name": "AfRecipeMode",
+            "args": [],
+            "dispid": 422,
+            "invkind": 2
+          },
+          {
+            "name": "AfRecipeMode",
+            "args": [],
+            "dispid": 422,
+            "invkind": 4
+          }
+        ],
+        "enum": []
+      },
+      "EnumObservationMode": {
+        "members": [],
+        "enum": [
+          {
+            "names": [
+              "ObservationModeUnknown"
+            ],
+            "descriptor": "PyVARDESC(memid=1073741824, value=-1, elemdescVar=(22, 0, None), wVarFlags=0, varkind=2)",
+            "documentation": "('ObservationModeUnknown', None, 0, None)"
+          },
+          {
+            "names": [
+              "ObservationModeNone"
+            ],
+            "descriptor": "PyVARDESC(memid=1073741825, value=0, elemdescVar=(22, 0, None), wVarFlags=0, varkind=2)",
+            "documentation": "('ObservationModeNone', None, 0, None)"
+          },
+          {
+            "names": [
+              "BrightField"
+            ],
+            "descriptor": "PyVARDESC(memid=1073741826, value=1, elemdescVar=(22, 0, None), wVarFlags=0, varkind=2)",
+            "documentation": "('BrightField', None, 0, None)"
+          },
+          {
+            "names": [
+              "DarkField"
+            ],
+            "descriptor": "PyVARDESC(memid=1073741827, value=2, elemdescVar=(22, 0, None), wVarFlags=0, varkind=2)",
+            "documentation": "('DarkField', None, 0, None)"
+          },
+          {
+            "names": [
+              "DIC"
+            ],
+            "descriptor": "PyVARDESC(memid=1073741828, value=3, elemdescVar=(22, 0, None), wVarFlags=0, varkind=2)",
+            "documentation": "('DIC', None, 0, None)"
+          },
+          {
+            "names": [
+              "Fluorescence1"
+            ],
+            "descriptor": "PyVARDESC(memid=1073741829, value=4, elemdescVar=(22, 0, None), wVarFlags=0, varkind=2)",
+            "documentation": "('Fluorescence1', None, 0, None)"
+          },
+          {
+            "names": [
+              "Fluorescence2"
+            ],
+            "descriptor": "PyVARDESC(memid=1073741830, value=5, elemdescVar=(22, 0, None), wVarFlags=0, varkind=2)",
+            "documentation": "('Fluorescence2', None, 0, None)"
+          },
+          {
+            "names": [
+              "ObservationMode1"
+            ],
+            "descriptor": "PyVARDESC(memid=1073741831, value=7, elemdescVar=(22, 0, None), wVarFlags=0, varkind=2)",
+            "documentation": "('ObservationMode1', None, 0, None)"
+          },
+          {
+            "names": [
+              "ObservationMode2"
+            ],
+            "descriptor": "PyVARDESC(memid=1073741832, value=8, elemdescVar=(22, 0, None), wVarFlags=0, varkind=2)",
+            "documentation": "('ObservationMode2', None, 0, None)"
+          },
+          {
+            "names": [
+              "ObservationMode3"
+            ],
+            "descriptor": "PyVARDESC(memid=1073741833, value=9, elemdescVar=(22, 0, None), wVarFlags=0, varkind=2)",
+            "documentation": "('ObservationMode3', None, 0, None)"
+          },
+          {
+            "names": [
+              "ObservationMode4"
+            ],
+            "descriptor": "PyVARDESC(memid=1073741834, value=10, elemdescVar=(22, 0, None), wVarFlags=0, varkind=2)",
+            "documentation": "('ObservationMode4', None, 0, None)"
+          },
+          {
+            "names": [
+              "ObservationMode5"
+            ],
+            "descriptor": "PyVARDESC(memid=1073741835, value=11, elemdescVar=(22, 0, None), wVarFlags=0, varkind=2)",
+            "documentation": "('ObservationMode5', None, 0, None)"
+          },
+          {
+            "names": [
+              "ObservationMode6"
+            ],
+            "descriptor": "PyVARDESC(memid=1073741836, value=12, elemdescVar=(22, 0, None), wVarFlags=0, varkind=2)",
+            "documentation": "('ObservationMode6', None, 0, None)"
+          },
+          {
+            "names": [
+              "ObservationModeAll"
+            ],
+            "descriptor": "PyVARDESC(memid=1073741837, value=15, elemdescVar=(22, 0, None), wVarFlags=0, varkind=2)",
+            "documentation": "('ObservationModeAll', None, 0, None)"
+          }
+        ]
+      },
+      "INikonLv": {
+        "members": [
+          {
+            "name": "QueryInterface",
+            "args": [
+              "riid",
+              "ppvObj"
+            ],
+            "dispid": 1610612736,
+            "invkind": 1
+          },
+          {
+            "name": "AddRef",
+            "args": [],
+            "dispid": 1610612737,
+            "invkind": 1
+          },
+          {
+            "name": "Release",
+            "args": [],
+            "dispid": 1610612738,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfoCount",
+            "args": [
+              "pctinfo"
+            ],
+            "dispid": 1610678272,
+            "invkind": 1
+          },
+          {
+            "name": "GetTypeInfo",
+            "args": [
+              "itinfo",
+              "lcid",
+              "pptinfo"
+            ],
+            "dispid": 1610678273,
+            "invkind": 1
+          },
+          {
+            "name": "GetIDsOfNames",
+            "args": [
+              "riid",
+              "rgszNames",
+              "cNames",
+              "lcid",
+              "rgdispid"
+            ],
+            "dispid": 1610678274,
+            "invkind": 1
+          },
+          {
+            "name": "Invoke",
+            "args": [
+              "dispidMember",
+              "riid",
+              "lcid",
+              "wFlags",
+              "pdispparams",
+              "pvarResult",
+              "pexcepinfo",
+              "puArgErr"
+            ],
+            "dispid": 1610678275,
+            "invkind": 1
+          },
+          {
+            "name": "Device",
+            "args": [],
+            "dispid": 22,
+            "invkind": 2
+          },
+          {
+            "name": "Device",
+            "args": [],
+            "dispid": 22,
+            "invkind": 4
+          },
+          {
+            "name": "Devices",
+            "args": [],
+            "dispid": 25,
+            "invkind": 2
+          },
+          {
+            "name": "Database",
+            "args": [],
+            "dispid": 30,
+            "invkind": 2
+          },
+          {
+            "name": "Database",
+            "args": [],
+            "dispid": 30,
+            "invkind": 4
+          },
+          {
+            "name": "Nosepiece1",
+            "args": [],
+            "dispid": 31,
+            "invkind": 2
+          },
+          {
+            "name": "Nosepiece1",
+            "args": [],
+            "dispid": 31,
+            "invkind": 4
+          },
+          {
+            "name": "FilterBlockCassette",
+            "args": [],
+            "dispid": 33,
+            "invkind": 2
+          },
+          {
+            "name": "FilterBlockCassette",
+            "args": [],
+            "dispid": 33,
+            "invkind": 4
+          },
+          {
+            "name": "ZDrive",
+            "args": [],
+            "dispid": 34,
+            "invkind": 2
+          },
+          {
+            "name": "ZDrive",
+            "args": [],
+            "dispid": 34,
+            "invkind": 4
+          },
+          {
+            "name": "DICPrism",
+            "args": [],
+            "dispid": 36,
+            "invkind": 2
+          },
+          {
+            "name": "DICPrism",
+            "args": [],
+            "dispid": 36,
+            "invkind": 4
+          },
+          {
+            "name": "DiaLamp",
+            "args": [],
+            "dispid": 41,
+            "invkind": 2
+          },
+          {
+            "name": "DiaLamp",
+            "args": [],
+            "dispid": 41,
+            "invkind": 4
+          },
+          {
+            "name": "EpiLamp",
+            "args": [],
+            "dispid": 42,
+            "invkind": 2
+          },
+          {
+            "name": "EpiLamp",
+            "args": [],
+            "dispid": 42,
+            "invkind": 4
+          },
+          {
+            "name": "EpiShutter",
+            "args": [],
+            "dispid": 43,
+            "invkind": 2
+          },
+          {
+            "name": "EpiShutter",
+            "args": [],
+            "dispid": 43,
+            "invkind": 4
+          },
+          {
+            "name": "NDFilter",
+            "args": [],
+            "dispid": 44,
+            "invkind": 2
+          },
+          {
+            "name": "NDFilter",
+            "args": [],
+            "dispid": 44,
+            "invkind": 4
+          },
+          {
+            "name": "EpiApertureStop",
+            "args": [],
+            "dispid": 46,
+            "invkind": 2
+          },
+          {
+            "name": "EpiApertureStop",
+            "args": [],
+            "dispid": 46,
+            "invkind": 4
+          },
+          {
+            "name": "EnableBuzzer",
+            "args": [],
+            "dispid": 50,
+            "invkind": 1
+          },
+          {
+            "name": "DisableBuzzer",
+            "args": [],
+            "dispid": 51,
+            "invkind": 1
+          },
+          {
+            "name": "ReadVersion",
+            "args": [],
+            "dispid": 52,
+            "invkind": 1
+          },
+          {
+            "name": "SystemName",
+            "args": [],
+            "dispid": 53,
+            "invkind": 2
+          },
+          {
+            "name": "SystemName",
+            "args": [],
+            "dispid": 53,
+            "invkind": 4
+          },
+          {
+            "name": "EnableSwitch",
+            "args": [],
+            "dispid": 54,
+            "invkind": 1
+          },
+          {
+            "name": "DisableSwitch",
+            "args": [],
+            "dispid": 55,
+            "invkind": 1
+          },
+          {
+            "name": "IsBuzzerEnabled",
+            "args": [],
+            "dispid": 56,
+            "invkind": 1
+          },
+          {
+            "name": "IsSwitchEnabled",
+            "args": [],
+            "dispid": 57,
+            "invkind": 1
+          },
+          {
+            "name": "Presets1",
+            "args": [],
+            "dispid": 61,
+            "invkind": 2
+          },
+          {
+            "name": "Presets1",
+            "args": [],
+            "dispid": 61,
+            "invkind": 4
+          },
+          {
+            "name": "SendData",
+            "args": [
+              "strCommand"
+            ],
+            "dispid": 62,
+            "invkind": 1
+          },
+          {
+            "name": "GetData",
+            "args": [
+              "strCommand"
+            ],
+            "dispid": 63,
+            "invkind": 1
+          },
+          {
+            "name": "IsLocked",
+            "args": [],
+            "dispid": 64,
+            "invkind": 2
+          },
+          {
+            "name": "ReadChecksum",
+            "args": [],
+            "dispid": 65,
+            "invkind": 1
+          },
+          {
+            "name": "ReadProgramName",
+            "args": [],
+            "dispid": 66,
+            "invkind": 1
+          },
+          {
+            "name": "Password",
+            "args": [],
+            "dispid": 67,
+            "invkind": 2
+          },
+          {
+            "name": "Password",
+            "args": [],
+            "dispid": 67,
+            "invkind": 4
+          },
+          {
+            "name": "ClearSystemName",
+            "args": [],
+            "dispid": 68,
+            "invkind": 1
+          },
+          {
+            "name": "ClearPassword",
+            "args": [],
+            "dispid": 69,
+            "invkind": 1
+          },
+          {
+            "name": "GetData2",
+            "args": [
+              "strCommand",
+              "pVal"
+            ],
+            "dispid": 70,
+            "invkind": 1
+          },
+          {
+            "name": "Nosepiece",
+            "args": [],
+            "dispid": 71,
+            "invkind": 2
+          },
+          {
+            "name": "Nosepiece",
+            "args": [],
+            "dispid": 71,
+            "invkind": 4
+          },
+          {
+            "name": "Presets",
+            "args": [],
+            "dispid": 72,
+            "invkind": 2
+          },
+          {
+            "name": "Presets",
+            "args": [],
+            "dispid": 72,
+            "invkind": 4
+          },
+          {
+            "name": "VersionOfSDK",
+            "args": [],
+            "dispid": 73,
+            "invkind": 2
+          }
+        ],
+        "enum": []
+      }
+    }
+  }
+}

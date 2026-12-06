@@ -5,7 +5,7 @@ import unittest
 import cv2
 import numpy as np
 
-from new_functions.region_layer_map import (estimate_background, extract_regions,
+from flakefinder.detection.region_layer_map import (estimate_background, extract_regions,
                                          boundary_evidence, measure_regions)
 
 

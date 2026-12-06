@@ -47,14 +47,16 @@ On another PC that already has the baseline Git objects, `python -m tools.preser
 
 | Location | Responsibility |
 |---|---|
-| `flakefinder/` | Application entry point, local service, observer, sessions, catalogue and replay |
+| `flakefinder/` | Application entry point, local service, sessions and dataset catalogue |
 | `flakefinder/hardware/` | DS-Fi3 acquisition, installed Nikon dispatch and optical readback |
+| `flakefinder/workflows/`, `flakefinder/ui/` | Bounded laboratory workflows, interactive controls and attended observer |
 | `flakefinder/imaging/`, `flakefinder/calibration/` | Native image I/O, focus scores, geometry and surface models |
 | `flakefinder/detection/` | Experimental WSe₂ region analysis and registration |
-| `Nikon_test/` | Reviewed SDK ABI, runtime DLL, bounded workflows, calibration controls, lab reports and compatibility imports |
-| `optical_model/` | Diffraction models, spectral fits, directional analysis and held-out comparisons |
+| `flakefinder/optics/`, `flakefinder/analysis/` | Diffraction models, spectral fits, held-out comparisons and scientific replays |
 | `Learning/` | Independent educational implementations |
 | `docs/inventory/` | Source migration inventory, archive checksums, dataset catalogue and replay results |
 | `docs/lab/`, `results/` | Historical procedures, analyses and numerical evidence |
+
+The old `Nikon_test`, `2d-finder`, `new_functions` and `optical_model` directories have been retired from the active checkout. `flakefinder-archive` is a sibling directory for historical evidence and preserved prototypes. The checkout’s untracked `.local` folder holds machine settings, the transfer ledger and disposable scratch work. New measurements go to `flakefinder-data` or the configured acquisition root. [Workspace layout](docs/operation.md)
 
 For example, `python -m flakefinder.detection.region_layer_map` analyzes the annotated WSe₂ reference using its archived images and masks. Layer assignments from that training sample need independent validation before transfer to new chips. [Scientific evidence](docs/scientific_evidence.md) · [Hardware qualification](docs/hardware_capabilities.md) · [Reconstruction state](docs/project_state.md)

@@ -4,7 +4,8 @@ import tkinter as tk
 
 import pytest
 
-from flakefinder import observer, ownership, runtime
+from flakefinder import ownership, runtime
+from flakefinder.ui import observer
 
 
 def test_attached_observer_submits_pause_without_a_camera(tmp_path,monkeypatch):

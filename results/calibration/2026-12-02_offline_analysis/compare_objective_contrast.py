@@ -1,4 +1,4 @@
-﻿"""Compare the same operator-labelled flake patches at 20x, 50x and 100x."""
+"""Compare the same operator-labelled flake patches at 20x, 50x and 100x."""
 import csv
 import json
 from pathlib import Path
@@ -14,8 +14,8 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path.cwd()))
-from Nikon_test.calibration.camera import processing_codes, white_balance_codes
-from Nikon_test.calibration.images import read_image
+from flakefinder.hardware.camera import processing_codes, white_balance_codes
+from flakefinder.imaging.images import read_image
 
 
 BASE_CROP = np.s_[760:1230, 1190:1690]

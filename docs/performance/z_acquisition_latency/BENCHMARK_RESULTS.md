@@ -1,6 +1,6 @@
 # Benchmark results through the offline phase
 
-Historical measurements. Use the [current two-frame commands](../../../Nikon_test/LAB_WALKTHROUGH.md#measure-the-production-two-frame-path) for active testing.
+Historical measurements. Use the [current two-frame commands](../../lab/LAB_WALKTHROUGH.md#measure-the-production-two-frame-path) for active testing.
 
 On 23 November 2026, Hematite replayed the original BOLOTIN18 measurements from November 20 and benchmarked host software against a 50× archive image. The Nikon latency distributions here come from the archived hardware. The new COM and camera component trace and supervised movement remain pending.
 
@@ -52,7 +52,7 @@ All short-sweep early and late fits passed on the recorded cross. At 0.10/0.20/0
 ### Integrated runs
 
 - With 0.20 µm fine sampling, the two-frame one-cross mapper visit took **30.30 s**, produced a verified full-resolution image at 99.7% of forward peak LoG and had a **0.0037 µm** directional gap. The single-frame visit took **27.25 s** and had a **0.416 µm** gap. Separate visits can contain drift and optical variability. The single-frame speedup is insufficient evidence for using it by default.
-- The original and fast 3 × 3 runs took **712.06 s** and **307.05 s**, with **6/9** and **9/9** accepted visits. Sampling, order and frame policy changed together. The fast run's largest forward/reverse gap was 0.062 µm. These are end-to-end results on that local patch. [Original wide-stack and grid report](../../../Nikon_test/reports/2026-11-20_WIDE_STACK_AND_GRID_SPEED.md)
+- The original and fast 3 × 3 runs took **712.06 s** and **307.05 s**, with **6/9** and **9/9** accepted visits. Sampling, order and frame policy changed together. The fast run's largest forward/reverse gap was 0.062 µm. These are end-to-end results on that local patch. [Original wide-stack and grid report](../../lab/reports/2026-11-20_WIDE_STACK_AND_GRID_SPEED.md)
 
 ## Software-only benchmark on Hematite
 
@@ -73,7 +73,7 @@ The mock Python getter cost under 2 µs per traced call including trace overhead
 
 ```powershell
 $archive = 'C:\Users\Alexander\Documents\Uni\Bachelor\FlakeFinder_2026-11-20'
-python -m Nikon_test.performance replay $archive --output-root .\local-timing
+python -m flakefinder.diagnostics.performance replay $archive --output-root .\local-timing
 ```
 
 The [machine-readable results](../../../results/performance/2026-11-23_z_acquisition/) retain per-trial cycles, original frame identities, settings context, estimates, distributions and the software event timings. The replay reads the original PNGs and logs without modifying them. The planned phase-B/C results will resolve per-call and frame-retrieval costs on BOLOTIN18. Today's offline work verified the host gating, approved-route checks, native camera mock trace and non-overlapping ledger. Four map renderer tests already fail on `7ad66a1` and remain outside this investigation.

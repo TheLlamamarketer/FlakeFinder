@@ -1,4 +1,4 @@
-﻿"""Preliminary RGB contrast on two stationary 20x center visits."""
+"""Preliminary RGB contrast on two stationary 20x center visits."""
 import csv
 from pathlib import Path
 import sys
@@ -14,7 +14,7 @@ import numpy as np
 OUT = Path(__file__).resolve().parent
 ARCHIVE = Path(sys.argv[1])
 sys.path.insert(0, str(Path.cwd()))
-from Nikon_test.calibration.images import read_image
+from flakefinder.imaging.images import read_image
 
 CROP = np.s_[760:1230, 1190:1690]
 # Coordinates in the native crop. Keep patches inside terraces and away from bright rims.

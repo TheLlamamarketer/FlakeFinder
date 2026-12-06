@@ -1,10 +1,10 @@
 # Proposed small testing plan
 
 This historical plan has been superseded for the next lab session by the
-[50× sample-wide focus-surface validation](../../Nikon_test/SAMPLE_SURFACE_PLAN.md).
+[50× sample-wide focus-surface validation](SAMPLE_SURFACE_PLAN.md).
 
 **Subsequent implementation:** at the user's request to proceed to useful Z-stacks,
-[FOCUS_STACK_WALKTHROUGH.md](../../Nikon_test/FOCUS_STACK_WALKTHROUGH.md) now documents
+[FOCUS_STACK_WALKTHROUGH.md](FOCUS_STACK_WALKTHROUGH.md) now documents
 an independently runnable compact forward/reverse experiment. The proposal below
 is retained as the audit-time plan; the new workflow has offline tests but no
 physical-microscope validation yet. It bypasses the older single-scale NikonZ

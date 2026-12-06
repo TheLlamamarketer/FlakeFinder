@@ -47,9 +47,9 @@ Relevant existing files include:
 - `KsCamExample/SDK/include/` — Nikon SDK header files.
 - `KsCamExample/SDK/Cam.py` — incomplete Python example.
 - `KsCamExample/DlgCamera.cpp` — C++ acquisition example.
-- `Nikon_test/probing.py` — Python SDK probe tested on the microscope.
-- `Nikon_test/DSCam.dll` — DLL used by the working probe.
-- `Nikon_test/capture.py` — experimental acquisition script, if present.
+- `flakefinder/hardware/probing.py` — SDK declarations and frame validation.
+- `flakefinder/hardware/DSCam.dll` — verified runtime copy of the Nikon SDK.
+- `flakefinder/hardware/camera.py` — DS-Fi3 acquisition used by `ff.ps1 capture`.
 
 Check the actual files before making assumptions about their contents.
 
@@ -71,7 +71,7 @@ The buffer size is consistent with 2880 × 2048 RGB24 image data plus Nikon's fr
 
 The `ctypes` binding for `CAM_Command` and the way the command string is passed must be checked carefully against the header. A working test used an explicit `ctypes.c_wchar_p(...)` command argument.
 
-Subsequent hardware runs confirmed direct DS-Fi3 image transfer with `CAM_GetImage()` and lossless saving. The [crash investigation](Nikon_test/reports/2026-11-18_CAMERA_CRASH.md) identified the periodic traceback sampler as the immediate fault path and records two completed ten-minute soaks. On BOLOTIN18, a one-unit Nikon Z command changed the readback by 0.05 um and returned successfully. Bounded 50x single-site stacks completed on the microscope. Explicit-endpoint mode has been verified offline.
+Subsequent hardware runs confirmed direct DS-Fi3 image transfer with `CAM_GetImage()` and lossless saving. The [crash investigation](docs/lab/reports/2026-11-18_CAMERA_CRASH.md) identified the periodic traceback sampler as the immediate fault path and records two completed ten-minute soaks. On BOLOTIN18, a one-unit Nikon Z command changed the readback by 0.05 um and returned successfully. Bounded 50x single-site stacks completed on the microscope. Explicit-endpoint mode has been verified offline.
 
 ## Important SDK considerations
 
@@ -120,7 +120,7 @@ Keep the script simple enough to debug on the laboratory PC.
 
 Identify artificial fixtures clearly and keep them separate from hardware results.
 
-Use bounded single-site cross stacks to evaluate focus peaks after the prerequisites and motion approval described above. See [the focus-stack walkthrough](Nikon_test/FOCUS_STACK_WALKTHROUGH.md).
+Use bounded single-site cross stacks to evaluate focus peaks after the prerequisites and motion approval described above. See [the focus-stack walkthrough](docs/lab/FOCUS_STACK_WALKTHROUGH.md).
 
 ## Longer-term architecture — not the current task
 

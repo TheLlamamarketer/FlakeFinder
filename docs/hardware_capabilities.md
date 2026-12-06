@@ -1,5 +1,7 @@
 # Hardware evidence and qualification
 
+The offline vendor audit documents the SDK export tables, installed COM declarations, Nikon help files and archived LabVIEW dependencies. The LV-ECON-E manual identifies focus movement as a possible side effect of changing the microscopy method with the interlock enabled. [Offline vendor audit](labview_analysis/OFFLINE_VENDOR_AUDIT.md)
+
 | Capability | Current evidence | Limit |
 |---|---|---|
 | Nikon DS-Fi3 USB acquisition | Physical DS-Fi3 identified and opened. The reviewed SDK wrapper queries the buffer size, starts transfer, waits for events, retrieves original pixels and closes the stream. Historical ten-minute soaks completed. | A hung native SDK call can outlive a Python event timeout. Stationary capture runs in a separate worker with a watchdog. Forced worker exit leaves SDK cleanup unconfirmed. Requalify the new service and observer on the lab host. |
@@ -22,4 +24,4 @@ The local 1,376,015,387-byte NIS-Elements ZIP was inspected in place. Its centra
 | BF/DF readback | Read optics at a visually confirmed stable BF setting. With the operator and instrument in a safe state, compare the same read-only survey at the manually selected DF setting. | Reproducible accessory readbacks and independent observation of the optical state. | Record absent, stale or unchanged fields. Do not select a setter on the strength of the enum alone. |
 | Mounting-specific surface | Verify clearance, controller and bounded envelope. Acquire marked perimeter stacks and independent interior stacks. | Accepted brackets on both directions, a stable fit, and held-out errors within a prespecified tolerance. | Keep the failed sites and original ranges. Review the geometric signature and Z prior before proposing new bounds. |
 
-Original module names remain for existing lab scripts. The new ownership record covers participating FlakeFinder processes in the same Windows account. NIS-Elements, independent LabVIEW processes and external controllers still require operator coordination. [Camera fault investigation](../Nikon_test/reports/2026-11-18_CAMERA_CRASH.md)
+Original module names remain for existing lab scripts. The new ownership record covers participating FlakeFinder processes in the same Windows account. NIS-Elements, independent LabVIEW processes and external controllers still require operator coordination. [Camera fault investigation](lab/reports/2026-11-18_CAMERA_CRASH.md)

@@ -7,11 +7,11 @@ The supported operating mode is a local checkout. `ff.ps1` and `python -m flakef
 | `flakefinder.service` | Owns one instrument reservation and accepts one live job at a time. Each job runs in a supervised worker bound to a particular service process lifetime. Stationary capture has a watchdog for an unresponsive native call. A failed worker cannot receive a second job. Interrupted jobs are marked failed on the next service startup. |
 | `flakefinder.ownership` | SQLite transaction checks process ID and creation time, removes dead memberships and admits the owner and its spawned workers. Participating processes use one arbitration location independent of data roots. |
 | `flakefinder.runtime` | Records the workflow journal, serializes operator requests, checks viewer heartbeat at acquisition boundaries and publishes one reduced preview. Grouped coordinated moves reach their completion boundary before acknowledging pause. |
-| `flakefinder.observer` | Displays workflow status, segment number, image age, delivered camera fields and available timestamped readbacks. Sends pause, resume, cancel and operator responses. It has no device handles. |
-| `flakefinder.hardware` | DS-Fi3 acquisition against the reviewed ABI, installed COM dispatch and read-only optical accessory survey. Tango and bounded Z movement continue through the established adapters in `Nikon_test.calibration`. |
-| `flakefinder.imaging` and `flakefinder.calibration` | Pixel validation, native file I/O, focus metrics, geometry and surface models. Compatibility imports preserve existing call sites and module identity. |
+| `flakefinder.ui` | Interactive microscope controls and experiment observer. The observer displays live versus last-frame status, the output directory and timestamped readbacks. It sends pause, resume, cancel and operator responses. |
+| `flakefinder.hardware` | A single DS-Fi3 acquisition implementation, installed COM dispatch, checked native Tango command writes and accessory readback. |
+| `flakefinder.imaging` and `flakefinder.calibration` | Pixel validation, native file I/O, focus metrics, geometry and surface models. |
 | `flakefinder.sessions` | Stores physical chip, mounting, approximate location, optical boundary evidence, fitted surface and holdout results in SQLite. Separate mount IDs preserve repeated placements of the same chip. |
-| `flakefinder.detection` and `optical_model` | Analyze saved pixels and evaluate optical hypotheses. Runtime acquisition has no dependency on the learning tree. |
+| `flakefinder.detection` and `flakefinder.optics` | Analyze saved pixels and evaluate optical hypotheses. Runtime acquisition has no dependency on the learning tree. |
 
 ## Storage contracts
 

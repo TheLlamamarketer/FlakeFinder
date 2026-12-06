@@ -1,4 +1,4 @@
-﻿"""Band-integrated flake contrast for the matched Flake Chip A terrace patches."""
+"""Band-integrated flake contrast for the matched Flake Chip A terrace patches."""
 import csv
 import json
 from pathlib import Path

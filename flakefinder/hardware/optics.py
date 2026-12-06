@@ -20,7 +20,7 @@ ACCESSORIES = {
 
 
 def snapshot(owner):
-    from Nikon_test.calibration.z_diagnostics import read_property
+    from flakefinder.hardware.z_diagnostics import read_property
     def read(obj, prop):
         try:
             value=read_property(obj,prop)

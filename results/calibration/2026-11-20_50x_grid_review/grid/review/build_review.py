@@ -11,7 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from Nikon_test.calibration.focus import estimate_focus
+from flakefinder.imaging.focus import estimate_focus
 
 root = Path(sys.argv[1])
 run = json.loads((root/"run.json").read_text(encoding="utf-8"))

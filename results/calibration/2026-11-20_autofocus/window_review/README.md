@@ -40,5 +40,5 @@ For another RGB comparison at 50×, a total window around **8 µm** centered on 
 ## Reproduce the two audits
 
 ```powershell
-python -m Nikon_test.reports.autofocus_window_review --archive "C:/Users/Alexander/Documents/Uni/Bachelor/FlakeFinder_2026-11-20" --benchmark "results/calibration/2026-11-20_autofocus" --output "results/calibration/autofocus_window_review_repeat"
+python -m flakefinder.analysis.autofocus_window_review --archive "C:/Users/Alexander/Documents/Uni/Bachelor/FlakeFinder_2026-11-20" --benchmark "results/calibration/2026-11-20_autofocus" --output "results/calibration/autofocus_window_review_repeat"
 ```

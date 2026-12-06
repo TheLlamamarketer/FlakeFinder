@@ -9,11 +9,11 @@ from flakefinder.workspace import ROOT
 
 BASE = 'e0f5e44'
 GROUPS = {
-    'Nikon_test': ('acquisition, calibration and offline replay', 'mixed; inspect procedure qualification', 'retain qualified paths and migrate tested units'),
-    'optical_model': ('optical modelling and evaluation', 'experimental', 'retain independent model comparisons'),
+    'Nikon_test': ('acquisition, calibration and offline replay', 'historical source layout', 'migrated by responsibility into flakefinder and tests'),
+    'optical_model': ('optical modelling and evaluation', 'experimental', 'flakefinder/optics'),
     'new_functions': ('color analysis and visualization', 'experimental', 'flakefinder/detection'),
     'Learning': ('education', 'learning', 'preserve'),
-    '2d-finder': ('prior scanning and hardware reference', 'historical', 'reference only'),
+    '2d-finder': ('prior scanning and hardware reference', 'historical', 'prototype archive'),
     'KsCamExample': ('Nikon SDK reference', 'vendor reference', 'external reference snapshot'),
     'results': ('historical experiment-specific replay', 'historical', 'preserve with matching corpus'),
     'tests': ('offline regression', 'active', 'retain'),

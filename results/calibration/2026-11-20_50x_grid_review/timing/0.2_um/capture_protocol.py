@@ -9,13 +9,13 @@ from unittest.mock import patch
 
 import numpy as np
 
-from Nikon_test import recover_map
-from Nikon_test.calibration import map_preview
-from Nikon_test.calibration.camera import ConstantSettings
-from Nikon_test.calibration.crosses import detect_crosses
-from Nikon_test.calibration.focus_experiment import save_png
-from Nikon_test.calibration.images import write_json
-from Nikon_test.calibration.map_recipe import XY_TOL_MM, Z_TOL, check_xy, objective_for
+from flakefinder.workflows import recover_map
+from flakefinder.ui import map_preview
+from flakefinder.hardware.camera import ConstantSettings
+from flakefinder.calibration.crosses import detect_crosses
+from flakefinder.workflows.focus_experiment import save_png
+from flakefinder.imaging.images import write_json
+from flakefinder.calibration.map_recipe import XY_TOL_MM, Z_TOL, check_xy, objective_for
 
 source = Path(sys.argv[1])
 previous = runpy.run_path(sys.argv[2])

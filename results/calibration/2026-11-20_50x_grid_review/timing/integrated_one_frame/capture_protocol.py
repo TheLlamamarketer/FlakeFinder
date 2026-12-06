@@ -5,13 +5,13 @@ import sys
 from datetime import datetime
 
 import numpy as np
-from Nikon_test import recover_map
-from Nikon_test.calibration.camera import ConstantSettings
-from Nikon_test.calibration.crosses import detect_crosses
-from Nikon_test.calibration.images import write_json
-from Nikon_test.calibration.map_recipe import XY_TOL_MM, Z_TOL, prepare
-from Nikon_test.calibration.recover_scan import collect
-from Nikon_test.calibration.map_products import render
+from flakefinder.workflows import recover_map
+from flakefinder.hardware.camera import ConstantSettings
+from flakefinder.calibration.crosses import detect_crosses
+from flakefinder.imaging.images import write_json
+from flakefinder.calibration.map_recipe import XY_TOL_MM, Z_TOL, prepare
+from flakefinder.workflows.recover_scan import collect
+from flakefinder.analysis.map_products import render
 
 source=Path(sys.argv[1])
 old=json.loads((source/"run.json").read_text(encoding="utf-8"))

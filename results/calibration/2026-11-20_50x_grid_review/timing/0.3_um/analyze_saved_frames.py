@@ -8,10 +8,10 @@ import sys
 import cv2
 import numpy as np
 
-from Nikon_test.calibration.crosses import CrossTracker, detect_crosses
-from Nikon_test.calibration.focus import estimate_focus
-from Nikon_test.calibration.focus_experiment import log_energy
-from Nikon_test.calibration.map_recipe import objective_for
+from flakefinder.calibration.crosses import CrossTracker, detect_crosses
+from flakefinder.imaging.focus import estimate_focus
+from flakefinder.workflows.focus_experiment import log_energy
+from flakefinder.calibration.map_recipe import objective_for
 
 root=Path(sys.argv[1])
 record=json.loads((root/"experiment.json").read_text(encoding="utf-8"))

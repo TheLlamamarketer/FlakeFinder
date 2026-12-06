@@ -1,6 +1,6 @@
 # Monday 30 November · microscope campaign
 
-This is the historical 30 November campaign plan. For the current experiment order, use the [Friday, 4 December lab plan](../../Nikon_test/DECEMBER_04_LAB_PLAN.md). The existing PowerShell helper is shared by both sessions.
+This is the historical 30 November campaign plan. For the current experiment order, use the [Friday, 4 December lab plan](DECEMBER_04_LAB_PLAN.md). The existing PowerShell helper is shared by both sessions.
 
 Tuesday’s presentation needs the two patterned chips and the exfoliated SiO₂ sample. Use Friday’s originals for Cross A. Acquire Cross B independently and protect the complete real-sample 5× overview. Three supervised hours precede lunch, with another 30 supervised minutes afterward. Finish experiments early when their acceptance criteria are met and advance to the next ready experiment.
 
@@ -9,9 +9,9 @@ Tuesday’s presentation needs the two patterned chips and the exfoliated SiO₂
 Open the lab Python environment in PowerShell at the repository root. Review the local helper and load it in that terminal. If the host requires approval for scripts, follow facility policy. The alternate session-local form below loads the same reviewed function definitions without changing PowerShell policy. Use one of the first two lines and then run `Start-Monday`. For a different archive path use `Start-Monday -Friday 'D:/path/to/Friday-session'`.
 
 ```powershell
-. ./Nikon_test/monday_lab.ps1
+. ./tools/lab/monday_lab.ps1
 # Session-local alternate when permitted by the lab:
-# . ([scriptblock]::Create((Get-Content -Raw -LiteralPath ./Nikon_test/monday_lab.ps1)))
+# . ([scriptblock]::Create((Get-Content -Raw -LiteralPath ./tools/lab/monday_lab.ps1)))
 Start-Monday
 ```
 
@@ -41,9 +41,9 @@ Load the same PowerShell helper on the analysis PC. `Export-FlakeMosaic` reads o
 ```powershell
 Export-FlakeMosaic -Run $run -Output $map -Native
 # Optional large single image from the existing blocks:
-Invoke-FFLab -m Nikon_test.reports.monday_products full-png "$map/native" "$map/mosaic-full.png"
+Invoke-FFLab -m flakefinder.analysis.monday_products full-png "$map/native" "$map/mosaic-full.png"
 # Exact camera pixels at a chosen map point in stage mm:
-Invoke-FFLab -m Nikon_test.reports.monday_products source-crop $map "$map/crop-01" --xy $stageX $stageY --size 512 512
+Invoke-FFLab -m flakefinder.analysis.monday_products source-crop $map "$map/crop-01" --xy $stageX $stageY --size 512 512
 # After the run closes, make and verify lossless PNG copies:
 Compress-FlakeArchive -Archive $run
 # Add -ReclaimTiff only when you intend to migrate the archive and remove verified TIFF copies.
@@ -61,14 +61,14 @@ residual errors and tiles with no verified overlap. If texture or overlap is
 insufficient, the export reports the available fallback. A visible seam in that
 case is a reason to check the source fields and coverage.
 
-Use `-ArchivePng` on a supervised mosaic or diagnostic stack to test background compression. Use `-FlatfieldProfile $profile` to add separate corrected display tiles or stack images when the saved profile matches the camera and optics. Compare the same pilot with both options omitted. Read the capture cadence and `background_processing` in the run or stack journal, including queue closeout time. The ordinary TIFF-only mode and the closed-run converter remain available. [Flat-field timing and color checks](../../Nikon_test/FLATFIELD_WALKTHROUGH.md)
+Use `-ArchivePng` on a supervised mosaic or diagnostic stack to test background compression. Use `-FlatfieldProfile $profile` to add separate corrected display tiles or stack images when the saved profile matches the camera and optics. Compare the same pilot with both options omitted. Read the capture cadence and `background_processing` in the run or stack journal, including queue closeout time. The ordinary TIFF-only mode and the closed-run converter remain available. [Flat-field timing and color checks](FLATFIELD_WALKTHROUGH.md)
 
 ### Supervised mosaic pilot on 2 December 2026
 
 Run on BOLOTIN18 in the lab Python environment. Start a new session if Flake Chip A was remounted or rotated. To continue a verified current mounting, open its existing session with `Open-FlakeSession -Session $session`. The loader above also provides the session-local alternative for PowerShell installations that disable script loading.
 
 ```powershell
-. ./Nikon_test/monday_lab.ps1
+. ./tools/lab/monday_lab.ps1
 Start-FlakeSession -InitializeChip A
 Test-FlakeMosaic
 ```
@@ -119,7 +119,7 @@ Only if useful acquisition timing exposes a bottleneck and the primary work is s
 # Optional matched speed diagnostic at one representative objective:
 Compare-MondaySpeed scan20
 # Aggregate useful acquisition timings offline:
-Invoke-FFLab -m Nikon_test.monday_campaign throughput $MondayRoot "$MondayRoot/throughput-$(Get-Date -Format HHmmssfff)"
+Invoke-FFLab -m flakefinder.workflows.monday_campaign throughput $MondayRoot "$MondayRoot/throughput-$(Get-Date -Format HHmmssfff)"
 ```
 
 The live acquisition preview provides Pause and Stop run. Space toggles pause and Esc stops the run. The raster saves two original TIFFs per field. For ordinary supervised 10x and 20x routes within the measured step and exposure limits, the planner selects simultaneous XY and Z moves, one discarded early frame after stable position readback, followed by two saved frames and background TIFF writes. The first positioning move is sequential. The plan review prints the selected mode. Use `Invoke-MondayRaster 20 -PilotOnly -ForLunch` to create a guarded plan that can continue through the later unattended workflow.
@@ -210,12 +210,12 @@ Invoke-MondayRaster 50 -Region -PilotOnly
 
 ```powershell
 Invoke-MondayFlakes -Count 4
-Invoke-FFLab -m Nikon_test.monday_campaign flakes "$MondayRoot/sample/flakes50" "$MondayRoot/sample/flake-analysis"
+Invoke-FFLab -m flakefinder.workflows.monday_campaign flakes "$MondayRoot/sample/flakes50" "$MondayRoot/sample/flake-analysis"
 ```
 
 Run the second command offline. It generates the RGB curves, contrast/CNR figures, edge width evidence and saved ROI marks. The nested product uses the same reviewed flake coordinates at all acquired scales.
 
-The offline RGB replay automatically uses the Learning-derived row-buffer LoG for larger crops when Numba is available, and cached OpenCV for small crops or when Numba is unavailable. The acquisition commands use the same validated OpenCV score with cached kernels. For saved pairs, `paired_score_noise.csv` reports the signed score difference and `paired_focus.csv` compares the two independently fitted peak series and estimates a conditional noise contribution to the edge-model peak. The estimates model frame-to-frame variation and keep the fit width fixed. Drift, stage repeatability and absolute focus require separate evidence. [Backend checks](../../Nikon_test/reports/2026-11-27_RGB_FOCUS_AND_BACKENDS.md#30-november-learning-update)
+The offline RGB replay automatically uses the Learning-derived row-buffer LoG for larger crops when Numba is available, and cached OpenCV for small crops or when Numba is unavailable. The acquisition commands use the same validated OpenCV score with cached kernels. For saved pairs, `paired_score_noise.csv` reports the signed score difference and `paired_focus.csv` compares the two independently fitted peak series and estimates a conditional noise contribution to the edge-model peak. The estimates model frame-to-frame variation and keep the fit width fixed. Drift, stage repeatability and absolute focus require separate evidence. [Backend checks](reports/2026-11-27_RGB_FOCUS_AND_BACKENDS.md#30-november-learning-update)
 
 ## E12 · Sustained acquisition during lunch
 

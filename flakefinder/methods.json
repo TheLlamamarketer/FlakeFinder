@@ -1,13 +1,13 @@
 [
   {
     "name": "Cross focus",
-    "implementation": "Nikon_test.calibration.focus_experiment / flakefinder.imaging.log_backends.grayscale_energy",
+    "implementation": "flakefinder.workflows.focus_experiment / flakefinder.imaging.log_backends.grayscale_energy",
     "version": "e0f5e44",
     "input": "Native registered ROI, fixed profile, bracketed measured Z",
     "parameters": "Recorded sigma_px, grayscale, sampling and direction",
     "scope": "50x cross, tested profiles",
     "status": "bounded laboratory evidence",
-    "evidence": "Nikon_test/reports/2026-11-27_RGB_FOCUS_AND_BACKENDS.md",
+    "evidence": "docs/lab/reports/2026-11-27_RGB_FOCUS_AND_BACKENDS.md",
     "limitation": "Directional and channel offsets; absolute height requires independent truth"
   },
   {
@@ -23,7 +23,7 @@
   },
   {
     "name": "Overlap flat-field",
-    "implementation": "Nikon_test.flatfield_review; Nikon_test.reports.dec04_followup.qualify",
+    "implementation": "flakefinder.workflows.flatfield_review; flakefinder.analysis.dec04_followup.qualify",
     "version": "e0f5e44",
     "input": "Two independently acquired dithers under matched profiles",
     "parameters": "Shared nonradial gain",
@@ -34,13 +34,13 @@
   },
   {
     "name": "Optical defocus and directional models",
-    "implementation": "optical_model.validate / directional_replay",
+    "implementation": "flakefinder.optics.validate / directional_replay",
     "version": "e0f5e44",
     "input": "Archived focus stacks and wavelength provenance",
     "parameters": "Per-fit calibration and holdout configuration",
     "scope": "cross targets and specified wavelengths",
     "status": "experimental",
-    "evidence": "Nikon_test/reports/2026-11-27_RGB_FOCUS_AND_BACKENDS.md",
+    "evidence": "docs/lab/reports/2026-11-27_RGB_FOCUS_AND_BACKENDS.md",
     "limitation": "Model predictions cannot authorize travel or replace a missing bracket"
   },
   {

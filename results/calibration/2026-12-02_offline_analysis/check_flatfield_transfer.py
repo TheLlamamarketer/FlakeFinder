@@ -1,4 +1,4 @@
-﻿"""Transfer the quiet-substrate flat field to a registered patch on the blue flake."""
+"""Transfer the quiet-substrate flat field to a registered patch on the blue flake."""
 import csv
 import json
 from pathlib import Path
@@ -13,7 +13,7 @@ import numpy as np
 out = Path(__file__).resolve().parent
 archive = Path(sys.argv[1])
 sys.path.insert(0, str(Path.cwd()))
-from Nikon_test.calibration.images import read_image
+from flakefinder.imaging.images import read_image
 
 
 def load(path):

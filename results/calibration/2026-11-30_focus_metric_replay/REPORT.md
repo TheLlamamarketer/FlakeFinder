@@ -60,5 +60,5 @@ Further laboratory evidence would answer three questions. A wider, still-cleared
 Reproduce from the existing archive in a new output directory:
 
 ```powershell
-python -m Nikon_test.reports.focus_metric_replay 'C:/path/to/FlakeFinder Data' 'C:/path/to/new-output'
+python -m flakefinder.analysis.focus_metric_replay 'C:/path/to/FlakeFinder Data' 'C:/path/to/new-output'
 ```
