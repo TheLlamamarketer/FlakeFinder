@@ -1,7 +1,24 @@
-﻿# Dot-source from the repository root. Functions prepare commands, never switch the turret.
+# Dot-source from the repository root. Functions prepare commands, never switch the turret.
 function Invoke-FFLab {
     $runtime = if ($env:FLAKEFINDER_PYTHON) { $env:FLAKEFINDER_PYTHON } else { 'python' }
-    & $runtime @args
+    $forward = @($args)
+    if ($forward.Count -ge 3 -and $forward[0] -eq '-m') {
+        $route = switch ("$($forward[1]) $($forward[2])") {
+            'Nikon_test.friday point' { 'point' }
+            'Nikon_test.friday stack' { 'stack' }
+            'Nikon_test.friday route-run' { 'route' }
+            'Nikon_test.flatfield_profiles capture-manual' { 'flatfield' }
+            'Nikon_test.predicted_raster run' { 'raster' }
+        }
+        if ($route) {
+            $forward = @('-m','flakefinder',$route) + @($forward | Select-Object -Skip 3)
+        } elseif ($forward[1] -eq 'Nikon_test.filter_reflectance') {
+            $forward = @('-m','flakefinder','spectra') + @($forward | Select-Object -Skip 2)
+        } elseif ($forward[1] -eq 'Nikon_test.color_test' -and $forward[2] -in @('exposure','gain','white-balance','one-push','noise-burst','dark','flat','stability')) {
+            $forward = @('-m','flakefinder','camera-series') + @($forward | Select-Object -Skip 2)
+        }
+    }
+    & $runtime @forward
     if ($LASTEXITCODE -ne 0) { throw "FlakeFinder exited $LASTEXITCODE. Inspect the run journal before moving again." }
 }
 function Compress-FlakeArchive {

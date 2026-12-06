@@ -1,4 +1,4 @@
-﻿"""Stationary filter-band reflectance checks on the WSe2 terrace field at 50×."""
+"""Stationary filter-band reflectance checks on the WSe2 terrace field at 50×."""
 import argparse
 import csv
 from datetime import datetime, timezone
@@ -28,7 +28,8 @@ DARK_FRAMES = 4
 
 
 def pause(message):
-    reply = input(message + " Press Enter to continue [q to stop]. ").strip()
+    from flakefinder.runtime import operator_input
+    reply = operator_input(message + " Press Enter to continue [q to stop]. ").strip()
     if reply.lower() == "q":
         raise KeyboardInterrupt
     return reply

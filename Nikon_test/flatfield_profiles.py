@@ -1,4 +1,4 @@
-﻿"""Package an independently validated flat field or capture a supervised manual dither."""
+"""Package an independently validated flat field or capture a supervised manual dither."""
 import argparse
 import hashlib
 import json
@@ -82,9 +82,14 @@ def capture(args):
     expected_profile=None
     for target in planned["sites"]:
         print(f'{target["id"]}  X {target["stage_mm"][0]:.4f}  Y {target["stage_mm"][1]:.4f} mm')
-        reply=input("Position using cleared manual controls; keep Z fixed. Close other camera/stage clients and press Enter [q to stop]. ")
+        from flakefinder.runtime import operator_input
+        reply=operator_input(f"{target['id']}: X {target['stage_mm'][0]:.4f}, Y {target['stage_mm'][1]:.4f} mm. "
+                             "Position using cleared manual controls; keep Z fixed. Close other camera/stage clients and confirm [q to stop]. ")
         if reply.strip().lower()=="q":
-            return
+            record.update(status="cancelled")
+            write_json(args.output/"manifest.json",record)
+            from flakefinder.runtime import Cancelled
+            raise Cancelled("Operator ended flat-field acquisition")
         with devices(cfg,None,False,live=False) as (camera,xy,z,verify,slot):
             initial=read_pose(xy,z,verify)
             if np.linalg.norm(np.subtract(initial["stage_mm"],target["stage_mm"]))>.02:
@@ -120,7 +125,7 @@ def capture(args):
     write_json(args.output/"manifest.json",record)
 
 
-def main():
+def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest="command",required=True)
     pack=sub.add_parser("package-20x")
@@ -134,7 +139,7 @@ def main():
     for field in ("mounting","illumination","region"):take.add_argument("--"+field,required=True)
     take.add_argument("--exclusive",action="store_true",required=True)
     take.add_argument("--expect-scene",type=int,choices=(16,80))
-    args=parser.parse_args()
+    args=parser.parse_args(argv)
     if args.command=="package-20x":package(args.archive,args.output)
     elif args.command=="apply":correct(args)
     else:capture(args)

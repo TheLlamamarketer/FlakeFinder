@@ -14,7 +14,10 @@ from Nikon_test.reports.rgb_focus import channels, edge_energy, fit_curve, paire
 
 def test_log_backends_agree_on_microscope_rgb():
     numba = pytest.importorskip("numba")
-    source = Path(__file__).resolve().parents[2]/"cross_50x02.png"
+    from flakefinder.workspace import evidence
+    source = evidence("cross_50x02.png")
+    if not source.is_file():
+        pytest.skip("External 50x cross regression image unavailable")
     pixels = read_image(source)[100:172, 100:200]
     old = numba.get_num_threads()
     try:

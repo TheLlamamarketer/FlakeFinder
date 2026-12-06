@@ -25,6 +25,7 @@ from .motion import wait_at
 from .latency_trace import span
 from .z_diagnostics import open_owner, read_property
 from .nikon_dispatch import FocusDispatch
+from flakefinder.runtime import checkpoint, observed
 
 
 Z_FEEDBACK_MAX_AGE_S = .14
@@ -90,6 +91,7 @@ class RelativeZ:
                 value = float(self.native.position())
         if not math.isfinite(value):
             raise RuntimeError('Nonfinite Z readback')
+        observed('z_um',value)
         return value
 
     def check(self, target):
@@ -97,6 +99,7 @@ class RelativeZ:
             raise ValueError(f'Z {target:g} um lies outside the approved interval')
 
     def move(self, target, *, expected_z=None, dwell_s=None):
+        checkpoint('before Z movement')
         self.check(target)
         with span("motion.initial_read") as timing:
             current = self.position()
@@ -104,6 +107,7 @@ class RelativeZ:
         return self._move_from(target, current, expected_z, dwell_s)
 
     def move_from_feedback(self, target, *, feedback, expected_z):
+        checkpoint('before feedback-checked Z movement')
         current, sampled_at = feedback
         self.check(target)
         if abs(target-expected_z) > .3 + 1e-9:
@@ -218,6 +222,7 @@ def read_active_objective(owner):
             magnification = float(read_property(objective, 'Magnification'))
             if (math.isfinite(magnification) and magnification > 0
                     and read_property(nose, 'Position') == slot):
+                observed('objective',dict(slot=int(slot),magnification=magnification))
                 return int(slot), magnification
             break
     raise RuntimeError(f'Cannot confirm an active magnification for Nikon slot {slot!r}')
@@ -611,8 +616,9 @@ def main(args):
     out = local_run_path('focus_stack',args.output_root).resolve()
     out.mkdir(parents=True, exist_ok=False)
     print(f'Results: {out.resolve()}', flush=True)
-    sources = [Path(__file__), Path(__file__).with_name('camera.py'), Path(__file__).with_name('z_diagnostics.py'),
-               Path(__file__).with_name('nikon_dispatch.py')]
+    import inspect
+    sources = [Path(__file__), Path(inspect.getfile(NikonCamera)), Path(__file__).with_name('z_diagnostics.py'),
+               Path(inspect.getfile(FocusDispatch)), Path(inspect.getfile(log_energy))]
     write_json(out/'run.json', {'utc':datetime.now(timezone.utc).isoformat(),
                'source_sha256':{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}})
     try:

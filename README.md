@@ -1,87 +1,60 @@
 # FlakeFinder
 
-WSe2 optical-color exploration and layer-region analysis on a 90 nm SiO2/Si chip.
+FlakeFinder acquires native Nikon DS-Fi3 images, records microscope observations and replays measurements of exfoliated materials. The lab acquisition path uses DSCam for pixels, the installed Nikon automation server for microscope readback, and the Tango interface for stage operations. The development computer can run the scientific analysis offline.
 
-## Layout
+## Start here
 
-```text
-data/
-  wse2/
-    sample.json          # identities, checksums, calibration, colors
-    images/
-      reference.tif      # 100x reference view
-      refocus.tif        # formerly WSe2 test03.tif
-      survey_04.tif      # formerly WSe2 test04.tif
-      survey_05.tif
-      survey_06.tif
-    masks/1L.tif ... 5L.tif
-    annotations/layers.krz
-  legacy_007/            # older image/mask; material metadata unconfirmed
-flakefinder/             # Python analysis tools and shared dataset configuration
-tests/                   # region and registration checks
-docs/                    # method explanations
-results/wse2/
-  regions/               # background correction and useful enclosed regions
-  views/                 # refocus and wider-view comparisons
-  baseline/              # original color-only / mask-connected baseline
-2d-finder/               # existing acquisition/detection project
-```
-
-All views show the same WSe2 sample on 90 nm SiO2/Si:
-reference and refocus at 100x, survey_04 at 20x, survey_05 at 10x, and survey_06
-at 5x. Only magnification was intentionally changed across this series.
-
-Original image, mask, and annotation bytes are preserved. `sample.json` records
-SHA-256 checksums and acquisition metadata. The survey views have wider fields and
-lower effective magnification than the reference. Their scale estimates are
-recorded in the manifest; survey_04 has stale embedded calibration. TIFF metadata
-and the drawn scale bars were left unchanged.
-
-## Run
-
-Run from this repository with Python and NumPy, Pillow, Matplotlib, OpenCV,
-SciPy, and scikit-image installed:
+From the checkout in PowerShell, use the existing scientific Python environment. Set `FLAKEFINDER_PYTHON` to its Python executable if the Windows launcher selects a different interpreter.
 
 ```powershell
-python -m flakefinder.explore_colors
-python -m flakefinder.region_layer_map
-python -m flakefinder.compare_views --reuse-registration
-python -m flakefinder.seeded_layer_map
-python -m unittest discover -s tests -v
+.\ff.ps1 doctor
+.\ff.ps1 --help
+.\ff.ps1 methods
 ```
 
-`explore_colors` opens the interactive plots. `region_layer_map` writes the pixel
-classification and a separate map of useful regions. `compare_views` compares the
-refocus and survey images; omit `--reuse-registration` to recompute transforms.
-`seeded_layer_map` preserves the earlier baseline for comparison.
+On Windows installations with PowerShell script execution disabled, use `.\ff.cmd doctor` and `.\ff.cmd --help`. The same commands work as `python -m flakefinder ...`. Doctor reports dependency availability, host and local storage roots. It opens no instruments. The checkout requires Python 3.11 or newer. The dependency list and optional lab packages are in [pyproject.toml](pyproject.toml).
 
-Layer mask paths, display colors, and view identities live in
-[data/wse2/sample.json](data/wse2/sample.json).
-[flakefinder/dataset.py](flakefinder/dataset.py) resolves paths relative to this
-repository, rather than the current working directory. Add future datasets in
-their own sample folders; the current experiment is selected there.
+## Use the microscope
 
-## Results
+On BOLOTIN18, close other camera consumers and check the instrument configuration. For a stationary acquisition, run the following command. The service opens or reuses the observer, captures one fresh frame and saves a native TIFF, delivered metadata and a workflow journal in a unique directory.
 
-Start with `regions/region_comparison.png`, `regions/background_diagnostic.png`,
-and `views/REPORT.md`. Colored `*_rgb.png` files are visible label maps. Numeric
-TIFFs contain small integer IDs and look almost black in ordinary image viewers;
-these and region settings are under `regions/data/` or `baseline/data/`.
-CSV files contain region measurements and evaluation tables.
+```powershell
+.\ff.ps1 capture
+```
 
-`regions/edge_comparison.png` compares the existing map with experimental
-Gaussian-derivative boundary filtering. Yellow marks uncertain transitions or
-clipping. `regions.csv` and `edge_regions.csv` also report interior RGB contrast,
-uniformity and shape. The experimental map stays separate because filtering
-can remove genuine narrow terraces; it does not automatically reject residue.
+Use `manual` for the established live microscope controls. Use `view` to reconnect to a running experiment. A capture burst accepts `--frames N` and requires constant manual camera settings. The observer displays a reduced preview. The TIFF writer receives the original pixel array. The operator guide covers mounting registration, boundary measurement, surface verification and the registered experiment commands. [Operator guide](docs/operation.md)
 
-Default runs keep summary figures. Add `--details` to `compare_views` for
-individual alignment/prediction previews in `views/details/`, or to
-`region_layer_map` to export the full estimated background TIFF. Redundant
-individual previews and interrupted-run snapshots have been removed. Results
-are generated artifacts and ignored by Git; preserve them separately if needed.
-The registration cache in `views/registration.json` is reused only when requested.
+## Work with saved evidence
 
-See [the region method](docs/layer_region_method.md) for thresholds, interpretation,
-and limitations. Color/shape candidates can still include tape residue. Existing
-masks train these models, so agreement on them is not independent accuracy.
+Configure the historical data location once using `FLAKEFINDER_HISTORY` or the untracked `.local/workspace.json`. This computer already has a local configuration for the nine acquisition dates. New acquisitions use the separate `data` root. [Workspace configuration example](config/workspace.example.json)
+
+```powershell
+.\ff.ps1 catalogue .local/new-catalogue.csv
+.\ff.ps1 review-friday .local/new-dec04-review.json
+python -m pytest -q
+```
+
+Use a new output filename for each replay. The catalogue points to original journals. Large historical images, masks, instrument manuals and SDK examples are located using the checksum manifest. To verify the external snapshot or restore a historical subtree into the checkout for an older script, use the following commands. [Archive manifest](docs/inventory/archive.csv)
+
+```powershell
+python -m tools.preserve_checkout verify
+python -m tools.preserve_checkout restore results/calibration/2026-12-03_optical_model/profiles/
+```
+
+On another PC that already has the baseline Git objects, `python -m tools.preserve_checkout recover-git` rebuilds missing external files locally and verifies their manifest hashes. A relative path prefix limits the operation to one subtree. Raw microscope sessions acquired outside Git still need their own local data location.
+
+## Repository guide
+
+| Location | Responsibility |
+|---|---|
+| `flakefinder/` | Application entry point, local service, observer, sessions, catalogue and replay |
+| `flakefinder/hardware/` | DS-Fi3 acquisition, installed Nikon dispatch and optical readback |
+| `flakefinder/imaging/`, `flakefinder/calibration/` | Native image I/O, focus scores, geometry and surface models |
+| `flakefinder/detection/` | Experimental WSe₂ region analysis and registration |
+| `Nikon_test/` | Reviewed SDK ABI, runtime DLL, bounded workflows, calibration controls, lab reports and compatibility imports |
+| `optical_model/` | Diffraction models, spectral fits, directional analysis and held-out comparisons |
+| `Learning/` | Independent educational implementations |
+| `docs/inventory/` | Source migration inventory, archive checksums, dataset catalogue and replay results |
+| `docs/lab/`, `results/` | Historical procedures, analyses and numerical evidence |
+
+For example, `python -m flakefinder.detection.region_layer_map` analyzes the annotated WSe₂ reference using its archived images and masks. Layer assignments from that training sample need independent validation before transfer to new chips. [Scientific evidence](docs/scientific_evidence.md) · [Hardware qualification](docs/hardware_capabilities.md) · [Reconstruction state](docs/project_state.md)

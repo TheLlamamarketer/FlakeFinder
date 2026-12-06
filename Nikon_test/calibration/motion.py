@@ -158,6 +158,8 @@ class TangoXY:
     def __enter__(self):
         if self.serial is None:
             import serial
+            from flakefinder.ownership import join
+            join()
             self.serial = serial.Serial(self.settings.xy_port, self.settings.xy_baud,
                                         timeout=1, write_timeout=1)
         return self
@@ -183,6 +185,8 @@ class TangoXY:
             raise RuntimeError(f"Invalid Tango position response: {response!r}") from None
         if not np.isfinite(position).all():
             raise RuntimeError("Nonfinite Tango position")
+        from flakefinder.runtime import observed
+        observed('tango_native_position',position)
         return position
 
     def rotation_deg(self):

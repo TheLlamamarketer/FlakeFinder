@@ -71,6 +71,8 @@ def options(args, *, default_z=False):
 
 
 def jog_xy(xy, axis, delta, bounds, settle=.2, *, start=None):
+    from flakefinder.runtime import checkpoint
+    checkpoint('before XY movement')
     intervals = (bounds[:2], bounds[2:])
 
     def check(point):

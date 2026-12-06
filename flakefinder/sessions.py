@@ -1,0 +1,171 @@
+"""Persist chip identity and mounting-specific observations in a local session database."""
+from contextlib import closing, contextmanager
+from datetime import datetime, timezone
+import hashlib
+import json
+import math
+from pathlib import Path
+import sqlite3
+import uuid
+
+import numpy as np
+from scipy.spatial import ConvexHull
+from flakefinder.calibration.geometry import fit_plane
+from flakefinder.workspace import roots
+
+
+def timestamp():
+    return datetime.now(timezone.utc).isoformat()
+
+
+@contextmanager
+def database(path=None):
+    path = Path(path or roots()['data']/'sessions.sqlite3')
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with closing(sqlite3.connect(path,timeout=5)) as db:
+        db.execute('PRAGMA foreign_keys=ON')
+        db.executescript('''
+          CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, started TEXT NOT NULL, note TEXT);
+          CREATE TABLE IF NOT EXISTS chips(id TEXT PRIMARY KEY, substrate TEXT, material TEXT);
+          CREATE TABLE IF NOT EXISTS mounts(id TEXT PRIMARY KEY, session TEXT REFERENCES sessions,
+            chip TEXT REFERENCES chips, support TEXT, x_mm REAL, y_mm REAL, created TEXT NOT NULL);
+          CREATE TABLE IF NOT EXISTS boundaries(id INTEGER PRIMARY KEY, mount TEXT REFERENCES mounts,
+            created TEXT NOT NULL, result TEXT NOT NULL);
+          CREATE TABLE IF NOT EXISTS supplies(mount TEXT PRIMARY KEY REFERENCES mounts, observation TEXT NOT NULL,
+            sha256 TEXT NOT NULL);
+          CREATE TABLE IF NOT EXISTS surfaces(id INTEGER PRIMARY KEY, mount TEXT REFERENCES mounts,
+            created TEXT NOT NULL, objective INTEGER, profile TEXT, result TEXT NOT NULL);
+        ''')
+        with db:
+            yield db
+
+
+def start(db,note):
+    uid = uuid.uuid4().hex
+    db.execute('INSERT INTO sessions VALUES(?,?,?)',(uid,timestamp(),note))
+    return uid
+
+
+def register(db,session,chip,mount,support,xy,substrate=None,material=None):
+    if not all(s and s.strip() for s in (chip,mount,support)) or not all(map(math.isfinite,xy)):
+        raise ValueError('Enter chip, mounting, support and a finite approximate XY in mm')
+    old = db.execute('SELECT substrate,material FROM chips WHERE id=?',(chip,)).fetchone()
+    if old is None:
+        db.execute('INSERT INTO chips VALUES(?,?,?)',(chip,substrate,material))
+    elif any(a is not None and b is not None and a != b for a,b in zip(old,(substrate,material))):
+        raise ValueError('Conflicting physical chip metadata')
+    else:
+        db.execute('UPDATE chips SET substrate=coalesce(substrate,?), material=coalesce(material,?) WHERE id=?',
+                   (substrate,material,chip))
+    db.execute('INSERT INTO mounts VALUES(?,?,?,?,?,?,?)',(mount,session,chip,support,*xy,timestamp()))
+
+
+def register_point(db,session,chip,mount,support,point,substrate,material):
+    point=Path(point)
+    if point.is_dir():
+        point=point/'observation.json'
+    raw=point.read_bytes()
+    d=json.loads(raw)
+    if d['mounting_id']!=mount:
+        raise ValueError('Selected observation belongs to another mounting')
+    register(db,session,chip,mount,support,d['stage_mm'],substrate,material)
+    db.execute('INSERT INTO supplies VALUES(?,?,?)',(mount,str(point.resolve()),hashlib.sha256(raw).hexdigest()))
+
+
+def boundary(db,mount,points,optics,objective):
+    from Nikon_test.calibration.chip_edges import analyze
+    raw=Path(optics).read_bytes()
+    calibration=json.loads(raw)
+    if calibration['mounting_id']!=mount:
+        raise ValueError('Optical calibration belongs to a different mounting')
+    result=analyze(Path(points),calibration,objective)
+    result['optics_sha256']=hashlib.sha256(raw).hexdigest()
+    result['marks_sha256']={p.parent.name:hashlib.sha256(p.read_bytes()).hexdigest()
+                            for p in Path(points).glob('*/observation.json')}
+    db.execute('INSERT INTO boundaries(mount,created,result) VALUES(?,?,?)',
+               (mount,timestamp(),json.dumps(result,allow_nan=False)))
+    return result
+
+
+def calibrate(db,mount,layout):
+    """Fit on independently marked perimeter sites, verify strictly inside their measured XY hull."""
+    if not db.execute('SELECT 1 FROM mounts WHERE id=?',(mount,)).fetchone():
+        raise ValueError('Unknown mounting')
+    layout = Path(layout)
+    raw = layout.read_bytes()
+    spec = json.loads(raw)
+    limit = float(spec['max_holdout_error_um'])
+    if spec['mounting_id'] != mount or not math.isfinite(limit) or limit <= 0:
+        raise ValueError('Provide the mounting and a positive prespecified verification tolerance')
+    points, seen = [], set()
+    profile = None
+    for site in spec['sites']:
+        path = layout.parent/site['stack']
+        content = path.read_bytes()
+        digest = hashlib.sha256(content).hexdigest()
+        d = json.loads(content)
+        role = site['role']
+        focus = d['focus']['log_energy']
+        peaks = [focus[k] for k in ('forward','reverse')]
+        if (role not in ('edge','interior') or digest in seen or d['mounting_id'] != mount
+                or d['status'] != 'complete' or not all(p['accepted'] for p in peaks)):
+            raise ValueError(f'Incompatible, duplicate or unbracketed focus stack: {path}')
+        seen.add(digest)
+        meta = d['reference_metadata']
+        from flakefinder.hardware.camera import processing_codes, white_balance_codes
+        key = dict(objective=d['objective'],slot=d['objective_slot'],illumination=d['illumination'],
+                   exposure_us=meta['exposure_us'],gain=meta['gain'],wb=white_balance_codes(meta),
+                   processing=processing_codes(meta),sigma_px=d['log_sigma_px'],rotation=d['stage_rotation_deg'],
+                   rotation_unit=d['stage_rotation_unit_code'],backend=d['log_backend'],format=meta['color_format'])
+        if profile is not None and key != profile:
+            raise ValueError('Stack acquisition or focus profiles differ')
+        profile = key
+        z = np.array([p['z_um'] for p in peaks],float)
+        sigma = max(float(p['sigma_um']) for p in peaks)
+        if not np.isfinite(z).all() or not math.isfinite(sigma) or sigma <= 0:
+            raise ValueError('Invalid peak or conditional fit uncertainty')
+        measured=np.array([[r['x_mm'],r['y_mm']] for r in d['frames']],float)
+        if (measured.ndim!=2 or measured.shape[1]!=2 or not np.isfinite(measured).all()
+                or np.max(abs(measured-np.asarray(d['stage_mm'])))>.0005):
+            raise ValueError('Stack XY feedback differs from its fixed site')
+        points.append(dict(role=role,xy=np.median(measured,axis=0).tolist(),z=float(z.mean()),
+                           sigma=max(sigma,float(np.ptp(z))/2), stack=str(site['stack']),sha256=digest))
+    edge = [p for p in points if p['role']=='edge']
+    hold = [p for p in points if p['role']=='interior']
+    xy = np.array([p['xy'] for p in points])
+    if len(edge)<4 or not hold or len(np.unique(xy,axis=0))!=len(xy) or not np.isfinite(xy).all():
+        raise ValueError('Need four distinct perimeter sites and separate interior checks')
+    model = fit_plane([p['xy'] for p in edge],[p['z'] for p in edge],[p['sigma'] for p in edge])
+    errors = []
+    verified = False
+    if model['status']=='fit':
+        hull = ConvexHull(np.array([p['xy'] for p in edge])[model['inliers']])
+        for p in hold:
+            if np.any(hull.equations[:,:2] @ p['xy'] + hull.equations[:,2] >= -1e-9):
+                raise ValueError('Holdout must be strictly inside the fitted perimeter')
+            a,b,c = model['coefficients']
+            dx,dy = np.asarray(p['xy'])-model['origin_xy']
+            errors.append(float(a*dx+b*dy+c-p['z']))
+        verified = max(map(abs,errors)) <= limit
+    result = dict(status='interior_verified' if verified else 'review_needed', model=model, sites=points,
+                  max_holdout_error_um=limit, holdout_residuals_um=errors,layout_sha256=hashlib.sha256(raw).hexdigest(),
+                  scope='recorded mounting, objective, profile and sampled hull', units=['mm','mm','um'])
+    db.execute('INSERT INTO surfaces(mount,created,objective,profile,result) VALUES(?,?,?,?,?)',
+               (mount,timestamp(),profile['objective'],json.dumps(profile),json.dumps(result,allow_nan=False)))
+    return result
+
+
+def status(db,session):
+    if not db.execute('SELECT 1 FROM sessions WHERE id=?',(session,)).fetchone():
+        raise ValueError('Unknown session')
+    result = []
+    for mount,chip,support,x,y in db.execute('SELECT id,chip,support,x_mm,y_mm FROM mounts WHERE session=?',(session,)):
+        surface = db.execute('SELECT profile,result FROM surfaces WHERE mount=? ORDER BY id DESC LIMIT 1',(mount,)).fetchone()
+        row=db.execute('SELECT result FROM boundaries WHERE mount=? ORDER BY id DESC LIMIT 1',(mount,)).fetchone()
+        perimeter=json.loads(row[0]) if row else {}
+        result.append(dict(boundary='four_sides' if perimeter.get('chip_to_stage') else
+                           ('partial' if perimeter.get('verified_sides') else 'unmeasured'),mount=mount,chip=chip,support=support, approximate_xy_mm=[x,y],
+                           surface=json.loads(surface[1])['status'] if surface else 'unmeasured',
+                           profile=json.loads(surface[0]) if surface else None,
+                           current_hardware='requires live readback'))
+    return result

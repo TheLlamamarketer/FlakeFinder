@@ -1,5 +1,9 @@
 # FlakeFinder — Project Context and Development Instructions
 
+## Current application entry points
+
+Use `python -m flakefinder doctor` for offline environment checks and `ff.ps1` for operator commands. Read [the current reconstruction state](docs/project_state.md) and [the operating procedure](docs/operation.md) before changing live workflows. The original acquisition milestone below records the basis for the current drivers. The SDK examples and vendor references are available through [the verified archive manifest](docs/inventory/archive.csv).
+
 ## Laboratory development and safety
 
 - Work in small, reviewable steps. Inspect working Python and LabVIEW code before replacing it. Use Git commits to preserve working states before significant changes. Treat existing programs as evidence of working behavior. A diagnostic failure applies to the specific operation and session that produced it.

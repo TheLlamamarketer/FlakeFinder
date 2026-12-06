@@ -35,13 +35,14 @@ def environment():
             versions[package] = None
     root = Path(__file__).resolve().parents[1]
     fingerprints = {}
-    for path in [*sorted((root/"calibration").glob("*.py")),root/"probing.py",root/"DSCam.dll"]:
+    for path in [*sorted((root/"calibration").glob("*.py")),root/"probing.py",root/"DSCam.dll",
+                 *sorted((root.parent/"flakefinder").rglob("*.py"))]:
         if path.is_file():
             digest = hashlib.sha256()
             with path.open("rb") as stream:
                 while chunk := stream.read(1024*1024):
                     digest.update(chunk)
-            fingerprints[path.relative_to(root).as_posix()] = digest.hexdigest()
+            fingerprints[path.relative_to(root.parent).as_posix()] = digest.hexdigest()
     return {"utc": datetime.now(timezone.utc).isoformat(), "python": sys.version,
             "executable": sys.executable, "platform": platform.platform(),
             "logical_cpus": psutil.cpu_count(), "physical_cpus": psutil.cpu_count(logical=False),

@@ -245,6 +245,8 @@ def save_snapshot(path,frame,context):
 
 
 def run(args):
+    from flakefinder.ownership import join
+    join()  # Camera and stage processes inherit the same instrument reservation.
     from .viewer_stage import options
     options(args)
     if getattr(args,"output",None) is not None and getattr(args,"output_root",None) is not None:

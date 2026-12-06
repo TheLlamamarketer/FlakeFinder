@@ -228,6 +228,9 @@ def lab_check(args):
         for p in Path(__file__).parent.glob("*.py"):
             archive.write(p,"calibration/"+p.name)
         archive.write(Path(__file__).parents[1]/"probing.py","probing.py")
+        root = Path(__file__).resolve().parents[2]
+        for p in (root/"flakefinder").rglob("*.py"):
+            archive.write(p,p.relative_to(root))
     results = {}
     z_phases = [("z_direct", "z", "direct", 60)]
     phases = z_phases if args.only=="z" else [] if args.only in ("camera","xy") else z_phases

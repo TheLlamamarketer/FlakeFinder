@@ -1,0 +1,672 @@
+{
+  "schema_version": 1,
+  "session": "2026-12-04",
+  "evidence": "physical archive",
+  "focus_stacks": {
+    "BF-stack": {
+      "status": "complete",
+      "objective": 20,
+      "n_frames": 68,
+      "pixel_files": {
+        ".png": 68
+      },
+      "maximum_absolute_score_difference": 0.0,
+      "feature": "matched-flake-field",
+      "forward": null,
+      "reverse": null,
+      "accepted": [
+        false,
+        false
+      ],
+      "z_unit": "um"
+    },
+    "edge-stack": {
+      "status": "complete",
+      "objective": 50,
+      "n_frames": 84,
+      "pixel_files": {
+        ".png": 84
+      },
+      "maximum_absolute_score_difference": 0.0,
+      "feature": "bottom-upper-surface",
+      "forward": 624.0707873151305,
+      "reverse": 623.8356963773579,
+      "accepted": [
+        true,
+        true
+      ],
+      "z_unit": "um"
+    }
+  },
+  "observations": {
+    "BF": {
+      "stage_mm": [
+        49.7194,
+        26.5419
+      ],
+      "z_um": 630.55,
+      "objective": 20,
+      "exposure_us": 30000,
+      "gain": 200,
+      "wb": [
+        322,
+        100,
+        98
+      ],
+      "illumination": "BF broadband; lamp/aperture not recorded",
+      "median_rgb_dn": [
+        85.0,
+        80.0,
+        75.0
+      ]
+    },
+    "DF": {
+      "stage_mm": [
+        49.7118,
+        26.5611
+      ],
+      "z_um": 624.55,
+      "objective": 20,
+      "exposure_us": 200000,
+      "gain": 4226,
+      "wb": [
+        169,
+        100,
+        206
+      ],
+      "illumination": "DF broadband; lamp/aperture not recorded",
+      "median_rgb_dn": [
+        23.0,
+        24.0,
+        23.0
+      ]
+    }
+  },
+  "df_sweeps": [
+    {
+      "journal": "remaining-20261204-181014/DF-exposure/exposure_20261204_182556_532461_0e6951/results.json",
+      "illumination": "DF broadband; lamp/aperture not recorded",
+      "objective": 20,
+      "settings": [
+        {
+          "exposure_us": 200000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            23.67010921902127,
+            24.254502473054107,
+            23.475255952058017
+          ],
+          "max_clipped_channel_fraction": 1.2998227719907407e-06,
+          "max_mean_rgb_difference_dn": 0.0
+        },
+        {
+          "exposure_us": 30000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            2.33825191921658,
+            2.625234815809462,
+            2.3514054475007233
+          ],
+          "max_clipped_channel_fraction": 0.0,
+          "max_mean_rgb_difference_dn": 0.0
+        },
+        {
+          "exposure_us": 60000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            5.863972473144531,
+            6.35401769567419,
+            5.705225174515335
+          ],
+          "max_clipped_channel_fraction": 0.0,
+          "max_mean_rgb_difference_dn": 0.0
+        },
+        {
+          "exposure_us": 120000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            13.472923165780527,
+            14.000721062554254,
+            13.306953204119646
+          ],
+          "max_clipped_channel_fraction": 0.0,
+          "max_mean_rgb_difference_dn": 0.0
+        },
+        {
+          "exposure_us": 240000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            28.690105466489438,
+            29.313971060293692,
+            28.488562915943287
+          ],
+          "max_clipped_channel_fraction": 1.6954210069444444e-06,
+          "max_mean_rgb_difference_dn": 0.0
+        },
+        {
+          "exposure_us": 200000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            23.72079411259404,
+            24.300921913429544,
+            23.507466238516347
+          ],
+          "max_clipped_channel_fraction": 1.1867947048611111e-06,
+          "max_mean_rgb_difference_dn": 0.0
+        }
+      ]
+    },
+    {
+      "journal": "remaining-20261204-181014/DF-exposure/exposure_20261204_182652_551468_660fed/results.json",
+      "illumination": "DF broadband; lamp/aperture not recorded",
+      "objective": 100,
+      "settings": [
+        {
+          "exposure_us": 200000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            23.48830707691334,
+            24.08898863615813,
+            23.347271898057727
+          ],
+          "max_clipped_channel_fraction": 1.0737666377314815e-06,
+          "max_mean_rgb_difference_dn": 0.0
+        },
+        {
+          "exposure_us": 30000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            2.334059877748843,
+            2.6189440691912615,
+            2.339994077329282
+          ],
+          "max_clipped_channel_fraction": 0.0,
+          "max_mean_rgb_difference_dn": 0.0
+        },
+        {
+          "exposure_us": 60000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            5.84452237729673,
+            6.33704913104022,
+            5.688742856626157
+          ],
+          "max_clipped_channel_fraction": 0.0,
+          "max_mean_rgb_difference_dn": 0.0
+        },
+        {
+          "exposure_us": 120000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            13.457890941478588,
+            13.969254670319733,
+            13.266868873878762
+          ],
+          "max_clipped_channel_fraction": 0.0,
+          "max_mean_rgb_difference_dn": 0.0
+        },
+        {
+          "exposure_us": 240000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            28.72824311433015,
+            29.34329483597367,
+            28.507622330277055
+          ],
+          "max_clipped_channel_fraction": 1.8084490740740741e-06,
+          "max_mean_rgb_difference_dn": 0.0
+        },
+        {
+          "exposure_us": 200000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            23.74239801477503,
+            24.323345043041087,
+            23.542072833025898
+          ],
+          "max_clipped_channel_fraction": 1.2998227719907407e-06,
+          "max_mean_rgb_difference_dn": 0.0
+        }
+      ]
+    },
+    {
+      "journal": "remaining-20261204-181014/DF-exposure/exposure_20261204_182758_544629_935bd8/results.json",
+      "illumination": "DF broadband; lamp/aperture not recorded",
+      "objective": 100,
+      "settings": [
+        {
+          "exposure_us": 200000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            8.803209601508245,
+            12.91018433747468,
+            15.642238249602142
+          ],
+          "max_clipped_channel_fraction": 0.010414293077256944,
+          "max_mean_rgb_difference_dn": 0.0
+        },
+        {
+          "exposure_us": 30000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            1.570327702275029,
+            2.3838867752640334,
+            2.8359408343279804
+          ],
+          "max_clipped_channel_fraction": 0.0002635814525462963,
+          "max_mean_rgb_difference_dn": 0.0
+        },
+        {
+          "exposure_us": 60000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            3.056849218297888,
+            4.677725897894965,
+            5.693627195005064
+          ],
+          "max_clipped_channel_fraction": 0.0011659975405092593,
+          "max_mean_rgb_difference_dn": 0.0
+        },
+        {
+          "exposure_us": 120000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            5.759763477466724,
+            8.634999367042823,
+            10.569774712456597
+          ],
+          "max_clipped_channel_fraction": 0.00477752685546875,
+          "max_mean_rgb_difference_dn": 0.0
+        },
+        {
+          "exposure_us": 240000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            10.111800525806567,
+            14.701646140769677,
+            17.743187120225695
+          ],
+          "max_clipped_channel_fraction": 0.01345062255859375,
+          "max_mean_rgb_difference_dn": 0.0
+        },
+        {
+          "exposure_us": 200000,
+          "gain": 4226,
+          "wb": [
+            169,
+            100,
+            206
+          ],
+          "frames": 3,
+          "mean_rgb_dn": [
+            8.783412848578559,
+            12.879082404242622,
+            15.608444100839122
+          ],
+          "max_clipped_channel_fraction": 0.010376654730902778,
+          "max_mean_rgb_difference_dn": 0.0
+        }
+      ]
+    }
+  ],
+  "edge_reviews": {
+    "edge-linear-final/pilot-retry-review-1": {
+      "status": "review_needed",
+      "accepted_slots": 1,
+      "latest_flags": {
+        "top_3": [],
+        "bottom_3": [
+          "peak_at_stack_boundary"
+        ]
+      }
+    },
+    "edge-linear-final/pilot-retry-review-2": {
+      "status": "review_needed",
+      "accepted_slots": 1,
+      "latest_flags": {
+        "top_3": [],
+        "bottom_3": [
+          "peak_at_stack_boundary"
+        ]
+      }
+    },
+    "edge-linear-final/pilot-review": {
+      "status": "review_needed",
+      "accepted_slots": 1,
+      "latest_flags": {
+        "top_3": [],
+        "bottom_3": [
+          "peak_at_stack_boundary"
+        ]
+      }
+    },
+    "edge-overview-10x/pilot-retry-review-1": {
+      "status": "review_needed",
+      "accepted_slots": 0,
+      "latest_flags": {
+        "top_3": [
+          "No visible 50x substrate-holder boundary with the qualified color signature"
+        ],
+        "bottom_3": [
+          "No visible 50x substrate-holder boundary with the qualified color signature"
+        ]
+      }
+    },
+    "edge-overview-10x/pilot-retry-review-2": {
+      "status": "review_needed",
+      "accepted_slots": 0,
+      "latest_flags": {
+        "top_3": [
+          "No visible 50x substrate-holder boundary with the qualified color signature"
+        ],
+        "bottom_3": [
+          "No coherent boundary to place a substrate strip"
+        ]
+      }
+    },
+    "edge-overview-10x/pilot-review": {
+      "status": "review_needed",
+      "accepted_slots": 0,
+      "latest_flags": {
+        "top_3": [
+          "No visible 50x substrate-holder boundary with the qualified color signature"
+        ],
+        "bottom_3": [
+          "No visible 50x substrate-holder boundary with the qualified color signature"
+        ]
+      }
+    }
+  },
+  "fixed_z_rasters": {
+    "background-png": {
+      "status": "complete",
+      "tiles": 12,
+      "image_files": 24,
+      "file_types": {
+        ".png": 24
+      },
+      "measured_z_um": [
+        630.55
+      ]
+    },
+    "tiff": {
+      "status": "complete",
+      "tiles": 12,
+      "image_files": 24,
+      "file_types": {
+        ".png": 24
+      },
+      "measured_z_um": [
+        630.55
+      ]
+    }
+  },
+  "registration": {
+    "objective": 20,
+    "status": "insufficient overlap evidence",
+    "locked_test_pairs": 0,
+    "candidate_pairs": 17,
+    "selected": "coarse"
+  },
+  "flatfields": {
+    "linear10-flatfield-163133-072953": {
+      "objective": 10,
+      "pairs": 325,
+      "median_before_pct": 2.78486967086792,
+      "median_after_pct": 0.9362002082791365
+    },
+    "linear100-flatfield-164105-168833": {
+      "objective": 100,
+      "pairs": 325,
+      "median_before_pct": 2.9606432914733887,
+      "median_after_pct": 0.9996462652617343
+    },
+    "linear20-flatfield-161503-657220": {
+      "objective": 20,
+      "pairs": 325,
+      "median_before_pct": 3.6482441425323486,
+      "median_after_pct": 0.7572675040319873
+    },
+    "linear5-flatfield-163007-000947": {
+      "objective": 5,
+      "pairs": 325,
+      "median_before_pct": 3.265418529510498,
+      "median_after_pct": 0.8603828496965815
+    },
+    "linear50-flatfield-161040-278412": {
+      "objective": 50,
+      "pairs": 325,
+      "median_before_pct": 2.9897990226745605,
+      "median_after_pct": 0.8825245548923148
+    }
+  },
+  "dispatched_interfaces": {
+    "INikonLv": [
+      "QueryInterface",
+      "AddRef",
+      "Release",
+      "GetTypeInfoCount",
+      "GetTypeInfo",
+      "GetIDsOfNames",
+      "Invoke",
+      "_OnStatusChanged",
+      "_Device",
+      "_Device",
+      "Device",
+      "Device",
+      "Devices",
+      "Database",
+      "Database",
+      "Nosepiece1",
+      "Nosepiece1",
+      "FilterBlockCassette",
+      "FilterBlockCassette",
+      "ZDrive",
+      "ZDrive",
+      "DICPrism",
+      "DICPrism",
+      "DiaLamp",
+      "DiaLamp",
+      "EpiLamp",
+      "EpiLamp",
+      "EpiShutter",
+      "EpiShutter",
+      "NDFilter",
+      "NDFilter",
+      "EpiApertureStop",
+      "EpiApertureStop",
+      "EnableBuzzer",
+      "DisableBuzzer",
+      "ReadVersion",
+      "SystemName",
+      "SystemName",
+      "EnableSwitch",
+      "DisableSwitch",
+      "IsBuzzerEnabled",
+      "IsSwitchEnabled",
+      "Presets1",
+      "Presets1",
+      "SendData",
+      "GetData",
+      "IsLocked",
+      "ReadChecksum",
+      "ReadProgramName",
+      "Password",
+      "Password",
+      "ClearSystemName",
+      "ClearPassword",
+      "GetData2",
+      "Nosepiece",
+      "Nosepiece",
+      "Presets",
+      "Presets",
+      "VersionOfSDK"
+    ],
+    "INikonLvDevice": [
+      "QueryInterface",
+      "AddRef",
+      "Release",
+      "GetTypeInfoCount",
+      "GetTypeInfo",
+      "GetIDsOfNames",
+      "Invoke",
+      "Address",
+      "Connect",
+      "Disconnect",
+      "Connected",
+      "Connected",
+      "LastResponse",
+      "GetStringData",
+      "GetStatusData",
+      "GetLongData",
+      "SendStringData",
+      "SendStatusData",
+      "SendLongData",
+      "Overlapped",
+      "Overlapped",
+      "WaitForDevice",
+      "_ResetWait",
+      "IsAvailable",
+      "IsSimulation",
+      "_ReadStatusValue",
+      "_CalcNaCrossMag",
+      "LvDeviceType",
+      "_LvDeviceType",
+      "_LvDeviceType",
+      "DeviceIndex",
+      "Index"
+    ]
+  },
+  "journal_sha256": {
+    "remaining-20261204-181014/BF-stack/stack.json": "a825f0a6107b105bf6723f400c2af433d55ad2e6a62a264749334876224506f6",
+    "remaining-20261204-181014/edge-stack/stack.json": "77de9fc11cabc4a51c942f02a751806c00597428639089c5c5101711a868bc95",
+    "remaining-20261204-181014/BF/observation.json": "6485e62c3cf4daec1abc0370d8107d274a3ceffdba11b30fb954f2a53ddf02ac",
+    "remaining-20261204-181014/DF/observation.json": "8e4be2f759793fc13aa564c13709cdb36b3ccdc84819bf2adb563c040ef5c58c",
+    "remaining-20261204-181014/DF-exposure/exposure_20261204_182556_532461_0e6951/results.json": "7ea11aa218eeb63b753a625b4ee0b7889a282be0484b14be76f7a8b52840463d",
+    "remaining-20261204-181014/DF-exposure/exposure_20261204_182652_551468_660fed/results.json": "ce3b6a59954f42d6d46bd0306ad55240f64e66de2f14eb6d274b285ef2177190",
+    "remaining-20261204-181014/DF-exposure/exposure_20261204_182758_544629_935bd8/results.json": "69472b4e33f3bc7e1784f681fa2bb45e5a8c2059ab7b346a724cadeedbaf06f6",
+    "edge-linear-final/pilot-retry-review-1/edge-review.json": "2e3ecbaee4b9dfac017891bd2fd21a8aeeddde1db58a1fe0ecaf9b6eefa7b410",
+    "edge-linear-final/pilot-retry-review-2/edge-review.json": "8dafd7a97c0b505264771d1553acf45b30e3b553750f79d7818b2b7ea6b555df",
+    "edge-linear-final/pilot-review/edge-review.json": "d7b2056b71652d21fd8d12385a3d28d7bc040c62aaef0f91a0ea81cdf7eda075",
+    "edge-overview-10x/pilot-retry-review-1/edge-review.json": "04da730dd4a617eff2459d42add4cd6268dc23c10844d2d6e66b8924bc7aa2e1",
+    "edge-overview-10x/pilot-retry-review-2/edge-review.json": "4aea71d5c0f1ef2cccb978ca657ed403352f4a97fec023fea2a00202ec0e2d78",
+    "edge-overview-10x/pilot-review/edge-review.json": "b4eb9e3b8645cc428c4290cef81201a630bd918fa1bd3396e338e952bf4384a2",
+    "final-raster-20x/background-png/run.json": "c7127f51593a18bb21ac2802c6010f9785e2d45efc47dc3a8a2953230390e31b",
+    "final-raster-20x/tiff/run.json": "2634663bd8dca6e9d70608fd30c70a6c5ca3a4c8f0903f57d767917d32b06909",
+    "final-raster-20x/stiched/source-tiles.json": "f38141c7fed3cf27db8aa099ee7286680d23973f6fc59964abe20fba3b0dbdc3",
+    "linear10-flatfield-163133-072953/review/flatfield-report.json": "171be945b76e3c07e2c7a066c71e281f998f346a526bf2bce8121d5b66bdec1a",
+    "linear100-flatfield-164105-168833/review/flatfield-report.json": "72460a3e264976814edb89bb3611fb63f117555a9088bb5cc8e74f5625ac1e12",
+    "linear20-flatfield-161503-657220/review/flatfield-report.json": "1bb6278d85da225c1f6f3a9a7da0059a7a3d5e83c98e71a97b5b068919f9452e",
+    "linear5-flatfield-163007-000947/review/flatfield-report.json": "039f91b5e931db8a3c176f4f51cb49e78cfdbe916afb7be11b6f3b306932354c",
+    "linear50-flatfield-161040-278412/review/flatfield-report.json": "58cd872c5c3e50e3f3ab2c3eb72dd613396734e7b296ed868f1f834f5783dc37",
+    "remaining-20261204-181014/darkfield-interface.json": "425101f54e31fb74ae655dce2c85ea41d85014b923c0201797b1efb8202e4f29"
+  },
+  "limitations": [
+    "Same-field repeats are technical replicates.",
+    "PNG companions are decoded as stored; pixel equivalence to absent TIFFs is unverified.",
+    "Spot checks of archived scalar scores constrain differences without proving pixel identity.",
+    "Filter and illumination names are operator observations."
+  ]
+}

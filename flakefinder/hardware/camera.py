@@ -1,0 +1,397 @@
+"""DS-Fi3 streaming using the reviewed ABI in Nikon_test/probing.py.
+
+SDK sequence follows DlgCamera.cpp: open, callback, size query, start transfer,
+image event, CAM_GetImage, stop, close, close device list.
+No feature API, simulator fallback, image queue or movement is used here.
+"""
+
+import ctypes as C
+from collections import deque
+from dataclasses import dataclass
+from pathlib import Path
+import threading
+import time
+import warnings
+
+import cv2
+import numpy as np
+
+from Nikon_test import probing as abi
+from flakefinder.trace import active_trace, span
+from flakefinder.runtime import publish
+
+
+@dataclass
+class Frame:
+    pixels: np.ndarray
+    metadata: dict
+    raw: bytes | None = None
+
+
+def decode(raw, image_size, frame_size, device):
+    with span("camera.frame_validation"):
+        info = abi.validate_frame(raw, image_size, frame_size, device)
+    with span("camera.pixel_conversion"):
+        shape = (info.height, info.width)
+        if info.color == 1:
+            # DlgCamera.cpp uses a top-down BGR DIB (negative biHeight).
+            bgr = np.frombuffer(raw, np.uint8, count=image_size).reshape(*shape, 3)
+            pixels = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+        elif info.color == 4:
+            # Its RGB48 display path reads B,G,R uint16 words in this order.
+            pixels = np.frombuffer(raw, "<u2", count=image_size//2).reshape(*shape, 3)[..., ::-1].copy()
+        elif info.color in (3, 5):
+            pixels = np.frombuffer(raw, "<u2", count=image_size//2).reshape(shape).copy()
+        else:
+            raise RuntimeError(f"Unsupported calibration pixel format {abi.COLORS.get(info.color)}; "
+                               "use the original probe to preserve the binary frame")
+    with span("camera.decode_metadata"):
+        metadata = {name: int(getattr(info, name)) for name in (
+            "width", "height", "serial", "frame_number", "exposure_us", "gain",
+            "exposure_mode", "trigger_mode", "roi_left", "roi_top", "mode", "color")}
+        metadata.update(color_format=abi.COLORS[info.color], image_bytes=image_size,
+                        frame_buffer_bytes=frame_size, source="physical Nikon DS-Fi3",
+                        channel_order="RGB" if pixels.ndim == 3 else "gray",
+                        orientation="top-left", sdk_image_info_hex=raw[image_size:image_size+256].hex())
+    return Frame(pixels, metadata, raw if isinstance(raw, bytes) else None)
+
+
+def white_balance_codes(metadata):
+    """Return the packed CAM_ImageInfo red, green and blue codes."""
+    info = bytes.fromhex(metadata["sdk_image_info_hex"])
+    return tuple(int.from_bytes(info[i:i+2], "little") for i in (124, 130, 126))
+
+
+def processing_codes(metadata):
+    """Decode documented DS-Fi3 frame fields from DSCamImage.h."""
+    info = bytes.fromhex(metadata["sdk_image_info_hex"])
+    fields = {"exposure_bias": (97, 1, True), "scene": (99, 1, False),
+              "brightness": (106, 2, True), "sharpness": (108, 1, True),
+              "hue": (120, 2, True), "saturation": (122, 2, True)}
+    return {name: int.from_bytes(info[offset:offset+size], "little", signed=signed)
+            for name, (offset, size, signed) in fields.items()}
+
+
+class NikonCamera:
+    """Single consumer; callback only signals availability. SDK calls may block.
+
+    Event timeouts cannot interrupt a hung native SDK call. Test unplug recovery
+    on the lab PC. The callback is pinned until a successful camera close.
+    """
+
+    def __init__(self, dll=None, index=None, buffers=3, sdk=None, access_retries=0,
+                 diagnostic_sink=None, *, newest_required=False, retain_raw=False):
+        if not isinstance(buffers, int) or not 1 <= buffers <= 128:
+            raise ValueError("Driver buffers must be in [1,128]")
+        if index is not None and (not isinstance(index, int) or index < 0):
+            raise ValueError("Camera index must be a nonnegative integer")
+        self.dll = Path(dll or Path(abi.__file__).with_name("DSCam.dll"))
+        self.sdk, self.index, self.buffers = sdk, index, buffers
+        self.newest_required = newest_required
+        self.retain_raw = retain_raw
+        self.handle = 0
+        self.devices_open = self.start_attempted = False
+        self.condition = threading.Condition()
+        self.generation = self.consumed = 0
+        self.error = None
+        self.last_identity = None
+        self.last_frame = None
+        self.callback = None
+        if not isinstance(access_retries,int) or not 0 <= access_retries <= 10:
+            raise ValueError("access_retries must be 0..10")
+        self.access_retries = access_retries
+        self.diagnostic_sink = diagnostic_sink
+        self.events = deque(maxlen=64)
+        self.sdk_failures = deque(maxlen=32)
+        self.recovered_access_errors = 0
+
+    def snapshot(self):
+        with self.condition:
+            events = list(self.events)
+        return {"dll":str(self.dll.resolve()),"device_index":self.index,"handle":self.handle,
+                "callback_generation":self.generation,"consumed_generation":self.consumed,
+                "callback_error":self.error,"recent_events":events,"last_frame":self.last_frame,
+                "recent_sdk_failures":list(self.sdk_failures),
+                "recovered_access_errors":self.recovered_access_errors}
+
+    def command(self, name, parameter=None):
+        abi.ok(self.sdk.CAM_Command(self.handle, C.c_wchar_p(name), parameter), name)
+
+    def set_exposure(self, exposure_us=None):
+        """Select auto exposure or apply a manual exposure in microseconds."""
+        if exposure_us is not None and (type(exposure_us) is not int or not 100 <= exposure_us <= 1_000_000):
+            raise ValueError("Viewer exposure must be 0.1 to 1000 ms")
+        settings = [(1, 0)] if exposure_us is None else [(1, 2), (3, exposure_us)]
+        self._set_integer_features(settings, "exposure")
+
+    def set_white_balance(self, red, blue):
+        """Request only the public R/B features. Verify on delivered frames."""
+        if any(type(code) is not int or not 0 <= code <= 799 for code in (red, blue)):
+            raise ValueError("Nikon white-balance codes must be integers in 0..799")
+        self._set_integer_features([(18, red), (19, blue)], "white balance")
+
+    def set_gain(self, code):
+        if type(code) is not int or not 100 <= code <= 6400:
+            raise ValueError("Use a Nikon gain code in 100..6400")
+        self._set_integer_features([(4, code)], "gain")
+
+    def one_push_white_balance(self):
+        self.command("CAM_CMD_ONEPUSH_WHITEBALANCE")
+
+    def _set_integer_features(self, settings, label):
+        if (C.sizeof(abi.Variant), C.sizeof(abi.FeatureValue),
+                abi.FeatureValue.variant.offset, abi.FeatureValue.transfer_size.offset,
+                C.sizeof(abi.FeatureVector), abi.FeatureVector.values.offset) != (520, 536, 8, 528, 24, 16):
+            raise RuntimeError("Nikon feature binding requires the Windows x64 SDK layout")
+        values = (abi.FeatureValue * len(settings))()
+        for feature, (feature_id, _) in zip(values, settings):
+            feature.id = feature_id
+        vector = abi.FeatureVector(len(values), len(values), 0, values)
+        get_features = self.sdk.CAM_GetFeatures
+        set_features = self.sdk.CAM_SetFeatures
+        for function in (get_features, set_features):
+            function.argtypes = [C.c_uint32, C.POINTER(abi.FeatureVector)]
+            function.restype = C.c_int32
+        abi.ok(get_features(self.handle, C.byref(vector)), f"read {label} features")
+        if (vector.count, vector.capacity, C.cast(vector.values, C.c_void_p).value) != (
+                len(values), len(values), C.addressof(values)):
+            raise RuntimeError(f"SDK returned an unexpected {label} feature vector")
+        for feature, (feature_id, value) in zip(values, settings):
+            if feature.id != feature_id or feature.variant.type not in (1, 2):
+                raise RuntimeError(f"Unexpected {label} feature representation: {feature_id}")
+            feature.variant.data.uint32 = value
+        abi.ok(set_features(self.handle, C.byref(vector)), f"set camera {label}")
+
+    def __enter__(self):
+        try:
+            if self.sdk is None:
+                self.sdk = abi.load_sdk(self.dll.resolve())
+            count, devices = C.c_uint32(), C.POINTER(abi.Device)()
+            self.devices_open = True
+            abi.ok(self.sdk.CAM_OpenDevices(C.byref(count), C.byref(devices)), "discover devices")
+            if count.value > 32 or (count.value and not devices):
+                raise RuntimeError("Invalid device list from SDK")
+            physical = [i for i in range(count.value) if devices[i].type == 5]
+            if self.index is None:
+                if len(physical) != 1:
+                    raise RuntimeError("Expected one physical DS-Fi3; select --index explicitly")
+                self.index = physical[0]
+            if self.index not in physical:
+                raise RuntimeError("Selected camera is not a physical DS-Fi3 (simulators are refused)")
+            self.device = abi.Device.from_buffer_copy(devices[self.index])
+            handle, message = C.c_uint32(), C.create_unicode_buffer(256)
+            code = self.sdk.CAM_Open(self.index, C.byref(handle), 256, message)
+            # Retain a returned handle even on partial failure for cleanup.
+            self.handle = handle.value
+            if code or not self.handle:
+                raise RuntimeError(f"CAM_Open failed ({code}): {message.value}")
+
+            trace = active_trace.get()
+
+            @abi.CALLBACK
+            def callback(camera, event_ptr, unused):
+                if camera != self.handle or not event_ptr:
+                    return
+                try:
+                    entered_ns = time.perf_counter_ns() if trace else None
+                    event = event_ptr.contents
+                    with self.condition:
+                        detail = {"host_monotonic_s":time.monotonic(),"type":int(event.type)}
+                        if event.type == 0:
+                            detail.update(frame_number=int(event.data.image.frame_number),
+                                          remaining=int(event.data.image.remaining))
+                        elif event.type == 8:
+                            e = event.data.error
+                            detail.update(usb=int(e.usb),driver=int(e.driver),received=int(e.received),expected=int(e.expected))
+                        elif event.type == 9:
+                            detail["code"] = int(event.data.bus_reset.code)
+                        self.events.append(detail)
+                        if event.type == 0:
+                            self.generation += 1
+                        elif event.type == 8:
+                            e = event.data.error
+                            self.error = f"USB transfer error: usb={e.usb}, driver={e.driver}, bytes={e.received}/{e.expected}"
+                        elif event.type == 9:
+                            self.error = f"Camera bus reset: code={event.data.bus_reset.code}"
+                        self.condition.notify_all()
+                    if trace:
+                        fields = dict(event_type=detail["type"])
+                        if event.type == 0:
+                            fields.update(frame_number=detail["frame_number"], remaining=detail["remaining"],
+                                          sdk_tick64=int(event.data.image.tick64))
+                        elif event.type in (2, 3):
+                            fields["sdk_tick64"] = int(event.data.signal.tick64)
+                        trace.mark("camera.callback", at_ns=entered_ns, **fields)
+                except Exception as exc:
+                    with self.condition:
+                        self.error = f"Callback failure: {exc}"
+                        self.condition.notify_all()
+
+            self.callback = callback
+            # Pin before registration, including partially failed registration.
+            abi.ACTIVE_CALLBACKS[self.handle] = (self.sdk, callback, self)
+            abi.ok(self.sdk.CAM_SetEventCallback(self.handle, callback, None), "register callback")
+            self.frame_size = abi.FrameSize()
+            self.command("CAM_CMD_GET_FRAMESIZE", C.byref(self.frame_size))
+            if not abi.INFO_SIZE < self.frame_size.size <= abi.MAX_FRAME:
+                raise RuntimeError(f"Invalid frame buffer size {self.frame_size.size}")
+            self.storage = C.create_string_buffer(self.frame_size.size)
+            buffers = C.c_uint32(self.buffers)
+            self.start_attempted = True
+            self.command("CAM_CMD_START_FRAMETRANSFER", C.byref(buffers))
+            return self
+        except BaseException:
+            self.close(suppress=True)
+            raise
+
+    def next_frame(self, timeout=10.0):
+        if not np.isfinite(timeout) or timeout <= 0:
+            raise ValueError("Frame timeout must be positive and finite")
+        if not self.handle or not self.start_attempted:
+            raise RuntimeError("Camera stream is not open")
+        deadline = time.monotonic() + timeout
+        access_errors = 0
+        while True:
+            with span("camera.event_wait"), self.condition:
+                while self.generation <= self.consumed and self.error is None:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise TimeoutError("No fresh camera frame; check NIS ownership, trigger mode and USB")
+                    self.condition.wait(remaining)
+                if self.error:
+                    raise RuntimeError(self.error)
+                self.consumed = self.generation
+            image = abi.Image()
+            image.buffer = C.addressof(self.storage)
+            image.capacity = self.frame_size.size
+            remaining = C.c_uint32()
+            with span("camera.get_image", newest_required=self.newest_required) as timing:
+                code = self.sdk.CAM_GetImage(self.handle, self.newest_required, C.byref(image), C.byref(remaining))
+                timing.update(code=int(code), remaining=int(remaining.value))
+            if code:
+                detail = {"code":int(code),"name":"LX_ERR_ACCESSDENIED" if code == -10 else "SDK_ERROR",
+                          "host_monotonic_s":time.monotonic(),"attempt":access_errors+1}
+                self.sdk_failures.append(detail)
+                if self.diagnostic_sink:
+                    self.diagnostic_sink("CAM_GetImage FAILED", **detail, camera=self.snapshot())
+                if code == -10 and access_errors < self.access_retries and time.monotonic() < deadline:
+                    access_errors += 1
+                    # Wait for another callback; never re-use the failed buffer.
+                    continue
+                raise RuntimeError(f"CAM_GetImage: SDK error {code} ({detail['name']}); "
+                                   f"access retries={access_errors}; device={self.index}, "
+                                   f"callbacks={self.generation}, callback_error={self.error!r}. "
+                                   "See events.jsonl / camera failure snapshot for SDK events and last metadata.")
+            with self.condition:
+                if self.error:
+                    raise RuntimeError(self.error)
+            if image.buffer != C.addressof(self.storage) or image.capacity != self.frame_size.size:
+                raise RuntimeError("SDK changed the supplied image buffer/capacity")
+            if self.retain_raw:
+                with span("camera.raw_copy"):
+                    raw = self.storage.raw
+            else:
+                # Decode synchronously from the reusable SDK buffer. The Frame
+                # owns its pixels and metadata before the next retrieval.
+                raw = memoryview(self.storage).cast("B")
+            frame = decode(raw, image.size, self.frame_size.size, self.device)
+            identity = (frame.metadata["frame_number"], int(image.end_time64))
+            if identity == self.last_identity:
+                trace = active_trace.get()
+                if trace:
+                    trace.mark("camera.duplicate", frame_number=identity[0], sdk_end_time64=identity[1])
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("SDK repeatedly returned the same frame")
+                continue
+            with span("camera.frame_metadata", frame_number=identity[0], sdk_end_time64=identity[1]):
+                self.last_identity = identity
+                self.recovered_access_errors += access_errors
+                frame.metadata.update(device_index=self.index, device_name=self.device.name,
+                                      sdk_end_time64=identity[1],
+                                      received_monotonic_s=time.monotonic(),
+                                      frame_interval_unverified_units=int(self.frame_size.interval),
+                                      shutter_delay_us=int(self.frame_size.shutter_delay),
+                                      remaining_frames=remaining.value)
+                frame.metadata.update(device_serial=int(self.device.serial),
+                                      serial_match=frame.metadata["serial"] == self.device.serial,
+                                      access_errors_recovered_this_call=access_errors)
+                # Retain metadata only, not a full frame history.
+                self.last_frame = dict(frame.metadata)
+            publish(frame)
+            return frame
+
+    def fresh_frame(self, timeout=10.0):
+        """Conservative flush after a settled move, without stopping the stream.
+
+        Wait two exposure periods plus the documented rolling shutter delay,
+        then discard two unique completed frames. This must be checked for
+        motion contamination on hardware; host receipt is not exposure start.
+        """
+        deadline = time.monotonic() + timeout
+        metadata = self.last_frame or self.next_frame(timeout).metadata
+        guard = (2*metadata["exposure_us"] + metadata["shutter_delay_us"]) / 1e6
+        if guard >= deadline - time.monotonic():
+            raise TimeoutError("Exposure needs a longer fresh-frame timeout")
+        with span("camera.explicit_guard", requested_s=guard):
+            time.sleep(guard)
+        with self.condition:
+            self.consumed = self.generation
+        for index in range(3):
+            left = deadline - time.monotonic()
+            if left <= 0:
+                raise TimeoutError("Timed out flushing frames after movement")
+            with span("camera.flush_frame", discard=index < 2):
+                frame = self.next_frame(left)
+        return frame
+
+    def close(self, suppress=False):
+        errors = []
+        if self.handle:
+            if self.start_attempted:
+                try:
+                    self.command("CAM_CMD_STOP_FRAMETRANSFER")
+                except Exception as exc:
+                    errors.append(str(exc))
+                self.start_attempted = False
+            try:
+                abi.ok(self.sdk.CAM_Close(self.handle), "CAM_Close")
+                abi.ACTIVE_CALLBACKS.pop(self.handle, None)
+                self.handle = 0
+                self.callback = None
+            except Exception as exc:
+                errors.append(str(exc))
+        if self.devices_open:
+            try:
+                abi.ok(self.sdk.CAM_CloseDevices(), "CAM_CloseDevices")
+                self.devices_open = False
+            except Exception as exc:
+                errors.append(str(exc))
+        if errors:
+            message = "Camera cleanup: " + "; ".join(errors)
+            if suppress:
+                warnings.warn(message, RuntimeWarning)
+            else:
+                raise RuntimeError(message)
+
+    def __exit__(self, exc_type, exc, traceback):
+        self.close(suppress=exc_type is not None)
+
+
+class ConstantSettings:
+    """Reject automatic exposure and changes that invalidate focus comparisons."""
+
+    def __init__(self):
+        self.reference = None
+
+    def check(self, frame):
+        m = frame.metadata
+        if m.get("exposure_mode") != 2 or m.get("trigger_mode") != 0:
+            raise RuntimeError("Calibration requires manual exposure and trigger OFF; configure camera before starting")
+        keys = ("exposure_us", "gain", "width", "height", "color", "roi_left", "roi_top", "mode")
+        signature = tuple(m.get(k) for k in keys)
+        # Tone, scene, brightness, sharpness, hue/saturation and white balance.
+        info = bytes.fromhex(m["sdk_image_info_hex"])
+        signature += (info[97:100], info[106:110], info[120:132], info[140:152])
+        if self.reference is not None and signature != self.reference:
+            raise RuntimeError("Camera settings changed within calibration; measurements aborted")
+        self.reference = signature

@@ -5,3 +5,21 @@
 *.egg-info/
 build/
 dist/
+
+# Locally restored historical snapshots (path mapping in docs/inventory/archive.csv).
+/KsCamExample/
+/2d-finder/Dataset/
+/FlakeFinder_presentation_revision_2026-12-01/
+/cross_*.png
+/cross_png_conversion.json
+/data/**/*.tif
+/data/**/*.krz
+/results/**/*.png
+/results/**/*.tif
+/results/**/*.npz
+/results/**/*.npy
+/results/**/*.pdf
+/results/**/*.gif
+/results/**/*.zip
+/hardware_reference/**/*.vi
+/hardware_reference/**/*.pdf

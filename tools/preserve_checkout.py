@@ -7,6 +7,8 @@ The inventory also supports restoring an individual historical relative path.
 import argparse
 import csv
 import hashlib
+import os
+import tempfile
 import shutil
 import subprocess
 from pathlib import Path
@@ -82,9 +84,48 @@ def checked_files():
             yield row, ROOT / name, locations[row['root']] / BASE / name
 
 
+def recover_git(row, archived):
+    """Populate an absent external snapshot file from existing local Git objects."""
+    if archived.exists():
+        return
+    archived.parent.mkdir(parents=True,exist_ok=True)
+    name = row['original_path']
+    source = BASE + ':' + name
+    with tempfile.NamedTemporaryFile(dir=archived.parent,delete=False) as stream:
+        temp = Path(stream.name)
+    try:
+        # Windows checkouts can apply a text EOL filter. Accept only the manifest digest.
+        for options in (['blob',source],['--filters','--path='+name,source]):
+            with temp.open('wb') as stream:
+                subprocess.run(['git','cat-file',*options],cwd=ROOT,stdout=stream,
+                               env={**os.environ,'GIT_NO_LAZY_FETCH':'1'},check=True)
+            if digest(temp)==row['sha256']:
+                # Exclusive publication also protects preexisting archive copies.
+                try:
+                    os.link(temp,archived)
+                except FileExistsError:
+                    pass
+                except OSError:
+                    # Removable volumes may lack hard links.
+                    try:
+                        out=archived.open('xb')
+                    except FileExistsError:
+                        return
+                    try:
+                        with out, temp.open('rb') as src:
+                            shutil.copyfileobj(src,out)
+                    except BaseException:
+                        archived.unlink(missing_ok=True)
+                        raise
+                return
+        raise ValueError(f'Local Git bytes do not match the archive manifest for {name}')
+    finally:
+        temp.unlink(missing_ok=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['copy', 'verify', 'restore'])
+    parser.add_argument('action', choices=['copy', 'verify', 'restore', 'recover-git'])
     parser.add_argument('prefix', nargs='?', default='')
     args = parser.parse_args()
     if args.action == 'copy':
@@ -93,6 +134,8 @@ def main():
     for row, local, archived in checked_files():
         if not row['original_path'].startswith(args.prefix):
             continue
+        if args.action == 'recover-git':
+            recover_git(row, archived)
         if digest(archived) != row['sha256']:
             raise ValueError(f'Checksum failed for {archived}')
         if args.action == 'restore':

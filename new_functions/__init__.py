@@ -1,4 +1,2 @@
-"""WSe2 color exploration and layer-region analysis.
-
-Run tools from the project root with ``python -m flakefinder.<tool>``.
-"""
+"""Historical package name for the WSe2 analysis modules."""
+from flakefinder.detection import __path__

@@ -1,0 +1,126 @@
+"""Offline application regressions. Temporary observations and controls here are synthetic."""
+import json
+import os
+from pathlib import Path
+import threading
+import time
+
+import pytest
+
+from flakefinder import ownership, runtime, sessions
+from flakefinder.workspace import roots
+from flakefinder.hardware.optics import snapshot
+
+
+def test_import_compatibility_and_runtime_dll():
+    from Nikon_test.calibration.camera import NikonCamera as original
+    from flakefinder.hardware.camera import NikonCamera
+    from Nikon_test.calibration import focus
+    from flakefinder.imaging import focus as migrated
+    assert NikonCamera is original and migrated is focus
+    assert NikonCamera().dll.is_file()
+
+
+def test_sessions_require_independent_matching_evidence(tmp_path):
+    with sessions.database(tmp_path/'sessions.db') as db:
+        session=sessions.start(db,'synthetic offline test')
+        sessions.register(db,session,'chip','mount-A','fixture',[0.,0.])
+        sessions.register(db,session,'chip','mount-B','fixture',[1.,1.])
+        sites=[]
+        for i,(x,y) in enumerate([(0,0),(1,0),(1,1),(0,1),(.4,.6)]):
+            z=2*x+3*y
+            peaks={d:dict(accepted=True,z_um=z,sigma_um=.05) for d in ('forward','reverse')}
+            data=dict(mounting_id='mount-A',status='complete',stage_mm=[x,y],objective=50,objective_slot=4,
+                      illumination='synthetic BF',log_sigma_px=2.,stage_rotation_deg=0.,stage_rotation_unit_code=2,
+                      log_backend='opencv_cached',reference_metadata=dict(exposure_us=100,gain=2,color_format='RGB24',
+                      sdk_image_info_hex='00'*256),focus={'log_energy':peaks},
+                      frames=[dict(x_mm=x,y_mm=y),dict(x_mm=x,y_mm=y)])
+            path=tmp_path/f'stack-{i}.json'
+            path.write_text(json.dumps(data))
+            sites.append(dict(role='edge' if i<4 else 'interior',stack=path.name))
+        layout=tmp_path/'layout.json'
+        spec=dict(mounting_id='mount-A',max_holdout_error_um=.2,sites=sites)
+        layout.write_text(json.dumps(spec))
+        assert sessions.calibrate(db,'mount-A',layout)['status']=='interior_verified'
+        assert [x['surface'] for x in sessions.status(db,session)]==['interior_verified','unmeasured']
+        with pytest.raises(ValueError):
+            sessions.calibrate(db,'mount-B',layout)
+        spec['sites'][-1]['stack']=spec['sites'][0]['stack']
+        layout.write_text(json.dumps(spec))
+        with pytest.raises(ValueError):
+            sessions.calibrate(db,'mount-A',layout)
+
+
+def test_runtime_pause_cancel_and_revision(tmp_path,monkeypatch):
+    monkeypatch.setattr(ownership,'state_dir',lambda:tmp_path)
+    monkeypatch.setattr(runtime,'_active',dict(id='fixture',directory=tmp_path))
+    with runtime.connection() as db:
+        db.execute('INSERT INTO runs VALUES(?,?,?,?,?,?,?,?)',
+                   ('fixture','synthetic','running','capture',None,0,str(tmp_path),time.time()))
+        db.execute('INSERT INTO viewer VALUES(1,?)',(time.time(),))
+    with runtime.connection() as db:
+        assert runtime.request(db,'fixture','pause')
+    thread=threading.Thread(target=lambda:runtime.checkpoint('frame',segmented=True),daemon=True)
+    thread.start()
+    deadline=time.monotonic()+3
+    while time.monotonic()<deadline:
+        with runtime.connection() as db:
+            if runtime.current(db)['status']=='paused':
+                break
+        time.sleep(.02)
+    with runtime.connection() as db:
+        assert runtime.request(db,'fixture','resume')
+    thread.join(3)
+    assert not thread.is_alive()
+    with runtime.connection() as db:
+        assert runtime.current(db)['revision']==1
+        assert runtime.request(db,'fixture','cancel')
+    with pytest.raises(runtime.Cancelled):
+        runtime.checkpoint('frame',segmented=True)
+    with pytest.raises(runtime.Cancelled):
+        runtime.checkpoint('next native operation')
+
+
+def test_conflicting_process_ownership(tmp_path,monkeypatch):
+    import subprocess
+    import sys
+    monkeypatch.delenv(ownership._TOKEN,raising=False)
+    ownership.join(tmp_path)
+    try:
+        env=os.environ.copy()
+        env.pop(ownership._TOKEN)
+        cmd=[sys.executable,'-c','import sys;from flakefinder.ownership import join;join(sys.argv[1])',str(tmp_path)]
+        denied=subprocess.run(cmd,capture_output=True,env=env)
+        assert denied.returncode and b'owns the microscope' in denied.stderr
+        assert subprocess.run(cmd,capture_output=True).returncode==0
+    finally:
+        ownership.leave()
+
+
+def test_named_optics_readback_is_separate_from_physical_state():
+    from types import SimpleNamespace
+    owner=SimpleNamespace(Device=SimpleNamespace(Connected=1,IsSimulation=0),
+                          Presets=SimpleNamespace(ObservationMode=2))
+    read=snapshot(owner)
+    assert read['preset_observation_mode']['declared_name']=='DarkField'
+    assert read['physical_illumination']=='unverified'
+    assert read['NDFilter']['status']=='unavailable'
+
+
+def test_external_dec04_regression():
+    from flakefinder.friday_review import review
+    from flakefinder.workspace import ROOT
+    path=roots()['history']/'2026-12-04/flakefinder/dec04-candidate'
+    if not path.is_dir():
+        pytest.skip('External physical 4 December corpus unavailable')
+    expected=json.loads((ROOT/'docs/inventory/dec04-replay.json').read_bytes())
+    result=review(path)
+    assert result['journal_sha256']==expected['journal_sha256']
+    for name,row in result['focus_stacks'].items():
+        assert row['n_frames']==expected['focus_stacks'][name]['n_frames']
+        assert row['maximum_absolute_score_difference']<1e-5
+        assert row['accepted']==expected['focus_stacks'][name]['accepted']
+    assert result['fixed_z_rasters']==expected['fixed_z_rasters']
+    assert result['registration']==expected['registration']
+    for sweep in result['df_sweeps']:
+        assert all(s['max_mean_rgb_difference_dn']<1.e-6 for s in sweep['settings'])

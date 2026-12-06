@@ -136,6 +136,8 @@ def stationary(camera, args, out, result):
     try:
         offset = len(result["settings"])
         for index, (requested_us, requested_rgb, requested_gain) in enumerate(settings):
+            from flakefinder.runtime import checkpoint
+            checkpoint('before stationary camera setting group')
             if index:
                 changed = True
                 if args.command == "exposure":
@@ -268,6 +270,8 @@ def stability(camera, args, out, result, pending=None):
             if args.duration is not None:
                 remaining = min(remaining, max(0., args.duration-row["elapsed_s"]))
             sleep(remaining)
+        from flakefinder.runtime import checkpoint
+        checkpoint('before stationary observation')
         frame = camera.next_frame()
 
     levels = np.array([row["roi_mean_rgb"] for row in rows])

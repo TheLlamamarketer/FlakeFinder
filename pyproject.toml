@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flakefinder-microscopy"
+version = "0.1.0"
+description = "Local microscope acquisition and reproducible analysis of two-dimensional materials"
+requires-python = ">=3.11"
+dependencies = ["numpy", "opencv-python", "scipy", "tifffile", "Pillow", "matplotlib", "scikit-image", "psutil"]
+
+[project.optional-dependencies]
+lab = ["pywin32; sys_platform == 'win32'", "pyserial", "PyQt6"]
+test = ["pytest"]
+
+[project.scripts]
+ff = "flakefinder.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["flakefinder*", "Nikon_test*", "optical_model*", "new_functions*"]
+exclude = ["Nikon_test.reports.2026*", "Nikon_test.tests*"]
+
+[tool.setuptools.package-data]
+flakefinder = ["methods.json"]
+optical_model = ["wavelength_corrections.json"]
+Nikon_test = ["DSCam.dll", "configs/*.json", "configs/*.png"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "Nikon_test/tests"]

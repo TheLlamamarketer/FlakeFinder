@@ -1,0 +1,6 @@
+{
+  "data": "../../flakefinder-data",
+  "archive": "../../flakefinder-archive",
+  "reference": "../../hardware-reference",
+  "history": "../../flakefinder-archive"
+}

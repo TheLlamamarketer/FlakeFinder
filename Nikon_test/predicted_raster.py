@@ -276,6 +276,10 @@ def coordinated_plan_supported(plan):
         for a,b in zip(sites, sites[1:])))
 
 
+from flakefinder.runtime import atomic_operation
+
+
+@atomic_operation('before coordinated raster movement')
 def move_coordinated(scan, pool, live, site):
     source = np.asarray(live["stage_mm"])
     target = np.asarray(site["xy_mm"])

@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Cross focus",
+    "implementation": "Nikon_test.calibration.focus_experiment / flakefinder.imaging.log_backends.grayscale_energy",
+    "version": "e0f5e44",
+    "input": "Native registered ROI, fixed profile, bracketed measured Z",
+    "parameters": "Recorded sigma_px, grayscale, sampling and direction",
+    "scope": "50x cross, tested profiles",
+    "status": "bounded laboratory evidence",
+    "evidence": "Nikon_test/reports/2026-11-27_RGB_FOCUS_AND_BACKENDS.md",
+    "limitation": "Directional and channel offsets; absolute height requires independent truth"
+  },
+  {
+    "name": "Chip surface",
+    "implementation": "flakefinder.sessions.calibrate / geometry.fit_plane",
+    "version": 1,
+    "input": "Marked edge and separate interior stacks on one mounting",
+    "parameters": "Prespecified held-out tolerance, measured XY in mm and Z in um",
+    "scope": "one recorded objective and illumination profile",
+    "status": "offline only",
+    "evidence": "docs/inventory/dec04-replay.json",
+    "limitation": "December 4 automated perimeter was incomplete"
+  },
+  {
+    "name": "Overlap flat-field",
+    "implementation": "Nikon_test.flatfield_review; Nikon_test.reports.dec04_followup.qualify",
+    "version": "e0f5e44",
+    "input": "Two independently acquired dithers under matched profiles",
+    "parameters": "Shared nonradial gain",
+    "scope": "5x to 100x, profile-specific",
+    "status": "historical independent-field evidence",
+    "evidence": "docs/inventory/dec04-replay.json",
+    "limitation": "Pairwise overlaps share fields. Accuracy of material thickness is unmeasured."
+  },
+  {
+    "name": "Optical defocus and directional models",
+    "implementation": "optical_model.validate / directional_replay",
+    "version": "e0f5e44",
+    "input": "Archived focus stacks and wavelength provenance",
+    "parameters": "Per-fit calibration and holdout configuration",
+    "scope": "cross targets and specified wavelengths",
+    "status": "experimental",
+    "evidence": "Nikon_test/reports/2026-11-27_RGB_FOCUS_AND_BACKENDS.md",
+    "limitation": "Model predictions cannot authorize travel or replace a missing bracket"
+  },
+  {
+    "name": "WSe2 region proposals",
+    "implementation": "flakefinder.detection.region_layer_map",
+    "version": "e0f5e44",
+    "input": "Original RGB plus labeled reference masks",
+    "parameters": "Contrast, spatial and shape criteria",
+    "scope": "Annotated WSe2 training chip on 90 nm oxide",
+    "status": "experimental",
+    "evidence": "docs/layer_region_method.md",
+    "limitation": "Masks used for fitting cannot establish independent layer accuracy"
+  }
+]

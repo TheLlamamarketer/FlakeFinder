@@ -9,6 +9,7 @@ import numpy as np
 from .camera import NikonCamera
 from .focus_plot import draw
 from .latency_trace import active_trace, span
+from flakefinder import runtime
 
 
 class OperatorStop(Exception):
@@ -18,7 +19,7 @@ class OperatorStop(Exception):
 class MapPreview:
     def __init__(self, dll=None, *, show=True):
         self.dll = dll
-        self.show = show
+        self.show = show and not runtime.attended()
         self.condition = Condition()
         self.closed = Event()
         self.stopped = Event()

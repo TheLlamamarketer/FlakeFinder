@@ -132,11 +132,16 @@ def ok(code, action):
 
 
 def load_sdk(path):
+    if __package__ in ('', None):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from flakefinder.ownership import join
     if (C.sizeof(C.c_void_p), C.sizeof(C.c_wchar), C.sizeof(Device),
         C.sizeof(Image), C.sizeof(Event), C.sizeof(ImageInfo)) != (8, 2, 232, 48, 552, 256):
         raise RuntimeError("Unexpected ABI layout; use 64-bit Windows Python")
     if not path.is_file():
         raise RuntimeError(f"SDK DLL missing: {path}")
+    join()
     with path.open("rb") as stream:
         header = stream.read(64)
         if len(header) < 64 or header[:2] != b"MZ":

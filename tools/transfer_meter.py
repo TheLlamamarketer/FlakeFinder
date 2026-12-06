@@ -36,7 +36,8 @@ def sample(path, names):
                   other_active=[n for n, s in stats.items() if s.isup and n not in names
                                 and 'loopback' not in n.lower()])
     total = record['rx'] + record['tx']
-    record.update(total_bytes=total, remaining_bytes=2_000_000_000-total,
+    record.update(total_bytes=total, remaining_bytes=max(0,2_000_000_000-total),
+                  remaining_is_upper_bound=bool(record['events'] or record['other_active'] or record['missing']),
                   status='checkpoint' if total >= 1_800_000_000 else
                          'warn' if total >= 1_500_000_000 else 'monitoring')
     path.parent.mkdir(parents=True, exist_ok=True)

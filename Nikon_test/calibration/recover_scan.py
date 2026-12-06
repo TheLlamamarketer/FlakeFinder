@@ -163,6 +163,8 @@ class Scan:
         self.event("z_settled", actual_um=actual, seconds=perf_counter()-start)
 
     def frames(self, captures, phase, *, verified_pose=None, read_position=None, exposure_metadata=None, unguarded=False):
+        from flakefinder.runtime import checkpoint
+        checkpoint(f'before {phase} frame group')
         if self.preview:
             self.preview.label = f'{self.site.get("id","startup")} {phase} {self.z_um:.2f} um'
         observed = []

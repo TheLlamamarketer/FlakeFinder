@@ -32,7 +32,7 @@ try {
         # For DarkExposure, block light without changing the camera profile or focus.
         $arguments = @('exposure') + $common + @('--ms') + $ExposureMs
     }
-    python -m Nikon_test.color_test @arguments
+    python -m flakefinder camera-series @arguments
     if ($LASTEXITCODE -ne 0) {
         throw 'Calibration acquisition failed. Check the console and the saved results before continuing.'
     }
