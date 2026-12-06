@@ -6,6 +6,7 @@
 | Operate the instrument and attach data to a mounting | [Operating procedure](operation.md) |
 | Check the verified two-frame focus speed and raster timing | [Current acquisition performance](performance/README.md) |
 | Interpret the latest focus, camera, spectral, flat-field and raster measurements | [Scientific evidence](scientific_evidence.md) |
+| Plan the next attended BOLOTIN18 verification | [Physical qualification sequence](qualification.md) |
 | Check what the Nikon and Tango interfaces support and what has been verified experimentally | [Hardware evidence and qualification](hardware_capabilities.md) |
 | Find source directories, preserved files and historical paths | [Repository layout](repository_layout.md) · [Application architecture](architecture.md) |
 | Inspect the reconstruction status and remaining brief requirements | [Project state](project_state.md) · [Acceptance check](brief_acceptance.md) |

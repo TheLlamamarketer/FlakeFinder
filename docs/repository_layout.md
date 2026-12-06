@@ -20,4 +20,4 @@ The superseded camera probe loop, stationary stack/grid acquisition, and legacy 
 - On BOLOTIN18, set `data` to a lab-local acquisition volume. On Hematite, `history` points to the date-organized copy of the microscope data and `data` receives offline analysis products. [Workstation storage](operation.md#storage-by-workstation)
 - On Hematite, `flakefinder-archive` and `hardware-reference` hold larger historical files and preserved vendor material. The archive manifest records their original locations and hashes. [Baseline archive manifest](inventory/archive.csv)
 
-See the operator guide for current commands. The dated lab reports preserve the circumstances and outcomes of each run, including failed attempts. [Operator guide](operation.md)
+The largest historical focus comparison, frame index, and scene profile tables are available through the baseline archive manifest. Their active-checkout copies matched the preserved files byte for byte before removal. See the operator guide for current commands. The dated lab reports preserve the circumstances and outcomes of each run, including failed attempts. [Operator guide](operation.md)

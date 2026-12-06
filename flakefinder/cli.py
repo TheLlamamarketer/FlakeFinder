@@ -118,9 +118,18 @@ def parser():
     p.add_argument('points',type=Path)
     p.add_argument('optics',type=Path)
     p.add_argument('--objective',type=int,required=True,choices=(5,10,20,50,100))
+    p=commands.add_parser('chip-init-plan',help='Estimate a registered chip boundary and order candidates from a saved overview')
+    p.add_argument('mount')
+    p.add_argument('overview',type=Path)
+    p.add_argument('output',type=Path)
+    p.add_argument('--template',type=Path,help='Optional independently selected interior cross template')
+    p.add_argument('--edge-reserves',type=int,choices=(1,2,3),default=1)
     p=commands.add_parser('surface',help='Fit a mounting surface and evaluate independent interior stacks')
     p.add_argument('mount')
-    p.add_argument('layout',type=Path)
+    surface_input=p.add_mutually_exclusive_group(required=True)
+    surface_input.add_argument('layout',type=Path,nargs='?',help='Existing stack layout JSON')
+    surface_input.add_argument('--evidence-dir',type=Path,help='Read edge and interior run folders directly')
+    p.add_argument('--max-holdout-error-um',type=float,help='Required tolerance for --evidence-dir')
     p=commands.add_parser('capture',help='Acquire native TIFF frames from the physical DS-Fi3 with the observer')
     p.add_argument('--frames',type=int,default=1)
     p.add_argument('--timeout',type=float,default=10)
@@ -203,7 +212,7 @@ def main(argv=None, *, in_service=False):
         with a.output.open('x',encoding='utf8') as stream:
             json.dump(result,stream,indent=2,allow_nan=False)
         print(a.output)
-    elif command in ('session-new','register','session-show','session-check','surface','boundary','substrate-profile'):
+    elif command in ('session-new','register','session-show','session-check','surface','boundary','substrate-profile','chip-init-plan'):
         from . import sessions
         with sessions.database() as db:
             if command=='session-new':
@@ -220,8 +229,14 @@ def main(argv=None, *, in_service=False):
                 emit(sessions.describe(db,a.session))
             elif command=='boundary':
                 emit(sessions.boundary(db,a.mount,a.points,a.optics,a.objective))
+            elif command=='chip-init-plan':
+                from .workflows.chip_initialization import plan
+                emit(plan(db,a.mount,a.overview,a.output,template=a.template,reserves=a.edge_reserves))
             elif command=='surface':
-                emit(sessions.calibrate(db,a.mount,a.layout))
+                if (a.evidence_dir is None) != (a.max_holdout_error_um is None):
+                    parser().error('--evidence-dir and --max-holdout-error-um must be supplied together')
+                emit(sessions.calibrate(db,a.mount,a.layout,evidence=a.evidence_dir,
+                                        holdout_limit=a.max_holdout_error_um))
             elif command=='session-check':
                 emit(sessions.check_observation(db,a.mount,a.observation))
             else:

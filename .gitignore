@@ -23,3 +23,8 @@ dist/
 /results/**/*.zip
 /hardware_reference/**/*.vi
 /hardware_reference/**/*.pdf
+
+# Restored copies of reproducible result tables in the baseline archive.
+/results/calibration/2026-11-29_dataset_inventory/frame_index.csv
+/results/calibration/2026-12-03_optical_model/scene/cross-profiles.csv
+/results/calibration/2026-11-20_autofocus/comparisons.csv

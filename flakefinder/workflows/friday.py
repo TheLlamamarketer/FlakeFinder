@@ -179,6 +179,12 @@ def record_stack(args):
 
     point = observation(args.point)
     xy_bounds, z_bounds, approval = friday_envelope.resolve(args, point, args.scope, needs_xy=False)
+    adaptive = getattr(args, "adaptive", False)
+    refine = getattr(args, "refine", False)
+    if (adaptive or refine) and (not approval or args.upward_only):
+        raise ValueError("Adaptive focus requires an approved envelope and a bidirectional stack")
+    if refine and not adaptive:
+        raise ValueError("--refine requires --adaptive")
     options = SimpleNamespace(allow_motion=args.approve_motion, objective=point["objective"],
                               objective_slot=point["slot"], half_range=args.half, step=args.step,
                               command_units_per_um=Z_SCALE, tolerance=Z_TOL, settle=.4, timeout=10.,
@@ -220,6 +226,33 @@ def record_stack(args):
             context["motion_envelope"] = approval
             verify_xy()
         journal = collect(camera, z, options, out, context=context, verify_xy=verify_xy)
+        if adaptive:
+            from flakefinder.workflows.focus_recovery import plan
+            decision = plan(journal, z_bounds, options.step, refine=refine)
+            decision["initial_stack"] = "stack.json"
+            decision["followup_budget"] = 1
+            write_json(out/"adaptive-focus.json", decision)
+            if decision["action"] in ("extend", "refine"):
+                next_options = SimpleNamespace(**vars(options))
+                next_options.half_range = None
+                next_options.start_z = decision["start_z_um"]
+                next_options.end_z = decision["end_z_um"]
+                next_options.step = decision["step_um"]
+                validate(next_options)
+                check_pose(read_pose(xy, z, verify), point)
+                verify_profile(camera.fresh_frame().metadata, profile(point))
+                followup = new_directory(out/"adaptive-followup")
+                decision.update(followup_stack="adaptive-followup/stack.json", followup_status="started")
+                write_json(out/"adaptive-focus.json", decision)
+                second = collect(camera, z, next_options, followup, context=context, verify_xy=verify_xy)
+                decision["followup_status"] = second["status"]
+                if second["status"] == "complete":
+                    curve = second["focus"][second["selected_focus_curve"]]
+                    decision["followup_accepted"] = all(curve[key]["accepted"] for key in ("forward","reverse"))
+                    report(followup, second)
+                write_json(out/"adaptive-focus.json", decision)
+                if second["status"] != "complete":
+                    return 2
     if journal["status"] == "complete":
         report(out, journal)
         print(out.resolve())
@@ -306,6 +339,10 @@ def parser():
     stack.add_argument("--z-bounds", type=float, nargs=2)
     stack.add_argument("--envelope", type=Path)
     stack.add_argument("--scope", choices=("local", "scan"), default="local")
+    stack.add_argument("--adaptive", action="store_true",
+                       help="Allow one bounded recovery scan inside the approved envelope")
+    stack.add_argument("--refine", action="store_true",
+                       help="With --adaptive, allow a finer scan if the initial fits already bracket focus")
     stack.add_argument("--roi", type=int, nargs=4)
     stack.add_argument("--full-frames", action="store_true", help="Also keep one full TIFF per sampled height and direction")
     stack.add_argument("--archive-png", action="store_true", help="Verify and archive TIFFs as lossless PNGs after capture")

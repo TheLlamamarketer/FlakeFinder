@@ -118,20 +118,42 @@ def boundary(db,mount,points,optics,objective):
     return result
 
 
-def calibrate(db,mount,layout):
-    """Fit on independently marked perimeter sites, verify strictly inside their measured XY hull."""
+def calibrate(db,mount,layout=None, *, evidence=None, holdout_limit=None):
+    """Fit on marked perimeter sites and check independent in-hull interiors."""
     if not db.execute('SELECT 1 FROM mounts WHERE id=?',(mount,)).fetchone():
         raise ValueError('Unknown mounting')
-    layout = Path(layout)
-    raw = layout.read_bytes()
-    spec = json.loads(raw)
+    if evidence is not None:
+        if layout is not None or holdout_limit is None:
+            raise ValueError('Provide a holdout tolerance with the evidence directory')
+        source_root = Path(evidence)
+        if not (source_root/'edge').is_dir():
+            raise ValueError('The evidence directory needs an edge subdirectory')
+        sites = []
+        for role in ('edge','interior'):
+            for path in sorted((source_root/role).glob('*/stack.json')):
+                decision = path.with_name('adaptive-focus.json')
+                if decision.is_file():
+                    recovery = json.loads(decision.read_bytes())
+                    if recovery.get('followup_accepted') is True:
+                        path = path.parent/'adaptive-followup'/'stack.json'
+                sites.append(dict(role=role, stack=path.relative_to(source_root).as_posix()))
+        spec = dict(mounting_id=mount, max_holdout_error_um=holdout_limit, sites=sites)
+        raw = json.dumps(spec,sort_keys=True,allow_nan=False).encode()
+    else:
+        layout = Path(layout)
+        source_root = layout.parent
+        raw = layout.read_bytes()
+        spec = json.loads(raw)
     limit = float(spec['max_holdout_error_um'])
     if spec['mounting_id'] != mount or not math.isfinite(limit) or limit <= 0:
         raise ValueError('Provide the mounting and a positive prespecified verification tolerance')
-    points, seen = [], set()
+    prediction_limit = float(spec.get('max_prediction_sigma_um', limit))
+    if not math.isfinite(prediction_limit) or prediction_limit <= 0:
+        raise ValueError('Provide a positive prediction uncertainty limit')
+    points, rejected, seen = [], [], set()
     profile = None
     for site in spec['sites']:
-        path = layout.parent/site['stack']
+        path = source_root/site['stack']
         content = path.read_bytes()
         digest = hashlib.sha256(content).hexdigest()
         d = json.loads(content)
@@ -139,8 +161,8 @@ def calibrate(db,mount,layout):
         focus = d['focus']['log_energy']
         peaks = [focus[k] for k in ('forward','reverse')]
         if (role not in ('edge','interior') or digest in seen or d['mounting_id'] != mount
-                or d['status'] != 'complete' or not all(p['accepted'] for p in peaks)):
-            raise ValueError(f'Incompatible, duplicate or unbracketed focus stack: {path}')
+                or d['status'] != 'complete' or any(type(p['accepted']) is not bool for p in peaks)):
+            raise ValueError(f'Incompatible, duplicate or incomplete acquisition: {path}')
         seen.add(digest)
         meta = d['reference_metadata']
         from flakefinder.hardware.camera import processing_codes, white_balance_codes
@@ -153,35 +175,61 @@ def calibrate(db,mount,layout):
         if profile is not None and key != profile:
             raise ValueError('Stack acquisition or focus profiles differ')
         profile = key
-        z = np.array([p['z_um'] for p in peaks],float)
-        sigma = max(float(p['sigma_um']) for p in peaks)
-        if not np.isfinite(z).all() or not math.isfinite(sigma) or sigma <= 0:
-            raise ValueError('Invalid peak or conditional fit uncertainty')
-        measured=np.array([[r['x_mm'],r['y_mm']] for r in d['frames']],float)
-        if (measured.ndim!=2 or measured.shape[1]!=2 or not np.isfinite(measured).all()
-                or np.max(abs(measured-np.asarray(d['stage_mm'])))>.0005):
+        measured = np.array([[r['x_mm'], r['y_mm']] for r in d['frames']], float)
+        reported = np.asarray(d['stage_mm'], float)
+        if (reported.shape != (2,) or not np.isfinite(reported).all()
+                or measured.ndim != 2 or measured.shape[1] != 2 or not np.isfinite(measured).all()
+                or np.max(abs(measured-reported)) > .0005):
             raise ValueError('Stack XY feedback differs from its fixed site')
-        points.append(dict(role=role,xy=np.median(measured,axis=0).tolist(),z=float(z.mean()),
-                           sigma=max(sigma,float(np.ptp(z))/2), stack=str(site['stack']),sha256=digest))
+        provenance = dict(role=role, xy=np.median(measured, axis=0).tolist(),
+                          stack=str(site['stack']), sha256=digest)
+        if not all(p['accepted'] for p in peaks):
+            rejected.append(dict(**provenance, reason='focus_rejected',
+                                 flags={key: focus[key].get('flags', []) for key in ('forward','reverse')}))
+            continue
+        z = np.array([p['z_um'] for p in peaks], float)
+        uncertainties = np.array([p['sigma_um'] for p in peaks], float)
+        if not np.isfinite(z).all() or not np.isfinite(uncertainties).all() or (uncertainties <= 0).any():
+            raise ValueError('Invalid peak or conditional fit uncertainty')
+        points.append(dict(**provenance, z=float(z.mean()), sigma=max(float(uncertainties.max()),float(np.ptp(z))/2)))
     edge = [p for p in points if p['role']=='edge']
     hold = [p for p in points if p['role']=='interior']
-    xy = np.array([p['xy'] for p in points])
-    if len(edge)<4 or not hold or len(np.unique(xy,axis=0))!=len(xy) or not np.isfinite(xy).all():
-        raise ValueError('Need four distinct perimeter sites and separate interior checks')
-    model = fit_plane([p['xy'] for p in edge],[p['z'] for p in edge],[p['sigma'] for p in edge])
-    errors = []
-    verified = False
+    xy = np.asarray([p['xy'] for p in points], float).reshape(-1, 2)
+    if profile is None or len(np.unique(xy, axis=0)) != len(xy):
+        raise ValueError('Provide distinct sites with acquisition metadata')
+    status = 'review_needed'
+    model = fit_plane(np.asarray([p['xy'] for p in edge],float).reshape(-1,2),
+                      [p['z'] for p in edge],[p['sigma'] for p in edge])
+    errors, checks = [], []
+    coverage = None
     if model['status']=='fit':
-        hull = ConvexHull(np.array([p['xy'] for p in edge])[model['inliers']])
+        inliers = np.array([p['xy'] for p in edge])[model['inliers']]
+        hull = ConvexHull(inliers)
+        covariance = np.asarray(model['covariance'])
+        design = np.column_stack((inliers[hull.vertices] - model['origin_xy'], np.ones(len(hull.vertices))))
+        worst_sigma = float(np.sqrt(np.maximum(np.einsum('ij,jk,ik->i',design,covariance,design),0)).max())
+        coverage = dict(hull_area_mm2=float(hull.volume), inlier_count=len(inliers),
+                        max_conditional_prediction_sigma_um=worst_sigma)
         for p in hold:
             if np.any(hull.equations[:,:2] @ p['xy'] + hull.equations[:,2] >= -1e-9):
-                raise ValueError('Holdout must be strictly inside the fitted perimeter')
+                checks.append(dict(stack=p['stack'], status='outside_fitted_hull'))
+                continue
             a,b,c = model['coefficients']
             dx,dy = np.asarray(p['xy'])-model['origin_xy']
-            errors.append(float(a*dx+b*dy+c-p['z']))
-        verified = max(map(abs,errors)) <= limit
-    result = dict(status='interior_verified' if verified else 'review_needed', model=model, sites=points,
-                  max_holdout_error_um=limit, holdout_residuals_um=errors,layout_sha256=hashlib.sha256(raw).hexdigest(),
+            error = float(a*dx+b*dy+c-p['z'])
+            errors.append(error)
+            checks.append(dict(stack=p['stack'], status='accepted' if abs(error)<=limit else 'out_of_tolerance',
+                               residual_um=error))
+        if worst_sigma <= prediction_limit:
+            if errors and max(map(abs,errors)) <= limit:
+                status = 'interior_verified'
+            elif not errors:
+                status = 'provisional_edge_only'
+    result = dict(status=status, model=model, sites=points, rejected_sites=rejected,
+                  holdout_checks=checks, coverage=coverage,
+                  max_holdout_error_um=limit, max_prediction_sigma_um=prediction_limit,
+                  holdout_residuals_um=errors,layout_sha256=hashlib.sha256(raw).hexdigest(),
+                  source_root=str(source_root.resolve()), layout=spec,
                   scope='recorded mounting, objective, profile and sampled hull', units=['mm','mm','um'])
     db.execute('INSERT INTO surfaces(mount,created,objective,profile,result) VALUES(?,?,?,?,?)',
                (mount,timestamp(),profile['objective'],json.dumps(profile),json.dumps(result,allow_nan=False)))
@@ -285,7 +333,7 @@ def check_observation(db, mount, path):
         return result
     expected, evidence = map(json.loads,record)
     if evidence['status']!='interior_verified':
-        return {**result, 'status':'surface_review_needed'}
+        return {**result, 'status':'surface_review_needed', 'qualification':evidence['status']}
     meta = obs['metadata']
     actual = dict(objective=obs['objective'],slot=obs['slot'],illumination=obs.get('illumination'),
                   rotation=obs.get('stage_rotation_deg'),rotation_unit=obs.get('stage_rotation_unit_code'),

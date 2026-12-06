@@ -89,6 +89,7 @@ def show():
             freshness = "Live frame" if age < 2 and row['status']=='running' else "Last frame"
             details.set(f"{freshness} {info['frame_number']} · {age:.1f} s old · "
                         f"{info['exposure_us']} µs · gain {info['gain']} · WB {info.get('white_balance_rgb')} · {info['color_format']}"
+                        + (f" · scene {info['scene_code']}" if info.get('scene_code') is not None else '')
                         + ''.join(f"\n{k}: {v['value']} ({max(0.,now-v['read_unix']):.1f} s old)"
                                   for k,v in info.get('readbacks',{}).items()))
             if last!=preview['stamp']:

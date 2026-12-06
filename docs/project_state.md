@@ -4,9 +4,11 @@ The current checkout uses one FlakeFinder package. On an analysis computer you c
 
 On BOLOTIN18 the service owns attended experiments, the observer displays reported progress and a reduced camera preview, and the manual viewer provides interactive controls. Read-only Nikon and Tango surveys write their own measurement records. The observer can open a run's files in the saved-data viewer. An attended stationary capture still needs to qualify the current service, observer and pause/reconnect behavior on the physical instrument. [Operating procedure](operation.md) · [Hardware qualification](hardware_capabilities.md)
 
+Initialization planning can read a saved overview for a registered mounting. A stack can acquire one bounded follow-up in an independently approved envelope. Surface fitting retains optical rejections and marks edge-only fits as provisional. Attended live motion, automatic candidate replacement, and manual intervention within a paused reservation remain separate qualification work. [Operating procedure](operation.md) [Physical qualification](qualification.md)
+
 ## Verified evidence
 
-- The Windows offline suite passed 225 tests and 35 subtests, including real Tk widget tests, isolated service dispatch with fixtures and replay against local physical measurements.
+- The Windows offline suite passed 236 tests and 35 subtests, including real Tk widget tests, isolated service dispatch with fixtures and replay against local physical measurements.
 - The Friday replay reproduced individual focus scores and darkfield frame statistics. Both 20× brightfield directions failed the focus fit. The 50× bottom-site stack yielded two valid local peaks. The final rasters acquired at fixed height with zero locked overlap test pairs. Independent Linear flat-field grids improved median overlap agreement at all five tested objectives. [Scientific evidence](scientific_evidence.md)
 - The nine-date catalogue contains 540 journals, including 358 with an original decodable DS-Fi3 header. Camera quantities are scoped to the source observation, initial camera setting or reference frame. [Dataset catalogue](inventory/datasets.csv)
 

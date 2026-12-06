@@ -178,8 +178,9 @@ def publish(frame):
     if not ok:
         raise RuntimeError('Preview encoding failed')
     meta = {k:frame.metadata.get(k) for k in ('frame_number','exposure_us','gain','color_format','width','height')}
-    from flakefinder.hardware.camera import white_balance_codes
+    from flakefinder.hardware.camera import processing_codes, white_balance_codes
     meta['white_balance_rgb']=white_balance_codes(frame.metadata)
+    meta['scene_code']=processing_codes(frame.metadata)['scene']
     meta['readbacks']=latest_readbacks()
     _active['metadata'] = meta
     with connection() as db:

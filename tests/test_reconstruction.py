@@ -81,6 +81,32 @@ def test_sessions_require_independent_matching_evidence(tmp_path):
         assert sessions.check_observation(db,'mount-A',point)['status']=='outside_calibrated_hull'
         point.write_text(json.dumps({**reading,'illumination':'synthetic DF'}))
         assert sessions.check_observation(db,'mount-A',point)['mismatches']==['illumination']
+        # Completed acquisitions can reject focus without corrupting the surface input.
+        rejected = json.loads((tmp_path/'stack-4.json').read_bytes())
+        rejected['focus']['log_energy']['forward'] = dict(accepted=False, flags=['flat_curve'])
+        (tmp_path/'stack-4.json').write_text(json.dumps(rejected))
+        provisional = sessions.calibrate(db,'mount-A',layout)
+        assert provisional['status']=='provisional_edge_only'
+        assert provisional['rejected_sites'][0]['flags']['forward']==['flat_curve']
+        assert provisional['coverage']['hull_area_mm2']==pytest.approx(1.0)
+        assert sessions.check_observation(db,'mount-A',point)['predicted_z_um'] is None
+
+        evidence = tmp_path/'evidence'
+        for i, site in enumerate(sites):
+            directory = evidence/site['role']/f'site-{i}'
+            directory.mkdir(parents=True)
+            data = (tmp_path/site['stack']).read_bytes()
+            (directory/'stack.json').write_bytes(data)
+        replacement = evidence/'interior'/'qualified'
+        replacement.mkdir()
+        peaks = {direction:dict(accepted=True,z_um=2.5,sigma_um=.05) for direction in ('forward','reverse')}
+        data_for_interior = dict(rejected, stage_mm=[.5,.5], focus={'log_energy':peaks},
+                                 frames=[dict(x_mm=.5,y_mm=.5)]*2)
+        (replacement/'stack.json').write_text(json.dumps(data_for_interior))
+        assessed = sessions.calibrate(db,'mount-A',evidence=evidence,holdout_limit=.2)
+        assert assessed['status']=='interior_verified'
+        assert len(assessed['rejected_sites'])==1
+
         with pytest.raises(ValueError):
             sessions.calibrate(db,'mount-B',layout)
         spec['sites'][-1]['stack']=spec['sites'][0]['stack']
@@ -166,3 +192,24 @@ def test_external_dec04_regression():
     assert result['registration']==expected['registration']
     for sweep in result['df_sweeps']:
         assert all(s['max_mean_rgb_difference_dn']<1.e-6 for s in sweep['settings'])
+
+
+def test_registered_initialization_plan_replays_saved_overview(tmp_path):
+    from flakefinder.workflows.chip_initialization import plan
+
+    overview = roots()['history']/'2026-11-30/sample/overview5'
+    if not overview.is_dir():
+        pytest.skip('External physical 5x overview unavailable')
+    original = json.loads((overview/'run.json').read_bytes())['plan']
+    mount = original['start']['mounting_id']
+    corners = original['polygon_xy_mm']
+    seed = [sum(point[axis] for point in corners)/len(corners) for axis in (0,1)]
+    with sessions.database(tmp_path/'sessions.db') as db:
+        session = sessions.start(db,'offline replay of recorded overview')
+        sessions.register(db,session,'replay-chip',mount,'recorded-support',seed)
+        result = plan(db,mount,overview,tmp_path/'initialization')
+    assert result['status']=='candidate_review'
+    assert result['motion_authorized'] is False
+    assert len(result['candidate_slots'])==12
+    assert {row['side'] for row in result['candidate_slots']}=={'top','bottom','right','left'}
+    assert all(len(row['reserves'])==1 for row in result['candidate_slots'])
