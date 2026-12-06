@@ -1,5 +1,7 @@
 # 25 November 2026 unattended microscope tests
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 All measurements are from the same mounting at Tango R 190.5 unless otherwise recorded. The 50x color profile was 60 ms, gain 200, and white balance R 324, G 100, B 79. The plane was frozen before the predicted-Z capture pass.
 
 ## 50x full 9x9 and plane-only comparison

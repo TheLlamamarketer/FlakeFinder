@@ -1,15 +1,17 @@
 # Glovebox LabVIEW analysis
 
-Analysis date: 17 November 2026. Original source: `Glovebox v5-3/`. On 18 November the useful material was preserved under [hardware_reference/glovebox](../../hardware_reference/glovebox/README.md). See [COMMUNICATION_REFERENCE.md](COMMUNICATION_REFERENCE.md) for the recovered protocol references, including the LinLab serial command summary.
+Start with the [offline vendor audit](OFFLINE_VENDOR_AUDIT.md) and [current hardware qualification](../hardware_capabilities.md) for the conclusions used by FlakeFinder. This page indexes the original 17 November inventory and its supporting data.
+
+Analysis date: 17 November 2026. Original source: `Glovebox v5-3/`. On 18 November the useful material was preserved under hardware_reference/glovebox (`hardware_reference/glovebox/README.md`, [archive manifest](../inventory/archive.csv)). See [COMMUNICATION_REFERENCE.md](COMMUNICATION_REFERENCE.md) for the recovered protocol references, including the LinLab serial command summary.
 
 **Phase 1 is complete as an offline inventory and evidence-based architecture overview.** No VI block diagram was opened, no hardware module was imported, no controller was initialized, and no LabVIEW program, installer or driver was run. Original files were not edited.
 
 Start with:
 
-- [01_inventory.md](01_inventory.md): files, dependencies, configuration contents, historical hardware evidence, and a complete linked VI/manual inventory.
+- [01_inventory.md](01_inventory.md): files, dependencies, configuration contents, historical hardware evidence, and a VI/manual inventory keyed to the archive.
 - [02_architecture.md](02_architecture.md): relationships between the programs and devices, startup/shutdown evidence, and the exact LabVIEW inspection needed to resolve remaining questions.
 
-The attached task explicitly says to stop after Phase 1 and obtain approval before Phase 2. Detailed controller capability evaluation, the Python comparison and ranked implementation recommendations are therefore pending. Documents `03_stage_capabilities.md` through `06_open_questions.md` will be produced as those phases are performed; they are not empty placeholders claiming completed analysis.
+The subsequent vendor audit covers controller command references, Nikon type declarations, NIS help and their correspondence with the active Python implementation. VI block diagrams and live branch behavior remain unresolved.
 
 ## Evidence and reproducibility
 

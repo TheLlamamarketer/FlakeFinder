@@ -1,6 +1,8 @@
 # Color, focus planes and objective tests
 
-The [27 November lab plan](../../FRIDAY_LAB_PLAN.md) is the active sequence. The
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
+The [27 November lab plan](FRIDAY_LAB_PLAN.md) is the active sequence. The
 50× local 9×9 and the ten-anchor prediction result below have been
 [demonstrated](reports/2026-11-25_UNATTENDED_RESULTS.md). Reuse their evidence.
 Use this document for command reference and optional follow-up.
@@ -304,7 +306,7 @@ For the small pilot add `--cells 33 44 55` to both commands. If clean repeats le
 
 ## 5. Extended edge-focus procedure
 
-Friday uses the shorter optically taught chip-edge experiment in the [lab plan](../../FRIDAY_LAB_PLAN.md). The extended edge-plane procedure below is available for a later independent comparison.
+Friday uses the shorter optically taught chip-edge experiment in the [lab plan](FRIDAY_LAB_PLAN.md). The extended edge-plane procedure below is available for a later independent comparison.
 
 Use 50× and the same mounting and camera settings as the 9×9 reference. This is a separate test of whether **edge focus predicts interior cross focus**. Choose three separated positions per physical edge, avoiding the shared corners and damaged or bevelled features when possible. With approved controls, bring each edge into view, center it in the ROI, and visually focus. Touch no XY controls during its Z stack. Record the actual XY readback in mm. The edge stack uses the center 512×512 crop, so keep the edge inside it. Acquire one point at a time.
 

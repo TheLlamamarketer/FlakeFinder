@@ -4,7 +4,7 @@ FlakeFinder acquires native Nikon DS-Fi3 images, records microscope observations
 
 ## Start here
 
-[Follow the standalone quickstart](docs/quickstart.md) for a complete offline replay or the first stationary capture on the lab computer.
+[Follow the standalone quickstart](docs/quickstart.md) to review saved measurements, replay a session or make a first stationary capture. The [documentation index](docs/README.md) points to current procedures, scientific results and historical reports.
 
 From the checkout in PowerShell, use the existing scientific Python environment. Set `FLAKEFINDER_PYTHON` to its Python executable if the Windows launcher selects a different interpreter.
 
@@ -33,10 +33,11 @@ Configure the historical data location once using `FLAKEFINDER_HISTORY` or the u
 ```powershell
 .\ff.ps1 catalogue .local/new-catalogue.csv
 .\ff.ps1 review-friday .local/new-dec04-review.json
+.\ff.ps1 view --saved
 python -m pytest -q
 ```
 
-Use a new output filename for each replay. The catalogue points to original journals. Large historical images, masks, instrument manuals and SDK examples are located using the checksum manifest. To verify the external snapshot or restore a historical subtree into the checkout for an older script, use the following commands. [Archive manifest](docs/inventory/archive.csv)
+Use a new output filename for each replay. The catalogue points to original journals. The saved-data viewer opens the configured history and can display images, journals and diagnostic plots from a selected run. Large historical images, masks, instrument manuals and SDK examples are located using the checksum manifest. To verify the external snapshot or restore a historical subtree into the checkout for an older script, use the following commands. [Archive manifest](docs/inventory/archive.csv)
 
 ```powershell
 python -m tools.preserve_checkout verify

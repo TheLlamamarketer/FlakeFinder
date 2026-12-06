@@ -1,3 +1,5 @@
+
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../../operation.md) and [scientific evidence](../../../scientific_evidence.md).
 **Microscope visit analysis — 16 November 2026**
 
 Subsequent authorized cleanup removed 364 redundant completed-benchmark TIFFs
@@ -28,10 +30,10 @@ Before cleanup, the derived statistics and figures were generated with:
 python docs/lab/reports/2026-11-16/analyze_visit.py
 ```
 
-The [derived statistics](../../../../results/calibration/review_2026-11-16/derived_statistics.json),
-[file inventory](../../../../results/calibration/review_2026-11-16/image_inventory.csv),
-[measurement plots](../../../../results/calibration/review_2026-11-16/measurements.png),
-and [representative images](../../../../results/calibration/review_2026-11-16/image_overview.png)
+The derived statistics (historical path `results/calibration/review_2026-11-16/derived_statistics.json`),
+file inventory (historical path `results/calibration/review_2026-11-16/image_inventory.csv`),
+measurement plots (historical path `results/calibration/review_2026-11-16/measurements.png`),
+and representative images (historical path `results/calibration/review_2026-11-16/image_overview.png`)
 provide the detailed evidence. MB and GB below are decimal; 6.745 GB is 6.282 GiB.
 
 **1. Acquisition and saved-image integrity**

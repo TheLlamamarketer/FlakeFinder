@@ -1,5 +1,8 @@
 """A reconnectable local observer. Image conversion is display-only."""
 import json
+from pathlib import Path
+import subprocess
+import sys
 import time
 
 from flakefinder.runtime import connection, current, request
@@ -47,8 +50,14 @@ def show():
     for action in ('pause','resume','cancel'):
         controls[action]=ttk.Button(buttons,text=action.capitalize(),command=lambda a=action:send(a))
         controls[action].pack(side='left',padx=4)
+    run_folder = None
+    def review():
+        if run_folder:
+            subprocess.Popen([sys.executable, '-m', 'flakefinder', 'view', '--saved', str(run_folder)])
+    saved = ttk.Button(buttons,text='Review saved files',command=review,state='disabled')
+    saved.pack(side='left',padx=4)
     def tick():
-        nonlocal target,last,prompt_id
+        nonlocal target,last,prompt_id,run_folder
         now=time.time()
         with connection() as db:
             db.execute('INSERT OR REPLACE INTO viewer VALUES(1,?)',(now,))
@@ -69,6 +78,8 @@ def show():
             target=row['id']
             state.set(f"{row['label']}    {row['status']}    {row['operation']}    Segment {row['revision']+1}")
             destination.set(f"Run directory: {row['evidence']}")
+        run_folder = Path(row['evidence']) if row else None
+        saved.configure(state='normal' if run_folder and run_folder.is_dir() else 'disabled')
         for action,button in controls.items():
             states={'pause':('running',),'resume':('paused',),'cancel':('running','starting','paused','pause_requested')}
             button.configure(state='normal' if row and row['status'] in states[action] else 'disabled')

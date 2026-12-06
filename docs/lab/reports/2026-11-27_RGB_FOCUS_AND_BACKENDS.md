@@ -1,5 +1,7 @@
 # RGB focus and LoG comparison · 27 November 2026
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 Friday acquires the planned bidirectional objective stacks and keeps both individual RGB crops at paired heights. The sparse surface and revisit autofocus preserve the corresponding fixed center crops. The live focus decision still uses the existing grayscale OpenCV score and fitter. Channel analysis, alternate fits and backend comparisons run from the saved observations.
 
 ## Recorded RGB focus
@@ -10,7 +12,7 @@ Use a fixed sensor crop and a constant camera profile within each stack. The off
 
 ## Fit replay on measured 50× data
 
-The 23 November archive contains a dense forward sweep and separate repeated forward/reverse cross sweeps. This checkout contains the tables previously computed from original microscope pixels. The dense TIFF sequence itself is lab-local. The replay uses those existing scores without changing the archive's original ROI or normalization. The figures link to their measurement tables. [Dense measurement report](../../../results/calibration/2026-11-23_dense_stack/REPORT.md), [original RGB montage from the archive](../../../results/calibration/2026-11-23_dense_stack/image_montage.png), [replay figures and measurements](../../../results/calibration/2026-11-27_rgb_focus_replay)
+The 23 November archive contains a dense forward sweep and separate repeated forward/reverse cross sweeps. This checkout contains the tables previously computed from original microscope pixels. The dense TIFF sequence itself is lab-local. The replay uses those existing scores without changing the archive's original ROI or normalization. The figures link to their measurement tables. [Dense measurement report](../../../results/calibration/2026-11-23_dense_stack/REPORT.md), original RGB montage from the archive (`results/calibration/2026-11-23_dense_stack/image_montage.png`, [archive manifest](../../inventory/archive.csv)), [replay figures and measurements](../../../results/calibration/2026-11-27_rgb_focus_replay)
 
 The edge model approximates a step edge blurred by a Gaussian. Its squared second-derivative energy, integrated across the edge, scales approximately as the inverse cube of blur width. If blur variance grows quadratically with defocus, a constant background plus that energy gives the specified exponent of −3/2. The fitted width (w) describes Z in this approximation. A cross image can combine several edges, chromatic halos and contrast changes, so the model needs residual and out-of-sample checks.
 
@@ -34,7 +36,7 @@ python -m flakefinder.analysis.rgb_focus --archived-scores "$dense/scores.csv" "
 
 The optional backend adapts `Learning/cross_test.py` into a separable row-buffer reduction with per-thread partial sums. It validates σ and the available interior and converts input to contiguous float32. Both accelerated paths cache the smoothing and mean-corrected derivative kernels. The original scale-normalized second derivative multiplies response by σ². Dividing the squared energy by σ⁴ restores the production convention. Every backend uses the same interior margin of ceil(4σ) pixels. Compilation and warm-up precede timing.
 
-The benchmark uses pixel-identical PNG conversions from original microscope TIFFs at 20×, 50× and 100×, centered 64, 128, 256 and 512 px square ROIs and full images. It times grayscale and a complete R/G/B/grayscale pass at both σ values. Timings, equivalence checks, versions and trial conditions are in the output. [TIFF conversion provenance](../../../cross_png_conversion.json), [timings and contention figures](../../../results/calibration/2026-11-27_log_benchmark)
+The benchmark uses pixel-identical PNG conversions from original microscope TIFFs at 20×, 50× and 100×, centered 64, 128, 256 and 512 px square ROIs and full images. It times grayscale and a complete R/G/B/grayscale pass at both σ values. Timings, equivalence checks, versions and trial conditions are in the output. TIFF conversion provenance (`cross_png_conversion.json`, [archive manifest](../../inventory/archive.csv)), [timings and contention figures](../../../results/calibration/2026-11-27_log_benchmark)
 
 On Hematite, all **300** timing conditions agreed with production scores within the stated tolerance. The maximum relative difference was 7.21×10⁻⁶. At 512×512 on the saved 50× field and σ=2, the median four-plane pass took **6.10 ms** on production OpenCV, **5.23 ms** on cached OpenCV, **2.07 ms** on three Numba threads and **2.04 ms** on six. At 128×128, the original and cached OpenCV times were 0.36 and 0.40 ms in this run. The replay producer's p95 inter-frame interval was 67.27 ms by itself and 67.23–67.44 ms under the tested scoring loads. These short host measurements leave USB delivery, Nikon driver scheduling and the live BOLOTIN18 timing budget unmeasured.
 

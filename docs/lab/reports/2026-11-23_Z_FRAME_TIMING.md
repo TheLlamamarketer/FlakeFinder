@@ -1,5 +1,7 @@
 # Nikon Z frame-to-frame timing, 23 November 2026
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 BOLOTIN18, DS-Fi3 2880 × 2048 RGB24, manual exposure 40 ms, gain 100, trigger off. The short timing trials used a fixed 50× cross at X 39.5909 mm, Y 23.4109 mm and Z 628.70 µm. All completed fixed-cross routes returned to Z 628.70 µm.
 
 ## Measurements

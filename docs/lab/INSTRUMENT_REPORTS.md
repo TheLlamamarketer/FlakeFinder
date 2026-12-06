@@ -1,6 +1,8 @@
 # Nikon camera diagnostic and capture
 
-For the final cross-calibration session use the [Friday lab plan](../../FRIDAY_LAB_PLAN.md). The [lab walkthrough](LAB_WALKTHROUGH.md) documents earlier instrument commissioning and the original commands.
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
+For the final cross-calibration session use the [Friday lab plan](FRIDAY_LAB_PLAN.md). The [lab walkthrough](LAB_WALKTHROUGH.md) documents earlier instrument commissioning and the original commands.
 
 For a direct live image, close NIS and run `python -m flakefinder.diagnostics view --output-root 'C:\src\flakefinder'`.
 It shows exposure/gain, frame rates, frame age, a clickable focus region and a

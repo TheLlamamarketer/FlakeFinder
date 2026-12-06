@@ -1,5 +1,7 @@
 # Monday 30 November · microscope campaign
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
 This is the historical 30 November campaign plan. For the current experiment order, use the [Friday, 4 December lab plan](DECEMBER_04_LAB_PLAN.md). The existing PowerShell helper is shared by both sessions.
 
 Tuesday’s presentation needs the two patterned chips and the exfoliated SiO₂ sample. Use Friday’s originals for Cross A. Acquire Cross B independently and protect the complete real-sample 5× overview. Three supervised hours precede lunch, with another 30 supervised minutes afterward. Finish experiments early when their acceptance criteria are met and advance to the next ready experiment.

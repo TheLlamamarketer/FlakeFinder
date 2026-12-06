@@ -1,5 +1,7 @@
 # Stride-two 9 by 9 grid, 23 November 2026
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 BOLOTIN18, Nikon 50x, manual 40 ms, gain 100. The scan visited 25 selected crosses with two frames per Z height and LoG sigma 2 pixels. The mapper used the learned A/B/C lattice at its existing stage angle.
 The earlier measured 2 by 2 was within 0.25 degrees of alignment in camera coordinates. The grid is about 2.29 degrees off the Tango motor axes.
 

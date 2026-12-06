@@ -1,5 +1,7 @@
 # First supervised cross pilot and Z settling comparison
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 On 20 November 2026, BOLOTIN18 ran two supervised 50x A-B-A pilots against
 the taught 2 x 2 patch. Grid pitches were 200.2 um across columns and 200.9
 um down rows. The operator approved X 43.69 to 43.97 mm, Y 21.68 to 21.95 mm

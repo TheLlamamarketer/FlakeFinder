@@ -1,5 +1,7 @@
 # One useful experiment: focus through a real cross
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
 For a grid of crosses, use the [3D focus mapping walkthrough](RECOVER_MAP.md). It covers teaching the grid, the A–B–A timing and repeatability pilot, the serpentine scan, and the stitched images for each objective.
 
 This is the next lab workflow. You do **not** need to rerun `lab-check`, three COM routes, storage benchmarks or Z-watch first. The experiment uses the existing camera acquisition code and installed Nikon IDispatch interface, reads Z in micrometres, and sends bounded relative moves. It does not use the older automated stack/grid wrapper with its unresolved shared command/readback conversion.

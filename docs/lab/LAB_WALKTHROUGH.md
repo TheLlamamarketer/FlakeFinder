@@ -1,5 +1,7 @@
 # Copyable lab commands
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
 Use PowerShell at the FlakeFinder checkout root with the project Python environment active. The setup keeps your current folder. Run each block in order within the workflow you need. The output root comes from the current Windows account. Each acquisition prints its new run folder.
 
 ## Set up the terminal once

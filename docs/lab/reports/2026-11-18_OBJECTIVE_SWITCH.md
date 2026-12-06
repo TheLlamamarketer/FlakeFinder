@@ -1,5 +1,7 @@
 # Direct Nikon objective switch, 18 November 2026
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 On BOLOTIN18, the operator approved one adjacent switch with the sample
 loaded and sufficient clearance for the existing Nikon interlock. The
 baseline was slot 1 (5x) and Z 677.10 um. The direct Nikon LV COM route

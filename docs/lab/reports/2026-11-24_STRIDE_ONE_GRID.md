@@ -1,5 +1,7 @@
 # Stride-one 50× cross grid, 2026-11-24
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 The run used the two-frame policy validated in the same session. The full-sensor DS-Fi3 stayed at 60 ms and gain 200. The recorded white-balance codes were R 272, G 100 and B 174. The coarse search used one frame and the bidirectional fine sweeps and verification used two. Focus scoring used LoG at sigma 2 px.
 
 The approved bounds were X 21.5–38.0 mm, Y 20.3–36.8 mm and Z 600–700 µm. At Tango R 74.0, the live setup confirmed the starting cross and two neighbors separated by about 0.20 mm. These measurements defined the stride-one 9 × 9 targets. Acquisition began at 13:29:04 and ended at 13:55:08 local time. The first segment accepted 66 crosses and a reverified continuation accepted 4 more. **70 of 81 planned crosses passed.** The run visited consecutive sites without stride sampling. The remaining 11 were unvisited at the time cutoff. There were no optical rejections or controller faults. Median time per accepted site in the first segment was 21.5 s.

@@ -1,5 +1,7 @@
 # Proposed small testing plan
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
 This historical plan has been superseded for the next lab session by the
 [50× sample-wide focus-surface validation](SAMPLE_SURFACE_PLAN.md).
 

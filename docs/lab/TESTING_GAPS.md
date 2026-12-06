@@ -1,5 +1,7 @@
 # Remaining hardware evidence gaps
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
 30 November campaign preparation is tracked in [MONDAY_PREPARATION.md](MONDAY_PREPARATION.md). Fresh fixture clearance, actual Cross B and flake optical transfer, and real throughput for the matched faster raster remain supervised measurements. The lunch budget uses the exact pilot and its measured spread. Subsecond remains a performance objective.
 
 26 November 2026. The active experiment sequence is in [FRIDAY_LAB_PLAN.md](FRIDAY_LAB_PLAN.md). The [evidence review](reports/2026-11-26_FRIDAY_EVIDENCE.md) separates report-derived results, acquired measurements and inferences.

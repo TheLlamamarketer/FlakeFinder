@@ -1,5 +1,7 @@
 # Benchmark results through the offline phase
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 Historical measurements. Use the [current two-frame commands](../../lab/LAB_WALKTHROUGH.md#measure-the-production-two-frame-path) for active testing.
 
 On 23 November 2026, Hematite replayed the original BOLOTIN18 measurements from November 20 and benchmarked host software against a 50× archive image. The Nikon latency distributions here come from the archived hardware. The new COM and camera component trace and supervised movement remain pending.

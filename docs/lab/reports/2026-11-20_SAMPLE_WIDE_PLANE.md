@@ -1,5 +1,7 @@
 # Sample-wide plane check
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 20 November 2026, BOLOTIN18. The operator taught four outer crosses with stationary viewer snapshots at 50x.
 The same physical lattice calibration predicts about 39 intervals along each side. The center target was snapped to a lattice cross and checked independently.
 The run used a wide coarse focus search and the standard forward and reverse fine verification. The 25-visit every-other-cross plan is included as an offline design.

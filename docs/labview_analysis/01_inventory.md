@@ -133,52 +133,52 @@ All original files remain preserved. The complete linked VI/control and PDF inve
 
 ## Complete VI and control inventory
 
-Every entry below requires LabVIEW for graphical inspection; names are not behavior guarantees. Paths are relative to `Glovebox v5-3/`.
+Every entry below requires LabVIEW for graphical inspection. Names identify files and dependencies. Find the preserved paths under `e0f5e44/hardware_reference/glovebox` in the configured `reference` root. [Archive manifest](../inventory/archive.csv)
 
 | File | Bytes |
 |---|---:|
-| [Nikon Main v5-3.vi](../../hardware_reference/glovebox/Nikon%20Main%20v5-3.vi) | 255,519 |
-| [Transfer system 5-3/Transfer System/01_ Joystick Main v1.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/01_%20Joystick%20Main%20v1.vi) | 38,228 |
-| [Transfer system 5-3/Transfer System/01_ Joystick Main v2.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/01_%20Joystick%20Main%20v2.vi) | 53,228 |
-| [Transfer system 5-3/Transfer System/01_ Joystick Main v3.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/01_%20Joystick%20Main%20v3.vi) | 56,556 |
-| [Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PID_mod.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/02%20Temperature%20Control%20TTi%20PSU/PID_mod.vi) | 26,939 |
-| [Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/Temperature Control MainVI v2.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/02%20Temperature%20Control%20TTi%20PSU/Temperature%20Control%20MainVI%20v2.vi) | 244,261 |
-| [Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/Temperature Control MainVI v3.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/02%20Temperature%20Control%20TTi%20PSU/Temperature%20Control%20MainVI%20v3.vi) | 283,329 |
-| [Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/Temperature Control MainVI v5.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/02%20Temperature%20Control%20TTi%20PSU/Temperature%20Control%20MainVI%20v5.vi) | 282,401 |
-| [Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/Temperature Control MainVI.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/02%20Temperature%20Control%20TTi%20PSU/Temperature%20Control%20MainVI.vi) | 244,034 |
-| [Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/TTi PSU Read V and I v2.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/02%20Temperature%20Control%20TTi%20PSU/TTi%20PSU%20Read%20V%20and%20I%20v2.vi) | 64,459 |
-| [Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/TTi PSU Read V and I v3.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/02%20Temperature%20Control%20TTi%20PSU/TTi%20PSU%20Read%20V%20and%20I%20v3.vi) | 78,619 |
-| [Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/TTi PSU Read V and I.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/02%20Temperature%20Control%20TTi%20PSU/TTi%20PSU%20Read%20V%20and%20I.vi) | 67,316 |
-| [Transfer system 5-3/Transfer System/JoystickG_shuttlepro.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/JoystickG_shuttlepro.vi) | 6,112 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Calibrate sub.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Calibrate%20sub.vi) | 30,797 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/COM scanner.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/COM%20scanner.vi) | 10,231 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Control 1.ctl](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Control%201.ctl) | 6,778 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/GoTo XY sub.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/GoTo%20XY%20sub.vi) | 20,303 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Initialize sub.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Initialize%20sub.vi) | 132,306 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/MarzStage XYR v02.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/MarzStage%20XYR%20v02.vi) | 341,457 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/MarzStage XYR v03.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/MarzStage%20XYR%20v03.vi) | 668,285 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/MarzStage XYR v04.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/MarzStage%20XYR%20v04.vi) | 871,153 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/MarzStage XYR v05.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/MarzStage%20XYR%20v05.vi) | 917,737 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Old Vis/Read Speed sub.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Old%20Vis/Read%20Speed%20sub.vi) | 47,746 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Old Vis/Read XY sub.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Old%20Vis/Read%20XY%20sub.vi) | 104,891 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Standard reply list pos.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Standard%20reply%20list%20pos.vi) | 4,775 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Standard reply list.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Standard%20reply%20list.vi) | 27,907 |
-| [Transfer system 5-3/Transfer System/Nikon/NewPCtest.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Nikon/NewPCtest.vi) | 7,449 |
-| [Transfer system 5-3/Transfer System/Nikon/Nikon Initial Setup SA.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Nikon/Nikon%20Initial%20Setup%20SA.vi) | 79,134 |
-| [Transfer system 5-3/Transfer System/Nikon/Nikon Main v3.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Nikon/Nikon%20Main%20v3.vi) | 227,817 |
-| [Transfer system 5-3/Transfer System/Nikon/Nikon Main v4.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Nikon/Nikon%20Main%20v4.vi) | 237,669 |
-| [Transfer system 5-3/Transfer System/Nikon/Nikon Main v5.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Nikon/Nikon%20Main%20v5.vi) | 251,393 |
-| [Transfer system 5-3/Transfer System/Nikon/Nikon Main.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Nikon/Nikon%20Main.vi) | 205,794 |
-| [Transfer system 5-3/Transfer System/Nikon/Nikon State Update SA v2.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Nikon/Nikon%20State%20Update%20SA%20v2.vi) | 45,784 |
-| [Transfer system 5-3/Transfer System/Nikon/Nikon State Update SA.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Nikon/Nikon%20State%20Update%20SA.vi) | 60,381 |
-| [Transfer system 5-3/Transfer System/Nikon/OLD VIs/Close_NikonLV.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Nikon/OLD%20VIs/Close_NikonLV.vi) | 6,137 |
-| [Transfer system 5-3/Transfer System/Nikon/OLD VIs/Init_NikonLV.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Nikon/OLD%20VIs/Init_NikonLV.vi) | 29,160 |
-| [Transfer system 5-3/Transfer System/Nikon/OLD VIs/Nikon Initial Setup.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Nikon/OLD%20VIs/Nikon%20Initial%20Setup.vi) | 37,027 |
-| [Transfer system 5-3/Transfer System/Nikon/OLD VIs/Nosepice.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Nikon/OLD%20VIs/Nosepice.vi) | 8,264 |
-| [Transfer system 5-3/Transfer System/Nikon/QuickPosAB-G.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Nikon/QuickPosAB-G.vi) | 4,472 |
-| [Transfer system 5-3/Transfer System/NikonG.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/NikonG.vi) | 4,722 |
-| [Transfer system 5-3/Transfer System/QuickPosAB-G.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/QuickPosAB-G.vi) | 4,984 |
-| [Transfer system 5-3/Transfer System/SignalsG.vi](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/SignalsG.vi) | 5,860 |
+| `Nikon Main v5-3.vi` | 255,519 |
+| `Transfer system 5-3/Transfer System/01_ Joystick Main v1.vi` | 38,228 |
+| `Transfer system 5-3/Transfer System/01_ Joystick Main v2.vi` | 53,228 |
+| `Transfer system 5-3/Transfer System/01_ Joystick Main v3.vi` | 56,556 |
+| `Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PID_mod.vi` | 26,939 |
+| `Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/Temperature Control MainVI v2.vi` | 244,261 |
+| `Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/Temperature Control MainVI v3.vi` | 283,329 |
+| `Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/Temperature Control MainVI v5.vi` | 282,401 |
+| `Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/Temperature Control MainVI.vi` | 244,034 |
+| `Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/TTi PSU Read V and I v2.vi` | 64,459 |
+| `Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/TTi PSU Read V and I v3.vi` | 78,619 |
+| `Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/TTi PSU Read V and I.vi` | 67,316 |
+| `Transfer system 5-3/Transfer System/JoystickG_shuttlepro.vi` | 6,112 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Calibrate sub.vi` | 30,797 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/COM scanner.vi` | 10,231 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Control 1.ctl` | 6,778 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/GoTo XY sub.vi` | 20,303 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Initialize sub.vi` | 132,306 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/MarzStage XYR v02.vi` | 341,457 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/MarzStage XYR v03.vi` | 668,285 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/MarzStage XYR v04.vi` | 871,153 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/MarzStage XYR v05.vi` | 917,737 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Old Vis/Read Speed sub.vi` | 47,746 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Old Vis/Read XY sub.vi` | 104,891 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Standard reply list pos.vi` | 4,775 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Standard reply list.vi` | 27,907 |
+| `Transfer system 5-3/Transfer System/Nikon/NewPCtest.vi` | 7,449 |
+| `Transfer system 5-3/Transfer System/Nikon/Nikon Initial Setup SA.vi` | 79,134 |
+| `Transfer system 5-3/Transfer System/Nikon/Nikon Main v3.vi` | 227,817 |
+| `Transfer system 5-3/Transfer System/Nikon/Nikon Main v4.vi` | 237,669 |
+| `Transfer system 5-3/Transfer System/Nikon/Nikon Main v5.vi` | 251,393 |
+| `Transfer system 5-3/Transfer System/Nikon/Nikon Main.vi` | 205,794 |
+| `Transfer system 5-3/Transfer System/Nikon/Nikon State Update SA v2.vi` | 45,784 |
+| `Transfer system 5-3/Transfer System/Nikon/Nikon State Update SA.vi` | 60,381 |
+| `Transfer system 5-3/Transfer System/Nikon/OLD VIs/Close_NikonLV.vi` | 6,137 |
+| `Transfer system 5-3/Transfer System/Nikon/OLD VIs/Init_NikonLV.vi` | 29,160 |
+| `Transfer system 5-3/Transfer System/Nikon/OLD VIs/Nikon Initial Setup.vi` | 37,027 |
+| `Transfer system 5-3/Transfer System/Nikon/OLD VIs/Nosepice.vi` | 8,264 |
+| `Transfer system 5-3/Transfer System/Nikon/QuickPosAB-G.vi` | 4,472 |
+| `Transfer system 5-3/Transfer System/NikonG.vi` | 4,722 |
+| `Transfer system 5-3/Transfer System/QuickPosAB-G.vi` | 4,984 |
+| `Transfer system 5-3/Transfer System/SignalsG.vi` | 5,860 |
 
 ## Complete standalone PDF inventory
 
@@ -186,25 +186,25 @@ Page counts use physical PDF pages, including covers. Three further PDF member e
 
 | File | Pages |
 |---|---:|
-| [Transfer system 5-3/System manuals/ERGODRIVE operating manual.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/System%20manuals/ERGODRIVE%20operating%20manual.pdf) | 25 |
-| [Transfer system 5-3/System manuals/Hotplate power supply manual, EL302P-USB.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/System%20manuals/Hotplate%20power%20supply%20manual%2C%20EL302P-USB.pdf) | 40 |
-| [Transfer system 5-3/System manuals/Light source manual, Intensilight-C-HGFI.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/System%20manuals/Light%20source%20manual%2C%20Intensilight-C-HGFI.pdf) | 33 |
-| [Transfer system 5-3/System manuals/Microscope controller manual, LV-ECON-E.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/System%20manuals/Microscope%20controller%20manual%2C%20LV-ECON-E.pdf) | 59 |
-| [Transfer system 5-3/System manuals/PatchStar User Manual 6.0.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/System%20manuals/PatchStar%20User%20Manual%206.0.pdf) | 34 |
-| [Transfer system 5-3/System manuals/XY stage controller manual, TANGO Desktop.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/System%20manuals/XY%20stage%20controller%20manual%2C%20TANGO%20Desktop.pdf) | 17 |
-| [Transfer system 5-3/System manuals/XY stage datasheet, SCANplus 75x50.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/System%20manuals/XY%20stage%20datasheet%2C%20SCANplus%2075x50.pdf) | 1 |
-| [Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PSU Drivers and Software/EL302P-USB _ EX355P-USB Power Supplies - Iss 3/EL302P-USB Instruction Manual Iss 3.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/02%20Temperature%20Control%20TTi%20PSU/PSU%20Drivers%20and%20Software/EL302P-USB%20_%20EX355P-USB%20Power%20Supplies%20-%20Iss%203/EL302P-USB%20Instruction%20Manual%20Iss%203.pdf) | 42 |
-| [Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PSU Drivers and Software/EL302P-USB _ EX355P-USB Power Supplies - Iss 3/EX355P-USB Instruction Manual Iss 3.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/02%20Temperature%20Control%20TTi%20PSU/PSU%20Drivers%20and%20Software/EL302P-USB%20_%20EX355P-USB%20Power%20Supplies%20-%20Iss%203/EX355P-USB%20Instruction%20Manual%20Iss%203.pdf) | 46 |
-| [Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PSU Drivers and Software/EL302P-USB _ EX355P-USB Power Supplies - Iss 3/PSU Sequencer/read_me.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/02%20Temperature%20Control%20TTi%20PSU/PSU%20Drivers%20and%20Software/EL302P-USB%20_%20EX355P-USB%20Power%20Supplies%20-%20Iss%203/PSU%20Sequencer/read_me.pdf) | 3 |
-| [Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PSU Drivers and Software/EL302P-USB _ EX355P-USB Power Supplies - Iss 3/USB Driver/USB readme.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/02%20Temperature%20Control%20TTi%20PSU/PSU%20Drivers%20and%20Software/EL302P-USB%20_%20EX355P-USB%20Power%20Supplies%20-%20Iss%203/USB%20Driver/USB%20readme.pdf) | 1 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Accessories/ERGODRIVE/ERGODRIVE_Operating_Manual_DE-EN_130227.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Marzhauser%20CD/Drivers%20_%20Documentation/Accessories/ERGODRIVE/ERGODRIVE_Operating_Manual_DE-EN_130227.pdf) | 25 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Accessories/LED 100/LED_100_Data_Sheet_EN_140409.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Marzhauser%20CD/Drivers%20_%20Documentation/Accessories/LED%20100/LED_100_Data_Sheet_EN_140409.pdf) | 2 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Accessories/LED 100/LED_100_Datenblatt_DE_140409.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Marzhauser%20CD/Drivers%20_%20Documentation/Accessories/LED%20100/LED_100_Datenblatt_DE_140409.pdf) | 2 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Accessories/LED 100/LED_100_Operating_Manual_EN_101001.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Marzhauser%20CD/Drivers%20_%20Documentation/Accessories/LED%20100/LED_100_Operating_Manual_EN_101001.pdf) | 9 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Instruction Sets/Emulated Instruction sets/Ludl _ ASI/TANGO_Instruction_Set_ASI_LEP_EN_090907.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Marzhauser%20CD/Drivers%20_%20Documentation/Instruction%20Sets/Emulated%20Instruction%20sets/Ludl%20_%20ASI/TANGO_Instruction_Set_ASI_LEP_EN_090907.pdf) | 13 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Instruction Sets/Emulated Instruction sets/Venus 1 _ 2/TANGO_Instruction_Set_Venus_EN_131022.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Marzhauser%20CD/Drivers%20_%20Documentation/Instruction%20Sets/Emulated%20Instruction%20sets/Venus%201%20_%202/TANGO_Instruction_Set_Venus_EN_131022.pdf) | 60 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Instruction Sets/TANGO native/TANGO_Instruction_Set_141020.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Marzhauser%20CD/Drivers%20_%20Documentation/Instruction%20Sets/TANGO%20native/TANGO_Instruction_Set_141020.pdf) | 156 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/TANGO Desktop/Documentation/TANGO_Desktop_Betriebsanleitung_DE_130409.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Marzhauser%20CD/Drivers%20_%20Documentation/TANGO%20Desktop/Documentation/TANGO_Desktop_Betriebsanleitung_DE_130409.pdf) | 17 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/TANGO Desktop/Documentation/TANGO_Desktop_Operating_Manual_EN_130409.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Marzhauser%20CD/Drivers%20_%20Documentation/TANGO%20Desktop/Documentation/TANGO_Desktop_Operating_Manual_EN_130409.pdf) | 17 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Software/SwitchBoard/Documentation/SwitchBoard_Bedienungsanleitung_DE_130626.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Marzhauser%20CD/Software/SwitchBoard/Documentation/SwitchBoard_Bedienungsanleitung_DE_130626.pdf) | 41 |
-| [Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Software/SwitchBoard/Documentation/SwitchBoard_Operating_Manual_EN_130626.pdf](../../hardware_reference/glovebox/Transfer%20system%205-3/Transfer%20System/Marzhauzer%20stage/Marzhauser%20CD/Software/SwitchBoard/Documentation/SwitchBoard_Operating_Manual_EN_130626.pdf) | 40 |
+| `Transfer system 5-3/System manuals/ERGODRIVE operating manual.pdf` | 25 |
+| `Transfer system 5-3/System manuals/Hotplate power supply manual, EL302P-USB.pdf` | 40 |
+| `Transfer system 5-3/System manuals/Light source manual, Intensilight-C-HGFI.pdf` | 33 |
+| `Transfer system 5-3/System manuals/Microscope controller manual, LV-ECON-E.pdf` | 59 |
+| `Transfer system 5-3/System manuals/PatchStar User Manual 6.0.pdf` | 34 |
+| `Transfer system 5-3/System manuals/XY stage controller manual, TANGO Desktop.pdf` | 17 |
+| `Transfer system 5-3/System manuals/XY stage datasheet, SCANplus 75x50.pdf` | 1 |
+| `Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PSU Drivers and Software/EL302P-USB _ EX355P-USB Power Supplies - Iss 3/EL302P-USB Instruction Manual Iss 3.pdf` | 42 |
+| `Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PSU Drivers and Software/EL302P-USB _ EX355P-USB Power Supplies - Iss 3/EX355P-USB Instruction Manual Iss 3.pdf` | 46 |
+| `Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PSU Drivers and Software/EL302P-USB _ EX355P-USB Power Supplies - Iss 3/PSU Sequencer/read_me.pdf` | 3 |
+| `Transfer system 5-3/Transfer System/02 Temperature Control TTi PSU/PSU Drivers and Software/EL302P-USB _ EX355P-USB Power Supplies - Iss 3/USB Driver/USB readme.pdf` | 1 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Accessories/ERGODRIVE/ERGODRIVE_Operating_Manual_DE-EN_130227.pdf` | 25 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Accessories/LED 100/LED_100_Data_Sheet_EN_140409.pdf` | 2 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Accessories/LED 100/LED_100_Datenblatt_DE_140409.pdf` | 2 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Accessories/LED 100/LED_100_Operating_Manual_EN_101001.pdf` | 9 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Instruction Sets/Emulated Instruction sets/Ludl _ ASI/TANGO_Instruction_Set_ASI_LEP_EN_090907.pdf` | 13 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Instruction Sets/Emulated Instruction sets/Venus 1 _ 2/TANGO_Instruction_Set_Venus_EN_131022.pdf` | 60 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/Instruction Sets/TANGO native/TANGO_Instruction_Set_141020.pdf` | 156 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/TANGO Desktop/Documentation/TANGO_Desktop_Betriebsanleitung_DE_130409.pdf` | 17 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Drivers _ Documentation/TANGO Desktop/Documentation/TANGO_Desktop_Operating_Manual_EN_130409.pdf` | 17 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Software/SwitchBoard/Documentation/SwitchBoard_Bedienungsanleitung_DE_130626.pdf` | 41 |
+| `Transfer system 5-3/Transfer System/Marzhauzer stage/Marzhauser CD/Software/SwitchBoard/Documentation/SwitchBoard_Operating_Manual_EN_130626.pdf` | 40 |

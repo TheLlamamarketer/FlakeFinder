@@ -1,5 +1,7 @@
 # 50× 3 × 3 cross map and Z capture timing
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 20 November 2026, BOLOTIN18. Nikon slot 4, DS-Fi3 RGB24 at 2880 × 2048, 60 ms manual exposure, gain code 200, trigger off. The supervised scan used 0.10 s Z and 0.20 s XY settle settings.
 
 ## Grid

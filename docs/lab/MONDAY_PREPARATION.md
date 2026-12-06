@@ -1,5 +1,7 @@
 # Monday preparation and offline verification
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
 [Runbook and experiment queue](MONDAY_LAB_RUNBOOK.md) · [PowerShell acquisition commands](../../tools/lab/monday_lab.ps1)
 
 ## Complete paths exercised

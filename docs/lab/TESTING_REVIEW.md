@@ -1,5 +1,7 @@
 # Review of microscope testing and the 17 November results
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
 Subsequent work: a new compact focus experiment is described in
 [FOCUS_STACK_WALKTHROUGH.md](FOCUS_STACK_WALKTHROUGH.md). The audit
 below records findings before that implementation; no new hardware outcome is
@@ -55,7 +57,7 @@ The current guide already says GetActiveObject can legitimately fail, but [lab_c
 | `151601/z_watch` | 45 attempts each at IsMounted, Position and _Position; all 135 property attempts fail with Nikon “No available instruments”; no completed result file; fatal access violation trace | This session could not resolve/read an instrument and its process crashed. This is not the optional active-object failure and must be investigated separately |
 | `151739/z_watch` | 72 successful samples, all position 78.15; mounted 1; range 0 | Read access works again in another session; does not establish why it recovered |
 
-Evidence: [first watch result](../../results/calibration/visit_20261117_142603/z_watch/z_watch.json), [failed watch events](../../results/calibration/visit_20261117_151601/z_watch/events.jsonl), [failed watch trace](../../results/calibration/visit_20261117_151601/z_watch/hang_trace.txt), [later watch result](../../results/calibration/visit_20261117_151739/z_watch/z_watch.json).
+Evidence: [first watch result](../../results/calibration/visit_20261117_142603/z_watch/z_watch.json), failed watch events (`results/calibration/visit_20261117_151601/z_watch/events.jsonl`, [archive manifest](../inventory/archive.csv)), [failed watch trace](../../results/calibration/visit_20261117_151601/z_watch/hang_trace.txt), [later watch result](../../results/calibration/visit_20261117_151739/z_watch/z_watch.json).
 
 The later successful watch's process list includes `nisf.exe`; the failed watch's list does not. Other Nikon services appear in both. The user subsequently answered **yes** when asked whether they opened NIS-Elements or changed its microscope connection between these watches. A relevant intervening software-state change is therefore operator-confirmed, not merely inferred from process names. The combined question/reply does not distinguish application launch from connection changes. This strengthens the association between Nikon software state and restored Z availability, but does not establish which action caused recovery, whether NIS must remain running, or whether it can share the camera with DSCam. A short controlled startup-state comparison should resolve initialization versus ongoing dependence.
 
@@ -136,7 +138,7 @@ The suite was designed to issue no movement. It therefore could not establish mo
 
 ### The Z unit contract is a concrete implementation problem
 
-[NikonFocus.py](../../2d-finder/shared/hardware/NikonFocus.py), `MoveZRelative`/`MoveZAbsolute`, multiplies micrometre command values by 20. `ZPosition` returns `Position()` unchanged. The new readouts show `Unit=um`, `ValuePerUnit=20`, and the reported move experiment is consistent with command and readback values using different scales.
+NikonFocus.py (`2d-finder/shared/hardware/NikonFocus.py`, [retired prototype manifest](../inventory/retired-prototype.csv)), `MoveZRelative`/`MoveZAbsolute`, multiplies micrometre command values by 20. `ZPosition` returns `Position()` unchanged. The new readouts show `Unit=um`, `ValuePerUnit=20`, and the reported move experiment is consistent with command and readback values using different scales.
 
 [motion.py](../../flakefinder/hardware/motion.py), `NikonZ.position_um`, divides Position by `z_units_per_um`; `check_target` multiplies commands by that same factor. With factor 20, a readback of 78.15 is interpreted as 3.9075 µm. Factor 1 would avoid that division but would no longer preserve the existing movement-command scaling. **A single factor cannot express the observed asymmetric convention.** Exact absolute-command semantics still deserve explicit confirmation; do not “fix” this by guessing a configuration value.
 

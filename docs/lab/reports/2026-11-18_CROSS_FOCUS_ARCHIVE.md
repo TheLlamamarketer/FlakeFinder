@@ -1,5 +1,7 @@
 # Cross focus archive and the first height map
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 Source archive `FlakeFinder_focus_stacks_2026-11-18_182200.zip` from BOLOTIN18.
 Reviewed 16 stack manifests, including the settling comparison, and inspected the
 saved images. The earlier low-Z examples show textured edges. The last three

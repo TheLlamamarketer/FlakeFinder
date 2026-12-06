@@ -1,5 +1,7 @@
 # Friday lab handoff, 27 November 2026
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 Reviewed BOLOTIN18 checkout at commit 2d9c154. FRIDAY_LAB_PLAN.md is the active sequence. Read the instrument separately for this mounting. The last viewer readback before the first observation was 50×, X 43.1642 mm, Y 25.6992 mm, Z 626.05 µm and Tango R 69.4312 native. The operator identified the feature as the top-left cross near 12L. The viewer closed before the stationary capture.
 
 The required optical pair is 20× survey and 50× revisit. Block 1 verifies the controller and records observed clearance and camera settings. Block 2 requires a fresh signed translation matrix and independent return A1 for each objective, plus two bidirectional stacks. Friday uses LoG sigma 2, retains individual RGB crops, and evaluates RGB metrics and backend variants offline. The sparse surface holds out five crosses and uses interleaved center references to measure drift. Future predictions rely on the most recent verified reference. The prior 9×9 and clearance records are historical context because the current rotary pose and mounting differ.

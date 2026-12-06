@@ -1,6 +1,6 @@
 # Preserved controller and microscope interfaces
 
-18 November 2026. Start at [hardware_reference/glovebox](../../hardware_reference/glovebox/README.md). All remaining original LabVIEW VIs, control definitions, commands, configurations and manuals were preserved unchanged. Binary VIs still require LabVIEW to establish their actual wiring and behavior; no new native code or API was invented.
+18 November 2026. Start at hardware_reference/glovebox (`hardware_reference/glovebox/README.md`, [archive manifest](../inventory/archive.csv)). All remaining original LabVIEW VIs, control definitions, commands, configurations and manuals were preserved unchanged. Binary VIs still require LabVIEW to establish their actual wiring and behavior; no new native code or API was invented.
 
 ## Transfer manipulator: recovered Scientifica protocol
 
@@ -35,13 +35,13 @@ The manual includes position/movement, velocity/acceleration, calibration/range 
 
 The TANGO Desktop manual, SCANplus datasheet, ERGODRIVE manual, driver files and SwitchBoard documentation/installers remain available. The LabVIEW files `MarzStage XYR v02..v05.vi`, `Initialize sub.vi`, `COM scanner.vi`, `GoTo XY sub.vi`, `Calibrate sub.vi`, reply helpers and old XY/speed readers are all retained. `TravelRangeLimits.txt`, its different backup, `AxisDirectionCfg.txt`, position tables and `TestStage.txt` preserve historical parameter/protocol clues.
 
-Existing Python [TangoStage.py](../../2d-finder/shared/hardware/TangoStage.py) uses `?pos`, `moa`, `mor` and other commands; it was not changed. Its `moa z` rotation command must not be confused with the separate Nikon focus drive. Historical COM ports/config values are not current hardware verification.
+Existing Python TangoStage.py (`2d-finder/shared/hardware/TangoStage.py`, [retired prototype manifest](../inventory/retired-prototype.csv)) uses `?pos`, `moa`, `mor` and other commands; it was not changed. Its `moa z` rotation command must not be confused with the separate Nikon focus drive. Historical COM ports/config values are not current hardware verification.
 
 ## Nikon microscope and Z focus
 
 Retained: root `Nikon Main v5-3.vi`, all nested Nikon main/setup/state-update/old VIs, `NewPCtest.vi`, shared/global VIs, both different QuickPosAB-G VIs, `ECON.xml`, `ConfigObj.txt`, LV-ECON manual, and light-source manual. This retains the original evidence for objective changes, focus settings, saved positions and intended interlocks.
 
-Extracted strings identify `NIKONLVLib.INikonLv`, `IZDrive`, `Position`, `Speed`, and `SoftwareLowerLimit`; exact offsets remain in [the analysis evidence](README.md). Strings do not establish COM construction/connection order or active safety branches. Existing generated [NikonLV.py](../../2d-finder/shared/hardware/NikonLV.py) is already outside the removed folder and remains the readable Python interface declaration; [NikonFocus.py](../../2d-finder/shared/hardware/NikonFocus.py) remains unchanged.
+Extracted strings identify `NIKONLVLib.INikonLv`, `IZDrive`, `Position`, `Speed`, and `SoftwareLowerLimit`; exact offsets remain in [the analysis evidence](README.md). Strings do not establish COM construction/connection order or active safety branches. Existing generated NikonLV.py (`2d-finder/shared/hardware/NikonLV.py`, [retired prototype manifest](../inventory/retired-prototype.csv)) is already outside the removed folder and remains the readable Python interface declaration; NikonFocus.py (`2d-finder/shared/hardware/NikonFocus.py`, [retired prototype manifest](../inventory/retired-prototype.csv)) remains unchanged.
 
 Historical XML values are not specimen-specific safe limits or measured pixel scales. The C-HGFI/C-HGFIE combined manual's external-control capabilities must be associated with the correct model, not assumed for both.
 
@@ -63,4 +63,4 @@ Recreate it with an existing PDF utility:
 python docs/labview_analysis/extract_manuals.py --pdftotext 'C:\Program Files\Git\mingw64\bin\pdftotext.exe'
 ```
 
-The [preservation manifest](../../hardware_reference/glovebox/PRESERVATION_MANIFEST.json) covers every original file and every ZIP file member, with SHA-256 and destination or explicit exclusion. All unique vendor-specific archive contents were retained. The only unique archived content discarded is the generic Microsoft .NET runtime redistributable. Vendor installers are kept as opaque reference dependencies, not claimed to be inspected source code.
+The preservation manifest (`hardware_reference/glovebox/PRESERVATION_MANIFEST.json`, [archive manifest](../inventory/archive.csv)) covers every original file and every ZIP file member, with SHA-256 and destination or explicit exclusion. All unique vendor-specific archive contents were retained. The only unique archived content discarded is the generic Microsoft .NET runtime redistributable. Vendor installers are kept as opaque reference dependencies, not claimed to be inspected source code.

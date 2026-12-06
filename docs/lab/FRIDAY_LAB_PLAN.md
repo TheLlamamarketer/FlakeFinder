@@ -1,5 +1,7 @@
 # FlakeFinder cross-calibration · Friday, 27 November 2026
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
 Use **BOLOTIN18** and one PowerShell window at the deployed checkout. The required optical pair is **20× survey → 50× revisit**. The previous local 9×9 already qualified the two-frame mapper locally. Friday tests transfer across a fresh mounting and different objectives. [Evidence through 25 November](reports/2026-11-26_FRIDAY_EVIDENCE.md)
 
 | Elapsed | Block | Deliverable |

@@ -1,5 +1,7 @@
 # FlakeFinder microscope plan for Friday, 4 December 2026
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
 Run on BOLOTIN18 with Flake Chip A, WSe₂ on 90 nm SiO₂/Si. A and C on the reference flake are the operator-labelled monolayer regions and B is the bilayer. The new isolated site **20x-096986** is a provisional 1L-like candidate. Keep it independent of model fitting during the revisit.
 
 | Order | Experiment | Time allowance | Decision |
@@ -122,7 +124,7 @@ For spectral work compare the unclipped signal headroom, dark-subtracted slopes 
 
 ## 3B. Revisit the isolated candidate
 
-The [coordinate table](../../results/calibration/2026-12-02_offline_analysis/dec04-revisits/candidate-revisit-coordinates.csv) includes one primary and three distant alternatives. For **20x-096986** the direct 20× search center is **X 40.405827, Y 23.374484 mm**. The transferred 50× search center is **X 40.413509, Y 23.384960 mm**. These estimates use the original tile's measured stage position plus its native pixel displacement and the recorded objective offsets. The original component's squared covariance distance was 0.427 and its area was 168.69 µm². Four matched sightings agreed within about 12 µm of this search center. [Original RGB crop](../../results/calibration/2026-12-02_offline_analysis/dec04-revisits/20x-096986-rgb.png) · [Frozen prediction mask](../../results/calibration/2026-12-02_offline_analysis/dec04-revisits/20x-096986-mask.png)
+The [coordinate table](../../results/calibration/2026-12-02_offline_analysis/dec04-revisits/candidate-revisit-coordinates.csv) includes one primary and three distant alternatives. For **20x-096986** the direct 20× search center is **X 40.405827, Y 23.374484 mm**. The transferred 50× search center is **X 40.413509, Y 23.384960 mm**. These estimates use the original tile's measured stage position plus its native pixel displacement and the recorded objective offsets. The original component's squared covariance distance was 0.427 and its area was 168.69 µm². Four matched sightings agreed within about 12 µm of this search center. Original RGB crop (`results/calibration/2026-12-02_offline_analysis/dec04-revisits/20x-096986-rgb.png`, [archive manifest](../inventory/archive.csv)) · Frozen prediction mask (`results/calibration/2026-12-02_offline_analysis/dec04-revisits/20x-096986-mask.png`, [archive manifest](../inventory/archive.csv))
 
 **Use these coordinates for search only on the verified December 2 mounting at rotary readback 52.6464, code 2.** On a remount, use the reference crop and current 5× overview to re-identify the feature, then record a new local center. Review the travel and approach before positioning. Find it at 20×, confirm the outline, center and record the actual pose. Revisit at 50×. Use 10× if it helps relocalize and 100× only after clearance and local geometry are established. Coordinates for the three distant proposals in the table are optional alternative searches. Keep negative outcomes against their IDs. Include an independent visually selected flake absent from detector proposals if one is encountered to look for misses.
 

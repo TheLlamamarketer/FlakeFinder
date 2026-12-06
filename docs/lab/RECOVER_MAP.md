@@ -1,5 +1,7 @@
 # Map the focus height of a cross grid
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
 Start a new mounting with **one objective and three visits, A → B → A**. The pilot measures neighbor recovery, return position, focus repeatability and time per site. BOLOTIN18 has completed 50× four-cross and sparse mapping runs. [Copyable commands](LAB_WALKTHROUGH.md) · [23 November physical map results](reports/2026-11-23_AUTOMATIC_ABC_TEACH.md)
 
 ![Artificial 2 × 3 test grid with a missing cross, fitted plane and vertical error bars](../../tests/instrument/examples/artificial_cross_heights.png)

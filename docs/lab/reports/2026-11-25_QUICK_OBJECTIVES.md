@@ -1,5 +1,7 @@
 # Quick objective and focus-stack comparison, 25 November 2026
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 The cleared turret pose was X 45.749 mm, Y 28.094 mm, starting Z 627.95 um. The initial 20x capture at 60 ms was too bright for reliable matching. After inspecting a stationary frame, the remaining captures used shorter exposure and kept gain and white balance fixed.
 
 | Objective | Exposure (ms) | Measured Z span (um) | Fitted focus (um) | Sampled peak (um) |

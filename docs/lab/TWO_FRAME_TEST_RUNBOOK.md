@@ -1,5 +1,7 @@
 # Two-frame acquisition test runbook
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
 Run the PowerShell blocks in order. Use **BOLOTIN18** for the hardware section and either computer for the offline section. The main test measures the current two-frame path against a **300 ms per-height budget**, including block checks. It also compares the fast pairs with stationary pairs at the same Z. Keep the generated run folders together.
 
 ## 1. Set up PowerShell

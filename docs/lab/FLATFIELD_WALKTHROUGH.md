@@ -1,5 +1,7 @@
 # Offline flat-field calibration and dither test
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
 Run this from the repository. Planning and evaluation use saved files. The explicitly labelled manual capture steps open the camera and read the microscope position while the operator positions the stage.
 
 ## What to compare

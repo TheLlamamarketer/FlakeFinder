@@ -1,5 +1,7 @@
 # Viewer and Z-stack lab session
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
 Use the terminal setup in the copyable lab commands, then start the Qt viewer with startup measurement. [Terminal setup](LAB_WALKTHROUGH.md)
 
 ```powershell

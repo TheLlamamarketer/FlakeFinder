@@ -1,4 +1,6 @@
 #   
+
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
 **DS-Fi3 quantitative color calibration**  
   
 White balance and internal camera processing remain unresolved and may invalidate comparisons between flake images, objectives and acquisition sessions.  

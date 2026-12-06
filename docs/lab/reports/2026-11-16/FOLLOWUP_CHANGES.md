@@ -1,5 +1,7 @@
 # Follow-up implementation and evidence retention
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../../operation.md) and [scientific evidence](../../../scientific_evidence.md).
+
 Use the current `docs/lab/LAB_WALKTHROUGH.md`, starting with
 `python flakefinder/workflows/run_followup.py --only z`. The archived first-visit guide and
 the original results report are historical evidence.

@@ -1,5 +1,7 @@
 # Stage-rotated plane comparison, 23 November 2026
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 The operator turned the stage 90 degrees without remounting the sample, then identified the same starting cross. The rotated scan visited down first, then left. It used two frames per height, sigma-2 LoG and the same 50x camera mode as the sparse grid. The rotary native position was stable throughout.
 
 Unweighted plane fits use measured motor XY and the increasing-Z focus peak. Slope is in µm/mm. The tilt angle is atan of the gradient magnitude after converting slope to a dimensionless ratio.

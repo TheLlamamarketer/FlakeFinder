@@ -168,7 +168,7 @@ def publish(frame):
         return
     _last_preview = now
     import cv2
-    from flakefinder.ui.live_view import preview_pixels
+    from flakefinder.imaging.images import preview_pixels
     pixels = preview_pixels(frame.pixels)
     h,w = pixels.shape[:2]
     preview = cv2.resize(pixels,(min(w,640),max(1,round(h*min(w,640)/w))),interpolation=cv2.INTER_AREA)

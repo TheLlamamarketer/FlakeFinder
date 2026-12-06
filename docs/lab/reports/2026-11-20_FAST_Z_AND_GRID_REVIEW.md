@@ -1,5 +1,7 @@
 # Physical Z timing and 3 × 3 grid review
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 20 November 2026, BOLOTIN18, Nikon DS-Fi3 RGB24 at 2880 × 2048, 60 ms manual exposure, gain 200, slot 4 at 50×. All timing trials started on grid site r002_c002 at X 43.5349 mm, Y 22.1230 mm and Z 625.40 µm. The stage returned to that position.
 
 ## Shorter physical Z cycles
@@ -35,4 +37,4 @@ Two sites lack a reverse sweep, and all three lack the original verification PNG
 - Grid and new `products/focus_review` files are in `C:\src\flakefinder\grid_3x3_20261120_173100_844391\cross_map_scan_20261120_173109_690878_6cc2db`.
 - Timing image crops and numerical analyses are in `C:\src\flakefinder\z_short_dwell_20261120_180436_833929`, `C:\src\flakefinder\z_short_02um_20261120_180726_916103` and `C:\src\flakefinder\z_short_03um_20261120_180928_652858`.
 - Integrated tests are in `C:\src\flakefinder\fast_map_integration_20261120_181226_983882` and `C:\src\flakefinder\fast_map_one_frame_20261120_181359_813267`.
-- The shared ZIP includes the original scores, grid review, faster recipe and numerical timing evidence. [Shared grid review archive](../../../results/calibration/2026-11-20_50x_grid_review.zip)
+- The shared ZIP includes the original scores, grid review, faster recipe and numerical timing evidence. Shared grid review archive (historical path `results/calibration/2026-11-20_50x_grid_review.zip`)

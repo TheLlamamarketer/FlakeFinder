@@ -1,5 +1,7 @@
 # Ranked optimization options
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 | Priority | Change | Baseline and evidence | Decision |
 | ---: | --- | --- | --- |
 | 1 | Use the established streamed, two-frame 50× path | At exact 0.20 µm moves, the conservative recorded control took 1.247 s median versus 0.838 s fast. Worst same-height pair LoG difference was 1.91%, fitted peak shift at most 0.0093 µm. The fast 3 × 3 completed all nine crosses in 307 s. | Keep the scoped fast path with the conservative verification capture. Low implementation cost, already integrated. |

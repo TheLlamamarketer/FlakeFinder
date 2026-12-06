@@ -1,5 +1,7 @@
 # 25 November 2026 short final checks
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 The 50x test re-used the frozen combined plane at four selected interior crosses. The predicted image was recorded before the settled Z-stack reference. The selected points include the earlier weakest image and the previously interrupted reference.
 
 | Site | Predicted image / autofocus score | Predicted minus best-focus Z (um) |

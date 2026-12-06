@@ -1,5 +1,7 @@
 # Cross A 50× stack recovery · 30 November 2026
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 The stationary comparison on BOLOTIN18 stopped when Windows returned WinError 5 while replacing the focus journal (stack.json.tmp → stack.json). The error identifies the failed filesystem operation. The underlying cause is unresolved. No automatic return move was attempted after the failure.
 
 The stationary output contains 46 PNG regions of interest, 46 journal frame entries and 46 CSV rows. All journaled image paths exist. There are 13 complete forward pairs (650.05–652.45 µm) and 10 complete reverse pairs (652.45–650.65 µm). The three missing reverse pairs were planned at 650.45, 650.25 and 650.05 µm. The fast run completed all 26 pairs.

@@ -22,6 +22,16 @@ notepad .\.local\workspace.json
 
 Keep using the existing lab Python if Doctor reports the required modules. For an empty environment, `python -m pip install ".[lab]"` from the repository folder installs the lab dependencies into the selected interpreter. This setup can require downloads.
 
+## Open saved measurements
+
+```powershell
+.\ff.cmd view --saved
+```
+
+In the left pane, double-click `2026-12-04`, then `flakefinder`, then `dec04-candidate`. Select `RESULTS.md` for the session summary. Open `remaining-20261204-181014/BF-stack` to inspect individual brightfield frames, `focus_curves.png` and `stack.json`. Open `final-raster-20x/stiched` to see the mosaic folders and `source-tiles.json`; the spelling matches the preserved archive. The mosaic is a visual overview and the registration journal reports whether the overlaps qualified.
+
+Use **Up** to move back a folder. You can also pass a saved folder, image or journal explicitly with `.\ff.cmd view --saved "PATH"`. The viewer displays one image or document at a time, reads the files in place and leaves the instrument service offline. TIFF and PNG previews report the source geometry and bit depth where available. Use the original arrays for quantitative work. Use a spreadsheet or editor for large documents, since the text pane shows up to 512 KiB per file.
+
 ## Replay an existing session
 
 ```powershell
@@ -45,7 +55,7 @@ $session = (.\ff.cmd session-new --note "My microscope session").Trim()
 .\ff.cmd session-show $session
 ```
 
-The service opens the experiment viewer for these jobs. `optics-status` records available Nikon accessory readbacks. `tango-status` records the Tango identity, axis units, state and native position. `capture` saves one native TIFF and its metadata. Each run prints its output directory. If you close the observer, reopen it with `.\ff.cmd view`.
+The service opens the experiment viewer for these jobs. `optics-status` records available Nikon accessory readbacks. `tango-status` records the Tango identity, axis units, state and native position. `capture` saves one native TIFF and its metadata. Each run prints its output directory. Use **Review saved files** to open that directory in the viewer. If you close the observer, reopen it with `.\ff.cmd view`. The service and observer still need an attended qualification on BOLOTIN18. [Hardware qualification](hardware_capabilities.md)
 
 Use `.\ff.cmd manual` for interactive preview and instrument controls. Close the manual viewer before submitting a separate experiment. For a registered mounting, start with `.\ff.cmd point --help` and follow the mounting and motion-envelope steps in the operator guide.
 

@@ -72,13 +72,15 @@ def parser():
                       help='Attach a live experiment or optics survey to an existing session')
     commands=root.add_subparsers(dest='command',required=True)
     for name,help_text in [('doctor','Inspect installed dependencies and storage offline'),
-                           ('view','Open or reconnect the attended experiment observer'),
                            ('serve','Run the local instrument owner on the microscope PC'),
                            ('service-status','Inspect the local instrument owner and current workflow'),
                            ('service-stop','Shut down the idle instrument service'),
                            ('optics-status','Read installed Nikon accessory properties without changing optics'),
                            ('methods','Show scientific method selections and evidence')]:
         commands.add_parser(name,help=help_text)
+    p=commands.add_parser('view',help='Observe a live experiment or review saved images and journals')
+    p.add_argument('--saved',type=Path,nargs='?',const=True,
+                   help='Browse the configured history or open a saved folder, image or journal offline')
     p=commands.add_parser('tango-status',help='Read Tango firmware identity, axis units, state, and native position')
     p.add_argument('--port',default='COM7')
     p.add_argument('--baud',type=int,default=9600)
@@ -218,8 +220,15 @@ def main(argv=None, *, in_service=False):
             else:
                 emit(sessions.describe(db,a.session))
     elif command=='view':
-        from .ui.observer import show
-        show()
+        if a.saved is not None:
+            source = roots()['history'] if a.saved is True else a.saved
+            if not source.exists():
+                parser().error(f'Saved evidence path does not exist: {source}')
+            from .ui.saved_view import show
+            show(source)
+        else:
+            from .ui.observer import show
+            show()
     else:
         from .runtime import run
         if command=='optics-status':

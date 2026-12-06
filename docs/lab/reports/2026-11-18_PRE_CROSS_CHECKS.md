@@ -1,5 +1,7 @@
 # 18 November 2026 microscope checks before the cross
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 ## Camera and storage
 
 The repeat asked whether the prior native access violation would recur during

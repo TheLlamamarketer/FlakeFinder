@@ -1,5 +1,7 @@
 # Wide defocus sweep and fast grid tests
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 20 November 2026, BOLOTIN18. Nikon DS-Fi3 at 2880 × 2048 RGB24, 60 ms exposure, gain 200, Nikon slot 4.
 
 ## Measured results

@@ -13,7 +13,7 @@ import time
 import numpy as np
 
 from flakefinder.hardware.camera import Frame, NikonCamera, white_balance_codes
-from flakefinder.imaging.images import validate_pixels, write_json, write_png, write_tiff
+from flakefinder.imaging.images import preview_pixels, validate_pixels, write_json, write_png, write_tiff
 from flakefinder.diagnostics.lab_support import Evidence, error_detail
 
 
@@ -243,12 +243,6 @@ def roi_bounds(shape,center,size):
     x = max(0,min(w-width,int(cx-width//2)))
     y = max(0,min(h-height,int(cy-height//2)))
     return x,y,x+width,y+height
-
-
-def preview_pixels(pixels):
-    """Fixed 0..65535 -> 0..255 for 16-bit display; no auto contrast stretch."""
-    pixels = validate_pixels(pixels)
-    return pixels if pixels.dtype == np.uint8 else (pixels >> 8).astype(np.uint8)
 
 
 def save_snapshot(path,frame,context):

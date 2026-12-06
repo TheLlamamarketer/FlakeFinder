@@ -1,5 +1,7 @@
 # BOLOTIN18 two-frame benchmark, 2026-11-24
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 The original preparation recorded a live 50× RGB24 configuration at 40 ms and gain 200. The paired path requires either 40 ms/gain 100 or 60 ms/gain 200. Applying 60 ms at the existing gain brought the live settings into the validated range. Preparation now checks this profile immediately and reports the observed exposure and gain on a mismatch.
 
 The reviewed six-move route ran at X 29.6819 mm, Y 28.5332 mm and Z 635.85 µm. It used ±0.10, ±0.20 and ±0.30 µm excursions and returned to 635.85 µm. It ran one timed pair and one settled reference pair at each target. Every score difference was within 2%. The maximum was 1.753%. The timed block averaged 478.6 ms per height including its boundary checks, above the 300 ms budget. Without block boundary checks, the median height was 398.3 ms and p95 was 406.9 ms.

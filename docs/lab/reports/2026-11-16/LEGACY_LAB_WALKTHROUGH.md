@@ -1,8 +1,10 @@
 # Offline microscope visit: instructions and evidence to bring home
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../../operation.md) and [scientific evidence](../../../scientific_evidence.md).
+
 This file is designed for use without Codex or internet access. Read it before
 the visit and keep the repository, dependencies and this guide on the lab PC.
-The detailed implementation reference is [CALIBRATION.md](../../../../Nikon_test/reports/2026-11-16/CALIBRATION.md).
+The detailed implementation reference is CALIBRATION.md (historical path `Nikon_test/reports/2026-11-16/CALIBRATION.md`).
 
 **Status:** software prototype, tested offline with artificial fixtures. Physical
 DS-Fi3 retrieval, controller conversions, timing and focus precision still need
@@ -412,7 +414,7 @@ separate experiments and are not yet integrated into these calibration commands.
 
 ## 12. XY/grid experiments: MOVES XY AND Z, later milestone
 
-See [CALIBRATION.md](../../../../Nikon_test/reports/2026-11-16/CALIBRATION.md) for `plan` and `run`. Use taught row/column
+See CALIBRATION.md (historical path `Nikon_test/reports/2026-11-16/CALIBRATION.md`) for `plan` and `run`. Use taught row/column
 vectors and a measured pixel-to-stage centering matrix, not assumed 200 um pitch.
 Start with a small supervised grid. A wrong matrix can move the wrong way.
 Provide approximate Z seeds at each site; a badly defocused cross can be reported

@@ -8,7 +8,7 @@ By default, the checkout's parent contains `flakefinder-data` for new runs, `fla
 
 ## Start a session and register a mounting
 
-1. Run `ff.ps1 doctor` to inspect the Python environment and destination paths. On the microscope, `ff.ps1 optics-status` requests a read-only accessory survey. Read the stored per-property results.
+1. Run `ff.ps1 doctor` to inspect the Python environment and destination paths. On the microscope, `ff.ps1 optics-status` requests a read-only accessory survey and `ff.ps1 tango-status` records controller identity, axis units, state and native position. Read the stored results.
 2. Run `$session = .\ff.ps1 session-new --note "operator's session description"`. The identifier persists in the local sessions database.
 3. On the microscope, use `ff.ps1 manual` for the established stage, objective, camera and focus controls within the approved bounds. Close the manual control window before acquiring a workflow reservation.
 4. Use `ff.ps1 point --help` for stationary acquisition of a labeled feature and measured pose. Select an existing physical chip ID for a remount and give this placement a new mounting ID.
@@ -38,6 +38,8 @@ Use `edge-candidates OVERVIEW OUTPUT` to find perimeter candidates in a saved co
 | `capture` | Fresh native image or stationary burst |
 | `manual` | Existing interactive Qt/OpenCV viewer and qualified controls |
 | `view` | Observe or reconnect to a service-managed workflow |
+| `view --saved [PATH]` | Browse the configured history or open a saved measurement folder, image or journal |
+| `optics-status`, `tango-status` | Save available Nikon accessory and Tango controller readbacks |
 | `point`, `stack` | Mounted feature and local focus measurements |
 | `camera-series` | Native camera exposure, gain, WB, stability and noise measurements |
 | `spectra`, `flatfield` | Operator-confirmed filter sequence or manually positioned grid |
@@ -48,6 +50,8 @@ Pass `--help` to the chosen command for its required inputs. The camera and stag
 
 Pause and cancel take effect at operation boundaries. During an accepted capture resume the software starts a new numbered segment and records its settings. Motion workflows require a fresh start after a pause when the complete prior pose and optical state cannot be reverified. A software stop is a scheduling action. Use the instrument controls if physical motion continues. Operator prompts for filters or flat-field positions appear in the observer.
 
+Use **Review saved files** in the observer to open the run directory independently of the live preview. For a workflow with a separate output path, open that path in the saved-data viewer. The same viewer can browse an archived session on a configured analysis computer. [Saved-data quickstart](quickstart.md#open-saved-measurements)
+
 The primary launcher can also be used as `ff.cmd` on Windows with restricted PowerShell script execution. Set `FLAKEFINDER_PYTHON` to the lab interpreter if required.
 
-Historical entry points exist for reproducibility. Use the application commands above for live operation. Some specialist legacy diagnostics open separate worker processes and retain their original viewers or console protocols. Finish the active job and use `service-stop` before using those procedures. The current service, GUI integration and pause behavior require attended qualification on BOLOTIN18. [Hardware qualification](hardware_capabilities.md)
+Use the application commands above for live operation. Some specialist diagnostics open separate worker processes and use their own viewers or console protocols. Finish the active job and use `service-stop` before using those procedures. The current service, GUI integration and pause behavior require attended qualification on BOLOTIN18. [Hardware qualification](hardware_capabilities.md)

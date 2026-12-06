@@ -1,5 +1,9 @@
 # Offline flat-field replay · 2 December 2026
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
+> In the 4 December follow-up, physical independent grids were acquired at all five objectives. The first 100× grids failed registration and were repeated after manual refocus and recalibration. See the [4 December scientific results](../../scientific_evidence.md#flat-field-validation) for the updated evidence.
+
 This work used saved microscope images and an optical simulation. The microscope and stage were untouched.
 
 ## Saved-image tests

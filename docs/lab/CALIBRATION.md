@@ -1,6 +1,8 @@
 # Cross-grid focus calibration prototype
 
-For the 27 November session, follow the [Friday lab plan](../../FRIDAY_LAB_PLAN.md). The [3D focus mapping walkthrough](RECOVER_MAP.md) covers mapping commands and artifact formats.
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
+For the 27 November session, follow the [Friday lab plan](FRIDAY_LAB_PLAN.md). The [3D focus mapping walkthrough](RECOVER_MAP.md) covers mapping commands and artifact formats.
 
 Current hardware workflows are `flakefinder.workflows.run_focus_stack`, `flakefinder.workflows.friday stack` and `flakefinder.workflows.recover_map scan`. The `flakefinder.diagnostics stack`, `focus` and `run` examples below reproduce the historical stationary protocol and require `--legacy-stationary` as well as motion approval.
 
@@ -120,7 +122,7 @@ not imply 15 independent settled focus heights per second.
 
 The original NIS-Elements TIFFs recorded the objective name and NA in Nikon
 private metadata. The PNG conversion preserved those tags as Base64 in
-[`cross_png_conversion.json`](../../cross_png_conversion.json). Decode the
+`cross_png_conversion.json` (`cross_png_conversion.json`, [archive manifest](../inventory/archive.csv)). Decode the
 private data as UTF-16LE at the matching byte offset to recover the objective
 name and the `Numerical Aperture:` field.
 

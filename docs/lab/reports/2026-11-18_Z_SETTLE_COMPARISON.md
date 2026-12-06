@@ -1,5 +1,7 @@
 # Z settling comparison, 18 November 2026
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 BOLOTIN18, 5x EPI objective, DS-Fi3 RGB24, 40 ms manual exposure, gain code
 200, trigger off. The operator approved the 63 to 67 um interval. The drive
 started at and returned to 67.00 um on each of four forward/reverse stacks.

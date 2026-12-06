@@ -1,5 +1,7 @@
 # DS-Fi3 native crash investigation, 18 November 2026
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 Host BOLOTIN18. Stationary DS-Fi3 at 2880 × 2048 RGB24, 40 ms exposure,
 gain code 200, manual exposure and trigger off. The test question was whether
 the process would crash in a ten-minute run and whether removing the lab

@@ -1,5 +1,7 @@
 # Two-frame latency budget and direct Nikon validation
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 The acquisition default is now two distinct exposures per focus height. The mapper tracks both ROIs and takes LoG energy after averaging their pixels. A coarse search can opt into one frame. Fine sweeps and final verification still take two. The saved final mapper image averages the two original-size RGB frames. Measurements and original images from completed runs remain available as evidence.
 
 ## What the saved runs establish
@@ -40,4 +42,4 @@ The [current commands](../LAB_WALKTHROUGH.md#measure-the-production-two-frame-pa
 
 - **Unknown** is the cost of direct installed Nikon calls, paired delivery and real stage confirmation together. The smallest movement comparison uses ±0.10, ±0.20 and ±0.30 µm excursions at one cross with no XY motion. The direct binding needs its first movement approval on the microscope.
 - **Success** requires the expected Z on each move and return, distinct in-order frames and pair scores within 2% of the dedicated stationary references. Report median and p95 of the timed heights, counts of feedback refreshes, and average per height including the block checks. An optical pass at above 300 ms establishes usable data with an unmet latency budget.
-- **A fault** stops the run and preserves the trace. A valid run still near 182 ms for the raw Invoke and 87 ms for Position directs the next engineering work to an independently verified faster vendor command or completion/position path. Exposure-end or trigger-ready callbacks, when emitted, retain their SDK ticks and host callback entry time. They need correlation with the stage before they can support an exposure-age or movement-completion gate. The LV-ECON operating manual names the USB interface but supplies no host command protocol for this path. [LV-ECON manual](<../../docs/labview_analysis/manual_text/04_Microscope controller manual, LV-ECON-E.txt>)
+- **A fault** stops the run and preserves the trace. A valid run still near 182 ms for the raw Invoke and 87 ms for Position directs the next engineering work to an independently verified faster vendor command or completion/position path. Exposure-end or trigger-ready callbacks, when emitted, retain their SDK ticks and host callback entry time. They need correlation with the stage before they can support an exposure-age or movement-completion gate. The LV-ECON operating manual names the USB interface but supplies no host command protocol for this path. [LV-ECON manual](../../labview_analysis/manual_text/04_Microscope%20controller%20manual,%20LV-ECON-E.txt)

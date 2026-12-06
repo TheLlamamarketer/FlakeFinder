@@ -87,15 +87,15 @@ and independent validation.
 
 ## Run and inspect
 
-    python -m flakefinder.region_layer_map
-    python -m flakefinder.region_layer_map --min-area-um2 1 --min-width-um 0.2
-    python -m flakefinder.region_layer_map --target another_image.tif --um-per-pixel 0.0293
+    python -m flakefinder.detection.region_layer_map
+    python -m flakefinder.detection.region_layer_map --min-area-um2 1 --min-width-um 0.2
+    python -m flakefinder.detection.region_layer_map --target another_image.tif --um-per-pixel 0.0293
 
 The target command still learns layer colors from reference.tif, estimates a new
 background on the target, and uses no target masks. Another exposure, camera
 setting, substrate, or sample can still require retraining/calibration.
 
-Outputs are in `results/wse2/regions` (or a target-name subdirectory):
+Outputs are in `analysis/wse2/regions` under the configured `data` root (or a target-name subdirectory). Open that folder with `ff.cmd view --saved PATH` to review the comparison PNGs and CSV tables.
 
 - `region_comparison.png`: source, contrast pixel map, substrate samples, and
   numbered useful regions. IDs correspond to `regions.csv`.

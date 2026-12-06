@@ -1,5 +1,7 @@
 # Automatic A/B/C teaching at 50×, 23 November 2026
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 BOLOTIN18. Starting stage X 39.5909 mm, Y 23.4109 mm, Z 628.70 µm. DS-Fi3 manual exposure 40 ms, gain 100. The saved 50× pixel-to-stage transform determined the left and lower directions. The teaching test used a bounded left jog and a bounded lower jog, each starting and ending at A. Camera template matches corrected the nominal target into a measured cross coordinate.
 
 | Cross | X (mm) | Y (mm) | Separation from A |

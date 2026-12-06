@@ -1,5 +1,7 @@
 # Quick checks before mounting the sample
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
 Run these individually from the repository root. Start with the bare stage and the established Nikon startup sequence. Close other camera consumers before opening the direct SDK viewer.
 
 | Check | What to run | What it tells you |

@@ -24,6 +24,12 @@ def validate_pixels(pixels):
     return pixels
 
 
+def preview_pixels(pixels):
+    """Use a fixed 0..65535 to 0..255 mapping for 16-bit display."""
+    pixels = validate_pixels(pixels)
+    return pixels if pixels.dtype == np.uint8 else (pixels >> 8).astype(np.uint8)
+
+
 def read_image(path):
     path = Path(path)
     if path.suffix.lower() in (".tif", ".tiff"):

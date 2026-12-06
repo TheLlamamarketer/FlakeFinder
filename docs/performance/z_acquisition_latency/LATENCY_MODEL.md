@@ -1,5 +1,7 @@
 # End-to-end latency model
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 The 50× mapper streams the camera throughout a Z acquisition. The main thread checks the controller, issues the move, polls position, selects frames from the stream, verifies position and scores each crop. The camera thread concurrently retrieves and publishes frames. Moving camera retrieval to a background thread is already part of the working design.
 
 ```mermaid

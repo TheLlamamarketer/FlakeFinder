@@ -1,5 +1,7 @@
 # Flake chip edge plane and 5× mosaic · 1 December 2026
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 The 50× run measured three sites per edge on the remounted chip. At each site, a two-frame stack sampled the substrate strip just inside the physical rim. All 12 focus fits qualified. Measured heights span 12.29 µm. Plane residuals have a mean absolute error of 0.27 µm, RMS of 0.37 µm and maximum of 1.02 µm. The largest leave-one-out error is 1.40 µm. These measurements describe the near-edge substrate and give the slopes used on the 5× raster.
 
 The first 35-field raster used a 5× focus offset measured on a textured substrate patch. Visually comparing the same flake outlines at two separate locations supported 640.0 and 636.6 µm over the initial predictions of 606.15 and 602.75 µm. The repeat kept the edge-plane slopes and used a 33.85 µm offset increase, giving tile heights from 634.75 to 644.90 µm. It completed all 35 fields and saved 70 original TIFFs. The registered, illumination-corrected PNG was rendered afterward. Median pair writing took 16 ms. The two acquisition attempts took 99.8 s combined, including setup and finalization.

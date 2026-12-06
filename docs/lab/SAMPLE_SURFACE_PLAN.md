@@ -1,6 +1,8 @@
 # Next lab session · 50× sample-wide focus prediction
 
-Historical 24 November draft for the original four-corner protocol. The [Friday lab plan](../../FRIDAY_LAB_PLAN.md#3-sparse-sample-wide-50-surface-and-reference-drift--48-min) uses a new sparse design with independent holdouts and interleaved time references.
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../operation.md) and [scientific evidence](../scientific_evidence.md).
+
+Historical 24 November draft for the original four-corner protocol. The [Friday lab plan](FRIDAY_LAB_PLAN.md#3-sparse-sample-wide-50-surface-and-reference-drift--48-min) uses a new sparse design with independent holdouts and interleaved time references.
 
 ## Question and smallest useful run
 

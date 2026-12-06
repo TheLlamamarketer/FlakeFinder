@@ -1,5 +1,7 @@
 # 50× fixed-cross focus drift, 2026-11-23
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 Tested whether the best-focus Z or stationary sharpness changes over a few minutes, and whether sweep direction shifts the fitted peak. A repeatable shift larger than the fit uncertainty would inform a longer drift test or the scan direction. The run was configured to stop on position feedback faults and preserve the samples collected up to that point.
 
 On BOLOTIN18, at the final cross from the counter-rotated 2 × 2, the test made three upward/downward sweep pairs from 623.40 to 624.60 µm in 0.20 µm steps. Two consecutive frames per height were scored on a tracked cross ROI using LoG at sigma 2 px. The DS-Fi3 used 40 ms exposure and gain code 100. Four stationary windows at 624.00 µm bracketed the pairs. The run finished in 161 seconds and reported the same starting and final XY (42.5972, 29.0585 mm) and Z (624.00 µm). There were no XY commands.

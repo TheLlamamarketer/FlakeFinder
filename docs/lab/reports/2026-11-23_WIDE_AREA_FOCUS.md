@@ -1,5 +1,7 @@
 # Wide-area cross focus check, 2026-11-23
 
+> **Historical record.** For current commands and the latest measurements, see the [operating procedure](../../operation.md) and [scientific evidence](../../scientific_evidence.md).
+
 Four corner TIFFs established the positions of the same 50× cross lattice after sample counter-rotation. The side lengths measured about 7.8 mm and spanned 39 cross intervals. The plan used those intervals to target a cross near the geometric center and up to four edge midpoints. The approved bounds were X 39.0–47.2 mm, Y 25.4–33.7 mm, Z 600–700 µm.
 
 Each corner began at its taught Z of 624 µm with a coarse ±8 µm search and a 1 µm step. A fine sweep used 0.2 µm spacing in both directions with two frames per height. The score used LoG sigma 2 px. The protocol allowed one adjusted search after an optical rejection. A controller or position fault ended motion.
