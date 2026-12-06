@@ -2,6 +2,8 @@
 
 The [acceptance check against both briefs](brief_acceptance.md) records remaining requirements alongside the delivered work.
 
+The hardware-reference follow-up added original Nikon header fields to the searchable catalogue and a read-only Tango controller survey. The clean-checkout Windows launcher independently completed Doctor, catalogue generation and the Friday replay. The full offline suite passed 224 tests and 35 subtests. [Standalone quickstart](quickstart.md)
+
 The current checkout uses one FlakeFinder package. The old prototype, duplicate acquisition paths and obsolete throughput suite were retired in the second consolidation pass. The active viewer now supports manual gain and red/blue white-balance requests with confirmation from delivered frames. The experiment observer displays frame freshness and the run directory. The regression suite passed 222 tests and 35 subtests after removal of tests for retired code. A clean checkout passed 219 tests and 35 subtests with three external-data tests explicitly skipped. [Repository layout](repository_layout.md) · [Offline vendor audit](labview_analysis/OFFLINE_VENDOR_AUDIT.md)
 
 The original state is local tag `reconstruction-baseline-e0f5e44`. Branch `reorganized` started clean at that commit, which was also the local main tip. The configured remote is origin. No fetch, push, dependency download, upload of microscopy data or history rewrite was used during this work.

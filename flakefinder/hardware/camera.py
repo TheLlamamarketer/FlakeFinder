@@ -2,7 +2,7 @@
 
 SDK sequence follows DlgCamera.cpp: open, callback, size query, start transfer,
 image event, CAM_GetImage, stop, close, close device list.
-No feature API, simulator fallback, image queue or movement is used here.
+Feature access uses the reviewed typed vector. Acquisition selects a physical DS-Fi3.
 """
 
 import ctypes as C
@@ -43,8 +43,7 @@ def decode(raw, image_size, frame_size, device):
         elif info.color in (3, 5):
             pixels = np.frombuffer(raw, "<u2", count=image_size//2).reshape(shape).copy()
         else:
-            raise RuntimeError(f"Unsupported calibration pixel format {abi.COLORS.get(info.color)}; "
-                               "use the original probe to preserve the binary frame")
+            raise RuntimeError(f"Unsupported calibration pixel format {abi.COLORS.get(info.color)}")
     with span("camera.decode_metadata"):
         metadata = {name: int(getattr(info, name)) for name in (
             "width", "height", "serial", "frame_number", "exposure_us", "gain",
@@ -53,6 +52,7 @@ def decode(raw, image_size, frame_size, device):
                         frame_buffer_bytes=frame_size, source="physical Nikon DS-Fi3",
                         channel_order="RGB" if pixels.ndim == 3 else "gray",
                         orientation="top-left", sdk_image_info_hex=raw[image_size:image_size+256].hex())
+        metadata["recorded_camera_profile"] = recorded_profile(metadata)
     return Frame(pixels, metadata, raw if isinstance(raw, bytes) else None)
 
 
@@ -70,6 +70,22 @@ def processing_codes(metadata):
               "hue": (120, 2, True), "saturation": (122, 2, True)}
     return {name: int.from_bytes(info[offset:offset+size], "little", signed=signed)
             for name, (offset, size, signed) in fields.items()}
+
+
+def recorded_profile(metadata):
+    """Decode fields documented for DS-Fi3 from an original CAM_ImageInfo line."""
+    data = bytes.fromhex(metadata["sdk_image_info_hex"])
+    if len(data) != abi.INFO_SIZE or data[64] != 3:
+        raise ValueError("Expected a complete DS-Fi3 CAM_ImageInfo line")
+    packed = abi.ImageInfo.from_buffer_copy(data)
+    modes = {1: "full", 2: "roi", 3: "half_average", 4: "debug_raw_full", 5: "debug_half_average"}
+    return dict(sensor_mode_code=packed.mode, sensor_mode=modes.get(packed.mode),
+                frame_wh=[packed.width, packed.height], roi_origin=[packed.roi_left, packed.roi_top],
+                color_format=abi.COLORS.get(packed.color), exposure_us=packed.exposure_us,
+                exposure_mode=packed.exposure_mode, gain=packed.gain, trigger_mode=packed.trigger_mode,
+                capture_mode_code=data[109], metering_mode_code=data[111],
+                metering_area=[int.from_bytes(data[i:i+2], "little") for i in (112,114,116,118)],
+                white_balance_rgb=white_balance_codes(metadata), processing=processing_codes(metadata))
 
 
 class NikonCamera:

@@ -4,6 +4,8 @@ FlakeFinder acquires native Nikon DS-Fi3 images, records microscope observations
 
 ## Start here
 
+[Follow the standalone quickstart](docs/quickstart.md) for a complete offline replay or the first stationary capture on the lab computer.
+
 From the checkout in PowerShell, use the existing scientific Python environment. Set `FLAKEFINDER_PYTHON` to its Python executable if the Windows launcher selects a different interpreter.
 
 ```powershell

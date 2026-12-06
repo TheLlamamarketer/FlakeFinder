@@ -203,6 +203,7 @@ def describe(db,session):
     for path in sorted(folder.glob('*/events.jsonl')):
         first = last = {}
         survey = None
+        tango = None
         destinations = []
         with path.open(encoding='utf8') as stream:
             for line in stream:
@@ -217,6 +218,8 @@ def describe(db,session):
                 last = row
                 if row.get('event')=='optics_readback':
                     survey=row['readback']
+                if row.get('event')=='tango_readback':
+                    tango=row['readback']
                 if row.get('event')=='dataset_destination':
                     destinations.append(row['path'])
         if not first:
@@ -228,7 +231,8 @@ def describe(db,session):
                               host=first.get('host'), argv=first.get('argv'), updated=updated,
                               working_directory=first.get('working_directory'),
                               status=state if state in ('completed','cancelled','failed') else 'no_terminal_event',
-                              historical_optics_readback=survey, dataset_destinations=destinations))
+                              historical_optics_readback=survey,historical_tango_readback=tango,
+                              dataset_destinations=destinations))
     for table in ('mounts','boundaries','surfaces'):
         source = 'mounts' if table=='mounts' else f'{table} JOIN mounts ON mounts.id={table}.mount'
         date = db.execute(f'SELECT max({table}.created) FROM {source} WHERE mounts.session=?',(session,)).fetchone()[0]

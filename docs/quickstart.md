@@ -1,0 +1,62 @@
+# Run FlakeFinder from PowerShell
+
+Open PowerShell in the repository folder. If the machine has several Python installations, set `FLAKEFINDER_PYTHON` to the full executable path of the environment you want to use.
+
+```powershell
+.\ff.cmd doctor
+.\ff.cmd --help
+.\ff.cmd methods
+```
+
+Doctor reports the selected Python, dependency availability, and all four data roots. It leaves the instrument alone. On a new machine, use the workspace configuration example to point `history` at the date-named archive and `data` at a writable folder for new measurements. The lab environment also needs the dependencies in the `lab` group. [Workspace configuration example](../config/workspace.example.json) · [Dependency list](../pyproject.toml)
+
+If you need to create the machine-local configuration, run these once and edit the copy.
+
+```powershell
+New-Item -ItemType Directory -Force .local | Out-Null
+if (-not (Test-Path .\.local\workspace.json)) {
+    Copy-Item .\config\workspace.example.json .\.local\workspace.json
+}
+notepad .\.local\workspace.json
+```
+
+Keep using the existing lab Python if Doctor reports the required modules. For an empty environment, `python -m pip install ".[lab]"` from the repository folder installs the lab dependencies into the selected interpreter. This setup can require downloads.
+
+## Replay an existing session
+
+```powershell
+$out = ".local\replay-$(Get-Date -Format yyyyMMdd-HHmmssfff)"
+New-Item -ItemType Directory -Path $out | Out-Null
+.\ff.cmd catalogue "$out\catalogue.csv"
+.\ff.cmd review-friday "$out\dec04-review.json"
+```
+
+Open the CSV in a spreadsheet. Filter by date, objective, mounting, illumination, scene code, sensor mode, or trigger mode. The `camera_metadata_scope` field identifies the metadata source for the row. For example, `initial_camera` describes the starting point of a sweep. Compare that with the per-setting records in the source journal when analyzing the whole sweep. The JSON replay reports focus fits, rejected edge measurements, raster coverage and overlap evidence.
+
+## Start a microscope session on BOLOTIN18
+
+Close other camera and stage clients, check the installed objective and sample clearance, then create a session.
+
+```powershell
+$session = (.\ff.cmd session-new --note "My microscope session").Trim()
+.\ff.cmd --session $session optics-status
+.\ff.cmd --session $session tango-status
+.\ff.cmd --session $session capture
+.\ff.cmd session-show $session
+```
+
+The service opens the experiment viewer for these jobs. `optics-status` records available Nikon accessory readbacks. `tango-status` records the Tango identity, axis units, state and native position. `capture` saves one native TIFF and its metadata. Each run prints its output directory. If you close the observer, reopen it with `.\ff.cmd view`.
+
+Use `.\ff.cmd manual` for interactive preview and instrument controls. Close the manual viewer before submitting a separate experiment. For a registered mounting, start with `.\ff.cmd point --help` and follow the mounting and motion-envelope steps in the operator guide.
+
+| I want to… | Command |
+|---|---|
+| Record a labeled point and the stage pose | `point --help` |
+| Review and acquire a bounded focus stack | `motion-envelope --help`, then `stack --help` |
+| Measure edge candidates in a saved overview | `edge-candidates --help` |
+| Compare an observation with a recorded chip surface | `session-check --help` |
+| Review a cross-grid or surface-survey recipe | `cross-map-plan --help` or `surface-survey-plan --help` |
+| Run a previously reviewed raster or revisit plan | `raster --help` or `route --help` |
+| Check or stop the idle service | `service-status` or `service-stop` |
+
+Use the movement commands only after checking the exact mounting, objective, clearance and approved bounds. [Operator guide](operation.md)

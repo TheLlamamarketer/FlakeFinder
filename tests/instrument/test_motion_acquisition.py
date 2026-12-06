@@ -85,6 +85,19 @@ class MotionTests(unittest.TestCase):
         self.assertEqual(tango.axes_native(3), [42.7968, 29.5811, 190.5])
         serial.write.assert_called_once_with(b"?pos\r\n")
 
+    def test_tango_survey_issues_only_documented_queries(self):
+        serial = Mock()
+        serial.read_until.side_effect = [
+            b"TANGO-DT-S, Version 1.57, Apr 17 2012, 12:12:02\r",
+            b"2 9 2\r", b"@@@-.-\r", b"43.5 22.1 74.3251\r",
+        ]
+        result = TangoXY(settings(),serial_port=serial).status_snapshot()
+        self.assertEqual(result["axis_unit_codes"],[2,9,2])
+        self.assertEqual(result["rotary_interpretation"],"controller native")
+        self.assertEqual(result["xyz_native"],[43.5,22.1,74.3251])
+        self.assertEqual([call.args[0] for call in serial.write.call_args_list],
+                         [b"?version\r\n",b"?dim\r\n",b"?statusaxis\r\n",b"?pos\r\n"])
+
     def test_tango_position_stops_on_fault_or_missing_position(self):
         for replies in ([b"E@@-.\r"], [b"@@@-.\r", b""], [b"42.7968 29.5811"]):
             with self.subTest(replies=replies):

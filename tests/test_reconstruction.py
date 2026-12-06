@@ -7,9 +7,29 @@ import time
 
 import pytest
 
+from flakefinder.catalogue import describe_readbacks
+
 from flakefinder import ownership, runtime, sessions
 from flakefinder.workspace import roots
 from flakefinder.hardware.optics import snapshot
+
+
+def test_catalogue_expands_sdk_reference_and_preserves_rotary_units():
+    from tests.instrument.fixtures import raw_frame
+    raw, n = raw_frame()
+    packed = bytearray(raw[n:n+256])
+    packed[65] = 2
+    packed[99] = 80
+    record = dict(reference_metadata=dict(sdk_image_info_hex=packed.hex()),
+                  stage_rotation_deg=61.113,stage_rotation_unit_code=2)
+    result = describe_readbacks(record)
+    assert result['camera_metadata_scope'] == 'reference_metadata'
+    assert result['sdk_sensor_mode'] == 'roi'
+    assert result['sdk_scene_code'] == 80
+    assert result['rotary_value_recorded'] == 61.113
+    assert result['rotary_interpretation'] == 'controller native; physical scale unverified'
+    record['reference_metadata']['sdk_image_info_hex'] = '00'
+    assert 'sdk_metadata_error' in describe_readbacks(record)
 
 
 def test_import_compatibility_and_runtime_dll():
@@ -118,10 +138,14 @@ def test_conflicting_process_ownership(tmp_path,monkeypatch):
 def test_named_optics_readback_is_separate_from_physical_state():
     from types import SimpleNamespace
     owner=SimpleNamespace(Device=SimpleNamespace(Connected=1,IsSimulation=0),
-                          Presets=SimpleNamespace(ObservationMode=2))
+                          Presets=SimpleNamespace(ObservationMode=2),
+                          Nosepiece=SimpleNamespace(IsMounted=1,Position=4,IsInterlockEnabled=1,
+                          Objectives=[SimpleNamespace(Position=4,Name='fixture',Magnification=50)]))
     read=snapshot(owner)
     assert read['preset_observation_mode']['declared_name']=='DarkField'
     assert read['physical_illumination']=='unverified'
+    assert read['active_objective']['status']=='controller_configured'
+    assert read['active_objective']['Magnification']['value']==50
     assert read['NDFilter']['status']=='unavailable'
 
 

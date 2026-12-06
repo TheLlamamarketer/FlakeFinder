@@ -22,7 +22,7 @@ The signed-direction model improved white-light independent-repeat profile RMS f
 
 ## Regression corpus
 
-The catalogue covers 539 recognized acquisition and analysis journals across nine dates. Its folder dates identify archive provenance. Repeated heights, directions, fields and copies need grouping before any independent-validation claim. Treat empty metadata fields as unknown. The source catalogue indexes journal hashes. It does not certify every raw file in the external laboratory data tree. [Dataset catalogue](inventory/datasets.csv)
+The catalogue covers 540 recognized acquisition and analysis journals across nine dates. Of these, 358 provide a decodable original DS-Fi3 header. Those 358 show full-frame 2880 × 2048 RGB24, trigger off and metering code 0. Scene code 16 occurs in 317 entries and code 80 in 41. The decoded metadata comes from individual observations, stack reference frames or initial sweep settings. These are counts of journals, with repeated fields and related acquisitions included. The catalogue also flags 286 rotations recorded in native dim 2, which require an independently measured angular scale for the actuator. [Dataset catalogue](inventory/datasets.csv)
 
 The external December regression exercises all three darkfield exposure sequences, both final stacks, both fixed-height rasters, rejection results and source identity. The suite explicitly skips this regression on computers without the acquisition corpus. The 50× cross score comparison also uses an external physical image. Synthetic test inputs live in the test suite. [Regression tests](../tests/test_reconstruction.py)
 

@@ -8,15 +8,8 @@ import time
 
 from flakefinder.calibration.config import NIKON_Z_UNITS_PER_UM, MotionSettings
 from flakefinder.workflows.focus_experiment import real_z
-from flakefinder.hardware.motion import TangoXY, jog_xy
+from flakefinder.hardware.motion import TangoXY, jog_xy, verify_tango_port
 from flakefinder.hardware.z_diagnostics import read_property
-
-
-def verify_tango_port(port):
-    from serial.tools.list_ports import comports
-    if not any(p.device.casefold() == port.casefold() and
-               'tango' in ((p.description or '')+(p.hwid or '')).casefold() for p in comports()):
-        raise RuntimeError('Selected port does not identify as Tango USB')
 
 
 # Endpoints recorded during the reported 90-degree LabVIEW turn on BOLOTIN18.

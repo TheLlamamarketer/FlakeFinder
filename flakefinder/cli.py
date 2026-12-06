@@ -79,6 +79,9 @@ def parser():
                            ('optics-status','Read installed Nikon accessory properties without changing optics'),
                            ('methods','Show scientific method selections and evidence')]:
         commands.add_parser(name,help=help_text)
+    p=commands.add_parser('tango-status',help='Read Tango firmware identity, axis units, state, and native position')
+    p.add_argument('--port',default='COM7')
+    p.add_argument('--baud',type=int,default=9600)
     p=commands.add_parser('catalogue',help='Index saved acquisition metadata into a new CSV')
     p.add_argument('output',type=Path)
     p.add_argument('--root',type=Path)
@@ -222,6 +225,10 @@ def main(argv=None, *, in_service=False):
         if command=='optics-status':
             from .hardware.optics import survey
             workflow=survey
+        elif command=='tango-status':
+            from .hardware.tango_status import survey
+            def workflow(directory):
+                return survey(directory,a.port,a.baud)
         elif command=='capture':
             if not (1<=a.frames<=1000 and 0<a.timeout<=120):
                 raise ValueError('Capture requires 1..1000 frames and a finite timeout in (0,120] s')

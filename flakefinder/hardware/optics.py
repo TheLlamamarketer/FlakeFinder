@@ -15,7 +15,8 @@ ACCESSORIES = {
     'DiaLamp': ('IsOn','Voltage'),
     'NDFilter': ('Position','Transmission'),
     'EpiApertureStop': ('ApertureStop',),
-    'EpiShutter': ('IsOpened',),
+    'EpiShutter': ('IsOpened','IsSupportedOpenWithTimer'),
+    'DICPrism': ('DICPosition','IsOutOfPosition','PhaseDifference'),
 }
 
 
@@ -34,6 +35,8 @@ def snapshot(owner):
     if connected.get('value')!=1 or simulated.get('value')!=0:
         raise RuntimeError('Connected physical Nikon device not confirmed')
     result={'utc':datetime.now(timezone.utc).isoformat(),'connected':connected,'simulation':simulated}
+    result['automation_sdk_version']=read(owner,'VersionOfSDK')
+    result['controller_locked']=read(owner,'IsLocked')
     for name,properties in ACCESSORIES.items():
         try:
             obj=getattr(owner,name)
@@ -44,6 +47,22 @@ def snapshot(owner):
         except Exception as exc:
             entry={'status':'unavailable','error':str(exc)}
         result[name]=entry
+    try:
+        nose=owner.Nosepiece
+        slot=result['Nosepiece'].get('Position', {}).get('value')
+        objectives=[]
+        if slot is not None:
+            for objective in nose.Objectives:
+                position=read(objective,'Position')
+                if position.get('value')==slot:
+                    objectives.append({field:read(objective,field) for field in
+                                       ('Name','Code','Magnification','NumericalAperture','WorkingDistance')})
+        if len(objectives)==1 and read(nose,'Position').get('value')==slot:
+            result['active_objective']={'status':'controller_configured','slot':slot,**objectives[0]}
+        else:
+            result['active_objective']={'status':'unavailable'}
+    except Exception as exc:
+        result['active_objective']={'status':'unavailable','error':str(exc)}
     try:
         mode=read(owner.Presets,'ObservationMode')
     except Exception as exc:

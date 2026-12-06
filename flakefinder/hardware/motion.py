@@ -144,6 +144,13 @@ class NikonZ:
             self.com = None
 
 
+def verify_tango_port(port):
+    from serial.tools.list_ports import comports
+    if not any(p.device.casefold() == port.casefold() and
+               'tango' in ((p.description or '')+(p.hwid or '')).casefold() for p in comports()):
+        raise RuntimeError('Selected port does not identify as Tango USB')
+
+
 class TangoXY:
     """Existing Tango commands: ?pos readback and moa x y absolute move.
 
@@ -197,15 +204,41 @@ class TangoXY:
             raise RuntimeError("Tango axis 3 did not report degree units (dim 3)")
         return self.axes_native(3)
 
-    def rotation_unit_code(self):
+    def _read_status_reply(self, command):
+        """Issue only one of the documented read-only status queries."""
+        if command not in (b"?version", b"?dim", b"?statusaxis"):
+            raise ValueError("Unsupported status query")
         self.serial.reset_input_buffer()
-        self.serial.write(b"?dim\r\n")
-        units = self.serial.read_until(b"\r").decode("ascii").split()
-        if len(units) < 3 or not units[2].isdigit():
+        self.serial.write(command+b"\r\n")
+        raw = self.serial.read_until(b"\r")
+        if raw.endswith(b"\r") and re.fullmatch(rb"[@J]{2}[@J-]{2}\.\r", raw.lstrip(b"\n")):
+            raw = self.serial.read_until(b"\r")
+        if not raw.endswith(b"\r") or not raw.strip():
+            raise RuntimeError(f"Incomplete Tango status reply to {command!r}")
+        return raw.decode("ascii").strip()
+
+    def axis_unit_codes(self):
+        units = self._read_status_reply(b"?dim").split()
+        if len(units) < 3 or not all(unit.isascii() and unit.isdigit() for unit in units):
             raise RuntimeError(f"Invalid Tango unit response: {units!r}")
-        if any(unit not in ("2", "9") for unit in units[:2]):
+        return [int(unit) for unit in units]
+
+    def rotation_unit_code(self):
+        units = self.axis_unit_codes()
+        if any(unit not in (2, 9) for unit in units[:2]):
             raise RuntimeError("Tango XY did not report millimetre units")
-        return int(units[2])
+        return units[2]
+
+    def status_snapshot(self):
+        """Record native units and readbacks even when the rotary scale is unknown."""
+        identity = self._read_status_reply(b"?version")
+        if not re.match(r"^TANGO[-\w]*,\s*Version\s+\d",identity,re.IGNORECASE):
+            raise RuntimeError(f"Unexpected Tango version reply: {identity!r}")
+        units = self.axis_unit_codes()
+        state = self._read_status_reply(b"?statusaxis")
+        position = self.axes_native(3)
+        return dict(controller_version_reply=identity, axis_unit_codes=units, axis_state_reply=state,
+                    xyz_native=position, rotary_interpretation="degrees" if units[2]==3 else "controller native")
 
     def rotation_status(self):
         self.serial.reset_input_buffer()
