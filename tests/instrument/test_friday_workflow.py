@@ -349,6 +349,9 @@ def test_camera_stability_and_references_cli(tmp_path, monkeypatch):
     def frame(timeout=10):
         state.clock += .01
         data = original(timeout)
+        header = bytearray.fromhex(data.metadata["sdk_image_info_hex"])
+        header[64], header[99] = 3, 80  # Synthetic DS-Fi3 in Linear
+        data.metadata["sdk_image_info_hex"] = header.hex()
         if state.change_after is not None and scope.frame_number >= state.change_after:
             data.metadata["gain"] = 201
         return data

@@ -38,19 +38,24 @@ def emit(value):
     print(json.dumps(value,indent=2,ensure_ascii=True,allow_nan=False,default=str))
 
 
-def capture(directory,count,timeout, *, dll=None, index=None, raw=False):
-    from flakefinder.hardware.camera import ConstantSettings,NikonCamera,processing_codes,white_balance_codes
+def capture(directory,count,timeout, *, dll=None, index=None, raw=False, expect_scene='linear'):
+    from flakefinder.hardware.camera import (
+        SCENE_PRESETS, ConstantSettings, NikonCamera, processing_codes, require_scene, white_balance_codes,
+    )
     from flakefinder.imaging.images import write_tiff,write_json
     from .runtime import checkpoint,event
+    expected = None if expect_scene == 'current' else SCENE_PRESETS[expect_scene]
     revision=None
     with NikonCamera(dll, index, retain_raw=raw) as camera:
         for i in range(count):
             segment=checkpoint(f'capture {i+1}/{count}',segmented=True)
             frame=camera.fresh_frame(timeout)
+            if expected is not None:
+                require_scene(frame.metadata, expected)
             if revision!=segment:
                 guard=ConstantSettings()
                 profile=(white_balance_codes(frame.metadata),processing_codes(frame.metadata))
-                event('segment_settings',segment=segment,delivered=frame.metadata)
+                event('segment_settings',segment=segment,expected_scene_code=expected,delivered=frame.metadata)
                 revision=segment
             if count>1:
                 guard.check(frame)
@@ -124,6 +129,8 @@ def parser():
     p.add_argument('--dll', type=Path, help='Explicit camera SDK DLL')
     p.add_argument('--index', type=int, help='Physical DS-Fi3 device index')
     p.add_argument('--raw', action='store_true', help='Also retain the complete original SDK buffer')
+    p.add_argument('--expect-scene', choices=('linear','wafer-ic','default','current'), default='linear',
+                   help='Require the delivered Nikon scene (default: linear); current accepts any scene')
     for name,help_text in [('edge-candidates','Find chip edges in a saved coarse overview for review'),
                            ('motion-envelope','Record operator-reviewed limits for a mounted chip'),
                            ('objective-calibration','Evaluate measured objective offsets from saved data'),
@@ -244,7 +251,7 @@ def main(argv=None, *, in_service=False):
             if a.output and (attached or a.session):
                 raise ValueError('A session capture uses its session directory. For an explicit output, omit --session.')
             def workflow(directory):
-                return capture(directory,a.frames,a.timeout,dll=a.dll,index=a.index,raw=a.raw)
+                return capture(directory,a.frames,a.timeout,dll=a.dll,index=a.index,raw=a.raw,expect_scene=a.expect_scene)
         else:
             from importlib import import_module
             module, action = LIVE_WORKFLOWS[command]

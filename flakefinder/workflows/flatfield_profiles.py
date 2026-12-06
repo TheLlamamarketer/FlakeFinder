@@ -8,7 +8,7 @@ import shutil
 import numpy as np
 from PIL import Image
 
-from flakefinder.hardware.camera import ConstantSettings
+from flakefinder.hardware.camera import LINEAR_SCENE, ConstantSettings, require_scene
 from flakefinder.imaging.images import read_image, write_json, write_tiff
 from flakefinder.calibration.map_recipe import example, read_recipe, Z_TOL
 from flakefinder.calibration.objective_review import profile, verify_profile
@@ -106,8 +106,7 @@ def capture(args):
                 setting=profile(dict(metadata=frame.metadata,illumination=args.illumination))
                 if setting["color"]!=1 or list(frame.pixels.shape[1::-1])!=planned["frame_wh"]:
                     raise ValueError("Acquire full native RGB24")
-                if args.expect_scene is not None and setting["processing"]["scene"] != args.expect_scene:
-                    raise ValueError("Delivered scene differs from the intended flat-field profile")
+                require_scene(frame.metadata, args.expect_scene)
                 if expected_profile is None:
                     expected_profile=setting
                 verify_profile(frame.metadata,expected_profile)
@@ -138,7 +137,8 @@ def main(argv=None):
     for arg in ("grid","output"):take.add_argument(arg,type=Path)
     for field in ("mounting","illumination","region"):take.add_argument("--"+field,required=True)
     take.add_argument("--exclusive",action="store_true",required=True)
-    take.add_argument("--expect-scene",type=int,choices=(16,80))
+    take.add_argument("--expect-scene",type=int,choices=(16,LINEAR_SCENE),default=LINEAR_SCENE,
+                      help="Require the delivered scene code (default: 80, Linear)")
     args=parser.parse_args(argv)
     if args.command=="package-20x":package(args.archive,args.output)
     elif args.command=="apply":correct(args)

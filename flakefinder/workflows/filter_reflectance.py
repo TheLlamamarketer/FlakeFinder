@@ -10,7 +10,9 @@ from time import sleep
 import cv2
 import numpy as np
 
-from flakefinder.hardware.camera import ConstantSettings, NikonCamera, processing_codes, white_balance_codes
+from flakefinder.hardware.camera import (
+    LINEAR_SCENE, ConstantSettings, NikonCamera, processing_codes, require_scene, white_balance_codes,
+)
 from flakefinder.imaging.images import write_json, write_png, write_tiff
 from flakefinder.storage.local_output import local_run_path
 from flakefinder.workflows.recover_scan import check_order
@@ -409,7 +411,8 @@ def main(argv=None):
     parser.add_argument("--rotation-code",type=int,help="Rotary readback unit code")
     parser.add_argument("--expect-gain",type=int)
     parser.add_argument("--expect-wb",type=int,nargs=3)
-    parser.add_argument("--expect-scene",type=int,choices=(16,80))
+    parser.add_argument("--expect-scene",type=int,choices=(16,LINEAR_SCENE),default=LINEAR_SCENE,
+                        help="Require the delivered scene code (default: 80, Linear)")
     parser.add_argument("--fixed-profile",action="store_true",help="Keep delivered gain, WB and processing fixed")
     parser.add_argument("--maximize-ms",type=float,help="Search for unclipped exposure up to this cap (fixed profile only)")
     parser.add_argument("--frames",type=int,choices=range(3,17),default=LIGHT_FRAMES,
@@ -451,11 +454,11 @@ def main(argv=None):
             if m["color"]!=1 or m["exposure_us"]>1_000_000 or white_balance_codes(m)[1]!=100:
                 raise RuntimeError("Use RGB24, manual exposure up to 1000 ms, and green WB code 100")
             if (args.expect_gain is not None and m["gain"] != args.expect_gain
-                    or args.expect_wb is not None and white_balance_codes(m) != tuple(args.expect_wb)
-                    or args.expect_scene is not None and processing_codes(m)["scene"] != args.expect_scene):
-                raise RuntimeError("Delivered gain, WB or scene differs from the paired spectrum settings")
+                    or args.expect_wb is not None and white_balance_codes(m) != tuple(args.expect_wb)):
+                raise RuntimeError("Delivered gain or WB differs from the paired spectrum settings")
+            scene = require_scene(m, args.expect_scene)
             stationary = StationaryCamera(camera,initial)
-            run.update(initial_camera=m,scene=processing_codes(m)["scene"])
+            run.update(initial_camera=m,scene=scene,expected_scene_code=args.expect_scene)
             reference = initial.pixels.copy()
             rois = choose_rois(reference,args.roi,names)
             run["rois"] = dict(zip(names,rois,strict=True))

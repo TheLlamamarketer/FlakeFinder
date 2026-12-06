@@ -11,7 +11,9 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from flakefinder.hardware.camera import ConstantSettings, NikonCamera, processing_codes, white_balance_codes
+from flakefinder.hardware.camera import (
+    SCENE_PRESETS, ConstantSettings, NikonCamera, processing_codes, require_scene, white_balance_codes,
+)
 from flakefinder.workflows.focus_experiment import log_energy, save_png
 from flakefinder.imaging.images import frame_pair, read_image, write_json, write_tiff
 from flakefinder.storage.local_output import local_run_path
@@ -72,10 +74,6 @@ def sample_stats(pixels, args):
     return stats
 
 
-# DSCamFeature.h, ECamPresetsId. These are scene codes in CAM_ImageInfo.
-SCENE_PRESETS = {"default": 0, "wafer-ic": 16, "linear": 80}
-
-
 def white_balance_settings(args, rgb):
     if args.rb is not None:
         red_codes, blue_codes = ([args.rb[0]], [args.rb[1]])
@@ -90,12 +88,9 @@ def white_balance_settings(args, rgb):
 
 def check_requested_profile(metadata, args, result):
     expected = getattr(args, "expect_scene", None)
-    scene = processing_codes(metadata)["scene"]
     if expected is not None:
         result["expected_scene"] = expected
-        result["initial_scene_code"] = scene
-        if scene != SCENE_PRESETS[expected]:
-            raise RuntimeError(f"Expected {expected} scene code {SCENE_PRESETS[expected]}, received {scene}")
+        result["initial_scene_code"] = require_scene(metadata, SCENE_PRESETS[expected])
     expected_ms = getattr(args, "expect_ms", None)
     for label, wanted, actual in (
             ("WB", getattr(args, "expect_wb", None), white_balance_codes(metadata)),
@@ -359,8 +354,8 @@ def main(argv=None):
                 mode.add_argument("--blue-codes", type=int, nargs="+")
             elif name == "exposure":
                 mode.add_argument("--ms", type=float, nargs="+", required=True)
-            mode.add_argument("--expect-scene", choices=SCENE_PRESETS,
-                              help="Require the scene preset in delivered metadata")
+            mode.add_argument("--expect-scene", choices=SCENE_PRESETS, default="linear",
+                              help="Require the scene preset in delivered metadata (default: linear)")
             mode.add_argument("--expect-wb", type=int, nargs=3)
             mode.add_argument("--expect-gain", type=int)
             mode.add_argument("--expect-ms", type=float)

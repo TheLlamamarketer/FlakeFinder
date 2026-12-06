@@ -1,5 +1,16 @@
 [
   {
+    "name": "Quantitative camera acquisition",
+    "implementation": "flakefinder.hardware.camera.require_scene and ff capture, camera-series, spectra and flatfield",
+    "version": 1,
+    "input": "Original DS-Fi3 frame and its delivered CAM_ImageInfo header",
+    "parameters": "Linear scene code 80 by default, verified from delivered metadata",
+    "scope": "New quantitative acquisitions. Verify the exposure response within each working optical profile.",
+    "status": "Default verified offline; current deployment requires an attended camera check",
+    "evidence": "docs/scientific_evidence.md#camera-response-focus-and-spectral-contrast",
+    "limitation": "Scene readback alone supplies neither absolute reflectance nor linearity outside the measured range."
+  },
+  {
     "name": "Cross focus",
     "implementation": "flakefinder.workflows.focus_experiment / flakefinder.imaging.log_backends.grayscale_energy",
     "version": "e0f5e44",

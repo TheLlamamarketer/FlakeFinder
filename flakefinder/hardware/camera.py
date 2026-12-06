@@ -62,6 +62,11 @@ def white_balance_codes(metadata):
     return tuple(int.from_bytes(info[i:i+2], "little") for i in (124, 130, 126))
 
 
+# DSCamFeature.h, ECamPresetsId. These are delivered CAM_ImageInfo codes.
+SCENE_PRESETS = {"default": 0, "wafer-ic": 16, "linear": 80}
+LINEAR_SCENE = SCENE_PRESETS["linear"]
+
+
 def processing_codes(metadata):
     """Decode documented DS-Fi3 frame fields from DSCamImage.h."""
     info = bytes.fromhex(metadata["sdk_image_info_hex"])
@@ -70,6 +75,19 @@ def processing_codes(metadata):
               "hue": (120, 2, True), "saturation": (122, 2, True)}
     return {name: int.from_bytes(info[offset:offset+size], "little", signed=signed)
             for name, (offset, size, signed) in fields.items()}
+
+
+def require_scene(metadata, expected):
+    """Check the preset in original DS-Fi3 frame metadata."""
+    actual = recorded_profile(metadata)["processing"]["scene"]
+    if actual != expected:
+        names = {code: name for name, code in SCENE_PRESETS.items()}
+        label = names.get(expected, "requested")
+        raise RuntimeError(
+            f"Expected {label} scene code {expected}, received {actual}. "
+            "Select the requested scene in the Nikon camera panel, close the panel and repeat."
+        )
+    return actual
 
 
 def recorded_profile(metadata):

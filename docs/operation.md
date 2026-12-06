@@ -38,6 +38,14 @@ For the measured 50× two-frame speed, the exact settings behind it and the sepa
 
 `ff.ps1 surface MOUNT LAYOUT.json` evaluates completed stacks offline. The layout fields are `mounting_id`, a prespecified `max_holdout_error_um`, and `sites`. Each site provides `role` (`edge` or `interior`) and `stack` (the path to its acquisition journal relative to the layout). Mark roles from physical feature identity before fitting. Supply at least four distinct perimeter sites and an independent interior site within the fitted inlier hull. Both focus directions must be accepted. The fit stores source hashes, residuals, inliers, optical profile and holdout errors. Session status reports the result for that recorded mounting and profile. Live clearance, pose and plan approval remain prerequisites for motion.
 
+## Camera scene for quantitative acquisition
+
+Select **Linear (scene code 80)** in the Nikon camera panel, record the exposure, gain and white balance, and close the panel before opening FlakeFinder. `capture`, `camera-series`, `spectra` and `flatfield` require code 80 in the delivered DS-Fi3 header by default. A mismatched frame is rejected before it is saved as a measurement in that workflow. The software checks the delivered preset, so selecting it in the camera panel alone is insufficient.
+
+For a deliberately prepared comparison, pass `--expect-scene wafer-ic` to `capture` or `camera-series`, or `--expect-scene 16` to `spectra` or `flatfield`. Use `capture --expect-scene current` for a diagnostic image whose scene may be unknown. Focus and raster workflows keep their recorded profiles and check for mismatches where they consume an observation or approved plan. Acquire a new matching Linear observation and calibration before using a Linear focus or raster plan.
+
+Linear is the default for quantitative sensor response. Validate each intended optical profile with matched darks, repeat measurements at multiple unclipped exposures and residuals over the working interval. Record any clipping and keep illumination, gain, white balance and aperture fixed during the comparison. Calibrated reflectance, focus height and material thickness each need their own evidence. [Recorded camera response](scientific_evidence.md#camera-response-focus-and-spectral-contrast)
+
 ## Run and observe experiments
 
 | Command | Operation |
