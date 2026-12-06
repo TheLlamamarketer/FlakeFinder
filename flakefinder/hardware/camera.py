@@ -83,11 +83,35 @@ def require_scene(metadata, expected):
     if actual != expected:
         names = {code: name for name, code in SCENE_PRESETS.items()}
         label = names.get(expected, "requested")
-        raise RuntimeError(
-            f"Expected {label} scene code {expected}, received {actual}. "
-            "Select the requested scene in the Nikon camera panel, close the panel and repeat."
-        )
+        raise RuntimeError(f"Expected {label} scene code {expected}, received {actual}")
     return actual
+
+
+def first_scene_frame(camera, expected, timeout=10.0):
+    """Select the SDK preset if needed, then verify a fresh delivered frame."""
+    frame = camera.fresh_frame(timeout)
+    if expected is None:
+        return frame
+    before = recorded_profile(frame.metadata)
+    if before["processing"]["scene"] == expected:
+        return frame
+
+    camera.set_scene(expected)
+    selected = camera.fresh_frame(timeout)
+    require_scene(selected.metadata, expected)
+    after = recorded_profile(selected.metadata)
+    from flakefinder.runtime import event
+    event("camera_scene_selected", expected_scene_code=expected, before=before, delivered=after)
+
+    # A preset write can affect other controls. Require the operator to review
+    # those settings instead of silently adopting a different measurement profile.
+    changed = [key for key in before if key != "processing" and before[key] != after[key]]
+    if changed:
+        raise RuntimeError(
+            f"Nikon scene selection changed {', '.join(changed)}. "
+            "Review the delivered settings in FlakeFinder manual before repeating."
+        )
+    return selected
 
 
 def recorded_profile(metadata):
@@ -168,6 +192,12 @@ class NikonCamera:
         if type(code) is not int or not 100 <= code <= 6400:
             raise ValueError("Use a Nikon gain code in 100..6400")
         self._set_integer_features([(4, code)], "gain")
+
+    def set_scene(self, code):
+        """Request a public DS-Fi3 preset via ePresets (DSCamFeature.h)."""
+        if type(code) is not int or code not in SCENE_PRESETS.values():
+            raise ValueError(f"Unsupported scene code: {code}")
+        self._set_integer_features([(26, code)], "scene preset")
 
     def one_push_white_balance(self):
         self.command("CAM_CMD_ONEPUSH_WHITEBALANCE")

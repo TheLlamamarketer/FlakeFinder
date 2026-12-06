@@ -8,7 +8,7 @@ import shutil
 import numpy as np
 from PIL import Image
 
-from flakefinder.hardware.camera import LINEAR_SCENE, ConstantSettings, require_scene
+from flakefinder.hardware.camera import LINEAR_SCENE, ConstantSettings, first_scene_frame, require_scene
 from flakefinder.imaging.images import read_image, write_json, write_tiff
 from flakefinder.calibration.map_recipe import example, read_recipe, Z_TOL
 from flakefinder.calibration.objective_review import profile, verify_profile
@@ -100,8 +100,8 @@ def capture(args):
             count=5 if target["id"].startswith("center") or target["grid_rc"] in ([0,0],[1,0]) else 3
             burst=[]
             guard=ConstantSettings()
-            for _ in range(count):
-                frame=camera.fresh_frame()
+            for index in range(count):
+                frame = first_scene_frame(camera, args.expect_scene) if index == 0 else camera.fresh_frame()
                 guard.check(frame)
                 setting=profile(dict(metadata=frame.metadata,illumination=args.illumination))
                 if setting["color"]!=1 or list(frame.pixels.shape[1::-1])!=planned["frame_wh"]:
@@ -138,7 +138,7 @@ def main(argv=None):
     for field in ("mounting","illumination","region"):take.add_argument("--"+field,required=True)
     take.add_argument("--exclusive",action="store_true",required=True)
     take.add_argument("--expect-scene",type=int,choices=(16,LINEAR_SCENE),default=LINEAR_SCENE,
-                      help="Require the delivered scene code (default: 80, Linear)")
+                      help="Select and verify the Nikon scene code (default: 80, Linear)")
     args=parser.parse_args(argv)
     if args.command=="package-20x":package(args.archive,args.output)
     elif args.command=="apply":correct(args)

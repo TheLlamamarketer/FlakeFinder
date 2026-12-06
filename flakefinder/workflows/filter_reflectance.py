@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 
 from flakefinder.hardware.camera import (
-    LINEAR_SCENE, ConstantSettings, NikonCamera, processing_codes, require_scene, white_balance_codes,
+    LINEAR_SCENE, ConstantSettings, NikonCamera, first_scene_frame, processing_codes, require_scene, white_balance_codes,
 )
 from flakefinder.imaging.images import write_json, write_png, write_tiff
 from flakefinder.storage.local_output import local_run_path
@@ -412,7 +412,7 @@ def main(argv=None):
     parser.add_argument("--expect-gain",type=int)
     parser.add_argument("--expect-wb",type=int,nargs=3)
     parser.add_argument("--expect-scene",type=int,choices=(16,LINEAR_SCENE),default=LINEAR_SCENE,
-                        help="Require the delivered scene code (default: 80, Linear)")
+                        help="Select and verify the Nikon scene code (default: 80, Linear)")
     parser.add_argument("--fixed-profile",action="store_true",help="Keep delivered gain, WB and processing fixed")
     parser.add_argument("--maximize-ms",type=float,help="Search for unclipped exposure up to this cap (fixed profile only)")
     parser.add_argument("--frames",type=int,choices=range(3,17),default=LIGHT_FRAMES,
@@ -448,7 +448,7 @@ def main(argv=None):
     try:
         pause("Confirm 50x, same in-focus WSe2 flake, camera in manual RGB24 with trigger off, and no filter.")
         with NikonCamera() as camera:
-            initial = camera.fresh_frame()
+            initial = first_scene_frame(camera, args.expect_scene)
             ConstantSettings().check(initial)
             m = initial.metadata
             if m["color"]!=1 or m["exposure_us"]>1_000_000 or white_balance_codes(m)[1]!=100:

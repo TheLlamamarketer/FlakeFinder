@@ -48,7 +48,7 @@ Open the CSV in a spreadsheet. Filter by date, objective, mounting, illumination
 
 ## Start a microscope session on BOLOTIN18
 
-Run `doctor` to confirm the host and writable local acquisition root. Set the Nikon camera panel to Linear (scene 80) for the default capture below. FlakeFinder verifies the preset from the delivered frame. [Camera settings](operation.md#camera-scene-for-quantitative-acquisition) Close other camera and stage clients, check the installed objective and sample clearance, then create a session.
+Run `doctor` to confirm the host and writable local acquisition root. The default capture selects Linear (scene 80) through DSCam and verifies the preset from the delivered frame. [Camera settings](operation.md#camera-scene-for-quantitative-acquisition) Close other camera and stage clients, check the installed objective and sample clearance, then create a session.
 
 ```powershell
 $session = (.\ff.cmd session-new --note "My microscope session").Trim()

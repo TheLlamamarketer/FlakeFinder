@@ -40,7 +40,7 @@ def emit(value):
 
 def capture(directory,count,timeout, *, dll=None, index=None, raw=False, expect_scene='linear'):
     from flakefinder.hardware.camera import (
-        SCENE_PRESETS, ConstantSettings, NikonCamera, processing_codes, require_scene, white_balance_codes,
+        SCENE_PRESETS, ConstantSettings, NikonCamera, first_scene_frame, processing_codes, require_scene, white_balance_codes,
     )
     from flakefinder.imaging.images import write_tiff,write_json
     from .runtime import checkpoint,event
@@ -49,7 +49,7 @@ def capture(directory,count,timeout, *, dll=None, index=None, raw=False, expect_
     with NikonCamera(dll, index, retain_raw=raw) as camera:
         for i in range(count):
             segment=checkpoint(f'capture {i+1}/{count}',segmented=True)
-            frame=camera.fresh_frame(timeout)
+            frame = first_scene_frame(camera, expected, timeout) if i == 0 else camera.fresh_frame(timeout)
             if expected is not None:
                 require_scene(frame.metadata, expected)
             if revision!=segment:
@@ -130,7 +130,7 @@ def parser():
     p.add_argument('--index', type=int, help='Physical DS-Fi3 device index')
     p.add_argument('--raw', action='store_true', help='Also retain the complete original SDK buffer')
     p.add_argument('--expect-scene', choices=('linear','wafer-ic','default','current'), default='linear',
-                   help='Require the delivered Nikon scene (default: linear); current accepts any scene')
+                   help='Select and verify the Nikon scene (default: linear); current leaves it as configured')
     for name,help_text in [('edge-candidates','Find chip edges in a saved coarse overview for review'),
                            ('motion-envelope','Record operator-reviewed limits for a mounted chip'),
                            ('objective-calibration','Evaluate measured objective offsets from saved data'),

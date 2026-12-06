@@ -12,7 +12,7 @@ from types import SimpleNamespace
 import numpy as np
 
 from flakefinder.hardware.camera import (
-    SCENE_PRESETS, ConstantSettings, NikonCamera, processing_codes, require_scene, white_balance_codes,
+    SCENE_PRESETS, ConstantSettings, NikonCamera, first_scene_frame, processing_codes, require_scene, white_balance_codes,
 )
 from flakefinder.workflows.focus_experiment import log_energy, save_png
 from flakefinder.imaging.images import frame_pair, read_image, write_json, write_tiff
@@ -101,7 +101,7 @@ def check_requested_profile(metadata, args, result):
 
 
 def stationary(camera, args, out, result):
-    initial = camera.fresh_frame()
+    initial = first_scene_frame(camera, SCENE_PRESETS[getattr(args, "expect_scene", "linear")])
     metadata = initial.metadata
     ConstantSettings().check(initial)
     if metadata["color"] != 1:
@@ -214,7 +214,7 @@ def stability(camera, args, out, result, pending=None):
     guard = ConstantSettings()
     start = perf_counter()
     previous = None
-    frame = camera.fresh_frame()
+    frame = first_scene_frame(camera, SCENE_PRESETS[getattr(args, "expect_scene", "linear")])
     while True:
         metadata = frame.metadata
         try:
@@ -355,7 +355,7 @@ def main(argv=None):
             elif name == "exposure":
                 mode.add_argument("--ms", type=float, nargs="+", required=True)
             mode.add_argument("--expect-scene", choices=SCENE_PRESETS, default="linear",
-                              help="Require the scene preset in delivered metadata (default: linear)")
+                              help="Select the scene through the SDK and verify delivered metadata (default: linear)")
             mode.add_argument("--expect-wb", type=int, nargs=3)
             mode.add_argument("--expect-gain", type=int)
             mode.add_argument("--expect-ms", type=float)

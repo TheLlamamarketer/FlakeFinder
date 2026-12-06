@@ -1,10 +1,10 @@
 [
   {
     "name": "Quantitative camera acquisition",
-    "implementation": "flakefinder.hardware.camera.require_scene and ff capture, camera-series, spectra and flatfield",
+    "implementation": "flakefinder.hardware.camera.first_scene_frame and ff capture, camera-series, spectra and flatfield",
     "version": 1,
     "input": "Original DS-Fi3 frame and its delivered CAM_ImageInfo header",
-    "parameters": "Linear scene code 80 by default, verified from delivered metadata",
+    "parameters": "Linear scene code 80 requested through DSCam and verified from delivered metadata",
     "scope": "New quantitative acquisitions. Verify the exposure response within each working optical profile.",
     "status": "Default verified offline; current deployment requires an attended camera check",
     "evidence": "docs/scientific_evidence.md#camera-response-focus-and-spectral-contrast",
