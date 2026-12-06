@@ -16,6 +16,7 @@ from . import ownership
 from .workspace import ROOT
 
 _active = None
+supervisor = None
 _gate = threading.Lock()
 _last_preview = 0.
 _TERMINAL = {'completed','cancelled','failed'}
@@ -95,6 +96,9 @@ def checkpoint(operation, *, segmented=False):
     uid = _active['id']
     paused = False
     while True:
+        if supervisor and not ownership.alive(*supervisor):
+            _active['stopped']=True
+            raise Cancelled('Instrument service exited; inspect instrument state')
         with connection() as db:
             db.execute('BEGIN IMMEDIATE')
             row = db.execute('SELECT * FROM runs WHERE id=?',(uid,)).fetchone()
@@ -204,7 +208,7 @@ def run(label, directory, function, *, retain_owner=False, argv=None):
     ownership.join()
     try:
         directory.mkdir(parents=True,exist_ok=False)
-        uid=uuid.uuid4().hex
+        uid=os.environ.get('FLAKEFINDER_JOB_ID') or uuid.uuid4().hex
         _active=dict(id=uid,directory=directory)
         _last_preview=0.
         with connection() as db:
@@ -220,7 +224,9 @@ def run(label, directory, function, *, retain_owner=False, argv=None):
             with connection() as db:
                 db.execute("UPDATE runs SET status='running' WHERE id=?",(uid,))
             checkpoint('before hardware access',segmented=True)
-            result=function(directory)
+            from .telemetry import observe
+            with observe(publish,observed):
+                result=function(directory)
             if result not in (0,None):
                 raise RuntimeError(f'Workflow returned {result}')
             status='completed'

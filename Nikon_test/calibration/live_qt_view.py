@@ -967,6 +967,12 @@ class Viewer(QWidget):
 
 
 def run(args, app):
+    from flakefinder.ownership import reservation
+    with reservation():
+        return _run(args, app)
+
+
+def _run(args, app):
     output = args.output or local_run_path("viewer", getattr(args, "output_root", None))
     directory = new_run_directory(output).resolve()
     print(f"Live viewer output: {directory}\nClose NIS and other camera tests first. No images are saved automatically.",

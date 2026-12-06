@@ -185,7 +185,7 @@ class TangoXY:
             raise RuntimeError(f"Invalid Tango position response: {response!r}") from None
         if not np.isfinite(position).all():
             raise RuntimeError("Nonfinite Tango position")
-        from flakefinder.runtime import observed
+        from flakefinder.telemetry import observed
         observed('tango_native_position',position)
         return position
 

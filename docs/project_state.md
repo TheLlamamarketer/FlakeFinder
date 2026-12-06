@@ -23,3 +23,15 @@ The physical Wi-Fi and Ethernet counters on Hematite were sampled with psutil. I
 ## Next physical milestone
 
 On BOLOTIN18, qualify a single stationary capture through the new service and observer. Verify original pixels, metadata, clean shutdown and reservation behavior before exercising the new pause and reconnect path. Physical accessory readback and fresh mounting calibration can then be checked independently. The development host has supplied no new hardware qualification. [Attended qualification procedures](hardware_capabilities.md)
+
+## Status against the two reconstruction briefs
+
+The final offline suite passed 241 tests and 35 subtests on Hematite. This includes a real hidden observer window using a synthetic journal and separate-process service dispatch including session attachment. The last archive verification matched all 1,826 hashes. At the final review the host counter had measured about 50 MB, with five reset events recorded across the work and interruptions.
+
+| Requirement | Delivered or remaining |
+|---|---|
+| Preservation, repository inventory and local archive | Verified archive copies, baseline Git tag, migration map and restored-data tooling. The active tracked tree is about 96 MB. The Git object history remains local. |
+| Evidence review and scientific defaults | Nine dates indexed, Friday replay and optical comparisons reproduced. The repository records invalid fits and registration outcomes alongside successful measurements. |
+| Hardware ownership and attended workflow visibility | Allowlisted service, isolated worker, observer, preview, pause, cancellation and operator prompts exercised offline. The established interactive controls remain a separate service job. NIS and LabVIEW ownership still depend on operator coordination. |
+| Session and mounting initialization | Persistent chip identity, measured boundary tools, surface holdouts and session-linked experiment history. Historical optics values remain separate from current readback. |
+| Physical qualification and deployment | The local host is Hematite. BOLOTIN18 access is needed for new service/observer qualification, physical illumination identification, and any newly approved movements. Automatic BF/DF writes remain unqualified. |

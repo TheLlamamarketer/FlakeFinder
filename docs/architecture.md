@@ -4,7 +4,7 @@ The supported operating mode is a local checkout. `ff.ps1` and `python -m flakef
 
 | Component | State and responsibility |
 |---|---|
-| `flakefinder.service` | Owns one instrument reservation and accepts one live job at a time. Jobs are bound to a particular service process lifetime. Interrupted jobs are marked failed on the next service startup. |
+| `flakefinder.service` | Owns one instrument reservation and accepts one live job at a time. Each job runs in a supervised worker bound to a particular service process lifetime. Stationary capture has a watchdog for an unresponsive native call. A failed worker cannot receive a second job. Interrupted jobs are marked failed on the next service startup. |
 | `flakefinder.ownership` | SQLite transaction checks process ID and creation time, removes dead memberships and admits the owner and its spawned workers. Participating processes use one arbitration location independent of data roots. |
 | `flakefinder.runtime` | Records the workflow journal, serializes operator requests, checks viewer heartbeat at acquisition boundaries and publishes one reduced preview. Grouped coordinated moves reach their completion boundary before acknowledging pause. |
 | `flakefinder.observer` | Displays workflow status, segment number, image age, delivered camera fields and available timestamped readbacks. Sends pause, resume, cancel and operator responses. It has no device handles. |

@@ -11,11 +11,13 @@ By default, the checkout's parent contains `flakefinder-data` for new runs, `fla
 3. On the microscope, use `ff.ps1 manual` for the established stage, objective, camera and focus controls within the approved bounds. Close the manual control window before acquiring a workflow reservation.
 4. Use `ff.ps1 point --help` for stationary acquisition of a labeled feature and measured pose. Select an existing physical chip ID for a remount and give this placement a new mounting ID.
 5. Register the pose using `.\ff.ps1 register $session $chip $mount $support --point $pointDirectory`. The point journal must name the same mounting. Alternatively use `--xy-mm X Y` for approximate manual registration. Optional substrate and material labels describe the physical chip.
-6. Inspect `.\ff.ps1 session-show $session`. Add a stationary frame to the session with `.\ff.ps1 capture --session $session`.
+6. Inspect `.\ff.ps1 session-show $session` for mounting geometry, surface evidence and the last recorded update. Prefix an experiment with `--session $session` to attach its journal and output references. For example, run `.\ff.ps1 --session $session optics-status` or `.\ff.ps1 --session $session capture`. Earlier optics readings are labeled as historical. The `capture --session` spelling also works.
 
 ## Boundaries and focus
 
 For a prepared optics calibration and marked edge images, run `.\ff.ps1 boundary $mount $points $optics --objective 5`. The analyzer checks the mounting, objective, optical profile and rotary pose. Two sufficiently separated marks per side support corner inference. Partial geometry remains visible in session status.
+
+Use `edge-candidates OVERVIEW OUTPUT` to find perimeter candidates in a saved coarse overview. It reuses the measured image-to-stage transform and records whether the boundary came from the image fit or operator-confirmed corners. Review the output before using its edge targets. `objective-calibration`, `motion-envelope`, `raster-plan` and `route-plan` expose the existing preparation commands through the same launcher.
 
 `ff.ps1 stack --help` exposes the established single-site stack protocol. It checks the observed point, motion envelope, objective and measured pose. Select `--stationary` for a stationary acquisition policy at an objective outside the qualified fast-capture profile.
 

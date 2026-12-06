@@ -8,6 +8,14 @@ import uuid
 
 from .workspace import roots
 
+OFFLINE_WORKFLOWS = {
+    'edge-candidates': ('Nikon_test.monday_targets', 'find'),
+    'motion-envelope': ('Nikon_test.friday', 'envelope'),
+    'objective-calibration': ('Nikon_test.friday', 'objectives'),
+    'raster-plan': ('Nikon_test.predicted_raster', 'plan'),
+    'route-plan': ('Nikon_test.friday', 'route-plan'),
+}
+
 
 def emit(value):
     print(json.dumps(value,indent=2,ensure_ascii=True,allow_nan=False,default=str))
@@ -40,6 +48,8 @@ def capture(directory,count,timeout):
 
 def parser():
     root=argparse.ArgumentParser(prog='ff',description=__doc__)
+    root.add_argument('--session', dest='attached_session',
+                      help='Attach a live experiment or optics survey to an existing session')
     commands=root.add_subparsers(dest='command',required=True)
     for name,help_text in [('doctor','Inspect installed dependencies and storage offline'),
                            ('view','Open or reconnect the attended experiment observer'),
@@ -79,7 +89,12 @@ def parser():
     p.add_argument('--frames',type=int,default=1)
     p.add_argument('--timeout',type=float,default=10)
     p.add_argument('--session',help='Attach output to an existing session')
-    for name,help_text in [('manual','Open established interactive DS-Fi3 and stage controls'),
+    for name,help_text in [('edge-candidates','Find chip edges in a saved coarse overview for review'),
+                           ('motion-envelope','Record operator-reviewed limits for a mounted chip'),
+                           ('objective-calibration','Evaluate measured objective offsets from saved data'),
+                           ('raster-plan','Prepare a predicted raster from saved observations'),
+                           ('route-plan','Prepare a survey or revisit from saved observations'),
+                           ('manual','Open established interactive DS-Fi3 and stage controls'),
                            ('spectra','Acquire the existing filter-reflectance sequence'),
                            ('flatfield','Acquire an operator-positioned flat-field grid'),
                            ('camera-series','Measure stationary exposure, gain, white balance, noise or stability'),
@@ -93,13 +108,25 @@ def parser():
 
 def main(argv=None, *, in_service=False):
     argv=list(sys.argv[1:] if argv is None else argv)
+    if len(argv) >= 3 and argv[0] == '--session':
+        attached = argv[1]
+        argv = argv[2:]
+    else:
+        attached = None
     command=argv[0] if argv else None
-    forwarded=command in ('manual','point','stack','raster','route','camera-series','spectra','flatfield')
+    forwarded=command in OFFLINE_WORKFLOWS or command in (
+        'manual','point','stack','raster','route','camera-series','spectra','flatfield')
     a=parser().parse_args(argv[:1] if forwarded else argv)
     command=a.command
     from . import service
+    if attached and (command not in service.LIVE or command=='manual'):
+        parser().error('--session requires an experiment or optics survey')
+    if command in OFFLINE_WORKFLOWS:
+        from importlib import import_module
+        module, action = OFFLINE_WORKFLOWS[command]
+        return import_module(module).main([action,*argv[1:]]) or 0
     if command in service.LIVE and not in_service and not any(arg in ('--help','-h') for arg in argv):
-        return service.submit(argv)
+        return service.submit((['--session',attached] if attached else [])+argv)
     if command=='serve':
         service.serve()
     elif command=='service-status':
@@ -139,13 +166,13 @@ def main(argv=None, *, in_service=False):
                     sessions.register_point(db,a.session,a.chip,a.mount,a.support,a.point,a.substrate,a.material)
                 else:
                     sessions.register(db,a.session,a.chip,a.mount,a.support,a.xy_mm,a.substrate,a.material)
-                emit(sessions.status(db,a.session))
+                emit(sessions.describe(db,a.session))
             elif command=='boundary':
                 emit(sessions.boundary(db,a.mount,a.points,a.optics,a.objective))
             elif command=='surface':
                 emit(sessions.calibrate(db,a.mount,a.layout))
             else:
-                emit(sessions.status(db,a.session))
+                emit(sessions.describe(db,a.session))
     elif command=='view':
         from .observer import show
         show()
@@ -190,11 +217,13 @@ def main(argv=None, *, in_service=False):
             def workflow(directory):
                 return execute(args)
         location=roots()['data']
-        if getattr(a,'session',None):
-            from .sessions import database,status
+        session = attached or getattr(a,'session',None)
+        if session:
+            from .sessions import database, require_session
             with database() as db:
-                status(db,a.session)
-            location=location/'sessions'/a.session
+                require_session(db,session)
+            location=location/'sessions'/session
         run_dir=location/(command+'_'+datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:8])
-        print(run(command,run_dir,workflow,retain_owner=in_service,argv=argv))
+        journal_args = (['--session',attached] if attached else [])+argv
+        print(run(command,run_dir,workflow,retain_owner=in_service,argv=journal_args))
     return 0

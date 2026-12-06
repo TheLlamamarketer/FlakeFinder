@@ -25,7 +25,8 @@ from .motion import wait_at
 from .latency_trace import span
 from .z_diagnostics import open_owner, read_property
 from .nikon_dispatch import FocusDispatch
-from flakefinder.runtime import checkpoint, observed
+from flakefinder.runtime import checkpoint
+from flakefinder.telemetry import observed
 
 
 Z_FEEDBACK_MAX_AGE_S = .14

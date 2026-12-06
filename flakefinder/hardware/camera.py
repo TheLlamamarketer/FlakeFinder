@@ -18,7 +18,7 @@ import numpy as np
 
 from Nikon_test import probing as abi
 from flakefinder.trace import active_trace, span
-from flakefinder.runtime import publish
+from flakefinder.telemetry import frame_received
 
 
 @dataclass
@@ -317,7 +317,7 @@ class NikonCamera:
                                       access_errors_recovered_this_call=access_errors)
                 # Retain metadata only, not a full frame history.
                 self.last_frame = dict(frame.metadata)
-            publish(frame)
+            frame_received(frame)
             return frame
 
     def fresh_frame(self, timeout=10.0):

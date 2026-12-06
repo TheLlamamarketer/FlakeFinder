@@ -17,6 +17,12 @@ from .local_output import local_run_path
 
 
 def run(args):
+    from flakefinder.ownership import reservation
+    with reservation():
+        return _run(args)
+
+
+def _run(args):
     title = "FlakeFinder | Nikon DS-Fi3 live view (OpenCV)"
     # Prove a GUI can be created before opening hardware.
     cv2.namedWindow(title,cv2.WINDOW_AUTOSIZE)

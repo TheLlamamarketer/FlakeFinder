@@ -116,7 +116,9 @@ def calibrate(db,mount,layout):
         key = dict(objective=d['objective'],slot=d['objective_slot'],illumination=d['illumination'],
                    exposure_us=meta['exposure_us'],gain=meta['gain'],wb=white_balance_codes(meta),
                    processing=processing_codes(meta),sigma_px=d['log_sigma_px'],rotation=d['stage_rotation_deg'],
-                   rotation_unit=d['stage_rotation_unit_code'],backend=d['log_backend'],format=meta['color_format'])
+                   rotation_unit=d['stage_rotation_unit_code'],backend=d['log_backend'],format=meta['color_format'],
+                   gamma=d.get('gamma'), image_profile={name:meta.get(name) for name in
+                       ('width','height','mode','roi_left','roi_top','exposure_mode','trigger_mode')})
         if profile is not None and key != profile:
             raise ValueError('Stack acquisition or focus profiles differ')
         profile = key
@@ -155,17 +157,67 @@ def calibrate(db,mount,layout):
     return result
 
 
-def status(db,session):
-    if not db.execute('SELECT 1 FROM sessions WHERE id=?',(session,)).fetchone():
+def require_session(db,session):
+    row = db.execute('SELECT started,note FROM sessions WHERE id=?',(session,)).fetchone()
+    if row is None:
         raise ValueError('Unknown session')
+    return row
+
+
+def describe(db,session):
+    started,note = require_session(db,session)
+    folder = roots()['data']/'sessions'/session
+    workflows = []
+    latest = started
+    for path in sorted(folder.glob('*/events.jsonl')):
+        first = last = {}
+        survey = None
+        with path.open(encoding='utf8') as stream:
+            for line in stream:
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    # A concurrent reader may see the final line while it is written.
+                    if not line.endswith('\n'):
+                        break
+                    raise
+                first = first or row
+                last = row
+                if row.get('event')=='optics_readback':
+                    survey=row['readback']
+        if not first:
+            continue
+        state = last.get('event')
+        updated = datetime.fromtimestamp(last['time_unix'],timezone.utc).isoformat()
+        latest = max(latest,updated)
+        workflows.append(dict(directory=str(path.parent), workflow=first.get('workflow'),
+                              host=first.get('host'), argv=first.get('argv'), updated=updated,
+                              status=state if state in ('completed','cancelled','failed') else 'no_terminal_event',
+                              historical_optics_readback=survey))
+    for table in ('mounts','boundaries','surfaces'):
+        source = 'mounts' if table=='mounts' else f'{table} JOIN mounts ON mounts.id={table}.mount'
+        date = db.execute(f'SELECT max({table}.created) FROM {source} WHERE mounts.session=?',(session,)).fetchone()[0]
+        latest = max(latest,date or started)
+    return dict(id=session,created=started,last_update=latest,note=note,mounts=status(db,session),
+                workflows=workflows,current_hardware='requires live readback')
+
+
+def status(db,session):
+    require_session(db,session)
     result = []
-    for mount,chip,support,x,y in db.execute('SELECT id,chip,support,x_mm,y_mm FROM mounts WHERE session=?',(session,)):
+    for mount,chip,support,x,y,substrate,material in db.execute(
+            'SELECT mounts.id,chip,support,x_mm,y_mm,substrate,material FROM mounts '
+            'JOIN chips ON chips.id=mounts.chip WHERE session=? ORDER BY created,mounts.id',(session,)):
         surface = db.execute('SELECT profile,result FROM surfaces WHERE mount=? ORDER BY id DESC LIMIT 1',(mount,)).fetchone()
         row=db.execute('SELECT result FROM boundaries WHERE mount=? ORDER BY id DESC LIMIT 1',(mount,)).fetchone()
         perimeter=json.loads(row[0]) if row else {}
+        recorded_surface = json.loads(surface[1]) if surface else {}
         result.append(dict(boundary='four_sides' if perimeter.get('chip_to_stage') else
                            ('partial' if perimeter.get('verified_sides') else 'unmeasured'),mount=mount,chip=chip,support=support, approximate_xy_mm=[x,y],
-                           surface=json.loads(surface[1])['status'] if surface else 'unmeasured',
+                           substrate=substrate,material=material,
+                           boundary_evidence=perimeter or None,
+                           surface=recorded_surface.get('status','unmeasured'),
+                           surface_evidence=recorded_surface or None,
                            profile=json.loads(surface[0]) if surface else None,
                            current_hardware='requires live readback'))
     return result

@@ -1,5 +1,4 @@
 """Local single-owner dispatcher. A request belongs to exactly one server lifetime."""
-from contextlib import redirect_stderr, redirect_stdout
 import json
 import os
 from pathlib import Path
@@ -7,7 +6,6 @@ import socket
 import subprocess
 import sys
 import time
-import traceback
 import uuid
 
 import psutil
@@ -16,6 +14,15 @@ from .runtime import connection
 from .workspace import ROOT
 
 LIVE = {'capture','manual','point','stack','route','raster','optics-status','camera-series','spectra','flatfield'}
+
+
+def job_arguments(argv):
+    if not isinstance(argv,list):
+        raise ValueError('Invalid workflow arguments')
+    args = argv[2:] if len(argv) >= 3 and argv[0]=='--session' else argv
+    if not args or args[0] not in LIVE:
+        raise ValueError('Unknown live workflow')
+    return args
 
 
 def require_lab():
@@ -59,8 +66,65 @@ def stop():
         db.execute('UPDATE service SET requested_stop=1 WHERE id=1')
 
 
-def serve():
+def worker_command(uid):
+    return [sys.executable,'-m','flakefinder.service',uid]
+
+
+def execute_worker(uid):
     from .cli import main
+    from . import runtime
+    require_lab()
+    with connection() as db:
+        init(db)
+        job=db.execute('SELECT * FROM jobs WHERE id=?',(uid,)).fetchone()
+        server=live_server(db)
+    if (server is None or server['pid']!=os.getppid() or job is None or job['epoch']!=server['epoch']
+            or job['status']!='running'):
+        raise RuntimeError('No matching reservation from the running instrument service')
+    argv=json.loads(job['argv'])
+    job_arguments(argv)
+    ownership.join()
+    try:
+        runtime.supervisor=(server['pid'],server['birth'])
+        os.environ['FLAKEFINDER_JOB_ID']=uid
+        return main(argv,in_service=True) or 0
+    finally:
+        ownership.leave()
+
+
+def supervise(job,log):
+    argv=job_arguments(json.loads(job['argv']))
+    if argv[0]=='capture':
+        from .cli import parser
+        timeout=parser().parse_args(argv).timeout
+        watchdog=max(45.,min(timeout,120.)+30.)
+    else:
+        watchdog=None
+    with log.open('x',encoding='utf8') as stream:
+        env={**os.environ,'PYTHONUNBUFFERED':'1',
+             'PYTHONPATH':os.pathsep.join(filter(None,(str(ROOT),os.environ.get('PYTHONPATH'))))}
+        worker=subprocess.Popen(worker_command(job['id']),cwd=job['cwd'],stdout=stream,
+                                stderr=stream,stdin=subprocess.DEVNULL,env=env)
+        last_activity=time.monotonic()
+        previous=None
+        while worker.poll() is None:
+            time.sleep(.2)
+            if watchdog is None:
+                continue
+            with connection() as db:
+                row=db.execute('SELECT status,operation,revision FROM runs WHERE id=?',(job['id'],)).fetchone()
+            observed=tuple(row) if row else None
+            if observed!=previous or (row and row['status']=='paused'):
+                previous=observed
+                last_activity=time.monotonic()
+            if time.monotonic()-last_activity>watchdog and worker.poll() is None:
+                worker.terminate()
+                worker.wait(timeout=5)
+                raise TimeoutError('Stationary capture stopped responding. Native cleanup is unconfirmed.')
+        return worker.returncode
+
+
+def serve():
     require_lab()
     ownership.join()
     epoch=uuid.uuid4().hex
@@ -87,22 +151,21 @@ def serve():
                 time.sleep(.2)
                 continue
             code,error=2,None
-            previous=Path.cwd()
             log=ownership.state_dir()/(job['id']+'.log')
             try:
                 argv=json.loads(job['argv'])
-                if not isinstance(argv,list) or not argv or argv[0] not in LIVE:
-                    raise ValueError('Unknown live workflow')
-                os.chdir(job['cwd'])
-                with log.open('x',encoding='utf8',buffering=1) as stream, redirect_stdout(stream), redirect_stderr(stream):
-                    code=main(argv,in_service=True) or 0
+                job_arguments(argv)
+                code=supervise(job,log)
+                if code:
+                    error=f'Workflow worker exited with code {code}. Inspect the run journal.'
             except BaseException as exc:
                 error=repr(exc)
                 with log.open('a',encoding='utf8') as stream:
-                    traceback.print_exc(file=stream)
-            finally:
-                os.chdir(previous)
+                    print(error,file=stream)
             with connection() as db:
+                if code:
+                    db.execute("UPDATE runs SET status='failed',operation=?,updated=? WHERE id=? AND status "
+                               "NOT IN ('completed','cancelled','failed')",(error,time.time(),job['id']))
                 db.execute('UPDATE jobs SET status=?,result=?,error=? WHERE id=?',
                            ('completed' if code==0 else 'failed',int(code),error,job['id']))
     finally:
@@ -160,3 +223,7 @@ def submit(argv):
         if server is None or server['epoch']!=epoch:
             raise RuntimeError('Instrument service exited. Inspect recorded state before another experiment.')
         time.sleep(.3)
+
+
+if __name__=='__main__':
+    raise SystemExit(execute_worker(sys.argv[1]))

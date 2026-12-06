@@ -1,5 +1,6 @@
 """Exclusive local instrument ownership. Spawned workers inherit the owner's token."""
 import atexit
+from contextlib import contextmanager, closing
 import os
 from pathlib import Path
 import secrets
@@ -34,7 +35,7 @@ def join(directory=None):
         directory = Path(directory or state_dir())
         directory.mkdir(parents=True, exist_ok=True)
         path = directory/'instrument.sqlite3'
-        with sqlite3.connect(path, timeout=3) as db:
+        with closing(sqlite3.connect(path, timeout=3)) as db, db:
             db.execute('CREATE TABLE IF NOT EXISTS members(pid INTEGER PRIMARY KEY, birth REAL, token TEXT)')
             db.execute('BEGIN IMMEDIATE')
             active = set()
@@ -53,12 +54,23 @@ def join(directory=None):
         atexit.register(leave)
 
 
+@contextmanager
+def reservation():
+    already_owned = _joined is not None and _joined[1] == os.getpid()
+    join()
+    try:
+        yield
+    finally:
+        if not already_owned:
+            leave()
+
+
 def leave():
     global _joined
     with _guard:
         if _joined and _joined[1] == os.getpid():
             path,pid,token = _joined
-            with sqlite3.connect(path,timeout=3) as db:
+            with closing(sqlite3.connect(path,timeout=3)) as db, db:
                 db.execute('DELETE FROM members WHERE pid=? AND token=?',(pid,token))
             os.environ.pop(_TOKEN,None)
             _joined = None
