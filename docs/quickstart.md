@@ -8,7 +8,7 @@ Open PowerShell in the repository folder. If the machine has several Python inst
 .\ff.cmd methods
 ```
 
-Doctor reports the selected Python, dependency availability, and all four data roots. It leaves the instrument alone. On a new machine, use the workspace configuration example to point `history` at the date-named archive and `data` at a writable folder for new measurements. The lab environment also needs the dependencies in the `lab` group. [Workspace configuration example](../config/workspace.example.json) · [Dependency list](../pyproject.toml)
+Doctor reports the host, selected Python, dependency availability and all four data roots. On Hematite, use `history` for the copied lab sessions and a separate `data` folder for analysis products. On BOLOTIN18, set `data` to a writable local acquisition volume. The lab environment also needs the dependencies in the `lab` group. [Workstation storage](operation.md#storage-by-workstation) · [Configuration example](../config/workspace.example.json) · [Dependencies](../pyproject.toml)
 
 If you need to create the machine-local configuration, run these once and edit the copy.
 
@@ -24,6 +24,8 @@ Keep using the existing lab Python if Doctor reports the required modules. For a
 
 ## Open saved measurements
 
+Run this on Hematite to browse the local copies of the lab sessions.
+
 ```powershell
 .\ff.cmd view --saved
 ```
@@ -35,8 +37,9 @@ Use **Up** to move back a folder. You can also pass a saved folder, image or jou
 ## Replay an existing session
 
 ```powershell
-$out = ".local\replay-$(Get-Date -Format yyyyMMdd-HHmmssfff)"
-New-Item -ItemType Directory -Path $out | Out-Null
+$data = (.\ff.cmd doctor | ConvertFrom-Json).roots.data
+$out = Join-Path $data "analysis\replay-$(Get-Date -Format yyyyMMdd-HHmmssfff)"
+New-Item -ItemType Directory -Force -Path $out | Out-Null
 .\ff.cmd catalogue "$out\catalogue.csv"
 .\ff.cmd review-friday "$out\dec04-review.json"
 ```
@@ -45,7 +48,7 @@ Open the CSV in a spreadsheet. Filter by date, objective, mounting, illumination
 
 ## Start a microscope session on BOLOTIN18
 
-Close other camera and stage clients, check the installed objective and sample clearance, then create a session.
+Run `doctor` to confirm the host and writable local acquisition root. Close other camera and stage clients, check the installed objective and sample clearance, then create a session.
 
 ```powershell
 $session = (.\ff.cmd session-new --note "My microscope session").Trim()

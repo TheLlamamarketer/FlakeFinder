@@ -17,7 +17,7 @@ The superseded camera probe loop, stationary stack/grid acquisition, and legacy 
 ## Files outside the active source tree
 
 - `.local/workspace.json` holds this machine’s paths. `.local/transfer.json` records measured transfers. Scratch products under `.local` can be removed after the process that wrote them exits.
-- `flakefinder-data` is the default output for new acquisitions. `history` points to the existing date-organized microscope data on this computer.
-- `flakefinder-archive` and `hardware-reference` are sibling folders that preserve historical files. The archive manifest records their original locations and hashes. [Baseline archive manifest](inventory/archive.csv)
+- On BOLOTIN18, set `data` to a lab-local acquisition volume. On Hematite, `history` points to the date-organized copy of the microscope data and `data` receives offline analysis products. [Workstation storage](operation.md#storage-by-workstation)
+- On Hematite, `flakefinder-archive` and `hardware-reference` hold larger historical files and preserved vendor material. The archive manifest records their original locations and hashes. [Baseline archive manifest](inventory/archive.csv)
 
 See the operator guide for current commands. The dated lab reports preserve the circumstances and outcomes of each run, including failed attempts. [Operator guide](operation.md)

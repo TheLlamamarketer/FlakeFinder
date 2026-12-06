@@ -28,16 +28,13 @@ Use `manual` for the established live microscope controls. Use `view` to reconne
 
 ## Work with saved evidence
 
-Configure the historical data location once using `FLAKEFINDER_HISTORY` or the untracked `.local/workspace.json`. This computer already has a local configuration for the nine acquisition dates. New acquisitions use the separate `data` root. [Workspace configuration example](config/workspace.example.json)
+Hematite, the home computer, has local copies of nine acquisition dates. Configure `history` with `FLAKEFINDER_HISTORY` or the untracked `.local/workspace.json`. Set the microscope computer, BOLOTIN18, to its own writable local acquisition root. [Workstation storage](docs/operation.md#storage-by-workstation) · [Workspace configuration example](config/workspace.example.json)
 
 ```powershell
-.\ff.ps1 catalogue .local/new-catalogue.csv
-.\ff.ps1 review-friday .local/new-dec04-review.json
 .\ff.ps1 view --saved
-python -m pytest -q
 ```
 
-Use a new output filename for each replay. The catalogue points to original journals. The saved-data viewer opens the configured history and can display images, journals and diagnostic plots from a selected run. Large historical images, masks, instrument manuals and SDK examples are located using the checksum manifest. To verify the external snapshot or restore a historical subtree into the checkout for an older script, use the following commands. [Archive manifest](docs/inventory/archive.csv)
+The saved-data viewer opens the configured history and displays images, journals and diagnostic plots. Follow the [quickstart replay](docs/quickstart.md#replay-an-existing-session) to write a catalogue and Friday results to Hematite's analysis root. The [archive manifest](docs/inventory/archive.csv) locates preserved images, masks, instrument manuals and SDK examples by checksum. Use the following commands to verify the external snapshot or recover a historical subtree for an older script.
 
 ```powershell
 python -m tools.preserve_checkout verify

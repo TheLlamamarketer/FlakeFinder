@@ -1,10 +1,15 @@
 # Microscope operation and data layout
 
-## Storage
+## Storage by workstation
 
-The checkout holds source and documentation. Its untracked `.local/workspace.json` holds path settings, `.local/transfer.json` holds the transfer ledger, and `.local/scratch/` holds temporary development work. Open `flakefinder-archive` for historical files, `hardware-reference` for preserved vendor material, and `flakefinder-data` for new runs. Your dated lab data stays at the configured `history` location.
+| Workstation | Role | Storage |
+|---|---|---|
+| **Hematite**, the home computer | Review and replay copied lab sessions, run scientific analysis and retain larger datasets and references. | `history` points at the date-organized `FlakeFinder Data` collection. `data` is a separate writable root for analysis products. `archive` and `reference` hold the preserved repository snapshot and vendor files. |
+| **BOLOTIN18**, the microscope computer | Acquire original frames and journals, review run status and do the checks needed during the experiment. | Set `data` to a writable lab-local volume with enough free space for the planned run. Use `history` for any lab-local collections you need to replay. Keep the working calibration and references needed for acquisition. |
 
-By default, the checkout's parent contains `flakefinder-data` for new runs, `flakefinder-archive` for historical files, and `hardware-reference` for reference copies. The archived checkout is under `e0f5e44` in the latter two roots. A separate `history` location points at date-named lab acquisitions. Copy `config/workspace.example.json` to `.local/workspace.json` and edit the paths for each computer. Relative values resolve against the configuration file's directory. Environment variables `FLAKEFINDER_DATA`, `FLAKEFINDER_HISTORY`, `FLAKEFINDER_ARCHIVE` and `FLAKEFINDER_REFERENCE` override individual values. Restart an idle service after changing its configuration.
+Configure and verify `.local/workspace.json` separately on each computer. The example uses checkout-relative sibling folders. Relative paths resolve against the configuration file's directory. `FLAKEFINDER_DATA`, `FLAKEFINDER_HISTORY`, `FLAKEFINDER_ARCHIVE` and `FLAKEFINDER_REFERENCE` override the corresponding roots. Run `ff.cmd doctor` on that computer and check the host and resolved paths before writing a run. Use the lab-local acquisition volume when a command asks for an explicit output path. Restart the idle service after changing its configuration.
+
+After acquisition, copy the completed run and its journals, frame files and calibration dependencies to the date-organized collection on Hematite. Verify the copy while the lab originals are available. Each workstation has its own service database and each `data` root has its own `sessions.sqlite3`. Switching roots does not migrate sessions. `.local/scratch/` holds temporary outputs and `.local/transfer.json` tracks the home computer's measured transfers. [Repository and archive layout](repository_layout.md)
 
 ## Start a session and register a mounting
 
@@ -28,6 +33,8 @@ For a prepared optics calibration and marked edge images, run `.\ff.ps1 boundary
 Use `edge-candidates OVERVIEW OUTPUT` to find perimeter candidates in a saved coarse overview. It reuses the measured image-to-stage transform and records whether the boundary came from the image fit or operator-confirmed corners. Review the output before using its edge targets. `objective-calibration`, `motion-envelope`, `raster-plan` and `route-plan` expose the existing preparation commands through the same launcher.
 
 `ff.ps1 stack --help` exposes the established single-site stack protocol. It checks the observed point, motion envelope, objective and measured pose. Select `--stationary` for a stationary acquisition policy at an objective outside the qualified fast-capture profile.
+
+For the measured 50× two-frame speed, the exact settings behind it and the separate raster timing, see [Current acquisition performance](performance/README.md).
 
 `ff.ps1 surface MOUNT LAYOUT.json` evaluates completed stacks offline. The layout fields are `mounting_id`, a prespecified `max_holdout_error_um`, and `sites`. Each site provides `role` (`edge` or `interior`) and `stack` (the path to its acquisition journal relative to the layout). Mark roles from physical feature identity before fitting. Supply at least four distinct perimeter sites and an independent interior site within the fitted inlier hull. Both focus directions must be accepted. The fit stores source hashes, residuals, inliers, optical profile and holdout errors. Session status reports the result for that recorded mounting and profile. Live clearance, pose and plan approval remain prerequisites for motion.
 

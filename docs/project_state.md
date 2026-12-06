@@ -12,7 +12,7 @@ On BOLOTIN18 the service owns attended experiments, the observer displays report
 
 ## Repository and data
 
-Active hardware, viewer, science and workflow modules are under `flakefinder/`. Historical `Nikon_test`, `2d-finder`, `new_functions` and `optical_model` paths are retired. The baseline tag is `reconstruction-baseline-e0f5e44`. The external preservation snapshot contains 1,826 files verified against their original hashes. The historical Git objects remain in the original repository. `.local` stores machine settings, the network ledger and temporary outputs. New acquisitions use the configured `data` root and original lab measurements use `history`. [Repository layout](repository_layout.md) · [Archive manifest](inventory/archive.csv)
+Active hardware, viewer, science and workflow modules are under `flakefinder/`. Historical `Nikon_test`, `2d-finder`, `new_functions` and `optical_model` paths are retired. The baseline tag is `reconstruction-baseline-e0f5e44`. The external preservation snapshot contains 1,826 files verified against their original hashes. BOLOTIN18 writes new acquisitions to its lab-local `data` root. Hematite holds the date-organized copies for offline analysis and the larger preserved files and references. [Workstation storage](operation.md#storage-by-workstation) · [Archive manifest](inventory/archive.csv)
 
 The physical Wi-Fi and Ethernet transfer ledger lives at `.local/transfer.json`. Its sample includes other host applications. Counter resets leave gaps, and the ledger does not enforce a carrier limit.
 

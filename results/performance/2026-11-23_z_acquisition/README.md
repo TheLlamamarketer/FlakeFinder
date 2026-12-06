@@ -1,6 +1,6 @@
-# Nikon Z and DS-Fi3 latency measurements
+# Historical Nikon Z and DS-Fi3 measurements · 23 November 2026
 
-[Source review and benchmark results](../../../docs/performance/z_acquisition_latency/BENCHMARK_RESULTS.md)
+The files below preserve the original timing evidence. The [current performance summary](../../../docs/performance/README.md) documents the newer paired-frame results. The old source review and interpretation remain in Git at `8c0f55d` under `docs/performance/z_acquisition_latency/`.
 
 ## Archived BOLOTIN18 measurements replayed on Hematite
 
@@ -10,6 +10,6 @@
 
 ## Hematite software measurements
 
-- [Configuration](software/results.json), [run provenance](software/run.json), [distributions](software/trace_summary.json) and [raw trace](software/trace.jsonl) capture the offline timings. The ABI benchmark uses recorded pixels with a synthetic camera header, and the getter control uses a Python object.
+- [Configuration](software/results.json), [run provenance](software/run.json) and [distributions](software/trace_summary.json) describe the offline timings. The raw trace is preserved as `results/performance/2026-11-23_z_acquisition/software/trace.jsonl` under the baseline archive. The ABI benchmark uses recorded pixels with a synthetic camera header, and the getter control uses a Python object. [Archive manifest](../../../docs/inventory/archive.csv)
 
-Original image and metadata files are in the 20 November archive. Live component results will be written on BOLOTIN18 after normal ownership is confirmed. Physical motion requires the reviewed plan code.
+Original image and metadata files are in the 20 November archive.
