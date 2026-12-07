@@ -14,7 +14,7 @@ from flakefinder.workflows.recover_scan import plane_for
 from flakefinder.analysis.report import pyplot
 
 
-def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None, *, load_image=None):
+def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None, *, load_image=None, feather=False):
     """Stage registered RGB mosaic, retaining pixels nearest their own focus site in overlaps."""
     matrix = np.asarray(cfg["pixel_to_stage_um"])
     w, h = map(int, cfg["frame_wh"])
@@ -48,6 +48,9 @@ def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None, *, load_image
     covered = 0
     files = []
     coverage = np.ones((h,w), np.uint8)
+    if feather:
+        iy, ix = np.ogrid[:h,:w]
+        weights = (1 + np.minimum(np.minimum(ix,w-1-ix),np.minimum(iy,h-1-iy))).astype(np.float32)
     if load_image is None:
         def load_image(image):
             return read_image(source/image)
@@ -56,7 +59,11 @@ def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None, *, load_image
         left,top = bx*block,by*block
         bw,bh = np.minimum(size-[left,top],block)
         canvas = np.zeros((bh,bw,4),np.uint8)
-        distances = np.full((bh,bw),np.inf,np.float32)
+        if feather:
+            weights_sum = np.zeros((bh,bw),np.float32)
+            rgb_sum = np.zeros((bh,bw,3),np.float32)
+        else:
+            distances = np.full((bh,bw),np.inf,np.float32)
         for site,translation,(x0,y0,x1,y1) in sources:
             x0,y0 = max(left,x0),max(top,y0)
             x1,y1 = min(left+bw,x1),min(top+bh,y1)
@@ -67,6 +74,12 @@ def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None, *, load_image
             tile = cv2.warpAffine(rgb, transform, (x1-x0,y1-y0), borderMode=cv2.BORDER_REPLICATE)
             mask = cv2.warpAffine(coverage, transform, (x1-x0,y1-y0),
                                   flags=cv2.INTER_NEAREST).astype(bool)
+            if feather:
+                weight = cv2.warpAffine(weights,transform,(x1-x0,y1-y0)) * mask
+                region = (slice(y0-top,y1-top), slice(x0-left,x1-left))
+                weights_sum[region] += weight
+                rgb_sum[region] += weight[...,None]*tile
+                continue
             fx, fy = scale@(np.array(site["cross_xy_um"])-origin)
             yy, xx = np.ogrid[y0:y1,x0:x1]
             distance = (xx-fx)**2+(yy-fy)**2
@@ -76,6 +89,10 @@ def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None, *, load_image
             patch[use,:3] = tile[use]
             patch[use,3] = 255
             previous[use] = distance[use]
+        if feather:
+            visible = weights_sum > 0
+            canvas[visible,:3] = np.rint(rgb_sum[visible] / weights_sum[visible,None]).clip(0,255).astype(np.uint8)
+            canvas[visible,3] = 255
         count = np.count_nonzero(canvas[...,3])
         if count:
             fname = "mosaic.png" if tile_size is None else f"tile_r{by}_c{bx}.png"
@@ -88,7 +105,7 @@ def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None, *, load_image
     return dict(top_left_xy_um=origin.tolist(), um_per_preview_pixel=pitch, um_per_pixel=pitch,
                 width_px=int(size[0]), height_px=int(size[1]), axes="right +X, up +Y",
                 covered_fraction=float(covered/(int(size[0])*int(size[1]))), files=files,
-                block_size_px=tile_size, resampling="bilinear from nearest field center")
+                block_size_px=tile_size, resampling="bilinear, feathered overlap" if feather else "bilinear from nearest field center")
 
 
 def export_png(directory, layout, output):

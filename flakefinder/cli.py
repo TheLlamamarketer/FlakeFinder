@@ -9,6 +9,7 @@ import uuid
 from .workspace import roots
 
 OFFLINE_WORKFLOWS = {
+    'mosaic-repair': ('flakefinder.analysis.small_mosaic', 'repair'),
     'edge-candidates': ('flakefinder.workflows.monday_targets', 'find'),
     'motion-envelope': ('flakefinder.workflows.friday', 'envelope'),
     'objective-calibration': ('flakefinder.workflows.friday', 'objectives'),
@@ -146,7 +147,8 @@ def parser():
     p.add_argument('--raw', action='store_true', help='Also retain the complete original SDK buffer')
     p.add_argument('--expect-scene', choices=('linear','wafer-ic','default','current'), default='linear',
                    help='Select and verify the Nikon scene (default: linear); current leaves it as configured')
-    for name,help_text in [('edge-candidates','Find chip edges in a saved coarse overview for review'),
+    for name,help_text in [('mosaic-repair','Validate and rebuild a small saved grid offline'),
+                           ('edge-candidates','Find chip edges in a saved coarse overview for review'),
                            ('motion-envelope','Record operator-reviewed limits for a mounted chip'),
                            ('objective-calibration','Evaluate measured objective offsets from saved data'),
                            ('raster-plan','Prepare a predicted raster from saved observations'),

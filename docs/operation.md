@@ -34,6 +34,8 @@ For a prepared optics calibration and marked edge images, run `.\ff.ps1 boundary
 
 Use `chip-init-plan MOUNT OVERVIEW OUTPUT` for a registered approximate mounting and a completed saved overview. It calculates the footprint, groups primary and reserve perimeter candidates, and can propose interior crosses from a supplied template. Review `targets.png` and `initialization-plan.json` before using any candidate. The plan carries no motion approval.
 
+Use `mosaic-repair --help` to validate and rebuild a small saved grid with corroborated image overlaps. The rebuilt preview and residuals go into a new output directory. [7 December replay](lab/reports/2026-12-07_OFFLINE_REVIEW.md)
+
 Use `edge-candidates OVERVIEW OUTPUT` to find perimeter candidates in a saved coarse overview. It reuses the measured image-to-stage transform and records whether the boundary came from the image fit or operator-confirmed corners. Review the output before using its edge targets. `objective-calibration`, `motion-envelope`, `raster-plan` and `route-plan` expose the existing preparation commands through the same launcher.
 
 `ff.ps1 stack --help` exposes the established single-site stack protocol. It checks the observed point, motion envelope, objective and measured pose. The command requires the qualified 50× fast-capture profile and stops before motion if the setup is incompatible. For two-frame heights, it saves the pixel average and records both source frame identifiers.

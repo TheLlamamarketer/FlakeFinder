@@ -244,6 +244,12 @@ def test_friday_cli_workflow_acquires_and_revisits(tmp_path, monkeypatch):
                 for row in recorded["frames"]:
                     assert row["metadata"]["pixel_processing"] == "mean_rgb_pixels"
                     assert len(row["metadata"]["source_frames"]) == 2
+    scope.place(20, scope.origin+scope.offsets[20])
+    point(20, taught/"20/stationary-point", "explicit stationary reference", "--box", 76, 76, 41, 41)
+    output = taught/"20/stationary-reference"
+    ff("stack", taught/"20/stationary-point", output, "--half", 1., "--step", .5,
+       "--envelope", tmp_path/"local-20.json", "--stationary", "--approve-motion")
+    assert map_recipe.read_recipe(output/"stack.json")["sweep_frame_selection"] == "stationary_pair"
     ff("objectives", taught, optics, "--magnifications", 50, 20)
     optical_json = optics/"objectives.json"
     optical = map_recipe.read_recipe(optical_json)
