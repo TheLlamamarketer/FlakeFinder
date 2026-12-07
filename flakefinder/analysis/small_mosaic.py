@@ -49,6 +49,28 @@ def local_transform(centers_um, nominal, pairs):
     )
 
 
+def fit_grid(load_rgb, centers, nominal, *, grid=None):
+    """Match neighboring source fields and qualify a local pixel-to-stage transform."""
+    centers, nominal = np.asarray(centers,float), np.asarray(nominal,float)
+    if centers.ndim != 2 or centers.shape[1] != 2 or not np.isfinite(centers).all():
+        raise ValueError("Supply finite XY readback for every grid tile")
+    if nominal.shape != (2,2) or not np.isfinite(nominal).all() or np.linalg.cond(nominal) > 10:
+        raise ValueError("Supply a finite, well-conditioned nominal transform")
+    positions = np.linalg.solve(2*nominal,(centers-centers[0]).T).T
+
+    @lru_cache(maxsize=len(centers))
+    def tile(index):
+        return prepare_image(load_rgb(index))
+
+    neighbors = side_neighbors(centers/1000 if grid is None else grid)
+    pairs, rejected = correspondence(tile,positions,neighbors,search=145,patch=96)
+    matrix, scores = local_transform(centers,nominal,pairs)
+    return matrix, dict(status="validated", selected="local_transform", corroborated_pairs=len(pairs),
+                        rejected_pairs=rejected, locked_test_pairs=len(pairs),
+                        method="leave-one-neighbor-pair-out transform validation",
+                        **scores), pairs
+
+
 def repair(layout_path, calibration_path, output, nominal_scale=1.):
     if output.resolve().is_relative_to(layout_path.parent.resolve()):
         raise ValueError("Store the rebuilt mosaic outside the acquisition folder")
@@ -58,29 +80,17 @@ def repair(layout_path, calibration_path, output, nominal_scale=1.):
         raise ValueError("Use a saved 4-16 tile grid and a positive nominal calibration scale")
     source = layout_path.parent
     nominal = np.asarray(read_recipe(calibration_path)["pixel_to_stage_um"],float)*nominal_scale
-    if nominal.shape != (2,2) or not np.isfinite(nominal).all() or np.linalg.cond(nominal) > 10:
-        raise ValueError("Supply a finite, well-conditioned nominal transform")
-    centers = np.asarray([site["stage_xy_um"] for site in sites],float)
-    if centers.shape != (len(sites),2) or not np.isfinite(centers).all():
-        raise ValueError("Supply finite XY readback for every grid tile")
+    centers = [site["stage_xy_um"] for site in sites]
     wh = read_image(source/sites[0]["image"]).shape[1::-1]
-    positions = np.linalg.solve(2*nominal,(centers-centers[0]).T).T
-
-    @lru_cache(maxsize=len(sites))
-    def tile(index):
-        return prepare_image(read_image(source/sites[index]["image"]))
-
-    neighbors = side_neighbors(centers/1000)
-    pairs, rejected = correspondence(tile,positions,neighbors,search=145,patch=96)
-    matrix, scores = local_transform(centers,nominal,pairs)
+    matrix, scores, pairs = fit_grid(lambda index: read_image(source/sites[index]["image"]),centers,nominal)
     output.mkdir(parents=True,exist_ok=False)
     record = dict(schema_version=1, purpose="display mosaic with local overlap-validated alignment",
-                  tiles=len(sites), corroborated_pairs=len(pairs), rejected_pairs=rejected,
+                  tiles=len(sites), corroborated_pairs=len(pairs), rejected_pairs=scores["rejected_pairs"],
                   nominal_matrix_um_per_px=nominal.tolist(), effective_matrix_um_per_px=matrix.tolist(),
                   registration=scores, matches=pairs, sites=sites,
                   original_layout_sha256=hashlib.sha256(layout_path.read_bytes()).hexdigest())
     record["layout"] = mosaic(source,output,sites,dict(pixel_to_stage_um=matrix.tolist(),frame_wh=list(wh)),
-                              feather=True)
+                              feather=True, register_grid=False)
     write_json(output/"layout.json",record)
     return record
 

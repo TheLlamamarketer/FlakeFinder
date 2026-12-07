@@ -181,26 +181,24 @@ def build(args):
                 focus_target_type=target_type,focus_require_five=args.require_five,
                 kind=args.kind if candidates is not None else None, template=template,
                 grid_axes=args.grid, png_compression=0 if args.png_compression is None else args.png_compression,
-                capture_guard=args.guard)
+                capture_guard="standard")
     if getattr(args, "image_format", None) == "png" or args.png_compression is not None:
         raise ValueError("New raster plans save TIFF. Convert losslessly after acquisition.")
     plan["image_format"] = "tiff"
-    if getattr(args, "retry_unstable_pair", False):
-        plan["retry_unstable_pair"] = True
-    coordinated = getattr(args, "coordinated", None)
-    if coordinated is None and not targeted and args.guard == "standard":
-        coordinated = coordinated_plan_supported(plan)
-    if coordinated:
-        plan["coordinated"] = True
-        plan["capture_guard"] = "next"
-        plan["skip_early_frame"] = True
-    if coordinated or getattr(args, "background_writes", False):
-        plan["background_writes"] = True
+    apply_raster_policy(plan, unattended=getattr(args, "unattended", False))
     if args.output.exists():
         raise FileExistsError(args.output)
     check(plan)
     write_json(args.output, plan)
     show(plan)
+
+
+def apply_raster_policy(plan, *, unattended=False):
+    """Select the qualified motion and storage policy before route approval."""
+    if not (plan.get("focus_half_um") or plan.get("direction_diagnostic")):
+        plan["background_writes"] = True
+    if not unattended and not plan.get("kind") and coordinated_plan_supported(plan):
+        plan.update(coordinated=True, capture_guard="next", skip_early_frame=True)
 
 
 def check(plan):
@@ -362,26 +360,6 @@ def show(plan):
           "Measure sustained throughput with the exact-mode pilot.")
 
 
-def speed_plan(args):
-    base = read_recipe(args.baseline)
-    check(base)
-    if base.get("image_format") != "tiff" or getattr(args,"png_compression",None) is not None:
-        raise ValueError("A new speed comparison requires a TIFF baseline")
-    start = observation(args.start)
-    check_pose(start,base["start"])
-    if (start["objective"]!=base["start"]["objective"] or start["mounting_id"]!=base["start"]["mounting_id"]
-            or start["slot"]!=base["start"]["slot"] or profile(start)!=base["profile"]
-            or not 12<=args.count<=20 or base.get("focus_half_um")):
-        raise ValueError("Use the identical reviewed start, objective, profile and ordinary raster for timing")
-    if args.output.exists():
-        raise FileExistsError(args.output)
-    variant = dict(base,start=start,sites=base["sites"][:args.count],capture_guard=args.guard,
-                   speed_baseline=approval(base),made_utc=utc())
-    check(variant)
-    write_json(args.output,variant)
-    show(variant)
-
-
 def fresh_pose(xy, z, verify):
     started = monotonic()
     pose = read_pose(xy, z, verify)
@@ -500,7 +478,7 @@ def validate_focus(scan, plan, site, folder, predicted_pair, pose, template=None
                                   target_type=plan.get("focus_target_type","generic"),require_five=plan.get("focus_require_five",False),
                                   roi=roi, half_range=half, step=plan.get("focus_step_um",.2), tolerance=Z_TOL, timeout=10.,
                                   z_min=cfg["z_bounds_um"][0], z_max=cfg["z_bounds_um"][1],
-                                  upward_only=True, repeats=2, fast_short_moves=True, command_units_per_um=Z_SCALE)
+                                  upward_only=True, repeats=2, continuous_requested=True, command_units_per_um=Z_SCALE)
 
     def verify_xy():
         live = fresh_pose(scan.xy, scan.z, scan.verify)
@@ -851,13 +829,9 @@ def main(argv=None):
     p.add_argument("--native-area", action="store_true", help="Area coordinates are in the active objective")
     p.add_argument("--overlap", type=float, default=.2)
     p.add_argument("--grid", choices=("stage","camera"), default="stage", help="Grid axes (default: stage)")
-    p.add_argument("--guard",choices=("standard","pinned"),default="standard")
     p.add_argument("--image-format", choices=("tiff",), help="Lossless original frame format (TIFF)")
-    p.add_argument("--retry-unstable-pair", action="store_true",
-                   help="Experimental stationary screen and at most one extra frame")
-    p.add_argument("--coordinated", action=argparse.BooleanOptionalAction,
-                   help="Overlap verified XY and Z and take the next pair (automatic for qualified raster plans)")
-    p.add_argument("--background-writes", action="store_true", help="Overlap lossless pair writes with the next move")
+    p.add_argument("--unattended", action="store_true",
+                   help="Prepare a plan that can undergo the attended pilot for unattended acquisition")
     p.add_argument("--png-compression", type=int, choices=(0,1,3),help=argparse.SUPPRESS)
     p.add_argument("--approach", type=float, default=0.)
     p.add_argument("--focus-half", type=float, help="Local focus calibration half-width at each target")
@@ -888,12 +862,6 @@ def main(argv=None):
     p.add_argument("destination",type=Path)
     p.add_argument("--archive-png", action="store_true")
     p.add_argument("--flatfield-profile", type=Path)
-    p = sub.add_parser("speed-plan")
-    for name in ("baseline","start","output"):
-        p.add_argument(name,type=Path)
-    p.add_argument("--count",type=int,default=16)
-    p.add_argument("--guard",choices=("standard","pinned","next"),default="pinned")
-    p.add_argument("--png-compression",type=int,choices=(0,1,3),help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.command == "plan":
         build(args)
@@ -904,8 +872,6 @@ def main(argv=None):
         if not 1<=args.minutes<=55:
             parser.error("Use a window from 1 to 55 minutes")
         print(json.dumps(lunch_budget(run["plan"],run,args.run,args.minutes)))
-    elif args.command == "speed-plan":
-        speed_plan(args)
     elif args.command == "storage":
         plan = read_recipe(args.plan)
         check(plan)

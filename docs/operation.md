@@ -34,11 +34,11 @@ For a prepared optics calibration and marked edge images, run `.\ff.ps1 boundary
 
 Use `chip-init-plan MOUNT OVERVIEW OUTPUT` for a registered approximate mounting and a completed saved overview. It calculates the footprint, groups primary and reserve perimeter candidates, and can propose interior crosses from a supplied template. Review `targets.png` and `initialization-plan.json` before using any candidate. The plan carries no motion approval.
 
-Use `mosaic-repair --help` to validate and rebuild a small saved grid with corroborated image overlaps. The rebuilt preview and residuals go into a new output directory. [7 December replay](lab/reports/2026-12-07_OFFLINE_REVIEW.md)
+Small mosaics now check and use corroborated image overlaps automatically during normal rendering. The layout records alignment evidence and identifies stage placement when matches are insufficient. Use `mosaic-repair --help` to reprocess a standalone saved grid. [7 December replay](lab/reports/2026-12-07_OFFLINE_REVIEW.md)
 
 Use `edge-candidates OVERVIEW OUTPUT` to find perimeter candidates in a saved coarse overview. It reuses the measured image-to-stage transform and records whether the boundary came from the image fit or operator-confirmed corners. Review the output before using its edge targets. `objective-calibration`, `motion-envelope`, `raster-plan` and `route-plan` expose the existing preparation commands through the same launcher.
 
-`ff.ps1 stack --help` exposes the established single-site stack protocol. It checks the observed point, motion envelope, objective and measured pose. The command requires the qualified 50× fast-capture profile and stops before motion if the setup is incompatible. For two-frame heights, it saves the pixel average and records both source frame identifiers.
+`ff.ps1 stack --help` exposes the established single-site stack protocol. It checks the observed point, motion envelope, objective and measured pose. The stack selects its acquisition timing from the objective, delivered camera settings and requested Z step. The qualified 50× setup uses the continuous two-frame acquisition. Other profiles use their required settling and frame checks. For two-frame heights, it saves the pixel average and records both source frame identifiers.
 
 For the measured 50× two-frame speed, the exact settings behind it and the separate raster timing, see [Current acquisition performance](performance/README.md).
 
@@ -68,7 +68,7 @@ Linear is the default for quantitative sensor response. Validate each intended o
 | `route`, `raster` | Existing prepared survey/revisit or predicted-raster plan |
 | `service-status`, `service-stop` | Inspect the local owner or stop it while idle |
 
-Pass `--help` to the chosen command for its required inputs. The camera and stage checks in the original workflows remain in effect. The service serializes live requests on the lab host. Commands and status use a local SQLite database. A spawned hardware worker inherits the reservation. Closing the observer leaves the service running. A missing observer requests a pause at the next instrumented checkpoint. Preview frames show their age. The readback display includes only fields reported by the running hardware path.
+Pass `--help` to the chosen command for its required inputs. The camera and stage checks in the original workflows remain in effect. New raster plans select coordinated XY/Z acquisition where the objective, exposure and route qualify. Select `--unattended` for plans intended to proceed through the attended pilot to unattended acquisition. The service serializes live requests on the lab host. Commands and status use a local SQLite database. A spawned hardware worker inherits the reservation. Closing the observer leaves the service running. A missing observer requests a pause at the next instrumented checkpoint. Preview frames show their age. The readback display includes only fields reported by the running hardware path.
 
 Pause and cancel take effect at operation boundaries. During an accepted capture resume the software starts a new numbered segment and records its settings. Motion workflows require a fresh start after a pause when the complete prior pose and optical state cannot be reverified. A software stop is a scheduling action. Use the instrument controls if physical motion continues. Operator prompts for filters or flat-field positions appear in the observer.
 

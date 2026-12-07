@@ -119,8 +119,8 @@ def ff(*args):
     assert friday.main([str(arg) for arg in args]) == 0
 
 
-@pytest.mark.parametrize("stationary", [False, True])
-def test_standalone_stack_selects_verified_path(tmp_path, monkeypatch, stationary):
+@pytest.mark.parametrize("step", [".2", ".3"])
+def test_standalone_stack_selects_verified_path(tmp_path, monkeypatch, step):
     scope = SyntheticMicroscope([SyntheticMicroscope.origin])
     scope.bounds = (599., 601.)
 
@@ -148,14 +148,14 @@ def test_standalone_stack_selects_verified_path(tmp_path, monkeypatch, stationar
     monkeypatch.setitem(recover_scan.CONTINUOUS_CAMERA, "width", scope.width)
     monkeypatch.setitem(recover_scan.CONTINUOUS_CAMERA, "height", scope.width)
     args = stack_parser().parse_args([
-        "--half-range", ".6", "--step", ".2", "--z-min", "599", "--z-max", "601",
-        "--allow-motion", "--output-root", str(tmp_path), *(["--stationary"] if stationary else []),
+        "--half-range", ".6", "--step", step, "--z-min", "599", "--z-max", "601",
+        "--allow-motion", "--output-root", str(tmp_path),
     ])
     assert focus_experiment.main(args) == 0
     run = map_recipe.read_recipe(next(tmp_path.glob("*/stack.json")))
-    assert run["sweep_frame_selection"] == ("stationary_pair" if stationary else "continuous_pair")
-    fast = [row for row in run["frames"] if row["fast_block"] is not None]
-    assert len(fast) == (0 if stationary else 24)
+    assert run["sweep_frame_selection"] == "continuous_pair"
+    blocks = [row for row in run["frames"] if row["continuous_block"] is not None]
+    assert len(blocks) == 2*2*(round(1.2/float(step))+1)
 
 
 def test_friday_cli_workflow_acquires_and_revisits(tmp_path, monkeypatch):
@@ -203,26 +203,11 @@ def test_friday_cli_workflow_acquires_and_revisits(tmp_path, monkeypatch):
             if label in ("A0", "A1"):
                 stack = folder/f"{label}_stack"
                 if mag == 20:
-                    if label == "A0":
-                        with monkeypatch.context() as no_motion:
-                            no_motion.setattr(scope, "move", lambda *_a, **_kw: pytest.fail("Unexpected Z motion"))
-                            with pytest.raises(RuntimeError, match="objective_not_qualified"):
-                                ff("stack", folder/label, folder/"rejected_stack", "--half", 1.2,
-                                   "--step", .2, "--envelope", envelope, "--approve-motion")
-                    # Replay a synthetic archived 20× stack for the downstream calibration.
-                    observed = map_recipe.read_recipe(folder/label/"observation.json")
-                    context = {key: observed[key] for key in ("mounting_id", "stage_mm", "stage_rotation_deg",
-                                                              "stage_rotation_unit_code")}
-                    synthetic_options = stack_parser().parse_args([
-                        "--half-range", "4", "--step", ".5", "--sigma", str(map_recipe.FRIDAY_LOG_SIGMA_PX),
-                        "--z-min", str(zrange[0]), "--z-max", str(zrange[1]), "--allow-motion",
-                    ])
-                    synthetic_options.objective = mag
-                    synthetic_options.objective_slot = observed["slot"]
-                    scope.bounds = zrange
-                    stack.mkdir()
-                    archived = focus_experiment.collect(scope, scope, synthetic_options, stack, context=context)
-                    assert archived["status"] == "complete"
+                    ff("stack", folder/label, stack, "--half", 4., "--step", .5,
+                       "--envelope", envelope, "--approve-motion")
+                    recorded = map_recipe.read_recipe(stack/"stack.json")
+                    assert recorded["sweep_frame_selection"] == "stationary_pair"
+                    assert recorded["sweep_selection_reason"] == "objective_not_qualified"
                     continue
                 ff("stack", folder/label, stack, "--half", 1.2, "--step", .2,
                    "--envelope", envelope, "--approve-motion",
@@ -239,17 +224,11 @@ def test_friday_cli_workflow_acquires_and_revisits(tmp_path, monkeypatch):
                 assert not list(stack.glob("full_*")) and list(stack.glob("roi_*.tif"))
                 recorded = map_recipe.read_recipe(stack/"stack.json")
                 assert recorded["sweep_frame_selection"] == "continuous_pair"
-                assert all(row["fast_block"] is not None for row in recorded["frames"])
+                assert all(row["continuous_block"] is not None for row in recorded["frames"])
                 assert len(recorded["frames"]) == len(list(stack.glob("roi_*.tif"))) == 26
                 for row in recorded["frames"]:
                     assert row["metadata"]["pixel_processing"] == "mean_rgb_pixels"
                     assert len(row["metadata"]["source_frames"]) == 2
-    scope.place(20, scope.origin+scope.offsets[20])
-    point(20, taught/"20/stationary-point", "explicit stationary reference", "--box", 76, 76, 41, 41)
-    output = taught/"20/stationary-reference"
-    ff("stack", taught/"20/stationary-point", output, "--half", 1., "--step", .5,
-       "--envelope", tmp_path/"local-20.json", "--stationary", "--approve-motion")
-    assert map_recipe.read_recipe(output/"stack.json")["sweep_frame_selection"] == "stationary_pair"
     ff("objectives", taught, optics, "--magnifications", 50, 20)
     optical_json = optics/"objectives.json"
     optical = map_recipe.read_recipe(optical_json)

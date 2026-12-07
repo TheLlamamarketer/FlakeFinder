@@ -394,21 +394,22 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
         from flakefinder.workflows.recover_scan import (CONTINUOUS_BLOCK_SIZE, SHORT_DWELL_MAX_UM, check_order,
                                    continuous_camera, sweep_frame_selection)
         selection, reason = sweep_frame_selection(
-            args.objective, reference.metadata, continuous_requested=getattr(args, 'fast_short_moves', False),
+            args.objective, reference.metadata, continuous_requested=getattr(args, 'continuous_requested', getattr(args, 'fast_short_moves', False)),
             streaming=isinstance(camera, MapPreview) and verify_xy is not None,
         )
-        fast_enabled = selection == 'continuous_pair'
-        require_fast = getattr(args, 'require_fast', False)
-        if require_fast and fast_enabled and any(abs(b-a) > SHORT_DWELL_MAX_UM + 1e-9
-                                                 for a, b in zip(positions, positions[1:])):
-            reason = 'step_exceeds_continuous_limit'
-        if require_fast and (not fast_enabled or reason == 'step_exceeds_continuous_limit'):
+        continuous_enabled = selection == 'continuous_pair'
+        require_continuous = getattr(args, 'require_continuous', getattr(args, 'require_fast', False))
+        if continuous_enabled and any(abs(b-a) > SHORT_DWELL_MAX_UM + 1e-9
+                                      for a, b in zip(positions, positions[1:])):
+            selection, reason = 'stationary_pair', 'step_exceeds_continuous_limit'
+            continuous_enabled = False
+        if require_continuous and not continuous_enabled:
             journal.update(sweep_frame_selection=selection, sweep_selection_reason=reason)
-            raise RuntimeError(f'Fast Z stack unavailable ({reason}). Stopped before motion.')
-        if require_fast and first_approach is None and abs(positions[0]-initial) > SHORT_DWELL_MAX_UM:
+            raise RuntimeError(f'Continuous Z acquisition unavailable ({reason}). Stopped before motion.')
+        if continuous_enabled and first_approach is None and abs(positions[0]-initial) > SHORT_DWELL_MAX_UM:
             first_approach = float(positions[0])
         if args.repeats == 1:
-            selection = 'continuous_single' if fast_enabled else 'stationary_single'
+            selection = 'continuous_single' if continuous_enabled else 'stationary_single'
 
         def boundary(expected):
             measured_xy = verify_xy()
@@ -418,13 +419,13 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
                 raise RuntimeError('Z left tolerance at the continuous block boundary')
             return measured_xy, (actual, time.perf_counter())
 
-        if fast_enabled:
+        if continuous_enabled:
             image_writer = ThreadPoolExecutor(max_workers=1)
             if log_backend=="numba":
                 image_writer.submit(log_energy,warm_roi,args.sigma,log_backend).result()
         last_target, block_id = initial, 0
         journal.update(initial_z_um=initial, roi_xywh=[x,y,rw,rh], reference_metadata=reference.metadata,
-                       fast_short_moves_enabled=fast_enabled, sweep_frame_selection=selection,
+                       continuous_blocks_enabled=continuous_enabled, sweep_frame_selection=selection,
                        sweep_selection_reason=reason,
                        matched_exposures_us=exposure_predictions(args.objective,reference.metadata))
         write_json(out/'stack.json', journal)
@@ -450,8 +451,8 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
             moves = 0
             for target in map(float, targets):
                 distance = abs(target-last_target)
-                fast = fast_enabled and (require_fast or distance > 0) and distance <= SHORT_DWELL_MAX_UM + 1e-9
-                finish_heights(wait=not fast)
+                use_block = continuous_enabled and distance <= SHORT_DWELL_MAX_UM + 1e-9
+                finish_heights(wait=not use_block)
                 if len(pending_heights) >= 2:
                     commit_height(pending_heights.popleft().result())
                 journal['operation'] = {'action':'move', 'target_um':target, 'direction':direction}
@@ -461,7 +462,7 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
                 if isinstance(camera, MapPreview):
                     camera.label = f'{direction} {target:.2f} um'
                     camera.checkpoint()
-                if fast:
+                if use_block:
                     if moves == 0:
                         block_id += 1
                     if feedback is None:
@@ -480,12 +481,12 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
                     before_z = z.move(target)
                 move_s = time.perf_counter()-t0
                 t1 = time.perf_counter()
-                first = camera.next_frame if fast else camera.fresh_frame
+                first = camera.next_frame if use_block else camera.fresh_frame
                 pair = [first(args.timeout)]
                 pair.extend(camera.next_frame(args.timeout) for _ in range(args.repeats-1))
                 captured_s = time.perf_counter()-start_time
                 sample_xy = measured_xy
-                if fast:
+                if use_block:
                     after_z = before_z
                     metadata = [frame.metadata for frame in pair]
                     check_order(([previous] if previous is not None else []) + metadata)
@@ -507,19 +508,19 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
                 crops = []
                 for frame in pair:
                     guard.check(frame)
-                    if fast and not continuous_camera(frame.metadata):
-                        raise RuntimeError('Fast stack camera profile changed')
+                    if use_block and not continuous_camera(frame.metadata):
+                        raise RuntimeError('Continuous acquisition camera profile changed')
                     if frame.pixels.shape != reference.pixels.shape or frame.pixels.dtype != reference.pixels.dtype:
                         raise RuntimeError('Image shape/bit depth changed')
                     crops.append(frame.pixels[y:y+rh,x:x+rw])
                 fields = {'direction':direction, 'target_um':target, 'z_before_um':before_z, 'z_um':after_z,
-                          'captured_s':captured_s, 'fast_block':block_id if fast else None,
-                          'pose_source':'in_range_before_capture' if fast else 'after_capture',
+                          'captured_s':captured_s, 'continuous_block':block_id if use_block else None,
+                          'pose_source':'in_range_before_capture' if use_block else 'after_capture',
                           'move_settle_s':move_s, 'acquire_readback_s':capture_s}
                 if sample_xy is not None:
                     fields["x_mm"], fields["y_mm"] = sample_xy["stage_mm"]
                     fields["rotation_readback"] = sample_xy["stage_rotation_deg"]
-                if fast:
+                if use_block:
                     # Frames own their pixels. At most two heights wait for scoring and local writes.
                     pending_heights.append(image_writer.submit(write_height, index, fields, pair, crops))
                 else:
@@ -649,9 +650,9 @@ def main(args):
             args.sigma = stack_sigma(magnification,getattr(args,"target_type","generic"),override,1.)
             args.objective_slot = slot
             print(f'Objective: {magnification:g}x (Nikon slot {slot})', flush=True)
-            args.fast_short_moves = not args.stationary and args.settle == .1
+            args.continuous_requested = args.settle == .1
             verify_xy = None
-            if magnification == 50 and args.fast_short_moves:
+            if magnification == 50 and args.continuous_requested:
                 verify_tango_port(args.xy_port)
                 xy = opened.enter_context(TangoXY(MotionSettings(xy_port=args.xy_port)))
                 initial_xy = np.asarray(xy.position_native(), dtype=float)

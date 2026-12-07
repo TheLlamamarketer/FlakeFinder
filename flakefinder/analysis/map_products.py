@@ -14,16 +14,28 @@ from flakefinder.workflows.recover_scan import plane_for
 from flakefinder.analysis.report import pyplot
 
 
-def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None, *, load_image=None, feather=False):
-    """Stage registered RGB mosaic, retaining pixels nearest their own focus site in overlaps."""
+def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None, *, load_image=None, feather=None, register_grid=True):
+    """Render a mosaic, checking local geometry automatically for small grids."""
     matrix = np.asarray(cfg["pixel_to_stage_um"])
     w, h = map(int, cfg["frame_wh"])
     if [w, h] != list(cfg["frame_wh"]) or min(w, h) < 1:
         raise ValueError("Mosaic frame dimensions must be positive integers")
     corners = np.array([[0,0], [w-1,0], [0,h-1], [w-1,h-1]])
     mid = np.array([w-1,h-1])/2
-    footprint = (corners-mid) @ matrix.T
     centers = np.array([s["stage_xy_um"] for s in good])
+    if load_image is None:
+        def load_image(image):
+            return read_image(source/image)
+    alignment = None
+    if register_grid and 4 <= len(good) <= 16:
+        from flakefinder.analysis.small_mosaic import fit_grid
+        try:
+            matrix, alignment, _ = fit_grid(lambda index: load_image(good[index]["image"]),centers,matrix)
+        except ValueError as exc:
+            alignment = dict(status="unverified", selected="stage", reason=str(exc))
+    if feather is None:
+        feather = alignment is not None and alignment["status"] == "validated"
+    footprint = (corners-mid) @ matrix.T
     low = centers.min(axis=0)+footprint.min(axis=0)
     high = centers.max(axis=0)+footprint.max(axis=0)
     pitch = np.linalg.svd(matrix, compute_uv=False).min()
@@ -51,9 +63,6 @@ def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None, *, load_image
     if feather:
         iy, ix = np.ogrid[:h,:w]
         weights = (1 + np.minimum(np.minimum(ix,w-1-ix),np.minimum(iy,h-1-iy))).astype(np.float32)
-    if load_image is None:
-        def load_image(image):
-            return read_image(source/image)
     load = lru_cache(maxsize=12)(load_image) if tile_size else load_image
     for (bx,by), sources in sorted(blocks.items(), key=lambda entry: (entry[0][1],entry[0][0])):
         left,top = bx*block,by*block
@@ -105,6 +114,7 @@ def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None, *, load_image
     return dict(top_left_xy_um=origin.tolist(), um_per_preview_pixel=pitch, um_per_pixel=pitch,
                 width_px=int(size[0]), height_px=int(size[1]), axes="right +X, up +Y",
                 covered_fraction=float(covered/(int(size[0])*int(size[1]))), files=files,
+                pixel_to_stage_um=matrix.tolist(), registration=alignment,
                 block_size_px=tile_size, resampling="bilinear, feathered overlap" if feather else "bilinear from nearest field center")
 
 

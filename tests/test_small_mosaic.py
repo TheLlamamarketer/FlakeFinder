@@ -1,26 +1,30 @@
-"""Validate the December small-grid repair against original physical fields."""
+"""Validate default small-grid rendering with the December physical tiles."""
 import hashlib
-from pathlib import Path
+import json
 
 import numpy as np
 import pytest
 
-from flakefinder.analysis.small_mosaic import repair
+from flakefinder.analysis.map_products import mosaic
 from flakefinder.workspace import roots
 
 
-def test_dec07_mosaic_holds_out_overlap_pairs(tmp_path):
+def test_standard_mosaic_validates_held_out_overlaps(tmp_path):
     source = roots()["history"]/"2026-12-07"
     layout = source/"flake-0002-183320/50x-mosaic/layout.json"
     if not layout.is_file():
         pytest.skip("External physical 7 December mosaic unavailable")
-    digest = hashlib.sha256(layout.read_bytes()).hexdigest()
-    result = repair(layout,source/"focus/signed-defocus/neighbor-tests/5x-transform.json",
-                    tmp_path/"mosaic",.1)
-    assert result["corroborated_pairs"] == 12
-    assert result["registration"]["median_before_px"] > 30
-    assert result["registration"]["heldout_median_px"] < 5
-    assert result["registration"]["heldout_p90_px"] < 8
-    assert result["layout"]["resampling"] == "bilinear, feathered overlap"
-    assert (tmp_path/"mosaic/mosaic.png").is_file()
+    original = layout.read_bytes()
+    digest = hashlib.sha256(original).hexdigest()
+    seed = json.loads((source/"focus/signed-defocus/neighbor-tests/5x-transform.json").read_bytes())
+    nominal = np.asarray(seed["pixel_to_stage_um"])*.1
+    result = mosaic(layout.parent,tmp_path,json.loads(original)["sites"],
+                    dict(pixel_to_stage_um=nominal.tolist(),frame_wh=[2880,2048]))
+    registration = result["registration"]
+    assert registration["corroborated_pairs"] == 12
+    assert registration["median_before_px"] > 30
+    assert registration["heldout_median_px"] < 5
+    assert registration["heldout_p90_px"] < 8
+    assert result["resampling"] == "bilinear, feathered overlap"
+    assert (tmp_path/"mosaic.png").is_file()
     assert hashlib.sha256(layout.read_bytes()).hexdigest() == digest

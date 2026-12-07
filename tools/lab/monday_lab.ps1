@@ -297,9 +297,8 @@ function Review-MondayCrosses([switch]$Intercept, [switch]$Manual) {
     }
     Invoke-FFLab -m flakefinder.workflows.monday_focus review $record.plan.plane_source "$run/review-$(Get-Date -Format HHmmssfff)" @options
 }
-function Invoke-MondayRaster([ValidateSet(10,20,50)][int]$Mag, [switch]$PilotOnly, [switch]$Region, [switch]$Pinned, [switch]$ForLunch,
-                            [switch]$RetryUnstablePair, [string[]]$Processing = @()) {
-    if ($ForLunch -and $RetryUnstablePair) { throw 'Experimental stationary pair recovery requires supervision.' }
+function Invoke-MondayRaster([ValidateSet(10,20,50)][int]$Mag, [switch]$PilotOnly, [switch]$Region, [switch]$ForLunch,
+                            [string[]]$Processing = @()) {
     $label = "scan$Mag"
     $polygon = Get-MondayTargets
     if ($Region) {
@@ -309,23 +308,8 @@ function Invoke-MondayRaster([ValidateSet(10,20,50)][int]$Mag, [switch]$PilotOnl
     }
     $start = New-MondayStart $Mag $label
     $options = @('--polygon',$polygon)
-    if ($RetryUnstablePair) { $options += '--retry-unstable-pair' }
-    if ($ForLunch) { $options += '--no-coordinated' }
-    if ($Pinned) {
-        $cert = Get-ChildItem "$MondayChip/*-speed.json" -File | ForEach-Object { Get-Content -Raw $_.FullName | ConvertFrom-Json } |
-            Where-Object { $_.objective -eq $Mag -and $_.guard -eq 'pinned' -and $_.eligible_for_operator_review }
-        if (-not $cert) { throw 'Run and review the matched speed pilot on this objective first' }
-        Read-MondayYes 'Type YES after comparing the original pairs and verifying the qualified camera profile'
-        $options += @('--guard','pinned')
-    }
-    if ($Pinned) { $label = "$label-pinned" }
+    if ($ForLunch) { $options += '--unattended' }
     $plan = New-MondayPlan $Mag $label $start (Get-MondayPlane) $options
-    if ($Pinned) {
-        $profile = (Get-Content -Raw $plan | ConvertFrom-Json).profile | ConvertTo-Json -Depth 10 -Compress
-        if (-not @($cert | Where-Object { ($_.profile | ConvertTo-Json -Depth 10 -Compress) -ceq $profile }).Count) {
-            throw 'The active camera profile differs from the measured speed comparison'
-        }
-    }
     Invoke-MondayPilot $plan "$MondayChip/$label" -PilotOnly:$PilotOnly -Processing $Processing
 }
 function Get-MondayMosaicRecord($Label, $Objective) {
@@ -358,11 +342,11 @@ function Export-FlakeMosaic {
     Get-Item -LiteralPath $Output
 }
 function Invoke-FlakeMosaic([ValidateSet(5,10,20,50)][int]$Objective = 5, [switch]$Region,
-                            [switch]$Native, [switch]$PilotOnly, [switch]$RetryUnstablePair,
+                            [switch]$Native, [switch]$PilotOnly,
                             [switch]$ArchivePng, [string]$FlatfieldProfile) {
     if (-not $MondayChip) { throw 'Select the mounted chip with Set-FlakeChip first.' }
-    if ($Objective -eq 5 -and ($Region -or $PilotOnly -or $RetryUnstablePair)) {
-        throw 'Use -Region, -PilotOnly or -RetryUnstablePair with a higher objective.'
+    if ($Objective -eq 5 -and ($Region -or $PilotOnly)) {
+        throw 'Use -Region or -PilotOnly with a higher objective.'
     }
     $processing = @()
     if ($ArchivePng) { $processing += '--archive-png' }
@@ -397,7 +381,7 @@ function Invoke-FlakeMosaic([ValidateSet(5,10,20,50)][int]$Objective = 5, [switc
             if (-not $matching -or -not (Get-MondayPlane -IfAvailable)) {
                 Initialize-FlakeChip
             }
-            Invoke-MondayRaster $Objective -Region:$Region -PilotOnly:$PilotOnly -RetryUnstablePair:$RetryUnstablePair -Processing $processing
+            Invoke-MondayRaster $Objective -Region:$Region -PilotOnly:$PilotOnly -Processing $processing
         } elseif ($scan.status -ne 'complete') {
             if (-not $PilotOnly) { Resume-MondayRun $label -Processing $processing }
         }
@@ -521,8 +505,8 @@ function Initialize-FlakeChip([ValidateRange(0,120)][int]$EdgeMinutes = 0) {
     $planePath = Get-MondayPlane -IfAvailable:($EdgeMinutes -gt 0)
     Write-Host "Chip outline: $(Get-MondayTargets). Focus plane: $planePath"
 }
-function Test-FlakeMosaic([switch]$RetryUnstablePair, [switch]$ArchivePng, [string]$FlatfieldProfile) {
-    Invoke-FlakeMosaic 20 -Region -Native -PilotOnly -RetryUnstablePair:$RetryUnstablePair -ArchivePng:$ArchivePng -FlatfieldProfile $FlatfieldProfile
+function Test-FlakeMosaic([switch]$ArchivePng, [string]$FlatfieldProfile) {
+    Invoke-FlakeMosaic 20 -Region -Native -PilotOnly -ArchivePng:$ArchivePng -FlatfieldProfile $FlatfieldProfile
 }
 function Test-FlakeBackgroundProcessing {
     param([Parameter(Mandatory)][string]$Plan, [string]$FlatfieldProfile)
@@ -580,7 +564,7 @@ function Invoke-FlakeDiagnosticStack([ValidateSet(20,50)][int]$Objective = 50,
     $processing = @()
     if ($ArchivePng) { $processing += '--archive-png' }
     if ($FlatfieldProfile) { $processing += @('--flatfield-profile', (Resolve-Path -LiteralPath $FlatfieldProfile).Path) }
-    Invoke-FFLab -m flakefinder.workflows.friday stack $start "$MondayChip/$tag" --scope scan --envelope $envelope --half $half --step $step --frames 2 --stationary --full-frames --target-type flake --require-five --roi @Roi --approve-motion @processing
+    Invoke-FFLab -m flakefinder.workflows.friday stack $start "$MondayChip/$tag" --scope scan --envelope $envelope --half $half --step $step --frames 2 --full-frames --target-type flake --require-five --roi @Roi --approve-motion @processing
 }
 function Invoke-MondayFlakes([int]$Count=4) {
     $source = @('scan20-pinned','scan20','region20','scan10','region10','overview5') | Where-Object {
@@ -650,23 +634,6 @@ function Resume-MondayRun([string]$Label, [string[]]$Processing = @()) {
     (Get-Content -Raw "$run/run.json" | ConvertFrom-Json).tiles | Select-Object -Last 1 | Select-Object id,actual | Format-List
     Read-MondayYes 'Type YES after resolving any fault and re-establishing the last committed pose and room to continue the approved route'
     Invoke-FFLab -m flakefinder.workflows.predicted_raster run $plan $run --approve $code --resume --preview @Processing
-}
-function Compare-MondaySpeed([ValidateSet('overview5','scan10','scan20','region10','region20','region50')][string]$Label) {
-    $basePlan = "$MondayChip/$Label-plan.json"
-    $baseRun = "$MondayChip/$Label"
-    $payload = Get-Content -Raw $basePlan | ConvertFrom-Json
-    $pilot = (Get-Content -Raw "$baseRun/run.json" | ConvertFrom-Json).pilot
-    if (-not $pilot -or $pilot.tiles -lt 12) { throw 'Capture a representative baseline pilot first' }
-    $payload.start | Select-Object objective,stage_mm,z_um,stage_rotation_deg | Format-List | Out-Host
-    Read-MondayYes 'Return to the exact saved starting pose along a reviewed route. Type YES before recording the matched start'
-    $start = New-MondayStart $payload.start.objective "$Label-speed"
-    $plan = "$MondayChip/$Label-speed-plan.json"
-    Invoke-FFLab -m flakefinder.workflows.predicted_raster speed-plan $basePlan $start $plan --count $pilot.tiles --guard pinned
-    $code = Get-MondayCode $plan
-    Confirm-MondayPlan $plan
-    $variant = "$MondayChip/$Label-speed"
-    Invoke-FFLab -m flakefinder.workflows.predicted_raster run $plan $variant --approve $code --pilot $pilot.tiles
-    Invoke-FFLab -m flakefinder.workflows.monday_campaign speed $baseRun $variant "$MondayChip/$Label-speed.json"
 }
 function Invoke-MondayNoiseBurst([ValidateSet(5,10,20,50)][int]$Mag, [ValidateRange(20,100)][int]$Frames=64) {
     $roi = @(Get-MondayNumbers 'Uniform bare SiO2 ROI X Y WIDTH HEIGHT in native image pixels' 4)

@@ -16,6 +16,7 @@ from flakefinder.calibration.map_recipe import read_recipe
 from flakefinder.analysis.report import pyplot
 from flakefinder.workflows.monday_focus import ARCHIVE_ANALYSIS
 from flakefinder.analysis.overlap_registration import refine_raster
+from flakefinder.analysis.small_mosaic import fit_grid
 
 
 def data(directory):
@@ -254,10 +255,10 @@ def render(directory, out, validation=None, plane=None, *, choose_sharper=True,
     out.mkdir(parents=True,exist_ok=False)
     cfg = dict(pixel_to_stage_um=matrix,frame_wh=wh.tolist())
 
-    def assemble(dest, xy, images, *, tile_size=None, load=None):
+    def assemble(dest, xy, images, *, tile_size=None, load=None, feather=False):
         dest.mkdir()
         rows = [dict(image=image,stage_xy_um=p*1000,cross_xy_um=p*1000) for p,image in zip(xy,images)]
-        layout = mosaic(source,dest,rows,cfg,tile_size=tile_size,load_image=load)
+        layout = mosaic(source,dest,rows,cfg,tile_size=tile_size,load_image=load,feather=feather,register_grid=False)
         write_json(dest/"layout.json",layout)
         return layout
 
@@ -274,7 +275,6 @@ def render(directory, out, validation=None, plane=None, *, choose_sharper=True,
 
     if frame_selection:
         write_json(out/"pair-selection.json", frame_selection)
-    assemble(out/"original",pos,originals,load=map_pixels)
     # Keep the alignment solve small even for dense 20x rasters.
     divisor = max(1, int(np.ceil(max(wh)/480)))
     small_wh = np.maximum(1,wh//divisor)
@@ -284,7 +284,22 @@ def render(directory, out, validation=None, plane=None, *, choose_sharper=True,
     shifts,links,seams = registration(tiles,coordinates)
     coarse = pos + (shifts*ratio)@matrix.T/1000
     alignment = registration_evidence(links,shifts,ratio,matrix)
-    if plan.get("kind") in (None, "raster"):
+    local_result = False
+    if plan.get("kind") in (None, "raster") and 4 <= len(originals) <= 16:
+        grid = np.asarray([row.get("xy_mm", row["actual"]["stage_mm"]) for row in run["tiles"]])
+        if plan.get("grid_axes") == "camera":
+            grid = (grid-grid[0]) @ np.linalg.inv(matrix).T
+        try:
+            matrix, patch_review, _ = fit_grid(lambda index: map_pixels(originals[index]),
+                                               pos*1000,matrix,grid=grid)
+        except ValueError as exc:
+            registered = None
+            patch_review = dict(status="unverified small-grid alignment", reason=str(exc))
+        else:
+            local_result = True
+            registered = pos
+            cfg["pixel_to_stage_um"] = matrix.tolist()
+    elif plan.get("kind") in (None, "raster"):
         registered, patch_review, _ = refine_raster(lambda index: map_pixels(originals[index]),
                                                      pos, matrix, run, prior_centers=coarse)
     else:
@@ -296,6 +311,8 @@ def render(directory, out, validation=None, plane=None, *, choose_sharper=True,
         registered = coarse if use_coarse else pos
         patch_review["selected"] = "coarse" if use_coarse else "stage"
         print(f"Mosaic placement: {patch_review['selected']} ({patch_review['status']}).", flush=True)
+    elif local_result:
+        print(f"Mosaic placement checked across {patch_review['corroborated_pairs']} overlaps.", flush=True)
     else:
         error = patch_review["models"][patch_review["selected"]]
         pitch = float(np.linalg.svd(matrix, compute_uv=False).min())
@@ -307,7 +324,7 @@ def render(directory, out, validation=None, plane=None, *, choose_sharper=True,
                   flush=True)
     alignment["patch_validation"] = patch_review
     corrected_coordinates = np.linalg.solve(matrix, (1000*(registered-pos[0])).T).T/ratio
-    layout = assemble(out/"registered",registered,originals,load=map_pixels)
+    layout = assemble(out/"registered",registered,originals,load=map_pixels,feather=local_result)
     gain,flat = shading(tiles,corrected_coordinates,seams)
     write_json(out/"source-tiles.json",dict(image_root=str(source.resolve()), run=str((directory/"run.json").resolve()),
         frame_wh=wh.tolist(), pixel_to_stage_um=matrix.tolist(), stage_rotation_deg=plan["start"]["stage_rotation_deg"],
@@ -329,7 +346,7 @@ def render(directory, out, validation=None, plane=None, *, choose_sharper=True,
             multiplier = np.minimum(full_gain,np.float32(255)/np.maximum(1,peak))
             return np.rint(src*multiplier[...,None]).astype(np.uint8)
 
-        assemble(out/"illumination-corrected",registered,originals,load=corrected)
+        assemble(out/"illumination-corrected",registered,originals,load=corrected,feather=local_result)
     focus = read_recipe(plane) if plane else plan["plane"]
     if focus["mounting_id"] != plan["start"]["mounting_id"]:
         raise ValueError("Mosaic and focus overlay must belong to the same mounting")
@@ -349,7 +366,7 @@ def render(directory, out, validation=None, plane=None, *, choose_sharper=True,
         registered_xy_mm=registered.tolist(), flatfield=flat,
         native_mosaic=dict(layout="native/layout.json", flatfield_applied=gain is not None) if native_tiles or full_png else None))
     if native_tiles or full_png:
-        native = assemble(out/"native",registered,originals,tile_size=1024,load=corrected)
+        native = assemble(out/"native",registered,originals,tile_size=1024,load=corrected,feather=local_result)
         if full_png:
             export_png(out/"native",native,out/"mosaic-full.png")
 

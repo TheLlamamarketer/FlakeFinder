@@ -160,7 +160,7 @@ def draw_overview(source, out):
     shift,links,_ = registration(reduced,centers)
     positions += (shift*ratio)@matrix.T/1000
     fields = [dict(image=path,stage_xy_um=xy*1000,cross_xy_um=xy*1000) for path,xy in zip(images,positions)]
-    layout = mosaic(source,out,fields,dict(pixel_to_stage_um=matrix,frame_wh=wh.tolist()),max_side=2200)
+    layout = mosaic(source,out,fields,dict(pixel_to_stage_um=matrix,frame_wh=wh.tolist()),max_side=2200,register_grid=False)
     canvas = cv2.cvtColor(cv2.imread(str(out/"mosaic.png"),cv2.IMREAD_UNCHANGED),cv2.COLOR_BGRA2RGBA)
     return run,matrix,wh,positions,images,layout,canvas,len(links)
 

@@ -211,7 +211,7 @@ class FocusExperimentTests(unittest.TestCase):
             fresh_frame = next_frame
 
         drive = Drive()
-        args = options(objective=50, half_range=.6, step=.2, fast_short_moves=True, require_fast=True,
+        args = options(objective=50, half_range=.6, step=.2, continuous_requested=True, require_continuous=True,
                        full_frames=True)
         pose = dict(stage_mm=[43., 25.], stage_rotation_deg=0.)
         with tempfile.TemporaryDirectory() as temp, (
@@ -220,7 +220,7 @@ class FocusExperimentTests(unittest.TestCase):
             out = Path(temp)
             result = collect(Preview(drive), RelativeZ(drive,args), args, out, verify_xy=lambda:pose)
             self.assertEqual(result["score_input"], "mean_rgb_pixels")
-            fast = [r for r in result["frames"] if r["fast_block"] is not None]
+            fast = [r for r in result["frames"] if r["continuous_block"] is not None]
             self.assertEqual(len(fast), 28)
             self.assertTrue(all(r["pose_source"] == "in_range_before_capture" for r in fast))
             self.assertEqual(len(list(out.glob("full_*.tif"))), 14)
@@ -270,7 +270,7 @@ class FocusExperimentTests(unittest.TestCase):
             self.assertIn('objective_or_sigma_differs_from_reference',result['flags'])
 
     def test_required_fast_path_rejects_unqualified_objective_before_motion(self):
-        args = options(fast_short_moves=True, require_fast=True)
+        args = options(continuous_requested=True, require_continuous=True)
         drive = Drive()
         with tempfile.TemporaryDirectory() as temp:
             with self.assertRaisesRegex(RuntimeError, 'objective_not_qualified'):

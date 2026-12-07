@@ -183,7 +183,6 @@ def record_stack(args):
     adaptive = bool(approval) and not args.upward_only
     if (getattr(args, "adaptive", False) or refine) and not adaptive:
         raise ValueError("Adaptive focus requires an approved envelope and a bidirectional stack")
-    stationary = getattr(args, "stationary", False)
     options = SimpleNamespace(allow_motion=args.approve_motion, objective=point["objective"],
                               objective_slot=point["slot"], half_range=args.half, step=args.step,
                               command_units_per_um=Z_SCALE, tolerance=Z_TOL, settle=.4, timeout=10.,
@@ -193,8 +192,7 @@ def record_stack(args):
                               archive_png=getattr(args, "archive_png", False),
                               flatfield_profile=getattr(args, "flatfield_profile", None),
                               upward_only=args.upward_only,
-                              fast_short_moves=not stationary,
-                              require_fast=not stationary, average_only=True,
+                              continuous_requested=True, average_only=True,
                               z_min=z_bounds[0], z_max=z_bounds[1])
     validate(options)
     cfg = dict(example(point["objective"]), z_bounds_um=z_bounds,
@@ -333,8 +331,6 @@ def parser():
     stack.add_argument("--step", type=float, required=True)
     stack.add_argument("--frames", type=int, choices=(1, 2), default=2,
                        help="Frames per height. Saves one pixel-averaged image for a pair (default: 2)")
-    stack.add_argument("--stationary", action="store_true",
-                       help="Explicit stationary capture for profiles outside the verified fast path")
     stack.add_argument("--z-bounds", type=float, nargs=2)
     stack.add_argument("--envelope", type=Path)
     stack.add_argument("--scope", choices=("local", "scan"), default="local")

@@ -152,7 +152,8 @@ def test_monday_plan_pilot_resume_products_and_validation(tmp_path, monkeypatch)
     assert all(len(set(f["frame_number"] for f in row["frames"])) == 2 for row in run["tiles"])
     figures = tmp_path/"figures"
     products(["raster",str(out),str(figures),"--full-png"])
-    assert (figures/"original/mosaic.png").is_file() and (figures/"registered/mosaic.png").is_file()
+    assert (figures/"registered/mosaic.png").is_file()
+    assert not (figures/"original/mosaic.png").exists()
     full = cv2.imdecode(np.fromfile(figures/"mosaic-full.png",np.uint8),cv2.IMREAD_UNCHANGED)
     layout = raster.read_recipe(figures/"native/layout.json")
     assert full.shape == (layout["height_px"],layout["width_px"],4)
@@ -179,9 +180,10 @@ def test_monday_plan_pilot_resume_products_and_validation(tmp_path, monkeypatch)
         captured.append(exposure_metadata)
         return baseline_fresh(timeout)
     monkeypatch.setattr(scope,"fresh_frame",profile_capture)
-    invoke("speed-plan",plan,point,variant,"--count",12)
-    variant_plan = raster.read_recipe(variant)
-    variant_plan.update(background_writes=True, image_format="tiff", retry_unstable_pair=True)
+    # Exercise an existing approved-plan format retained for reproducibility.
+    variant_plan = raster.read_recipe(plan)
+    variant_plan.update(speed_baseline=raster.approval(variant_plan), sites=variant_plan["sites"][:12],
+                        capture_guard="pinned", retry_unstable_pair=True)
     pair_checks = []
     def quality(first,second):
         measured = raster_pair_quality(first,second)
@@ -403,6 +405,13 @@ def test_coordinated_recipe_respects_measured_step_and_exposure_limits():
     plan = dict(recipe={"objective": 20}, profile={"exposure_mode": 2, "exposure_us": 16000},
                 sites=sites, image_format="tiff")
     assert raster.coordinated_plan_supported(plan)
+    reviewed = dict(plan, capture_guard="standard")
+    raster.apply_raster_policy(reviewed)
+    assert reviewed["coordinated"] and reviewed["background_writes"] and reviewed["capture_guard"] == "next"
+    unattended = dict(plan, capture_guard="standard")
+    raster.apply_raster_policy(unattended, unattended=True)
+    assert not unattended.get("coordinated") and unattended["background_writes"]
+    assert unattended["capture_guard"] == "standard"
     assert not raster.coordinated_plan_supported(dict(plan, profile={"exposure_mode": 0, "exposure_us": 16000}))
     assert not raster.coordinated_plan_supported(dict(plan, profile={"exposure_mode": 2, "exposure_us": 40000}))
     assert not raster.coordinated_plan_supported(dict(plan, recipe={"objective": 50}))
