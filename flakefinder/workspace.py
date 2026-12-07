@@ -2,6 +2,7 @@
 
 import json
 import os
+import socket
 from pathlib import Path
 
 
@@ -11,7 +12,10 @@ DEFAULTS = {'data': 'flakefinder-data', 'archive': 'flakefinder-archive',
 
 
 def roots():
-    config = Path(os.environ.get('FLAKEFINDER_CONFIG', ROOT / '.local/workspace.json'))
+    local = ROOT / '.local'
+    host_config = local / f'workspace.{socket.gethostname().casefold()}.json'
+    default_config = host_config if host_config.is_file() else local / 'workspace.json'
+    config = Path(os.environ.get('FLAKEFINDER_CONFIG', default_config))
     values = json.loads(config.read_text(encoding='utf-8-sig')) if config.exists() else {}
     result = {}
     for key, default in DEFAULTS.items():

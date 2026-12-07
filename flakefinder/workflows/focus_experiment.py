@@ -3,6 +3,7 @@ from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, contextmanager
 from datetime import datetime, timezone
+from dataclasses import replace
 import csv
 import hashlib
 import math
@@ -275,7 +276,9 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
             raise RuntimeError('Active objective changed during the focus stack')
 
     best = None
-    crop_only = getattr(args,'crop_only',False)
+    average_only = getattr(args, 'average_only', False) and args.repeats == 2
+    full_frames = getattr(args, 'full_frames', False)
+    crop_only = getattr(args, 'crop_only', False) or (average_only and not full_frames)
     motion_attempted = False
     image_writer = stream = writer = None
     pending_heights = deque()
@@ -289,23 +292,33 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
             averaged = cv2.addWeighted(crops[0], .5, crops[1], .5, 0)
             combined_log = log_energy(averaged,args.sigma,log_backend)
             combined_tenengrad = tenengrad(averaged)
+            if average_only:
+                metadata = dict(pair[0].metadata, source_frames=[
+                    {key: frame.metadata[key] for key in ('frame_number', 'sdk_end_time64') if key in frame.metadata}
+                    for frame in pair
+                ], pixel_processing='mean_rgb_pixels')
+                pixels = (cv2.addWeighted(pair[0].pixels, .5, pair[1].pixels, .5, 0)
+                          if full_frames else averaged)
+                pair = [replace(pair[0], pixels=pixels, metadata=metadata)]
+                crops = [averaged]
         records = []
         best_at_height = None
         for repeat, (frame, crop) in enumerate(zip(pair, crops)):
             index = first_index + repeat
             row = {**common, 'repeat':repeat, 'elapsed_s':time.perf_counter()-start_time,
                    'frame_number':frame.metadata['frame_number'],
-                   'log_energy':log_energy(crop,args.sigma,log_backend), 'tenengrad':tenengrad(crop),
+                   'log_energy':combined_log if average_only else log_energy(crop,args.sigma,log_backend),
+                   'tenengrad':combined_tenengrad if average_only else tenengrad(crop),
                    'mean':float(gray(crop).mean()),
                    'clipped_channel_fraction':float(np.mean(crop == np.iinfo(crop.dtype).max)),
                    'path':f'roi_{index:04d}.tif'}
             if repeat:
                 row.update(move_settle_s=0., acquire_readback_s=0.)
-            if combined_log is not None:
+            if combined_log is not None and not average_only:
                 row.update(combined_log_energy=combined_log, combined_tenengrad=combined_tenengrad)
             row['score_s'] = time.perf_counter()-start_scoring
             write_tiff(out/row['path'], crop, frame.metadata)
-            if getattr(args, 'full_frames', False):
+            if full_frames:
                 row['full_frame_path'] = ''
                 if repeat == 0:
                     row['full_frame_path'] = f'full_{index:04d}.tif'
@@ -511,7 +524,7 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
                     pending_heights.append(image_writer.submit(write_height, index, fields, pair, crops))
                 else:
                     commit_height(write_height(index, fields, pair, crops))
-                index += len(pair)
+                index += 1 if average_only else len(pair)
             if moves:
                 boundary(last_target)
         finish_heights(wait=True)
@@ -528,7 +541,8 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
         save_png(out/'best_sample.png', best[1])
         journal['best_sample'] = {'measurement':best[2], 'metadata':best[3],
                                   'image_region':'roi' if crop_only else 'full_frame',
-                                  'note':f'Best observed single {selected_curve} sample; not a newly acquired fitted-focus image.'}
+                                  'note':f'Highest sampled {selected_curve} score',
+                                  'pixel_processing': 'mean_rgb_pixels' if average_only else 'original'}
         journal.update(status='complete', operation={'action':'finished'}, elapsed_s=time.perf_counter()-start_time)
         write_json(out/'stack.json', journal)
     except OperatorStop:
@@ -593,11 +607,13 @@ def report(out, journal):
         ax.set(xlabel='Measured Z [um]', ylabel=metric)
         ax.legend()
     clipped = max(r['clipped_channel_fraction'] for r in journal['frames'])
-    best_region = 'crop' if journal.get('settings', {}).get('crop_only') else 'full frame'
+    best = journal['best_sample']
+    best_region = 'crop' if best['image_region'] == 'roi' else 'full frame'
+    processing = 'averaged' if best.get('pixel_processing') == 'mean_rgb_pixels' else 'original'
     selected = journal.get('selected_focus_curve','log_energy')
     lines += [f'Maximum clipped channel fraction: {clipped:.2%}. Inspect clipping before trusting focus/color comparisons.', '',
               'Boundary peak: change the operator-approved interval and repeat. Flat/multiple peaks: inspect the saved ROI and exposure before widening the sweep.', '',
-              f'best_sample.png saves the original {best_region} with the highest single-sample {selected} score. The stage returned to its starting height.']
+              f'best_sample.png saves the {processing} {best_region} with the highest sampled {selected} score. The stage returned to its starting height.']
     fig.tight_layout()
     fig.savefig(out/'focus_curves.png')
     plt.close(fig)

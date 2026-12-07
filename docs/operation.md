@@ -7,7 +7,7 @@
 | **Hematite**, the home computer | Review and replay copied lab sessions, run scientific analysis and retain larger datasets and references. | `history` points at the date-organized `FlakeFinder Data` collection. `data` is a separate writable root for analysis products. `archive` and `reference` hold the preserved repository snapshot and vendor files. |
 | **BOLOTIN18**, the microscope computer | Acquire original frames and journals, review run status and do the checks needed during the experiment. | Set `data` to a writable lab-local volume with enough free space for the planned run. Use `history` for any lab-local collections you need to replay. Keep the working calibration and references needed for acquisition. |
 
-Configure and verify `.local/workspace.json` separately on each computer. The example uses checkout-relative sibling folders. Relative paths resolve against the configuration file's directory. `FLAKEFINDER_DATA`, `FLAKEFINDER_HISTORY`, `FLAKEFINDER_ARCHIVE` and `FLAKEFINDER_REFERENCE` override the corresponding roots. Run `ff.cmd doctor` on that computer and check the host and resolved paths before writing a run. Use the lab-local acquisition volume when a command asks for an explicit output path. Restart the idle service after changing its configuration.
+Configure and verify `.local/workspace.json` separately on each computer. For a shared checkout, use `.local/workspace.<hostname>.json` with the lowercase hostname. This file takes precedence over the generic file on that host. Set `FLAKEFINDER_CONFIG` to select an explicit configuration file. The example uses checkout-relative sibling folders. Relative paths resolve against the configuration file's directory. `FLAKEFINDER_DATA`, `FLAKEFINDER_HISTORY`, `FLAKEFINDER_ARCHIVE` and `FLAKEFINDER_REFERENCE` override the corresponding roots. Run `ff.cmd doctor` on that computer and check the host and resolved paths before writing a run. Use the lab-local acquisition volume when a command asks for an explicit output path. Restart the idle service after changing its configuration.
 
 After acquisition, copy the completed run and its journals, frame files and calibration dependencies to the date-organized collection on Hematite. Verify the copy while the lab originals are available. Each workstation has its own service database and each `data` root has its own `sessions.sqlite3`. Switching roots does not migrate sessions. `.local/scratch/` holds temporary outputs and `.local/transfer.json` tracks the home computer's measured transfers. [Repository and archive layout](repository_layout.md)
 
@@ -24,7 +24,7 @@ After acquisition, copy the completed run and its journals, frame files and cali
 
 Register reusable substrate JSON with `substrate-profile PROFILE.json`, then pass its ID to `register --substrate-profile ID`. The JSON uses `schema_version: 1` and requires `id` and `base_material`. Optional fields include oxide material, oxide thickness and its uncertainty in nanometres, surface treatment, fabrication notes, optical model references and default imaging profiles.
 
-With a reviewed mount-, objective-, and rotation-specific `--envelope`, use `stack --adaptive` to permit one extra bidirectional acquisition. It can extend toward a shared boundary maximum by at most three original steps and stays inside the approved Z limits. With `--refine`, it can use that same budget for a representable finer grid around two already bracketed peaks. Ambiguous, flat, or multi-peak curves stop for review. The initial stack, `adaptive-focus.json`, and any follow-up stack are retained separately. Hardware failures stop the workflow.
+A bidirectional `stack` with a reviewed mount-, objective-, and rotation-specific `--envelope` automatically evaluates one extra acquisition. It can extend toward a shared boundary maximum by at most three original steps and stays inside the approved Z limits. With `--refine`, it can use that same budget for a representable finer grid around two already bracketed peaks. Ambiguous, flat, or multi-peak curves stop for review. The initial stack, `adaptive-focus.json`, and any follow-up stack are retained separately. Hardware failures stop the workflow.
 
 Run `session-check MOUNT OBSERVATION` to compare a supplied recorded pose with the latest qualified surface. The command separately reports an unmeasured surface, mismatched mounting or optical profile, or XY outside the calibrated hull. A compatible observation supports an interpolated height in the recorded profile. Motion approval and clearance follow the existing workflow.
 
@@ -36,7 +36,7 @@ Use `chip-init-plan MOUNT OVERVIEW OUTPUT` for a registered approximate mounting
 
 Use `edge-candidates OVERVIEW OUTPUT` to find perimeter candidates in a saved coarse overview. It reuses the measured image-to-stage transform and records whether the boundary came from the image fit or operator-confirmed corners. Review the output before using its edge targets. `objective-calibration`, `motion-envelope`, `raster-plan` and `route-plan` expose the existing preparation commands through the same launcher.
 
-`ff.ps1 stack --help` exposes the established single-site stack protocol. It checks the observed point, motion envelope, objective and measured pose. Select `--stationary` for a stationary acquisition policy at an objective outside the qualified fast-capture profile.
+`ff.ps1 stack --help` exposes the established single-site stack protocol. It checks the observed point, motion envelope, objective and measured pose. The command requires the qualified 50× fast-capture profile and stops before motion if the setup is incompatible. For two-frame heights, it saves the pixel average and records both source frame identifiers.
 
 For the measured 50× two-frame speed, the exact settings behind it and the separate raster timing, see [Current acquisition performance](performance/README.md).
 
@@ -59,6 +59,7 @@ Linear is the default for quantitative sensor response. Validate each intended o
 | `view` | Observe or reconnect to a service-managed workflow |
 | `view --saved [PATH]` | Browse the configured history or open a saved measurement folder, image or journal |
 | `optics-status`, `tango-status` | Save available Nikon accessory and Tango controller readbacks |
+| `aperture MM` | Set and verify the epi aperture within Nikon readback limits at the attended 50x brightfield setup |
 | `point`, `stack` | Mounted feature and local focus measurements |
 | `camera-series` | Native camera exposure, gain, WB, stability and noise measurements |
 | `spectra`, `flatfield` | Operator-confirmed filter sequence or manually positioned grid |

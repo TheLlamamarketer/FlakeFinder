@@ -131,7 +131,7 @@ class ViewerLabTests(unittest.TestCase):
 
         monitor.config['lab_native_rotation'] = True
         self.assertTrue(monitor.ready('rotation'))
-        monitor.latest['rotation_native'] = 170.
+        monitor.latest['rotation_native'] = 361.
         self.assertIn('outside', monitor.rotation_notice())
         monitor.latest.update(rotary_dim_code=3, rotation_deg=71.5979)
         self.assertTrue(monitor.queue_move('rotation', (72., [42., 28., 71.5979], 624., 3), True))

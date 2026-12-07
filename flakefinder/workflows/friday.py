@@ -179,12 +179,10 @@ def record_stack(args):
 
     point = observation(args.point)
     xy_bounds, z_bounds, approval = friday_envelope.resolve(args, point, args.scope, needs_xy=False)
-    adaptive = getattr(args, "adaptive", False)
     refine = getattr(args, "refine", False)
-    if (adaptive or refine) and (not approval or args.upward_only):
+    adaptive = bool(approval) and not args.upward_only
+    if (getattr(args, "adaptive", False) or refine) and not adaptive:
         raise ValueError("Adaptive focus requires an approved envelope and a bidirectional stack")
-    if refine and not adaptive:
-        raise ValueError("--refine requires --adaptive")
     options = SimpleNamespace(allow_motion=args.approve_motion, objective=point["objective"],
                               objective_slot=point["slot"], half_range=args.half, step=args.step,
                               command_units_per_um=Z_SCALE, tolerance=Z_TOL, settle=.4, timeout=10.,
@@ -194,8 +192,8 @@ def record_stack(args):
                               archive_png=getattr(args, "archive_png", False),
                               flatfield_profile=getattr(args, "flatfield_profile", None),
                               upward_only=args.upward_only,
-                              fast_short_moves=not args.stationary,
-                              require_fast=not args.stationary,
+                              fast_short_moves=True,
+                              require_fast=True, average_only=True,
                               z_min=z_bounds[0], z_max=z_bounds[1])
     validate(options)
     cfg = dict(example(point["objective"]), z_bounds_um=z_bounds,
@@ -333,18 +331,16 @@ def parser():
     stack.add_argument("--half", type=float, required=True)
     stack.add_argument("--step", type=float, required=True)
     stack.add_argument("--frames", type=int, choices=(1, 2), default=2,
-                       help="Frames per height, averaged by pixel before scoring (default: 2)")
-    stack.add_argument("--stationary", action="store_true",
-                       help="Explicit stationary reference run (default: require fast capture)")
+                       help="Frames per height. Saves one pixel-averaged image for a pair (default: 2)")
     stack.add_argument("--z-bounds", type=float, nargs=2)
     stack.add_argument("--envelope", type=Path)
     stack.add_argument("--scope", choices=("local", "scan"), default="local")
     stack.add_argument("--adaptive", action="store_true",
-                       help="Allow one bounded recovery scan inside the approved envelope")
+                       help="Require an approved envelope for the automatic bidirectional recovery")
     stack.add_argument("--refine", action="store_true",
-                       help="With --adaptive, allow a finer scan if the initial fits already bracket focus")
+                       help="Allow one finer follow-up if the initial fits already bracket focus")
     stack.add_argument("--roi", type=int, nargs=4)
-    stack.add_argument("--full-frames", action="store_true", help="Also keep one full TIFF per sampled height and direction")
+    stack.add_argument("--full-frames", action="store_true", help="Also keep one full TIFF per sampled height and direction, averaged for pairs")
     stack.add_argument("--archive-png", action="store_true", help="Verify and archive TIFFs as lossless PNGs after capture")
     stack.add_argument("--flatfield-profile", type=Path, help="Generate background display PNGs with a compatible profile")
     stack.add_argument("--approve-motion", action="store_true", required=True)

@@ -12,8 +12,8 @@ from flakefinder.hardware.motion import TangoXY, jog_xy, verify_tango_port
 from flakefinder.hardware.z_diagnostics import read_property
 
 
-# Endpoints recorded during the reported 90-degree LabVIEW turn on BOLOTIN18.
-LAB_ROTARY_NATIVE_BOUNDS = (71.5979, 161.6000)
+# Default BOLOTIN18 viewer limits in native Tango rotary units.
+LAB_ROTARY_NATIVE_BOUNDS = (0.0, 360.0)
 
 
 def rotation_bounds_for(config, unit_code):

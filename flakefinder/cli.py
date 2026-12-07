@@ -90,6 +90,8 @@ def parser():
     p.add_argument('before',type=Path)
     p.add_argument('after',type=Path)
     p.add_argument('--restored',type=Path,help='Optional survey after returning to the starting setting')
+    p=commands.add_parser('aperture', help='Set the Nikon epi aperture at the attended 50x brightfield setup')
+    p.add_argument('mm', type=float, nargs='?', default=2.0, help='Aperture opening in millimetres within Nikon readback limits (default: 2.0)')
     p=commands.add_parser('tango-status',help='Read Tango firmware identity, axis units, state, and native position')
     p.add_argument('--port',default='COM7')
     p.add_argument('--baud',type=int,default=9600)
@@ -263,6 +265,10 @@ def main(argv=None, *, in_service=False):
         if command=='optics-status':
             from .hardware.optics import survey
             workflow=survey
+        elif command=='aperture':
+            from .hardware.optics import set_aperture
+            def workflow(directory):
+                return set_aperture(directory, a.mm)
         elif command=='tango-status':
             from .hardware.tango_status import survey
             def workflow(directory):

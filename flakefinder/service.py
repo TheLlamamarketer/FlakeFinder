@@ -15,7 +15,7 @@ from .workspace import ROOT
 
 from .cli import LIVE_WORKFLOWS
 
-LIVE = {'capture', 'optics-status', 'tango-status', *LIVE_WORKFLOWS}
+LIVE = {'capture', 'optics-status', 'aperture', 'tango-status', *LIVE_WORKFLOWS}
 
 
 def job_arguments(argv):

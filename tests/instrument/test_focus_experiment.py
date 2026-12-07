@@ -233,6 +233,21 @@ class FocusExperimentTests(unittest.TestCase):
             self.assertNotAlmostEqual(first["combined_log_energy"], (first["log_energy"]+second["log_energy"])/2)
             self.assertAlmostEqual(result["final_z_um"], 78.15)
 
+            averaged_out = out / "averaged"
+            averaged_out.mkdir()
+            averaged_drive = Drive()
+            args.average_only = True
+            args.full_frames = False
+            result = collect(Preview(averaged_drive), RelativeZ(averaged_drive, args), args,
+                             averaged_out, verify_xy=lambda:pose)
+            self.assertEqual(len(result["frames"]), 14)
+            self.assertEqual(len(list(averaged_out.glob("roi_*.tif"))), 14)
+            row = result["frames"][0]
+            np.testing.assert_array_equal(cv2.imread(str(averaged_out/row["path"])), averaged)
+            self.assertAlmostEqual(row["log_energy"], first["combined_log_energy"])
+            self.assertEqual([source["frame_number"] for source in row["metadata"]["source_frames"]],
+                             [first["frame_number"], second["frame_number"]])
+
     def test_height_check_flags_disagreement_and_blocks_mixed_objectives(self):
         fit = dict(accepted=True, z_um=78., z_positions_um=[77.,77.5,78.,78.5,79.], flags=[])
         stack = dict(status='complete', objective=20, settings={'sigma':1.},

@@ -201,21 +201,49 @@ def test_friday_cli_workflow_acquires_and_revisits(tmp_path, monkeypatch):
                 ff("envelope", folder/label, envelope, "--approved-by", "synthetic operator",
                    "--local-xy", *limits, "--local-z", *zrange)
             if label in ("A0", "A1"):
-                ff("stack", folder/label, folder/f"{label}_stack", "--half", 1.2 if mag == 50 else 4,
-                   "--step", .2 if mag == 50 else .5, "--envelope", envelope, "--approve-motion",
-                   *(("--stationary",) if mag == 20 else ()),
-                   *(("--adaptive", "--refine") if mag == 50 and label == "A0" else ()))
                 stack = folder/f"{label}_stack"
-                if mag == 50 and label == "A0":
+                if mag == 20:
+                    if label == "A0":
+                        with monkeypatch.context() as no_motion:
+                            no_motion.setattr(scope, "move", lambda *_a, **_kw: pytest.fail("Unexpected Z motion"))
+                            with pytest.raises(RuntimeError, match="objective_not_qualified"):
+                                ff("stack", folder/label, folder/"rejected_stack", "--half", 1.2,
+                                   "--step", .2, "--envelope", envelope, "--approve-motion")
+                    # Replay a synthetic archived 20× stack for the downstream calibration.
+                    observed = map_recipe.read_recipe(folder/label/"observation.json")
+                    context = {key: observed[key] for key in ("mounting_id", "stage_mm", "stage_rotation_deg",
+                                                              "stage_rotation_unit_code")}
+                    synthetic_options = stack_parser().parse_args([
+                        "--half-range", "4", "--step", ".5", "--sigma", str(map_recipe.FRIDAY_LOG_SIGMA_PX),
+                        "--z-min", str(zrange[0]), "--z-max", str(zrange[1]), "--allow-motion",
+                    ])
+                    synthetic_options.objective = mag
+                    synthetic_options.objective_slot = observed["slot"]
+                    scope.bounds = zrange
+                    stack.mkdir()
+                    archived = focus_experiment.collect(scope, scope, synthetic_options, stack, context=context)
+                    assert archived["status"] == "complete"
+                    continue
+                ff("stack", folder/label, stack, "--half", 1.2, "--step", .2,
+                   "--envelope", envelope, "--approve-motion",
+                   *(("--refine",) if label == "A0" else ()))
+                if label == "A0":
                     adaptive = map_recipe.read_recipe(stack/"adaptive-focus.json")
                     assert adaptive["action"] == "refine"
                     assert adaptive["followup_status"] == "complete"
                     assert (stack/adaptive["followup_stack"]).is_file()
+                else:
+                    adaptive = map_recipe.read_recipe(stack/"adaptive-focus.json")
+                    assert adaptive["reason"] == "focus_accepted"
                 assert (stack/"best_sample.png").exists()
                 assert not list(stack.glob("full_*")) and list(stack.glob("roi_*.tif"))
                 recorded = map_recipe.read_recipe(stack/"stack.json")
-                assert recorded["sweep_frame_selection"] == ("continuous_pair" if mag == 50 else "stationary_pair")
-                assert any(row["fast_block"] is not None for row in recorded["frames"]) == (mag == 50)
+                assert recorded["sweep_frame_selection"] == "continuous_pair"
+                assert all(row["fast_block"] is not None for row in recorded["frames"])
+                assert len(recorded["frames"]) == len(list(stack.glob("roi_*.tif"))) == 26
+                for row in recorded["frames"]:
+                    assert row["metadata"]["pixel_processing"] == "mean_rgb_pixels"
+                    assert len(row["metadata"]["source_frames"]) == 2
     ff("objectives", taught, optics, "--magnifications", 50, 20)
     optical_json = optics/"objectives.json"
     optical = map_recipe.read_recipe(optical_json)

@@ -54,7 +54,7 @@ $session = .\ff.cmd session-new --note "2026-12-07 qualification"
   ff.cmd surface MOUNT --evidence-dir EVIDENCE_ROOT --max-holdout-error-um FROZEN_TOLERANCE
   ff.cmd session-check MOUNT OBSERVATION_DIRECTORY
 
-Add --stationary to stack if not using qualified fast profile; verify exact profile and same LoG sigma for surface edge/interior acquisitions. Point and envelope must match current pose. Envelope XY in mm, Z in um. No fully executable generic movement command can be prepared from the ZIP alone because live geometry and clearance are unknown. Do not substitute historical values. If Codex is unavailable and prerequisites cannot be verified, stop automated movement, retain stationary tests and ask the lab operator. Do not run old Friday/Monday scripts blindly.
+Use the qualified 50x fast profile and the same LoG sigma for surface edge/interior acquisitions. Point and envelope must match current pose. Envelope XY in mm, Z in um. No fully executable generic movement command can be prepared from the ZIP alone because live geometry and clearance are unknown. Do not substitute historical values. If Codex is unavailable and prerequisites cannot be verified, stop automated movement, retain stationary tests and ask the lab operator. Do not run old Friday/Monday scripts blindly.
 
 6. CLOSEOUT (only when no active experiment and physical state known)
 

@@ -1,6 +1,7 @@
 """Read the installed Nikon automation interfaces enumerated on 4 December."""
 from datetime import datetime, timezone
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -108,6 +109,82 @@ def compare(before_path, after_path, restored_path=None):
         readings[name + ('.' + prop if prop else '')] = item
     return dict(sources=sources, changed_fields=[key for key, row in readings.items() if row['change']=='changed'],
                 readings=readings, physical_illumination='requires independent observation')
+
+
+def set_aperture(directory, target_mm):
+    import pythoncom
+    from types import SimpleNamespace
+    from flakefinder.calibration.config import MotionSettings
+    from flakefinder.hardware.motion import TangoXY, verify_tango_port, wait_at
+    from flakefinder.hardware.z_diagnostics import read_property
+    from flakefinder.imaging.images import write_json
+    from flakefinder.runtime import checkpoint
+    from flakefinder.workflows.focus_experiment import real_z, read_active_objective
+    from flakefinder.workflows.friday import check_pose
+    from flakefinder.workflows.recover_map import checked_rotation
+
+    scaled = target_mm * 10
+    if not math.isfinite(scaled) or not math.isclose(scaled, round(scaled), rel_tol=0, abs_tol=1e-8):
+        raise ValueError('Enter an aperture in 0.1 mm increments')
+    target_raw = round(scaled)
+    verify_tango_port('COM7')
+    journal_path = directory / 'aperture.json'
+    journal = {'target_mm': target_mm, 'status': 'incomplete'}
+    with real_z(SimpleNamespace(), connect=True) as z, TangoXY(MotionSettings()) as xy:
+        owner = z.owner
+        aperture = owner.EpiApertureStop
+
+        def read_state():
+            rotation, units = checked_rotation(xy)
+            return dict(
+                stage_mm=xy.position_native(), z_um=z.position(), stage_rotation_deg=rotation,
+                stage_rotation_unit_code=units, objective=read_active_objective(owner),
+                interlock=read_property(owner.Nosepiece, 'IsInterlockEnabled'),
+                mode=read_property(owner.Presets, 'ObservationMode'),
+                mounted=read_property(aperture, 'IsMounted'),
+                aperture_mm=read_property(aperture, 'ApertureStop'),
+                raw_value=read_property(aperture, 'Value'),
+                limits=[read_property(aperture, name) for name in ('LowerLimit', 'UpperLimit')],
+                aperture_unit=read_property(aperture, 'Unit'),
+                cassette_position=read_property(owner.FilterBlockCassette, 'Position'),
+            )
+
+        dispatch = None
+        try:
+            before = read_state()
+            journal['before'] = before
+            write_json(journal_path, journal)
+            if (before['mounted'] != 1 or before['mode'] != 1 or before['objective'][1] != 50
+                    or before['interlock'] != 1 or before['aperture_unit'] != 'mm'):
+                raise RuntimeError('A mounted 50x brightfield setup with the Nikon interlock enabled is required')
+            start_mm = before['aperture_mm']
+            lo, hi = before['limits']
+            if (not lo <= before['raw_value'] <= hi
+                    or not math.isclose(start_mm * 10, before['raw_value'], abs_tol=.01)):
+                raise RuntimeError('Aperture position or limits differ from the verified setup')
+            if not lo <= target_raw <= hi:
+                raise ValueError(f'Target outside the Nikon aperture limits of {lo / 10:g} to {hi / 10:g} mm')
+
+            if start_mm != target_mm:
+                checkpoint('before aperture change')
+                dispatch = aperture._oleobj_
+                member_id = dispatch.GetIDsOfNames('ApertureStop')
+                dispatch.Invoke(member_id, 0, pythoncom.DISPATCH_PROPERTYPUT, False, target_mm)
+                wait_at(lambda: [read_property(aperture, 'ApertureStop')], [target_mm], .01, 3., .15)
+            after = read_state()
+            journal['after'] = after
+            write_json(journal_path, journal)
+            check_pose(after, before)
+            for key in ('objective', 'interlock', 'mode', 'mounted', 'aperture_unit', 'limits', 'cassette_position'):
+                if before[key] != after[key]:
+                    raise RuntimeError(f'Unexpected Nikon change in {key}')
+            if after['aperture_mm'] != target_mm or after['raw_value'] != target_raw:
+                raise RuntimeError('Aperture did not reach the requested reading')
+            journal['status'] = 'complete'
+            write_json(journal_path, journal)
+        finally:
+            aperture = dispatch = owner = None
+    print(f"Aperture {start_mm:g} to {target_mm:g} mm")
 
 
 def survey(directory):
