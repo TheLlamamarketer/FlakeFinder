@@ -312,3 +312,30 @@ class FocusExperimentTests(unittest.TestCase):
         self.assertLess(log_energy(np.full((64,64),100,np.uint8),1),1e-8)
         image=Camera(Drive()).next_frame(1).pixels
         self.assertGreater(log_energy(image,1),log_energy(cv2.GaussianBlur(image,(0,0),3),1))
+
+    def test_archive_preserves_an_existing_preview_and_checksum_manifest(self):
+        from flakefinder.analysis.compact_tiff_archive import compact, reconstruct, recovery
+        from flakefinder.imaging.images import read_image, write_png, write_tiff
+
+        image = np.arange(120, dtype=np.uint8).reshape(5, 8, 3)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp).resolve()
+            source = path/"field.tif"
+            write_tiff(source, image, {"exposure_us": 40000})
+            original = source.read_bytes()
+            preview = path/"field.png"
+            write_png(preview, np.zeros_like(image))
+            journal = path/"run.json"
+            journal.write_text('{"image": "field.tif"}', encoding="utf-8")
+            manifest = path/"full-export-manifest.json"
+            manifest.write_text(journal.read_text(encoding="utf-8"), encoding="utf-8")
+
+            compact(path, [source], jobs=2, level=3, keep=False)
+
+            self.assertFalse(source.exists())
+            self.assertEqual(json.loads(journal.read_bytes())["image"], "field.source.png")
+            self.assertEqual(json.loads(manifest.read_bytes())["image"], "field.tif")
+            archived = (path/"field.source.png").read_bytes()
+            self.assertEqual(reconstruct(archived, recovery(archived)), original)
+            np.testing.assert_array_equal(read_image(source), image)
+            np.testing.assert_array_equal(read_image(preview), np.zeros_like(image))

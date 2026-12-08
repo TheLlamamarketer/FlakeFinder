@@ -18,9 +18,10 @@ from .workspace import ROOT
 _active = None
 supervisor = None
 _gate = threading.Lock()
-_last_preview = 0.
 _TERMINAL = {'completed','cancelled','failed'}
+CONTROL_STATES = {'pause':('running',), 'resume':('paused',), 'cancel':('starting','running','pause_requested','paused')}
 _in_block = ContextVar('instrument_block',default=False)
+_preview_source = ContextVar('preview_source', default='sampled')
 
 
 def attended():
@@ -47,10 +48,10 @@ def atomic_operation(label):
 
 
 @contextmanager
-def connection():
+def connection(*, timeout=3):
     folder = ownership.state_dir()
     folder.mkdir(parents=True,exist_ok=True)
-    with closing(sqlite3.connect(folder/'viewer.sqlite3',timeout=3)) as db:
+    with closing(sqlite3.connect(folder/'viewer.sqlite3',timeout=timeout)) as db:
         db.row_factory = sqlite3.Row
         db.executescript('''
           CREATE TABLE IF NOT EXISTS viewer(id INTEGER PRIMARY KEY CHECK(id=1), heartbeat REAL);
@@ -59,6 +60,8 @@ def connection():
           CREATE TABLE IF NOT EXISTS prompts(id TEXT PRIMARY KEY, run TEXT, question TEXT, reply TEXT);
           CREATE TABLE IF NOT EXISTS preview(id INTEGER PRIMARY KEY CHECK(id=1), run TEXT, stamp REAL,
             metadata TEXT, jpeg BLOB);
+          CREATE TABLE IF NOT EXISTS activity(id INTEGER PRIMARY KEY CHECK(id=1), run TEXT,
+            stamp REAL, readbacks TEXT);
         ''')
         with db:
             yield db
@@ -69,12 +72,11 @@ def current(db):
 
 
 def request(db, uid, action):
-    allowed = {'pause':('running',), 'resume':('paused',), 'cancel':('starting','running','pause_requested','paused')}
-    if action not in allowed:
+    if action not in CONTROL_STATES:
         raise ValueError('Unknown control')
     db.execute('BEGIN IMMEDIATE')
     row = current(db)
-    if row is None or row['id'] != uid or row['status'] not in allowed[action] or row['request']=='cancel':
+    if row is None or row['id'] != uid or row['status'] not in CONTROL_STATES[action] or row['request']=='cancel':
         return False
     state = 'pause_requested' if action=='pause' else row['status']
     db.execute('UPDATE runs SET request=?,status=?,updated=? WHERE id=?',(action,state,time.time(),uid))
@@ -122,6 +124,8 @@ def checkpoint(operation, *, segmented=False):
                 db.execute("UPDATE runs SET operation=?,updated=? WHERE id=?",(operation,time.time(),uid))
                 return row['revision']
             if not paused:
+                observed('pause_mode', 'resume' if segmented else 'restart')
+                write_activity(db, uid, time.time(), latest_readbacks())
                 db.execute("UPDATE runs SET status='paused',operation=?,request=NULL,updated=? WHERE id=?",
                            (operation,time.time(),uid))
                 event('paused',operation=operation,reason='operator' if visible else 'viewer disconnected',
@@ -159,33 +163,105 @@ def latest_readbacks():
         return dict(_active.get('readbacks',{})) if _active else {}
 
 
+@contextmanager
+def camera_preview_stream():
+    """Identify frames delivered by the continuous, single-owner camera reader."""
+    token = _preview_source.set("continuous")
+    observed("camera_stream", "open")
+    try:
+        yield
+    finally:
+        _preview_source.reset(token)
+        observed("camera_stream", "closed")
+
+
+def progress(text):
+    observed("progress", text)
+
+
 def publish(frame):
-    global _last_preview
-    if not _active:
-        return
-    now = time.monotonic()
-    if now-_last_preview < .4:
-        return
-    _last_preview = now
+    """Offer the most recent camera frame without doing display I/O on the reader."""
+    active = _active
+    if active is not None:
+        active["preview_frame"] = (frame, time.time(), _preview_source.get())
+
+
+def encode_preview(sample):
+    frame, stamp, source = sample
     import cv2
-    from flakefinder.imaging.images import preview_pixels
-    pixels = preview_pixels(frame.pixels)
-    h,w = pixels.shape[:2]
-    preview = cv2.resize(pixels,(min(w,640),max(1,round(h*min(w,640)/w))),interpolation=cv2.INTER_AREA)
-    if preview.ndim == 3:
-        preview = cv2.cvtColor(preview,cv2.COLOR_RGB2BGR)
-    ok,encoded = cv2.imencode('.jpg',preview,[cv2.IMWRITE_JPEG_QUALITY,75])
-    if not ok:
-        raise RuntimeError('Preview encoding failed')
-    meta = {k:frame.metadata.get(k) for k in ('frame_number','exposure_us','gain','color_format','width','height')}
     from flakefinder.hardware.camera import processing_codes, white_balance_codes
-    meta['white_balance_rgb']=white_balance_codes(frame.metadata)
-    meta['scene_code']=processing_codes(frame.metadata)['scene']
-    meta['readbacks']=latest_readbacks()
-    _active['metadata'] = meta
-    with connection() as db:
-        db.execute('INSERT OR REPLACE INTO preview VALUES(1,?,?,?,?)',
-                   (_active['id'],time.time(),json.dumps(meta),encoded.tobytes()))
+    from flakefinder.imaging.images import preview_pixels
+
+    pixels = preview_pixels(frame.pixels)
+    h, w = pixels.shape[:2]
+    width = min(w, 768)
+    preview = cv2.resize(pixels, (width, max(1, round(h*width/w))), interpolation=cv2.INTER_AREA)
+    if preview.ndim == 3:
+        preview = cv2.cvtColor(preview, cv2.COLOR_RGB2BGR)
+    ok, encoded = cv2.imencode(".jpg", preview, [cv2.IMWRITE_JPEG_QUALITY, 78])
+    if not ok:
+        raise ValueError("Preview encoding failed")
+    meta = {key: frame.metadata.get(key) for key in
+            ("frame_number", "exposure_us", "gain", "color_format", "width", "height")}
+    meta["stream"] = source
+    meta["white_balance_rgb"] = white_balance_codes(frame.metadata)
+    meta["scene_code"] = processing_codes(frame.metadata)["scene"]
+    return stamp, meta, encoded.tobytes()
+
+
+def write_activity(db, uid, stamp, readbacks):
+    db.execute("""INSERT INTO activity VALUES(1,?,?,?)
+                  ON CONFLICT(id) DO UPDATE SET run=excluded.run, stamp=excluded.stamp,
+                      readbacks=excluded.readbacks
+                  WHERE excluded.run != activity.run OR excluded.stamp >= activity.stamp""",
+               (uid, stamp, json.dumps(readbacks)))
+
+
+def preview_loop(active, stop):
+    """Publish at display cadence. Dropping previews cannot stop camera delivery."""
+    last = None
+    readbacks = {}
+    while True:
+        offered = active.get("preview_frame")
+        try:
+            sampled = time.time()
+            actual = latest_readbacks()
+            prepared = encode_preview(offered) if offered is not None and offered is not last else None
+            if prepared or actual != readbacks:
+                with connection(timeout=.12) as db:
+                    if prepared:
+                        stamp, meta, jpeg = prepared
+                        db.execute("INSERT OR REPLACE INTO preview VALUES(1,?,?,?,?)",
+                                   (active["id"], stamp, json.dumps(meta), jpeg))
+                    if actual != readbacks:
+                        write_activity(db, active["id"], sampled, actual)
+                if prepared:
+                    active["metadata"] = prepared[1]
+                    last = offered
+                    if actual.get("preview_error", {}).get("value"):
+                        observed("preview_error", "")
+                readbacks = actual
+        except sqlite3.Error:
+            # Controls and hardware journals take priority over display frames.
+            pass
+        except Exception as exc:
+            last = offered
+            observed("preview_error", f"Preview problem: {exc}")
+        if stop.is_set():
+            break
+        stop.wait(.12)
+
+
+@contextmanager
+def preview_worker(active):
+    stop = threading.Event()
+    thread = threading.Thread(target=preview_loop, args=(active, stop), name="observer-preview", daemon=True)
+    thread.start()
+    try:
+        yield
+    finally:
+        stop.set()
+        thread.join()
 
 
 def ensure_viewer():
@@ -206,7 +282,7 @@ def ensure_viewer():
 
 
 def run(label, directory, function, *, retain_owner=False, argv=None):
-    global _active, _last_preview
+    global _active
     import socket
     if socket.gethostname().casefold()!='bolotin18':
         raise RuntimeError('Live workflows require the identified microscope computer BOLOTIN18')
@@ -215,7 +291,6 @@ def run(label, directory, function, *, retain_owner=False, argv=None):
         directory.mkdir(parents=True,exist_ok=False)
         uid=os.environ.get('FLAKEFINDER_JOB_ID') or uuid.uuid4().hex
         _active=dict(id=uid,directory=directory)
-        _last_preview=0.
         with connection() as db:
             old=current(db)
             if old and old['status'] not in _TERMINAL:
@@ -231,7 +306,7 @@ def run(label, directory, function, *, retain_owner=False, argv=None):
                 db.execute("UPDATE runs SET status='running' WHERE id=?",(uid,))
             checkpoint('before hardware access',segmented=True)
             from .telemetry import observe
-            with observe(publish,observed):
+            with preview_worker(_active), observe(publish, observed):
                 result=function(directory)
             if result not in (0,None):
                 raise RuntimeError(f'Workflow returned {result}')

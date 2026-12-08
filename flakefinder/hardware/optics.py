@@ -74,6 +74,29 @@ def snapshot(owner):
     return result
 
 
+def imaging_optics(owner):
+    """Read the three optical settings that identify the demonstrated epi profiles."""
+    from flakefinder.hardware.z_diagnostics import read_property
+
+    if owner is None:
+        return None
+    try:
+        aperture = owner.EpiApertureStop
+        cassette = owner.FilterBlockCassette
+        mode = read_property(owner.Presets, 'ObservationMode')
+        if read_property(aperture, 'IsMounted') != 1 or read_property(cassette, 'IsMounted') != 1:
+            return None
+        if read_property(aperture, 'Unit') != 'mm' or mode not in (1, 2):
+            return None
+        opening = float(read_property(aperture, 'ApertureStop'))
+        position = int(read_property(cassette, 'Position'))
+    except Exception:
+        return None
+    if not math.isfinite(opening) or opening <= 0 or position <= 0:
+        return None
+    return dict(observation_mode=int(mode), aperture_mm=round(opening, 4), cassette_position=position)
+
+
 def compare(before_path, after_path, restored_path=None):
     """Compare reported values from an attended optical experiment offline."""
     paths = dict(before=before_path, after=after_path)
@@ -185,6 +208,81 @@ def set_aperture(directory, target_mm):
         finally:
             aperture = dispatch = owner = None
     print(f"Aperture {start_mm:g} to {target_mm:g} mm")
+
+
+def set_observation_mode(directory, target, point_path, envelope_path):
+    """Run the attended, demonstrated 100x BD preset transition."""
+    from types import SimpleNamespace
+    from flakefinder.calibration.config import MotionSettings
+    from flakefinder.calibration.friday_envelope import resolve
+    from flakefinder.calibration.objective_review import observation
+    from flakefinder.hardware.motion import TangoXY, verify_tango_port, wait_at
+    from flakefinder.hardware.z_diagnostics import read_property
+    from flakefinder.imaging.images import write_json
+    from flakefinder.runtime import atomic_operation
+    from flakefinder.workflows.focus_experiment import real_z, read_active_objective
+    from flakefinder.workflows.friday import check_pose
+    from flakefinder.workflows.recover_map import checked_rotation
+
+    point = observation(point_path)
+    _, bounds, approval = resolve(SimpleNamespace(envelope=envelope_path, z_bounds=None),
+                                  point, "local")
+    if point["objective"] != 100 or point["slot"] != 5 or point.get("optics") is None:
+        raise ValueError("Record a fresh mounted optical profile at the demonstrated 100x BD objective")
+    expected = {1:(1,1.2), 2:(2,8.5)}
+    verify_tango_port("COM7")
+    journal = dict(status="incomplete", target_mode=target, motion_envelope=approval)
+    path = directory/"illumination.json"
+    with real_z(SimpleNamespace(), connect=True) as z, TangoXY(MotionSettings()) as xy:
+        owner = z.owner
+
+        def observe():
+            rotation, units = checked_rotation(xy)
+            pose = dict(stage_mm=xy.position_native(),z_um=z.position(),stage_rotation_deg=rotation,
+                        stage_rotation_unit_code=units)
+            if read_active_objective(owner) != (5,100) or read_property(owner.Nosepiece,"IsInterlockEnabled") != 1:
+                raise RuntimeError("The verified 100x objective and Nikon interlock are required")
+            state = imaging_optics(owner)
+            if state is None or not bounds[0] <= pose["z_um"] <= bounds[1]:
+                raise RuntimeError("Missing Nikon readback or Z left the approved interval")
+            return pose,state
+
+        before, state = observe()
+        check_pose(before, point)
+        if state != point["optics"]:
+            raise RuntimeError("Optical settings changed after the starting observation")
+        journal.update(before=before, before_optics=state)
+        write_json(path,journal)
+
+        @atomic_operation("before attended Nikon preset change")
+        def change():
+            # A preset change is one controller transaction. Never retry a write.
+            pose, optics = observe()
+            check_pose(pose,before)
+            if optics != state:
+                raise RuntimeError("Optical settings changed while waiting for the observer")
+            slot, aperture = expected[target]
+            if optics != dict(observation_mode=target, cassette_position=slot, aperture_mm=aperture):
+                owner.Presets.ApplyPresets(target)
+            def sample():
+                current, actual = observe()
+                check_pose(current, before)
+                return [actual["observation_mode"],actual["cassette_position"],actual["aperture_mm"]]
+            wait_at(sample,[target,slot,aperture],.001,6.,.25)
+
+        try:
+            change()
+            after, optical_after = observe()
+            check_pose(after,before)
+            cassette, aperture = expected[target]
+            if optical_after != dict(observation_mode=target, cassette_position=cassette, aperture_mm=aperture):
+                raise RuntimeError("Nikon preset changed after settling")
+            journal.update(status="complete", after=after, after_optics=optical_after)
+        except BaseException as exc:
+            journal.update(status="failed", error=f"{type(exc).__name__}: {exc}")
+            raise
+        finally:
+            write_json(path,journal)
 
 
 def survey(directory):

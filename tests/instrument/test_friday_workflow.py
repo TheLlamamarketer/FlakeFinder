@@ -221,11 +221,11 @@ def test_friday_cli_workflow_acquires_and_revisits(tmp_path, monkeypatch):
                     adaptive = map_recipe.read_recipe(stack/"adaptive-focus.json")
                     assert adaptive["reason"] == "focus_accepted"
                 assert (stack/"best_sample.png").exists()
-                assert not list(stack.glob("full_*")) and list(stack.glob("roi_*.tif"))
+                assert not list(stack.glob("full_*")) and list(stack.glob("roi_*.png"))
                 recorded = map_recipe.read_recipe(stack/"stack.json")
                 assert recorded["sweep_frame_selection"] == "continuous_pair"
                 assert all(row["continuous_block"] is not None for row in recorded["frames"])
-                assert len(recorded["frames"]) == len(list(stack.glob("roi_*.tif"))) == 26
+                assert len(recorded["frames"]) == len(list(stack.glob("roi_*.png"))) == 26
                 for row in recorded["frames"]:
                     assert row["metadata"]["pixel_processing"] == "mean_rgb_pixels"
                     assert len(row["metadata"]["source_frames"]) == 2

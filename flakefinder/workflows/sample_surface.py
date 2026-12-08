@@ -318,7 +318,10 @@ def preflight(scan, plan, radius, taught):
         if white_balance_codes(frame.metadata) != tuple(plan["expected_white_balance_rgb"]):
             raise RuntimeError("Delivered white balance differs from the approved profile")
         if plan.get("camera_profile"):
-            verify_profile(frame.metadata, plan["camera_profile"])
+            from flakefinder.hardware.optics import imaging_optics
+            expected = plan["camera_profile"]
+            verify_profile(frame.metadata,expected,
+                           optics=imaging_optics(getattr(scan.z, "owner", None)) if "optics" in expected else None)
     mid = (np.array(scan.cfg["frame_wh"])-1)/2
     center = taught["center"][0]
     candidates = [c for c in detect_crosses(frame.pixels, scan.obj)

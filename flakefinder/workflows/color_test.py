@@ -12,7 +12,7 @@ from types import SimpleNamespace
 import numpy as np
 
 from flakefinder.hardware.camera import (
-    SCENE_PRESETS, ConstantSettings, NikonCamera, first_scene_frame, processing_codes, require_scene, white_balance_codes,
+    SCENE_PRESETS, ConstantSettings, NikonCamera, first_scene_frame, processing_codes, require_scene, verified_exposure, white_balance_codes,
 )
 from flakefinder.workflows.focus_experiment import log_energy, save_png
 from flakefinder.imaging.images import frame_pair, read_image, write_json, write_tiff
@@ -136,7 +136,7 @@ def stationary(camera, args, out, result):
             if index:
                 changed = True
                 if args.command == "exposure":
-                    camera.set_exposure(requested_us)
+                    verified_exposure(camera,requested_us)
                 elif args.command == "white-balance":
                     camera.set_white_balance(requested_rgb[0], requested_rgb[2])
                 elif args.command == "gain":
@@ -189,7 +189,7 @@ def stationary(camera, args, out, result):
         if changed:
             try:
                 if args.command == "exposure":
-                    camera.set_exposure(exposure)
+                    verified_exposure(camera,exposure)
                 elif args.command == "gain":
                     camera.set_gain(gain)
                 else:

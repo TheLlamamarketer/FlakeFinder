@@ -10,7 +10,8 @@ import xml.etree.ElementTree as ET
 import numpy as np
 
 from flakefinder.workflows import sample_surface
-from flakefinder.hardware.camera import ConstantSettings, processing_codes, white_balance_codes
+from flakefinder.hardware.camera import ConstantSettings, processing_codes, verified_exposure, white_balance_codes
+from flakefinder.hardware.optics import imaging_optics
 from flakefinder.calibration.crosses import detect_crosses
 from flakefinder.calibration import friday_envelope
 from flakefinder.workflows.focus_experiment import collect, report, save_png, validate
@@ -102,16 +103,20 @@ def record_point(args):
     out = new_directory(args.output)
     with devices(cfg, None, False, live=False) as (camera, xy, z, verify, slot):
         before = read_pose(xy, z, verify)
+        optical_state = imaging_optics(getattr(z, "owner", None))
         frame = camera.fresh_frame()
         ConstantSettings().check(frame)
+        direct_exposure = getattr(args, "exposure_us", None)
+        if direct_exposure is not None:
+            frame = verified_exposure(camera, direct_exposure, initial=frame)
+            ConstantSettings().check(frame)
         if args.exposure_scale != 1 and not args.exposure_from:
             raise ValueError("Exposure scaling requires a recorded reference")
         if args.exposure_from:
             from flakefinder.calibration.imaging_profile import OBJECTIVE_MATCH_US, matched_objective_exposure
-            from flakefinder.workflows.color_test import wait_for
-
             source = observation(args.exposure_from)
-            if source["mounting_id"] != args.mounting or source["illumination"] != args.illumination:
+            if (source["mounting_id"] != args.mounting or source["illumination"] != args.illumination
+                    or source.get("optics") != optical_state):
                 raise ValueError("Use the current mounting and unchanged illumination for exposure matching")
             reference = dict(source["metadata"])
             reference["exposure_us"] = round(reference["exposure_us"]*args.exposure_scale)
@@ -122,10 +127,7 @@ def record_point(args):
             if not .7 <= requested/OBJECTIVE_MATCH_US[args.objective] <= 1.4:
                 raise ValueError("Rounded exposure is outside the qualified range")
             original_us = frame.metadata["exposure_us"]
-            if frame.metadata["exposure_us"] != requested:
-                camera.set_exposure(requested)
-                wait_for(camera,requested,white_balance_codes(frame.metadata),frame.metadata["gain"])
-                frame = camera.fresh_frame()
+            frame = verified_exposure(camera, requested, initial=frame)
             ConstantSettings().check(frame)
             if frame.metadata["exposure_us"] != requested:
                 raise RuntimeError("Delivered exposure differs from the verified match")
@@ -134,8 +136,7 @@ def record_point(args):
                 if ceiling >= args.max_clipping:
                     save_png(out/"clipped-exposure.png",frame.pixels,frame.metadata)
                     if original_us != requested:
-                        camera.set_exposure(original_us)
-                        wait_for(camera,original_us,white_balance_codes(frame.metadata),frame.metadata["gain"])
+                        verified_exposure(camera, original_us, initial=frame)
                     raise ValueError(f"Exposure rejected at {ceiling:.2%} full-frame channel clipping")
         actual = read_pose(xy, z, verify)
         check_pose(actual, before)
@@ -147,6 +148,12 @@ def record_point(args):
                       white_balance_rgb=white_balance_codes(frame.metadata), processing=processing_codes(frame.metadata))
         from flakefinder.calibration.imaging_profile import exposure_predictions
 
+        if optical_state != imaging_optics(getattr(z, "owner", None)):
+            raise RuntimeError("Nikon aperture, observation mode or cassette changed during the point")
+        if optical_state is not None:
+            record["optics"] = optical_state
+        if direct_exposure is not None:
+            record["requested_exposure_us"] = direct_exposure
         record["matched_exposures_us"] = exposure_predictions(args.objective,frame.metadata)
         if args.exposure_from:
             record.update(exposure_source=str(args.exposure_from.resolve()),requested_exposure_us=requested,
@@ -194,6 +201,19 @@ def record_stack(args):
                               upward_only=args.upward_only,
                               continuous_requested=True, average_only=True,
                               z_min=z_bounds[0], z_max=z_bounds[1])
+    seed = None
+    if getattr(args, "surface_seed", False):
+        from flakefinder import sessions
+        if not approval:
+            raise ValueError("Surface-guided stacks need a reviewed motion envelope")
+        with sessions.database() as db:
+            seed = sessions.check_observation(db, point["mounting_id"], args.point)
+        if seed["status"] != "compatible_observation":
+            raise ValueError(f'Surface is unsuitable for this point: {seed["status"]}')
+        offset = round((seed["predicted_z_um"]-point["z_um"])*Z_SCALE)/Z_SCALE
+        center = point["z_um"]+offset
+        options.start_z, options.end_z = center-args.half, center+args.half
+        options.half_range = None
     validate(options)
     cfg = dict(example(point["objective"]), z_bounds_um=z_bounds,
                stage_rotation_deg=point["stage_rotation_deg"], settle_s=options.settle,
@@ -204,7 +224,9 @@ def record_stack(args):
             raise RuntimeError("Objective slot differs from the observed slot")
         actual = read_pose(xy, z, verify)
         check_pose(actual, point)
-        verify_profile(camera.fresh_frame().metadata, profile(point))
+        expected_profile = profile(point)
+        verify_profile(camera.fresh_frame().metadata, expected_profile,
+                       optics=imaging_optics(getattr(z, "owner", None)) if "optics" in expected_profile else None)
 
         def verify_xy():
             verify()
@@ -218,11 +240,20 @@ def record_stack(args):
 
         context = {key: point[key] for key in ("stage_mm", "stage_rotation_deg", "stage_rotation_unit_code",
                                                 "mounting_id", "feature_id", "illumination", "gamma")}
+        if "optics" in point:
+            context["optics"] = point["optics"]
         context["observation"] = str(args.point.resolve())
+        if seed is not None:
+            context["surface_seed"] = dict(predicted_z_um=seed["predicted_z_um"], start_z_um=options.start_z,
+                                           end_z_um=options.end_z)
         if approval:
             context["motion_envelope"] = approval
             verify_xy()
         journal = collect(camera, z, options, out, context=context, verify_xy=verify_xy)
+        if "optics" in expected_profile and imaging_optics(getattr(z, "owner", None)) != expected_profile["optics"]:
+            journal.update(status="failed", optics_error="Optical readback changed during acquisition")
+            write_json(out/"stack.json", journal)
+            return 2
         if adaptive:
             from flakefinder.workflows.focus_recovery import plan
             decision = plan(journal, z_bounds, options.step, refine=refine)
@@ -237,11 +268,15 @@ def record_stack(args):
                 next_options.step = decision["step_um"]
                 validate(next_options)
                 check_pose(read_pose(xy, z, verify), point)
-                verify_profile(camera.fresh_frame().metadata, profile(point))
+                verify_profile(camera.fresh_frame().metadata, expected_profile,
+                               optics=imaging_optics(getattr(z, "owner", None)) if "optics" in expected_profile else None)
                 followup = new_directory(out/"adaptive-followup")
                 decision.update(followup_stack="adaptive-followup/stack.json", followup_status="started")
                 write_json(out/"adaptive-focus.json", decision)
                 second = collect(camera, z, next_options, followup, context=context, verify_xy=verify_xy)
+                if "optics" in expected_profile and imaging_optics(getattr(z, "owner", None)) != expected_profile["optics"]:
+                    second.update(status="failed", optics_error="Optical readback changed during acquisition")
+                    write_json(followup/"stack.json", second)
                 decision["followup_status"] = second["status"]
                 if second["status"] == "complete":
                     curve = second["focus"][second["selected_focus_curve"]]
@@ -274,7 +309,7 @@ def surface_plan(args):
                 or row["slot"] != optical["slot"] or row["stage_rotation_unit_code"] != data["stage_rotation_unit_code"]
                 or abs(row["stage_rotation_deg"]-data["stage_rotation_deg"]) > .02):
             raise ValueError(f"{name} differs from the 50x teaching setup")
-        verify_profile(row["metadata"], optical["profile"])
+        verify_profile(row["metadata"], optical["profile"], optics=row.get("optics"))
         wh = np.asarray(row["frame_wh"])
         xy = np.asarray(row["stage_mm"]) + np.asarray(optical["pixel_to_stage_um"]) @ (
             np.asarray(row["pixel"]) - (wh-1)/2)/1000
@@ -301,7 +336,9 @@ def parser():
     root = argparse.ArgumentParser(description=__doc__)
     sub = root.add_subparsers(dest="command", required=True)
     point = sub.add_parser("point", help="Record one full RGB field and XYZ/R without a move")
-    point.add_argument("--exposure-from",type=Path,help="Apply the frozen exposure transfer from this observation")
+    exposure = point.add_mutually_exclusive_group()
+    exposure.add_argument("--exposure-from", type=Path, help="Apply the frozen exposure transfer from this observation")
+    exposure.add_argument("--exposure-us", type=int, help="Set and verify manual exposure in delivered camera metadata")
     point.add_argument("--exposure-scale",type=float,default=1.)
     point.add_argument("--max-clipping",type=float,choices=(.01,),help="Reject a matched exposure if any channel clips at 1%% or more")
     point.add_argument("--edge-side", choices=("top", "right", "bottom", "left"))
@@ -336,11 +373,14 @@ def parser():
     stack.add_argument("--scope", choices=("local", "scan"), default="local")
     stack.add_argument("--adaptive", action="store_true",
                        help="Require an approved envelope for the automatic bidirectional recovery")
+    stack.add_argument("--surface-seed", action="store_true",
+                       help="Center the first bracket on the current verified in-hull surface prediction")
     stack.add_argument("--refine", action="store_true",
                        help="Allow one finer follow-up if the initial fits already bracket focus")
     stack.add_argument("--roi", type=int, nargs=4)
     stack.add_argument("--full-frames", action="store_true", help="Also keep one full TIFF per sampled height and direction, averaged for pairs")
-    stack.add_argument("--archive-png", action="store_true", help="Verify and archive TIFFs as lossless PNGs after capture")
+    stack.add_argument("--archive-png", action=argparse.BooleanOptionalAction, default=True,
+                       help="Verify lossless PNGs in the background (enabled by default)")
     stack.add_argument("--flatfield-profile", type=Path, help="Generate background display PNGs with a compatible profile")
     stack.add_argument("--approve-motion", action="store_true", required=True)
     obj = sub.add_parser("objectives", help="Fit pixel matrix, XY/Z offsets and focus width offline")

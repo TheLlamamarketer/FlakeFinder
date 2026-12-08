@@ -3,12 +3,59 @@
 from pathlib import Path
 
 import numpy as np
+from scipy.ndimage import gaussian_filter1d, map_coordinates
+from scipy.signal import find_peaks
 
 from flakefinder.imaging.images import read_image
 from flakefinder.calibration.objective_review import observation, verify_profile
 
 
 SIDES = ("x_low", "y_low", "x_high", "y_high")
+
+
+def assess_edge(image, center, matrix, tangent, outward, *, half_span=145, half_tangent=120):
+    """Rank straight transitions using the detached pilot's chromatic and intensity signals."""
+    matrix = np.asarray(matrix,float)
+    normal_px = matrix.T @ outward
+    normal_px /= np.linalg.norm(normal_px)
+    tangent_px = np.linalg.solve(matrix,tangent)
+    tangent_px /= np.linalg.norm(tangent_px)
+    distance = np.arange(-half_span,half_span+1,2.)
+    across = np.linspace(-half_tangent,half_tangent,23)
+    coords = np.asarray(center)+across[:,None,None]*tangent_px+distance[None,:,None]*normal_px
+    h,w = image.shape[:2]
+    if np.any(coords<0) or np.any(coords >= [w-1,h-1]):
+        return dict(status="insufficient_field_coverage")
+    rgb = [map_coordinates(image[...,i].astype(np.float32),coords[...,::-1].transpose(2,0,1),order=1)
+           for i in range(3)]
+    signals = {"red_minus_blue":(rgb[0]-rgb[2],3.),"green":(rgb[1],10.),
+               "red":(rgb[0],10.),"blue":(rgb[2],10.)}
+    candidates = []
+    for name,(signal, minimum) in signals.items():
+        data = gaussian_filter1d(signal,2.,axis=1)
+        profile = np.median(data,axis=0)
+        gradient = np.gradient(profile)
+        peaks = find_peaks(abs(gradient))[0]
+        peaks = sorted((i for i in peaks if 15 <= i < len(distance)-15),key=lambda i:abs(gradient[i]),reverse=True)
+        for peak in peaks[:4]:
+            step = float(np.median(profile[peak+8:peak+15])-np.median(profile[peak-15:peak-8]))
+            if abs(step)<minimum or abs(gradient[peak])<.35:
+                continue
+            left,right = peak-7,peak+8
+            maxima = left+np.argmax(np.sign(step)*np.gradient(data,axis=1)[:,left:right],axis=1)
+            offsets = distance[maxima]
+            slope, intercept = np.polyfit(across,offsets,1)
+            deviation = offsets-(across*slope+intercept)
+            good = abs(deviation) <= 4
+            share = float(good.mean())
+            if share<.75 or abs(slope)>.13:
+                continue
+            residual = float(np.sqrt(np.mean(deviation[good]**2)))
+            score = abs(step)/minimum*share/(1+residual+.02*abs(intercept))
+            candidates.append(dict(status="supported",signal=name,contrast_dn=step,straight_share=share,
+                                   residual_px=residual,offset_px=float(intercept),
+                                   pixel=(np.asarray(center)+intercept*normal_px).tolist(),score=float(score)))
+    return max(candidates,key=lambda row:row["score"]) if candidates else dict(status="no_supported_straight_transition")
 
 
 def analyze(root, optics, mag):
@@ -29,7 +76,7 @@ def analyze(root, optics, mag):
                     or point["stage_rotation_unit_code"] != optics["stage_rotation_unit_code"]
                     or abs(point["stage_rotation_deg"]-optics["stage_rotation_deg"]) > .02):
                 raise ValueError(f"{folder.name}: use verified edge observations from this objective and mounting")
-            verify_profile(point["metadata"], lens["profile"])
+            verify_profile(point["metadata"], lens["profile"], optics=point.get("optics"))
             pixel = np.asarray(point["pixel"])
             xy = point["stage_mm"]+matrix@(pixel-mid)/1000-offset
             rows.append(dict(xy_at_50_mm=xy.tolist(), pixel=pixel.tolist(), z_um=point["z_um"],

@@ -27,13 +27,12 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
     __package__ = "flakefinder.detection"
 
-from .dataset import IMAGE_PATH, LAYER_STYLES, RESULTS_DIR, load_image
+from .dataset import IMAGE_PATH, LAYER_STYLES, RESULTS_DIR, SAMPLE, load_image
 from .seeded_layer_map import label_rgb, overlay
 
 
 OUTPUT_DIR = RESULTS_DIR / "regions"
-# The 10 um bar in reference.tif spans 341 pixels between tick centers.
-SOURCE_UM_PER_PIXEL = 10 / 341
+SOURCE_UM_PER_PIXEL = SAMPLE["reference_um_per_pixel"]
 BLOCK_ROWS = 192
 
 
@@ -119,16 +118,25 @@ def gaussian_model(points):
     return center, inverse, float(np.percentile(distance, 99))
 
 
-def train_models(image, background, masks):
+def train_models(image, background, masks, *, boundary_margin_px=2.):
     filtered = cv2.bilateralFilter(image, 5, 8, 2)
     contrast = contrast_features(filtered, background)
     models = []
     for name, mask in masks.items():
-        core = cv2.erode(mask.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+        distance = cv2.distanceTransform(np.pad(mask.astype(np.uint8), 1), cv2.DIST_L2, 5)[1:-1, 1:-1]
+        core = (distance > boundary_margin_px) & np.all((image > 0) & (image < 255), axis=2)
         if np.count_nonzero(core) < 100:
             raise ValueError(f"Too few training pixels for {name}")
         models.append(gaussian_model(contrast[core]))
     return models
+
+
+def model_scores(points, models):
+    scores = []
+    for center, inverse, cutoff in models:
+        delta = points - center
+        scores.append(np.einsum("ni,ij,nj->n", delta, inverse, delta) / cutoff)
+    return np.stack(scores, axis=1)
 
 
 def classify(image, background, models):
@@ -139,11 +147,7 @@ def classify(image, background, models):
     for top in range(0, height, BLOCK_ROWS):
         points = contrast_features(filtered[top:top+BLOCK_ROWS],
                                    background[top:top+BLOCK_ROWS]).reshape(-1, 3)
-        scores = []
-        for center, inverse, cutoff in models:
-            delta = points - center
-            scores.append(np.einsum("ni,ij,nj->n", delta, inverse, delta) / cutoff)
-        scores = np.stack(scores, axis=1)
+        scores = model_scores(points, models)
         best = np.argmin(scores, axis=1)
         two = np.partition(scores, 1, axis=1)[:, :2]
         accepted = (two[:, 0] <= 1) & ((two[:, 1] - two[:, 0]) >= .10)
@@ -274,20 +278,25 @@ QUALITY_FIELDS = ["interior_pixels", "edge_fraction", "clipped_fraction",
 
 
 def measure_regions(image, background, instances, rows, uncertain, calibration,
-                    interior_margin=3):
+                    interior_margin=3, models=None, matched_profile=False):
     """Describe shapes and robust interior colors without changing their labels.
 
     Uniformity is the norm of per-channel robust sigmas, not a probability of
     being WSe2. Boundaries, clipped pixels, and missing interiors are explicit.
     """
     bounds = find_objects(instances)
+    clean = ~uncertain
+    if np.any(uncertain):
+        edge_distance = cv2.distanceTransform(clean.astype(np.uint8), cv2.DIST_L2, 5)
+        clean = edge_distance > interior_margin
+    filtered = cv2.bilateralFilter(image, 5, 8, 2) if models is not None else None
     for row in rows:
         box = bounds[row["region_id"]-1]
         binary = instances[box] == row["region_id"]
         padded = np.pad(binary.astype(np.uint8), 1)
         distance = cv2.distanceTransform(padded, cv2.DIST_L2, 5)[1:-1, 1:-1]
-        clipped = np.any(image[box] == 255, axis=2)
-        core = binary & (distance > interior_margin) & ~uncertain[box] & ~clipped
+        clipped = np.any((image[box] == 255) | (image[box] == 0), axis=2)
+        core = binary & (distance > interior_margin) & clean[box] & ~clipped
         contours, _ = cv2.findContours(padded, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
         perimeter = sum(cv2.arcLength(contour, True) for contour in contours)
         exterior, _ = cv2.findContours(padded, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
@@ -302,8 +311,23 @@ def measure_regions(image, background, instances, rows, uncertain, calibration,
                     "solidity": float(polygon_area/hull_area) if hull_area else None})
         for field in QUALITY_FIELDS[5:]:
             row[field] = None
+        if models is not None:
+            row["interior_classification"] = "insufficient_interior"
+            row["interior_supported_layer"] = None
         if not np.any(core):
             continue
+        if models is not None and core.sum() >= 25:
+            filtered_points = contrast_features(filtered[box], background[box])[core]
+            estimates = model_scores(np.median(filtered_points, axis=0, keepdims=True), models)[0]
+            best, runner_up = np.argsort(estimates)[:2]
+            if estimates[best] <= 1 and estimates[runner_up] - estimates[best] >= .10:
+                row["interior_supported_layer"] = int(best+1)
+                if best+1 == row["layer"]:
+                    row["interior_classification"] = "profile_supported" if matched_profile else "candidate_only"
+                else:
+                    row["interior_classification"] = "interior_disagrees"
+            else:
+                row["interior_classification"] = "ambiguous_interior"
         points = contrast_features(image[box], background[box])[core]
         center = np.median(points, axis=0)
         spread = 1.4826*np.median(np.abs(points-center), axis=0)
@@ -389,28 +413,68 @@ def main():
     parser.add_argument("--edge-sigma-px", type=float, default=1.2,
                         help="Gaussian derivative scale for experimental boundary-aware regions")
     parser.add_argument("--details", action="store_true", help="Also export the estimated background TIFF")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--optical-profile", type=Path,
+                        help="Labeled brightfield reference and measured boundary margin for the target optics")
+    parser.add_argument("--target-optics", type=Path,
+                        help="Capture metadata with objective and optics from the target")
     args = parser.parse_args()
-    source = load_image(IMAGE_PATH)
-    masks = {name: load_image(style["path"], mask=True)
-             for name, style in LAYER_STYLES.items()}
+    styles = {name: style["path"] for name, style in LAYER_STYLES.items()}
+    source_path = IMAGE_PATH
+    source_calibration = SOURCE_UM_PER_PIXEL
+    margin_um = 5 * SOURCE_UM_PER_PIXEL
+    matched_profile = False
+    if args.optical_profile:
+        config = json.loads(args.optical_profile.read_bytes())
+        if not args.target or not args.target_optics:
+            parser.error("A profile requires a target and its recorded optical metadata")
+        target = json.loads(args.target_optics.read_bytes())
+        try:
+            from flakefinder.calibration.objective_review import profile, verify_profile
+
+            reference = json.loads((args.optical_profile.parent / config["reference_observation"]).read_bytes())
+            expected = reference["optics"]
+            actual = target["optics"]
+            if (reference["objective"] != target["objective"] or
+                    expected["observation_mode"] != 1 or
+                    any(expected[key] != actual[key] for key in
+                        ("observation_mode", "aperture_mm", "cassette_position"))):
+                parser.error("Target objective, brightfield mode, aperture and cassette must match the reference")
+            if not np.isfinite(expected["aperture_mm"]) or expected["aperture_mm"] <= 0:
+                raise ValueError("Invalid reference aperture")
+            verify_profile(target["metadata"], profile(reference), optics=actual)
+            source_calibration = float(config["reference_um_per_pixel"])
+            margin_um = float(config["boundary_margin_um"])
+            if not all(np.isfinite(v) and v > 0 for v in (source_calibration, margin_um)):
+                raise ValueError("Invalid reference calibration or boundary margin")
+            source_path = args.optical_profile.parent / config["reference"]
+            styles = {name: args.optical_profile.parent / config["masks"][name] for name in styles}
+        except (ValueError, KeyError, TypeError, OSError, RuntimeError) as exc:
+            parser.error(f"Invalid optical profile: {exc}")
+        matched_profile = True
+    elif args.target_optics:
+        parser.error("--target-optics requires --optical-profile")
+    source = load_image(source_path)
+    masks = {name: load_image(path, mask=True) for name, path in styles.items()}
     for name, mask in masks.items():
         if mask.shape != source.shape[:2]:
             raise ValueError(f"Mask dimensions do not match image: {name}")
     ambiguous = np.sum(np.stack(list(masks.values())), axis=0) > 1
     masks = {name: mask & ~ambiguous for name, mask in masks.items()}
     background, fit_info = estimate_background(source)
-    models = train_models(source, background, masks)
+    models = train_models(source, background, masks, boundary_margin_px=margin_um/source_calibration)
     image = source
-    out = OUTPUT_DIR
+    out = args.output or OUTPUT_DIR
     calibration = args.um_per_pixel
     if args.target is not None:
         if calibration is None:
             parser.error("Provide --um-per-pixel for the target image")
         image = load_image(args.target)
         background, fit_info = estimate_background(image)
-        out /= args.target.stem
+        if args.output is None:
+            out /= args.target.stem
     elif calibration is None:
-        calibration = SOURCE_UM_PER_PIXEL
+        calibration = source_calibration
     if (not all(np.isfinite(v) for v in (calibration, args.min_area_um2,
                 args.min_width_um, args.max_hole_um2, args.edge_sigma_px))
             or calibration <= 0 or args.min_area_um2 <= 0 or args.min_width_um <= 0
@@ -427,9 +491,11 @@ def main():
                                                        args.edge_sigma_px)
     edge_regions, edge_instances, edge_rows = extract_regions(
         pixel_labels, min_area, min_width, max_hole, forbidden=uncertain)
+    interior_margin = max(margin_um/calibration, 2*args.edge_sigma_px)
     for region_ids, measurements in ((instances, rows), (edge_instances, edge_rows)):
         measure_regions(image, background, region_ids, measurements, uncertain,
-                        calibration, interior_margin=max(2, int(np.ceil(2*args.edge_sigma_px))))
+                        calibration, interior_margin=interior_margin, models=models,
+                        matched_profile=matched_profile)
     out.mkdir(parents=True, exist_ok=True)
     data_out = out / "data"
     data_out.mkdir(exist_ok=True)
@@ -447,13 +513,17 @@ def main():
         Image.fromarray(strength).save(data_out / "edge_strength.tif", compression="tiff_deflate")
     fieldnames = ["region_id", "layer", "name", "area_px", "width_px", "height_px",
                   "center_x_px", "center_y_px", "max_interior_diameter_px", "area_um2",
-                  *QUALITY_FIELDS]
+                  *QUALITY_FIELDS, "interior_classification", "interior_supported_layer"]
     for filename, measurements in (("regions.csv", rows), ("edge_regions.csv", edge_rows)):
         with (out / filename).open("w", newline="", encoding="utf-8") as stream:
             writer = csv.DictWriter(stream, fieldnames=fieldnames)
             writer.writeheader()
             writer.writerows(measurements)
-    metadata = {"training_image": str(IMAGE_PATH),
+    metadata = {"training_image": str(source_path),
+                "optical_profile": str(args.optical_profile) if matched_profile else None,
+                "target_optics": target if matched_profile else None,
+                "layer_assignments_are_candidates": not matched_profile,
+                "reference_boundary_margin_um": margin_um,
                 "target_image": str(args.target or IMAGE_PATH),
                 "um_per_pixel": calibration,
                 "min_region_area_um2": args.min_area_um2,
@@ -465,7 +535,8 @@ def main():
                 "regions": len(rows), "edge_regions": len(edge_rows),
                 "boundary_evidence": edge_info,
                 "edge_regions_are_experimental": True,
-                "interior_margin_px": max(2, int(np.ceil(2*args.edge_sigma_px)))}
+                "interior_margin_px": interior_margin,
+                "interior_margin_um": interior_margin*calibration}
     (data_out / "settings.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     save_diagnostics(image, background, substrate, pixel_labels, regions, instances, out)
     save_edge_diagnostic(image, strength, uncertain, regions, edge_regions, out)

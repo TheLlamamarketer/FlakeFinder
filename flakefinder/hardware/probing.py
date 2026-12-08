@@ -122,9 +122,15 @@ DLL_DIR_HANDLES = []
 ACTIVE_CALLBACKS = {}
 
 
+class SDKError(RuntimeError):
+    def __init__(self, action, code):
+        self.action, self.code = action, code
+        super().__init__(f"{action}: SDK error {code}")
+
+
 def ok(code, action):
     if code != 0:
-        raise RuntimeError(f"{action}: SDK error {code}")
+        raise SDKError(action, code)
 
 
 def load_sdk(path):

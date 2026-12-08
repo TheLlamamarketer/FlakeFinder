@@ -44,7 +44,7 @@ def teach(args):
                 or abs(pose["rotation_native"] - optics["stage_rotation_deg"]) > .02
                 or abs(pose["sampled_monotonic_s"] - meta["received_monotonic_s"]) >= 2):
             raise ValueError(f"{path.name} needs live 50x image and fresh XYZ/R on the calibrated mount")
-        verify_profile(meta, expected["profile"])
+        verify_profile(meta, expected["profile"], optics=pose.get("optics"))
         records.append(dict(stage_mm=pose["xy_native"], z_um=pose["z_um"],
                             stage_rotation_deg=pose["rotation_native"],
                             stage_rotation_unit_code=pose["rotary_dim_code"],
@@ -52,6 +52,8 @@ def teach(args):
                             illumination=expected["profile"]["illumination"], gamma=expected["profile"]["gamma"],
                             metadata=meta, frame_wh=expected["frame_wh"], utc=context["saved_at"],
                             source_snapshot=str(path.resolve()), stack_roi=list(EDGE_ROIS[args.side])))
+        if pose.get("optics") is not None:
+            records[-1]["optics"] = pose["optics"]
     xy_um = 1000*np.array([r["stage_mm"] for r in records])
     separation = min(np.linalg.norm(xy_um[j]-xy_um[i]) for i,j in ((0,1),(0,2),(1,2)))
     if separation < 1:

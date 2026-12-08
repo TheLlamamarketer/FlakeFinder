@@ -279,7 +279,7 @@ def overview_mosaic(dest, paths, optics):
                 or record["stage_rotation_unit_code"] != optics["stage_rotation_unit_code"]
                 or abs(record["stage_rotation_deg"]-optics["stage_rotation_deg"]) > .02):
             raise ValueError("Use overview fields from the same optical path and rotation")
-        verify_profile(record["metadata"], lens["profile"])
+        verify_profile(record["metadata"], lens["profile"], optics=record.get("optics"))
         xy = (1000*np.array(record["stage_mm"])).tolist()
         rows.append(dict(stage_xy_um=xy, cross_xy_um=xy, image=str((path/"observation.png").resolve())))
     dest.mkdir(parents=True, exist_ok=False)

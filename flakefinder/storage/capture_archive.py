@@ -21,16 +21,18 @@ class CaptureArchive:
         self.profile_path = profile
         self.profile = read_recipe(profile) if profile else None
         self.gain = None
+        self.optics = None
         self.jobs = {}
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="capture-archive")
 
-    def check_profile(self, objective, illumination, metadata):
+    def check_profile(self, objective, illumination, metadata, *, optics=None):
         if self.profile is None:
             return
         profile = self.profile
         if profile["objective"] != objective or profile["camera"]["illumination"] != illumination:
             raise ValueError("Flat-field objective or recorded illumination differs from the capture")
-        verify_profile(metadata, profile["camera"])
+        verify_profile(metadata, profile["camera"],optics=optics)
+        self.optics = optics
         if self.gain is None:
             path = self.profile_path.parent / profile["gain_file"]
             if hashlib.sha256(path.read_bytes()).hexdigest() != profile["sha256"]:
@@ -51,7 +53,7 @@ class CaptureArchive:
         started = perf_counter()
         display = None
         if self.gain is not None and metadata is not None:
-            verify_profile(metadata, self.profile["camera"])
+            verify_profile(metadata, self.profile["camera"],optics=self.optics)
             rgb = read_image(path)
             gain = self.gain
             if roi is not None:
@@ -83,19 +85,20 @@ class CaptureArchive:
     def finish(self, *, complete):
         """Publish the PNG archive only after acquisition closes its journals."""
         started = perf_counter()
-        if complete and self.png:
-            for path in sorted(self.root.rglob("*.tif")):
-                if path not in self.jobs:
-                    self.submit(path)
-        self.pool.shutdown(wait=True, cancel_futures=not complete)
-        if not complete:
-            return {"status": "incomplete", "queued_files": len(self.jobs)}
         try:
+            if complete and self.png:
+                for path in sorted(self.root.rglob("*.tif")):
+                    if path not in self.jobs:
+                        self.submit(path)
+            self.pool.shutdown(wait=True, cancel_futures=not complete)
+            if not complete:
+                return {"status": "incomplete", "queued_files": len(self.jobs)}
             results = [job.result() for job in self.jobs.values()]
             converted = [entry for entry, _, _ in results if entry is not None]
             if converted:
                 finalize(self.root, converted, keep=False)
         except Exception as exc:
+            self.pool.shutdown(wait=True, cancel_futures=True)
             return {"status": "failed", "error": f"{type(exc).__name__}: {exc}"}
         elapsed = sorted(seconds for _, _, seconds in results)
         return dict(status="complete", verified_pngs=len(converted),

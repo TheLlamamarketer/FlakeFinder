@@ -220,3 +220,18 @@ def test_native_roi_verification_rejects_altered_pixels(tmp_path):
     sweep.data["source_image"] = [wrong.name]
     with pytest.raises(ValueError,match="sensor pixels"):
         directional_original(tmp_path,sweep,1)
+
+def test_off_axis_fit_and_holdouts_use_camera_angles():
+    from flakefinder.optics.directional import angular_design, angular_holdout
+
+    alpha = np.linspace(0, 2*np.pi, 16, endpoint=False)
+    z = np.array([-.4, 0., .4])
+    distance = np.linspace(-2, 2, 9)
+    values = np.asarray([np.sin(2*alpha)[:, None] * distance + offset for offset in z])
+    model = DirectionalModel.from_angles(distance, z, values[..., None], alpha, basis="quadrature")
+    query = np.array([np.pi/8, np.pi/5])
+    expected = angular_design(query, "quadrature")[:, -1, None] * distance + .1
+    np.testing.assert_allclose(model.predict(.1, query)[..., 0], expected)
+    evidence = angular_holdout(alpha, values[1], np.tile(np.arange(8), 2))
+    assert evidence["quadrature"]["rms"] < 1e-12
+    assert evidence["cardinal"]["rms"] > .1

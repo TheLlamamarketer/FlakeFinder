@@ -3,6 +3,7 @@
 | Task | Start here |
 |---|---|
 | Open the application, view a saved run or replay December data | [Quickstart](quickstart.md) |
+| Find a launcher command or a PowerShell lab helper | [PowerShell command reference](powershell_commands.md) |
 | Operate the instrument and attach data to a mounting | [Operating procedure](operation.md) |
 | Check the verified two-frame focus speed and raster timing | [Current acquisition performance](performance/README.md) |
 | Interpret the latest focus, camera, spectral, flat-field and raster measurements | [Scientific evidence](scientific_evidence.md) |

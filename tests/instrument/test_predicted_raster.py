@@ -221,7 +221,7 @@ def test_monday_plan_pilot_resume_products_and_validation(tmp_path, monkeypatch)
     focus(["review",str(plane),str(tmp_path/"focus-review"),"--validation",str(output)])
     focus_review = raster.read_recipe(tmp_path/"focus-review"/"validation.json")
     fitted_path = Path(focus_review["validation"][0]["fitted_image"])
-    assert fitted_path.suffix == ".tif" and fitted_path.is_file()
+    assert fitted_path.suffix == ".png" and fitted_path.is_file()
     assert (tmp_path/"focus-review/focus-plane.pdf").is_file()
     assert (tmp_path/"focus-review/predicted-vs-refocused.pdf").is_file()
 
@@ -243,7 +243,7 @@ def test_monday_plan_pilot_resume_products_and_validation(tmp_path, monkeypatch)
     assert len(report["validation"])==3
     first=raster.read_recipe(direction/"run.json")["tiles"][0]
     assert first["focus_check"]["feature"]["correlation"]>.9
-    assert (direction/first["images"][0]).with_name("ordinary_1.tif").is_file()
+    assert (direction/first["images"][0]).with_name("ordinary_1.png").is_file()
     monkeypatch.setattr(campaign,"view_pick",lambda *_:np.array([[100,90],[115,100]]))
     campaign.main(["flakes",str(output),str(tmp_path/"flake-review")])
     assert (tmp_path/"flake-review/contrast-and-cnr.csv").is_file()

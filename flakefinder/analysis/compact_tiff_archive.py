@@ -20,6 +20,7 @@ import tifffile
 SIGNATURE = b"\x89PNG\r\n\x1a\n"
 RECOVERY_CHUNK = b"ffTF"
 AUDIT_NAME = "PNG_CONVERSION"
+CHECKSUM_MANIFESTS = {"TRANSFER_VERIFICATION.json", "full-export-manifest.json", "export.json"}
 
 
 def digest(data):
@@ -126,13 +127,17 @@ def within(root, path):
 
 
 def operational_edits(root, mapping):
-    names = {old.name.encode(): new.name.encode() for old, new in mapping}
+    names = {}
+    for previous, replacement in mapping:
+        key, value = previous.name.encode(), replacement.name.encode()
+        if names.setdefault(key, value) != value:
+            raise ValueError(f"Image name requires different replacements across subfolders: {previous.name}")
     token = re.compile(rb"(?<![A-Za-z0-9_.-])(" +
                        b"|".join(re.escape(k) for k in sorted(names, key=len, reverse=True)) +
                        rb")(?![A-Za-z0-9_.-])")
     for path in sorted(root.rglob("*")):
         if (path.suffix.lower() not in {".json", ".jsonl", ".csv"} or AUDIT_NAME in path.parts
-                or path.name == "TRANSFER_VERIFICATION.json"):
+                or path.name in CHECKSUM_MANIFESTS):
             continue
         original = within(root,path).read_bytes()
         changed = token.sub(lambda m: names[m[0]],original)
@@ -160,6 +165,8 @@ def convert_frame(root, old, level, *, fast=False):
     """Write and verify one reversible PNG while the TIFF remains available."""
     old = within(root, old)
     new = within(root, old.with_suffix(".png"))
+    if new.exists() and recovery(new.read_bytes()) is None:
+        new = within(root, old.with_suffix(".source.png"))
     if new.exists():
         png = new.read_bytes()
         info = recovery(png)
@@ -234,7 +241,7 @@ def compact(root, sources, jobs, level, keep):
     finalize(root, converted, keep)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive",type=Path)
     modes = parser.add_mutually_exclusive_group()
@@ -244,7 +251,9 @@ def main():
     modes.add_argument("--restore",type=Path,metavar="DESTINATION",help="reconstruct TIFF copies at a separate destination")
     parser.add_argument("--jobs",type=int,default=3)
     parser.add_argument("--level",type=int,choices=range(1,10),default=3)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
     root = args.archive.resolve(strict=True)
     if args.verify or args.restore:
         count = 0

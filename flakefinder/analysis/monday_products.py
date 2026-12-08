@@ -169,9 +169,11 @@ def overlay(path, layout, plane, review, output):
     plt.close(fig)
 
 
-def raster_images(directory, rows, choose_sharper):
+def raster_images(directory, rows, choose_sharper, *, checkpoint=None):
     paths, evidence = [], []
     for row in rows:
+        if checkpoint:
+            checkpoint("Reviewing saved frame pairs")
         images = row["images"]
         if not choose_sharper or len(images) == 1:
             paths.append(images[0])
@@ -243,7 +245,8 @@ def source_crop(directory, point, size, output, image_root=None):
 
 
 def render(directory, out, validation=None, plane=None, *, choose_sharper=True,
-           image_root=None, native_tiles=False, full_png=False, average_verified_pairs=True):
+           image_root=None, native_tiles=False, full_png=False, average_verified_pairs=True,
+           checkpoint=None):
     run,matrix,wh,pos = data(directory)
     plan = run["plan"]
     source = directory if image_root is None else image_root
@@ -262,12 +265,14 @@ def render(directory, out, validation=None, plane=None, *, choose_sharper=True,
         write_json(dest/"layout.json",layout)
         return layout
 
-    originals, frame_selection = raster_images(source, run["tiles"], choose_sharper)
+    originals, frame_selection = raster_images(source, run["tiles"], choose_sharper, checkpoint=checkpoint)
     verified = {image:row["images"] for image,row in zip(originals,run["tiles"],strict=True)
                 if average_verified_pairs and row.get("pair_quality",{}).get("stable") is True
                 and len(row["images"]) == 2}
 
     def map_pixels(image):
+        if checkpoint:
+            checkpoint("Reading saved tiles for mosaic registration")
         if image in verified:
             a,b = (read_image(source/item) for item in verified[image])
             return cv2.addWeighted(a,.5,b,.5,0.)
@@ -324,6 +329,8 @@ def render(directory, out, validation=None, plane=None, *, choose_sharper=True,
                   flush=True)
     alignment["patch_validation"] = patch_review
     corrected_coordinates = np.linalg.solve(matrix, (1000*(registered-pos[0])).T).T/ratio
+    if checkpoint:
+        checkpoint("Rendering registered mosaic")
     layout = assemble(out/"registered",registered,originals,load=map_pixels,feather=local_result)
     gain,flat = shading(tiles,corrected_coordinates,seams)
     write_json(out/"source-tiles.json",dict(image_root=str(source.resolve()), run=str((directory/"run.json").resolve()),

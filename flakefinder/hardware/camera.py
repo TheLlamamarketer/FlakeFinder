@@ -130,6 +130,36 @@ def recorded_profile(metadata):
                 white_balance_rgb=white_balance_codes(metadata), processing=processing_codes(metadata))
 
 
+def verified_exposure(camera, exposure_us, *, initial=None, timeout=15.0):
+    """Apply one exposure request, then trust only a matching delivered frame."""
+    from flakefinder.runtime import event
+
+    def matches(frame):
+        return frame.metadata.get("exposure_mode") == 2 and frame.metadata.get("exposure_us") == exposure_us
+
+    if type(exposure_us) is not int or not 100 <= exposure_us <= 1_000_000:
+        raise ValueError("Manual exposure must be 0.1 to 1000 ms")
+    frame = initial if initial is not None else camera.next_frame(timeout)
+    if matches(frame):
+        return frame
+    error = None
+    try:
+        camera.set_exposure(exposure_us)
+    except abi.SDKError as exc:
+        if exc.action != "set camera exposure" or exc.code != -4:
+            raise
+        error = exc
+    delivered = camera.fresh_frame(timeout)
+    event("exposure_request", requested_exposure_us=exposure_us,
+          delivered_exposure_us=delivered.metadata.get("exposure_us"),
+          delivered_exposure_mode=delivered.metadata.get("exposure_mode"),
+          write_error_code=error.code if error else None)
+    if not matches(delivered):
+        raise RuntimeError(f"Requested {exposure_us} us, delivered {delivered.metadata.get('exposure_us')} us "
+                           f"in mode {delivered.metadata.get('exposure_mode')}") from error
+    return delivered
+
+
 class NikonCamera:
     """Single consumer; callback only signals availability. SDK calls may block.
 

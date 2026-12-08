@@ -24,6 +24,7 @@ from flakefinder.calibration.imaging_profile import exposure_predictions
 from flakefinder.ui.map_preview import OperatorStop
 from flakefinder.calibration.map_recipe import Z_SCALE, Z_TOL, check_xy, example, finite_array, read_recipe, snapped_z
 from flakefinder.hardware.motion import wait_at, write_planar_move
+from flakefinder.hardware.optics import imaging_optics
 from flakefinder.calibration.objective_review import observation, profile, verify_profile
 from flakefinder.workflows.recover_scan import Scan, check_order
 from flakefinder.workflows.friday import check_pose, read_pose
@@ -274,7 +275,7 @@ def coordinated_plan_supported(plan):
         for a,b in zip(sites, sites[1:])))
 
 
-from flakefinder.runtime import atomic_operation
+from flakefinder.runtime import Cancelled, atomic_operation, checkpoint, progress
 
 
 @atomic_operation('before coordinated raster movement')
@@ -536,6 +537,13 @@ def validate_focus(scan, plan, site, folder, predicted_pair, pose, template=None
                 ordinary_retained_sharpness=scores[2]/scores[1] if len(scores)==3 and scores[1] else None)
 
 
+def archive_tiffs(plan, args):
+    requested = getattr(args, "archive_png", None)
+    if requested is None:
+        return plan.get("image_format") == "tiff"
+    return requested
+
+
 def save_raster_pair(paths, pair, compression):
     started = monotonic()
     for path, (frame, _, _) in zip(paths, pair, strict=True):
@@ -577,7 +585,7 @@ def acquire(args):
     cfg = plan["recipe"]
     if not targets:
         raise ValueError("No tiles remain")
-    archive_png = getattr(args, "archive_png", False)
+    archive_png = archive_tiffs(plan, args)
     flatfield = getattr(args, "flatfield_profile", None)
     if (archive_png or flatfield) and plan.get("image_format") != "tiff":
         raise ValueError("Background processing requires a TIFF acquisition plan")
@@ -622,13 +630,17 @@ def acquire(args):
                         0., out, camera, xy, z, verify, stream)
             scan.preview = camera
             initial, _, _ = scan.frame()
-            verify_profile(initial.metadata, plan["profile"])
+            expected_optics = plan["profile"].get("optics")
+            live_optics = imaging_optics(getattr(z, "owner", None)) if expected_optics is not None else None
+            verify_profile(initial.metadata, plan["profile"], optics=live_optics)
             verify_camera(initial.metadata,plan)
             if postprocess:
-                postprocess.check_profile(cfg["objective"], plan["profile"]["illumination"], initial.metadata)
+                postprocess.check_profile(cfg["objective"],plan["profile"]["illumination"],initial.metadata,optics=live_optics)
             if plan.get("focus_half_um") and plan.get("focus_metric")=="numba":
                 stack_score(initial.pixels[:128,:128],"numba",plan["focus_sigma_px"])
             pinned = initial.metadata if plan.get("capture_guard")=="pinned" else None
+            if live_optics is not None:
+                attempt["optics"] = live_optics
             attempt["setup_s"] = monotonic()-begin
             cycle_start = monotonic()
             previous_commit = cycle_start
@@ -668,6 +680,8 @@ def acquire(args):
 
             try:
                 for site in targets:
+                    checkpoint(f'before raster tile {site["id"]}')
+                    progress(f'Raster tile {len(run["tiles"])+1} / {len(plan["sites"])} | {site["id"]}')
                     finish_pending(wait=False)
                     if monotonic() + (tile_budget or 0) >= stop_at:
                         run["status"] = "time_limit"
@@ -778,6 +792,8 @@ def acquire(args):
             attempt["active_s"] = finalizing-cycle_start
         attempt["finalize_s"] = monotonic()-finalizing
         if run["status"] == "in_progress":
+            if expected_optics is not None and imaging_optics(getattr(z, "owner", None)) != expected_optics:
+                raise RuntimeError("Nikon aperture, observation mode or cassette changed during raster acquisition")
             run["status"] = "complete" if len(run["tiles"]) == len(plan["sites"]) else (
                 "pilot_complete" if args.pilot else "segment_complete")
     except (KeyboardInterrupt, OperatorStop):
@@ -798,6 +814,7 @@ def acquire(args):
                   f"p95 tile {run['pilot']['p95_tile_s']:.3f} s", flush=True)
         write_json(journal, run)
         if postprocess:
+            progress("Checking the lossless image archive")
             outcome = postprocess.finish(complete=run["status"] in ("complete", "pilot_complete", "segment_complete"))
             # The verified archive updates on-disk image references.
             run = read_recipe(journal)
@@ -806,7 +823,26 @@ def acquire(args):
             if outcome["status"] == "failed":
                 print(f'Background processing requires review: {outcome["error"]}', flush=True)
         print(f'{run["status"]}: {len(run["tiles"])}/{len(plan["sites"])} tiles; this attempt {attempt["wall_s"]:.1f} s', flush=True)
-    return 0 if run["status"] in ("complete", "pilot_complete", "segment_complete") else 2
+    if run["status"] in ("complete", "pilot_complete", "segment_complete"):
+        mosaic_ready = len(run["tiles"]) >= 4 and (run["status"] == "complete" or len(run["tiles"]) <= 16)
+        if mosaic_ready and plan.get("kind") in (None, "raster"):
+            from flakefinder.analysis.monday_products import render
+            progress("Registering the saved mosaic tiles")
+            products = out / f'products-{len(run["tiles"]):03d}'
+            try:
+                render(out, products, checkpoint=lambda label: checkpoint(label, segmented=True))
+            except Cancelled:
+                run['attempts'][-1]['mosaic_status'] = 'stopped'
+                write_json(journal, run)
+                raise
+            except (OSError, RuntimeError, ValueError) as exc:
+                run["attempts"][-1]["mosaic_error"] = f"{type(exc).__name__}: {exc}"
+                print(f"Acquisition saved; mosaic needs review: {exc}", flush=True)
+            else:
+                run["attempts"][-1]["mosaic"] = str((products/"registered/mosaic.png").relative_to(out))
+            write_json(journal, run)
+        return 0
+    return 2
 
 
 def main(argv=None):
@@ -848,7 +884,8 @@ def main(argv=None):
     p.add_argument("--pilot", type=int)
     p.add_argument("--resume", action="store_true")
     p.add_argument("--preview", action="store_true", help="Show live acquisition with Pause and Stop run controls")
-    p.add_argument("--archive-png", action="store_true", help="Compress and verify original TIFFs in the background, reclaim them after the run")
+    p.add_argument("--archive-png", action=argparse.BooleanOptionalAction,
+                   help="Verify lossless PNGs in the background (default for TIFF plans)")
     p.add_argument("--flatfield-profile", type=Path, help="Create background display PNGs with a compatible validated profile")
     p.add_argument("--lunch", action="store_true")
     p.add_argument("--unattended-permitted", action="store_true")
@@ -860,7 +897,7 @@ def main(argv=None):
     p = sub.add_parser("storage")
     p.add_argument("plan",type=Path)
     p.add_argument("destination",type=Path)
-    p.add_argument("--archive-png", action="store_true")
+    p.add_argument("--archive-png", action=argparse.BooleanOptionalAction)
     p.add_argument("--flatfield-profile", type=Path)
     args = parser.parse_args(argv)
     if args.command == "plan":
@@ -877,7 +914,7 @@ def main(argv=None):
         check(plan)
         tiles = len(plan["sites"])
         needed = disk_check(args.destination,tiles,plan,
-                            copies=1+bool(args.archive_png)+bool(args.flatfield_profile))
+                            copies=1+bool(archive_tiffs(plan, args))+bool(args.flatfield_profile))
         print(f"Storage preflight: {2*tiles} planned original RGB frames, "
               f"{needed/2**30:.2f} GiB required including reserve, "
               f"{shutil.disk_usage(args.destination).free/2**30:.2f} GiB free on {args.destination}")

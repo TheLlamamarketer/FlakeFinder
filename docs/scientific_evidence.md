@@ -1,5 +1,7 @@
 # Scientific evidence and selection of methods
 
+The 7 December replay covers angular transfer across crosses, aperture-dependent diffraction, BF/DF boundary comparison, chip initialization, and candidate maps. [7 December results and original data inventory](lab/reports/2026-12-07_INTEGRATION.md)
+
 ## 4 December 2026 measurements
 
 The physical session has a detailed `RESULTS.md` under `2026-12-04/flakefinder/dec04-candidate` in the configured history. Open that directory in the saved-data viewer to examine its images, fitted results and acquisition journals. DN denotes camera digital levels. Absolute reflectance and layer number require separate validation. [Open saved measurements](quickstart.md#open-saved-measurements)

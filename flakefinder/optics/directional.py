@@ -43,18 +43,39 @@ def angular_weights(alpha):
 
 
 class DirectionalModel:
-    """Interpolate four angular components with one shared physical Z coordinate."""
+    """Interpolate angular components with one shared physical Z coordinate."""
     def __init__(self,x,z,profiles,bins):
         z = np.asarray(z,float)
         if len(z)<3 or np.any(np.diff(z)<=0):
             raise ValueError("Use at least three increasing measured heights")
-        self.x = np.asarray(x,float)
+        self._initialize(x, z, components(np.asarray(profiles), np.asarray(bins)), "cardinal")
+
+    def _initialize(self, x, z, coefficients, basis):
+        self.x = np.asarray(x, float)
         self.z = z
-        self.curve = PchipInterpolator(z,components(np.asarray(profiles),np.asarray(bins)),
-                                       axis=0,extrapolate=False)
+        self.basis = basis
+        self.curve = PchipInterpolator(z, coefficients, axis=0, extrapolate=False)
+
+    @classmethod
+    def from_angles(cls, x, z, profiles, angles, *, basis):
+        """Fit camera-normal angles measured from the registered image geometry."""
+        z = np.asarray(z, float)
+        profiles = np.asarray(profiles, float)
+        design = angular_design(angles, basis)
+        if (len(z) < 3 or profiles.ndim != 4 or profiles.shape[:3] != (len(z), len(design), len(x))
+                or not np.isfinite(profiles).all()):
+            raise ValueError("Require calibrated (Z, edge, distance, channel) samples")
+        coefficients, _, rank, _ = np.linalg.lstsq(
+            design, profiles.transpose(1, 0, 2, 3).reshape(len(design), -1), rcond=None)
+        if rank != design.shape[1]:
+            raise ValueError("The camera normals cannot constrain the selected basis")
+        result = cls.__new__(cls)
+        fitted = coefficients.reshape((design.shape[1], len(z), *profiles.shape[2:])).swapaxes(0, 1)
+        result._initialize(x, z, fitted, basis)
+        return result
 
     def predict(self,z,alpha,*,directional=True):
-        weights = angular_weights(alpha)
+        weights = angular_design(alpha, self.basis)
         if not directional:
             weights[...,1:] = 0.
         return np.einsum("...kxc,ek->...exc",self.curve(z),weights)
@@ -98,3 +119,39 @@ class DirectionalModel:
             return dict(result,xy_correction_px=shifts[choice[i]].tolist())
 
         return estimate
+
+
+def angular_design(alpha, model):
+    """Camera-frame angular basis with an off-axis quadrature when constrained."""
+    alpha = np.asarray(alpha,float)
+    if model == "pooled":
+        return np.ones((len(alpha),1))
+    basis = angular_weights(alpha)
+    if model == "quadrature":
+        return np.column_stack((basis,np.sin(2*alpha)))
+    if model != "cardinal":
+        raise ValueError(f"Unknown angular basis: {model}")
+    return basis
+
+
+def angular_holdout(alpha, values, groups):
+    """Compare shape fits on complete held-out orientations, including all their edges."""
+    alpha, values, groups = np.asarray(alpha,float), np.asarray(values,float), np.asarray(groups)
+    labels = np.unique(groups)
+    if len(labels)<5 or len(alpha)!=len(values) or len(alpha)!=len(groups):
+        raise ValueError("Need five measured orientations and aligned profiles")
+    results = {}
+    for model in ("pooled","cardinal","quadrature"):
+        design = angular_design(alpha,model)
+        predictions = np.empty_like(values)
+        for label in labels:
+            test = groups == label
+            fitted, _, rank, _ = np.linalg.lstsq(design[~test],values[~test],rcond=None)
+            if rank != design.shape[1]:
+                raise ValueError("Held-out angular fit is rank deficient")
+            predictions[test] = design[test] @ fitted
+        errors = [float(np.sqrt(np.mean((predictions[groups==label]-values[groups==label])**2)))
+                  for label in labels]
+        results[model] = dict(group_rms=dict(zip(map(str,labels),errors)),
+                              rms=float(np.sqrt(np.mean(np.square(errors)))))
+    return results

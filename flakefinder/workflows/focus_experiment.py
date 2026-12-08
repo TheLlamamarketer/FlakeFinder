@@ -26,7 +26,7 @@ from flakefinder.hardware.motion import wait_at
 from flakefinder.trace import span
 from flakefinder.hardware.z_diagnostics import open_owner, read_property
 from flakefinder.hardware.nikon_dispatch import FocusDispatch
-from flakefinder.runtime import checkpoint
+from flakefinder.runtime import checkpoint, progress
 from flakefinder.telemetry import observed
 
 
@@ -384,7 +384,7 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
         if archive_png or flatfield:
             postprocess = CaptureArchive(out, png=archive_png, profile=flatfield)
             postprocess.check_profile(args.objective, journal.get("illumination") or getattr(args, "illumination", None),
-                                      reference.metadata)
+                                      reference.metadata,optics=journal.get("optics"))
         h, w = reference.pixels.shape[:2]
         x, y, rw, rh = args.roi or (max(0,(w-512)//2), max(0,(h-512)//2), min(w,512), min(h,512))
         if x+rw > w or y+rh > h:
@@ -445,9 +445,10 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
         passes = [('forward', positions)]
         if not upward_only:
             passes.append(('reverse', positions[::-1]))
+        previous = reference.metadata
         for direction, targets in passes:
             check_objective()
-            feedback = previous = measured_xy = None
+            feedback = measured_xy = None
             moves = 0
             for target in map(float, targets):
                 distance = abs(target-last_target)
@@ -459,6 +460,7 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
                 write_json(out/'stack.json', journal)
                 t0 = time.perf_counter()
                 motion_attempted = True
+                progress(f'{direction.capitalize()} focus sweep | target Z {target:.2f} um')
                 if isinstance(camera, MapPreview):
                     camera.label = f'{direction} {target:.2f} um'
                     camera.checkpoint()
@@ -472,7 +474,7 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
                 else:
                     if moves:
                         boundary(last_target)
-                    feedback = previous = None
+                    feedback = None
                     moves = 0
                     if isinstance(camera, MapPreview):
                         check_objective()
@@ -486,11 +488,12 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
                 pair.extend(camera.next_frame(args.timeout) for _ in range(args.repeats-1))
                 captured_s = time.perf_counter()-start_time
                 sample_xy = measured_xy
+                metadata = [previous, *(frame.metadata for frame in pair)]
+                if use_block or all('sdk_end_time64' in frame for frame in metadata):
+                    check_order(metadata)
+                previous = metadata[-1]
                 if use_block:
                     after_z = before_z
-                    metadata = [frame.metadata for frame in pair]
-                    check_order(([previous] if previous is not None else []) + metadata)
-                    previous = metadata[-1]
                     moves += 1
                     if moves == CONTINUOUS_BLOCK_SIZE:
                         measured_xy, feedback = boundary(target)
@@ -577,6 +580,7 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
         if stream is not None:
             stream.close()
         if postprocess:
+            progress("Checking the lossless image archive")
             outcome = postprocess.finish(complete=journal["status"] == "complete")
             journal.update(read_recipe(out/"stack.json"))
             journal["background_processing"] = outcome

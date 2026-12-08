@@ -10,6 +10,7 @@ from flakefinder.calibration.config import NIKON_Z_UNITS_PER_UM, MotionSettings
 from flakefinder.workflows.focus_experiment import real_z
 from flakefinder.hardware.motion import TangoXY, jog_xy, verify_tango_port
 from flakefinder.hardware.z_diagnostics import read_property
+from flakefinder.hardware.optics import imaging_optics
 
 
 # Default BOLOTIN18 viewer limits in native Tango rotary units.
@@ -60,7 +61,8 @@ def options(args, *, default_z=False):
             'lab_native_rotation': (socket.gethostname().casefold() == 'bolotin18'
                                     and args.xy_port.casefold() == 'com7'),
             'read_xy': xyz or jog or objective_switch or bool(r_bounds),
-            'default_z': default_z}
+            'default_z': default_z,
+            'record_optics': default_z and socket.gethostname().casefold() == 'bolotin18'}
 
 
 def objective_route(slots, source, target, lower, upper):
@@ -247,6 +249,8 @@ def worker(connection, config):
                 except Exception as exc:
                     result['errors']['objective'] = str(exc)
                     motion_fault = True
+            if config.get('record_optics') and result['objective_slot'] is not None and result['z'] is not None:
+                result['optics'] = imaging_optics(z.owner)
             result['sampled_monotonic_s'] = time.monotonic()
             result['motion_fault'] = motion_fault
             try:
@@ -429,6 +433,8 @@ class StageMonitor:
                 if self.latest.get('rotary_dim_code') is not None:
                     objective.update(rotation_native=self.latest['rotation_native'],
                                      rotary_dim_code=self.latest['rotary_dim_code'])
+                if self.latest.get('optics') is not None:
+                    objective['optics'] = self.latest['optics']
                 angle = self.latest.get('rotation_deg')
                 if angle is not None:
                     objective['rotation_deg'] = angle

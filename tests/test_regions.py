@@ -108,6 +108,22 @@ class RegionRules(unittest.TestCase):
         self.assertGreater(rows[0]["interior_pixels"], 0)
         self.assertGreater(rows[0]["edge_fraction"], 0)
 
+    def test_interior_color_checks_proposal_under_matched_optics(self):
+        image = np.full((32, 32, 3), 100, np.uint8)
+        background = image.astype(np.float32)
+        image[4:28, 4:28] = (80, 90, 100)
+        instances = np.zeros((32, 32), np.int32)
+        instances[4:28, 4:28] = 1
+        uncertainty = np.zeros((32, 32), bool)
+        models = [(np.array([-.2, -.1, 0.]), np.eye(3)*100, 1.),
+                  (np.array([.2, .1, 0.]), np.eye(3)*100, 1.)]
+        for matched, status in ((True, "profile_supported"), (False, "candidate_only")):
+            rows = [{"region_id": 1, "area_px": 576, "layer": 1}]
+            measure_regions(image, background, instances, rows, uncertainty, .1,
+                            interior_margin=5, models=models, matched_profile=matched)
+            self.assertEqual(rows[0]["interior_supported_layer"], 1)
+            self.assertEqual(rows[0]["interior_classification"], status)
+
 
 if __name__ == "__main__":
     unittest.main()

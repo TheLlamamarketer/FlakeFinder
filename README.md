@@ -4,7 +4,7 @@ FlakeFinder acquires native Nikon DS-Fi3 images, records microscope observations
 
 ## Start here
 
-[Follow the standalone quickstart](docs/quickstart.md) to review saved measurements, replay a session or make a first stationary capture. The [documentation index](docs/README.md) points to current procedures, scientific results and historical reports.
+[Follow the standalone quickstart](docs/quickstart.md) to review saved measurements, replay a session or make a first stationary capture. The [PowerShell command reference](docs/powershell_commands.md) lists the launcher commands and lab scripts. The [documentation index](docs/README.md) points to current procedures, scientific results and historical reports.
 
 From the checkout in PowerShell, use the existing scientific Python environment. Set `FLAKEFINDER_PYTHON` to its Python executable if the Windows launcher selects a different interpreter.
 
@@ -18,7 +18,7 @@ On Windows installations with PowerShell script execution disabled, use `.\ff.cm
 
 ## Use the microscope
 
-On BOLOTIN18, close other camera consumers and check the instrument configuration. For a stationary acquisition, run the following command. The service opens or reuses the observer, captures one fresh frame and saves a native TIFF, delivered metadata and a workflow journal in a unique directory.
+On BOLOTIN18, close other camera consumers and check the instrument configuration. For a stationary acquisition, run the following command. The service opens or reuses the observer, captures one fresh frame and saves a lossless PNG archive, delivered metadata and a workflow journal in a unique directory. The TIFF is written first and reclaimed after the PNG is verified.
 
 ```powershell
 .\ff.ps1 capture

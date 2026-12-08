@@ -41,7 +41,7 @@ class MapPreview:
                 self.condition.notify_all()
 
     def capture(self):
-        with NikonCamera(self.dll) as camera:
+        with runtime.camera_preview_stream(), NikonCamera(self.dll) as camera:
             while not self.closed.is_set() and not self.stopped.is_set():
                 frame = camera.next_frame()
                 with self.condition:

@@ -170,7 +170,7 @@ def calibrate(db,mount,layout=None, *, evidence=None, holdout_limit=None):
                    exposure_us=meta['exposure_us'],gain=meta['gain'],wb=white_balance_codes(meta),
                    processing=processing_codes(meta),sigma_px=d['log_sigma_px'],rotation=d['stage_rotation_deg'],
                    rotation_unit=d['stage_rotation_unit_code'],backend=d['log_backend'],format=meta['color_format'],
-                   gamma=d.get('gamma'), image_profile={name:meta.get(name) for name in
+                   gamma=d.get('gamma'), optics=d.get('optics'), image_profile={name:meta.get(name) for name in
                        ('width','height','mode','roi_left','roi_top','exposure_mode','trigger_mode')})
         if profile is not None and key != profile:
             raise ValueError('Stack acquisition or focus profiles differ')
@@ -337,7 +337,7 @@ def check_observation(db, mount, path):
     meta = obs['metadata']
     actual = dict(objective=obs['objective'],slot=obs['slot'],illumination=obs.get('illumination'),
                   rotation=obs.get('stage_rotation_deg'),rotation_unit=obs.get('stage_rotation_unit_code'),
-                  gamma=obs.get('gamma'),exposure_us=meta.get('exposure_us'),gain=meta.get('gain'),
+                  gamma=obs.get('gamma'),optics=obs.get('optics') if 'optics' in expected else None,exposure_us=meta.get('exposure_us'),gain=meta.get('gain'),
                   format=meta.get('color_format'),wb=list(white_balance_codes(meta)),processing=processing_codes(meta),
                   image_profile={key:meta.get(key) for key in expected.get('image_profile',{})})
     for key in actual:

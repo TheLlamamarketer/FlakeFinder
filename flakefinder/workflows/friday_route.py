@@ -34,7 +34,7 @@ def build(args):
             or start["stage_rotation_unit_code"] != optical["stage_rotation_unit_code"]
             or abs(start["stage_rotation_deg"]-optical["stage_rotation_deg"]) > .02):
         raise ValueError("Use a current observation from the calibrated mounting and rotation")
-    verify_profile(start["metadata"], calibration["profile"])
+    verify_profile(start["metadata"], calibration["profile"], optics=start.get("optics"))
     model_stats = comparison["models"].get(args.model)
     if not model_stats or (not model_stats["ready"] and not args.local_validation):
         raise ValueError("Choose a validated model or restrict the route to three passing local holdouts")
@@ -65,7 +65,7 @@ def build(args):
                 or not all(curve[key]["accepted"] for key in ("forward", "reverse"))
                 or curve["direction_difference_um"] > .20):
             raise ValueError("Use a newly verified stack of the same 50x center reference")
-        verify_profile(ref["reference_metadata"], run["plan"]["camera_profile"])
+        verify_profile(ref["reference_metadata"], run["plan"]["camera_profile"], optics=ref.get("optics"))
         shift = curve["forward"]["z_um"]-refs[0]["z_um"]
     delta = 0. if args.model == "static_plane" else shift
     if mode == "revisit":
@@ -263,7 +263,9 @@ def acquire(plan, path, out):
             scan = scan_type(cfg, obj, radius, out, camera, xy, z, verify, output)
             scan.preview = camera
             first, _, _ = scan.frame()
-            verify_profile(first.metadata, plan["profile"])
+            from flakefinder.hardware.optics import imaging_optics
+            verify_profile(first.metadata, plan["profile"],
+                           optics=imaging_optics(getattr(z, "owner", None)) if "optics" in plan["profile"] else None)
             try:
                 if plan["mode"] == "revisit":
                     run.update(scan.configure_sweep(first.metadata))

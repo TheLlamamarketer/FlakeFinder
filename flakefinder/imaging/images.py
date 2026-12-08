@@ -32,6 +32,12 @@ def preview_pixels(pixels):
 
 def read_image(path):
     path = Path(path)
+    if path.suffix.lower() in (".tif", ".tiff") and not path.is_file():
+        for suffix in (".source.png", ".png"):
+            companion = path.with_suffix(suffix)
+            if companion.is_file():
+                path = companion
+                break
     if path.suffix.lower() in (".tif", ".tiff"):
         with tifffile.TiffFile(path) as tif:
             if len(tif.pages) != 1:

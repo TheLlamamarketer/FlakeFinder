@@ -16,16 +16,20 @@ PROFILE_KEYS = ("exposure_mode", "exposure_us", "gain", "mode", "color", "width"
 
 def profile(record):
     metadata = record["metadata"]
-    return {**{key: metadata[key] for key in PROFILE_KEYS},
-            "white_balance_rgb": list(white_balance_codes(metadata)),
-            "processing": processing_codes(metadata), "illumination": record["illumination"],
-            "gamma": record.get("gamma")}
+    result = {**{key: metadata[key] for key in PROFILE_KEYS},
+              "white_balance_rgb": list(white_balance_codes(metadata)),
+              "processing": processing_codes(metadata), "illumination": record["illumination"],
+              "gamma": record.get("gamma")}
+    if record.get("optics") is not None:
+        result["optics"] = record["optics"]
+    return result
 
 
-def verify_profile(metadata, expected):
-    actual = profile(dict(metadata=metadata, illumination=expected["illumination"], gamma=expected.get("gamma")))
+def verify_profile(metadata, expected, *, optics=None):
+    actual = profile(dict(metadata=metadata, illumination=expected["illumination"], gamma=expected.get("gamma"),
+                          optics=optics if "optics" in expected else None))
     if actual != expected:
-        wrong = [key for key in actual if actual[key] != expected.get(key)]
+        wrong = [key for key in actual.keys() | expected.keys() if actual.get(key) != expected.get(key)]
         raise RuntimeError(f"Delivered camera profile mismatch: {', '.join(wrong)}")
 
 
@@ -69,7 +73,7 @@ def measured_focus(path, record):
             or abs(stack["stage_rotation_deg"] - record["stage_rotation_deg"]) > .02
             or np.max(abs(np.subtract(stack["stage_mm"], record["stage_mm"]))) > .0005):
         raise ValueError(f"Stack {folder} has a different mounting, XY or R")
-    verify_profile(stack["reference_metadata"], profile(record))
+    verify_profile(stack["reference_metadata"], profile(record), optics=stack.get("optics"))
     curves = stack["focus"]["log_energy"]
     forward, reverse = [curves[key] for key in ("forward", "reverse")]
     if not (forward["accepted"] and reverse["accepted"]):
@@ -147,7 +151,7 @@ def transfer_review(paths, optics, surface_results):
                 or abs(point["stage_rotation_deg"]-first["stage_rotation_deg"]) > .02
                 or point["frame_wh"] != lens["frame_wh"]):
             raise ValueError("Use the same objective and stationary holder rotation for all three visits")
-        verify_profile(point["metadata"], lens["profile"])
+        verify_profile(point["metadata"], lens["profile"], optics=point.get("optics"))
     centers = [projected_center(record, lens["pixel_to_stage_um"]) for record in records]
     heights = [measured_focus(path.with_name(path.name+"_stack"), record)["forward_um"]
                for path, record in zip(paths, records)]

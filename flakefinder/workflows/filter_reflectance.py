@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 
 from flakefinder.hardware.camera import (
-    LINEAR_SCENE, ConstantSettings, NikonCamera, first_scene_frame, processing_codes, require_scene, white_balance_codes,
+    LINEAR_SCENE, ConstantSettings, NikonCamera, first_scene_frame, processing_codes, require_scene, verified_exposure, white_balance_codes,
 )
 from flakefinder.imaging.images import write_json, write_png, write_tiff
 from flakefinder.storage.local_output import local_run_path
@@ -113,7 +113,7 @@ class StationaryCamera:
 
     def apply(self, exposure, wb, gain):
         if self.exposure != exposure:
-            self.camera.set_exposure(exposure)
+            verified_exposure(self.camera,exposure)
             self.exposure = exposure
         if self.gain != gain:
             self.camera.set_gain(gain)

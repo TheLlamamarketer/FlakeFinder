@@ -9,6 +9,7 @@ import uuid
 from .workspace import roots
 
 OFFLINE_WORKFLOWS = {
+    'compact-images': ('flakefinder.analysis.compact_tiff_archive', None),
     'mosaic-repair': ('flakefinder.analysis.small_mosaic', 'repair'),
     'edge-candidates': ('flakefinder.workflows.monday_targets', 'find'),
     'motion-envelope': ('flakefinder.workflows.friday', 'envelope'),
@@ -39,37 +40,57 @@ def emit(value):
     print(json.dumps(value,indent=2,ensure_ascii=True,allow_nan=False,default=str))
 
 
-def capture(directory,count,timeout, *, dll=None, index=None, raw=False, expect_scene='linear'):
+def capture(directory,count,timeout, *, dll=None, index=None, raw=False, expect_scene='linear',
+            exposure_us=None, archive_png=True):
     from flakefinder.hardware.camera import (
-        SCENE_PRESETS, ConstantSettings, NikonCamera, first_scene_frame, processing_codes, require_scene, white_balance_codes,
+        SCENE_PRESETS, ConstantSettings, NikonCamera, first_scene_frame, processing_codes, require_scene, verified_exposure, white_balance_codes,
     )
     from flakefinder.imaging.images import write_tiff,write_json
+    from flakefinder.storage.capture_archive import CaptureArchive
     from .runtime import checkpoint,event
     expected = None if expect_scene == 'current' else SCENE_PRESETS[expect_scene]
     revision=None
-    with NikonCamera(dll, index, retain_raw=raw) as camera:
-        for i in range(count):
-            segment=checkpoint(f'capture {i+1}/{count}',segmented=True)
-            frame = first_scene_frame(camera, expected, timeout) if i == 0 else camera.fresh_frame(timeout)
-            if expected is not None:
-                require_scene(frame.metadata, expected)
-            if revision!=segment:
-                guard=ConstantSettings()
-                profile=(white_balance_codes(frame.metadata),processing_codes(frame.metadata))
-                event('segment_settings',segment=segment,expected_scene_code=expected,delivered=frame.metadata)
-                revision=segment
-            if count>1:
-                guard.check(frame)
-                if (white_balance_codes(frame.metadata),processing_codes(frame.metadata))!=profile:
-                    raise RuntimeError('Delivered color profile changed during the burst')
-            name=f'frame_{i+1:04d}'
-            metadata={**frame.metadata,'schema_version':1,'segment':segment,'frame_index':i+1}
-            write_tiff(directory/(name+'.tif'),frame.pixels,metadata)
-            write_json(directory/(name+'.json'),metadata)
-            if raw:
-                with (directory/(name+'.bin')).open('xb') as stream:
-                    stream.write(frame.raw)
-            event('saved',frame=name,segment=segment)
+    archive = CaptureArchive(directory, png=True) if archive_png else None
+    complete = False
+    try:
+        with NikonCamera(dll, index, retain_raw=raw) as camera:
+            for i in range(count):
+                segment=checkpoint(f'capture {i+1}/{count}',segmented=True)
+                frame = first_scene_frame(camera, expected, timeout) if i == 0 else camera.fresh_frame(timeout)
+                if exposure_us is not None:
+                    if i == 0:
+                        frame = verified_exposure(camera,exposure_us,initial=frame,timeout=timeout)
+                    elif frame.metadata.get('exposure_mode') != 2 or frame.metadata.get('exposure_us') != exposure_us:
+                        raise RuntimeError('Delivered exposure differs from the requested capture setting')
+                if expected is not None:
+                    require_scene(frame.metadata, expected)
+                if revision!=segment:
+                    guard=ConstantSettings()
+                    profile=(white_balance_codes(frame.metadata),processing_codes(frame.metadata))
+                    event('segment_settings',segment=segment,expected_scene_code=expected,delivered=frame.metadata)
+                    revision=segment
+                if count>1:
+                    guard.check(frame)
+                    if (white_balance_codes(frame.metadata),processing_codes(frame.metadata))!=profile:
+                        raise RuntimeError('Delivered color profile changed during the burst')
+                name=f'frame_{i+1:04d}'
+                metadata={**frame.metadata,'schema_version':1,'segment':segment,'frame_index':i+1}
+                image = directory/(name+'.tif')
+                write_tiff(image,frame.pixels,metadata)
+                write_json(directory/(name+'.json'),metadata)
+                if raw:
+                    with (directory/(name+'.bin')).open('xb') as stream:
+                        stream.write(frame.raw)
+                if archive:
+                    archive.submit(image)
+                event('saved',frame=name,segment=segment)
+        complete = True
+    finally:
+        if archive:
+            outcome = archive.finish(complete=complete)
+            event('background_processing', **outcome)
+            if outcome["status"] == "failed":
+                print(f'Background processing requires review: {outcome["error"]}', flush=True)
 
 
 def parser():
@@ -93,6 +114,11 @@ def parser():
     p.add_argument('--restored',type=Path,help='Optional survey after returning to the starting setting')
     p=commands.add_parser('aperture', help='Set the Nikon epi aperture at the attended 50x brightfield setup')
     p.add_argument('mm', type=float, nargs='?', default=2.0, help='Aperture opening in millimetres within Nikon readback limits (default: 2.0)')
+    p=commands.add_parser('illumination',help='Apply an attended Nikon preset at the demonstrated 100x BD setup')
+    p.add_argument('mode',choices=('bf','df'))
+    p.add_argument('--point',type=Path,required=True)
+    p.add_argument('--envelope',type=Path,required=True)
+    p.add_argument('--confirm-bd-and-clearance',action='store_true',required=True)
     p=commands.add_parser('tango-status',help='Read Tango firmware identity, axis units, state, and native position')
     p.add_argument('--port',default='COM7')
     p.add_argument('--baud',type=int,default=9600)
@@ -137,7 +163,7 @@ def parser():
     surface_input.add_argument('layout',type=Path,nargs='?',help='Existing stack layout JSON')
     surface_input.add_argument('--evidence-dir',type=Path,help='Read edge and interior run folders directly')
     p.add_argument('--max-holdout-error-um',type=float,help='Required tolerance for --evidence-dir')
-    p=commands.add_parser('capture',help='Acquire native TIFF frames from the physical DS-Fi3 with the observer')
+    p=commands.add_parser('capture',help='Acquire native RGB frames with background PNG archival')
     p.add_argument('--frames',type=int,default=1)
     p.add_argument('--timeout',type=float,default=10)
     p.add_argument('--session',help='Attach output to an existing session')
@@ -145,9 +171,13 @@ def parser():
     p.add_argument('--dll', type=Path, help='Explicit camera SDK DLL')
     p.add_argument('--index', type=int, help='Physical DS-Fi3 device index')
     p.add_argument('--raw', action='store_true', help='Also retain the complete original SDK buffer')
+    p.add_argument('--archive-png', action=argparse.BooleanOptionalAction, default=True,
+                   help='Verify lossless PNGs in the background (enabled by default)')
+    p.add_argument('--exposure-us',type=int,help='Request and verify an exact manual exposure in microseconds')
     p.add_argument('--expect-scene', choices=('linear','wafer-ic','default','current'), default='linear',
                    help='Select and verify the Nikon scene (default: linear); current leaves it as configured')
-    for name,help_text in [('mosaic-repair','Validate and rebuild a small saved grid offline'),
+    for name,help_text in [('compact-images','Convert and verify a local TIFF folder as reversible PNGs'),
+                           ('mosaic-repair','Validate and rebuild a small saved grid offline'),
                            ('edge-candidates','Find chip edges in a saved coarse overview for review'),
                            ('motion-envelope','Record operator-reviewed limits for a mounted chip'),
                            ('objective-calibration','Evaluate measured objective offsets from saved data'),
@@ -188,7 +218,7 @@ def main(argv=None, *, in_service=False):
     if command in OFFLINE_WORKFLOWS:
         from importlib import import_module
         module, action = OFFLINE_WORKFLOWS[command]
-        return import_module(module).main([action,*argv[1:]]) or 0
+        return import_module(module).main(([action] if action else []) + argv[1:]) or 0
     if command in service.LIVE and not in_service and not any(arg in ('--help','-h') for arg in argv):
         return service.submit((['--session',attached] if attached else [])+argv)
     if command=='serve':
@@ -271,6 +301,10 @@ def main(argv=None, *, in_service=False):
             from .hardware.optics import set_aperture
             def workflow(directory):
                 return set_aperture(directory, a.mm)
+        elif command=='illumination':
+            from .hardware.optics import set_observation_mode
+            def workflow(directory):
+                return set_observation_mode(directory, 1 if a.mode=='bf' else 2, a.point, a.envelope)
         elif command=='tango-status':
             from .hardware.tango_status import survey
             def workflow(directory):
@@ -281,7 +315,8 @@ def main(argv=None, *, in_service=False):
             if a.output and (attached or a.session):
                 raise ValueError('A session capture uses its session directory. For an explicit output, omit --session.')
             def workflow(directory):
-                return capture(directory,a.frames,a.timeout,dll=a.dll,index=a.index,raw=a.raw,expect_scene=a.expect_scene)
+                return capture(directory,a.frames,a.timeout,dll=a.dll,index=a.index,raw=a.raw,
+                               expect_scene=a.expect_scene,exposure_us=a.exposure_us,archive_png=a.archive_png)
         else:
             from importlib import import_module
             module, action = LIVE_WORKFLOWS[command]

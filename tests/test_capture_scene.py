@@ -19,6 +19,7 @@ def synthetic_frame(scene, gain=200):
 
 @pytest.mark.parametrize(("scenes", "count", "options", "saved", "requested", "error"), [
     ([80], 1, {}, 1, [], None),
+    ([80], 1, {"archive_png": False}, 1, [], None),
     ([16, 80], 1, {}, 1, [80], None),
     ([16, 16], 1, {}, 0, [80], "Expected linear scene code 80, received 16"),
     ([80, 16], 2, {}, 1, [], "Expected linear scene code 80, received 16"),
@@ -38,7 +39,14 @@ def test_capture_checks_delivered_scene_before_saving(
     else:
         cli.capture(tmp_path, count, 1, **options)
     assert device.set_scene.call_args_list == [call(code) for code in requested]
-    assert len(list(tmp_path.glob("*.tif"))) == saved
+    suffix = "tif" if error or options.get("archive_png") is False else "png"
+    assert len(list(tmp_path.glob(f"*.{suffix}"))) == saved
+    if suffix == "png":
+        assert not list(tmp_path.glob("*.tif"))
+    elif options.get("archive_png") is False:
+        assert not list(tmp_path.glob("*.png"))
+    else:
+        assert not (tmp_path/"PNG_CONVERSION/images.json").exists()
     assert len(list(tmp_path.glob("*.json"))) == saved
 
 
@@ -54,3 +62,72 @@ def test_scene_write_uses_public_feature_and_checks_profile(monkeypatch):
     with pytest.raises(RuntimeError, match="scene selection changed gain"):
         camera.first_scene_frame(device, 80)
     device.set_scene.assert_called_once_with(80)
+
+@pytest.mark.parametrize(("actual", "sdk_code"), [(40000, -4), (125000, -4), (40000, -9), (40000, None)])
+def test_requested_exposure_must_match_fresh_delivered_frame(actual, sdk_code):
+    device = Mock()
+    first = synthetic_frame(80)
+    first.metadata["exposure_us"] = 125000
+    delivered = synthetic_frame(80)
+    delivered.metadata["exposure_us"] = actual
+    device.fresh_frame.return_value = delivered
+    if sdk_code is not None:
+        device.set_exposure.side_effect = probing.SDKError("set camera exposure", sdk_code)
+    if sdk_code == -9:
+        with pytest.raises(probing.SDKError):
+            camera.verified_exposure(device, 40000, initial=first)
+        device.fresh_frame.assert_not_called()
+    elif actual != 40000:
+        with pytest.raises(RuntimeError, match="Requested 40000 us, delivered 125000 us"):
+            camera.verified_exposure(device, 40000, initial=first)
+    else:
+        assert camera.verified_exposure(device, 40000, initial=first) is delivered
+    device.set_exposure.assert_called_once_with(40000)
+
+def test_capture_preserves_tiff_if_background_verification_fails(tmp_path, monkeypatch, capsys):
+    from contextlib import nullcontext
+
+    from flakefinder.imaging.images import read_image
+    from flakefinder.storage import capture_archive
+
+    frame = synthetic_frame(80)
+    device = Mock()
+    device.fresh_frame.return_value = frame
+    monkeypatch.setattr(camera, "NikonCamera", lambda *args, **kwargs: nullcontext(device))
+    monkeypatch.setattr(capture_archive, "convert_frame", Mock(side_effect=OSError("cannot verify PNG")))
+    cli.capture(tmp_path, 1, 1)
+    np.testing.assert_array_equal(read_image(tmp_path/"frame_0001.tif"), frame.pixels)
+    assert not list(tmp_path.glob("*.png"))
+    assert "cannot verify PNG" in capsys.readouterr().out
+
+def test_capture_encodes_first_frame_while_next_frame_is_being_acquired(tmp_path, monkeypatch):
+    from contextlib import nullcontext
+    from threading import Event
+
+    from flakefinder.storage import capture_archive
+
+    encoding = Event()
+    next_capture = Event()
+    original = capture_archive.convert_frame
+
+    def convert(root, path, *args, **kwargs):
+        if path.name == "frame_0001.tif":
+            encoding.set()
+            assert next_capture.wait(5)
+        return original(root, path, *args, **kwargs)
+
+    def second():
+        assert encoding.wait(5)
+        assert (tmp_path/"frame_0001.tif").is_file()
+        next_capture.set()
+        return synthetic_frame(80)
+
+    device = Mock()
+    frames = iter((lambda: synthetic_frame(80), second))
+    device.fresh_frame.side_effect = lambda *args: next(frames)()
+    monkeypatch.setattr(camera, "NikonCamera", lambda *args, **kwargs: nullcontext(device))
+    monkeypatch.setattr(capture_archive, "convert_frame", convert)
+
+    cli.capture(tmp_path, 2, 1)
+    assert len(list(tmp_path.glob("*.png"))) == 2
+    assert not list(tmp_path.glob("*.tif"))
