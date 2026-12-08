@@ -9,6 +9,7 @@ import uuid
 from .workspace import roots
 
 OFFLINE_WORKFLOWS = {
+    'research-export': ('flakefinder.analysis.optical_research', None),
     'compact-images': ('flakefinder.analysis.compact_tiff_archive', None),
     'mosaic-repair': ('flakefinder.analysis.small_mosaic', 'repair'),
     'edge-candidates': ('flakefinder.workflows.monday_targets', 'find'),
@@ -192,6 +193,7 @@ def parser():
                            ('camera-series','Measure stationary exposure, gain, white balance, noise or stability'),
                            ('point','Record a stationary mounted sample and instrument pose'),
                            ('stack','Acquire the existing motion-envelope-checked single-site stack'),
+                           ('research-export','Replay and archive saved optical research measurements'),
                            ('focus-stack','Acquire a standalone bounded focus stack'),
                            ('research-acquire','Run an attended optical research experiment'),
                            ('cross-map','Acquire a reviewed cross grid'),

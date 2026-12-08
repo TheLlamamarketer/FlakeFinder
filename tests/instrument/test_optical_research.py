@@ -1,6 +1,5 @@
-﻿"""Offline checks for the service-routed optical research campaign."""
+"""Offline checks for the service-routed optical research campaign."""
 import json
-from types import SimpleNamespace
 import pytest
 from flakefinder.cli import main
 from flakefinder.workflows import optical_research as research

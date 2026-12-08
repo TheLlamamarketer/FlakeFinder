@@ -1,4 +1,4 @@
-﻿"""Run bounded single-site optical experiments through the attended service."""
+"""Run bounded single-site optical experiments through the attended service."""
 import argparse
 from contextlib import contextmanager, nullcontext
 import json
@@ -39,6 +39,8 @@ def parser():
     p.add_argument("experiment", choices=PLANS)
     p.add_argument("site", help="Stable site ID for resume")
     p.add_argument("--campaign", default="2026-12-09")
+    p.add_argument("--aperture", type=float, choices=(1.2, 2., 2.4),
+                   help="Use another qualified setting for a separate filtered repeat site")
     p.add_argument("--dry-run", action="store_true", help="Plan only, with no writes or hardware")
     return p
 
@@ -169,6 +171,18 @@ def stationary(folder, camera, z, verified_pose, context, offsets, guard):
     write_json(path, result)
 
 
+def filtered_exposure(camera, frame, roi):
+    signal = float(np.percentile(crop(frame.pixels,roi)[...,1],95))
+    if 30 <= signal <= 200:
+        return frame
+    exposure = frame.metadata["exposure_us"]
+    factor = min(16.,110/max(1.,signal))
+    target = int(np.clip(round(exposure*factor/1000)*1000,1000,950_000))
+    if target != exposure:
+        frame = verified_exposure(camera,target,initial=frame)
+    return frame
+
+
 def acquire(args, plan, folder, manifest, old_attempt):
     name, aperture, illumination = plan
     experiment = args.experiment
@@ -211,6 +225,9 @@ def acquire(args, plan, folder, manifest, old_attempt):
         if frame.pixels.ndim != 3 or frame.pixels.dtype != np.uint8 or frame.metadata["mode"] != 1:
             raise RuntimeError("Expected full-frame RGB24")
         roi = centered_roi(frame, 512 if experiment == "transfer" else 1024)
+        if illumination == "560-nm":
+            frame = filtered_exposure(camera,frame,roi)
+            exposure = frame.metadata["exposure_us"]
         guard = ConstantSettings()
         guard.check(frame)
         context = dict(**initial, target_type="cross" if experiment == "transfer" else "flake",
@@ -284,6 +301,14 @@ def main(argv=None):
     manifest = read(path) if path.exists() else dict(schema=1, experiment=args.experiment, site=args.site,
                 campaign=args.campaign, site_pose=None, steps={}, recovery=recovery)
     plan = PLANS[args.experiment]
+    if args.aperture is not None:
+        if args.experiment != "filtered":
+            parser().error("--aperture is only for a separately named filtered repeat")
+        plan = [(key,args.aperture,band) for key,_,band in plan]
+        recovery += f" --aperture {args.aperture:g}"
+    if "plan" in manifest and manifest["plan"] != [list(step) for step in plan]:
+        parser().error("This site has a different recorded plan. Use a new site ID.")
+    manifest.update(plan=plan,recovery=recovery)
     if args.dry_run:
         print(json.dumps(dict(output=str(root), requested=plan, pending=pending(plan, manifest),
                               start_offsets_um=OFFSETS if args.experiment=="transfer" else [],

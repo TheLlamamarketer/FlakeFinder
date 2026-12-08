@@ -1,0 +1,42 @@
+{
+  "source": "data/wse2/sample.json",
+  "files": {
+    "images/reference.tif": {
+      "sha256": "710d4415db4b0732e31445e17a449adeec219da497b8fa453b96a2fc5a265d3a"
+    },
+    "images/refocus.tif": {
+      "sha256": "e27c9fd3f718352227c18bd5c2e7c6e255c31ac07d1a998a6b73e1806f1e388b"
+    },
+    "images/survey_04.tif": {
+      "sha256": "f1744f1bb87c50f628762a5dc3374334b4bbd6817c72fa90bbe0094bb77bbfa0"
+    },
+    "images/survey_05.tif": {
+      "sha256": "c988f161b0bcff3dc9a303cc2c00016bab8350faac06fd7f04c577284ec1f3ca"
+    },
+    "images/survey_06.tif": {
+      "sha256": "72e782aaa253b401052ab128d23793f945c5c3f137232c78ffcfea5d37af70e2"
+    },
+    "masks/1L.tif": {
+      "sha256": "3f0d4f0bab328abbd7b5409313b0fed5c50af48f119857335ef84f6f40213d3b"
+    },
+    "masks/2L.tif": {
+      "sha256": "3687383f37b50915be5c8c6ce2da30184109168adb625979d6dde1f8effa9638"
+    },
+    "masks/3L.tif": {
+      "sha256": "03c68022438f6ecccdb6c8fae7760af5b153989ef69369d0b8921a68c135df06"
+    },
+    "masks/4L.tif": {
+      "sha256": "719d1d16c0c31672f3cf40c70d84cf53520166af3579d0939588a4db5b8b5d57"
+    },
+    "masks/5L.tif": {
+      "sha256": "b6efdde95a6030405fc61c9df993643ca68670c0b7f9ff9be39ac9b24d0d534f"
+    },
+    "annotations/layers.krz": {
+      "sha256": "b8e018c73f8aa1d71c46a7cc6dc2743b9d820f4891d6df589674b27758b9bd3d"
+    }
+  },
+  "scale": 0.5,
+  "source_um_per_px": 0.029339853300734,
+  "oxide_nm": 90,
+  "use": "Registration only. Labels are operator annotations; 0 is unlabelled."
+}

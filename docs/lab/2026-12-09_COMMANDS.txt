@@ -1,0 +1,41 @@
+﻿# December 9 laboratory session. Run the uncommented lines one at a time in PowerShell at the repo root.
+# Wait for each line to return. Use the existing manual viewer to locate targets between experiments.
+# A nonzero exit means inspect the viewer and the saved attempt before further motion.
+
+.\ff.cmd doctor
+.\ff.cmd research-acquire transfer cross-1 --dry-run
+.\ff.cmd research-acquire transfer cross-2 --dry-run
+.\ff.cmd research-acquire transfer cross-3 --dry-run
+.\ff.cmd research-acquire layers annotated-reference --dry-run
+.\ff.cmd research-acquire diffraction reference-boundaries --dry-run
+.\ff.cmd research-acquire filtered reference-boundaries --dry-run
+.\ff.cmd research-export --dry-run
+
+# A. Use one new centered cross per command, manually near focus, 50x BF unfiltered.
+# Close manual viewer before each acquisition, then approve the bounded Z request in the service observer.
+.\ff.cmd manual
+.\ff.cmd research-acquire transfer cross-1
+.\ff.cmd manual
+.\ff.cmd research-acquire transfer cross-2
+.\ff.cmd manual
+.\ff.cmd research-acquire transfer cross-3
+
+# B. Center the annotated reference flake at 50x BF. Set a common manual exposure with headroom at 2.4 mm.
+.\ff.cmd manual
+.\ff.cmd research-acquire layers annotated-reference
+
+# C. Center a straight-boundary field on the same flake. Keep all desired boundaries in the central square.
+.\ff.cmd manual
+.\ff.cmd research-acquire diffraction reference-boundaries
+
+# D. Retain the C geometry or return manually to its field. Confirm each physical band in the observer.
+.\ff.cmd research-acquire filtered reference-boundaries
+
+# Optional independent aperture repeat. Remove the leading comment character only if time permits.
+# .\ff.cmd research-acquire filtered reference-boundaries-1p2 --aperture 1.2
+# Optional matched BF/DF on the already qualified 100x BD objective. Follow the guide before enabling.
+# .\ff.cmd research-acquire bf-df reference-flake-100x
+
+# Closeout. Analysis runs offline and can be repeated after any additional steps.
+.\ff.cmd research-export
+.\ff.cmd service-status

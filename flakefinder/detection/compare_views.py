@@ -61,11 +61,12 @@ def feature_image(image):
     return cv2.createCLAHE(clipLimit=2, tileGridSize=(12, 12)).apply(gray)
 
 
-def register_views(reference, target, mask, feature_cache):
+def register_views(reference, target, mask, feature_cache, *, exclude_bottom=230):
     """Similarity transform: translation, rotation and one common scale."""
     sift = cv2.SIFT_create(nfeatures=12_000, contrastThreshold=.015)
     target_mask = np.full(target.shape[:2], 255, np.uint8)
-    target_mask[-230:] = 0  # Ignore embedded annotation, not specimen content.
+    if exclude_bottom:
+        target_mask[-exclude_bottom:] = 0  # Ignore embedded annotation when present.
     target_points, target_descriptors = sift.detectAndCompute(feature_image(target), target_mask)
     matcher = cv2.FlannBasedMatcher({"algorithm": 1, "trees": 5}, {"checks": 100})
     candidates = []
