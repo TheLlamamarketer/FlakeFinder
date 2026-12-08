@@ -220,7 +220,48 @@ def filtered_exposure(camera, frame, roi):
     return frame
 
 
-def acquire(args, plan, folder, manifest, old_attempt):
+def qualified_reference(path):
+    if path.is_file():
+        record = read(path)
+        if record["status"] == "complete":
+            try:
+                focus_height(record)
+            except RuntimeError:
+                return None
+            return record
+    return None
+
+
+def completed_products(attempts, product, filename, current_frame, context):
+    """Yield unchanged, completed data across any number of interrupted attempts."""
+    for attempt in attempts:
+        directory = attempt/product
+        path = directory/filename
+        if not path.is_file():
+            continue
+        saved = qualified_reference(path) if product == "reference" else read(path)
+        if saved is None or saved["status"] != "complete":
+            continue
+        # The acquisition journal, unlike observation.json, includes the bracket
+        # that was actually used to place the science stack or stationary burst.
+        previous = saved.get("context", saved)
+        check_xy(context, previous)
+        guard = ConstantSettings()
+        guard.check(SimpleNamespace(metadata=previous["reference_metadata"]))
+        guard.check(current_frame)
+        if any(previous[key] != context[key] for key in ("optics", "roi_xywh", "illumination")):
+            raise RuntimeError(f"Optics, ROI or illumination changed since the saved acquisition at {directory}")
+        for frame in saved["frames"]:
+            for key in ("path", "full_frame_path"):
+                if not frame.get(key):
+                    continue
+                image = directory/frame[key]
+                if not image.is_file() and not image.with_suffix(".png").is_file():
+                    raise RuntimeError(f"Saved acquisition has a missing native frame: {image}")
+        yield directory, saved
+
+
+def acquire(args, plan, folder, manifest, attempts):
     name, aperture, illumination = plan
     experiment = args.experiment
     mag = 100 if experiment == "bf-df" else 50
@@ -231,8 +272,10 @@ def acquire(args, plan, folder, manifest, old_attempt):
         initial = pose()
     if manifest["site_pose"] is not None:
         check_xy(initial, manifest["site_pose"])
-    if old_attempt is not None and (old_attempt/"preflight.json").is_file():
-        check_xy(initial,read(old_attempt/"preflight.json")["initial_pose"])
+    for attempt in attempts:
+        if (attempt/"preflight.json").is_file():
+            check_xy(initial, read(attempt/"preflight.json")["initial_pose"])
+            break
     if manifest["site_pose"] is None and experiment == "transfer":
         for other in folder.parents[1].glob("*/manifest.json"):
             saved = read(other).get("site_pose")
@@ -262,11 +305,19 @@ def acquire(args, plan, folder, manifest, old_attempt):
         exposure = frame.metadata["exposure_us"]
         if experiment in ("layers", "diffraction") or name == "white-after":
             exposure = manifest.get("fixed_exposure_us", exposure)
+        previous_exposure = None
+        for attempt in attempts:
+            reference = qualified_reference(attempt/"reference/stack.json")
+            if reference is not None:
+                previous_exposure = reference["reference_metadata"]["exposure_us"]
+                break
+        if previous_exposure is not None:
+            exposure = previous_exposure
         frame = verified_exposure(camera, exposure, initial=frame)
         if frame.pixels.ndim != 3 or frame.pixels.dtype != np.uint8 or frame.metadata["mode"] != 1:
             raise RuntimeError("Expected full-frame RGB24")
         roi = centered_roi(frame, 512 if experiment == "transfer" else 1024)
-        if illumination == "560-nm":
+        if illumination == "560-nm" and previous_exposure is None:
             frame = filtered_exposure(camera,frame,roi)
             exposure = frame.metadata["exposure_us"]
         guard = ConstantSettings()
@@ -288,34 +339,25 @@ def acquire(args, plan, folder, manifest, old_attempt):
                 raise RuntimeError("Optical settings changed during acquisition")
             return current
 
-        def reuse(product, filename):
-            if old_attempt is None or not (old_attempt/product/filename).is_file():
-                return None
-            previous = read(old_attempt/"observation.json")
-            check_xy(initial, previous)
-            old_guard = ConstantSettings()
-            old_guard.check(SimpleNamespace(metadata=previous["reference_metadata"]))
-            old_guard.check(frame)
-            if previous["optics"] != optics or previous["roi_xywh"] != roi:
-                raise RuntimeError("Optics or ROI differ from the interrupted step")
-            saved = read(old_attempt/product/filename)
-            return saved if saved["status"] == "complete" else None
-
-        ref = reuse("reference", "stack.json")
-        # A completed but unqualified bracket can be replaced after manual recentering.
-        try:
-            focus = focus_height(ref) if ref is not None else None
-        except RuntimeError:
-            focus = None
-        reference_folder = old_attempt/"reference" if focus is not None else folder/"reference"
+        reference_folder = folder/"reference"
+        focus = None
+        saved_reference = next(completed_products(attempts, "reference", "stack.json", frame, context), None)
+        if saved_reference:
+            reference_folder, ref = saved_reference
+            focus = focus_height(ref)
         if focus is None:
             ref = stack(reference_folder, camera, z, verify, verified_pose, context, center, .2)
             focus = focus_height(ref)
         context["reference_focus_um"] = focus
         scientific = experiment in ("diffraction", "filtered")
         product, filename = ("diffraction", "stack.json") if scientific else ("samples", "frames.json")
-        saved = reuse(product, filename)
-        product_folder = old_attempt/product if saved is not None else folder/product
+        product_folder, saved = folder/product, None
+        for source, product_record in completed_products(attempts, product, filename, frame, context):
+            recorded_focus = product_record.get("context", product_record)["reference_focus_um"]
+            if abs(recorded_focus - focus) > 1e-8:
+                raise RuntimeError(f"Saved measurements have a different independent focus reference: {source}")
+            product_folder, saved = source, product_record
+            break
         if saved is None:
             if scientific:
                 stack(product_folder, camera, z, verify, verified_pose, context,
@@ -362,20 +404,21 @@ def main(argv=None):
     for item in pending(plan, manifest):
         name = item[0]
         old = manifest["steps"].get(name, {})
-        previous = root / old["attempt"] if old.get("attempt") else None
-        result_path = previous/"result.json" if previous else None
+        recorded_attempts = old.get("attempts") or ([old["attempt"]] if old.get("attempt") else [])
+        prior = [root/name for name in reversed(recorded_attempts)]
+        result_path = prior[0]/"result.json" if prior else None
         if result_path and result_path.exists():
             result = read(result_path)
         else:
             folder = root / f"{name}-{uuid.uuid4().hex[:8]}"
             folder.mkdir()
-            attempts = old.get("attempts", []) + [folder.name]
+            attempts = recorded_attempts + [folder.name]
             entry = dict(status="running", attempt=folder.name, attempts=attempts)
             manifest["steps"][name] = entry
             write_json(path, manifest)
             try:
                 progress(f"{args.experiment}/{args.site}: {name}")
-                result = acquire(args, item, folder, manifest, previous)
+                result = acquire(args, item, folder, manifest, prior)
             except BaseException as exc:
                 entry.update(status="stopped", error=f"{type(exc).__name__}: {exc}", recovery=recovery)
                 write_json(path, manifest)

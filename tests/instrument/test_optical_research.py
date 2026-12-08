@@ -87,3 +87,35 @@ def test_angle_abbe_terms_preserve_energy_and_polarity():
     assert abs(mixed[0,0,0]-4)<.05
     assert abs(mixed[0,0,-1]-1)<.05
     assert wse2_on_oxide(.560,1) != wse2_on_oxide(.560,2)
+
+def test_resume_keeps_reference_across_multiple_interruptions(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    class FakeGuard:
+        def check(self, frame):
+            assert frame.metadata["exposure_us"] == 40000
+    monkeypatch.setattr(research, "ConstantSettings", FakeGuard)
+    context = dict(stage_mm=[1,2], z_um=10., stage_rotation_deg=0., stage_rotation_unit_code=2,
+                   optics={"aperture_mm":2.}, roi_xywh=[0,0,50,50], illumination="broadband",
+                   reference_metadata={"exposure_us":40000})
+    accept = dict(accepted=True,z_um=10.)
+    fit = dict(forward=accept,reverse=accept,direction_difference_um=0.)
+    oldest,newest = tmp_path/"first",tmp_path/"interrupted-again"
+    folder = oldest/"reference"
+    folder.mkdir(parents=True)
+    (folder/"image.png").touch()
+    record = dict(context,status="complete",selected_focus_curve="log_energy",
+                  focus={"log_energy":fit},frames=[{"path":"image.tif"}])
+    research.write_json(folder/"stack.json",record)
+    live_frame = SimpleNamespace(metadata=context["reference_metadata"])
+    result = list(research.completed_products([newest,oldest],"reference","stack.json",live_frame,context))
+    assert result == [(folder,record)]
+    with pytest.raises(RuntimeError, match="ROI"):
+        list(research.completed_products([newest,oldest],"reference","stack.json",live_frame,
+                                         {**context,"roi_xywh":[1,1,50,50]}))
+
+
+def test_unqualified_previous_bracket_allows_a_fresh_attempt(tmp_path):
+    p = tmp_path/"stack.json"
+    fit = dict(forward={"accepted":False},reverse={"accepted":False})
+    research.write_json(p,dict(status="complete",selected_focus_curve="log_energy",focus={"log_energy":fit}))
+    assert research.qualified_reference(p) is None
