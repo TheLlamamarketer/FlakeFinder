@@ -1,9 +1,11 @@
 """Replay and package saved optical research measurements independently of model fitting."""
 import argparse
+import csv
 from dataclasses import asdict
 from hashlib import sha256
 import itertools
 from pathlib import Path
+from shutil import copy2
 import uuid
 from zipfile import ZipFile, ZIP_DEFLATED
 
@@ -187,7 +189,7 @@ def layer_analysis(stack, context, out):
     return {"layer_statistics":len(rows), "layer_pair_comparisons":len(comparisons)}
 
 
-def diffraction(folder, result, out):
+def diffraction(folder, result, out, *, spectral_responses=None):
     manifest = read(folder/"stack.json")
     frames = manifest["frames"]
     focus = result["reference_focus_um"]
@@ -243,11 +245,13 @@ def diffraction(folder, result, out):
     write_rows(out/"fringes.csv",metrics)
     prediction_status = "unavailable"
     try:
-        from flakefinder.optics.research_physical import flake_profiles
-        a,b = flake_profiles(profile,z,DISTANCE,edges,result["context"])
+        from flakefinder.optics.research_physical import flake_profiles, spectral_weights
+        waves, weights, spectral_method = spectral_weights(result["context"]["illumination"], spectral_responses)
+        a,b = flake_profiles(profile,z,DISTANCE,edges,result["context"], spectral_responses=spectral_responses)
         if np.isfinite(a).any():
             np.savez_compressed(out/"physical-overlays.npz", material_prior_dn=a, conditional_plateau_dn=b,
-                                z_defocus_um=z, x_px=DISTANCE)
+                                z_defocus_um=z, x_px=DISTANCE, wavelength_um=waves, rgb_spectral_weights=weights,
+                                spectral_method=spectral_method)
             i = int(np.argmin(abs(z)))
             ids = [edge for edge in range(len(edges)) if np.isfinite(a[i,edge]).any()]
             fig, panel = pyplot().subplots(len(ids),3,figsize=(10,2.4*len(ids)),squeeze=False,layout="constrained")
@@ -260,7 +264,7 @@ def diffraction(folder, result, out):
             panel[0,0].legend(fontsize=7)
             fig.savefig(out/"physical-overlays.png",dpi=120)
             pyplot().close(fig)
-            prediction_status = "Exploratory; measured positive plateau used for DN scale"
+            prediction_status = f"{spectral_method}. Measured positive plateau sets the DN scale."
         else:
             prediction_status = "No supported annotated 0L?3L boundary"
     except (ImportError,FileNotFoundError,ValueError) as exc:
@@ -340,7 +344,7 @@ def comparison(fig_path, samples):
     pyplot().close(fig)
 
 
-def replay(root, out):
+def replay(root, out, *, spectral_responses=None):
     notes, layer_rows, separability, autofocus = [], [], [], []
     for manifest_path in sorted(root.glob("*/*/manifest.json")):
         manifest = read(manifest_path)
@@ -368,30 +372,33 @@ def replay(root, out):
             frames = journal["frames"]
             if stack:
                 chosen = [frames[i] for i in np.linspace(0,len(frames)-1,5,dtype=int)]
-            elif experiment=="transfer":
-                chosen = frames
             else:
-                chosen = [frames[i] for i in np.unique(np.linspace(0,len(frames)-1,3,dtype=int))]
-            image_index = []
+                chosen = frames
+            image_index, read_errors = [], []
             for f in chosen:
                 source = recorded_image(folder,f)
                 name_png = source.stem+".png"
-                to_png(source,target/name_png)
-                image_index.append(dict(exported=name_png, original=source.relative_to(root).as_posix(),
-                                        sha256=sha256(source.read_bytes()).hexdigest()))
+                try:
+                    to_png(source,target/name_png)
+                    image_index.append(dict(exported=name_png, original=source.relative_to(root).as_posix(),
+                                            sha256=sha256(source.read_bytes()).hexdigest()))
+                except (OSError, ValueError) as exc:
+                    read_errors.append(dict(original=source.relative_to(root).as_posix(), error=str(exc)))
             write_json(target/"images.json",image_index)
             row = dict(experiment=experiment, site=site, step=name, exposure_us=result["exposure_us"],
                        aperture_mm=ctx["optics"]["aperture_mm"], reference_focus_um=result["reference_focus_um"])
+            if read_errors:
+                write_json(target/"image-errors.json", read_errors)
+                row["image_read_errors"] = len(read_errors)
             try:
                 if stack:
-                    row.update(diffraction(folder,result,target))
+                    row.update(diffraction(folder,result,target,spectral_responses=spectral_responses))
                 else:
                     images = np.stack([read_image(recorded_image(folder,f)) for f in frames])
                     if experiment == "layers":
                         row.update(layer_analysis(images,ctx,target))
                         for fname, destination in (("layer-rgb.csv",layer_rows),("layer-separation.csv",separability)):
                             if (target/fname).is_file():
-                                import csv
                                 with (target/fname).open(newline="",encoding="utf8") as stream:
                                     destination.extend(dict(site=site,step=name,aperture_mm=row["aperture_mm"],**r)
                                                        for r in csv.DictReader(stream))
@@ -399,7 +406,10 @@ def replay(root, out):
                         bfdf.append((name,images.mean(0)))
                     elif experiment == "transfer":
                         for trial in sorted(folder.glob("trial-*/adaptive.json")):
-                            write_json(target/trial.parent.name/"adaptive.json",read(trial))
+                            trial_target = target/trial.parent.name
+                            write_json(trial_target/"adaptive.json",read(trial))
+                            for native in sorted(trial.parent.glob("*.png")):
+                                copy2(native, trial_target/native.name)
                         from flakefinder.optics.research_autofocus import evaluate_series
                         autofocus.extend(evaluate_series(images,frames,ctx,site,target))
             except Exception as exc:
@@ -419,7 +429,19 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--campaign",default="2026-12-09")
     p.add_argument("--dry-run",action="store_true")
+    p.add_argument("--spectral-response", type=Path, help="JSON with measured filter, lamp and RGB curves by band")
     args = p.parse_args(argv)
+    responses = None
+    if args.spectral_response is not None:
+        from flakefinder.optics.research_physical import spectral_weights
+        responses = read(args.spectral_response)
+        if not isinstance(responses,dict) or not responses or set(responses)-{"broadband","560-nm"}:
+            p.error("Spectral response must provide the broadband or 560-nm keys")
+        try:
+            for band in responses:
+                spectral_weights(band,responses)
+        except (ValueError, KeyError, TypeError) as exc:
+            p.error(f"Invalid spectral response: {exc}")
     campaign = campaign_path(args.campaign)
     if args.dry_run:
         print(f"Would replay completed manifests in {campaign}")
@@ -444,15 +466,15 @@ def main(argv=None):
                     if partial.is_file():
                         relative = partial.relative_to(campaign)
                         write_json(tree/"partial-attempts"/relative,read(partial))
-    notes = replay(campaign,tree)
+    notes = replay(campaign,tree,spectral_responses=responses)
     write_json(tree/"analysis.json",notes)
     ref = tree/"calibration"
     for path in sorted(ASSETS.glob("research-*")):
         if path.suffix==".json" or path.name.startswith(("research-focus","research-physical-")):
-            from shutil import copy2
             ref.mkdir(exist_ok=True)
             copy2(path,ref/path.name)
-    from shutil import copy2
+    if responses is not None:
+        write_json(ref/"measured-spectral-response.json",responses)
     constants = Path(__file__).resolve().parents[1]/"optics/research-optical-constants.npz"
     if constants.is_file():
         ref.mkdir(exist_ok=True)
@@ -461,6 +483,9 @@ def main(argv=None):
         "# Optical research replay\n\n"
         "The archive contains completed measures, partial run manifests and analysis status. "
         "Source image paths are relative to the configured campaign. Native RGB crops are lossless. "
+        "Stationary conditions include all saved measurement ROIs. Diffraction stacks include representative ROIs "
+        "and RGB profiles extracted from every saved measurement. Spectral proxies or measured weights "
+        "are identified in each physical overlay. "
         "Profiles have axes [frame, edge, normal distance, RGB], in unnormalized DN, "
         "with x in camera pixels and Z in measured micrometers relative to the independent bracket. "
         "Layer numbers are transferred operator annotations and require checking the registration overlay. "

@@ -23,7 +23,7 @@ include = ["flakefinder*"]
 flakefinder = ["methods.json"]
 "flakefinder.optics" = ["wavelength_corrections.json", "research-optical-constants.npz"]
 "flakefinder.hardware" = ["DSCam.dll"]
-"flakefinder.calibration" = ["assets/*.json", "assets/*.png", "assets/*.npz"]
+"flakefinder.calibration" = ["assets/*.json", "assets/*.png", "assets/*.npz", "assets/*.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

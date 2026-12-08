@@ -312,13 +312,28 @@ def validation(p,visits,matrix,out):
     return rows
 
 
-def flake_profiles(profile,z,x,edges,context):
+def spectral_weights(illumination, responses=None):
+    """Use recorded spectral responses when supplied, with a labeled proxy otherwise."""
+    entry = (responses or {}).get(illumination)
+    if entry is not None:
+        from flakefinder.optics.diffraction import spectral_quadrature
+        waves = np.asarray(entry["wavelength_um"], float)
+        weights = spectral_quadrature(waves, entry["filter_transmission"], entry["lamp_spectrum"],
+                                      entry["rgb_response"])
+        # Skip wavelengths where a fully blocked filter gives no contribution.
+        active = np.any(weights > 0, axis=1)
+        return waves[active], weights[active], "Measured filter, lamp and RGB spectral weights"
+    if illumination == "560-nm":
+        return (.560,), np.ones((1,3)), "Nominal 560 nm monochromatic approximation"
+    return WAVES, np.eye(3), "620/540/460 nm broadband channel proxies"
+
+
+def flake_profiles(profile,z,x,edges,context, *, spectral_responses=None):
     """Return conditional-plateau and Fresnel material-contrast overlays in DN."""
     model = json.loads(FIT_FILE.read_bytes())
     p, matrix = model["parameters"], np.asarray(model["matrix"])
     aperture = context["optics"]["aperture_mm"]
-    waves = (.560,) if context["illumination"]=="560-nm" else WAVES
-    weights = np.ones((1,3)) if len(waves)==1 else np.eye(3)
+    waves, weights, _ = spectral_weights(context["illumination"], spectral_responses)
     predicted = np.full(profile.shape,np.nan)
     conditional = np.full(profile.shape,np.nan)
     for i,edge in enumerate(edges):

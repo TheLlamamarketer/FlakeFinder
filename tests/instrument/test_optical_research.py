@@ -119,3 +119,24 @@ def test_unqualified_previous_bracket_allows_a_fresh_attempt(tmp_path):
     fit = dict(forward={"accepted":False},reverse={"accepted":False})
     research.write_json(p,dict(status="complete",selected_focus_curve="log_energy",focus={"log_energy":fit}))
     assert research.qualified_reference(p) is None
+
+def test_spectral_response_is_used_for_exported_material_profiles(tmp_path, monkeypatch):
+    from dataclasses import dataclass
+    import numpy as np
+    from flakefinder.optics import research_physical as optics
+    @dataclass
+    class Edge:
+        name: str = "1L-to-0L"
+        normal_xy: tuple = (1,0)
+    responses = {"broadband":dict(wavelength_um=[.45,.54,.64],
+        filter_transmission=[0,1,.75],lamp_spectrum=[1,2,1],rgb_response=[[1,1,1],[1,1,1],[1,1,1]])}
+    received = []
+    def predict(*args,wavelengths,weights):
+        received.append(np.asarray(wavelengths).tolist())
+        assert np.all(np.asarray(weights)>0)
+        return np.ones((1,1,31,3))
+    monkeypatch.setattr(optics,"flake_prediction",predict)
+    profile = np.ones((1,1,31,3))
+    context = {"optics":{"aperture_mm":2.},"illumination":"broadband"}
+    optics.flake_profiles(profile,np.array([0]),np.arange(31),[Edge()],context,spectral_responses=responses)
+    assert received == [[.54,.64]]

@@ -52,7 +52,10 @@ def check_id(value):
 
 def campaign_path(campaign):
     check_id(campaign)
-    return roots()["data"] / "research" / campaign
+    root = roots()["data"]
+    if root.parent == root:
+        raise ValueError("Configure a local acquisition directory below the drive root")
+    return root / "research" / campaign
 
 
 def read(path):
@@ -146,11 +149,20 @@ def transfer_trial(folder,camera,z,verified_pose,context,guard,initial_pixels,in
     # conventional fallback and the reference for scoring the trial.
     from flakefinder.optics.research_autofocus import adaptive, estimate, load_calibration
     path = folder/"adaptive.json"
+    calibration_error = None
     try:
         frozen = load_calibration()
-    except OSError as exc:
-        write_json(path,dict(status="conventional-fallback",reason=str(exc)))
-        return
+    except (OSError, ValueError, KeyError) as exc:
+        calibration_error = str(exc)
+    probes = []
+
+    def estimate_or_reject(pixels):
+        if calibration_error is not None:
+            return dict(accepted=False, flags=[calibration_error])
+        try:
+            return estimate(pixels,context,frozen,curves=True)["first-harmonic"]
+        except (ValueError, KeyError, ArithmeticError) as exc:
+            return dict(accepted=False, flags=[f"Empirical estimator unavailable: {exc}"])
 
     def observe(target,label):
         checkpoint(f"Autofocus trial {label}")
@@ -160,18 +172,21 @@ def transfer_trial(folder,camera,z,verified_pose,context,guard,initial_pixels,in
         guard.check(frame)
         check_pose(verified_pose(),{**context,"z_um":height})
         pixels = crop(frame.pixels,context["roi_xywh"])
-        write_png(folder/f"{label}.png",pixels,frame.metadata)
-        fit = estimate(pixels,context,frozen,curves=True)["first-harmonic"]
-        return dict(fit,measured_z_um=height)
+        image = f"{label}.png"
+        write_png(folder/image,pixels,frame.metadata)
+        fit = dict(estimate_or_reject(pixels),measured_z_um=height)
+        probes.append(dict(path=image, requested_z_um=target, readback_z_um=height, estimate=fit))
+        write_json(path,dict(status="incomplete",probes=probes))
+        return fit
 
-    first = estimate(initial_pixels,context,frozen,curves=True)["first-harmonic"]
+    first = estimate_or_reject(initial_pixels)
     limits = context["approved_z_um"]
     supported = lambda target: limits[0] <= rounded_height(target) <= limits[1] and abs(target-initial_z)<=.75
     result = adaptive(first,observe,initial_z,supported)
     if result["status"]=="conventional-fallback":
         result["fallback"] = observe(context["reference_focus_um"],"bracket-fallback")
     write_json(path,dict(result,initial_estimate=first,initial_z_um=initial_z,
-                         reference_focus_um=context["reference_focus_um"]))
+                         reference_focus_um=context["reference_focus_um"],probes=probes))
 
 
 def stationary(folder, camera, z, verified_pose, context, offsets, guard):
