@@ -1,0 +1,281 @@
+﻿"""Guarded signed defocus with a frozen December 7 cross library."""
+import argparse
+from dataclasses import replace
+from hashlib import sha256
+import io
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+import cv2
+import numpy as np
+from scipy.interpolate import PchipInterpolator
+
+from flakefinder.hardware.camera import recorded_profile
+from flakefinder.imaging.images import write_json
+from flakefinder.optics.defocus_estimation import match_curve
+from flakefinder.optics.directional import DirectionalModel, angular_design
+from flakefinder.optics.edge_profiles import cross_edges, sample
+
+ASSET = Path(__file__).resolve().parents[1]/"calibration/assets/research-focus-dec07.npz"
+BASES = ("pooled","first-harmonic","cardinal")
+MAX_SHAPE_RMS = .095
+
+
+def normalize(dn, mode):
+    green = np.asarray(dn)[...,1]
+    outside = np.median(green[...,-9:],axis=-1)
+    step = np.median(green[...,:9],axis=-1)-outside
+    valid = (outside > 7) & (abs(step) >= 3)
+    scale = step if mode=="step" else outside
+    return (green-outside[...,None])/np.where(valid,scale,np.nan)[...,None],valid
+
+
+def signature(meta):
+    data = recorded_profile(meta)
+    return {k:data[k] for k in ("sensor_mode_code","frame_wh","roi_origin","color_format",
+                                "exposure_mode","gain","white_balance_rgb","processing","trigger_mode")}
+
+
+def load_calibration(path=ASSET):
+    with np.load(path,allow_pickle=False) as data:
+        return {key:data[key] for key in data.files}
+
+
+def freeze(source, output):
+    root = "optical/2026-12-07/"
+    with ZipFile(source) as archive:
+        rotation = sorted(n.removesuffix("/rgb-edge-profiles.npz") for n in archive.namelist()
+                          if n.startswith(root+"rotation/") and n.endswith("/rgb-edge-profiles.npz"))
+        aperture = [root+"aperture/"+p for p in ("aperture-2mm","matched-exposure/aperture-2mm")]
+        x, grid = np.arange(-25.,26.), np.linspace(-.65,.65,27)
+        rows, used = [[] for _ in grid], []
+        for prefix in [*aperture,*rotation]:
+            record = json.loads(archive.read(prefix+"/stack.json"))
+            fits = record["focus"]["log_energy"]
+            if not all(fits[d]["accepted"] for d in ("forward","reverse")):
+                continue
+            if prefix+"/adaptive-followup" in rotation:
+                continue
+            with np.load(io.BytesIO(archive.read(prefix+"/rgb-edge-profiles.npz")),allow_pickle=False) as a:
+                raw = a["rgb_dn"]
+                values, valid = normalize(raw,"step")
+                substrate, _ = normalize(raw,"substrate")
+                normals = a["camera_normal_xy"]
+                angles = np.arctan2(normals[:,1],normals[:,0])
+                valid &= a["clipped_fraction"][...,1]<.01
+                for direction in ("forward","reverse"):
+                    frame = a["direction"]==direction
+                    edges = valid[frame].all(0)
+                    zs = a["z_um"][frame]-fits[direction]["z_um"]
+                    unique, index = np.unique(zs,return_inverse=True)
+                    if len(unique)<4 or edges.sum()<4:
+                        continue
+                    def interpolate(profiles):
+                        means = [profiles[frame][index==i][:,edges].mean(0) for i in range(len(unique))]
+                        return PchipInterpolator(unique,means,axis=0,extrapolate=False)(grid)
+                    shape, contrast = interpolate(values),interpolate(substrate)
+                    for i in range(len(grid)):
+                        if np.isfinite(shape[i]).all():
+                            rows[i].append((angles[edges],shape[i],contrast[i]))
+                    used.append(prefix.removeprefix(root)+":"+direction)
+        result = dict(x=x,z=grid,archive_sha256=sha256(source.read_bytes()).hexdigest(),
+                      training=np.array(used),camera_signature=json.dumps(signature(
+                          json.loads(archive.read(aperture[0]+"/stack.json"))["reference_metadata"])))
+        for norm,k in (("step",1),("substrate",2)):
+            for basis in BASES:
+                coefficients = []
+                for groups in rows:
+                    angles = np.concatenate([r[0] for r in groups])
+                    shapes = np.concatenate([r[k] for r in groups])
+                    design = angular_design(angles,basis)
+                    coeff,_,rank,_ = np.linalg.lstsq(design,shapes,rcond=None)
+                    if rank != design.shape[1]:
+                        raise ValueError(f"Unconstrained {basis} calibration")
+                    coefficients.append(coeff[...,None])
+                result[f"{norm}_{basis}"] = np.asarray(coefficients,np.float32)
+        with np.load(io.BytesIO(archive.read("figures/2026-12-07/angular-model.npz")),allow_pickle=False) as a:
+            result.update(legacy_z=a["relative_z_um"],legacy_basis=a["basis"],legacy=a["coefficients"])
+    with output.open("xb") as file:
+        np.savez_compressed(file,**result)
+
+
+def query_geometry(pixels,x):
+    if pixels.ndim != 3 or pixels.shape[2]!=3:
+        raise ValueError("Expected RGB cross ROI")
+    red = pixels[...,0]
+    h,w = red.shape
+    contrast = red.astype(np.float32)-pixels[...,1]
+    n,_,stats,centers = cv2.connectedComponentsWithStats((contrast>15).astype(np.uint8))
+    candidates = [i for i in range(1,n) if stats[i,4]>1400 and
+                  np.linalg.norm(centers[i]-[w/2,h/2])<min(h,w)*.24]
+    if not candidates:
+        raise ValueError("No centered gold-cross silhouette")
+    cx,cy = centers[max(candidates,key=lambda i:stats[i,4])]
+    best = None
+    for theta in (0,-15,15,-30,30,45,-45):
+        mat = cv2.getRotationMatrix2D((cx,cy),theta,1)
+        mat[:,2] += [w/2-cx,h/2-cy]
+        inv = cv2.invertAffineTransform(mat)
+        edges = [replace(e,center_xy=tuple(inv[:,:2]@e.center_xy+inv[:,2]),
+                         tangent_xy=tuple(inv[:,:2]@e.tangent_xy),normal_xy=tuple(inv[:,:2]@e.normal_xy))
+                 for e in cross_edges(cv2.warpAffine(red,mat,(w,h)))]
+        rows = []
+        for edge in edges:
+            try:
+                dn,clip = sample(pixels,edge,x)
+            except ValueError:
+                continue
+            if normalize(dn,"step")[1] and clip[1]<.01:
+                rows.append((edge,dn))
+        if len(rows)<6:
+            continue
+        normals = np.asarray([e.normal_xy for e,_ in rows])
+        if np.ptp(normals,axis=0).min()<=1.1 or np.linalg.matrix_rank(normals)!=2:
+            continue
+        score = len(rows),np.median([abs(float(q[0,0]-q[-1,0])) for _,q in rows])
+        if best is None or score>best[0]:
+            best = score,np.asarray([q for _,q in rows]),np.arctan2(normals[:,1],normals[:,0])
+            if theta==0 and len(rows)==8:
+                break
+    if best is None:
+        raise ValueError("Insufficient supported cross segments or normals")
+    return best[1:]
+
+
+def loss_curve(model,values,angles):
+    x = model.x
+    use = (x>x[0]+1.05)&(x<x[-1]-1.05)
+    z = np.linspace(model.z[0],model.z[-1],1+int(np.ceil(np.ptp(model.z)/.01)))
+    predictions = model.predict(z,angles)
+    shifts = np.array([(u,v) for u in (-.65,0.,.65) for v in (-.65,0.,.65)])
+    normals = np.column_stack((np.cos(angles),np.sin(angles)))
+    losses = []
+    for shift in shifts:
+        corrected = x[use][None,:]-(normals@shift)[:,None]
+        library = np.stack([[np.interp(grid,x,row[:,0]) for row in predictions[:,i]]
+                            for i,grid in enumerate(corrected)],axis=1)
+        losses.append(np.mean((library-values[None,:,use])**2,axis=(1,2)))
+    costs = np.asarray(losses)
+    choice = np.argmin(costs,axis=0)
+    return z,costs[choice,np.arange(len(z))],shifts[choice]
+
+
+def noise_estimate(values):
+    tails = np.concatenate((np.diff(values[:,:9],n=2,axis=-1),np.diff(values[:,-9:],n=2,axis=-1)),axis=-1)
+    return float(max(.006,1.4826*np.median(abs(tails-np.median(tails)))/np.sqrt(6)))
+
+
+def assess(z,loss,noise,threshold):
+    ix,fit = match_curve(z,loss,noise)
+    if fit["rms_dn"]>threshold:
+        fit["flags"].append("absolute_residual")
+    if np.ptp(fit["match_interval_um"])>.22:
+        fit["flags"].append("unreliable_interval")
+    fit["accepted"] = not fit["flags"]
+    fit["rms_normalized"] = fit.pop("rms_dn")
+    fit["noise_normalized"] = noise
+    return ix,fit
+
+
+def incompatibility(context,a):
+    try:
+        actual = signature(context["reference_metadata"])
+    except (ValueError,KeyError) as exc:
+        return str(exc)
+    if actual!=json.loads(str(a["camera_signature"])):
+        return "Camera profile differs from December 7 calibration"
+    if context["objective"]!=50 or context["optics"]!={"observation_mode":1,"aperture_mm":2.,"cassette_position":1}:
+        return "Require the matched 50x brightfield 2.0 mm cassette-1 profile"
+    if not 30_000<=context["reference_metadata"]["exposure_us"]<=40_000:
+        return "Exposure outside archived 30–40 ms linear interval"
+    return None
+
+
+def estimate(pixels,context,a=None,*,curves=False):
+    a = load_calibration() if a is None else a
+    names = ("legacy",*BASES,"substrate-first-harmonic")
+    issue = incompatibility(context,a)
+    if not issue:
+        try:
+            rgb,angles = query_geometry(pixels,a["x"])
+        except ValueError as exc:
+            issue = str(exc)
+    if issue:
+        return {name:dict(accepted=False,flags=[issue]) for name in names}
+    results = {}
+    for name in names:
+        norm = "substrate" if name.startswith("substrate") else "step"
+        values,_ = normalize(rgb,norm)
+        model = DirectionalModel.__new__(DirectionalModel)
+        if name=="legacy":
+            model._initialize(a["x"],a["legacy_z"],a["legacy"],str(a["legacy_basis"]))
+        else:
+            basis = name.removeprefix("substrate-")
+            model._initialize(a["x"],a["z"],a[f"{norm}_{basis}"],basis)
+        z,loss,shifts = loss_curve(model,values,angles)
+        ix,fit = assess(z,loss,noise_estimate(values),MAX_SHAPE_RMS if norm=="step" else .12)
+        fit.update(xy_correction_px=shifts[ix].tolist(),edges=len(rgb))
+        if curves:
+            fit.update(curve_z_um=z.tolist(),curve_loss=loss.tolist())
+        results[name] = fit
+    return results
+
+
+def adaptive(first,observe,current_z,supported):
+    best = first
+    issue = set(best.get("flags",[]))
+    if not best.get("accepted") and issue&{"competing_minimum","unreliable_interval","broad_match"}:
+        z = np.asarray(first["curve_z_um"])
+        loss = np.asarray(first["curve_loss"])
+        candidates = z[loss<=loss.min()+max(.1*loss.min(),first["noise_normalized"]**2)]
+        choices = [d for d in (-.20,.20) if supported(current_z+d)]
+        if len(candidates) and choices:
+            stay = lambda d: np.sum((candidates+d>=z[0])&(candidates+d<=z[-1]))
+            delta = max(choices,key=stay)
+            second = observe(current_z+delta,"second-probe")
+            if "curve_z_um" in second:
+                combined = np.interp(z+delta,second["curve_z_um"],second["curve_loss"],left=np.inf,right=np.inf)
+                valid = np.isfinite(combined)
+                if valid.sum()>=3:
+                    _,best = assess(z[valid],(loss[valid]+combined[valid])/2,
+                                    max(first["noise_normalized"],second["noise_normalized"]),MAX_SHAPE_RMS)
+    if not best.get("accepted"):
+        return dict(status="conventional-fallback",estimate=best)
+    proposed = current_z-best["z_um"]
+    if not supported(proposed):
+        return dict(status="conventional-fallback",estimate=best,reason="correction outside bounded trial")
+    verified = observe(proposed,"verification")
+    good = verified.get("accepted") and abs(verified["z_um"])<=.10
+    return dict(status="verified" if good else "conventional-fallback",estimate=best,
+                proposed_z_um=proposed,verification=verified)
+
+
+def evaluate_series(images,frames,context,site,output):
+    result,recorded = [],[]
+    a = load_calibration()
+    for pixels,frame in zip(images,frames,strict=True):
+        truth = frame["pose"]["z_um"]-context["reference_focus_um"]
+        predictions = estimate(pixels,context,a)
+        try:
+            from flakefinder.optics.research_physical import shadow
+            predictions["physical-shadow"] = shadow(pixels,context,a)
+        except (ImportError,FileNotFoundError,ValueError) as exc:
+            predictions["physical-shadow"] = dict(accepted=False,flags=[str(exc)])
+        recorded.append(dict(path=frame["path"],measured_defocus_um=truth,predictions=predictions))
+        for model,fit in predictions.items():
+            value = fit.get("z_um")
+            result.append(dict(site=site,frame=frame["path"],model=model,reference_defocus_um=truth,
+                               predicted_defocus_um=value,error_um=None if value is None else value-truth,
+                               accepted=fit["accepted"],flags="; ".join(fit["flags"]),
+                               rms_normalized=fit.get("rms_normalized")))
+    write_json(output/"autofocus-comparison.json",recorded)
+    return result
+
+
+if __name__=="__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("export",type=Path)
+    parser.add_argument("output",type=Path)
+    args = parser.parse_args()
+    freeze(args.export,args.output)

@@ -141,6 +141,39 @@ def stack(folder, camera, z, verify, verified_pose, context, center, spacing, *,
     return result
 
 
+def transfer_trial(folder,camera,z,verified_pose,context,guard,initial_pixels,initial_z):
+    # The independent bracket has already been saved. Its focus is the
+    # conventional fallback and the reference for scoring the trial.
+    from flakefinder.optics.research_autofocus import adaptive, estimate, load_calibration
+    path = folder/"adaptive.json"
+    try:
+        frozen = load_calibration()
+    except OSError as exc:
+        write_json(path,dict(status="conventional-fallback",reason=str(exc)))
+        return
+
+    def observe(target,label):
+        checkpoint(f"Autofocus trial {label}")
+        now = verified_pose()
+        height = z.move(rounded_height(target),expected_z=now["z_um"])
+        frame = camera.fresh_frame()
+        guard.check(frame)
+        check_pose(verified_pose(),{**context,"z_um":height})
+        pixels = crop(frame.pixels,context["roi_xywh"])
+        write_png(folder/f"{label}.png",pixels,frame.metadata)
+        fit = estimate(pixels,context,frozen,curves=True)["first-harmonic"]
+        return dict(fit,measured_z_um=height)
+
+    first = estimate(initial_pixels,context,frozen,curves=True)["first-harmonic"]
+    limits = context["approved_z_um"]
+    supported = lambda target: limits[0] <= rounded_height(target) <= limits[1] and abs(target-initial_z)<=.75
+    result = adaptive(first,observe,initial_z,supported)
+    if result["status"]=="conventional-fallback":
+        result["fallback"] = observe(context["reference_focus_um"],"bracket-fallback")
+    write_json(path,dict(result,initial_estimate=first,initial_z_um=initial_z,
+                         reference_focus_um=context["reference_focus_um"]))
+
+
 def stationary(folder, camera, z, verified_pose, context, offsets, guard):
     folder.mkdir()
     path = folder / "frames.json"
@@ -167,6 +200,10 @@ def stationary(folder, camera, z, verified_pose, context, offsets, guard):
                                      z_before_um=before, pose=after, metadata=frame.metadata,
                                      ceiling_rgb_fraction=(pixels == 255).mean(axis=(0, 1)).tolist()))
         write_json(path, result)
+        if len(offsets) == 4:
+            trial = folder/f"trial-{i+1:02d}"
+            trial.mkdir()
+            transfer_trial(trial,camera,z,verified_pose,context,guard,pixels,before)
     result["status"] = "complete"
     write_json(path, result)
 

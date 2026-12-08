@@ -127,6 +127,8 @@ def angular_design(alpha, model):
     if model == "pooled":
         return np.ones((len(alpha),1))
     basis = angular_weights(alpha)
+    if model == "first-harmonic":
+        return basis[:,:3]
     if model == "quadrature":
         return np.column_stack((basis,np.sin(2*alpha)))
     if model != "cardinal":

@@ -280,6 +280,8 @@ def replay(root, out):
                     elif experiment == "bf-df":
                         bfdf.append((name,images.mean(0)))
                     elif experiment == "transfer":
+                        for trial in sorted(folder.glob("trial-*/adaptive.json")):
+                            write_json(target/trial.parent.name/"adaptive.json",read(trial))
                         from flakefinder.optics.research_autofocus import evaluate_series
                         autofocus.extend(evaluate_series(images,frames,ctx,site,target))
             except Exception as exc:
