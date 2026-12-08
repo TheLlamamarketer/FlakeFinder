@@ -140,3 +140,21 @@ def broadband(sample_at_wavelength, pitch_um, wavelengths_um, spectral_weights, 
                             samples_per_pixel=samples_per_pixel)[...,None]*weight
                  for wl,weight in zip(bands,weights,strict=True))
     return result[...,0] if weights.ndim == 1 else result
+
+
+def spectral_quadrature(wavelength_um, filter_transmission, lamp_spectrum, rgb_response):
+    """Trapezoid weights for measured filter, lamp and RGB curves on a common grid."""
+    wave = np.asarray(wavelength_um,float)
+    transmission, lamp = (np.asarray(v,float) for v in (filter_transmission,lamp_spectrum))
+    response = np.asarray(rgb_response,float)
+    if (wave.ndim!=1 or len(wave)<2 or np.any(np.diff(wave)<=0) or not np.isfinite(wave).all()
+            or transmission.shape!=wave.shape or lamp.shape!=wave.shape or response.shape!=(len(wave),3)
+            or not np.isfinite(np.c_[transmission,lamp,response]).all()
+            or np.any(np.c_[transmission,lamp,response]<0)):
+        raise ValueError("Use finite nonnegative spectra sampled on one increasing wavelength grid")
+    spacing = np.diff(wave)
+    integration = np.r_[spacing[0],spacing[:-1]+spacing[1:],spacing[-1]]/2
+    weights = (integration*transmission*lamp)[:,None]*response
+    if np.any(weights.sum(axis=0)<=0):
+        raise ValueError("Filter, lamp and sensor overlap is required for every fitted channel")
+    return weights

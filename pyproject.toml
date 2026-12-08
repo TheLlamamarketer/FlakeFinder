@@ -21,7 +21,7 @@ include = ["flakefinder*"]
 
 [tool.setuptools.package-data]
 flakefinder = ["methods.json"]
-"flakefinder.optics" = ["wavelength_corrections.json"]
+"flakefinder.optics" = ["wavelength_corrections.json", "research-optical-constants.npz"]
 "flakefinder.hardware" = ["DSCam.dll"]
 "flakefinder.calibration" = ["assets/*.json", "assets/*.png", "assets/*.npz"]
 

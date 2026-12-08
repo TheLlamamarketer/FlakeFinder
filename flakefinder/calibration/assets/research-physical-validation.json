@@ -1,0 +1,452 @@
+{
+  "symmetric": {
+    "converged": true,
+    "cost": 0.35155512241548625,
+    "scores": [
+      {
+        "split": "aperture-holdout",
+        "channel": "B",
+        "profiles": 3,
+        "rms": 0.04562436263518022,
+        "defocus_mae_um": 0.2833333333333334
+      },
+      {
+        "split": "aperture-holdout",
+        "channel": "G",
+        "profiles": 3,
+        "rms": 0.11500285673266948,
+        "defocus_mae_um": 0.3166666666666667
+      },
+      {
+        "split": "aperture-holdout",
+        "channel": "R",
+        "profiles": 3,
+        "rms": 0.12377612225263748,
+        "defocus_mae_um": 0.35000000000000003
+      },
+      {
+        "split": "cross-site-holdout",
+        "channel": "G",
+        "profiles": 6,
+        "rms": 0.11303818697438667,
+        "defocus_mae_um": 0.3587528486137406
+      },
+      {
+        "split": "filter-and-site-holdout",
+        "channel": "R",
+        "profiles": 4,
+        "rms": 0.24769294814067513,
+        "defocus_mae_um": 0.4625000000000057
+      },
+      {
+        "split": "fit",
+        "channel": "B",
+        "profiles": 9,
+        "rms": 0.04198338151519262,
+        "defocus_mae_um": 0.2222222222222222
+      },
+      {
+        "split": "fit",
+        "channel": "G",
+        "profiles": 27,
+        "rms": 0.1464177587773238,
+        "defocus_mae_um": 0.368776982853747
+      },
+      {
+        "split": "fit",
+        "channel": "R",
+        "profiles": 9,
+        "rms": 0.1086914753068912,
+        "defocus_mae_um": 0.41111111111111115
+      },
+      {
+        "split": "orientation-holdout",
+        "channel": "G",
+        "profiles": 3,
+        "rms": 0.11039628840645455,
+        "defocus_mae_um": 0.3500000000000001
+      },
+      {
+        "split": "visit-holdout",
+        "channel": "B",
+        "profiles": 3,
+        "rms": 0.03982572624027275,
+        "defocus_mae_um": 0.3
+      },
+      {
+        "split": "visit-holdout",
+        "channel": "G",
+        "profiles": 9,
+        "rms": 0.10952177825546563,
+        "defocus_mae_um": 0.35000000000000003
+      },
+      {
+        "split": "visit-holdout",
+        "channel": "R",
+        "profiles": 3,
+        "rms": 0.09584611296366062,
+        "defocus_mae_um": 0.4166666666666667
+      }
+    ]
+  },
+  "source": {
+    "converged": true,
+    "cost": 0.33797969923931925,
+    "scores": [
+      {
+        "split": "aperture-holdout",
+        "channel": "B",
+        "profiles": 3,
+        "rms": 0.04345101822377162,
+        "defocus_mae_um": 0.2333333333333333
+      },
+      {
+        "split": "aperture-holdout",
+        "channel": "G",
+        "profiles": 3,
+        "rms": 0.11319198961909045,
+        "defocus_mae_um": 0.30000000000000004
+      },
+      {
+        "split": "aperture-holdout",
+        "channel": "R",
+        "profiles": 3,
+        "rms": 0.12541578420744903,
+        "defocus_mae_um": 0.3499999999999999
+      },
+      {
+        "split": "cross-site-holdout",
+        "channel": "G",
+        "profiles": 6,
+        "rms": 0.11091265538813204,
+        "defocus_mae_um": 0.3504195152804073
+      },
+      {
+        "split": "filter-and-site-holdout",
+        "channel": "R",
+        "profiles": 4,
+        "rms": 0.24124751579794185,
+        "defocus_mae_um": 0.4125000000000057
+      },
+      {
+        "split": "fit",
+        "channel": "B",
+        "profiles": 9,
+        "rms": 0.03956620637769984,
+        "defocus_mae_um": 0.18333333333333332
+      },
+      {
+        "split": "fit",
+        "channel": "G",
+        "profiles": 27,
+        "rms": 0.1449714037373399,
+        "defocus_mae_um": 0.3502584643352285
+      },
+      {
+        "split": "fit",
+        "channel": "R",
+        "profiles": 9,
+        "rms": 0.1127729416485485,
+        "defocus_mae_um": 0.36666666666666664
+      },
+      {
+        "split": "orientation-holdout",
+        "channel": "G",
+        "profiles": 3,
+        "rms": 0.10844990710968698,
+        "defocus_mae_um": 0.3333333333333334
+      },
+      {
+        "split": "visit-holdout",
+        "channel": "B",
+        "profiles": 3,
+        "rms": 0.03682159037365962,
+        "defocus_mae_um": 0.18333333333333326
+      },
+      {
+        "split": "visit-holdout",
+        "channel": "G",
+        "profiles": 9,
+        "rms": 0.1071394778109141,
+        "defocus_mae_um": 0.33333333333333337
+      },
+      {
+        "split": "visit-holdout",
+        "channel": "R",
+        "profiles": 3,
+        "rms": 0.1001675213444803,
+        "defocus_mae_um": 0.36666666666666664
+      }
+    ]
+  },
+  "coma": {
+    "converged": true,
+    "cost": 0.3473474715986522,
+    "scores": [
+      {
+        "split": "aperture-holdout",
+        "channel": "B",
+        "profiles": 3,
+        "rms": 0.04461584917711715,
+        "defocus_mae_um": 0.25
+      },
+      {
+        "split": "aperture-holdout",
+        "channel": "G",
+        "profiles": 3,
+        "rms": 0.11514395531988693,
+        "defocus_mae_um": 0.3166666666666667
+      },
+      {
+        "split": "aperture-holdout",
+        "channel": "R",
+        "profiles": 3,
+        "rms": 0.13290470673036556,
+        "defocus_mae_um": 0.35000000000000003
+      },
+      {
+        "split": "cross-site-holdout",
+        "channel": "G",
+        "profiles": 6,
+        "rms": 0.11199713522991986,
+        "defocus_mae_um": 0.36708618194707393
+      },
+      {
+        "split": "filter-and-site-holdout",
+        "channel": "R",
+        "profiles": 4,
+        "rms": 0.24845325325674253,
+        "defocus_mae_um": 0.4625000000000057
+      },
+      {
+        "split": "fit",
+        "channel": "B",
+        "profiles": 9,
+        "rms": 0.04117576993680398,
+        "defocus_mae_um": 0.17777777777777776
+      },
+      {
+        "split": "fit",
+        "channel": "G",
+        "profiles": 27,
+        "rms": 0.14610161521222062,
+        "defocus_mae_um": 0.36188650411678974
+      },
+      {
+        "split": "fit",
+        "channel": "R",
+        "profiles": 9,
+        "rms": 0.11792541235628175,
+        "defocus_mae_um": 0.41111111111111115
+      },
+      {
+        "split": "orientation-holdout",
+        "channel": "G",
+        "profiles": 3,
+        "rms": 0.10922142020030548,
+        "defocus_mae_um": 0.3500000000000001
+      },
+      {
+        "split": "visit-holdout",
+        "channel": "B",
+        "profiles": 3,
+        "rms": 0.03889906546749466,
+        "defocus_mae_um": 0.19999999999999996
+      },
+      {
+        "split": "visit-holdout",
+        "channel": "G",
+        "profiles": 9,
+        "rms": 0.10843238856892783,
+        "defocus_mae_um": 0.35000000000000003
+      },
+      {
+        "split": "visit-holdout",
+        "channel": "R",
+        "profiles": 3,
+        "rms": 0.10297026642196772,
+        "defocus_mae_um": 0.39999999999999997
+      }
+    ]
+  },
+  "source-coma": {
+    "converged": true,
+    "cost": 0.3380773966106485,
+    "scores": [
+      {
+        "split": "aperture-holdout",
+        "channel": "B",
+        "profiles": 3,
+        "rms": 0.04278953052063293,
+        "defocus_mae_um": 0.2333333333333333
+      },
+      {
+        "split": "aperture-holdout",
+        "channel": "G",
+        "profiles": 3,
+        "rms": 0.11402650061955602,
+        "defocus_mae_um": 0.30000000000000004
+      },
+      {
+        "split": "aperture-holdout",
+        "channel": "R",
+        "profiles": 3,
+        "rms": 0.12876111697666634,
+        "defocus_mae_um": 0.3499999999999999
+      },
+      {
+        "split": "cross-site-holdout",
+        "channel": "G",
+        "profiles": 6,
+        "rms": 0.11157162300443345,
+        "defocus_mae_um": 0.3504195152804073
+      },
+      {
+        "split": "filter-and-site-holdout",
+        "channel": "R",
+        "profiles": 4,
+        "rms": 0.2376146370503108,
+        "defocus_mae_um": 0.4125000000000057
+      },
+      {
+        "split": "fit",
+        "channel": "B",
+        "profiles": 9,
+        "rms": 0.03899412264541985,
+        "defocus_mae_um": 0.17777777777777776
+      },
+      {
+        "split": "fit",
+        "channel": "G",
+        "profiles": 27,
+        "rms": 0.14579716613106888,
+        "defocus_mae_um": 0.3502584643352285
+      },
+      {
+        "split": "fit",
+        "channel": "R",
+        "profiles": 9,
+        "rms": 0.11631810686922248,
+        "defocus_mae_um": 0.36666666666666664
+      },
+      {
+        "split": "orientation-holdout",
+        "channel": "G",
+        "profiles": 3,
+        "rms": 0.10890504805062379,
+        "defocus_mae_um": 0.3333333333333334
+      },
+      {
+        "split": "visit-holdout",
+        "channel": "B",
+        "profiles": 3,
+        "rms": 0.036249619001147454,
+        "defocus_mae_um": 0.18333333333333326
+      },
+      {
+        "split": "visit-holdout",
+        "channel": "G",
+        "profiles": 9,
+        "rms": 0.10784777297666985,
+        "defocus_mae_um": 0.33888888888888896
+      },
+      {
+        "split": "visit-holdout",
+        "channel": "R",
+        "profiles": 3,
+        "rms": 0.10247533917902497,
+        "defocus_mae_um": 0.36666666666666664
+      }
+    ]
+  },
+  "source-coma-astigmatism": {
+    "converged": true,
+    "cost": 0.3371871545938303,
+    "scores": [
+      {
+        "split": "aperture-holdout",
+        "channel": "B",
+        "profiles": 3,
+        "rms": 0.04404610668134711,
+        "defocus_mae_um": 0.25
+      },
+      {
+        "split": "aperture-holdout",
+        "channel": "G",
+        "profiles": 3,
+        "rms": 0.1121796745921645,
+        "defocus_mae_um": 0.30000000000000004
+      },
+      {
+        "split": "aperture-holdout",
+        "channel": "R",
+        "profiles": 3,
+        "rms": 0.12921055335557977,
+        "defocus_mae_um": 0.3833333333333333
+      },
+      {
+        "split": "cross-site-holdout",
+        "channel": "G",
+        "profiles": 6,
+        "rms": 0.10948398328642506,
+        "defocus_mae_um": 0.3504195152804073
+      },
+      {
+        "split": "filter-and-site-holdout",
+        "channel": "R",
+        "profiles": 4,
+        "rms": 0.24200924206932364,
+        "defocus_mae_um": 0.41250000000000564
+      },
+      {
+        "split": "fit",
+        "channel": "B",
+        "profiles": 9,
+        "rms": 0.04017548225555425,
+        "defocus_mae_um": 0.18888888888888886
+      },
+      {
+        "split": "fit",
+        "channel": "G",
+        "profiles": 27,
+        "rms": 0.14428800247147383,
+        "defocus_mae_um": 0.34655476063152474
+      },
+      {
+        "split": "fit",
+        "channel": "R",
+        "profiles": 9,
+        "rms": 0.11728153337473407,
+        "defocus_mae_um": 0.37777777777777777
+      },
+      {
+        "split": "orientation-holdout",
+        "channel": "G",
+        "profiles": 3,
+        "rms": 0.10804810746637429,
+        "defocus_mae_um": 0.3333333333333334
+      },
+      {
+        "split": "visit-holdout",
+        "channel": "B",
+        "profiles": 3,
+        "rms": 0.037449478695132626,
+        "defocus_mae_um": 0.19999999999999996
+      },
+      {
+        "split": "visit-holdout",
+        "channel": "G",
+        "profiles": 9,
+        "rms": 0.1058709656077758,
+        "defocus_mae_um": 0.33333333333333337
+      },
+      {
+        "split": "visit-holdout",
+        "channel": "R",
+        "profiles": 3,
+        "rms": 0.10394732503223977,
+        "defocus_mae_um": 0.3833333333333333
+      }
+    ]
+  }
+}

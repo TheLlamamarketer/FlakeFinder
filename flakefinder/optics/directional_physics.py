@@ -1,5 +1,7 @@
 """Fit signed-edge profiles with a shared finite pupil, source and focal plane."""
 
+from functools import lru_cache
+
 import numpy as np
 from scipy import fft
 from scipy.optimize import least_squares
@@ -95,3 +97,71 @@ def fit(wave,z,x,matrix,normals,observed,ratio,terms=(),*,baseline=None,fixed=No
                 free_parameters=list(names),
                 cost=float(result.cost),evaluations=int(result.nfev),converged=bool(result.success),
                 active_bounds=result.active_mask.tolist(),jacobian_singular_values=singular.tolist())
+
+@lru_cache(maxsize=18)
+def shared_edge_basis(wave, z_values, x_values, camera_matrix, edge_normals, na, source_na,
+                      imbalance=(0.,0.), coma_um=(0.,0.), astig_um=(0.,0.),
+                      radial=2, azimuth=8, padding_um=16., sampling=4, angle_resolved=False):
+    """Return A and B normalized by propagated background, or keep source-angle terms.
+
+    x_values are signed normal distances in camera pixels. Coma and astigmatism
+    are physical OPD coefficients in micrometers. Axis directions are stage XY.
+    """
+    matrix = np.asarray(camera_matrix).reshape(2,2)
+    normals,pitch = camera_normal_geometry(matrix,np.asarray(edge_normals).reshape(-1,2))
+    fine,freq,step = step_spectrum(float(pitch.min()),padding_um=padding_um,samples_per_pixel=sampling)
+    pupil = Pupil(na,coma=tuple(np.asarray(coma_um)/wave),astigmatism=tuple(np.asarray(astig_um)/wave))
+    source = disk_source(source_na,radial=radial,azimuth=azimuth,imbalance=imbalance)
+    q = source[:,:2]/wave
+    z = np.asarray(z_values)[:,None,None]
+    dc = pupil.transfer(q[None,:,0,None],q[None,:,1,None],wave,z)
+    intensity = abs(dc[...,0])**2
+    weights = source[:,2]
+    off = (np.arange(4)+.5)/4-.5
+    footprint = np.array([(a,b) for a in off for b in off])
+    A,B = [],[]
+    for normal,p in zip(normals,pitch,strict=True):
+        f = q[:,None,:]+freq[None,:,None]*normal
+        tf = pupil.transfer(f[None,:,:,0],f[None,:,:,1],wave,z,cutoff_smoothing=abs(freq[1]))
+        field = fft.ifft(tf*step,axis=-1)
+        linear = dc.conj()*field
+        square = abs(field)**2
+        if not angle_resolved:
+            denominator = intensity @ weights
+            if (denominator<=1e-14).any():
+                raise ValueError("No transmitted background on the source disk")
+            linear = np.einsum("s,zsx->zx",weights,linear)/denominator[:,None]
+            square = np.einsum("s,zsx->zx",weights,square)/denominator[:,None]
+        # Include the half-sample offset of the FFT input grid.
+        positions = np.asarray(x_values)[:,None]*p + (footprint @ (normal@matrix))[None,:]
+        def integrate(values):
+            output = np.asarray([np.interp(positions,fine,row).mean(-1) for row in values.reshape(-1,len(fine))])
+            return output.reshape(*values.shape[:-1],len(x_values))
+        A.append(integrate(linear))
+        B.append(integrate(square))
+    if angle_resolved:
+        return np.stack(A,axis=1),np.stack(B,axis=1),intensity,source
+    return np.stack(A,axis=1),np.stack(B,axis=1)
+
+
+def material_edge_from_angles(basis, reflection_at_na, *, normalize=True):
+    """Propagate material-dependent terms before summing source angles and s/p."""
+    A,B,dc,source = basis
+    aperture = np.linalg.norm(source[:,:2],axis=1)
+    weights = source[:,2]/2
+    signal = np.zeros(A.shape[:2]+A.shape[-1:])
+    denominator = np.zeros(A.shape[0])
+    for polarization in ("s","p"):
+        coeff = np.asarray([reflection_at_na(angle,polarization) for angle in aperture])
+        bg,inside = coeff.T
+        delta = inside-bg
+        energy = abs(bg)**2*dc
+        denominator += energy @ weights
+        signal += np.einsum("s,zesx->zex",weights,energy[:,None,:,None]+
+                            2*np.real(np.conj(bg)[None,None,:,None]*delta[None,None,:,None]*A)+
+                            abs(delta)[None,None,:,None]**2*B)
+    if normalize:
+        if np.any(denominator<=1e-14):
+            raise ValueError("The material background does not propagate")
+        signal = signal/denominator[:,None,None]
+    return signal,denominator

@@ -11,9 +11,11 @@ from flakefinder.optics.diffraction import Pupil,disk_source
 
 
 @lru_cache(maxsize=8)
-def step_spectrum(pitch_um):
-    dx = min(.030,pitch_um/4)
-    n = fft.next_fast_len(int(16/dx))
+def step_spectrum(pitch_um, *, padding_um=16., samples_per_pixel=4):
+    if padding_um<=0 or samples_per_pixel<2 or pitch_um<=0:
+        raise ValueError("Require positive optical support and at least two samples per pixel")
+    dx = min(.030,pitch_um/4)*4/samples_per_pixel
+    n = fft.next_fast_len(int(np.ceil(padding_um/dx)))
     coordinates = (np.arange(n)-n//2+.5)*dx
     spectrum = fft.fft((coordinates<0).astype(float))
     return coordinates,fft.fftfreq(n,dx),spectrum
