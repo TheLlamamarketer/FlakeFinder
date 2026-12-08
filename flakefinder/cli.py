@@ -21,6 +21,7 @@ OFFLINE_WORKFLOWS = {
 }
 
 LIVE_WORKFLOWS = {
+    'research-acquire': ('flakefinder.workflows.optical_research', None),
     'manual': ('flakefinder.diagnostics.cli', 'view'),
     'spectra': ('flakefinder.workflows.filter_reflectance', None),
     'flatfield': ('flakefinder.workflows.flatfield_profiles', 'capture-manual'),
@@ -192,6 +193,7 @@ def parser():
                            ('point','Record a stationary mounted sample and instrument pose'),
                            ('stack','Acquire the existing motion-envelope-checked single-site stack'),
                            ('focus-stack','Acquire a standalone bounded focus stack'),
+                           ('research-acquire','Run an attended optical research experiment'),
                            ('cross-map','Acquire a reviewed cross grid'),
                            ('surface-survey','Acquire a reviewed sample-surface survey'),
                            ('camera-rate','Measure delivered full-frame rate at specified exposures'),
@@ -219,6 +221,9 @@ def main(argv=None, *, in_service=False):
         from importlib import import_module
         module, action = OFFLINE_WORKFLOWS[command]
         return import_module(module).main(([action] if action else []) + argv[1:]) or 0
+    if command=='research-acquire' and '--dry-run' in argv[1:]:
+        from .workflows.optical_research import main as research
+        return research(argv[1:])
     if command in service.LIVE and not in_service and not any(arg in ('--help','-h') for arg in argv):
         return service.submit((['--session',attached] if attached else [])+argv)
     if command=='serve':

@@ -1,0 +1,325 @@
+﻿"""Run bounded single-site optical experiments through the attended service."""
+import argparse
+from contextlib import contextmanager, nullcontext
+import json
+import re
+from types import SimpleNamespace
+import uuid
+
+import numpy as np
+
+from flakefinder.calibration.config import MotionSettings, NIKON_Z_UNITS_PER_UM as SCALE
+from flakefinder.calibration.map_recipe import XY_TOL_MM
+from flakefinder.hardware.camera import (ConstantSettings, NikonCamera, first_scene_frame,
+    processing_codes, verified_exposure, white_balance_codes)
+from flakefinder.hardware.motion import TangoXY, verify_tango_port
+from flakefinder.hardware.optics import imaging_optics, set_aperture
+from flakefinder.hardware.z_diagnostics import read_property
+from flakefinder.imaging.images import write_json, write_png
+from flakefinder.runtime import attended, checkpoint, event, observed, operator_input, progress
+from flakefinder.workflows.focus_experiment import collect, read_active_objective, real_z, validate
+from flakefinder.workflows.friday import check_pose, read_pose
+from flakefinder.workspace import roots
+
+OFFSETS = (-.6, -.3, .3, .6)
+CLEARANCE = 2.45
+PLANS = {
+    "transfer": [("cross-2p0", 2., "broadband")],
+    "layers": [(f"{i:02d}-aperture-{v:.1f}", v, "broadband")
+               for i, v in enumerate((1.2, 1.6, 2., 2.4, 1.2), 1)],
+    "diffraction": [(f"aperture-{v:.1f}", v, "broadband") for v in (1.2, 2., 2.4)],
+    "filtered": [("white-before", 2., "broadband"), ("green-560", 2., "560-nm"),
+                 ("white-after", 2., "broadband")],
+    "bf-df": [("brightfield", None, "broadband"), ("darkfield", None, "darkfield")],
+}
+
+
+def parser():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("experiment", choices=PLANS)
+    p.add_argument("site", help="Stable site ID for resume")
+    p.add_argument("--campaign", default="2026-12-09")
+    p.add_argument("--dry-run", action="store_true", help="Plan only, with no writes or hardware")
+    return p
+
+
+def check_id(value):
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}", value):
+        raise ValueError(f"Invalid campaign or site ID: {value!r}")
+
+
+def campaign_path(campaign):
+    check_id(campaign)
+    return roots()["data"] / "research" / campaign
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def pending(plan, manifest):
+    return [s for s in plan if manifest["steps"].get(s[0], {}).get("status") != "complete"]
+
+
+def confirm(message):
+    if operator_input(message + "\nType YES in this viewer to proceed.").strip().upper() != "YES":
+        raise RuntimeError("Operator declined this step")
+
+
+@contextmanager
+def instruments(magnification, *, with_camera=False):
+    cfg = MotionSettings()
+    verify_tango_port(cfg.xy_port)
+    limits = SimpleNamespace(z_min=None, z_max=None, tolerance=.02, command_units_per_um=SCALE,
+                             timeout=10., settle=.1)
+    with real_z(limits, connect=True) as z, TangoXY(cfg) as xy:
+        def verify():
+            owner = z.owner
+            actual = read_active_objective(owner)
+            if (actual[1] != magnification or read_property(owner.Device, "Connected") != 1
+                    or read_property(owner, "IsLocked") != 0
+                    or read_property(owner.Nosepiece, "IsInterlockEnabled") != 1
+                    or read_property(owner.Nosepiece, "IsNosepieceControlError") != 0
+                    or read_property(z.drive, "IsMounted") != 1):
+                raise RuntimeError("Nikon objective, lock, interlock or Z-drive check failed")
+            return actual
+
+        def pose():
+            current = read_pose(xy, z, verify)
+            if not np.isfinite([*current["stage_mm"], current["z_um"], current["stage_rotation_deg"]]).all():
+                raise RuntimeError("Nonfinite stage readback")
+            return current
+
+        verify()
+        with (NikonCamera() if with_camera else nullcontext()) as camera:
+            yield camera, z, pose, verify
+
+
+def check_xy(actual, initial):
+    check_pose(actual, {**initial, "z_um": actual["z_um"]})
+
+
+def centered_roi(frame, side):
+    h, w = frame.pixels.shape[:2]
+    side = min(side, w, h)
+    return [(w-side)//2, (h-side)//2, side, side]
+
+
+def crop(image, box):
+    x, y, w, h = box
+    return image[y:y+h, x:x+w]
+
+
+def rounded_height(z):
+    return round(z*SCALE)/SCALE
+
+
+def focus_height(journal):
+    focus = journal["focus"][journal["selected_focus_curve"]]
+    if (journal["status"] != "complete" or not all(focus[d]["accepted"] for d in ("forward","reverse"))
+            or focus["direction_difference_um"] > .20):
+        raise RuntimeError("Independent focus bracket rejected. Inspect its saved journal and recenter Z.")
+    return (focus["forward"]["z_um"]+focus["reverse"]["z_um"])/2
+
+
+def stack(folder, camera, z, verify, verified_pose, context, center, spacing, *, science=False):
+    folder.mkdir()
+    slot, mag = verify()
+    args = SimpleNamespace(allow_motion=True, objective=mag, objective_slot=slot, step=spacing,
+                           half_range=None, start_z=round(center-1.2, 8), end_z=round(center+1.2, 8),
+                           z_min=z.args.z_min, z_max=z.args.z_max, command_units_per_um=SCALE,
+                           tolerance=z.args.tolerance, settle=z.args.settle, timeout=z.args.timeout,
+                           sigma=1., repeats=2, roi=context["roi_xywh"], require_five=True,
+                           focus_metric="opencv_cached", crop_only=True, target_type=context["target_type"],
+                           upward_only=science)
+    validate(args)
+    result = collect(camera, z, args, folder, context=context, verify_xy=verified_pose)
+    if result["status"] != "complete":
+        raise RuntimeError(f"Stack stopped at {folder}")
+    return result
+
+
+def stationary(folder, camera, z, verified_pose, context, offsets, guard):
+    folder.mkdir()
+    path = folder / "frames.json"
+    result = dict(status="incomplete", context=context, frames=[])
+    write_json(path, result)
+    previous = None
+    for i, offset in enumerate(offsets):
+        checkpoint(f"Stationary frame {i+1}/{len(offsets)}")
+        current = verified_pose()
+        requested = rounded_height(context["reference_focus_um"]+offset)
+        before = z.move(requested, expected_z=current["z_um"])
+        frame = camera.fresh_frame() if i == 0 or offset != offsets[i-1] else camera.next_frame()
+        guard.check(frame)
+        ID = frame.metadata["frame_number"]
+        if previous is not None and not 0 < (ID-previous) % 65536 < 32768:
+            raise RuntimeError("Stationary frames repeated or arrived out of order")
+        previous = ID
+        after = verified_pose()
+        check_pose(after, {**context, "z_um": before})
+        pixels = crop(frame.pixels, context["roi_xywh"])
+        name = f"frame-{i+1:02d}.png"
+        write_png(folder/name, pixels, frame.metadata)
+        result["frames"].append(dict(path=name, requested_offset_um=offset, target_um=requested,
+                                     z_before_um=before, pose=after, metadata=frame.metadata,
+                                     ceiling_rgb_fraction=(pixels == 255).mean(axis=(0, 1)).tolist()))
+        write_json(path, result)
+    result["status"] = "complete"
+    write_json(path, result)
+
+
+def acquire(args, plan, folder, manifest, old_attempt):
+    name, aperture, illumination = plan
+    experiment = args.experiment
+    mag = 100 if experiment == "bf-df" else 50
+    mode = 2 if illumination == "darkfield" else 1
+    if experiment in ("filtered", "bf-df"):
+        confirm(f"Select and verify {illumination} using the established lab controls, with no XY move.")
+    with instruments(mag) as (_, _, pose, _):
+        initial = pose()
+    if manifest["site_pose"] is not None:
+        check_xy(initial, manifest["site_pose"])
+    elif experiment == "transfer":
+        for other in folder.parents[1].glob("*/manifest.json"):
+            saved = read(other).get("site_pose")
+            if other.parent.name != args.site and saved is not None:
+                if np.linalg.norm(np.subtract(initial["stage_mm"], saved["stage_mm"])) <= 2*XY_TOL_MM:
+                    raise RuntimeError("Another transfer site used this XY position")
+    center = rounded_height(initial["z_um"])
+    bounds = [round(center-CLEARANCE, 8), round(center+CLEARANCE, 8)]
+    confirm(f"{experiment}/{args.site} {name} at {mag:g}x. Verify the centered target, {illumination}, "
+            f"aperture {aperture if aperture else 'current'}, and clearance. Approve bounded Z "
+            f"{bounds[0]:.2f} to {bounds[1]:.2f} um at fixed XY {initial['stage_mm']}.")
+    if aperture is not None:
+        (folder/"aperture").mkdir()
+        set_aperture(folder/"aperture", aperture, expected_pose=initial)
+
+    with instruments(mag, with_camera=True) as (camera, z, pose, verify):
+        check_pose(pose(), initial)
+        z.args.z_min, z.args.z_max = bounds
+        optics = imaging_optics(z.owner)
+        if not optics or optics["observation_mode"] != mode or (aperture is not None and optics["aperture_mm"] != aperture):
+            raise RuntimeError("Nikon optics do not match the approved mode and aperture")
+        observed("optics", optics)
+        checkpoint("before camera setting verification")
+        frame = first_scene_frame(camera, 80)
+        exposure = frame.metadata["exposure_us"]
+        if experiment in ("layers", "diffraction") or name == "white-after":
+            exposure = manifest.get("fixed_exposure_us", exposure)
+        frame = verified_exposure(camera, exposure, initial=frame)
+        if frame.pixels.ndim != 3 or frame.pixels.dtype != np.uint8 or frame.metadata["mode"] != 1:
+            raise RuntimeError("Expected full-frame RGB24")
+        roi = centered_roi(frame, 512 if experiment == "transfer" else 1024)
+        guard = ConstantSettings()
+        guard.check(frame)
+        context = dict(**initial, target_type="cross" if experiment == "transfer" else "flake",
+                       objective=mag, optics=optics, illumination=illumination, approved_z_um=bounds,
+                       reference_metadata=frame.metadata, roi_xywh=roi)
+        signature = {key: frame.metadata[key] for key in ("gain", "mode", "color", "width", "height")}
+        signature.update(processing=processing_codes(frame.metadata), wb=list(white_balance_codes(frame.metadata)))
+        if experiment != "bf-df" and manifest.get("camera_signature", signature) != signature:
+            raise RuntimeError("Camera settings changed between conditions")
+        write_png(folder/"observation.png", crop(frame.pixels, roi), frame.metadata)
+        write_json(folder/"observation.json", context)
+
+        def verified_pose():
+            current = pose()
+            check_xy(current, initial)
+            if imaging_optics(z.owner) != optics:
+                raise RuntimeError("Optical settings changed during acquisition")
+            return current
+
+        def reuse(product, filename):
+            if old_attempt is None or not (old_attempt/product/filename).is_file():
+                return None
+            previous = read(old_attempt/"observation.json")
+            check_xy(initial, previous)
+            old_guard = ConstantSettings()
+            old_guard.check(SimpleNamespace(metadata=previous["reference_metadata"]))
+            old_guard.check(frame)
+            if previous["optics"] != optics or previous["roi_xywh"] != roi:
+                raise RuntimeError("Optics or ROI differ from the interrupted step")
+            saved = read(old_attempt/product/filename)
+            return saved if saved["status"] == "complete" else None
+
+        ref = reuse("reference", "stack.json")
+        # A completed but unqualified bracket can be replaced after manual recentering.
+        try:
+            focus = focus_height(ref) if ref is not None else None
+        except RuntimeError:
+            focus = None
+        reference_folder = old_attempt/"reference" if focus is not None else folder/"reference"
+        if focus is None:
+            ref = stack(reference_folder, camera, z, verify, verified_pose, context, center, .2)
+            focus = focus_height(ref)
+        context["reference_focus_um"] = focus
+        scientific = experiment in ("diffraction", "filtered")
+        product, filename = ("diffraction", "stack.json") if scientific else ("samples", "frames.json")
+        saved = reuse(product, filename)
+        product_folder = old_attempt/product if saved is not None else folder/product
+        if saved is None:
+            if scientific:
+                stack(product_folder, camera, z, verify, verified_pose, context,
+                      rounded_height(focus), .1, science=True)
+            else:
+                stationary(product_folder, camera, z, verified_pose, context,
+                           OFFSETS if experiment == "transfer" else (0.,)*5, guard)
+        initial_now = verified_pose()
+        final = z.move(initial["z_um"], expected_z=initial_now["z_um"])
+        result = dict(status="complete", site_pose=initial, reference_focus_um=focus,
+                      final_z_um=final, context=context, exposure_us=exposure, camera_signature=signature,
+                      reference_path=reference_folder.relative_to(folder.parent).as_posix(),
+                      product_path=product_folder.relative_to(folder.parent).as_posix())
+    write_json(folder/"result.json", result)
+    return result
+
+
+def main(argv=None):
+    args = parser().parse_args(argv)
+    check_id(args.site)
+    root = campaign_path(args.campaign) / args.experiment / args.site
+    path = root / "manifest.json"
+    recovery = f".\\ff.cmd research-acquire {args.experiment} {args.site} --campaign {args.campaign}"
+    manifest = read(path) if path.exists() else dict(schema=1, experiment=args.experiment, site=args.site,
+                campaign=args.campaign, site_pose=None, steps={}, recovery=recovery)
+    plan = PLANS[args.experiment]
+    if args.dry_run:
+        print(json.dumps(dict(output=str(root), requested=plan, pending=pending(plan, manifest),
+                              start_offsets_um=OFFSETS if args.experiment=="transfer" else [],
+                              clearance_half_range_um=CLEARANCE, recovery=recovery), indent=2))
+        return 0
+    if not attended():
+        raise RuntimeError("Launch via ff.cmd research-acquire for service ownership and viewer approval")
+    root.mkdir(parents=True, exist_ok=True)
+    event("dataset_destination", path=str(root))
+    for item in pending(plan, manifest):
+        name = item[0]
+        old = manifest["steps"].get(name, {})
+        previous = root / old["attempt"] if old.get("attempt") else None
+        result_path = previous/"result.json" if previous else None
+        if result_path and result_path.exists():
+            result = read(result_path)
+        else:
+            folder = root / f"{name}-{uuid.uuid4().hex[:8]}"
+            folder.mkdir()
+            attempts = old.get("attempts", []) + [folder.name]
+            entry = dict(status="running", attempt=folder.name, attempts=attempts)
+            manifest["steps"][name] = entry
+            write_json(path, manifest)
+            try:
+                progress(f"{args.experiment}/{args.site}: {name}")
+                result = acquire(args, item, folder, manifest, previous)
+            except BaseException as exc:
+                entry.update(status="stopped", error=f"{type(exc).__name__}: {exc}", recovery=recovery)
+                write_json(path, manifest)
+                print(f"{name} stopped: {exc}\nEvidence: {folder}\nAfter checking physical state: {recovery}", flush=True)
+                raise
+        if manifest["site_pose"] is None:
+            manifest["site_pose"] = result["site_pose"]
+        manifest.setdefault("fixed_exposure_us", result["exposure_us"])
+        manifest.setdefault("camera_signature", result["camera_signature"])
+        manifest["steps"][name]["status"] = "complete"
+        write_json(path, manifest)
+    print(f"Completed or already saved: {path}", flush=True)
+    return 0

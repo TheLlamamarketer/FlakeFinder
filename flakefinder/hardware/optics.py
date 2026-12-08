@@ -134,7 +134,7 @@ def compare(before_path, after_path, restored_path=None):
                 readings=readings, physical_illumination='requires independent observation')
 
 
-def set_aperture(directory, target_mm):
+def set_aperture(directory, target_mm, *, expected_pose=None):
     import pythoncom
     from types import SimpleNamespace
     from flakefinder.calibration.config import MotionSettings
@@ -177,6 +177,8 @@ def set_aperture(directory, target_mm):
             before = read_state()
             journal['before'] = before
             write_json(journal_path, journal)
+            if expected_pose is not None:
+                check_pose(before, expected_pose)
             if (before['mounted'] != 1 or before['mode'] != 1 or before['objective'][1] != 50
                     or before['interlock'] != 1 or before['aperture_unit'] != 'mm'):
                 raise RuntimeError('A mounted 50x brightfield setup with the Nikon interlock enabled is required')
