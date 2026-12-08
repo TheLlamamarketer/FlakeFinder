@@ -133,7 +133,7 @@ def stack(folder, camera, z, verify, verified_pose, context, center, spacing, *,
                            tolerance=z.args.tolerance, settle=z.args.settle, timeout=z.args.timeout,
                            sigma=1., repeats=2, roi=context["roi_xywh"], require_five=True,
                            focus_metric="opencv_cached", crop_only=True, target_type=context["target_type"],
-                           upward_only=science)
+                           full_frames=science, all_full_frames=science, upward_only=science)
     validate(args)
     result = collect(camera, z, args, folder, context=context, verify_xy=verified_pose)
     if result["status"] != "complete":
@@ -231,7 +231,9 @@ def acquire(args, plan, folder, manifest, old_attempt):
         initial = pose()
     if manifest["site_pose"] is not None:
         check_xy(initial, manifest["site_pose"])
-    elif experiment == "transfer":
+    if old_attempt is not None and (old_attempt/"preflight.json").is_file():
+        check_xy(initial,read(old_attempt/"preflight.json")["initial_pose"])
+    if manifest["site_pose"] is None and experiment == "transfer":
         for other in folder.parents[1].glob("*/manifest.json"):
             saved = read(other).get("site_pose")
             if other.parent.name != args.site and saved is not None:
@@ -242,6 +244,8 @@ def acquire(args, plan, folder, manifest, old_attempt):
     confirm(f"{experiment}/{args.site} {name} at {mag:g}x. Verify the centered target, {illumination}, "
             f"aperture {aperture if aperture else 'current'}, and clearance. Approve bounded Z "
             f"{bounds[0]:.2f} to {bounds[1]:.2f} um at fixed XY {initial['stage_mm']}.")
+    write_json(folder/"preflight.json",dict(initial_pose=initial,approved_z_um=bounds,experiment=experiment,
+                                          site=args.site,step=name,aperture_mm=aperture,illumination=illumination))
     if aperture is not None:
         (folder/"aperture").mkdir()
         set_aperture(folder/"aperture", aperture, expected_pose=initial)

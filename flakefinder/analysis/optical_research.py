@@ -31,17 +31,50 @@ def gray(pixels):
 
 
 def register_flake(pixels, objective):
-    from flakefinder.detection.compare_views import register_views
+    from flakefinder.detection.compare_views import edge_image, register_views, template_registration
     with np.load(ASSETS/"research-wse2-reference.npz", allow_pickle=False) as data:
         reference = cv2.cvtColor(data["reference_gray"], cv2.COLOR_GRAY2RGB)
         labels = data["layer_labels"]
     mask = cv2.dilate((labels > 0).astype(np.uint8), np.ones((25,25), np.uint8)) * 255
     registration = register_views(reference, pixels, mask, {}, exclude_bottom=0)
-    # Template matching is only a candidate overlay, never a layer assignment.
     if not registration or registration["inliers"] < 10 or registration["inlier_reference_coverage"] < .025:
-        raise ValueError("Reference flake could not be independently registered with distributed landmarks")
+        expected = {50:.57,100:1.17}[objective]
+        registration = template_registration(reference,pixels,mask,expected)
+        if not registration or registration["template_score"] < .40:
+            raise ValueError("Reference flake could not be registered with a supported silhouette")
+        matrix = np.asarray(registration["matrix_reference_to_target"])
+        target_edge = edge_image(pixels)
+        reference_edge = cv2.warpAffine(edge_image(reference),matrix,pixels.shape[1::-1])
+        transformed = cv2.warpAffine(mask,matrix,pixels.shape[1::-1],flags=cv2.INTER_NEAREST)
+        matches = []
+        patch, radius = 96, 22
+        for y in range(radius,pixels.shape[0]-patch-radius,patch):
+            for x in range(radius,pixels.shape[1]-patch-radius,patch):
+                if transformed[y:y+patch,x:x+patch].mean() < 15:
+                    continue
+                template = reference_edge[y:y+patch,x:x+patch]
+                if template.std()<.18:
+                    continue
+                search = target_edge[y-radius:y+patch+radius,x-radius:x+patch+radius]
+                _,score,_,(u,v) = cv2.minMaxLoc(cv2.matchTemplate(search,template,cv2.TM_CCOEFF_NORMED))
+                if score>=.29 and max(abs(u-radius),abs(v-radius))<radius:
+                    matches.append((x+patch/2,y+patch/2,u-radius,v-radius,score))
+        if len(matches)<4:
+            raise ValueError("Reference silhouette lacks four local edge matches")
+        points = np.float32(matches)
+        adjust,keep = cv2.estimateAffinePartial2D(np.ascontiguousarray(points[:,:2]),np.ascontiguousarray(points[:,:2]+points[:,2:4]),
+                                                 ransacReprojThreshold=4.)
+        if adjust is None or keep.sum()<4 or np.ptp(points[keep[:,0]!=0,:2],axis=0).min()<patch:
+            raise ValueError("Reference silhouette lacks four spatially consistent edge matches")
+        if abs(np.linalg.norm(adjust[:,0])-1)>.08 or abs(np.arctan2(adjust[1,0],adjust[0,0]))>.14:
+            raise ValueError(f"Reference edge refinement disagrees with silhouette geometry: {adjust.tolist()}")
+        matrix = adjust@np.vstack((matrix,[0,0,1]))
+        registration.update(matrix_reference_to_target=matrix.tolist(),patch_matches=matches,
+                            patch_inliers=keep[:,0].tolist())
     matrix = np.asarray(registration["matrix_reference_to_target"])
-    scale = registration["pixel_scale_relative_to_reference"]
+    scale = float(np.linalg.norm(matrix[:,0]))
+    registration["pixel_scale_relative_to_reference"] = scale
+    registration["rotation_degrees"] = float(np.degrees(np.arctan2(matrix[1,0],matrix[0,0])))
     scale_range = {50:(.45,.78), 100:(.90,1.30)}[objective]
     if not scale_range[0] <= scale <= scale_range[1]:
         raise ValueError(f"Reference registration scale {scale:.3f} is inconsistent with {objective}x")
@@ -178,10 +211,17 @@ def diffraction(folder, result, out):
         clips.append(c)
     z = np.asarray([f["z_um"] for f in frames])-focus
     profile = np.asarray(profiles,np.float32)
+    from flakefinder.optics.directional import camera_normal_geometry
+    calibration = ASSETS/"research-physical-dec07.json"
+    scale = {}
+    if calibration.is_file():
+        matrix = np.asarray(read(calibration)["matrix"])
+        _,pitch = camera_normal_geometry(matrix,[e.normal_xy for e in edges])
+        scale.update(pixel_to_stage_um=matrix,distance_normal_um=pitch[:,None]*DISTANCE)
     np.savez_compressed(out/"rgb-profiles.npz", raw_dn=profile, clipping_fraction=np.asarray(clips,np.float32),
                         relative_z_um=z, measured_z_um=[f["z_um"] for f in frames],
                         commanded_z_um=[f["target_um"] for f in frames], distance_px=DISTANCE,
-                        source_file=[f["path"] for f in frames])
+                        source_file=[f["path"] for f in frames],**scale)
     write_json(out/"edges.json", [asdict(e) for e in edges])
     heights, index = np.unique(z,return_inverse=True)
     means = np.stack([profile[index==j].mean(0) for j in range(len(heights))])
@@ -201,6 +241,30 @@ def diffraction(folder, result, out):
     fig.savefig(out/"diffraction-heatmap.png",dpi=130)
     pyplot().close(fig)
     write_rows(out/"fringes.csv",metrics)
+    prediction_status = "unavailable"
+    try:
+        from flakefinder.optics.research_physical import flake_profiles
+        a,b = flake_profiles(profile,z,DISTANCE,edges,result["context"])
+        if np.isfinite(a).any():
+            np.savez_compressed(out/"physical-overlays.npz", material_prior_dn=a, conditional_plateau_dn=b,
+                                z_defocus_um=z, x_px=DISTANCE)
+            i = int(np.argmin(abs(z)))
+            ids = [edge for edge in range(len(edges)) if np.isfinite(a[i,edge]).any()]
+            fig, panel = pyplot().subplots(len(ids),3,figsize=(10,2.4*len(ids)),squeeze=False,layout="constrained")
+            for row, edge in zip(panel,ids,strict=True):
+                for c, ax in enumerate(row):
+                    ax.plot(DISTANCE,profile[i,edge,:,c],label="Measured")
+                    ax.plot(DISTANCE,a[i,edge,:,c],label="Fresnel material prior")
+                    ax.plot(DISTANCE,b[i,edge,:,c],label="Measured plateau",linestyle="--")
+                    ax.set(title=f"{edges[edge].name} {'RGB'[c]}",xlabel="Camera-normal distance (px)",ylabel="DN")
+            panel[0,0].legend(fontsize=7)
+            fig.savefig(out/"physical-overlays.png",dpi=120)
+            pyplot().close(fig)
+            prediction_status = "Exploratory; measured positive plateau used for DN scale"
+        else:
+            prediction_status = "No supported annotated 0L?3L boundary"
+    except (ImportError,FileNotFoundError,ValueError) as exc:
+        prediction_status = str(exc)
     fig, ax = pyplot().subplots(figsize=(6,6),layout="constrained")
     ax.imshow(anchor)
     for edge in edges:
@@ -209,12 +273,64 @@ def diffraction(folder, result, out):
         ax.text(*edge.center_xy,edge.name,color="yellow")
     fig.savefig(out/"edge-overlay.png",dpi=130)
     pyplot().close(fig)
-    return {"profile_status":"measured", "segments":len(edges), "registration_issue":error}
+    return {"profile_status":"measured", "segments":len(edges), "registration_issue":error,
+            "physical_prediction_status":prediction_status}
+
+
+def aggregate_plots(out,autofocus,separation):
+    if autofocus:
+        fig, ax = pyplot().subplots(figsize=(7,5),layout="constrained")
+        for model in sorted({r["model"] for r in autofocus}):
+            rows = [r for r in autofocus if r["model"]==model and r["error_um"] is not None]
+            good = [r for r in rows if r["accepted"]]
+            bad = [r for r in rows if not r["accepted"]]
+            dots = ax.scatter([r["reference_defocus_um"] for r in good],[r["error_um"] for r in good],label=model)
+            ax.scatter([r["reference_defocus_um"] for r in bad],[r["error_um"] for r in bad],
+                       color=dots.get_facecolor(),marker="x")
+        ax.axhline(0,color="black",linewidth=.7)
+        ax.set(xlabel="Independent defocus (?m)",ylabel="Estimated ? measured defocus (?m)")
+        ax.legend(fontsize=8)
+        fig.savefig(out/"autofocus-residuals.png",dpi=140)
+        pyplot().close(fig)
+    if separation:
+        import ast
+        fig, axes = pyplot().subplots(1,3,figsize=(10,4),layout="constrained",sharey=True)
+        for key in sorted({(r["site"],r["layer_a"],r["layer_b"]) for r in separation}):
+            selected = [r for r in separation if (r["site"],r["layer_a"],r["layer_b"])==key]
+            values = np.asarray([[float(value) if value != "" else np.nan
+                                  for value in ast.literal_eval(r["rgb_pooled_spatial_dprime"])]
+                                 for r in selected])
+            for i,ax in enumerate(axes):
+                ax.plot([float(r["aperture_mm"]) for r in selected],values[:,i],"o-",
+                        label=f"{key[0]} {key[1]}L/{key[2]}L")
+                ax.set(title="RGB"[i],xlabel="Aperture (mm)")
+        axes[0].set_ylabel("Interior separation (pooled spatial SD)")
+        axes[-1].legend(fontsize=7)
+        fig.savefig(out/"aperture-layer-separation.png",dpi=130)
+        pyplot().close(fig)
 
 
 def comparison(fig_path, samples):
     if len(samples) != 2:
         return
+    from flakefinder.detection.compare_views import edge_image
+    images = [edge_image(np.clip(image,0,255).astype(np.uint8)) for _,image in samples]
+    patches = []
+    if images[0].shape==images[1].shape and min(images[0].shape)>=240:
+        size = min(192,min(images[0].shape)//3)
+        window = cv2.createHanningWindow((size,size),cv2.CV_32F)
+        for y in np.linspace(0,images[0].shape[0]-size,3,dtype=int):
+            for x in np.linspace(0,images[0].shape[1]-size,3,dtype=int):
+                first,second = [np.ascontiguousarray(im[y:y+size,x:x+size]) for im in images]
+                if min(first.std(),second.std()) < .12:
+                    continue
+                shift,response = cv2.phaseCorrelate(first,second,window)
+                if np.isfinite([*shift,response]).all():
+                    patches.append(dict(origin_xy=[int(x),int(y)],shift_px=shift,response=response))
+    usable = [r["shift_px"] for r in patches if r["response"]>=.25 and np.linalg.norm(r["shift_px"])<=30]
+    matched = len(usable)>=3 and np.ptp(usable,axis=0).max()<=3
+    write_json(fig_path.with_suffix(".json"),dict(registration="supported" if matched else "inconclusive",
+               patch_shifts=patches,scale="Separate display only, not a radiometric comparison"))
     fig, axes = pyplot().subplots(1,2,figsize=(9,4),layout="constrained")
     for ax, (name,pixels) in zip(axes,samples,strict=True):
         ax.imshow(np.clip(pixels/max(1,np.percentile(pixels,99.5)),0,1))
@@ -245,15 +361,17 @@ def replay(root, out):
             write_json(target/filename,journal)
             write_json(target/"result.json",result)
             write_json(target/"reference-bracket.json",read(base/result["reference_path"]/"stack.json"))
-            for k in ("observation.json","aperture/aperture.json"):
+            for k in ("observation.json","preflight.json","aperture/aperture.json"):
                 source = base/entry["attempt"]/k
                 if source.is_file():
                     write_json(target/Path(k).name,read(source))
             frames = journal["frames"]
             if stack:
                 chosen = [frames[i] for i in np.linspace(0,len(frames)-1,5,dtype=int)]
-            else:
+            elif experiment=="transfer":
                 chosen = frames
+            else:
+                chosen = [frames[i] for i in np.unique(np.linspace(0,len(frames)-1,3,dtype=int))]
             image_index = []
             for f in chosen:
                 source = recorded_image(folder,f)
@@ -293,6 +411,7 @@ def replay(root, out):
     write_rows(out/"aperture-layer-rgb.csv", layer_rows)
     write_rows(out/"aperture-layer-separation.csv", separability)
     write_rows(out/"autofocus-residuals.csv", autofocus)
+    aggregate_plots(out,autofocus,separability)
     return notes
 
 
@@ -313,15 +432,31 @@ def main(argv=None):
     tree.mkdir(parents=True)
     for path in manifests:
         dest = tree/"manifests"/path.relative_to(campaign)
-        write_json(dest,read(path))
+        manifest = read(path)
+        write_json(dest,manifest)
+        for entry in manifest["steps"].values():
+            for attempt in entry.get("attempts",[]):
+                if entry["status"]=="complete" and entry["attempt"]==attempt:
+                    continue
+                for partial_name in ("preflight.json","observation.json","aperture/aperture.json",
+                                     "reference/stack.json","diffraction/stack.json","samples/frames.json"):
+                    partial = path.parent/attempt/partial_name
+                    if partial.is_file():
+                        relative = partial.relative_to(campaign)
+                        write_json(tree/"partial-attempts"/relative,read(partial))
     notes = replay(campaign,tree)
     write_json(tree/"analysis.json",notes)
     ref = tree/"calibration"
     for path in sorted(ASSETS.glob("research-*")):
-        if path.suffix==".json" or path.name.startswith("research-focus"):
+        if path.suffix==".json" or path.name.startswith(("research-focus","research-physical-")):
             from shutil import copy2
             ref.mkdir(exist_ok=True)
             copy2(path,ref/path.name)
+    from shutil import copy2
+    constants = Path(__file__).resolve().parents[1]/"optics/research-optical-constants.npz"
+    if constants.is_file():
+        ref.mkdir(exist_ok=True)
+        copy2(constants,ref/constants.name)
     (tree/"README.md").write_text(
         "# Optical research replay\n\n"
         "The archive contains completed measures, partial run manifests and analysis status. "

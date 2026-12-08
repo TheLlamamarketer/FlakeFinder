@@ -320,7 +320,7 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
             write_tiff(out/row['path'], crop, frame.metadata)
             if full_frames:
                 row['full_frame_path'] = ''
-                if repeat == 0:
+                if repeat == 0 or getattr(args, 'all_full_frames', False):
                     row['full_frame_path'] = f'full_{index:04d}.tif'
                     write_tiff(out/row['full_frame_path'], frame.pixels, frame.metadata)
             records.append((row, frame.metadata))

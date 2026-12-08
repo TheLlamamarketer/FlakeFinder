@@ -44,3 +44,46 @@ def test_rejected_unbracketed_focus():
     with pytest.raises(RuntimeError, match="bracket rejected"):
         research.focus_height(dict(status="complete", selected_focus_curve="log_energy",
                                    focus={"log_energy":focus}))
+
+def test_profile_compatibility_round_trips_json(monkeypatch):
+    from flakefinder.optics import research_autofocus as autofocus
+    monkeypatch.setattr(autofocus,"recorded_profile",lambda metadata: dict(
+        sensor_mode_code=1,frame_wh=[2880,2048],roi_origin=[1,1],color_format="RGB24",
+        exposure_mode=2,gain=100,white_balance_rgb=(326,100,97),processing={"scene":80},trigger_mode=0))
+    metadata={"exposure_us":40000}
+    calibration={"camera_signature":json.dumps(autofocus.signature(metadata))}
+    context=dict(reference_metadata=metadata,objective=50,
+                 optics=dict(observation_mode=1,aperture_mm=2.,cassette_position=1))
+    assert autofocus.incompatibility(context,calibration) is None
+    context["optics"]["aperture_mm"]=2.4
+    assert autofocus.incompatibility(context,calibration)
+
+
+def test_adaptive_supported_and_unsupported_corrections():
+    from flakefinder.optics.research_autofocus import adaptive
+    probes = []
+    def observe(z,label):
+        probes.append((z,label))
+        return dict(accepted=True,z_um=.05)
+    assert adaptive(dict(accepted=True,z_um=.4),observe,627.,lambda z:abs(z-627.)<=.5)["status"]=="verified"
+    assert probes == [(626.6,"verification")]
+    assert adaptive(dict(accepted=True,z_um=.6),observe,627.,lambda z:abs(z-627.)<=.5)["status"]=="conventional-fallback"
+    assert len(probes)==1
+
+
+def test_angle_abbe_terms_preserve_energy_and_polarity():
+    import numpy as np
+    from flakefinder.optics.directional_physics import shared_edge_basis,material_edge_from_angles
+    from flakefinder.optics.fresnel import wse2_on_oxide
+    geometry=(-.1,0.,0.,.1)
+    args=(.560,(0.,),tuple(np.linspace(-28,28,61)),geometry,(1.,0.),.50,.24)
+    A,B = shared_edge_basis(*args)
+    mono = 1+2*np.real(A)+B  # the inside reflection amplitude is twice the substrate
+    angle = shared_edge_basis(*args,angle_resolved=True)
+    uniform,_ = material_edge_from_angles(angle,lambda a,p:(.2j,.2j))
+    mixed,_ = material_edge_from_angles(angle,lambda a,p:(.2j,.4j))
+    assert np.allclose(uniform,1)
+    assert np.allclose(mono,mixed,atol=1e-10)
+    assert abs(mixed[0,0,0]-4)<.05
+    assert abs(mixed[0,0,-1]-1)<.05
+    assert wse2_on_oxide(.560,1) != wse2_on_oxide(.560,2)

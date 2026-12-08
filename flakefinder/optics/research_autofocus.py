@@ -33,7 +33,8 @@ def normalize(dn, mode):
 
 def signature(meta):
     data = recorded_profile(meta)
-    return {k:data[k] for k in ("sensor_mode_code","frame_wh","roi_origin","color_format",
+    return {k:list(data[k]) if isinstance(data[k],tuple) else data[k]
+            for k in ("sensor_mode_code","frame_wh","roi_origin","color_format",
                                 "exposure_mode","gain","white_balance_rgb","processing","trigger_mode")}
 
 
@@ -170,7 +171,7 @@ def assess(z,loss,noise,threshold):
     ix,fit = match_curve(z,loss,noise)
     if fit["rms_dn"]>threshold:
         fit["flags"].append("absolute_residual")
-    if np.ptp(fit["match_interval_um"])>.22:
+    if np.ptp(fit["match_interval_um"])>.22+1e-9:
         fit["flags"].append("unreliable_interval")
     fit["accepted"] = not fit["flags"]
     fit["rms_normalized"] = fit.pop("rms_dn")
@@ -217,7 +218,15 @@ def estimate(pixels,context,a=None,*,curves=False):
         ix,fit = assess(z,loss,noise_estimate(values),MAX_SHAPE_RMS if norm=="step" else .12)
         fit.update(xy_correction_px=shifts[ix].tolist(),edges=len(rgb))
         if curves:
-            fit.update(curve_z_um=z.tolist(),curve_loss=loss.tolist())
+            possible = z[loss<=loss.min()+max(.1*loss.min(),fit["noise_normalized"]**2)]
+            probes = {}
+            for delta in (-.20,.20):
+                candidate = possible+delta
+                valid = candidate[(candidate>=z[0])&(candidate<=z[-1])]
+                if len(valid)>=2:
+                    forecasts = model.predict(valid,angles)
+                    probes[str(delta)] = float(np.mean(np.var(forecasts,axis=0)))
+            fit.update(curve_z_um=z.tolist(),curve_loss=loss.tolist(),probe_spread=probes)
         results[name] = fit
     return results
 
@@ -225,17 +234,19 @@ def estimate(pixels,context,a=None,*,curves=False):
 def adaptive(first,observe,current_z,supported):
     best = first
     issue = set(best.get("flags",[]))
-    if not best.get("accepted") and issue&{"competing_minimum","unreliable_interval","broad_match"}:
+    if (not best.get("accepted") and "absolute_residual" not in issue
+            and issue&{"competing_minimum","unreliable_interval","broad_match"}):
         z = np.asarray(first["curve_z_um"])
         loss = np.asarray(first["curve_loss"])
         candidates = z[loss<=loss.min()+max(.1*loss.min(),first["noise_normalized"]**2)]
         choices = [d for d in (-.20,.20) if supported(current_z+d)]
         if len(candidates) and choices:
             stay = lambda d: np.sum((candidates+d>=z[0])&(candidates+d<=z[-1]))
-            delta = max(choices,key=stay)
+            delta = max(choices,key=lambda d:(stay(d),first.get("probe_spread",{}).get(str(d),0.)))
             second = observe(current_z+delta,"second-probe")
             if "curve_z_um" in second:
-                combined = np.interp(z+delta,second["curve_z_um"],second["curve_loss"],left=np.inf,right=np.inf)
+                observed_delta = second.get("measured_z_um",current_z+delta)-current_z
+                combined = np.interp(z+observed_delta,second["curve_z_um"],second["curve_loss"],left=np.inf,right=np.inf)
                 valid = np.isfinite(combined)
                 if valid.sum()>=3:
                     _,best = assess(z[valid],(loss[valid]+combined[valid])/2,
