@@ -195,14 +195,25 @@ def diffraction(folder, result, out, *, spectral_responses=None):
     focus = result["reference_focus_um"]
     anchor = read_image(recorded_image(folder,min(frames,key=lambda f:abs(f["z_um"]-focus))))
     error = None
-    try:
-        labels, registration = register_flake(anchor, result["context"]["objective"])
-        write_json(out/"registration.json", registration)
-    except ValueError as exc:
-        labels, error = None, str(exc)
-    edges = boundaries(anchor, labels)
-    if not edges and labels is not None:
-        edges = boundaries(anchor)
+    is_cross = result["context"].get("target_type") == "cross"
+    if is_cross:
+        from flakefinder.optics.edge_profiles import cross_edges
+        from flakefinder.optics.research_autofocus import query_geometry
+        edges = cross_edges(anchor,channel=1)
+        if len(edges)<4:
+            try:
+                edges = query_geometry(anchor,DISTANCE,with_edges=True)
+            except ValueError as exc:
+                error = str(exc)
+    else:
+        try:
+            labels, registration = register_flake(anchor, result["context"]["objective"])
+            write_json(out/"registration.json", registration)
+        except ValueError as exc:
+            labels, error = None, str(exc)
+        edges = boundaries(anchor, labels)
+        if not edges and labels is not None:
+            edges = boundaries(anchor)
     if not edges:
         return {"profile_status":"No supported straight segments", "registration_issue":error}
     profiles, clips = [], []
@@ -247,7 +258,11 @@ def diffraction(folder, result, out, *, spectral_responses=None):
     try:
         from flakefinder.optics.research_physical import flake_profiles, spectral_weights
         waves, weights, spectral_method = spectral_weights(result["context"]["illumination"], spectral_responses)
-        a,b = flake_profiles(profile,z,DISTANCE,edges,result["context"], spectral_responses=spectral_responses)
+        if is_cross:
+            from flakefinder.optics.research_calibration import cross_profiles
+            a,b = cross_profiles(profile,z,DISTANCE,edges,result["context"], spectral_responses=spectral_responses)
+        else:
+            a,b = flake_profiles(profile,z,DISTANCE,edges,result["context"], spectral_responses=spectral_responses)
         if np.isfinite(a).any():
             np.savez_compressed(out/"physical-overlays.npz", material_prior_dn=a, conditional_plateau_dn=b,
                                 z_defocus_um=z, x_px=DISTANCE, wavelength_um=waves, rgb_spectral_weights=weights,
@@ -344,7 +359,7 @@ def comparison(fig_path, samples):
     pyplot().close(fig)
 
 
-def replay(root, out, *, spectral_responses=None):
+def replay(root, out, *, spectral_responses=None, full_diffraction_rois=False):
     notes, layer_rows, separability, autofocus = [], [], [], []
     for manifest_path in sorted(root.glob("*/*/manifest.json")):
         manifest = read(manifest_path)
@@ -370,7 +385,7 @@ def replay(root, out, *, spectral_responses=None):
                 if source.is_file():
                     write_json(target/Path(k).name,read(source))
             frames = journal["frames"]
-            if stack:
+            if stack and not full_diffraction_rois:
                 chosen = [frames[i] for i in np.linspace(0,len(frames)-1,5,dtype=int)]
             else:
                 chosen = frames
@@ -429,6 +444,8 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--campaign",default="2026-12-09")
     p.add_argument("--dry-run",action="store_true")
+    p.add_argument("--full-diffraction-rois",action="store_true",
+                   help="Include every diffraction-stack ROI as an individually lossless PNG")
     p.add_argument("--spectral-response", type=Path, help="JSON with measured filter, lamp and RGB curves by band")
     args = p.parse_args(argv)
     responses = None
@@ -444,7 +461,8 @@ def main(argv=None):
             p.error(f"Invalid spectral response: {exc}")
     campaign = campaign_path(args.campaign)
     if args.dry_run:
-        print(f"Would replay completed manifests in {campaign}")
+        policy = "all lossless diffraction ROIs" if args.full_diffraction_rois else "representative diffraction ROIs"
+        print(f"Would replay completed manifests in {campaign} and include {policy}")
         return 0
     manifests = sorted(campaign.glob("*/*/manifest.json"))
     if not manifests:
@@ -466,7 +484,7 @@ def main(argv=None):
                     if partial.is_file():
                         relative = partial.relative_to(campaign)
                         write_json(tree/"partial-attempts"/relative,read(partial))
-    notes = replay(campaign,tree,spectral_responses=responses)
+    notes = replay(campaign,tree,spectral_responses=responses,full_diffraction_rois=args.full_diffraction_rois)
     write_json(tree/"analysis.json",notes)
     ref = tree/"calibration"
     for path in sorted(ASSETS.glob("research-*")):
@@ -483,8 +501,9 @@ def main(argv=None):
         "# Optical research replay\n\n"
         "The archive contains completed measures, partial run manifests and analysis status. "
         "Source image paths are relative to the configured campaign. Native RGB crops are lossless. "
-        "Stationary conditions include all saved measurement ROIs. Diffraction stacks include representative ROIs "
-        "and RGB profiles extracted from every saved measurement. Spectral proxies or measured weights "
+        "Stationary conditions include all saved measurement ROIs. Diffraction stacks include "
+        + ("every lossless ROI" if args.full_diffraction_rois else "representative ROIs")
+        + " and RGB profiles extracted from every saved measurement. Spectral proxies or measured weights "
         "are identified in each physical overlay. "
         "Profiles have axes [frame, edge, normal distance, RGB], in unnormalized DN, "
         "with x in camera pixels and Z in measured micrometers relative to the independent bracket. "

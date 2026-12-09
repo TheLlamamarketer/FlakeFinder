@@ -1,0 +1,115 @@
+"""Exercise the acquisition and export entry points on explicitly synthetic images."""
+from contextlib import contextmanager
+import json
+from types import SimpleNamespace
+from zipfile import ZipFile
+
+import cv2
+import numpy as np
+
+from flakefinder.analysis import optical_research as analysis
+from flakefinder.hardware.camera import Frame
+from flakefinder.imaging.images import read_image
+from flakefinder.workflows import focus_experiment
+from flakefinder.workflows import optical_research as research
+
+
+def test_friday_campaign_and_full_roi_export(tmp_path, monkeypatch):
+    cfg = {"aperture_mm":2.,"observation_mode":1,"cassette_position":1}
+    drive = SimpleNamespace(um=10.,args=SimpleNamespace(z_min=None,z_max=None,tolerance=.02,settle=.1,timeout=10.))
+    scene = np.full((128,128,3),(36,38,34),np.uint8)
+    scene[20:108,58:70]=[125,93,76]
+    scene[58:70,20:108]=[125,93,76]
+    labels = np.zeros(scene.shape[:2], np.uint8)
+    labels[20:108,58:70]=1
+    labels[58:70,20:108]=1
+    labels[76:110,75:112]=2
+    stage = [1.,2.]
+    number = 0
+
+    def frame(timeout=10.):
+        nonlocal number
+        number += 1
+        pixels = cv2.GaussianBlur(scene,(0,0),.40+2.6*abs(drive.um-10.))
+        return Frame(pixels,dict(frame_number=number,exposure_us=40000,exposure_mode=2,trigger_mode=0,
+                                 gain=100,mode=1,color=1,width=128,height=128,sdk_image_info_hex="00"*256))
+    camera = SimpleNamespace(next_frame=frame,fresh_frame=frame)
+    def pose():
+        return dict(stage_mm=list(stage),stage_rotation_deg=1.,stage_rotation_unit_code=2,z_um=drive.um)
+    def check(value):
+        assert drive.args.z_min <= value <= drive.args.z_max
+    def move(value, **_):
+        check(value)
+        drive.um=value
+        return value
+    drive.check,drive.move,drive.position,drive.owner = check,move,lambda:drive.um,None
+    drive.abort = lambda: None
+    objective = 50
+    @contextmanager
+    def instruments(mag, *, with_camera=False):
+        nonlocal objective
+        objective=mag
+        yield camera if with_camera else None,drive,pose,lambda:(4,mag)
+    def confirm(prompt):
+        if prompt.startswith("Select and verify "):
+            cfg["observation_mode"] = 2 if "darkfield" in prompt else 1
+    monkeypatch.setenv("FLAKEFINDER_DATA",str(tmp_path))
+    monkeypatch.setattr(research,"attended",lambda:True)
+    monkeypatch.setattr(research,"instruments",instruments)
+    monkeypatch.setattr(research,"confirm",confirm)
+    monkeypatch.setattr(research,"set_aperture",lambda directory,v,**_:cfg.update(aperture_mm=v))
+    monkeypatch.setattr(research,"imaging_optics",lambda _:dict(cfg))
+    monkeypatch.setattr(research,"first_scene_frame",lambda *_:frame())
+    monkeypatch.setattr(research,"verified_exposure",lambda *_,initial:initial)
+    monkeypatch.setattr(research,"filtered_exposure",lambda _,f,roi:f)
+    monkeypatch.setattr(research,"processing_codes",lambda _:{"scene":80})
+    monkeypatch.setattr(research,"white_balance_codes",lambda _:(326,100,97))
+    monkeypatch.setattr(focus_experiment,"read_active_objective",lambda _:(4,objective))
+    monkeypatch.setattr(analysis,"register_flake",lambda pixels,mag:(labels,{"fixture":"synthetic"}))
+    for experiment in research.PLANS:
+        if experiment != "bf-df":
+            cfg["observation_mode"]=1
+        sites = ("synthetic-a","synthetic-b","synthetic-c") if experiment=="transfer" else ("synthetic",)
+        for site in sites:
+            stage[0] += .2
+            assert research.main([experiment,site,"--campaign","synthetic-friday"]) == 0
+            assert drive.um == 10.
+    root=tmp_path/"research/synthetic-friday"
+    cross=root/"filtered-cross/synthetic"
+    manifest=json.loads((cross/"manifest.json").read_bytes())
+    for item in manifest["steps"].values():
+        result=json.loads((cross/item["attempt"]/"result.json").read_bytes())
+        science=cross/result["product_path"]
+        stack=json.loads((science/"stack.json").read_bytes())
+        assert len(stack["frames"])==50
+        assert all((science/f["full_frame_path"]).is_file() for f in stack["frames"])
+    assert analysis.main(["--campaign","synthetic-friday","--full-diffraction-rois"])==0
+    delivered,=root.glob("exports/*/*.zip")
+    with ZipFile(delivered) as archive:
+        assert archive.testzip() is None
+        files = archive.namelist()
+        roi_names=[f for f in files if "/filtered-cross/synthetic/green-560/roi_" in f]
+        assert len(roi_names)==50
+        assert any(f.endswith("/filtered-cross/synthetic/green-560/physical-overlays.npz") for f in files)
+        ref=next(f for f in files if f.endswith("/filtered-cross/synthetic/green-560/images.json"))
+        for item in json.loads(archive.read(ref)):
+            exported=delivered.parent/"optical-research/filtered-cross/synthetic/green-560"/item["exported"]
+            assert np.array_equal(read_image(exported),read_image(root/item["original"]))
+        report = json.loads(archive.read("optical-research/analysis.json"))
+        assert len(report)==19
+        assert not any("analysis_error" in r for r in report),report
+
+def test_gold_stack_limit_and_spectral_calibration():
+    from flakefinder.optics.fresnel import gold_cross_pair
+    from flakefinder.optics import research_calibration as calibration
+    for wavelength in (.46,.54,.62):
+        assert np.isclose(*gold_cross_pair(wavelength,0.,.09,transverse_na=.2,polarization="p"))
+    normals = np.array([[1.,0.],[-1.,0.]])
+    visit = calibration.legacy.Visit("synthetic", "holdout", 2., .54,"G",
+                                    np.array([-.3,0.,.3]),np.arange(-5.,6.),normals,None,np.ones(2))
+    spectrum = {"broadband":dict(wavelength_um=[.50,.54,.58],
+        filter_transmission=[0,1,.6],lamp_spectrum=[1,1,1],rgb_response=[[1,1,1]]*3)}
+    row, = calibration.spectral_terms([visit],calibration.BASELINE,np.eye(2)*.1,spectrum)
+    assert [w for w,_,_ in row[1]]==[.54,.58]
+    prediction=calibration.physical_prediction(row,.03,.12)
+    assert prediction.shape==(3,2,11) and np.isfinite(prediction).all()

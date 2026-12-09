@@ -23,13 +23,15 @@ from flakefinder.workspace import roots
 
 OFFSETS = (-.6, -.3, .3, .6)
 CLEARANCE = 2.45
+FILTER_SEQUENCE = [("white-before", 2., "broadband"), ("green-560", 2., "560-nm"),
+                   ("white-after", 2., "broadband")]
 PLANS = {
     "transfer": [("cross-2p0", 2., "broadband")],
     "layers": [(f"{i:02d}-aperture-{v:.1f}", v, "broadband")
                for i, v in enumerate((1.2, 1.6, 2., 2.4, 1.2), 1)],
     "diffraction": [(f"aperture-{v:.1f}", v, "broadband") for v in (1.2, 2., 2.4)],
-    "filtered": [("white-before", 2., "broadband"), ("green-560", 2., "560-nm"),
-                 ("white-after", 2., "broadband")],
+    "filtered": FILTER_SEQUENCE,
+    "filtered-cross": FILTER_SEQUENCE,
     "bf-df": [("brightfield", None, "broadband"), ("darkfield", None, "darkfield")],
 }
 
@@ -281,7 +283,8 @@ def acquire(args, plan, folder, manifest, attempts):
     experiment = args.experiment
     mag = 100 if experiment == "bf-df" else 50
     mode = 2 if illumination == "darkfield" else 1
-    if experiment in ("filtered", "bf-df"):
+    is_cross = experiment in ("transfer", "filtered-cross")
+    if experiment in ("filtered", "filtered-cross", "bf-df"):
         confirm(f"Select and verify {illumination} using the established lab controls, with no XY move.")
     with instruments(mag) as (_, _, pose, _):
         initial = pose()
@@ -331,13 +334,13 @@ def acquire(args, plan, folder, manifest, attempts):
         frame = verified_exposure(camera, exposure, initial=frame)
         if frame.pixels.ndim != 3 or frame.pixels.dtype != np.uint8 or frame.metadata["mode"] != 1:
             raise RuntimeError("Expected full-frame RGB24")
-        roi = centered_roi(frame, 512 if experiment == "transfer" else 1024)
+        roi = centered_roi(frame, 512 if is_cross else 1024)
         if illumination == "560-nm" and previous_exposure is None:
             frame = filtered_exposure(camera,frame,roi)
             exposure = frame.metadata["exposure_us"]
         guard = ConstantSettings()
         guard.check(frame)
-        context = dict(**initial, target_type="cross" if experiment == "transfer" else "flake",
+        context = dict(**initial, target_type="cross" if is_cross else "flake",
                        objective=mag, optics=optics, illumination=illumination, approved_z_um=bounds,
                        reference_metadata=frame.metadata, roi_xywh=roi)
         signature = {key: frame.metadata[key] for key in ("gain", "mode", "color", "width", "height")}
@@ -364,7 +367,7 @@ def acquire(args, plan, folder, manifest, attempts):
             ref = stack(reference_folder, camera, z, verify, verified_pose, context, center, .2)
             focus = focus_height(ref)
         context["reference_focus_um"] = focus
-        scientific = experiment in ("diffraction", "filtered")
+        scientific = experiment in ("diffraction", "filtered", "filtered-cross")
         product, filename = ("diffraction", "stack.json") if scientific else ("samples", "frames.json")
         product_folder, saved = folder/product, None
         for source, product_record in completed_products(attempts, product, filename, frame, context):
@@ -400,7 +403,7 @@ def main(argv=None):
                 campaign=args.campaign, site_pose=None, steps={}, recovery=recovery)
     plan = PLANS[args.experiment]
     if args.aperture is not None:
-        if args.experiment != "filtered":
+        if args.experiment not in ("filtered", "filtered-cross"):
             parser().error("--aperture is only for a separately named filtered repeat")
         plan = [(key,args.aperture,band) for key,_,band in plan]
         recovery += f" --aperture {args.aperture:g}"

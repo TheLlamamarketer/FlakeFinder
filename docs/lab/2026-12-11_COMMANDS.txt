@@ -1,0 +1,49 @@
+# December 11 laboratory session. Run the uncommented lines one at a time in PowerShell at the repo root.
+# Wait for each line to return. Use the existing manual viewer to locate targets between experiments.
+# A nonzero exit means inspect the viewer and the saved attempt before further motion.
+
+.\ff.cmd doctor
+.\ff.cmd research-acquire transfer cross-1 --campaign 2026-12-11 --dry-run
+.\ff.cmd research-acquire transfer cross-2 --campaign 2026-12-11 --dry-run
+.\ff.cmd research-acquire transfer cross-3 --campaign 2026-12-11 --dry-run
+.\ff.cmd research-acquire layers annotated-reference --campaign 2026-12-11 --dry-run
+.\ff.cmd research-acquire diffraction reference-boundaries --campaign 2026-12-11 --dry-run
+.\ff.cmd research-acquire filtered reference-boundaries --campaign 2026-12-11 --dry-run
+.\ff.cmd research-acquire filtered-cross cross-spectral --campaign 2026-12-11 --dry-run
+.\ff.cmd research-export --full-diffraction-rois --campaign 2026-12-11 --dry-run
+
+# A. Use one new centered cross per command, manually near focus, 50x BF unfiltered.
+# Close manual viewer before each acquisition, then approve the bounded Z request in the service observer.
+.\ff.cmd manual
+.\ff.cmd research-acquire transfer cross-1 --campaign 2026-12-11
+.\ff.cmd manual
+.\ff.cmd research-acquire transfer cross-2 --campaign 2026-12-11
+.\ff.cmd manual
+.\ff.cmd research-acquire transfer cross-3 --campaign 2026-12-11
+
+# B. Center the annotated reference flake at 50x BF. Set a common manual exposure with headroom at 2.4 mm.
+.\ff.cmd manual
+.\ff.cmd research-acquire layers annotated-reference --campaign 2026-12-11
+
+# C. Center a straight-boundary field on the same flake. Keep all desired boundaries in the central square.
+.\ff.cmd manual
+.\ff.cmd research-acquire diffraction reference-boundaries --campaign 2026-12-11
+
+# D. Retain the C geometry or return manually to its field. Confirm each physical band in the observer.
+.\ff.cmd research-acquire filtered reference-boundaries --campaign 2026-12-11
+
+# E. Center a patterned gold cross at 50x BF near focus. Approve the separate white/560 nm/white series.
+.\ff.cmd manual
+.\ff.cmd research-acquire filtered-cross cross-spectral --campaign 2026-12-11
+
+# Optional independent aperture repeat. Remove the leading comment character only if time permits.
+# .\ff.cmd research-acquire filtered reference-boundaries-1p2 --aperture 1.2 --campaign 2026-12-11
+# .\ff.cmd research-acquire filtered-cross cross-spectral-1p2 --aperture 1.2 --campaign 2026-12-11
+# Optional matched BF/DF on the already qualified 100x BD objective. Follow the guide before enabling.
+# .\ff.cmd research-acquire bf-df reference-flake-100x --campaign 2026-12-11
+
+# Closeout. Analysis runs offline and can be repeated after any additional steps.
+.\ff.cmd research-export --campaign 2026-12-11
+# Use the full export when every lossless diffraction ROI is needed for independent analysis.
+# .\ff.cmd research-export --campaign 2026-12-11 --full-diffraction-rois
+.\ff.cmd service-status
