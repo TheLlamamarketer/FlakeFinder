@@ -1,0 +1,27 @@
+{
+  "optics": {
+    "na": 0.49884027396388003,
+    "fill_2mm": 0.6353320898987261,
+    "green_phase_rad": 1.803395304706684,
+    "focus_um": -0.07161799614319787,
+    "contour_um": 0.20412233081461265,
+    "chromatic_um_per_um": 0.0,
+    "filtered_fill": 0.61987
+  },
+  "material": {
+    "gold_um": 0.03169109537114677,
+    "oxide_um": 0.1239756596725769
+  },
+  "matrix_um_per_px": [
+    [
+      -0.0975609756097598,
+      -0.0
+    ],
+    [
+      0.004355400696864277,
+      0.1071428571428612
+    ]
+  ],
+  "stage": "green-aperture",
+  "use": "Unverified Au/oxide specimen hypothesis, frozen on green aperture training only"
+}

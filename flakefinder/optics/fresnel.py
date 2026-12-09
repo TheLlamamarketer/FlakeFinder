@@ -45,18 +45,40 @@ def wse2_on_oxide(wavelength_um, layer, *, transverse_na=0., polarization="s", o
     if layer not in (0,1,2,3) or oxide_um<=0:
         raise ValueError("Use the bare substrate or one of the measured Hsu layer counts")
     wave = float(wavelength_um)
+    tables = optical_constants()
+    interlayers = [(tabulated_index(wave,tables[f"wse2_{layer}"]),layer*.0007)] if layer else []
+    return oxide_stack(wave, oxide_um, interlayers, transverse_na=transverse_na, polarization=polarization)
+
+
+def tabulated_index(wave, table):
+    wavelengths,n,k = table.T
+    if not wavelengths[0] <= wave <= wavelengths[-1]:
+        raise ValueError("Wavelength outside the literature optical constants")
+    return complex(np.interp(wave,wavelengths,n),np.interp(wave,wavelengths,k))
+
+
+def oxide_stack(wave, oxide_um, films=(), *, transverse_na=0., polarization="s"):
+    """Reflection of films on a candidate SiO2/Si specimen stack."""
     silica_coefficients = ((.6961663,.0684043),(.4079426,.1162414),(.8974794,9.896161))
     silica = np.sqrt(1+sum(B*wave**2/(wave**2-C**2) for B,C in silica_coefficients))
-    tables = optical_constants()
-    def index(table):
-        wavelengths,n,k = table.T
-        if not wavelengths[0]<=wave<=wavelengths[-1]:
-            raise ValueError("Wavelength outside the literature optical constants")
-        return complex(np.interp(wave,wavelengths,n),np.interp(wave,wavelengths,k))
-    silicon = index(tables["si"])
-    interlayers = [(index(tables[f"wse2_{layer}"]),layer*.0007)] if layer else []
-    media,thickness = zip(*[(1.,0.),*interlayers,(silica,oxide_um),(silicon,0.)],strict=True)
+    silicon = tabulated_index(wave,optical_constants()["si"])
+    media,thickness = zip(*[(1.,0.),*films,(silica,oxide_um),(silicon,0.)],strict=True)
     return reflection(wave,media,thickness[1:-1],transverse_na=transverse_na,polarization=polarization)
+
+
+def gold_cross_pair(wave, gold_um, oxide_um, *, adhesion=(), transverse_na=0., polarization="s"):
+    """Candidate Au/adhesion/oxide/Si cross and adjacent bare oxide, at one plane.
+
+    Adhesion is a sequence of (complex index at wave, thickness in ?m).
+    Both outputs are referenced to the exposed oxide surface.
+    """
+    gold = tabulated_index(wave,optical_constants()["au_johnson"])
+    background = oxide_stack(wave,oxide_um,transverse_na=transverse_na,polarization=polarization)
+    covered = oxide_stack(wave,oxide_um,[(gold,gold_um),*adhesion],
+                          transverse_na=transverse_na,polarization=polarization)
+    height = gold_um + sum(thickness for _,thickness in adhesion)
+    elevation_phase = np.exp(-4j*np.pi*np.sqrt(1-transverse_na**2)*height/wave)
+    return background, covered*elevation_phase
 
 
 @lru_cache(maxsize=1)

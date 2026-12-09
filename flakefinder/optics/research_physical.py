@@ -63,9 +63,12 @@ def optical_terms(p,wave,aperture,z,x,matrix,normals,**sampling):
                              **fit_settings(p,wave,aperture),**sampling)
 
 
-def predict(p,visit,matrix,**sampling):
+def predict(p,visit,matrix,*,phase_rad=None,**sampling):
+    """Measured-plateau diagnostic; default reproduces the December 9 phase law."""
+    if phase_rad is None:
+        phase_rad = p["green_phase_rad"]*.540/visit.wave  # Published historical comparator only.
     A,B = optical_terms(p,visit.wave,visit.aperture,visit.z,visit.x,matrix,visit.normals,**sampling)
-    delta = (np.sqrt(visit.ratio)*np.exp(1j*p["green_phase_rad"]*.540/visit.wave)-1)[None,:,None]
+    delta = (np.sqrt(visit.ratio)*np.exp(1j*phase_rad)-1)[None,:,None]
     native = 1+2*np.real(delta*A)+abs(delta)**2*B
     _, pitch = camera_normal_geometry(matrix,visit.normals)
     # The single fitted contour displacement is frozen for every holdout.
