@@ -43,6 +43,8 @@ def parser():
     p.add_argument("--campaign", default="2026-12-09")
     p.add_argument("--aperture", type=float, choices=(1.2, 2., 2.4),
                    help="Use another qualified setting for a separate filtered repeat site")
+    p.add_argument("--verified-z-range", type=float, nargs=2, metavar=("MIN_UM", "MAX_UM"),
+                   help="Reuse a checked Z interval on the current bare-chip setup at 50x")
     p.add_argument("--dry-run", action="store_true", help="Plan only, with no writes or hardware")
     return p
 
@@ -278,6 +280,16 @@ def completed_products(attempts, product, filename, current_frame, context):
         yield directory, saved
 
 
+def acquisition_bounds(center, verified_range):
+    requested = [round(center-CLEARANCE, 8), round(center+CLEARANCE, 8)]
+    if verified_range is not None:
+        low, high = verified_range
+        if not low <= requested[0] <= requested[1] <= high:
+            raise RuntimeError(f"Local Z path {requested[0]:.2f} to {requested[1]:.2f} um falls outside "
+                               f"the verified range {low:g} to {high:g} um")
+    return requested
+
+
 def acquire(args, plan, folder, manifest, attempts):
     name, aperture, illumination = plan
     experiment = args.experiment
@@ -301,11 +313,13 @@ def acquire(args, plan, folder, manifest, attempts):
                 if np.linalg.norm(np.subtract(initial["stage_mm"], saved["stage_mm"])) <= 2*XY_TOL_MM:
                     raise RuntimeError("Another transfer site used this XY position")
     center = rounded_height(initial["z_um"])
-    bounds = [round(center-CLEARANCE, 8), round(center+CLEARANCE, 8)]
-    confirm(f"{experiment}/{args.site} {name} at {mag:g}x. Verify the centered target, {illumination}, "
-            f"aperture {aperture if aperture else 'current'}, and clearance. Approve bounded Z "
-            f"{bounds[0]:.2f} to {bounds[1]:.2f} um at fixed XY {initial['stage_mm']}.")
-    write_json(folder/"preflight.json",dict(initial_pose=initial,approved_z_um=bounds,experiment=experiment,
+    bounds = acquisition_bounds(center, args.verified_z_range)
+    if args.verified_z_range is None:
+        confirm(f"{experiment}/{args.site} {name} at {mag:g}x. Verify the centered target, {illumination}, "
+                f"aperture {aperture if aperture else 'current'}, and clearance. Approve bounded Z "
+                f"{bounds[0]:.2f} to {bounds[1]:.2f} um at fixed XY {initial['stage_mm']}.")
+    write_json(folder/"preflight.json",dict(initial_pose=initial,approved_z_um=bounds,verified_z_range_um=args.verified_z_range,
+                                          experiment=experiment,
                                           site=args.site,step=name,aperture_mm=aperture,illumination=illumination))
     if aperture is not None:
         (folder/"aperture").mkdir()
@@ -394,11 +408,20 @@ def acquire(args, plan, folder, manifest, attempts):
 
 
 def main(argv=None):
-    args = parser().parse_args(argv)
+    command_parser = parser()
+    args = command_parser.parse_args(argv)
+    if args.verified_z_range is not None:
+        low, high = args.verified_z_range
+        if args.experiment == "bf-df":
+            command_parser.error("--verified-z-range is for the 50x brightfield experiments")
+        if not np.isfinite([low, high]).all() or low >= high:
+            command_parser.error("--verified-z-range requires two finite, increasing Nikon Z values")
     check_id(args.site)
     root = campaign_path(args.campaign) / args.experiment / args.site
     path = root / "manifest.json"
     recovery = f".\\ff.cmd research-acquire {args.experiment} {args.site} --campaign {args.campaign}"
+    if args.verified_z_range is not None:
+        recovery += f" --verified-z-range {low!r} {high!r}"
     manifest = read(path) if path.exists() else dict(schema=1, experiment=args.experiment, site=args.site,
                 campaign=args.campaign, site_pose=None, steps={}, recovery=recovery)
     plan = PLANS[args.experiment]
@@ -413,7 +436,8 @@ def main(argv=None):
     if args.dry_run:
         print(json.dumps(dict(output=str(root), requested=plan, pending=pending(plan, manifest),
                               start_offsets_um=OFFSETS if args.experiment=="transfer" else [],
-                              clearance_half_range_um=CLEARANCE, recovery=recovery), indent=2))
+                              clearance_half_range_um=CLEARANCE, verified_z_range_um=args.verified_z_range,
+                              recovery=recovery), indent=2))
         return 0
     if not attended():
         raise RuntimeError("Launch via ff.cmd research-acquire for service ownership and viewer approval")

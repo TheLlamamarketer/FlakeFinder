@@ -140,3 +140,16 @@ def test_spectral_response_is_used_for_exported_material_profiles(tmp_path, monk
     context = {"optics":{"aperture_mm":2.},"illumination":"broadband"}
     optics.flake_profiles(profile,np.array([0]),np.arange(31),[Edge()],context,spectral_responses=responses)
     assert received == [[.54,.64]]
+
+def test_verified_range_contains_entire_sweep(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("FLAKEFINDER_DATA",str(tmp_path))
+    assert research.acquisition_bounds(630., [620.,640.]) == [627.55,632.45]
+    with pytest.raises(RuntimeError, match="falls outside"):
+        research.acquisition_bounds(639., [620.,640.])
+    assert main(["research-acquire","transfer","site-1","--verified-z-range","620","640","--dry-run"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["verified_z_range_um"] == [620,640]
+    assert data["recovery"].endswith("--verified-z-range 620.0 640.0")
+    assert not list(tmp_path.iterdir())
+    with pytest.raises(SystemExit):
+        main(["research-acquire","bf-df","site-1","--verified-z-range","620","640","--dry-run"])

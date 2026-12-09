@@ -50,7 +50,9 @@ def test_friday_campaign_and_full_roi_export(tmp_path, monkeypatch):
         nonlocal objective
         objective=mag
         yield camera if with_camera else None,drive,pose,lambda:(4,mag)
+    confirmations=[]
     def confirm(prompt):
+        confirmations.append(prompt)
         if prompt.startswith("Select and verify "):
             cfg["observation_mode"] = 2 if "darkfield" in prompt else 1
     monkeypatch.setenv("FLAKEFINDER_DATA",str(tmp_path))
@@ -72,12 +74,21 @@ def test_friday_campaign_and_full_roi_export(tmp_path, monkeypatch):
         sites = ("synthetic-a","synthetic-b","synthetic-c") if experiment=="transfer" else ("synthetic",)
         for site in sites:
             stage[0] += .2
-            assert research.main([experiment,site,"--campaign","synthetic-friday"]) == 0
+            args = [experiment,site,"--campaign","synthetic-friday"]
+            if experiment != "bf-df":
+                args.extend(["--verified-z-range","2","16"])
+            assert research.main(args) == 0
             assert drive.um == 10.
+    # Six band changes, two mode changes, and two 100x clearance confirmations.
+    assert len(confirmations)==10
+    assert sum("Approve bounded Z" in prompt for prompt in confirmations)==2
     root=tmp_path/"research/synthetic-friday"
     cross=root/"filtered-cross/synthetic"
     manifest=json.loads((cross/"manifest.json").read_bytes())
     for item in manifest["steps"].values():
+        preflight=json.loads((cross/item["attempt"]/"preflight.json").read_bytes())
+        assert preflight["verified_z_range_um"]==[2,16]
+        assert preflight["approved_z_um"]==[7.55,12.45]
         result=json.loads((cross/item["attempt"]/"result.json").read_bytes())
         science=cross/result["product_path"]
         stack=json.loads((science/"stack.json").read_bytes())

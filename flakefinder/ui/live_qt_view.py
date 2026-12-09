@@ -605,7 +605,9 @@ class Viewer(QWidget):
         readback = self.stage.snapshot()
         height = readback["z_um"] if readback else None
         if current is None and height is not None:
-            current = (height-2., height+2.)
+            magnification = readback.get("objective_magnification")
+            half_range = 10. if magnification is not None and 5 <= magnification <= 50 else 2.
+            current = (height-half_range, height+half_range)
         initial = "" if current is None else f"{current[0]:g} {current[1]:g}"
         value, accepted = QInputDialog.getText(
             self, "Z jog settings",

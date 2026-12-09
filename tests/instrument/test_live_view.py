@@ -205,12 +205,16 @@ class LiveViewTests(unittest.TestCase):
         app = qt_app()
         with tempfile.TemporaryDirectory() as folder:
             viewer = qt.Viewer(parser().parse_args(["view"]), Path(folder))
-            viewer.stage = SimpleNamespace(
-                snapshot=lambda: {"z_um": 668.1}, latest=None, queued_jog=None, pending=None,
-            )
-            with patch.object(qt.QInputDialog, "getText", return_value=("", False)) as dialog:
-                viewer.configure_z()
-            self.assertEqual(dialog.call_args.kwargs["text"], "666.1 670.1")
+            for objective, expected in ((None,"666.1 670.1"), (5,"658.1 678.1"),
+                                        (50,"658.1 678.1"), (100,"666.1 670.1")):
+                with self.subTest(objective=objective):
+                    viewer.stage = SimpleNamespace(
+                        snapshot=lambda: {"z_um": 668.1, "objective_magnification": objective},
+                        latest=None, queued_jog=None, pending=None,
+                    )
+                    with patch.object(qt.QInputDialog, "getText", return_value=("", False)) as dialog:
+                        viewer.configure_z()
+                    self.assertEqual(dialog.call_args.kwargs["text"], expected)
             viewer.close()
             app.processEvents()
 
