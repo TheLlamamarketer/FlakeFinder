@@ -18,7 +18,9 @@ from flakefinder.optics.directional import DirectionalModel, angular_design
 from flakefinder.optics.edge_profiles import cross_edges, sample
 
 ASSET = Path(__file__).resolve().parents[1]/"calibration/assets/research-focus-dec07.npz"
+RGB_ASSET = ASSET.with_name("research-focus-dec07-rgb.npz")
 BASES = ("pooled","first-harmonic","cardinal")
+RGB_MODELS = ("rgb-first-harmonic","rgb-substrate-first-harmonic")
 MAX_SHAPE_RMS = .095
 
 
@@ -31,6 +33,15 @@ def normalize(dn, mode):
     return (green-outside[...,None])/np.where(valid,scale,np.nan)[...,None],valid
 
 
+def normalize_rgb(dn, mode, clipping):
+    dn = np.asarray(dn,dtype=float)
+    outside = np.median(dn[...,-9:,:],axis=-2)
+    green_step = np.median(dn[...,:9,1],axis=-1)-outside[...,1]
+    valid = (outside>7)&(abs(green_step)[...,None]>=3)&(clipping<.01)
+    scale = green_step[...,None] if mode=="step" else outside
+    return (dn-outside[...,None,:])/np.where(valid,scale,np.nan)[...,None,:]
+
+
 def signature(meta):
     data = recorded_profile(meta)
     return {k:list(data[k]) if isinstance(data[k],tuple) else data[k]
@@ -38,7 +49,9 @@ def signature(meta):
                                 "exposure_mode","gain","white_balance_rgb","processing","trigger_mode")}
 
 
-def load_calibration(path=ASSET):
+def load_calibration(path=None):
+    if path is None:
+        path = RGB_ASSET if RGB_ASSET.is_file() else ASSET
     with np.load(path,allow_pickle=False) as data:
         return {key:data[key] for key in data.files}
 
@@ -60,6 +73,8 @@ def freeze(source, output):
                 continue
             with np.load(io.BytesIO(archive.read(prefix+"/rgb-edge-profiles.npz")),allow_pickle=False) as a:
                 raw = a["rgb_dn"]
+                rgb_step = normalize_rgb(raw,"step",a["clipped_fraction"])
+                rgb_substrate = normalize_rgb(raw,"substrate",a["clipped_fraction"])
                 values, valid = normalize(raw,"step")
                 substrate, _ = normalize(raw,"substrate")
                 normals = a["camera_normal_xy"]
@@ -76,9 +91,19 @@ def freeze(source, output):
                         means = [profiles[frame][index==i][:,edges].mean(0) for i in range(len(unique))]
                         return PchipInterpolator(unique,means,axis=0,extrapolate=False)(grid)
                     shape, contrast = interpolate(values),interpolate(substrate)
+                    spectral = []
+                    for data in (rgb_step,rgb_substrate):
+                        available = np.isfinite(data[frame][:,edges]).all(axis=(0,2))
+                        prediction = np.full((len(grid),int(edges.sum()),len(x),3),np.nan)
+                        selected = data[frame][:,edges]
+                        for edge,channel in zip(*np.where(available),strict=True):
+                            means = [selected[index==i,edge,:,channel].mean(0) for i in range(len(unique))]
+                            prediction[:,edge,:,channel] = PchipInterpolator(
+                                unique,means,axis=0,extrapolate=False)(grid)
+                        spectral.append(prediction)
                     for i in range(len(grid)):
                         if np.isfinite(shape[i]).all():
-                            rows[i].append((angles[edges],shape[i],contrast[i]))
+                            rows[i].append((angles[edges],shape[i],contrast[i],spectral[0][i],spectral[1][i]))
                     used.append(prefix.removeprefix(root)+":"+direction)
         result = dict(x=x,z=grid,archive_sha256=sha256(source.read_bytes()).hexdigest(),
                       training=np.array(used),camera_signature=json.dumps(signature(
@@ -95,13 +120,28 @@ def freeze(source, output):
                         raise ValueError(f"Unconstrained {basis} calibration")
                     coefficients.append(coeff[...,None])
                 result[f"{norm}_{basis}"] = np.asarray(coefficients,np.float32)
+        for norm,k in (("step",3),("substrate",4)):
+            coefficients = []
+            for groups in rows:
+                design = angular_design(np.concatenate([r[0] for r in groups]),"first-harmonic")
+                rgb = np.concatenate([r[k] for r in groups])
+                channels = []
+                for c in range(3):
+                    keep = np.isfinite(rgb[...,c]).all(axis=1)
+                    coeff,_,rank,_ = np.linalg.lstsq(design[keep],rgb[keep,:,c],rcond=None)
+                    channels.append(coeff if rank==design.shape[1] else np.full(coeff.shape,np.nan))
+                coefficients.append(np.stack(channels,axis=-1))
+            coefficient = np.asarray(coefficients,np.float32)
+            use = np.isfinite(coefficient).all(axis=(0,1,2))
+            result[f"rgb_{norm}_enabled"] = use
+            result[f"rgb_{norm}"] = np.where(use,coefficient,0)
         with np.load(io.BytesIO(archive.read("figures/2026-12-07/angular-model.npz")),allow_pickle=False) as a:
             result.update(legacy_z=a["relative_z_um"],legacy_basis=a["basis"],legacy=a["coefficients"])
     with output.open("xb") as file:
         np.savez_compressed(file,**result)
 
 
-def query_geometry(pixels,x):
+def query_geometry(pixels,x,*,with_clipping=False,with_edges=False):
     if pixels.ndim != 3 or pixels.shape[2]!=3:
         raise ValueError("Expected RGB cross ROI")
     red = pixels[...,0]
@@ -128,35 +168,46 @@ def query_geometry(pixels,x):
             except ValueError:
                 continue
             if normalize(dn,"step")[1] and clip[1]<.01:
-                rows.append((edge,dn))
+                rows.append((edge,dn,clip))
         if len(rows)<6:
             continue
-        normals = np.asarray([e.normal_xy for e,_ in rows])
+        normals = np.asarray([e.normal_xy for e,_,_ in rows])
         if np.ptp(normals,axis=0).min()<=1.1 or np.linalg.matrix_rank(normals)!=2:
             continue
-        score = len(rows),np.median([abs(float(q[0,0]-q[-1,0])) for _,q in rows])
+        score = len(rows),np.median([abs(float(q[0,0]-q[-1,0])) for _,q,_ in rows])
         if best is None or score>best[0]:
-            best = score,np.asarray([q for _,q in rows]),np.arctan2(normals[:,1],normals[:,0])
+            best = (score,np.asarray([q for _,q,_ in rows]),np.arctan2(normals[:,1],normals[:,0]),
+                    np.asarray([clip for _,_,clip in rows]),[edge for edge,_,_ in rows])
             if theta==0 and len(rows)==8:
                 break
     if best is None:
         raise ValueError("Insufficient supported cross segments or normals")
-    return best[1:]
+    if with_edges:
+        return best[4]
+    return best[1:4] if with_clipping else best[1:3]
 
 
-def loss_curve(model,values,angles):
+def loss_curve(model,values,angles,weights=None):
     x = model.x
     use = (x>x[0]+1.05)&(x<x[-1]-1.05)
     z = np.linspace(model.z[0],model.z[-1],1+int(np.ceil(np.ptp(model.z)/.01)))
     predictions = model.predict(z,angles)
+    if values.ndim == 2:
+        values = values[...,None]
+    weights = np.ones(values.shape[::2]) if weights is None else weights
+    observations = np.nan_to_num(values[:,use,:])
+    normalizer = weights.sum()*use.sum()
     shifts = np.array([(u,v) for u in (-.65,0.,.65) for v in (-.65,0.,.65)])
     normals = np.column_stack((np.cos(angles),np.sin(angles)))
     losses = []
     for shift in shifts:
         corrected = x[use][None,:]-(normals@shift)[:,None]
-        library = np.stack([[np.interp(grid,x,row[:,0]) for row in predictions[:,i]]
-                            for i,grid in enumerate(corrected)],axis=1)
-        losses.append(np.mean((library-values[None,:,use])**2,axis=(1,2)))
+        library = np.stack([
+            np.asarray([[np.interp(grid,x,row[:,c]) for c in range(row.shape[-1])]
+                        for row in predictions[:,i]]).transpose(0,2,1)
+            for i,grid in enumerate(corrected)],axis=1)
+        residual = (library-observations)**2*weights[None,:,None,:]
+        losses.append(residual.sum(axis=(1,2,3))/normalizer)
     costs = np.asarray(losses)
     choice = np.argmin(costs,axis=0)
     return z,costs[choice,np.arange(len(z))],shifts[choice]
@@ -195,28 +246,51 @@ def incompatibility(context,a):
 
 def estimate(pixels,context,a=None,*,curves=False):
     a = load_calibration() if a is None else a
-    names = ("legacy",*BASES,"substrate-first-harmonic")
+    names = ("legacy",*BASES,"substrate-first-harmonic",*RGB_MODELS)
     issue = incompatibility(context,a)
     if not issue:
         try:
-            rgb,angles = query_geometry(pixels,a["x"])
+            rgb,angles,clipping = query_geometry(pixels,a["x"],with_clipping=True)
         except ValueError as exc:
             issue = str(exc)
     if issue:
         return {name:dict(accepted=False,flags=[issue]) for name in names}
     results = {}
     for name in names:
-        norm = "substrate" if name.startswith("substrate") else "step"
-        values,_ = normalize(rgb,norm)
+        norm = "substrate" if "substrate" in name else "step"
         model = DirectionalModel.__new__(DirectionalModel)
-        if name=="legacy":
-            model._initialize(a["x"],a["legacy_z"],a["legacy"],str(a["legacy_basis"]))
+        weights = None
+        if name in RGB_MODELS:
+            if f"rgb_{norm}" not in a:
+                results[name] = dict(accepted=False,flags=["Frozen RGB calibration is unavailable"])
+                continue
+            values = normalize_rgb(rgb,norm,clipping)
+            valid = np.isfinite(values).all(axis=1)&a[f"rgb_{norm}_enabled"]
+            supported = valid.sum(axis=0)>=4
+            if np.count_nonzero(supported)<2:
+                results[name] = dict(accepted=False,flags=["Fewer than two unclipped, supported RGB channels"])
+                continue
+            noises = np.array([noise_estimate(values[valid[:,c],:,c]) if supported[c] else np.inf
+                               for c in range(3)])
+            weight_by_channel = np.divide(1,np.maximum(.012,noises)**2)
+            weights = valid*weight_by_channel
+            # One quiet channel must not wholly suppress independent spectral evidence.
+            weights = np.minimum(weights,5*np.min(weight_by_channel[supported]))
+            noise = float(np.sqrt(np.average(noises[supported]**2,weights=weights.sum(0)[supported])))
+            model._initialize(a["x"],a["z"],a[f"rgb_{norm}"],"first-harmonic")
         else:
-            basis = name.removeprefix("substrate-")
-            model._initialize(a["x"],a["z"],a[f"{norm}_{basis}"],basis)
-        z,loss,shifts = loss_curve(model,values,angles)
-        ix,fit = assess(z,loss,noise_estimate(values),MAX_SHAPE_RMS if norm=="step" else .12)
+            values,_ = normalize(rgb,norm)
+            noise = noise_estimate(values)
+            if name=="legacy":
+                model._initialize(a["x"],a["legacy_z"],a["legacy"],str(a["legacy_basis"]))
+            else:
+                basis = name.removeprefix("substrate-")
+                model._initialize(a["x"],a["z"],a[f"{norm}_{basis}"],basis)
+        z,loss,shifts = loss_curve(model,values,angles,weights)
+        ix,fit = assess(z,loss,noise,MAX_SHAPE_RMS if norm=="step" else .12)
         fit.update(xy_correction_px=shifts[ix].tolist(),edges=len(rgb))
+        if weights is not None:
+            fit["weights_rgb"] = (weights.sum(0)/weights.sum()).tolist()
         if curves:
             possible = z[loss<=loss.min()+max(.1*loss.min(),fit["noise_normalized"]**2)]
             probes = {}
@@ -273,6 +347,11 @@ def evaluate_series(images,frames,context,site,output):
             predictions["physical-shadow"] = shadow(pixels,context,a)
         except (ImportError,FileNotFoundError,ValueError) as exc:
             predictions["physical-shadow"] = dict(accepted=False,flags=[str(exc)])
+        try:
+            from flakefinder.optics.research_calibration import gold_shadow
+            predictions["physical-gold-shadow"] = gold_shadow(pixels,context,a)
+        except (ImportError,FileNotFoundError,ValueError) as exc:
+            predictions["physical-gold-shadow"] = dict(accepted=False,flags=[str(exc)])
         recorded.append(dict(path=frame["path"],measured_defocus_um=truth,predictions=predictions))
         for model,fit in predictions.items():
             value = fit.get("z_um")
