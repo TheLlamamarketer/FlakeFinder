@@ -328,21 +328,38 @@ class LiveViewTests(unittest.TestCase):
                                  "rotary_dim_code": 2, "xy": [42., 28.], "z": 624.})
             stage.rotation_bounds.return_value = (71.5979, 161.6)
             viewer.stage = stage
+
+            def turn_dial(dialog):
+                self.assertEqual(dialog.target.text(), "71.5979")
+                stage.queue_move.assert_not_called()
+                dialog.dial.setValue(500)
+                self.assertAlmostEqual(float(dialog.target.text()), 116.599, places=3)
+                stage.queue_move.assert_not_called()
+                dialog.target.setText("72")
+                dialog.target.textEdited.emit("72")
+                self.assertGreater(dialog.dial.value(), 0)
+                self.assertEqual(dialog.target.text(), "72")
+                return qt.QDialog.DialogCode.Accepted
+
+            choose_target = Mock(return_value=qt.QDialog.DialogCode.Rejected)
+
+            def run_dialog(dialog):
+                return choose_target(dialog)
+
             with patch.object(viewer, "camera_live", return_value=True), patch.object(
-                qt.QInputDialog, "getText", return_value=("72", True)
-            ) as target, patch.object(qt.QMessageBox, "information") as info, patch.object(
-                qt.QMessageBox, "question", side_effect=AssertionError("Unexpected rotation confirmation")
-            ):
+                qt.RotationDialog, "exec", run_dialog
+            ), patch.object(qt.QMessageBox, "information") as info:
                 stage.rotation_notice.return_value = "Tango R 71.5979 native (dim 2)"
                 viewer.request_rotation()
-                target.assert_not_called()
+                choose_target.assert_not_called()
                 stage.queue_move.assert_not_called()
                 self.assertIn("dim 2", info.call_args.args[-1])
 
                 stage.rotation_notice.return_value = None
                 viewer.request_rotation()
-                self.assertEqual(target.call_args.kwargs["text"], "71.5979")
-                self.assertIn("native Tango units", target.call_args.args[2])
+                stage.queue_move.assert_not_called()
+                choose_target.side_effect = turn_dial
+                viewer.request_rotation()
                 stage.queue_move.assert_called_once_with("rotation", (72., [42., 28., 71.5979], 624., 2), True)
             viewer.close()
             app.processEvents()
@@ -414,6 +431,49 @@ class LiveViewTests(unittest.TestCase):
                 viewer.timer.stop()
                 viewer.process = None
                 viewer.close()
+
+    def test_stage_overview_reports_optics_and_measured_z_move(self):
+        from flakefinder.diagnostics.cli import parser
+        from flakefinder.ui import live_qt_view as qt
+
+        app = qt_app()
+        args = parser().parse_args(["view", "--z-bounds", "620", "640"])
+        with tempfile.TemporaryDirectory() as folder:
+            viewer = qt.Viewer(args, Path(folder))
+            reading = dict(
+                xy=[42.0, 28.5], z=623.0, rotation_native=71.5,
+                optics=dict(observation_mode=2, aperture_mm=8.5, cassette_position=2),
+                objective_slot=None, objective_slots={}, motion_fault=False,
+            )
+            stage = Mock(latest=reading, queued_jog=None, pending=("z_target", 624.0))
+            stage.tick.return_value = "Jog in progress"
+            stage.rotation_notice.return_value = None
+            stage.ready.return_value = True
+            viewer.stage = stage
+            try:
+                viewer.update_stage(True)
+                self.assertEqual(viewer.coordinates["X"].text(), "42.0000")
+                self.assertEqual(viewer.coordinates["Y"].text(), "28.5000")
+                self.assertEqual(viewer.coordinates["Z"].text(), "623.000")
+                self.assertEqual(viewer.coordinates["R"].text(), "71.500 native")
+                self.assertIn("Darkfield", viewer.optics_text.text())
+                self.assertIn("8.5 mm", viewer.optics_text.text())
+                self.assertIn("Moving to 624.000", viewer.z_label.text())
+
+                def settle(*args, **kwargs):
+                    stage.pending = None
+                    stage.latest = dict(reading, z=624.01,
+                                        move=dict(axis="z_target", target=624.0, actual=624.01))
+                    return "Jog armed"
+
+                stage.tick.side_effect = settle
+                viewer.update_stage(True)
+                self.assertEqual(viewer.coordinates["Z"].text(), "624.010")
+                self.assertIn("624.010", viewer.z_label.text())
+                self.assertIn("(measured)", viewer.z_label.text())
+            finally:
+                viewer.close()
+                app.processEvents()
 
     def test_qt_z_target_requires_a_changed_live_drag(self):
         from flakefinder.ui import live_qt_view as qt

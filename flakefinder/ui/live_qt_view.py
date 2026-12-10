@@ -14,10 +14,11 @@ import time
 import traceback
 
 import numpy as np
-from PyQt6.QtCore import QRect, QRectF, Qt, QTimer, pyqtSignal
+from PyQt6.QtCore import QRect, QRectF, QSignalBlocker, Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QColor, QImage, QKeySequence, QPainter, QPainterPath, QPen, QShortcut, QTransform
 from PyQt6.QtWidgets import (
-    QApplication, QCheckBox, QComboBox, QDoubleSpinBox, QFrame, QGridLayout, QHBoxLayout, QInputDialog,
+    QApplication, QCheckBox, QComboBox, QDial, QDialog, QDialogButtonBox, QDoubleSpinBox, QFrame,
+    QGridLayout, QHBoxLayout, QInputDialog,
     QLabel, QLineEdit, QMessageBox, QPushButton, QScrollArea, QSizePolicy, QSlider,
     QVBoxLayout, QWidget,
 )
@@ -42,8 +43,9 @@ QWidget#viewer, QWidget#sidebar, QWidget#sidebarViewport, QScrollArea, QDialog {
 QFrame[panel="true"] { background: #19242c; border: 1px solid #2b3c47; border-radius: 10px; }
 QLabel[muted="true"] { color: #a8bbc7; }
 QLabel[heading="true"] { font-size: 15px; font-weight: 650; }
+QLabel[coordinate="true"] { font-size: 15px; font-weight: 650; color: #b7f0e5; }
 QLabel#title { font-size: 26px; font-weight: 700; }
-QPushButton, QComboBox, QLineEdit {
+QPushButton, QComboBox, QLineEdit, QDoubleSpinBox {
     background: #22313b; border: 1px solid #3b505c; border-radius: 6px;
     padding: 5px 9px; min-height: 20px;
 }
@@ -248,6 +250,54 @@ def panel(title):
     return frame, layout
 
 
+class RotationDialog(QDialog):
+    """Edit a single rotary target without moving the stage while turning the dial."""
+
+    def __init__(self, parent, position, units, limits):
+        super().__init__(parent)
+        self.setWindowTitle("Rotate stage")
+        layout = QVBoxLayout(self)
+        layout.addWidget(label(f"Current R {position:.4f} {units}"))
+        self.target = QLineEdit(f"{position:.4f}")
+        self.target.setAccessibleName(f"Absolute rotation target in {units}")
+        if limits:
+            lo, hi = limits
+            layout.addWidget(label(f"Range {lo:g} to {hi:g} {units}", muted=True))
+            self.dial = QDial()
+            self.dial.setAccessibleName(f"Rotation target dial in {units}")
+            self.dial.setRange(0, 1000)
+            self.dial.setNotchTarget(10)
+            self.dial.setNotchesVisible(True)
+            self.dial.setFixedSize(114, 114)
+
+            def sync_dial(text):
+                try:
+                    value = float(text)
+                except ValueError:
+                    return
+                if lo <= value <= hi:
+                    with QSignalBlocker(self.dial):
+                        self.dial.setValue(round(1000 * (value - lo) / (hi - lo)))
+
+            sync_dial(self.target.text())
+            self.target.textEdited.connect(sync_dial)
+            self.dial.valueChanged.connect(
+                lambda value: self.target.setText(f"{lo + value * (hi - lo) / 1000:.4f}")
+            )
+            layout.addWidget(self.dial, alignment=Qt.AlignmentFlag.AlignHCenter)
+        else:
+            layout.addWidget(label("Set rotary bounds to enable the dial.", muted=True))
+        row = QHBoxLayout()
+        row.addWidget(label("Target R"))
+        row.addWidget(self.target, 1)
+        layout.addLayout(row)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        buttons.button(QDialogButtonBox.StandardButton.Ok).setText("Move stage")
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+
+
 class Viewer(QWidget):
     def __init__(self, args, directory):
         super().__init__()
@@ -257,6 +307,7 @@ class Viewer(QWidget):
         self.stage = None
         self.jog_buttons = []
         self.z_drag_start = None
+        self.last_z_move = None
         self.objective_slot = None
         self.observed_slot = self.stable_slot = self.pending_switch = None
         self.exposure_presets = {}
@@ -314,6 +365,21 @@ class Viewer(QWidget):
         left = QVBoxLayout()
         left.setSpacing(8)
         body.addLayout(left, 1)
+        position_panel, position_layout = panel("Stage readback")
+        position_row = QHBoxLayout()
+        self.coordinates = {}
+        for axis, unit in (("X", ""), ("Y", ""), ("Z", "µm"), ("R", "")):
+            column = QVBoxLayout()
+            column.setSpacing(2)
+            column.addWidget(label(f"{axis}  {unit}".rstrip(), muted=True))
+            self.coordinates[axis] = value = label("—")
+            value.setProperty("coordinate", True)
+            if axis in ("X", "Y"):
+                value.setToolTip("Tango stage coordinates in native units")
+            column.addWidget(value)
+            position_row.addLayout(column, 1)
+        position_layout.addLayout(position_row)
+        left.addWidget(position_panel)
         self.preview = Preview()
         self.preview.selected.connect(self.select_roi)
         left.addWidget(self.preview, 1)
@@ -339,6 +405,8 @@ class Viewer(QWidget):
         stack.setContentsMargins(0, 0, 3, 0)
         stack.setSpacing(10)
         body.addWidget(sidebar)
+
+        self.build_stage_controls(stack)
 
         frame, layout = panel("Preview")
         stack.addWidget(frame)
@@ -409,7 +477,6 @@ class Viewer(QWidget):
             "With this enabled, Apply exposure remembers a verified manual setting for the current objective."
         )
         layout.addWidget(self.match_brightness)
-        self.build_stage_controls(stack)
         stack.addStretch()
 
         self.message = label("Click the preview to position the focus region.", wrap=True)
@@ -424,14 +491,48 @@ class Viewer(QWidget):
             shortcut.activated.connect(callback)
 
     def build_stage_controls(self, stack):
-        frame, layout = panel("Stage")
+        frame, layout = panel("Focus and stage")
         stack.addWidget(frame)
+        self.z_label = label("Waiting for Nikon Z", wrap=True)
+        layout.addWidget(self.z_label)
+        self.z_slider = ZSlider(Qt.Orientation.Horizontal)
+        self.z_slider.setAccessibleName("Z target in micrometres")
+        self.z_slider.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.z_slider.setToolTip("Drag to choose a Z target. Release to move.")
+        self.z_slider.sliderPressed.connect(self.begin_z_drag)
+        self.z_slider.sliderMoved.connect(self.update_z_label)
+        self.z_slider.target_released.connect(self.commit_z_drag)
+        self.set_z_slider_range(self.args)
+        layout.addWidget(self.z_slider)
+        self.z_range = label(muted=True, wrap=True)
+        layout.addWidget(self.z_range)
+        jogs = QGridLayout()
+        axes = "zxy" if getattr(self.args, "allow_jog", False) and self.args.xy_bounds else "z"
+        for row, axis in enumerate(axes):
+            for col, sign in enumerate((-1, 1)):
+                control = button(
+                    axis.upper() + (" −" if sign < 0 else " +"),
+                    lambda checked=False, a=axis, s=sign: self.stage.jog(a, s, self.camera_live()),
+                    enabled=False,
+                )
+                if axis != "z":
+                    control.setToolTip(f"Jog {axis.upper()} by {self.args.xy_step_mm:g} mm")
+                jogs.addWidget(control, row, col)
+                self.jog_buttons.append((axis, control))
+        self.z_setup_button = button("Set Z bounds", self.configure_z, enabled=False)
+        jogs.addWidget(self.z_setup_button, 0, 2)
+        layout.addLayout(jogs)
+        stage_actions = QHBoxLayout()
+        self.rotation_button = button("Rotate stage…", self.request_rotation, enabled=False)
+        self.stage_reconnect_button = button("Reconnect stage", self.reconnect_stage, enabled=False)
+        stage_actions.addWidget(self.rotation_button)
+        stage_actions.addWidget(self.stage_reconnect_button)
+        layout.addLayout(stage_actions)
         self.stage_text = label("Reading stage position", muted=True, wrap=True)
         layout.addWidget(self.stage_text)
-        self.stage_reconnect_button = button("Reconnect stage", self.reconnect_stage, enabled=False)
-        layout.addWidget(self.stage_reconnect_button)
-        self.rotation_button = button("Rotate stage\u2026", self.request_rotation, enabled=False)
-        layout.addWidget(self.rotation_button)
+
+        frame, layout = panel("Optics")
+        stack.addWidget(frame)
         self.active_objective = label("Objective unavailable", wrap=True)
         self.objective_selector = QComboBox()
         self.objective_selector.setAccessibleName("Objective")
@@ -440,31 +541,11 @@ class Viewer(QWidget):
         self.objective_selector.activated.connect(self.select_objective)
         layout.addWidget(self.active_objective)
         layout.addWidget(self.objective_selector)
-        axes = "xyz" if getattr(self.args, "allow_jog", False) and self.args.xy_bounds else "z"
-        jogs = QGridLayout()
-        for row, axis in enumerate(axes):
-            for col, sign in enumerate((-1, 1)):
-                control = button(
-                    axis.upper() + (" −" if sign < 0 else " +"),
-                    lambda checked=False, a=axis, s=sign: self.stage.jog(a, s, self.camera_live()),
-                    enabled=False,
-                )
-                jogs.addWidget(control, row, col)
-                self.jog_buttons.append((axis, control))
-        layout.addLayout(jogs)
-        self.z_setup_button = button("Set Z bounds", self.configure_z, enabled=False)
-        layout.addWidget(self.z_setup_button)
-        self.z_label = label("Z target", muted=True)
-        layout.addWidget(self.z_label)
-        self.z_slider = ZSlider(Qt.Orientation.Horizontal)
-        self.z_slider.setAccessibleName("Z target in micrometres")
-        self.z_slider.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.z_slider.setEnabled(False)
-        self.z_slider.sliderPressed.connect(self.begin_z_drag)
-        self.z_slider.sliderMoved.connect(self.update_z_label)
-        self.z_slider.target_released.connect(self.commit_z_drag)
-        self.set_z_slider_range(self.args)
-        layout.addWidget(self.z_slider)
+        self.optics_text = label("Waiting for optical readback", muted=True, wrap=True)
+        self.optics_text.setToolTip(
+            "Use the microscope controls or the existing ff.cmd aperture and illumination commands to change these settings."
+        )
+        layout.addWidget(self.optics_text)
 
     def start(self):
         self.reconnect()
@@ -499,14 +580,11 @@ class Viewer(QWidget):
         position = reading["rotation_deg"] if code == 3 else reading["rotation_native"]
         units = "degrees" if code == 3 else "native Tango units"
         limits = self.stage.rotation_bounds()
-        prompt = f"Current position {position:.4f}. Enter one absolute target in {units}."
-        if limits:
-            prompt += f"\nRange {limits[0]:g} to {limits[1]:g}."
-        value, chosen = QInputDialog.getText(self, "Rotate stage", prompt, text=f"{position:.4f}")
-        if not chosen:
+        dialog = RotationDialog(self, position, units, limits)
+        if dialog.exec() != QDialog.DialogCode.Accepted:
             return
         try:
-            target = float(value)
+            target = float(dialog.target.text())
             if not math.isfinite(target):
                 raise ValueError
         except ValueError:
@@ -633,6 +711,7 @@ class Viewer(QWidget):
         if self.closing or not self.z_setup_available():
             return
         self.stage.close()
+        self.last_z_move = None
         self.stage = open_stage(self.context, self.args, self.evidence, default_z=True)
         self.message.setText("Reading Nikon and Tango positions.")
 
@@ -656,7 +735,10 @@ class Viewer(QWidget):
         self.z_drag_start = self.z_slider.value() if self.z_slider.isEnabled() else None
 
     def update_z_label(self, value):
-        self.z_label.setText(f"Z target  {self.z_origin+value/self.z_scale:.3f} µm")
+        target = self.z_origin + value / self.z_scale
+        actual = self.stage.latest.get("z")
+        change = f" ({target - actual:+.3f} µm)" if actual is not None else ""
+        self.z_label.setText(f"Z target  {target:.3f} µm{change}")
 
     def commit_z_drag(self, value):
         start, self.z_drag_start = self.z_drag_start, None
@@ -863,10 +945,14 @@ class Viewer(QWidget):
 
     def update_stage(self, live):
         previous = self.stage.latest
-        self.stage_text.setText(self.stage.tick(live))
+        self.stage_text.setText(self.stage.tick(live, show_position=False))
         current = self.stage.latest
         if current is not previous and current:
             self.observe_objective(current)
+            move = current.get("move")
+            if move and move["axis"] in ("z", "z_target"):
+                self.last_z_move = move
+        self.update_position_readback(current or {})
         if (self.pending_switch and current and live and not self.control_pending
                 and current.get("objective_slot") == self.pending_switch["target"]
                 and not (self.stage.queued_jog or isinstance(self.stage.pending, tuple))):
@@ -882,18 +968,69 @@ class Viewer(QWidget):
         notice = self.stage.rotation_notice()
         self.rotation_button.setEnabled(live and idle)
         self.rotation_button.setText("Rotation status…" if notice else "Rotate stage…")
-        self.rotation_button.setToolTip(notice or "Enter one absolute rotary target")
+        self.rotation_button.setToolTip(notice or "Set a rotary target with the dial or numeric entry")
         for axis, control in self.jog_buttons:
             control.setEnabled(live and idle and self.stage.ready(axis))
         ready = live and idle and self.stage.ready("z")
         if not ready:
             self.z_drag_start = None
-            self.z_label.setText("Z target")
         self.z_slider.setEnabled(ready)
         if ready and self.z_drag_start is None:
             value = round((self.stage.latest["z"]-self.z_origin)*self.z_scale)
             self.z_slider.setValue(max(self.z_slider.minimum(), min(self.z_slider.maximum(), value)))
-            self.update_z_label(self.z_slider.value())
+        self.update_z_feedback(live, current or {})
+
+    def update_position_readback(self, reading):
+        xy = reading.get("xy")
+        z = reading.get("z")
+        angle = reading.get("rotation_deg")
+        native = reading.get("rotation_native")
+        r_text = f"{angle:.3f}°" if angle is not None else f"{native:.3f} native" if native is not None else "—"
+        values = (
+            f"{xy[0]:.4f}" if xy is not None else "—",
+            f"{xy[1]:.4f}" if xy is not None else "—",
+            f"{z:.3f}" if z is not None else "—",
+            r_text,
+        )
+        for field, value in zip(self.coordinates.values(), values):
+            field.setText(value)
+        optics = reading.get("optics")
+        if optics:
+            mode = {1: "Brightfield", 2: "Darkfield"}.get(optics["observation_mode"], "Mode unknown")
+            text = f'{mode}  ·  {optics["aperture_mm"]:g} mm aperture  ·  Cassette {optics["cassette_position"]}'
+        else:
+            text = "Mode and aperture readback unavailable"
+        self.optics_text.setText(text)
+
+    def update_z_feedback(self, live, reading):
+        bounds = self.args.z_bounds
+        self.z_range.setText(
+            f"{bounds[0]:g} to {bounds[1]:g} µm  ·  Step {self.args.z_step_um:g} µm"
+            if bounds else "Set the Z bounds to enable focus movement."
+        )
+        if self.z_drag_start is not None:
+            return
+        action = self.stage.queued_jog or self.stage.pending
+        if isinstance(action, tuple) and action[0] == "z_target":
+            text = f"Moving to {action[1]:.3f} µm"
+        elif isinstance(action, tuple) and action[0] == "z":
+            text = "Z jog in progress"
+        elif reading.get("z") is None:
+            text = "Waiting for Nikon Z"
+        elif reading.get("motion_fault"):
+            text = "Z locked after a stage fault"
+        elif bounds and not bounds[0] <= reading["z"] <= bounds[1]:
+            text = "Current Z is outside the configured bounds"
+        elif not live:
+            text = "Z movement requires a live preview"
+        elif self.last_z_move and "actual" in self.last_z_move:
+            move = self.last_z_move
+            text = f'Last move  {move["target"]:.3f} → {move["actual"]:.3f} µm (measured)'
+        elif bounds and self.stage.ready("z"):
+            text = "Drag to set target Z"
+        else:
+            text = "No Z move pending"
+        self.z_label.setText(text)
 
     def tick(self):
         tick_started = time.perf_counter()

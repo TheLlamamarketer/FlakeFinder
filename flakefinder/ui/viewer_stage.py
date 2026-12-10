@@ -347,7 +347,7 @@ class StageMonitor:
                     and time.monotonic()-self.latest['sampled_monotonic_s'] < 2.
                     and (name != 'z' or self.z_bounds_notice() is None))
 
-    def tick(self, camera_live):
+    def tick(self, camera_live, *, show_position=True):
         if not self.process.is_alive():
             return 'Stage worker stopped. Reopen the viewer after checking the controller.'
         now = time.monotonic()
@@ -403,9 +403,14 @@ class StageMonitor:
             steps.append(f"XY step {self.config['xy_step']:g} mm")
         if self.config['z_bounds']:
             steps.append(self.z_bounds_notice() or f"Z step {self.config['z_step']:g} um")
+        position = [xy_text, z_text] if show_position else []
+        if not show_position and z is None and self.latest['errors'].get('z'):
+            position.append(z_text)
         if self.latest['move'] and 'error' in self.latest['move']:
-            return f"{xy_text}  |  {z_text}  |  Jog stopped: {self.latest['move']['error']}"
-        return '  |  '.join([xy_text,z_text,state,*steps])
+            return '  |  '.join([*position, f"Jog stopped: {self.latest['move']['error']}"])
+        if not show_position:
+            steps = [step for step in (self.z_bounds_notice(),) if step]
+        return '  |  '.join([*position, state, *steps])
 
     def send(self, action, now):
         if isinstance(action,tuple):
