@@ -76,10 +76,12 @@ def replay(root,out):
             estimates["physical-gold-shadow"] = dict(accepted=False,flags=[str(exc)])
         for model,fit in estimates.items():
             value=fit.get("z_um")
+            channel_rms = fit.get("rms_rgb_normalized", [None]*3)
             rows.append(dict(group=group,site=site,source=path.relative_to(root).as_posix(),model=model,
                              true_relative_z_um=float(truth),estimate_um=value,accepted=fit["accepted"],
                              absolute_error_um=None if value is None else abs(value-truth),
                              flags="; ".join(fit["flags"]),weights_rgb=fit.get("weights_rgb"),
+                             rms_r=channel_rms[0], rms_g=channel_rms[1], rms_b=channel_rms[2],
                              prior_live_trial=previous))
     write_rows(out/"measurements.csv",rows)
     summary=[]
@@ -91,11 +93,17 @@ def replay(root,out):
             selected=[r for r in rows if r["model"]==model and filter_row(r)]
             accepted=[r["absolute_error_um"] for r in selected if r["accepted"]]
             available=[r["absolute_error_um"] for r in selected if r["estimate_um"] is not None]
+            channel_rms = {}
+            for channel in "rgb":
+                key = f"rms_{channel}"
+                scores = [row[key] for row in selected if row[key] is not None]
+                channel_rms[f"mean_{key}"] = float(np.mean(scores)) if scores else None
             summary.append(dict(cohort=cohort,model=model,count=len(selected),rejected=len(selected)-len(accepted),
                 rejection_rate=1-len(accepted)/len(selected),
                 accepted_mae_um=float(np.mean(accepted)) if accepted else None,
                 all_predictions_mae_um=float(np.mean(available)) if available else None,
-                out_of_range_accepted=sum(abs(r["true_relative_z_um"])>.65 and r["accepted"] for r in selected)))
+                out_of_range_accepted=sum(abs(r["true_relative_z_um"])>.65 and r["accepted"] for r in selected),
+                **channel_rms))
     write_rows(out/"summary.csv",summary)
     write_json(out/"summary.json",summary)
 

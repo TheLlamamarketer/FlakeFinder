@@ -5,6 +5,8 @@ from dataclasses import asdict
 from hashlib import sha256
 import itertools
 from pathlib import Path
+import re
+import subprocess
 from shutil import copy2
 import uuid
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -227,14 +229,16 @@ def diffraction(folder, result, out, *, spectral_responses=None):
     from flakefinder.optics.directional import camera_normal_geometry
     calibration = ASSETS/"research-physical-dec07.json"
     scale = {}
-    if calibration.is_file():
+    if calibration.is_file() and result["context"]["objective"] == 50:
         matrix = np.asarray(read(calibration)["matrix"])
         _,pitch = camera_normal_geometry(matrix,[e.normal_xy for e in edges])
         scale.update(pixel_to_stage_um=matrix,distance_normal_um=pitch[:,None]*DISTANCE)
     np.savez_compressed(out/"rgb-profiles.npz", raw_dn=profile, clipping_fraction=np.asarray(clips,np.float32),
                         relative_z_um=z, measured_z_um=[f["z_um"] for f in frames],
                         commanded_z_um=[f["target_um"] for f in frames], distance_px=DISTANCE,
-                        source_file=[f["path"] for f in frames],**scale)
+                        source_file=[f["path"] for f in frames],
+                        negative_plateau_dn=np.nanmedian(profile[:, :, :10, :], axis=2),
+                        positive_plateau_dn=np.nanmedian(profile[:, :, -10:, :], axis=2), **scale)
     write_json(out/"edges.json", [asdict(e) for e in edges])
     heights, index = np.unique(z,return_inverse=True)
     means = np.stack([profile[index==j].mean(0) for j in range(len(heights))])
@@ -256,6 +260,8 @@ def diffraction(folder, result, out, *, spectral_responses=None):
     write_rows(out/"fringes.csv",metrics)
     prediction_status = "unavailable"
     try:
+        if result["context"]["objective"] != 50:
+            raise ValueError("No matching objective-specific physical calibration")
         from flakefinder.optics.research_physical import flake_profiles, spectral_weights
         waves, weights, spectral_method = spectral_weights(result["context"]["illumination"], spectral_responses)
         if is_cross:
@@ -359,6 +365,34 @@ def comparison(fig_path, samples):
     pyplot().close(fig)
 
 
+def stationary_cross(images, out, z_um):
+    from flakefinder.optics.edge_profiles import cross_edges
+    from flakefinder.optics.research_autofocus import query_geometry
+
+    center = images[0]
+    edges = cross_edges(center, channel=1)
+    if len(edges) < 4:
+        try:
+            edges = query_geometry(center, DISTANCE, with_edges=True)
+        except ValueError:
+            return dict(profile_status="No qualified cross edge")
+    profiles, clipping = zip(*(zip(*(sample(image, edge, DISTANCE) for edge in edges)) for image in images))
+    raw = np.asarray(profiles, np.float32)
+    write_json(out / "edges.json", [asdict(edge) for edge in edges])
+    negative, positive = np.nanmedian(raw[:, :, :10], axis=2), np.nanmedian(raw[:, :, -10:], axis=2)
+    np.savez_compressed(out / "in-focus-profiles.npz", raw_dn=raw, clipping_fraction=np.asarray(clipping),
+                        measured_z_um=z_um, distance_px=DISTANCE, negative_plateau_dn=negative,
+                        positive_plateau_dn=positive)
+    rows = []
+    for index, edge in enumerate(edges):
+        for c, channel in enumerate("RGB"):
+            rows.append(dict(edge=edge.name, channel=channel, negative_dn=float(np.nanmean(negative[:, index, c])),
+                             positive_dn=float(np.nanmean(positive[:, index, c])), **fringe_metrics(
+                                 DISTANCE, np.mean(raw[:, index, :, c], axis=0))))
+    write_rows(out / "in-focus-fringes.csv", rows)
+    return dict(profile_status="measured", segments=len(edges))
+
+
 def replay(root, out, *, spectral_responses=None, full_diffraction_rois=False):
     notes, layer_rows, separability, autofocus = [], [], [], []
     for manifest_path in sorted(root.glob("*/*/manifest.json")):
@@ -380,7 +414,8 @@ def replay(root, out, *, spectral_responses=None, full_diffraction_rois=False):
             write_json(target/filename,journal)
             write_json(target/"result.json",result)
             write_json(target/"reference-bracket.json",read(base/result["reference_path"]/"stack.json"))
-            for k in ("observation.json","preflight.json","aperture/aperture.json"):
+            for k in ("observation.json", "preflight.json", "surface-first.json", "aperture/aperture.json",
+                      "exposure-group.json", "initial-autofocus/adaptive.json"):
                 source = base/entry["attempt"]/k
                 if source.is_file():
                     write_json(target/Path(k).name,read(source))
@@ -401,13 +436,23 @@ def replay(root, out, *, spectral_responses=None, full_diffraction_rois=False):
                     read_errors.append(dict(original=source.relative_to(root).as_posix(), error=str(exc)))
             write_json(target/"images.json",image_index)
             row = dict(experiment=experiment, site=site, step=name, exposure_us=result["exposure_us"],
-                       aperture_mm=ctx["optics"]["aperture_mm"], reference_focus_um=result["reference_focus_um"])
+                       aperture_mm=ctx["optics"]["aperture_mm"], reference_focus_um=result["reference_focus_um"],
+                       mounting_id=ctx.get("mounting_id"), surface_error_um=ctx.get("surface_error_um"))
+            if (target / "adaptive.json").is_file():
+                adaptive = read(target / "adaptive.json")
+                row.update(autofocus_status=adaptive["status"], autofocus_residual_um=adaptive["residual_um"],
+                           autofocus_images=adaptive["image_count"], autofocus_elapsed_s=adaptive["elapsed_s"])
             if read_errors:
                 write_json(target/"image-errors.json", read_errors)
                 row["image_read_errors"] = len(read_errors)
             try:
                 if stack:
                     row.update(diffraction(folder,result,target,spectral_responses=spectral_responses))
+                    if experiment == "bf-df-stack":
+                        distance = min(abs(f["z_um"] - result["reference_focus_um"]) for f in frames)
+                        selected = [read_image(recorded_image(folder, f)) for f in frames
+                                    if abs(f["z_um"] - result["reference_focus_um"]) <= distance + 1e-8]
+                        bfdf.append((name, np.mean(selected, axis=0)))
                 else:
                     images = np.stack([read_image(recorded_image(folder,f)) for f in frames])
                     if experiment == "layers":
@@ -419,12 +464,20 @@ def replay(root, out, *, spectral_responses=None, full_diffraction_rois=False):
                                                        for r in csv.DictReader(stream))
                     elif experiment == "bf-df":
                         bfdf.append((name,images.mean(0)))
+                    elif experiment == "aperture-cross":
+                        row.update(stationary_cross(images, target, [f["z_before_um"] for f in frames]))
                     elif experiment == "transfer":
                         for trial in sorted(folder.glob("trial-*/adaptive.json")):
                             trial_target = target/trial.parent.name
                             write_json(trial_target/"adaptive.json",read(trial))
-                            for native in sorted(trial.parent.glob("*.png")):
-                                copy2(native, trial_target/native.name)
+                            for native in sorted(trial.parent.rglob("*")):
+                                if native.suffix.lower() in (".png", ".tif", ".json"):
+                                    dest = trial_target / native.relative_to(trial.parent)
+                                    dest.parent.mkdir(parents=True, exist_ok=True)
+                                    if native.suffix.lower() == ".tif":
+                                        to_png(native, dest.with_suffix(".png"))
+                                    elif not dest.exists():
+                                        copy2(native, dest)
                         from flakefinder.optics.research_autofocus import evaluate_series
                         autofocus.extend(evaluate_series(images,frames,ctx,site,target))
             except Exception as exc:
@@ -440,11 +493,75 @@ def replay(root, out, *, spectral_responses=None, full_diffraction_rois=False):
     return notes
 
 
+def campaign_figures(campaign, out):
+    """Render saved physical locations and conditional plane uncertainty."""
+    products = out / "spatial-review"
+    positions = []
+    for path in sorted((campaign / "mosaics").glob("*/run.json")):
+        run = read(path)
+        if run["status"] == "complete" and "registration" in run:
+            positions.append(dict(site=path.parent.name, xy_mm=run["plan"]["start"]["stage_mm"],
+                                  mounting_id=run["configuration"]["mounting_id"],
+                                  image=(path.parent / run["registration"]["image"]).relative_to(campaign).as_posix()))
+    for path in sorted((campaign / "mounts").glob("*/mount.json")):
+        mount = read(path)
+        if mount["status"] != "complete":
+            continue
+        model, scope = mount["surface"], mount["coverage"]
+        rows = mount["surface_sites"]
+        xy = np.array([row["xy"] for row in rows])
+        low, high = xy.min(0), xy.max(0)
+        x, y = np.meshgrid(np.linspace(low[0],high[0],60), np.linspace(low[1],high[1],60))
+        design = np.stack((x-model["origin_xy"][0], y-model["origin_xy"][1], np.ones_like(x)), axis=-1)
+        hull = np.asarray(scope)
+        covered = np.all(np.stack((x,y),axis=-1) @ hull[:,:2].T + hull[:,2] <= 1e-8, axis=-1)
+        predicted = design @ model["coefficients"]
+        sigma = np.sqrt(np.maximum(0, np.einsum("...i,ij,...j->...", design, model["covariance"], design)))
+        products.mkdir(exist_ok=True)
+        name = path.parent.name
+        np.savez_compressed(products / f"{name}-surface.npz", x_mm=x, y_mm=y, z_um=predicted,
+                            conditional_sigma_um=sigma, covered=covered, edge_xy_mm=xy,
+                            edge_z_um=[row["z"] for row in rows], inlier=model["inliers"])
+        fig, axes = pyplot().subplots(1,2,figsize=(10,4),layout="constrained")
+        for ax, samples, title in zip(axes, (predicted, sigma), ("Focus height", "Conditional uncertainty"), strict=True):
+            mesh = ax.pcolormesh(x, y, np.ma.masked_where(~covered,samples), shading="auto")
+            fig.colorbar(mesh, ax=ax, label="?m")
+            accepted = np.asarray(model["inliers"])
+            ax.scatter(*xy[accepted].T, s=12, c="white", edgecolor="black")
+            ax.scatter(*xy[~accepted].T, s=22, marker="x", c="red")
+            ax.set(xlabel="Tango X (mm)", ylabel="Tango Y (mm)", title=title, aspect="equal")
+        fig.savefig(products / f"{name}-surface.png",dpi=145)
+        pyplot().close(fig)
+        directory = path.parent / mount["id"] / mount.get("outline_path", "outline")
+        source, layout = directory / "mosaic.png", directory / "targets.json"
+        if not (source.is_file() and layout.is_file()):
+            continue
+        geometry = read(layout)["layout"]
+        image = cv2.imdecode(np.fromfile(source, dtype=np.uint8), cv2.IMREAD_UNCHANGED)
+        if image is None:
+            continue
+        pixels = cv2.cvtColor(image, cv2.COLOR_BGRA2RGBA if image.shape[2] == 4 else cv2.COLOR_BGR2RGB)
+        left, top = np.asarray(geometry["top_left_xy_um"]) / 1000
+        pitch = geometry["um_per_preview_pixel"] / 1000
+        related = [row for row in positions if row["mounting_id"] == mount["id"]]
+        fig, ax = pyplot().subplots(figsize=(9,7),layout="constrained")
+        ax.imshow(pixels, extent=(left,left+pixels.shape[1]*pitch,top-pixels.shape[0]*pitch,top))
+        for row in related:
+            u, v = row["xy_mm"]
+            ax.plot(u,v,marker="+",color="gold")
+            ax.annotate(row["site"], (u,v), xytext=(5,4), textcoords="offset points", color="gold")
+        ax.set(xlabel="Tango X (mm)", ylabel="Tango Y (mm)", title=f"{name} microscopy overview")
+        fig.savefig(products / f"{name}-microscopy-overview.png",dpi=145)
+        pyplot().close(fig)
+        write_json(products / f"{name}-microscopy-overview.json", dict(geometry=geometry, positions=related,
+                   original_overview=source.relative_to(campaign).as_posix()))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--campaign",default="2026-12-09")
     p.add_argument("--dry-run",action="store_true")
-    p.add_argument("--full-diffraction-rois",action="store_true",
+    p.add_argument("--full-diffraction-rois", "--full-rois", action="store_true",
                    help="Include every diffraction-stack ROI as an individually lossless PNG")
     p.add_argument("--spectral-response", type=Path, help="JSON with measured filter, lamp and RGB curves by band")
     args = p.parse_args(argv)
@@ -452,8 +569,9 @@ def main(argv=None):
     if args.spectral_response is not None:
         from flakefinder.optics.research_physical import spectral_weights
         responses = read(args.spectral_response)
-        if not isinstance(responses,dict) or not responses or set(responses)-{"broadband","560-nm"}:
-            p.error("Spectral response must provide the broadband or 560-nm keys")
+        if not isinstance(responses,dict) or not responses or any(
+                band != "broadband" and not re.fullmatch(r"[0-9]{3}-nm", band) for band in responses):
+            p.error("Spectral response keys are broadband or nominal wavelengths such as 560-nm")
         try:
             for band in responses:
                 spectral_weights(band,responses)
@@ -465,8 +583,8 @@ def main(argv=None):
         print(f"Would replay completed manifests in {campaign} and include {policy}")
         return 0
     manifests = sorted(campaign.glob("*/*/manifest.json"))
-    if not manifests:
-        p.error(f"No experiment manifests at {campaign}")
+    if not manifests and not (campaign / "mounts").exists() and not (campaign / "storage-benchmarks").exists():
+        p.error(f"No campaign evidence at {campaign}")
     output = campaign/"exports"/uuid.uuid4().hex[:8]
     tree = output/"optical-research"
     tree.mkdir(parents=True)
@@ -484,7 +602,55 @@ def main(argv=None):
                     if partial.is_file():
                         relative = partial.relative_to(campaign)
                         write_json(tree/"partial-attempts"/relative,read(partial))
+    included = []
+    for group in ("mounts", "storage-benchmarks", "mosaics", "flatfield", "objective-transfer", "bf-df", "bf-df-stack"):
+        for path in sorted((campaign/group).rglob("*")):
+            if not path.is_file() or path.suffix.lower() not in (".json", ".png", ".csv", ".npz"):
+                continue
+            relative = path.relative_to(campaign)
+            summaries = {"objective-transfer":"objective-offsets.json", "bf-df":"mode-offset.json",
+                         "bf-df-stack":"mode-offset.json"}
+            if group in summaries and path.name != summaries[group]:
+                continue
+            if group == "mounts" and any(part in ("edge", "overview") for part in relative.parts):
+                continue
+            dest = tree / "campaign" / relative
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            copy2(path, dest)
+            included.append(relative.as_posix())
+    tiles = []
+    for journal in sorted((campaign / "mosaics").glob("*/run.json")):
+        for tile in read(journal)["tiles"]:
+            for name in tile["images"]:
+                source = journal.parent / name
+                relative = source.relative_to(campaign)
+                output_tile = (tree / "campaign" / relative).with_suffix(".png")
+                row = dict(original=relative.as_posix())
+                try:
+                    output_tile.parent.mkdir(parents=True, exist_ok=True)
+                    to_png(source, output_tile)
+                    row["exported"] = output_tile.relative_to(tree).as_posix()
+                except (OSError, ValueError) as exc:
+                    row["error"] = str(exc)
+                tiles.append(row)
     notes = replay(campaign,tree,spectral_responses=responses,full_diffraction_rois=args.full_diffraction_rois)
+    campaign_figures(campaign, tree)
+    sources = {row["original"] for row in tiles if "exported" in row}
+    for path in tree.glob("*/*/*/images.json"):
+        sources.update(row["original"] for row in read(path))
+    excluded = [path.relative_to(campaign).as_posix() for path in sorted(campaign.rglob("*.tif"))
+                if path.relative_to(campaign).parts[0] != "exports"
+                and path.relative_to(campaign).as_posix() not in sources]
+    write_json(tree/"export-scope.json", dict(additional_campaign_files=included, mosaic_tiles=tiles,
+               excluded_native_tiffs=excluded,
+               note="Original TIFF containers remain local. Per-condition images.json identifies losslessly converted ROIs."))
+    repo = Path(__file__).resolve().parents[2]
+    try:
+        version = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True,
+                                          stderr=subprocess.DEVNULL).strip()
+    except (OSError, subprocess.CalledProcessError):
+        version = None
+    write_json(tree/"source-revision.json", dict(git_head=version))
     write_json(tree/"analysis.json",notes)
     ref = tree/"calibration"
     for path in sorted(ASSETS.glob("research-*")):

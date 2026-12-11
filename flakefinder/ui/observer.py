@@ -198,6 +198,14 @@ def show():
             reading.append(f'Z {z["value"]:.3f} um ({max(0., now-z["read_unix"]):.1f} s old)')
         if "objective" in readbacks:
             reading.append(f'{readbacks["objective"]["value"]["magnification"]:g}x')
+        prediction = readbacks.get("surface_prediction", {}).get("value")
+        if prediction and prediction.get("predicted_z_um") is not None:
+            reading.append(f'Predicted Z {prediction["predicted_z_um"]:.2f} um')
+        optics = readbacks.get("optics", {}).get("value")
+        if optics:
+            mode = {1: "BF", 2: "DF"}.get(optics.get("observation_mode"), "Mode unknown")
+            aperture = optics.get("aperture_mm")
+            reading.append(f'{mode}  |  {aperture:g} mm iris' if aperture is not None else mode)
         pose.set(" | ".join(reading) or "No stage readback recorded")
         key = (uid, preview["stamp"]) if preview else None
         if key != last_frame:

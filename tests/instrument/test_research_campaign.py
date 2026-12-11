@@ -1,0 +1,233 @@
+﻿import numpy as np
+import pytest
+
+from flakefinder.analysis.research_storage import measure
+from flakefinder.imaging.images import write_tiff
+from flakefinder.workflows import optical_research, research_mosaic, research_mount
+
+
+def test_apertures_and_wide_sampling():
+    assert optical_research.aperture_sequence("full", (1.1, 2.1), return_reference=True) == [1.2, 1.6, 2., 2.1, 1.2]
+    assert optical_research.aperture_sequence([1.2, 2., "max", 2.], (1., 2.)) == [1.2, 2.]
+    with pytest.raises(ValueError, match="outside measured limits"):
+        optical_research.aperture_sequence([2.4], (1., 2.))
+    heights = optical_research.wide_positions(20., (9.5, 28.))
+    assert heights[0] == 10. and heights[-1] == 28.
+    assert 18.8 in heights and 18.7 not in heights and 18.5 in heights
+
+
+def test_mount_prediction_and_route_validation():
+    mount = dict(rotation=4., rotation_unit=2, xy_bounds_mm=[[0., 10.], [0., 10.]],
+                 coverage=[[-1.,0.,2.],[1.,0.,-8.],[0.,-1.,2.],[0.,1.,-8.]],
+                 surface=dict(origin_xy=[5.,5.], coefficients=[.1,.2,600.],
+                              covariance=(np.eye(3)*.0004).tolist()),
+                 optical_focus={"50:1":dict(xy_offset_mm=[0.,0.], z_offset_um=0., sigma_um=.05,
+                                            z_bounds_um=[590.,610.]),
+                                "100:1":dict(xy_offset_mm=[.1,.2], z_offset_um=-3., sigma_um=.07,
+                                            z_bounds_um=[590.,610.])})
+    pose = dict(stage_mm=[5.1,5.2],stage_rotation_deg=4.,stage_rotation_unit_code=2)
+    result = research_mount.prediction(mount, pose, 100, 1)
+    assert result["predicted_z_um"] == pytest.approx(597.)
+    assert result["prediction_sigma_um"] == pytest.approx(np.sqrt(.07**2+.02**2))
+    assert research_mount.prediction(mount, pose, 100, 2)["status"] == "unmeasured_optical_offset"
+    with pytest.raises(RuntimeError, match="Rotation"):
+        research_mount.prediction(mount, dict(pose, stage_rotation_deg=5.), 50, 1)
+    with pytest.raises(RuntimeError, match="outside"):
+        research_mount.prediction(mount, dict(pose, stage_mm=[9., 9.]), 50, 1)
+    args = np.array([4.,5.]), np.eye(2)*.1, np.array([2880,2048])
+    route = research_mosaic.targets(*args, None, True)
+    assert len(route) == 10
+    assert np.array_equal(route[0][1], route[-1][1])
+    assert len(research_mosaic.targets(*args, [500.,500.], False)) > 1
+
+
+def test_storage_preserves_metadata_and_uint16(tmp_path):
+    image = np.arange(32*32*3, dtype=np.uint16).reshape((32,32,3))
+    original = tmp_path / "source.tif"
+    write_tiff(original, image, dict(exposure_us=2500, gain=200))
+    rows = list(measure(original, tmp_path))
+    assert {row["codec"] for row in rows} == {"png-3", "tiff-deflate", "npz"}
+    assert all(row["pixels_equal"] and row["metadata_equal"] for row in rows)
+    assert original.is_file()
+
+
+def test_synthetic_initialization_resumes_after_overview(tmp_path, monkeypatch):
+    from contextlib import contextmanager
+    import sqlite3
+    from types import SimpleNamespace
+    from flakefinder.imaging.images import write_json
+
+    monkeypatch.setenv("FLAKEFINDER_DATA", str(tmp_path))
+    state = dict(mag=5, z=20., stage_mm=[5., 5.], frame=0)
+    frame_wh = np.array([256, 256])
+    pixels = np.full((256,256,3), 90, dtype=np.uint8)
+
+    def frame():
+        state["frame"] += 1
+        return SimpleNamespace(pixels=pixels, metadata=dict(exposure_mode=2, trigger_mode=0,
+                              sdk_image_info_hex="00"*256, frame_number=state["frame"]))
+
+    def pose():
+        return dict(stage_mm=list(state["stage_mm"]), z_um=state["z"], stage_rotation_deg=1.,
+                    stage_rotation_unit_code=2)
+
+    lenses = {5:1, 50:4}
+    owner = SimpleNamespace(Nosepiece=SimpleNamespace(Objectives=[SimpleNamespace(Position=slot, Magnification=mag)
+                            for mag, slot in lenses.items()]), Presets=SimpleNamespace(ObservationMode=1))
+    device = SimpleNamespace(owner=owner, args=SimpleNamespace())
+    stage = SimpleNamespace(position_native=lambda: list(state["stage_mm"]))
+
+    @contextmanager
+    def instruments(*_, **__):
+        yield SimpleNamespace(fresh_frame=frame), device, pose, lambda: None, stage
+
+    def jog(_, axis, delta, bounds):
+        state["stage_mm"][axis] += delta
+
+    def switch(_nose, _z, slots, source, target, _height):
+        state["mag"] = slots[target]
+        state["z"] += -10. if target == 4 else 10.
+
+    def outline(_db, _mount, _overview, out, **_):
+        out.mkdir()
+        points = ([3.,4.], [3.,6.], [4.,7.], [6.,7.], [7.,6.], [7.,4.], [6.,3.], [4.,3.])
+        edges, slots = [], []
+        for i, point in enumerate(points):
+            label = f"edge-{i}"
+            tangent = [0.,1.] if i in (0,1,4,5) else [1.,0.]
+            edges.append(dict(id=label, tangent_xy=tangent))
+            slots.append(dict(candidate=label, side=str(i//2), image_evidence=[
+                dict(id=label, status="supported", refined_xy_mm=point)]))
+        result = dict(approximate_xy_inside_outline=True, candidate_slots=slots)
+        write_json(out/"targets.json", dict(corners_xy_mm=[[3,3],[7,3],[7,7],[3,7]], edges=edges, alternatives=[]))
+        write_json(out/"initialization-plan.json", result)
+        return result
+
+    def bracket(_folder, *_args, **_kwargs):
+        height = 10. + .1 * (state["stage_mm"][0] - 5)
+        fit = dict(direction_difference_um=.04, forward=dict(sigma_um=.06), reverse=dict(sigma_um=.06))
+        return dict(height=height, selected_focus_curve="mock", focus={"mock":fit})
+
+    monkeypatch.setattr(research_mount, "FRAME_WH", frame_wh)
+    monkeypatch.setattr(research_mount, "NAV_TO_FIFTY_MM", np.zeros(2))
+    monkeypatch.setattr(research_mount, "attended", lambda: True)
+    monkeypatch.setattr(research_mount, "read_property", getattr)
+    monkeypatch.setattr(research_mount, "first_scene_frame", lambda *_: frame())
+    monkeypatch.setattr(research_mount, "grid", lambda *_a, **_: [(0, np.array([5.,5.]))])
+    monkeypatch.setattr(research_mount, "jog_xy", jog)
+    monkeypatch.setattr(research_mount, "switch_objective", switch)
+    monkeypatch.setattr(research_mount, "assess_edge", lambda *_a, **_: dict(status="supported", pixel=[128.,128.]))
+    monkeypatch.setattr(research_mount, "imaging_optics", lambda _: dict(observation_mode=1))
+    monkeypatch.setattr(research_mount.chip_initialization, "plan", outline)
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE mounts (id TEXT)")
+    monkeypatch.setattr(research_mount.sessions, "database", lambda: db)
+    monkeypatch.setattr(research_mount.sessions, "start", lambda *_: "test")
+    monkeypatch.setattr(research_mount.sessions, "register", lambda *_: None)
+    monkeypatch.setattr(optical_research, "instruments", instruments)
+    monkeypatch.setattr(optical_research, "read_active_objective", lambda _: (lenses[state["mag"]], state["mag"]))
+    monkeypatch.setattr(optical_research, "bounded_focus",
+                        lambda *_a, **_: dict(status="complete", verified=dict(readback_z_um=10.)))
+    monkeypatch.setattr(optical_research, "stack", bracket)
+    monkeypatch.setattr(optical_research, "focus_height", lambda journal: journal["height"])
+    answers = iter(([3,7,3,7],[2,8,2,8],[15,25],[5,15],[-10]))
+    monkeypatch.setattr(research_mount, "input_values", lambda *_: np.array(next(answers), float))
+
+    def stop_after_overview(prompt):
+        if prompt.startswith("Review"):
+            raise RuntimeError("simulated stop")
+
+    command = ["cross-chip", "--campaign", "init-fixture"]
+    monkeypatch.setattr(optical_research, "confirm", stop_after_overview)
+    with pytest.raises(RuntimeError, match="simulated stop"):
+        research_mount.main(command)
+    monkeypatch.setattr(optical_research, "confirm", lambda _: None)
+    assert research_mount.main(command) == 0
+    mount = research_mount.active_mount("init-fixture", "cross-chip")
+    assert len(mount["surface_sites"]) == 8
+    assert len(mount["attempts"]) == 8
+    mount_dir = research_mount.record_path("init-fixture", "cross-chip").parent
+    assert len(list(mount_dir.glob("*/overview/tile-*.tif"))) == 1
+    assert research_mount.prediction(mount, pose(), 50, 1)["predicted_z_um"] == pytest.approx(10.)
+
+
+def test_synthetic_native_mosaic_and_flatfield(tmp_path, monkeypatch):
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+    import cv2
+    from flakefinder.workflows import flatfield_review
+    from flakefinder.imaging.images import write_json
+
+    monkeypatch.setenv("FLAKEFINDER_DATA", str(tmp_path))
+    root = tmp_path / "research/mosaic-fixture"
+    mount = dict(id="fixture-mount", status="complete", rotation=4., rotation_unit=2,
+                 xy_bounds_mm=[[0.,10.],[0.,10.]],
+                 coverage=[[-1.,0.,0.],[1.,0.,-10.],[0.,-1.,0.],[0.,1.,-10.]],
+                 surface=dict(origin_xy=[5.,5.], coefficients=[0.,0.,10.],
+                              covariance=(np.eye(3)*.0004).tolist()),
+                 optical_focus={"50:1":dict(xy_offset_mm=[0.,0.], z_offset_um=0., sigma_um=.05,
+                                            z_bounds_um=[5.,15.])})
+    write_json(root / "mounts/flake-chip/mount.json", mount)
+    write_json(root / "mounts/active.json", dict(id=mount["id"]))
+    state = dict(z=10., xy=[5.,5.], index=0, motion=0)
+    pixels = np.random.default_rng(42).integers(50, 180, size=(128,128,3), dtype=np.uint8)
+
+    def frame():
+        state["index"] += 1
+        index = state["index"]
+        image = cv2.GaussianBlur(pixels, (0,0), .3+abs(state["z"]-10.)*2)
+        return SimpleNamespace(pixels=image, metadata=dict(exposure_mode=2, trigger_mode=0, roi_left=0,
+                              roi_top=0, exposure_us=40000, gain=100, mode=1, color=1, width=128, height=128,
+                              sdk_image_info_hex="00"*256, frame_number=index, sdk_end_time64=index*10))
+
+    def pose():
+        return dict(stage_mm=list(state["xy"]), z_um=state["z"], stage_rotation_deg=4.,
+                    stage_rotation_unit_code=2)
+
+    z = SimpleNamespace(args=SimpleNamespace(), owner=None)
+    def move(goal, *, expected_z):
+        assert z.args.z_min <= goal <= z.args.z_max
+        assert state["z"] == expected_z
+        state["z"] = goal
+        return goal
+
+    def jog(_xy, axis, delta, _bounds):
+        state["xy"][axis] += delta
+        state["motion"] += 1
+
+    z.move = move
+    xy = SimpleNamespace(position_native=lambda: list(state["xy"]))
+    @contextmanager
+    def instruments(_mag, **_):
+        yield SimpleNamespace(fresh_frame=frame, next_frame=frame), z, pose, lambda: (4,50), xy
+
+    optics = dict(observation_mode=1, aperture_mm=2., cassette_position=1)
+    monkeypatch.setattr(research_mosaic, "FRAME_WH", np.array([128,128]))
+    monkeypatch.setattr(research_mosaic, "attended", lambda: True)
+    monkeypatch.setattr(research_mosaic, "first_scene_frame", lambda *_: frame())
+    monkeypatch.setattr(research_mosaic, "verified_exposure", lambda *_, initial: initial)
+    monkeypatch.setattr(research_mosaic, "imaging_optics", lambda _: optics)
+    monkeypatch.setattr(research_mosaic, "jog_xy", jog)
+    monkeypatch.setattr(optical_research, "attended", lambda: True)
+    monkeypatch.setattr(optical_research, "instruments", instruments)
+    monkeypatch.setattr(optical_research, "confirm", lambda _: None)
+    monkeypatch.setattr(research_mosaic, "input_values", lambda _prompt, size:
+                        np.array([.5,0.,0.,.5] if size == 4 else [5.,15.]))
+    command = ["test-mosaic", "--mount", "flake-chip", "--objective", "50", "--size-um", "30", "30",
+               "--mode", "bf", "--campaign", "mosaic-fixture"]
+    assert research_mosaic.main(command) == 0
+    run = optical_research.read(root / "mosaics/test-mosaic/run.json")
+    assert run["status"] == "complete"
+    assert len(run["tiles"]) == 1
+    assert len(run["tiles"][0]["images"]) == 2
+    assert (root / "mosaics/test-mosaic" / run["registration"]["image"]).is_file()
+    old_index = state["index"]
+    assert research_mosaic.main(command) == 0
+    assert state["index"] == old_index
+
+    monkeypatch.setattr(flatfield_review, "evaluate", lambda *_: None)
+    assert optical_research.main(["flatfield","test-flat","--objective","50","--mount","flake-chip",
+                                  "--campaign","mosaic-fixture"]) == 0
+    run = optical_research.read(root / "flatfield/test-flat/run.json")
+    assert len(run["tiles"]) == 10 and state["motion"] > 0
+    assert sum(len(row["images"]) for row in run["tiles"]) == 30

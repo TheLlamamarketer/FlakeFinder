@@ -213,6 +213,25 @@ def loss_curve(model,values,angles,weights=None):
     return z,costs[choice,np.arange(len(z))],shifts[choice]
 
 
+def channel_residuals(model, values, angles, weights, z, shift):
+    """Report unweighted RMS on the same supported edges and shared registration."""
+    x = model.x
+    use = (x > x[0]+1.05) & (x < x[-1]-1.05)
+    normal = np.column_stack((np.cos(angles), np.sin(angles)))
+    corrected = x[use][None, :] - (normal @ shift)[:, None]
+    curves = model.predict(np.array([z]), angles)[0]
+    rms = []
+    for channel in range(values.shape[-1]):
+        supported = np.flatnonzero(weights[:, channel] > 0)
+        if not len(supported):
+            rms.append(None)
+            continue
+        residual = [np.interp(corrected[i], x, curves[i, :, channel]) - values[i, use, channel]
+                    for i in supported]
+        rms.append(float(np.sqrt(np.mean(np.square(residual)))))
+    return rms
+
+
 def noise_estimate(values):
     tails = np.concatenate((np.diff(values[:,:9],n=2,axis=-1),np.diff(values[:,-9:],n=2,axis=-1)),axis=-1)
     return float(max(.006,1.4826*np.median(abs(tails-np.median(tails)))/np.sqrt(6)))
@@ -291,6 +310,7 @@ def estimate(pixels,context,a=None,*,curves=False):
         fit.update(xy_correction_px=shifts[ix].tolist(),edges=len(rgb))
         if weights is not None:
             fit["weights_rgb"] = (weights.sum(0)/weights.sum()).tolist()
+            fit["rms_rgb_normalized"] = channel_residuals(model, values, angles, weights, z[ix], shifts[ix])
         if curves:
             possible = z[loss<=loss.min()+max(.1*loss.min(),fit["noise_normalized"]**2)]
             probes = {}
@@ -358,7 +378,8 @@ def evaluate_series(images,frames,context,site,output):
             result.append(dict(site=site,frame=frame["path"],model=model,reference_defocus_um=truth,
                                predicted_defocus_um=value,error_um=None if value is None else value-truth,
                                accepted=fit["accepted"],flags="; ".join(fit["flags"]),
-                               rms_normalized=fit.get("rms_normalized")))
+                               rms_normalized=fit.get("rms_normalized"),
+                               rms_rgb_normalized=fit.get("rms_rgb_normalized")))
     write_json(output/"autofocus-comparison.json",recorded)
     return result
 

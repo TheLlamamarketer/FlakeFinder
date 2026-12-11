@@ -9,6 +9,7 @@ import uuid
 from .workspace import roots
 
 OFFLINE_WORKFLOWS = {
+    'research-storage-benchmark': ('flakefinder.analysis.research_storage', None),
     'research-export': ('flakefinder.analysis.optical_research', None),
     'compact-images': ('flakefinder.analysis.compact_tiff_archive', None),
     'mosaic-repair': ('flakefinder.analysis.small_mosaic', 'repair'),
@@ -23,6 +24,8 @@ OFFLINE_WORKFLOWS = {
 
 LIVE_WORKFLOWS = {
     'research-acquire': ('flakefinder.workflows.optical_research', None),
+    'research-mosaic': ('flakefinder.workflows.research_mosaic', None),
+    'research-init': ('flakefinder.workflows.research_mount', None),
     'manual': ('flakefinder.diagnostics.cli', 'view'),
     'spectra': ('flakefinder.workflows.filter_reflectance', None),
     'flatfield': ('flakefinder.workflows.flatfield_profiles', 'capture-manual'),
@@ -193,9 +196,12 @@ def parser():
                            ('camera-series','Measure stationary exposure, gain, white balance, noise or stability'),
                            ('point','Record a stationary mounted sample and instrument pose'),
                            ('stack','Acquire the existing motion-envelope-checked single-site stack'),
+                           ('research-storage-benchmark','Verify lossless storage alternatives on saved TIFFs'),
                            ('research-export','Replay and archive saved optical research measurements'),
                            ('focus-stack','Acquire a standalone bounded focus stack'),
                            ('research-acquire','Run an attended optical research experiment'),
+                           ('research-mosaic','Acquire a reviewed native-frame research mosaic'),
+                           ('research-init','Initialize a reviewed research-chip mounting'),
                            ('cross-map','Acquire a reviewed cross grid'),
                            ('surface-survey','Acquire a reviewed sample-surface survey'),
                            ('camera-rate','Measure delivered full-frame rate at specified exposures'),
@@ -223,9 +229,18 @@ def main(argv=None, *, in_service=False):
         from importlib import import_module
         module, action = OFFLINE_WORKFLOWS[command]
         return import_module(module).main(([action] if action else []) + argv[1:]) or 0
-    if command=='research-acquire' and '--dry-run' in argv[1:]:
-        from .workflows.optical_research import main as research
-        return research(argv[1:])
+    if command in ('research-acquire', 'research-init', 'research-mosaic') and '--dry-run' in argv[1:]:
+        from importlib import import_module
+        module, _ = LIVE_WORKFLOWS[command]
+        return import_module(module).main(argv[1:])
+    if command in ("research-init", "research-mosaic", "research-acquire") and not any(
+            flag in argv for flag in ("--help", "-h")):
+        import os
+        import socket
+        if socket.gethostname().casefold() == "bolotin18":
+            location = roots()["data"]
+            if location.drive.casefold() == os.environ.get("SystemDrive", "").casefold():
+                parser().error("Configure the local data root on the acquisition drive before a research run")
     if command in service.LIVE and not in_service and not any(arg in ('--help','-h') for arg in argv):
         return service.submit((['--session',attached] if attached else [])+argv)
     if command=='serve':

@@ -1,0 +1,271 @@
+"""Run reviewed research mosaics and centered flat-field validation dithers."""
+import argparse
+import time
+import uuid
+
+import numpy as np
+
+from flakefinder.workflows.monday_targets import draw_overview
+from flakefinder.calibration.geometry import centering_move
+from flakefinder.calibration.map_recipe import check_xy
+from flakefinder.hardware.camera import ConstantSettings, first_scene_frame, verified_exposure
+from flakefinder.hardware.motion import jog_xy
+from flakefinder.hardware.optics import apply_bd_preset, imaging_optics
+from flakefinder.imaging.images import write_json, write_tiff
+from flakefinder.runtime import attended, checkpoint, event, observed, progress
+from flakefinder.workflows import optical_research as research
+from flakefinder.workflows.predicted_raster import grid
+from flakefinder.workflows.research_mount import FRAME_WH, active_mount, input_values, limit_axis, prediction, rectangle
+
+
+def targets(center, matrix, frame_wh, size, flat):
+    if flat:
+        from flakefinder.workflows.flatfield_review import grid_plan
+        template = grid_plan(50, matrix, frame_wh, center, 3, .22)
+        return [(index, np.asarray(site["stage_mm"])) for index, site in enumerate(template["sites"])]
+    area = rectangle(np.asarray(center)[:, None] + np.asarray(size)[:, None] * [-.0005, .0005])
+    return list(grid(area, matrix, frame_wh, .25, camera_axes=True))
+
+
+def tile_depth(mount, pose, center, delta_reference, mag, mode):
+    here = prediction(mount, pose, mag, mode)
+    if here["predicted_z_um"] is not None:
+        return here["predicted_z_um"] + delta_reference
+    return float(center[2] + np.dot(np.subtract(pose["stage_mm"], center[:2]),
+                                    mount["surface"]["coefficients"][:2]))
+
+
+def acquire(args, recovery, *, flat=False):
+    mode = 2 if args.mode == "df" else 1
+    objective = args.objective
+    mount = active_mount(args.campaign, args.mount)
+    group = "flatfield" if flat else "mosaics"
+    root = research.campaign_path(args.campaign)
+    out = root / group / args.site
+    path = out / "run.json"
+    previous = research.read(path) if path.is_file() else None
+    configured = dict(mounting_id=mount["id"], objective=objective, mode=mode, size_um=args.size_um)
+    if previous and previous["configuration"] != configured:
+        raise RuntimeError("The saved route has a different configuration or mounting")
+    if previous and previous["status"] == "complete":
+        print(f"Already complete: {path}")
+        return 0
+    out.mkdir(parents=True, exist_ok=True)
+    event("dataset_destination", path=str(out))
+    attempt = out / f"attempt-{uuid.uuid4().hex[:8]}"
+    attempt.mkdir()
+    with research.instruments(objective, with_camera=True, with_xy=True) as (camera, z, pose, _, xy):
+        start = pose()
+        if previous:
+            research.check_xy(start, previous["plan"]["start"])
+        reference = None
+        if not flat and mode == 2:
+            brightfield = root / "mosaics" / args.site.removesuffix("-df") / "run.json"
+            if brightfield.is_file():
+                reference = research.read(brightfield)
+                expected = dict(configured, mode=1)
+                if reference["configuration"] != expected or reference["status"] != "complete":
+                    raise RuntimeError("Matched brightfield mosaic has incompatible geometry or mounting")
+                research.check_xy(start, reference["plan"]["start"])
+        frame_wh = FRAME_WH
+        if previous or reference:
+            plan = (previous or reference)["plan"]
+            matrix = np.asarray(plan["pixel_to_stage_um"])
+        else:
+            matrix = input_values(f"Enter the verified {objective}x pixel-to-stage matrix in micrometers per pixel "
+                                  "as M00 M01 M10 M11. Use the same native camera field.", 4).reshape(2, 2)
+        centering_move([0, 0], matrix)
+        points = targets(np.asarray(start["stage_mm"]), matrix, frame_wh, args.size_um, flat)
+        points = [(row, target.tolist()) for row, target in points]
+        if previous or reference:
+            points = (previous or reference)["plan"]["sites"]
+        if not points or len(points) > 400:
+            raise ValueError("Choose a mosaic with 1 to 400 positions")
+        for _, target in points:
+            prediction(mount, dict(start, stage_mm=target), objective, mode)
+        clearance = limit_axis(input_values(
+            f"Enter the verified ZMIN ZMAX in micrometers for the entire {objective}x route and its focus checks.", 2))
+        bounds_xy = np.asarray(mount["xy_bounds_mm"])
+        if not clearance[0] <= start["z_um"] <= clearance[1]:
+            raise RuntimeError("Current Z is outside the reviewed route limits")
+        lo, hi = np.array([target for _, target in points]).min(0), np.array([target for _, target in points]).max(0)
+        research.confirm(f"Verify clearance for every position and transit leg at {objective}x. "
+                         f"{len(points)} positions; XY {lo.tolist()} through {hi.tolist()} mm; Z {clearance} um.")
+        z.args.z_min, z.args.z_max = clearance
+        optics = imaging_optics(z.owner)
+        if objective == 100:
+            optics = apply_bd_preset(z.owner, mode, pose, start, clearance)
+        if not optics or optics["observation_mode"] != mode:
+            raise RuntimeError("Set and verify the requested illumination mode")
+        observed("optics", optics)
+        first = first_scene_frame(camera, 80)
+        first = verified_exposure(camera, first.metadata["exposure_us"], initial=first)
+        if list(first.pixels.shape[:2][::-1]) != frame_wh.tolist():
+            raise RuntimeError("The route requires the full calibrated native sensor")
+        guard = ConstantSettings()
+        guard.check(first)
+        from flakefinder.calibration.objective_review import profile, verify_profile
+        settings = profile(dict(metadata=first.metadata, illumination=args.mode, optics=optics))
+        if previous:
+            verify_profile(first.metadata, previous["settings"], optics=optics)
+            for tile in previous["tiles"]:
+                for frame in tile["images"]:
+                    if not (out / frame).is_file():
+                        raise RuntimeError(f"Missing original from completed tile: {frame}")
+        plan = dict(start=start, sites=points, pixel_to_stage_um=matrix.tolist(), recipe=dict(frame_wh=frame_wh.tolist()),
+                    parcentric_vs_50_um=[0., 0.], overlap=.25)
+        run = previous or dict(status="incomplete", configuration=configured, plan=plan, tiles=[],
+                               settings=settings, recovery=recovery, attempts=[])
+        run["attempts"].append(dict(path=attempt.name, clearance_um=clearance))
+        write_json(path, run)
+
+        def verify(target, expected_z=None):
+            here = pose()
+            check_xy(here["stage_mm"], {"xy_bounds_mm": mount["xy_bounds_mm"]})
+            research.check_xy(here, {**start, "stage_mm": target})
+            if imaging_optics(z.owner) != optics:
+                raise RuntimeError("Optical settings changed during the route")
+            if expected_z is not None and abs(here["z_um"] - expected_z) > .02:
+                raise RuntimeError("Unexpected Z motion")
+            return here
+
+        local = prediction(mount, start, objective, mode)
+        observed("surface_prediction", local)
+        seed = local["predicted_z_um"] if local["predicted_z_um"] is not None else start["z_um"]
+        mode_offset = mount.get("illumination_offsets", {}).get(f"{objective}:{mode}")
+        if reference and mode_offset:
+            bf_focus = reference["attempts"][-1]["center_focus_um"]
+            seed = bf_focus + mode_offset["df_minus_bf_um"]
+        if not clearance[0] <= seed <= clearance[1]:
+            raise RuntimeError("Center focus estimate is outside the local route clearance")
+        context = dict(start, approved_z_um=clearance, roi_xywh=research.centered_roi(first, 1024))
+        focus = research.bounded_focus(attempt / "local-focus", camera, z, lambda: verify(start["stage_mm"]),
+                                       context, guard, seed, half=3., step=.5)
+        if focus["status"] != "complete":
+            raise RuntimeError("The route center did not yield an independent bounded focus bracket")
+        height = focus["verified"]["readback_z_um"]
+        center = [*start["stage_mm"], height]
+        adjustment = 0. if local["predicted_z_um"] is None else height - local["predicted_z_um"]
+        planned = [research.rounded_height(tile_depth(mount, dict(start, stage_mm=point), center, adjustment,
+                                                      objective, mode)) for _, point in points]
+        from shutil import disk_usage
+        remaining = len(points) - len(run["tiles"])
+        required = remaining * (3 if flat else 2) * (first.pixels.nbytes + 8192)
+        if disk_usage(out).free < required * 1.15:
+            raise RuntimeError("Insufficient acquisition-drive space for the remaining original tiles")
+        if any(not clearance[0] <= depth <= clearance[1] for depth in planned):
+            raise RuntimeError("The surface predicts a tile outside the reviewed Z interval")
+        run["attempts"][-1].update(center_focus_um=height, surface_correction_um=adjustment, optics=optics)
+        write_json(path, run)
+        done = {tile["index"] for tile in run["tiles"]}
+        for i, ((row, point), z_target) in enumerate(zip(points, planned, strict=True)):
+            if i in done:
+                continue
+            tick = time.monotonic()
+            progress(f"{group} {i+1}/{len(points)}")
+            checkpoint("before the reviewed route tile")
+            current = pose()
+            transit_z = current["z_um"]
+            verify(current["stage_mm"], transit_z)
+            for axis, goal in enumerate(point):
+                delta = goal - xy.position_native()[axis]
+                if abs(delta) > .0005:
+                    jog_xy(xy, axis, delta, bounds_xy.ravel())
+                current = pose()
+                verify(current["stage_mm"], transit_z)
+            here = verify(point, transit_z)
+            local_prediction = prediction(mount, here, objective, mode)
+            adjustment_status = "surface_with_local_anchor"
+            uncertainty = local_prediction.get("prediction_sigma_um")
+            needs_refinement = (uncertainty is not None and uncertainty > .25
+                                or uncertainty is None and np.linalg.norm(np.subtract(point, center[:2])) > .15)
+            landing = z_target
+            if not flat and needs_refinement:
+                focus_context = dict(here, approved_z_um=clearance, roi_xywh=context["roi_xywh"])
+                trial = research.bounded_focus(attempt / f"tile-{i+1:03d}-focus", camera, z,
+                                               lambda: verify(point), focus_context, guard,
+                                               z_target, half=.8, step=.2)
+                if trial["status"] == "complete":
+                    landing = trial["verified"]["readback_z_um"]
+                    adjustment_status = "refined"
+                else:
+                    adjustment_status = "refinement_rejected"
+                here = verify(point)
+            actual = z.move(landing, expected_z=here["z_um"])
+            before = verify(point, actual)
+            frames = [camera.fresh_frame()]
+            for _ in range(2 if flat else 1):
+                frames.append(camera.next_frame())
+            from flakefinder.workflows.recover_scan import check_order
+            check_order([f.metadata for f in frames])
+            for frame in frames:
+                guard.check(frame)
+            after = verify(point, actual)
+            paths = [f"{attempt.name}/tile-{i+1:03d}-{j}.tif" for j in range(len(frames))]
+            for image, frame in zip(paths, frames, strict=True):
+                write_tiff(out / image, frame.pixels, frame.metadata)
+            levels = [frame.pixels.mean((0, 1)).tolist() for frame in frames]
+            run["tiles"].append(dict(index=i, row=row, actual=after, before=before, predicted_z_um=z_target,
+                                    focus_status=adjustment_status, prediction_sigma_um=uncertainty,
+                                    focus_correction_um=actual-z_target, images=paths,
+                                    settings=[frame.metadata for frame in frames],
+                                    mean_rgb_dn=levels, elapsed_s=time.monotonic() - tick))
+            write_json(path, run)
+    if not flat:
+        render = attempt / "registered"
+        render.mkdir()
+        _, _, _, registered, _, layout, _, links = draw_overview(out, render)
+        coordinates = [dict(index=tile["index"], measured_xy_mm=tile["actual"]["stage_mm"],
+                            registered_xy_mm=position.tolist())
+                       for tile, position in zip(run["tiles"], registered, strict=True)]
+        run["registration"] = dict(layout=layout, links=links, tile_centers=coordinates,
+                                   image=(render / "mosaic.png").relative_to(out).as_posix())
+    else:
+        from flakefinder.workflows.flatfield_review import evaluate
+        source = out / "validation-input.json"
+        write_json(source, dict(objective=objective, pixel_to_stage_um=matrix.tolist(), sites=[
+            dict(id=f'tile-{tile["index"]}', stage_mm=tile["actual"]["stage_mm"], images=tile["images"])
+            for tile in run["tiles"]]))
+        validation = out / "validation.json"
+        try:
+            evaluate(source, attempt / "flatfield-review")
+        except (OSError, ValueError, RuntimeError) as exc:
+            write_json(validation, dict(status="review_needed", reason=str(exc)))
+        else:
+            write_json(validation, dict(status="independent_fit", product=attempt.name + "/flatfield-review"))
+    run["status"] = "complete"
+    write_json(path, run)
+    print(out)
+    return 0
+
+
+def flatfield(args, recovery):
+    args.objective = args.objective or 50
+    args.mode, args.size_um = "bf", None
+    return acquire(args, recovery, flat=True)
+
+
+def main(argv=None):
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("site")
+    cli.add_argument("--mount", required=True)
+    cli.add_argument("--objective", required=True, choices=(20, 50, 100), type=int)
+    cli.add_argument("--size-um", required=True, type=float, nargs=2)
+    cli.add_argument("--mode", choices=("bf", "df"), required=True)
+    cli.add_argument("--campaign", default="2026-12-11")
+    cli.add_argument("--dry-run", action="store_true")
+    args = cli.parse_args(argv)
+    research.check_id(args.site)
+    research.check_id(args.mount)
+    if not all(np.isfinite(value) and 0 < value <= 4000 for value in args.size_um):
+        cli.error("Supply positive finite dimensions no greater than 4000 um")
+    if args.mode == "df" and args.objective != 100:
+        cli.error("Darkfield uses the qualified 100x BD objective")
+    recovery = (rf".\ff.cmd research-mosaic {args.site} --mount {args.mount} --objective {args.objective} "
+                f"--size-um {args.size_um[0]:g} {args.size_um[1]:g} --mode {args.mode} --campaign {args.campaign}")
+    if args.dry_run:
+        print(dict(recovery=recovery, overlap=.25, frames_per_tile=2, verified_at_runtime="mount, pose, optics, route"))
+        return 0
+    if not attended():
+        raise RuntimeError("Launch via ff.cmd research-mosaic for the attended observer")
+    return acquire(args, recovery)

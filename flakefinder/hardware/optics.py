@@ -134,6 +134,22 @@ def compare(before_path, after_path, restored_path=None):
                 readings=readings, physical_illumination='requires independent observation')
 
 
+def aperture_limits(owner):
+    """Read the installed aperture range and verify the millimetre conversion."""
+    from flakefinder.hardware.z_diagnostics import read_property
+
+    iris = owner.EpiApertureStop
+    if read_property(iris, "IsMounted") != 1 or read_property(iris, "Unit") != "mm":
+        raise RuntimeError("The Nikon epi aperture must report a mounted millimetre scale")
+    lo, hi, raw, mm = (read_property(iris, key) for key in
+                        ("LowerLimit", "UpperLimit", "Value", "ApertureStop"))
+    if (not all(math.isfinite(value) for value in (lo, hi, raw, mm))
+            or not 0 < lo <= raw <= hi or not all(value == round(value) for value in (lo, hi, raw))
+            or not math.isclose(mm * 10, raw, rel_tol=0, abs_tol=.01)):
+        raise RuntimeError("Aperture readback does not match the verified scale and limits")
+    return lo / 10, hi / 10
+
+
 def set_aperture(directory, target_mm, *, expected_pose=None):
     import pythoncom
     from types import SimpleNamespace
@@ -210,6 +226,43 @@ def set_aperture(directory, target_mm, *, expected_pose=None):
         finally:
             aperture = dispatch = owner = None
     print(f"Aperture {start_mm:g} to {target_mm:g} mm")
+
+
+def apply_bd_preset(owner, target, verify_pose, baseline, bounds):
+    """Apply the qualified 100x BD preset inside an attended fixed-XY envelope."""
+    from flakefinder.hardware.motion import wait_at
+    from flakefinder.hardware.z_diagnostics import read_property
+    from flakefinder.runtime import atomic_operation
+    from flakefinder.workflows.focus_experiment import read_active_objective
+    from flakefinder.workflows.friday import check_pose
+
+    cassette, aperture = {1:(1, 1.2), 2:(2, 8.5)}[target]
+
+    def readback():
+        current = verify_pose()
+        check_pose(current, baseline)
+        if (not bounds[0] <= current["z_um"] <= bounds[1]
+                or read_active_objective(owner) != (5, 100)
+                or read_property(owner.Nosepiece, "IsInterlockEnabled") != 1):
+            raise RuntimeError("The qualified 100x BD preset and reviewed Z are required")
+        optics = imaging_optics(owner)
+        if optics is None:
+            raise RuntimeError("Missing Nikon optical readback during preset transition")
+        return [optics["observation_mode"], optics["cassette_position"], optics["aperture_mm"]]
+
+    @atomic_operation("before attended Nikon preset change")
+    def change():
+        before = readback()
+        if before[0] != target:
+            owner.Presets.ApplyPresets(target)
+        else:
+            return dict(observation_mode=int(before[0]), cassette_position=int(before[1]), aperture_mm=before[2])
+        wait_at(readback, [target, cassette, aperture], .001, 6., .25)
+        if readback() != [target, cassette, aperture]:
+            raise RuntimeError("Nikon preset changed after settling")
+        return dict(observation_mode=target, cassette_position=cassette, aperture_mm=aperture)
+
+    return change()
 
 
 def set_observation_mode(directory, target, point_path, envelope_path):

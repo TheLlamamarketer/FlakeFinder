@@ -2,7 +2,9 @@
 import argparse
 from contextlib import contextmanager, nullcontext
 import json
+import os
 import re
+import time
 from types import SimpleNamespace
 import uuid
 
@@ -13,11 +15,12 @@ from flakefinder.calibration.map_recipe import XY_TOL_MM
 from flakefinder.hardware.camera import (ConstantSettings, NikonCamera, first_scene_frame,
     processing_codes, verified_exposure, white_balance_codes)
 from flakefinder.hardware.motion import TangoXY, verify_tango_port
-from flakefinder.hardware.optics import imaging_optics, set_aperture
+from flakefinder.hardware.optics import aperture_limits, apply_bd_preset, imaging_optics, set_aperture
 from flakefinder.hardware.z_diagnostics import read_property
-from flakefinder.imaging.images import write_json, write_png
+from flakefinder.imaging.focus import estimate_focus
+from flakefinder.imaging.images import write_json, write_tiff
 from flakefinder.runtime import attended, checkpoint, event, observed, operator_input, progress
-from flakefinder.workflows.focus_experiment import collect, read_active_objective, real_z, validate
+from flakefinder.workflows.focus_experiment import collect, log_energy, read_active_objective, real_z, validate
 from flakefinder.workflows.friday import check_pose, read_pose
 from flakefinder.workspace import roots
 
@@ -35,14 +38,81 @@ PLANS = {
     "bf-df": [("brightfield", None, "broadband"), ("darkfield", None, "darkfield")],
 }
 
+EXTRA_PLANS = {
+    "surface-verify": PLANS["transfer"],
+    "aperture-cross": PLANS["layers"],
+    "bf-df-stack": PLANS["bf-df"],
+    "wide-defocus": (),
+    "objective-transfer": (),
+    "flatfield": (),
+}
+MODE_PAIRS = ("bf-df", "bf-df-stack")
+APERTURE_SERIES = ("layers", "diffraction", "aperture-cross", "wide-defocus")
+
+
+def aperture_value(text):
+    if str(text).lower() == "max":
+        return "max"
+    try:
+        value = float(text)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("Use an aperture opening in mm or max") from exc
+    if not np.isfinite(value) or value <= 0 or abs(value * 10 - round(value * 10)) > 1e-8:
+        raise argparse.ArgumentTypeError("Aperture must be positive in 0.1 mm increments")
+    return value
+
+
+def aperture_list(text):
+    return "full" if text.lower() == "full" else [aperture_value(value) for value in text.split(",")]
+
+
+def aperture_sequence(selection, limits, *, return_reference=False):
+    lo, hi = limits
+    if selection == "full":
+        start = 1.2 if lo <= 1.2 <= hi else lo
+        raw_start, raw_max = round(start * 10), round(hi * 10)
+        values = [value / 10 for value in range(raw_start, raw_max+1, 4)] + [hi]
+    else:
+        values = [hi if value == "max" else value for value in selection]
+    unique = list(dict.fromkeys(values))
+    if any(not lo <= value <= hi for value in unique):
+        raise ValueError(f"Requested aperture outside measured limits {lo:g} to {hi:g} mm")
+    return unique + [unique[0]] if return_reference and len(unique) > 1 else unique
+
+
+def make_plan(args, limits=None):
+    if args.experiment == "objective-transfer":
+        values = (20, 50, 100, 50) if args.mount == "flake-chip" else (5, 10, 20, 50, 100, 50)
+        return [(f"{i:02d}-objective-{mag}", None, "broadband") for i, mag in enumerate(values, 1)]
+    if args.experiment in ("filtered", "filtered-cross") and args.filter_nm is not None:
+        wavelength = args.filter_nm
+        return [("white-before", args.aperture, "broadband"),
+                (f"filter-{wavelength}", args.aperture, f"{wavelength}-nm"),
+                ("white-after", args.aperture, "broadband")]
+    source = PLANS.get(args.experiment, EXTRA_PLANS.get(args.experiment))
+    if args.apertures is not None:
+        if limits is None:
+            return []
+        values = aperture_sequence(args.apertures, limits, return_reference=args.experiment in
+                                   ("layers", "aperture-cross"))
+        return [(f"{i:02d}-aperture-{value:g}", value, "broadband") for i, value in enumerate(values, 1)]
+    if args.aperture is not None:
+        return [(key, args.aperture, band) for key, _, band in source]
+    return source
+
+
 
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("experiment", choices=PLANS)
+    p.add_argument("experiment", choices=(*PLANS, *EXTRA_PLANS))
     p.add_argument("site", help="Stable site ID for resume")
     p.add_argument("--campaign", default="2026-12-09")
-    p.add_argument("--aperture", type=float, choices=(1.2, 2., 2.4),
-                   help="Use another qualified setting for a separate filtered repeat site")
+    p.add_argument("--aperture", type=aperture_value, help="Filtered aperture in mm or max")
+    p.add_argument("--apertures", type=aperture_list, help="full or a comma-separated sequence of mm values and max")
+    p.add_argument("--target", choices=("cross", "flake"))
+    p.add_argument("--filter-nm", type=int)
+    p.add_argument("--objective", type=int, choices=(5, 10, 20, 50, 100))
+    p.add_argument("--mount", help="Mounting record name from research-init")
     p.add_argument("--verified-z-range", type=float, nargs=2, metavar=("MIN_UM", "MAX_UM"),
                    help="Reuse a checked Z interval on the current bare-chip setup at 50x")
     p.add_argument("--dry-run", action="store_true", help="Plan only, with no writes or hardware")
@@ -76,7 +146,7 @@ def confirm(message):
 
 
 @contextmanager
-def instruments(magnification, *, with_camera=False):
+def instruments(magnification, *, with_camera=False, with_xy=False):
     cfg = MotionSettings()
     verify_tango_port(cfg.xy_port)
     limits = SimpleNamespace(z_min=None, z_max=None, tolerance=.02, command_units_per_um=SCALE,
@@ -85,7 +155,7 @@ def instruments(magnification, *, with_camera=False):
         def verify():
             owner = z.owner
             actual = read_active_objective(owner)
-            if (actual[1] != magnification or read_property(owner.Device, "Connected") != 1
+            if ((magnification is not None and actual[1] != magnification) or read_property(owner.Device, "Connected") != 1
                     or read_property(owner, "IsLocked") != 0
                     or read_property(owner.Nosepiece, "IsInterlockEnabled") != 1
                     or read_property(owner.Nosepiece, "IsNosepieceControlError") != 0
@@ -101,7 +171,8 @@ def instruments(magnification, *, with_camera=False):
 
         verify()
         with (NikonCamera() if with_camera else nullcontext()) as camera:
-            yield camera, z, pose, verify
+            hardware = (camera, z, pose, verify)
+            yield (*hardware, xy) if with_xy else hardware
 
 
 def check_xy(actual, initial):
@@ -131,26 +202,75 @@ def focus_height(journal):
     return (focus["forward"]["z_um"]+focus["reverse"]["z_um"])/2
 
 
-def stack(folder, camera, z, verify, verified_pose, context, center, spacing, *, science=False):
+def wide_positions(center, bounds):
+    positive = list(range(0, 13)) + list(range(15, 31, 5)) + list(range(40, 101, 10))
+    offsets = [-value for value in positive[:0:-1]] + positive
+    lo, hi = bounds
+    return [rounded_height(center + offset / 10) for offset in offsets
+            if round(rounded_height(center + offset / 10) - .1, 8) >= lo
+            and rounded_height(center + offset / 10) <= hi]
+
+
+def stack(folder, camera, z, verify, verified_pose, context, center, spacing, *, science=False, wide=False, half=1.2):
     folder.mkdir()
     slot, mag = verify()
     args = SimpleNamespace(allow_motion=True, objective=mag, objective_slot=slot, step=spacing,
-                           half_range=None, start_z=round(center-1.2, 8), end_z=round(center+1.2, 8),
+                           half_range=None, start_z=round(center-half, 8), end_z=round(center+half, 8),
                            z_min=z.args.z_min, z_max=z.args.z_max, command_units_per_um=SCALE,
                            tolerance=z.args.tolerance, settle=z.args.settle, timeout=z.args.timeout,
                            sigma=1., repeats=2, roi=context["roi_xywh"], require_five=True,
                            focus_metric="opencv_cached", crop_only=True, target_type=context["target_type"],
-                           full_frames=science, all_full_frames=science, upward_only=science)
+                           full_frames=science, all_full_frames=science, upward_only=science, native_roi=wide or max(context["roi_xywh"][2:]) > 1024)
     validate(args)
+    if wide:
+        args.science_positions = wide_positions(center, (args.z_min, args.z_max))
+        args.repeat_near_focus_bounds = [round(center-1.2, 8), round(center+1.2, 8)]
     result = collect(camera, z, args, folder, context=context, verify_xy=verified_pose)
     if result["status"] != "complete":
         raise RuntimeError(f"Stack stopped at {folder}")
     return result
 
 
+def bounded_focus(folder, camera, z, verified_pose, context, guard, seed, *, half=.75, step=.25):
+    """Use only the start pose and new images to find a bracketed conventional focus."""
+    folder.mkdir()
+    path = folder / "focus-search.json"
+    lo, hi = context["approved_z_um"]
+    count = round(half / step)
+    targets = sorted({rounded_height(seed + i * step) for i in range(-count, count + 1)
+                      if lo <= rounded_height(seed + i * step) <= hi})
+    journal = dict(status="incomplete", seed_z_um=seed, bounds_um=[lo, hi], frames=[])
+    write_json(path, journal)
+
+    def visit(target, label):
+        checkpoint(f"Conventional focus {label}")
+        before = verified_pose()
+        actual = z.move(target, expected_z=before["z_um"])
+        frame = camera.fresh_frame()
+        guard.check(frame)
+        check_pose(verified_pose(), {**context, "z_um": actual})
+        pixels = crop(frame.pixels, context["roi_xywh"])
+        filename = f"{label}.tif"
+        write_tiff(folder / filename, pixels, frame.metadata)
+        row = dict(path=filename, target_um=target, readback_z_um=actual,
+                   sharpness=log_energy(pixels, 1., "opencv_cached"), metadata=frame.metadata)
+        journal["frames"].append(row)
+        write_json(path, journal)
+        return row
+
+    rows = [visit(target, f"sample-{i:02d}") for i, target in enumerate(targets, 1)]
+    fit = estimate_focus([row["readback_z_um"] for row in rows], [row["sharpness"] for row in rows])
+    landing = rounded_height(fit["z_um"]) if fit["accepted"] else None
+    if landing is None or not lo <= landing <= hi:
+        journal.update(status="rejected", focus=fit)
+    else:
+        verified = visit(landing, "landing")
+        journal.update(status="complete", focus=fit, verified=verified)
+    write_json(path, journal)
+    return journal
+
+
 def transfer_trial(folder,camera,z,verified_pose,context,guard,initial_pixels,initial_z):
-    # The independent bracket has already been saved. Its focus is the
-    # conventional fallback and the reference for scoring the trial.
     from flakefinder.optics.research_autofocus import adaptive, estimate, load_calibration
     path = folder/"adaptive.json"
     calibration_error = None
@@ -159,6 +279,7 @@ def transfer_trial(folder,camera,z,verified_pose,context,guard,initial_pixels,in
     except (OSError, ValueError, KeyError) as exc:
         calibration_error = str(exc)
     probes = []
+    started = time.monotonic()
 
     def estimate_or_reject(pixels):
         if calibration_error is not None:
@@ -176,8 +297,8 @@ def transfer_trial(folder,camera,z,verified_pose,context,guard,initial_pixels,in
         guard.check(frame)
         check_pose(verified_pose(),{**context,"z_um":height})
         pixels = crop(frame.pixels,context["roi_xywh"])
-        image = f"{label}.png"
-        write_png(folder/image,pixels,frame.metadata)
+        image = f"{label}.tif"
+        write_tiff(folder/image,pixels,frame.metadata)
         fit = dict(estimate_or_reject(pixels),measured_z_um=height)
         probes.append(dict(path=image, requested_z_um=target, readback_z_um=height, estimate=fit))
         write_json(path,dict(status="incomplete",probes=probes))
@@ -188,9 +309,19 @@ def transfer_trial(folder,camera,z,verified_pose,context,guard,initial_pixels,in
     supported = lambda target: limits[0] <= rounded_height(target) <= limits[1] and abs(target-initial_z)<=.75
     result = adaptive(first,observe,initial_z,supported)
     if result["status"]=="conventional-fallback":
-        result["fallback"] = observe(context["reference_focus_um"],"bracket-fallback")
-    write_json(path,dict(result,initial_estimate=first,initial_z_um=initial_z,
-                         reference_focus_um=context["reference_focus_um"],probes=probes))
+        fallback = bounded_focus(folder / "conventional", camera, z, verified_pose, context, guard, initial_z)
+        result["fallback"] = dict(status=fallback["status"], focus=fallback["focus"])
+        landed = fallback.get("verified", {}).get("readback_z_um")
+        image_count = 1 + len(probes) + len(fallback["frames"])
+    else:
+        landed = result["verification"]["measured_z_um"]
+        image_count = 1 + len(probes)
+    reference = context.get("reference_focus_um")
+    record = dict(result, initial_estimate=first, initial_z_um=initial_z, reference_focus_um=reference,
+                  final_z_um=landed, residual_um=None if landed is None or reference is None else landed-reference,
+                  image_count=image_count, elapsed_s=time.monotonic()-started, probes=probes)
+    write_json(path, record)
+    return record
 
 
 def stationary(folder, camera, z, verified_pose, context, offsets, guard):
@@ -213,8 +344,8 @@ def stationary(folder, camera, z, verified_pose, context, offsets, guard):
         after = verified_pose()
         check_pose(after, {**context, "z_um": before})
         pixels = crop(frame.pixels, context["roi_xywh"])
-        name = f"frame-{i+1:02d}.png"
-        write_png(folder/name, pixels, frame.metadata)
+        name = f"frame-{i+1:02d}.tif"
+        write_tiff(folder/name, pixels, frame.metadata)
         result["frames"].append(dict(path=name, requested_offset_um=offset, target_um=requested,
                                      z_before_um=before, pose=after, metadata=frame.metadata,
                                      ceiling_rgb_fraction=(pixels == 255).mean(axis=(0, 1)).tolist()))
@@ -228,11 +359,15 @@ def stationary(folder, camera, z, verified_pose, context, offsets, guard):
 
 
 def filtered_exposure(camera, frame, roi):
-    signal = float(np.percentile(crop(frame.pixels,roi)[...,1],95))
-    if 30 <= signal <= 200:
+    pixels = crop(frame.pixels, roi)
+    signal = float(np.percentile(pixels[..., 1], 95))
+    upper = float(np.percentile(pixels, 99.8, axis=(0, 1)).max())
+    if 30 <= signal <= 200 and upper < 245:
         return frame
     exposure = frame.metadata["exposure_us"]
-    factor = min(16.,110/max(1.,signal))
+    factor = min(16., 110 / max(1., signal), 218 / max(1., upper))
+    if upper >= 255:
+        factor = min(factor, .5)
     target = int(np.clip(round(exposure*factor/1000)*1000,1000,950_000))
     if target != exposure:
         frame = verified_exposure(camera,target,initial=frame)
@@ -293,15 +428,28 @@ def acquisition_bounds(center, verified_range):
 def acquire(args, plan, folder, manifest, attempts):
     name, aperture, illumination = plan
     experiment = args.experiment
-    mag = 100 if experiment == "bf-df" else 50
+    is_transfer = experiment == "objective-transfer"
+    mag = int(name.split("-")[-1]) if is_transfer else args.objective or (100 if experiment in MODE_PAIRS else 50)
+    half, spacing = {5:(8., 1.), 10:(4., .5), 20:(2., .25)}.get(mag, (1.2, .2)) if is_transfer else (1.2, .2)
+    if is_transfer:
+        confirm(f"Switch to {mag}x using the interlocked microscope controls, center the same physical feature "
+                "in the field and verify local clearance. Use the approximately centered focus or the last measured height.")
     mode = 2 if illumination == "darkfield" else 1
-    is_cross = experiment in ("transfer", "filtered-cross")
-    if experiment in ("filtered", "filtered-cross", "bf-df"):
+    is_cross = args.target == "cross" or experiment in ("transfer", "filtered-cross", "aperture-cross", "wide-defocus")
+    if experiment in ("surface-verify", "objective-transfer") and args.mount == "cross-chip":
+        is_cross = True
+    if experiment in ("filtered", "filtered-cross") or (experiment in MODE_PAIRS and args.mount is None):
         confirm(f"Select and verify {illumination} using the established lab controls, with no XY move.")
     with instruments(mag) as (_, _, pose, _):
         initial = pose()
     if manifest["site_pose"] is not None:
-        check_xy(initial, manifest["site_pose"])
+        anchor = manifest["site_pose"]
+        if is_transfer:
+            check_xy(initial, {**anchor, "stage_mm": initial["stage_mm"]})
+            if np.linalg.norm(np.subtract(initial["stage_mm"], anchor["stage_mm"])) > .35:
+                raise RuntimeError("The objective-transfer target is too far from the original field")
+        else:
+            check_xy(initial, anchor)
     for attempt in attempts:
         if (attempt/"preflight.json").is_file():
             check_xy(initial, read(attempt/"preflight.json")["initial_pose"])
@@ -312,30 +460,69 @@ def acquire(args, plan, folder, manifest, attempts):
             if other.parent.name != args.site and saved is not None:
                 if np.linalg.norm(np.subtract(initial["stage_mm"], saved["stage_mm"])) <= 2*XY_TOL_MM:
                     raise RuntimeError("Another transfer site used this XY position")
-    center = rounded_height(initial["z_um"])
-    bounds = acquisition_bounds(center, args.verified_z_range)
-    if args.verified_z_range is None:
+    mount = getattr(args, "mount_record", None)
+    surface = None
+    if mount is not None:
+        from flakefinder.workflows.research_mount import input_values, limit_axis, prediction
+        surface = prediction(mount, initial, mag, mode)
+        observed("surface_prediction", surface)
+    prediction_z = surface["predicted_z_um"] if surface else None
+    center = rounded_height(prediction_z if prediction_z is not None else initial["z_um"])
+    outer = args.verified_z_range
+    if surface:
+        mounted_bounds = surface.get("z_bounds_um")
+        if mounted_bounds is None:
+            mounted_bounds = limit_axis(input_values(
+                f"No validated focus transfer for {mag}x mode {mode}. Enter the verified ZMIN ZMAX "
+                "for bounded focus recovery at this XY.", 2))
+        if outer is None:
+            outer = mounted_bounds
+        else:
+            outer = [max(outer[0], mounted_bounds[0]), min(outer[1], mounted_bounds[1])]
+        if not outer[0] <= initial["z_um"] <= outer[1]:
+            raise RuntimeError("The live Z is outside the mounting clearance for this objective and mode")
+    bounds = acquisition_bounds(center, args.verified_z_range if surface is None else None)
+    if surface:
+        bounds = outer
+    if experiment == "wide-defocus":
+        if args.verified_z_range is None:
+            from flakefinder.workflows.research_mount import input_values, limit_axis
+            reviewed = limit_axis(input_values(
+                f"Wide-defocus experiment at fixed XY {initial['stage_mm']}. Enter the separately cleared "
+                "wide ZMIN ZMAX in micrometers. The permitted path is also limited by the mounting record.", 2))
+            outer = reviewed if outer is None else [max(outer[0], reviewed[0]), min(outer[1], reviewed[1])]
+        bounds = outer
+        if not bounds[0] <= initial["z_um"] <= bounds[1]:
+            raise RuntimeError("The live Z is outside the verified wide-defocus interval")
+        confirm(f"Approve the wide-defocus sweep within {bounds[0]:g} to {bounds[1]:g} um "
+                f"at fixed XY {initial['stage_mm']}. The sweep is clipped to these bounds.")
+    elif args.verified_z_range is None:
         confirm(f"{experiment}/{args.site} {name} at {mag:g}x. Verify the centered target, {illumination}, "
                 f"aperture {aperture if aperture else 'current'}, and clearance. Approve bounded Z "
                 f"{bounds[0]:.2f} to {bounds[1]:.2f} um at fixed XY {initial['stage_mm']}.")
     write_json(folder/"preflight.json",dict(initial_pose=initial,approved_z_um=bounds,verified_z_range_um=args.verified_z_range,
-                                          experiment=experiment,
-                                          site=args.site,step=name,aperture_mm=aperture,illumination=illumination))
+                                          experiment=experiment, surface_prediction=surface,
+                                          mounting_id=mount["id"] if mount else None, site=args.site,step=name,aperture_mm=aperture,illumination=illumination))
     if aperture is not None:
-        (folder/"aperture").mkdir()
-        set_aperture(folder/"aperture", aperture, expected_pose=initial)
+        if mag == 50:
+            (folder/"aperture").mkdir()
+            set_aperture(folder/"aperture", aperture, expected_pose=initial)
+        else:
+            confirm(f"Set the iris to {aperture:g} mm using the microscope controls. Keep the site and Z fixed.")
 
     with instruments(mag, with_camera=True) as (camera, z, pose, verify):
         check_pose(pose(), initial)
         z.args.z_min, z.args.z_max = bounds
         optics = imaging_optics(z.owner)
+        if mount and experiment in MODE_PAIRS:
+            optics = apply_bd_preset(z.owner, mode, pose, initial, bounds)
         if not optics or optics["observation_mode"] != mode or (aperture is not None and optics["aperture_mm"] != aperture):
             raise RuntimeError("Nikon optics do not match the approved mode and aperture")
         observed("optics", optics)
         checkpoint("before camera setting verification")
         frame = first_scene_frame(camera, 80)
         exposure = frame.metadata["exposure_us"]
-        if experiment in ("layers", "diffraction") or name == "white-after":
+        if experiment in ("layers", "diffraction", "aperture-cross") or name == "white-after":
             exposure = manifest.get("fixed_exposure_us", exposure)
         previous_exposure = None
         for attempt in attempts:
@@ -348,20 +535,41 @@ def acquire(args, plan, folder, manifest, attempts):
         frame = verified_exposure(camera, exposure, initial=frame)
         if frame.pixels.ndim != 3 or frame.pixels.dtype != np.uint8 or frame.metadata["mode"] != 1:
             raise RuntimeError("Expected full-frame RGB24")
-        roi = centered_roi(frame, 512 if is_cross else 1024)
-        if illumination == "560-nm" and previous_exposure is None:
-            frame = filtered_exposure(camera,frame,roi)
+        side = 2048 if experiment == "wide-defocus" else 512 if is_cross else 1024
+        roi = centered_roi(frame, side)
+        if experiment == "layers" and args.objective is not None:
+            h, w = frame.pixels.shape[:2]
+            roi = [0, 0, w, h]
+        if (illumination.endswith("-nm") or experiment in MODE_PAIRS or (args.apertures is not None and
+                (np.max((crop(frame.pixels, roi) == 255).mean(axis=(0, 1))) > .002
+                 or np.percentile(crop(frame.pixels, roi)[..., 1], 95) < 30))) and previous_exposure is None:
+            original_exposure = frame
+            frame = filtered_exposure(camera, frame, roi)
             exposure = frame.metadata["exposure_us"]
+            if exposure != original_exposure.metadata["exposure_us"]:
+                settings_pair = []
+                for key, sample in (("initial", original_exposure), ("measurement", frame)):
+                    pixels = crop(sample.pixels, roi)
+                    write_tiff(folder / f"exposure-{key}.tif", pixels, sample.metadata)
+                    settings_pair.append(dict(tag=key, metadata=sample.metadata, zero_rgb_fraction=
+                                              (pixels == 0).mean(axis=(0, 1)).tolist(), ceiling_rgb_fraction=
+                                              (pixels == 255).mean(axis=(0, 1)).tolist()))
+                a, b = [crop(sample.pixels, roi) for sample in (original_exposure, frame)]
+                overlap = ((a >= 16) & (a < 245) & (b >= 16) & (b < 245)).mean(axis=(0, 1))
+                write_json(folder / "exposure-group.json", dict(same_pose=initial, frames=settings_pair,
+                           jointly_unclipped_rgb_fraction=overlap.tolist()))
         guard = ConstantSettings()
         guard.check(frame)
         context = dict(**initial, target_type="cross" if is_cross else "flake",
                        objective=mag, optics=optics, illumination=illumination, approved_z_um=bounds,
                        reference_metadata=frame.metadata, roi_xywh=roi)
+        if mount:
+            context.update(mounting_id=mount["id"], surface_prediction=surface)
         signature = {key: frame.metadata[key] for key in ("gain", "mode", "color", "width", "height")}
         signature.update(processing=processing_codes(frame.metadata), wb=list(white_balance_codes(frame.metadata)))
-        if experiment != "bf-df" and manifest.get("camera_signature", signature) != signature:
+        if experiment not in (*MODE_PAIRS, "objective-transfer") and manifest.get("camera_signature", signature) != signature:
             raise RuntimeError("Camera settings changed between conditions")
-        write_png(folder/"observation.png", crop(frame.pixels, roi), frame.metadata)
+        write_tiff(folder/"observation.tif", crop(frame.pixels, roi), frame.metadata)
         write_json(folder/"observation.json", context)
 
         def verified_pose():
@@ -374,14 +582,88 @@ def acquire(args, plan, folder, manifest, attempts):
         reference_folder = folder/"reference"
         focus = None
         saved_reference = next(completed_products(attempts, "reference", "stack.json", frame, context), None)
+        if saved_reference is None:
+            saved_reference = next(completed_products(attempts, "reference-recovered", "stack.json", frame, context), None)
         if saved_reference:
             reference_folder, ref = saved_reference
             focus = focus_height(ref)
+        if is_transfer and mag == 50 and saved_reference is None and name == next(
+                item[0] for item in manifest["plan"] if item[0].endswith("-50")):
+            source = "transfer" if args.mount == "cross-chip" else "surface-verify"
+            path = folder.parents[2] / source / args.site / "manifest.json"
+            if path.exists():
+                recorded = read(path)
+                entry = next((entry for entry in recorded["steps"].values() if entry["status"] == "complete"), None)
+                if entry and recorded.get("mounting_id") == mount["id"]:
+                    original = read(path.parent / entry["attempt"] / "result.json")
+                    candidate = path.parent / original["reference_path"]
+                    try:
+                        check_xy(initial, original["site_pose"])
+                        if any(original["context"][key] != context[key] for key in ("optics", "roi_xywh", "illumination")):
+                            raise RuntimeError("Optical settings or field do not match")
+                        comparison = ConstantSettings()
+                        comparison.check(SimpleNamespace(metadata=original["context"]["reference_metadata"]))
+                        comparison.check(frame)
+                        ref = qualified_reference(candidate / "stack.json")
+                        if ref is not None:
+                            focus, reference_folder = focus_height(ref), candidate
+                    except (ValueError, RuntimeError) as exc:
+                        context["reuse_reference_issue"] = str(exc)
+        initial_trial = None
         if focus is None:
-            ref = stack(reference_folder, camera, z, verify, verified_pose, context, center, .2)
-            focus = focus_height(ref)
+            if mount:
+                if prediction_z is not None:
+                    checkpoint("Move to the verified surface prediction and save the first frame")
+                    actual = z.move(center, expected_z=verified_pose()["z_um"])
+                else:
+                    actual = verified_pose()["z_um"]
+                first = camera.fresh_frame()
+                guard.check(first)
+                check_pose(verified_pose(), {**context, "z_um": actual})
+                write_tiff(folder / "surface-first.tif", first.pixels, first.metadata)
+                first_record = dict(surface, measured_z_um=actual, metadata=first.metadata)
+                if is_cross and experiment in ("transfer", "surface-verify"):
+                    from flakefinder.optics.research_autofocus import estimate
+                    try:
+                        first_record["estimates"] = estimate(crop(first.pixels, roi), context)
+                    except (OSError, ValueError, KeyError) as exc:
+                        first_record["estimator_error"] = str(exc)
+                write_json(folder / "surface-first.json", first_record)
+                if experiment == "transfer":
+                    trial_folder = folder / "initial-autofocus"
+                    trial_folder.mkdir()
+                    initial_trial = transfer_trial(trial_folder, camera, z, verified_pose, context, guard,
+                                                   crop(first.pixels, roi), actual)
+            ref = None
+            if bounds[0] <= center-half and center+half <= bounds[1] and not (surface and surface["status"] != "surface"):
+                ref = stack(reference_folder, camera, z, verify, verified_pose, context, center, spacing, half=half)
+                try:
+                    focus = focus_height(ref)
+                except RuntimeError:
+                    if not mount:
+                        raise
+            if focus is None:
+                if not mount:
+                    raise RuntimeError("Independent focus bracket does not fit the approved range")
+                search = bounded_focus(folder / "coarse-search", camera, z, verified_pose, context, guard,
+                                       center, half=8., step=.8)
+                if search["status"] != "complete":
+                    raise RuntimeError("Bounded automatic focus search rejected its focus curve")
+                seed = search["verified"]["readback_z_um"]
+                if not bounds[0] <= seed-half <= seed+half <= bounds[1]:
+                    raise RuntimeError("Recovered focus is too near the approved limit")
+                reference_folder = folder / "reference-recovered" if ref is not None else reference_folder
+                ref = stack(reference_folder, camera, z, verify, verified_pose, context, seed, spacing, half=half)
+                focus = focus_height(ref)
         context["reference_focus_um"] = focus
-        scientific = experiment in ("diffraction", "filtered", "filtered-cross")
+        if initial_trial is not None:
+            landed = initial_trial["final_z_um"]
+            initial_trial.update(reference_focus_um=focus, residual_um=None if landed is None else landed-focus)
+            write_json(folder / "initial-autofocus" / "adaptive.json", initial_trial)
+        if prediction_z is not None:
+            context["surface_error_um"] = prediction_z - focus
+        scientific = (experiment in ("diffraction", "filtered", "filtered-cross", "bf-df-stack", "wide-defocus")
+                      or (experiment == "aperture-cross" and (aperture >= 2.4 or name == manifest["plan"][-1][0])))
         product, filename = ("diffraction", "stack.json") if scientific else ("samples", "frames.json")
         product_folder, saved = folder/product, None
         for source, product_record in completed_products(attempts, product, filename, frame, context):
@@ -393,7 +675,7 @@ def acquire(args, plan, folder, manifest, attempts):
         if saved is None:
             if scientific:
                 stack(product_folder, camera, z, verify, verified_pose, context,
-                      rounded_height(focus), .1, science=True)
+                      rounded_height(focus), .1, science=True, wide=experiment == "wide-defocus")
             else:
                 stationary(product_folder, camera, z, verified_pose, context,
                            OFFSETS if experiment == "transfer" else (0.,)*5, guard)
@@ -401,7 +683,7 @@ def acquire(args, plan, folder, manifest, attempts):
         final = z.move(initial["z_um"], expected_z=initial_now["z_um"])
         result = dict(status="complete", site_pose=initial, reference_focus_um=focus,
                       final_z_um=final, context=context, exposure_us=exposure, camera_signature=signature,
-                      reference_path=reference_folder.relative_to(folder.parent).as_posix(),
+                      reference_path=os.path.relpath(reference_folder, folder.parent).replace(os.sep, "/"),
                       product_path=product_folder.relative_to(folder.parent).as_posix())
     write_json(folder/"result.json", result)
     return result
@@ -412,35 +694,88 @@ def main(argv=None):
     args = command_parser.parse_args(argv)
     if args.verified_z_range is not None:
         low, high = args.verified_z_range
-        if args.experiment == "bf-df":
+        if args.experiment in MODE_PAIRS or args.objective not in (None, 50):
             command_parser.error("--verified-z-range is for the 50x brightfield experiments")
         if not np.isfinite([low, high]).all() or low >= high:
             command_parser.error("--verified-z-range requires two finite, increasing Nikon Z values")
+    if args.experiment in MODE_PAIRS and args.objective not in (None, 100):
+        command_parser.error("The qualified brightfield/darkfield path uses 100x")
+    if args.objective in (5, 10):
+        command_parser.error("This acquisition requires the qualified 20x, 50x or 100x imaging path")
+    filtered = args.experiment in ("filtered", "filtered-cross")
+    if (args.target is not None or args.filter_nm is not None or args.aperture is not None) and not filtered:
+        command_parser.error("--aperture, --target and --filter-nm are for filtered repeats")
+    if args.filter_nm is not None and (not 350 <= args.filter_nm <= 850 or args.target is None):
+        command_parser.error("Specify a target and a nominal filter between 350 and 850 nm")
+    if args.experiment in ("objective-transfer", "flatfield") and args.mount is None:
+        command_parser.error("This experiment requires --mount")
+    if args.apertures is not None and args.experiment not in APERTURE_SERIES:
+        command_parser.error("--apertures is for aperture series")
+    if args.experiment in ("aperture-cross", "wide-defocus") and args.apertures is None:
+        command_parser.error("Specify --apertures for this experiment")
+    if args.experiment == "wide-defocus" and args.mount is None and args.verified_z_range is None:
+        command_parser.error("Wide defocus requires a mounting or an explicitly verified --verified-z-range")
+    if filtered and args.filter_nm is not None and args.aperture is None:
+        args.aperture = 2.
+    if args.mount is not None:
+        check_id(args.mount)
     check_id(args.site)
     root = campaign_path(args.campaign) / args.experiment / args.site
     path = root / "manifest.json"
-    recovery = f".\\ff.cmd research-acquire {args.experiment} {args.site} --campaign {args.campaign}"
-    if args.verified_z_range is not None:
-        recovery += f" --verified-z-range {low!r} {high!r}"
+    recovery = rf".\ff.cmd research-acquire {args.experiment} {args.site} --campaign {args.campaign}"
+    options = dict(mount=args.mount, objective=args.objective, aperture=args.aperture,
+                   apertures=args.apertures, target=args.target, filter_nm=args.filter_nm,
+                   verified_z_range=args.verified_z_range)
+    for name, value in options.items():
+        if value is not None:
+            if isinstance(value, list):
+                value = (" " if name == "verified_z_range" else ",").join(map(str, value))
+            recovery += f' --{name.replace("_", "-")} {value}'
     manifest = read(path) if path.exists() else dict(schema=1, experiment=args.experiment, site=args.site,
                 campaign=args.campaign, site_pose=None, steps={}, recovery=recovery)
-    plan = PLANS[args.experiment]
-    if args.aperture is not None:
-        if args.experiment not in ("filtered", "filtered-cross"):
-            parser().error("--aperture is only for a separately named filtered repeat")
-        plan = [(key,args.aperture,band) for key,_,band in plan]
-        recovery += f" --aperture {args.aperture:g}"
+    if manifest.get("configuration", options) != options:
+        command_parser.error("This site has a different recorded configuration. Use a new site ID.")
+    live_resolution = args.apertures is not None or args.aperture == "max" or args.filter_nm is not None
+    limits = manifest.get("aperture_limits_mm")
+    if live_resolution and not args.dry_run:
+        if not attended():
+            raise RuntimeError("Launch via ff.cmd research-acquire for service ownership and viewer approval")
+        with instruments(args.objective or 50) as (_, z, pose, _):
+            pose()
+            measured = list(aperture_limits(z.owner))
+        if limits is not None and limits != measured:
+            raise RuntimeError("Aperture limits changed from the saved plan")
+        limits = measured
+    plan = make_plan(args, limits)
+    if limits and args.aperture is not None:
+        resolved = aperture_sequence([args.aperture], limits)[0]
+        plan = [(key, resolved, band) for key, _, band in plan]
     if "plan" in manifest and manifest["plan"] != [list(step) for step in plan]:
-        parser().error("This site has a different recorded plan. Use a new site ID.")
-    manifest.update(plan=plan,recovery=recovery)
+        command_parser.error("This site has a different recorded plan. Use a new site ID.")
+    manifest.update(plan=plan, recovery=recovery, configuration=options)
+    if limits is not None:
+        manifest["aperture_limits_mm"] = limits
     if args.dry_run:
         print(json.dumps(dict(output=str(root), requested=plan, pending=pending(plan, manifest),
-                              start_offsets_um=OFFSETS if args.experiment=="transfer" else [],
+                              resolve_aperture_on_hardware=live_resolution and limits is None,
+                              configuration=options, start_offsets_um=OFFSETS if args.experiment=="transfer" else [],
                               clearance_half_range_um=CLEARANCE, verified_z_range_um=args.verified_z_range,
                               recovery=recovery), indent=2))
         return 0
     if not attended():
         raise RuntimeError("Launch via ff.cmd research-acquire for service ownership and viewer approval")
+    if args.experiment == "flatfield":
+        from flakefinder.workflows.research_mosaic import flatfield
+        return flatfield(args, recovery)
+    if args.mount:
+        from flakefinder.workflows.research_mount import active_mount
+        args.mount_record = active_mount(args.campaign, args.mount)
+        mount_id = args.mount_record["id"]
+        if manifest.get("mounting_id", mount_id) != mount_id:
+            raise RuntimeError("This site is recorded for a different mounting. Use a new site ID.")
+        if path.exists() and manifest.get("mounting_id") != mount_id:
+            raise RuntimeError("This site has no matching mounting identity. Use a new site ID.")
+        manifest["mounting_id"] = mount_id
     root.mkdir(parents=True, exist_ok=True)
     event("dataset_destination", path=str(root))
     for item in pending(plan, manifest):
@@ -472,5 +807,11 @@ def main(argv=None):
         manifest.setdefault("camera_signature", result["camera_signature"])
         manifest["steps"][name]["status"] = "complete"
         write_json(path, manifest)
+    if args.experiment == "objective-transfer":
+        from flakefinder.workflows.research_mount import record_transfer
+        record_transfer(args, root, manifest)
+    if args.experiment in MODE_PAIRS and args.mount is not None:
+        from flakefinder.workflows.research_mount import record_mode_pair
+        record_mode_pair(args, root, manifest)
     print(f"Completed or already saved: {path}", flush=True)
     return 0

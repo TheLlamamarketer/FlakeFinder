@@ -110,6 +110,50 @@ def test_friday_campaign_and_full_roi_export(tmp_path, monkeypatch):
         assert len(report)==19
         assert not any("analysis_error" in r for r in report),report
 
+    # Exercise the new, mount-scoped workflow with real stack collect and a
+    # mock iris whose maximum differs from the historical qualification.
+    campaign = "synthetic-mounted"
+    root = tmp_path / "research" / campaign
+    from flakefinder.imaging.images import write_json
+    mount = dict(id="synthetic-mounted-chip", status="complete", rotation=1., rotation_unit=2,
+                 xy_bounds_mm=[[0., 10.], [0., 10.]], coverage=[
+                     [-1., 0., 0.], [1., 0., -10.], [0., -1., 0.], [0., 1., -10.]],
+                 optical_focus={"50:1":dict(xy_offset_mm=[0.,0.], z_bounds_um=[2.,16.],
+                                           z_offset_um=0., sigma_um=0.)},
+                 surface=dict(origin_xy=[0.,0.], coefficients=[0.,0.,9.85], covariance=np.eye(3).tolist()))
+    mount["surface"]["covariance"] = (np.eye(3) * .00001).tolist()
+    write_json(root / "mounts/active.json", dict(id=mount["id"]))
+    write_json(root / "mounts/cross-chip/mount.json", mount)
+    monkeypatch.setattr(research, "aperture_limits", lambda _: (1.2, 2.7))
+    cfg["observation_mode"] = 1
+    args = ["surface-verify", "interior", "--mount", "cross-chip", "--campaign", campaign]
+    assert research.main(args) == 0
+    site = root / "surface-verify/interior"
+    manifest = research.read(site / "manifest.json")
+    attempt = site / next(iter(manifest["steps"].values()))["attempt"]
+    first = research.read(attempt / "surface-first.json")
+    assert first["measured_z_um"] == 9.85
+    assert (attempt / "surface-first.tif").is_file()
+    assert abs(research.read(attempt / "result.json")["context"]["surface_error_um"] + .15) < .04
+    prior_count = number
+    assert research.main(args) == 0
+    assert number == prior_count
+    args = ["diffraction", "with-max", "--mount", "cross-chip", "--campaign", campaign,
+            "--apertures", "2.0,max,2.7"]
+    assert research.main(args) == 0
+    manifest = research.read(root / "diffraction/with-max/manifest.json")
+    assert [row[1] for row in manifest["plan"]] == [2., 2.7]
+    assert manifest["aperture_limits_mm"] == [1.2, 2.7]
+    import pytest
+    monkeypatch.setattr(research, "aperture_limits", lambda _: (1.2, 2.8))
+    with pytest.raises(RuntimeError, match="Aperture limits changed"):
+        research.main(args)
+    monkeypatch.setattr(research, "aperture_limits", lambda _: (1.2, 2.7))
+    write_json(root / "mounts/active.json", dict(id="different-mount"))
+    with pytest.raises(RuntimeError, match="not the active"):
+        research.main(args)
+
+
 def test_gold_stack_limit_and_spectral_calibration():
     from flakefinder.optics.fresnel import gold_cross_pair
     from flakefinder.optics import research_calibration as calibration

@@ -71,8 +71,9 @@ def validate(args):
         raise ValueError('Tolerance must be below half a step, and settle shorter than timeout')
     if args.sigma > 10:
         raise ValueError('Use sigma <=10 pixels for this experiment')
-    if args.roi and (min(args.roi[:2]) < 0 or min(args.roi[2:]) < 16 or max(args.roi[2:]) > 1024):
-        raise ValueError('ROI origin must be nonnegative and size 16..1024 pixels')
+    roi_limit = 2880 if getattr(args, "native_roi", False) else 1024
+    if args.roi and (min(args.roi[:2]) < 0 or min(args.roi[2:]) < 16 or max(args.roi[2:]) > roi_limit):
+        raise ValueError(f'ROI origin must be nonnegative and size 16..{roi_limit} pixels')
 
 
 class RelativeZ:
@@ -260,6 +261,8 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
                'score_input': score_input,
                'note': 'Exposure timing is not independently verified. See pose_source for each height.'}
     journal.update(context or {})
+    if getattr(args, "repeat_near_focus_bounds", None) is not None:
+        journal["score_input"] = "mean_rgb_near_focus_single_frame_far"
     metric = getattr(args,"focus_metric","opencv_cached")
     selected_curve = "tenengrad" if metric=="tenengrad" else "log_energy"
     log_backend = "opencv_cached" if metric=="tenengrad" else metric
@@ -359,7 +362,13 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
         initial = z.position()
         z.check(initial)
         start_z = getattr(args, 'start_z', None)
-        if start_z is None:
+        explicit = getattr(args, "science_positions", None)
+        if explicit is not None:
+            positions = np.asarray(explicit, dtype=float)
+            if (positions.ndim != 1 or len(positions) < 5
+                    or not np.isfinite(positions).all() or np.any(np.diff(positions) <= 0)):
+                raise ValueError("Explicit science positions must be finite and strictly increasing")
+        elif start_z is None:
             positions = initial + np.linspace(-args.half_range, args.half_range,
                                               round(2*args.half_range/args.step)+1)
         else:
@@ -485,7 +494,11 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
                 t1 = time.perf_counter()
                 first = camera.next_frame if use_block else camera.fresh_frame
                 pair = [first(args.timeout)]
-                pair.extend(camera.next_frame(args.timeout) for _ in range(args.repeats-1))
+                repeats = args.repeats
+                limit = getattr(args, "repeat_near_focus_bounds", None)
+                if limit is not None and not limit[0] <= target <= limit[1]:
+                    repeats = 1
+                pair.extend(camera.next_frame(args.timeout) for _ in range(repeats-1))
                 captured_s = time.perf_counter()-start_time
                 sample_xy = measured_xy
                 metadata = [previous, *(frame.metadata for frame in pair)]
