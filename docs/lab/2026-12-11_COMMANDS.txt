@@ -1,49 +1,113 @@
-# December 11 laboratory session. Run the uncommented lines one at a time in PowerShell at the repo root.
-# Wait for each line to return. Use the existing manual viewer to locate targets between experiments.
-# A nonzero exit means inspect the viewer and the saved attempt before further motion.
-
+# December 11 lab campaign. Run one command at a time from the repository root.
+# Use the manual viewer for positioning, then close it so the acquisition observer can own the devices.
+# The observer handles all approvals and prompts. Commented experiments are optional.
 .\ff.cmd doctor
-.\ff.cmd research-acquire transfer cross-1 --campaign 2026-12-11 --dry-run
-.\ff.cmd research-acquire transfer cross-2 --campaign 2026-12-11 --dry-run
-.\ff.cmd research-acquire transfer cross-3 --campaign 2026-12-11 --dry-run
-.\ff.cmd research-acquire layers annotated-reference --campaign 2026-12-11 --dry-run
-.\ff.cmd research-acquire diffraction reference-boundaries --campaign 2026-12-11 --dry-run
-.\ff.cmd research-acquire filtered reference-boundaries --campaign 2026-12-11 --dry-run
-.\ff.cmd research-acquire filtered-cross cross-spectral --campaign 2026-12-11 --dry-run
-.\ff.cmd research-export --full-diffraction-rois --campaign 2026-12-11 --dry-run
 
-# A. Use one new centered cross per command, manually near focus, 50x BF unfiltered.
-# Close manual viewer before each acquisition, then approve the bounded Z request in the service observer.
+# A1. At 5x BF, locate the gold-cross chip and note approximate chip edges and clearance readbacks.
 .\ff.cmd manual
-.\ff.cmd research-acquire transfer cross-1 --campaign 2026-12-11
+.\ff.cmd research-init cross-chip --campaign 2026-12-11
+
+# A2. At 50x BF, center a different cross before each line. Surface verification uses the saved edge plane.
 .\ff.cmd manual
-.\ff.cmd research-acquire transfer cross-2 --campaign 2026-12-11
+.\ff.cmd research-acquire transfer cross-1 --mount cross-chip --campaign 2026-12-11
 .\ff.cmd manual
-.\ff.cmd research-acquire transfer cross-3 --campaign 2026-12-11
-
-# B. Center the annotated reference flake at 50x BF. Set a common manual exposure with headroom at 2.4 mm.
+.\ff.cmd research-acquire transfer cross-2 --mount cross-chip --campaign 2026-12-11
 .\ff.cmd manual
-.\ff.cmd research-acquire layers annotated-reference --campaign 2026-12-11
-
-# C. Center a straight-boundary field on the same flake. Keep all desired boundaries in the central square.
+.\ff.cmd research-acquire transfer cross-3 --mount cross-chip --campaign 2026-12-11
 .\ff.cmd manual
-.\ff.cmd research-acquire diffraction reference-boundaries --campaign 2026-12-11
-
-# D. Retain the C geometry or return manually to its field. Confirm each physical band in the observer.
-.\ff.cmd research-acquire filtered reference-boundaries --campaign 2026-12-11
-
-# E. Center a patterned gold cross at 50x BF near focus. Approve the separate white/560 nm/white series.
+.\ff.cmd research-acquire surface-verify cross-4 --mount cross-chip --campaign 2026-12-11
 .\ff.cmd manual
-.\ff.cmd research-acquire filtered-cross cross-spectral --campaign 2026-12-11
+.\ff.cmd research-acquire surface-verify cross-5 --mount cross-chip --campaign 2026-12-11
 
-# Optional independent aperture repeat. Remove the leading comment character only if time permits.
-# .\ff.cmd research-acquire filtered reference-boundaries-1p2 --aperture 1.2 --campaign 2026-12-11
-# .\ff.cmd research-acquire filtered-cross cross-spectral-1p2 --aperture 1.2 --campaign 2026-12-11
-# Optional matched BF/DF on the already qualified 100x BD objective. Follow the guide before enabling.
-# .\ff.cmd research-acquire bf-df reference-flake-100x --campaign 2026-12-11
+# A3. Return to the same physical cross for each objective series. Follow the objective prompts.
+.\ff.cmd manual
+.\ff.cmd research-acquire objective-transfer cross-1 --mount cross-chip --campaign 2026-12-11
+.\ff.cmd manual
+.\ff.cmd research-acquire objective-transfer cross-2 --mount cross-chip --campaign 2026-12-11
 
-# Closeout. Analysis runs offline and can be repeated after any additional steps.
-.\ff.cmd research-export --campaign 2026-12-11
-# Use the full export when every lossless diffraction ROI is needed for independent analysis.
-# .\ff.cmd research-export --campaign 2026-12-11 --full-diffraction-rois
-.\ff.cmd service-status
+# A4. Center a previously measured calibration cross at 50x. Use the actual iris range.
+.\ff.cmd manual
+.\ff.cmd research-acquire aperture-cross cross-aperture --apertures full --mount cross-chip --campaign 2026-12-11
+
+# A5. Keep the 50x field fixed. Use each labeled physical filter and follow broadband return prompts.
+.\ff.cmd research-acquire filtered cross-560-1p2 --target cross --filter-nm 560 --aperture 1.2 --mount cross-chip --campaign 2026-12-11
+.\ff.cmd research-acquire filtered cross-560-2p4 --target cross --filter-nm 560 --aperture 2.4 --mount cross-chip --campaign 2026-12-11
+.\ff.cmd research-acquire filtered cross-440-2p0 --target cross --filter-nm 440 --aperture 2.0 --mount cross-chip --campaign 2026-12-11
+.\ff.cmd research-acquire filtered cross-600-2p0 --target cross --filter-nm 600 --aperture 2.0 --mount cross-chip --campaign 2026-12-11
+# .\ff.cmd research-acquire filtered cross-560-max --target cross --filter-nm 560 --aperture max --mount cross-chip --campaign 2026-12-11
+
+# A6/A7 optional. Inspect wide-stack coverage first. Review a separate wide Z envelope. Use 100x BD for BF/DF.
+# .\ff.cmd manual
+# .\ff.cmd research-acquire wide-defocus cross-wide --apertures 2.0,max --mount cross-chip --campaign 2026-12-11
+# .\ff.cmd manual
+# .\ff.cmd research-acquire bf-df-stack cross-bd --objective 100 --mount cross-chip --campaign 2026-12-11
+
+# A8. Revisit the first 50x cross and return to broadband BF before changing chips.
+.\ff.cmd manual
+.\ff.cmd research-acquire surface-verify cross-return --mount cross-chip --campaign 2026-12-11
+
+# B1. Mount the WSe2 chip. At 5x BF, locate and initialize the new chip.
+.\ff.cmd manual
+.\ff.cmd research-init flake-chip --campaign 2026-12-11
+
+# B2. Center each named target independently at 50x BF. Keep monolayer-2 held out.
+.\ff.cmd manual
+.\ff.cmd research-acquire surface-verify reference-flake --mount flake-chip --campaign 2026-12-11
+.\ff.cmd manual
+.\ff.cmd research-acquire surface-verify monolayer-2 --mount flake-chip --campaign 2026-12-11
+.\ff.cmd manual
+.\ff.cmd research-acquire surface-verify independent-flake --mount flake-chip --campaign 2026-12-11
+.\ff.cmd manual
+.\ff.cmd research-acquire objective-transfer reference-flake --mount flake-chip --campaign 2026-12-11
+
+# B3. Center the annotated terraces and fit the full native frame. Use a new site ID for extra fields.
+.\ff.cmd manual
+.\ff.cmd research-acquire layers annotated-reference-20x --objective 20 --apertures full --mount flake-chip --campaign 2026-12-11
+.\ff.cmd manual
+.\ff.cmd research-acquire layers annotated-reference-50x --objective 50 --apertures full --mount flake-chip --campaign 2026-12-11
+.\ff.cmd manual
+.\ff.cmd research-acquire layers annotated-reference-100x --objective 100 --apertures full --mount flake-chip --campaign 2026-12-11
+
+# B4/B5. Center straight boundaries, then keep the same field for the filtered series.
+.\ff.cmd manual
+.\ff.cmd research-acquire diffraction reference-boundaries --objective 50 --apertures 1.2,2.0,2.4,max --mount flake-chip --campaign 2026-12-11
+.\ff.cmd research-acquire filtered reference-560-2p0 --target flake --filter-nm 560 --aperture 2.0 --mount flake-chip --campaign 2026-12-11
+# .\ff.cmd research-acquire filtered reference-560-max --target flake --filter-nm 560 --aperture max --mount flake-chip --campaign 2026-12-11
+
+# B6. Center a straight boundary on the independent monolayer candidate at 50x.
+.\ff.cmd manual
+.\ff.cmd research-acquire diffraction monolayer-2-independent --objective 50 --apertures 1.2,2.0,max --mount flake-chip --campaign 2026-12-11
+
+# B7. Use the qualified 100x BD objective. Center the named feature and verify its local clearance.
+.\ff.cmd manual
+.\ff.cmd research-acquire bf-df reference-flake-100x --mount flake-chip --campaign 2026-12-11
+.\ff.cmd manual
+.\ff.cmd research-acquire bf-df monolayer-2-100x --mount flake-chip --campaign 2026-12-11
+.\ff.cmd manual
+.\ff.cmd research-acquire bf-df contamination-100x --mount flake-chip --campaign 2026-12-11
+.\ff.cmd manual
+.\ff.cmd research-acquire bf-df-stack reference-boundaries-100x --objective 100 --mount flake-chip --campaign 2026-12-11
+
+# B8. Center each desired field. Review the calibrated XY route and Z clearance in the observer.
+.\ff.cmd manual
+.\ff.cmd research-mosaic annotated-reference --mount flake-chip --objective 100 --size-um 150 150 --mode bf --campaign 2026-12-11
+.\ff.cmd manual
+.\ff.cmd research-mosaic monolayer-1 --mount flake-chip --objective 100 --size-um 100 100 --mode bf --campaign 2026-12-11
+.\ff.cmd manual
+.\ff.cmd research-mosaic monolayer-2 --mount flake-chip --objective 100 --size-um 100 100 --mode bf --campaign 2026-12-11
+.\ff.cmd manual
+.\ff.cmd research-mosaic monolayer-2-overview --mount flake-chip --objective 50 --size-um 500 500 --mode bf --campaign 2026-12-11
+# .\ff.cmd manual
+# .\ff.cmd research-mosaic annotated-reference-df --mount flake-chip --objective 100 --size-um 150 150 --mode df --campaign 2026-12-11
+
+# B9. Select an independent substrate area with enough texture for overlap registration.
+.\ff.cmd manual
+.\ff.cmd research-acquire flatfield substrate-20x --objective 20 --mount flake-chip --campaign 2026-12-11
+.\ff.cmd manual
+.\ff.cmd research-acquire flatfield substrate-50x --objective 50 --mount flake-chip --campaign 2026-12-11
+.\ff.cmd manual
+.\ff.cmd research-acquire flatfield substrate-100x --objective 100 --mount flake-chip --campaign 2026-12-11
+
+# B10 and closeout. These commands run without microscope hardware and tolerate partial campaigns.
+.\ff.cmd research-storage-benchmark --campaign 2026-12-11
+.\ff.cmd research-export --full-rois --campaign 2026-12-11
