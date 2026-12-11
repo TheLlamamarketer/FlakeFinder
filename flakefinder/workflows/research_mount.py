@@ -212,9 +212,6 @@ def initialize(args):
         state.update(status="overview", start=original, xy_bounds_mm=geometry["xy_bounds_mm"],
                      overview_seed_mm=seed.tolist(), z5_um=z5, z50_um=z50, switch_delta_um=offset)
         write_json(path, state)
-        research.confirm(f"Identify the active {args.mount} mounting and confirm the reviewed XY envelope is "
-                         f"clear for {len(sites)} overview tiles at 5x and interlocked 5x/50x switches. "
-                         f"50x remains at fixed XY. XY {xy_bounds.tolist()}, Z 5x {z5}, 50x {z50}.")
         first = first_scene_frame(camera, 80)
         guard = ConstantSettings()
         guard.check(first)
@@ -268,8 +265,11 @@ def initialize(args):
         corners = np.asarray(targets["corners_xy_mm"])
         if not ranked["approximate_xy_inside_outline"]:
             raise RuntimeError("The initial location is outside the detected chip")
-        research.confirm(f"Review the detected outline and ranked sides in {outline / 'targets.png'}. "
-                         "Approve the automatic perimeter focus route on this mounting.")
+        if state.get("reviewed_outline") != outline.name:
+            research.confirm(f"Review the detected outline and ranked sides in {outline / 'targets.png'}. "
+                             "Confirm the automatic perimeter focus route on this mounting.")
+            state["reviewed_outline"] = outline.name
+            write_json(path, state)
         rows = [dict(xy=row["measured_xy_mm"], z=row["focus_um"], sigma=row["sigma_um"],
                      id=row["id"], side=row["side"]) for row in state["attempts"] if row["status"] == "focused"]
         completed = {row["slot"] for row in state["attempts"] if row["status"] == "focused"}

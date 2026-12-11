@@ -231,3 +231,34 @@ def test_synthetic_native_mosaic_and_flatfield(tmp_path, monkeypatch):
     run = optical_research.read(root / "flatfield/test-flat/run.json")
     assert len(run["tiles"]) == 10 and state["motion"] > 0
     assert sum(len(row["images"]) for row in run["tiles"]) == 30
+
+
+def test_z_clearance_is_reused_only_for_same_pose_and_mode(monkeypatch):
+    from types import SimpleNamespace
+
+    starts = []
+    def bounds(prompt, count):
+        starts.append((prompt, count))
+        return np.array([6., 14.])
+
+    monkeypatch.setattr(research_mount, "input_values", bounds)
+    args = SimpleNamespace(verified_z_range=None, experiment="layers", clearance_reviews={})
+    pose = dict(stage_mm=[4.,5.], z_um=10., stage_rotation_deg=4., stage_rotation_unit_code=2)
+    no_offset = dict(status="unmeasured_optical_offset")
+    for _ in range(2):
+        assert optical_research.clearance_for_step(args, pose, 10., no_offset, 20, 1) == [6.,14.]
+    assert len(starts) == 1
+    assert optical_research.clearance_for_step(args, pose, 10., no_offset, 20, 2) == [6.,14.]
+    other = dict(pose, stage_mm=[4.01,5.])
+    assert optical_research.clearance_for_step(args, other, 10., no_offset, 20, 1) == [6.,14.]
+    assert len(starts) == 3
+    with pytest.raises(RuntimeError, match="outside the verified interval"):
+        optical_research.clearance_for_step(args, dict(other, z_um=15.), 10., no_offset, 20, 1)
+    args.experiment = "wide-defocus"
+    known = dict(z_bounds_um=[5., 12.])
+    for _ in range(2):
+        assert optical_research.clearance_for_step(args, pose, 10., known, 50, 1) == [6.,12.]
+    assert len(starts) == 4
+    args.verified_z_range = [6., 14.]
+    assert optical_research.clearance_for_step(args, pose, 10., known, 50, 1) == [6.,12.]
+    assert len(starts) == 4

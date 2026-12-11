@@ -83,14 +83,15 @@ def acquire(args, recovery, *, flat=False):
             raise ValueError("Choose a mosaic with 1 to 400 positions")
         for _, target in points:
             prediction(mount, dict(start, stage_mm=target), objective, mode)
+        route_xy = np.array([start["stage_mm"], *(target for _, target in points)])
+        lo, hi = route_xy.min(0), route_xy.max(0)
         clearance = limit_axis(input_values(
-            f"Enter the verified ZMIN ZMAX in micrometers for the entire {objective}x route and its focus checks.", 2))
+            f"Review clearance for {len(points)} positions and their transit legs at {objective}x, "
+            f"XY {lo.tolist()} through {hi.tolist()} mm. Enter the verified ZMIN ZMAX in micrometers "
+            "for this route and its focus checks to start.", 2))
         bounds_xy = np.asarray(mount["xy_bounds_mm"])
         if not clearance[0] <= start["z_um"] <= clearance[1]:
             raise RuntimeError("Current Z is outside the reviewed route limits")
-        lo, hi = np.array([target for _, target in points]).min(0), np.array([target for _, target in points]).max(0)
-        research.confirm(f"Verify clearance for every position and transit leg at {objective}x. "
-                         f"{len(points)} positions; XY {lo.tolist()} through {hi.tolist()} mm; Z {clearance} um.")
         z.args.z_min, z.args.z_max = clearance
         optics = imaging_optics(z.owner)
         if objective == 100:

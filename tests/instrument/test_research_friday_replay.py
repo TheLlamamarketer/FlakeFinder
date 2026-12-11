@@ -126,6 +126,7 @@ def test_friday_campaign_and_full_roi_export(tmp_path, monkeypatch):
     write_json(root / "mounts/cross-chip/mount.json", mount)
     monkeypatch.setattr(research, "aperture_limits", lambda _: (1.2, 2.7))
     cfg["observation_mode"] = 1
+    previous_prompts = len(confirmations)
     args = ["surface-verify", "interior", "--mount", "cross-chip", "--campaign", campaign]
     assert research.main(args) == 0
     site = root / "surface-verify/interior"
@@ -144,6 +145,7 @@ def test_friday_campaign_and_full_roi_export(tmp_path, monkeypatch):
     manifest = research.read(root / "diffraction/with-max/manifest.json")
     assert [row[1] for row in manifest["plan"]] == [2., 2.7]
     assert manifest["aperture_limits_mm"] == [1.2, 2.7]
+    assert len(confirmations) == previous_prompts
     import pytest
     monkeypatch.setattr(research, "aperture_limits", lambda _: (1.2, 2.8))
     with pytest.raises(RuntimeError, match="Aperture limits changed"):

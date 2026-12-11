@@ -425,6 +425,44 @@ def acquisition_bounds(center, verified_range):
     return requested
 
 
+def clearance_for_step(args, initial, center, surface, mag, mode):
+    explicit = args.verified_z_range
+    wide = args.experiment == "wide-defocus"
+    mounted = surface.get("z_bounds_um") if surface else None
+    if surface is None and not wide:
+        return acquisition_bounds(center, explicit)
+    if explicit is None and (wide or mounted is None):
+        from flakefinder.workflows.research_mount import input_values, limit_axis
+
+        # A reviewed interval may be reused across aperture and filter steps
+        # only at the same measured pose and for the same optical path.
+        reviews = args.clearance_reviews
+        key = (mag, mode, wide)
+        saved = reviews.get(key)
+        if saved:
+            try:
+                check_xy(initial, saved[0])
+            except RuntimeError:
+                saved = None
+        if saved:
+            explicit = saved[1]
+        else:
+            purpose = "the wide-defocus sweep" if wide else "bounded autofocus and acquisition"
+            explicit = limit_axis(input_values(
+                f"Enter the verified ZMIN ZMAX in micrometers for {purpose} at "
+                f"{mag}x mode {mode}, XY {initial['stage_mm']}. Entering the bounds starts the approved path.", 2))
+            reviews[key] = (initial, explicit)
+    if explicit is None:
+        bounds = mounted
+    elif mounted is None:
+        bounds = explicit
+    else:
+        bounds = [max(explicit[0], mounted[0]), min(explicit[1], mounted[1])]
+    if not bounds[0] <= initial["z_um"] <= bounds[1]:
+        raise RuntimeError("The live Z is outside the verified interval for this objective and mode")
+    return bounds
+
+
 def acquire(args, plan, folder, manifest, attempts):
     name, aperture, illumination = plan
     experiment = args.experiment
@@ -440,8 +478,11 @@ def acquire(args, plan, folder, manifest, attempts):
         is_cross = True
     if experiment in ("filtered", "filtered-cross") or (experiment in MODE_PAIRS and args.mount is None):
         confirm(f"Select and verify {illumination} using the established lab controls, with no XY move.")
-    with instruments(mag) as (_, _, pose, _):
+    initial_optics = None
+    with instruments(mag) as (_, z, pose, _):
         initial = pose()
+        if aperture is not None and mag != 50:
+            initial_optics = imaging_optics(z.owner)
     if manifest["site_pose"] is not None:
         anchor = manifest["site_pose"]
         if is_transfer:
@@ -463,40 +504,13 @@ def acquire(args, plan, folder, manifest, attempts):
     mount = getattr(args, "mount_record", None)
     surface = None
     if mount is not None:
-        from flakefinder.workflows.research_mount import input_values, limit_axis, prediction
+        from flakefinder.workflows.research_mount import prediction
         surface = prediction(mount, initial, mag, mode)
         observed("surface_prediction", surface)
     prediction_z = surface["predicted_z_um"] if surface else None
     center = rounded_height(prediction_z if prediction_z is not None else initial["z_um"])
-    outer = args.verified_z_range
-    if surface:
-        mounted_bounds = surface.get("z_bounds_um")
-        if mounted_bounds is None:
-            mounted_bounds = limit_axis(input_values(
-                f"No validated focus transfer for {mag}x mode {mode}. Enter the verified ZMIN ZMAX "
-                "for bounded focus recovery at this XY.", 2))
-        if outer is None:
-            outer = mounted_bounds
-        else:
-            outer = [max(outer[0], mounted_bounds[0]), min(outer[1], mounted_bounds[1])]
-        if not outer[0] <= initial["z_um"] <= outer[1]:
-            raise RuntimeError("The live Z is outside the mounting clearance for this objective and mode")
-    bounds = acquisition_bounds(center, args.verified_z_range if surface is None else None)
-    if surface:
-        bounds = outer
-    if experiment == "wide-defocus":
-        if args.verified_z_range is None:
-            from flakefinder.workflows.research_mount import input_values, limit_axis
-            reviewed = limit_axis(input_values(
-                f"Wide-defocus experiment at fixed XY {initial['stage_mm']}. Enter the separately cleared "
-                "wide ZMIN ZMAX in micrometers. The permitted path is also limited by the mounting record.", 2))
-            outer = reviewed if outer is None else [max(outer[0], reviewed[0]), min(outer[1], reviewed[1])]
-        bounds = outer
-        if not bounds[0] <= initial["z_um"] <= bounds[1]:
-            raise RuntimeError("The live Z is outside the verified wide-defocus interval")
-        confirm(f"Approve the wide-defocus sweep within {bounds[0]:g} to {bounds[1]:g} um "
-                f"at fixed XY {initial['stage_mm']}. The sweep is clipped to these bounds.")
-    elif args.verified_z_range is None:
+    bounds = clearance_for_step(args, initial, center, surface, mag, mode)
+    if surface is None and args.verified_z_range is None:
         confirm(f"{experiment}/{args.site} {name} at {mag:g}x. Verify the centered target, {illumination}, "
                 f"aperture {aperture if aperture else 'current'}, and clearance. Approve bounded Z "
                 f"{bounds[0]:.2f} to {bounds[1]:.2f} um at fixed XY {initial['stage_mm']}.")
@@ -507,7 +521,7 @@ def acquire(args, plan, folder, manifest, attempts):
         if mag == 50:
             (folder/"aperture").mkdir()
             set_aperture(folder/"aperture", aperture, expected_pose=initial)
-        else:
+        elif initial_optics is None or initial_optics["aperture_mm"] != aperture:
             confirm(f"Set the iris to {aperture:g} mm using the microscope controls. Keep the site and Z fixed.")
 
     with instruments(mag, with_camera=True) as (camera, z, pose, verify):
@@ -767,6 +781,7 @@ def main(argv=None):
     if args.experiment == "flatfield":
         from flakefinder.workflows.research_mosaic import flatfield
         return flatfield(args, recovery)
+    args.clearance_reviews = {}
     if args.mount:
         from flakefinder.workflows.research_mount import active_mount
         args.mount_record = active_mount(args.campaign, args.mount)
