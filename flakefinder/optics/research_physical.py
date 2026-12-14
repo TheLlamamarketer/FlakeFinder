@@ -359,6 +359,8 @@ def flake_profiles(profile,z,x,edges,context, *, spectral_responses=None):
 
 
 def empirical_validation(visits,out):
+    from scipy.interpolate import interp1d
+
     from flakefinder.optics.directional import DirectionalModel
     select = lambda v: v.aperture==2. and v.wave==.540 and v.channel=="G"
     training = [v for v in visits if v.split=="fit" and select(v)]
@@ -366,26 +368,54 @@ def empirical_validation(visits,out):
         return
     def shape(values):
         low = np.median(values[...,-4:],axis=-1,keepdims=True)
-        return (values-low)/(np.median(values[...,:4],axis=-1,keepdims=True)-low)
-    normals = np.concatenate([v.normals for v in training])
+        step = np.median(values[...,:4],axis=-1,keepdims=True)-low
+        return (values-low)/np.where(abs(step)>.03,step,np.nan)
+    x = training[0].x
+    records = []
+    for v in training:
+        if not np.array_equal(v.x, x):
+            continue
+        values = shape(v.observed)
+        use = np.isfinite(values).all(axis=(1,2))
+        heights, groups = np.unique(v.z[use], return_inverse=True)
+        if len(heights)>=3:
+            mean = np.stack([values[use][groups==index].mean(0) for index in range(len(heights))])
+            records.append((v,heights,mean))
+    if not records:
+        raise ValueError("No empirical visits with complete directional focus support")
+    lo = max(heights[0] for _,heights,_ in records)
+    hi = min(heights[-1] for _,heights,_ in records)
+    if hi <= lo:
+        raise ValueError("Empirical training visits have no common defocus interval")
+    knots = np.linspace(lo,hi,13)
+    normals = np.concatenate([v.normals for v,_,_ in records])
     angles = np.arctan2(normals[:,1],normals[:,0])
-    profiles = np.concatenate([shape(v.observed) for v in training],axis=1)[...,None]
-    grid = np.linspace(FIT_Z[0],FIT_Z[-1],37)
+    profiles = np.concatenate([interp1d(z,y,axis=0)(knots) for _,z,y in records],axis=1)[...,None]
+    grid = np.linspace(lo,hi,37)
     rows = []
     for basis in ("pooled","first-harmonic","cardinal"):
-        model = DirectionalModel.from_angles(X,FIT_Z,profiles,angles,basis=basis)
+        model = DirectionalModel.from_angles(x,knots,profiles,angles,basis=basis)
         for v in visits:
             if v.split=="fit" or not select(v):
                 continue
+            if v.x.min()<x[0] or v.x.max()>x[-1]:
+                rows.append(dict(visit=v.name,split=v.split,model=basis,status="outside calibrated lateral support"))
+                continue
             alpha = np.arctan2(v.normals[:,1],v.normals[:,0])
             actual = shape(v.observed)
-            inside = np.flatnonzero(abs(v.z)<=max(FIT_Z))
-            for i,residual in zip(inside,model.predict(v.z[inside],alpha)[...,0]-actual[inside],strict=True):
-                loss = np.mean((model.predict(grid,alpha)[...,0]-actual[i])**2,axis=(1,2))
+            inside = np.flatnonzero((lo<=v.z)&(v.z<=hi)&np.isfinite(actual).any(axis=(1,2)))
+            prediction = interp1d(x,model.predict(v.z[inside],alpha)[...,0],axis=-1)(v.x)
+            library = interp1d(x,model.predict(grid,alpha)[...,0],axis=-1)(v.x)
+            for i,residual in zip(inside,prediction-actual[inside],strict=True):
+                loss = np.nanmean((library-actual[i])**2,axis=(1,2))
                 estimate = float(grid[np.argmin(loss)])
                 rows.append(dict(visit=v.name,split=v.split,model=basis,measured_z_um=v.z[i],
+                                 status="scored",
                                  estimated_z_um=estimate,absolute_error_um=abs(estimate-v.z[i]),
-                                 plateau_shape_rms=float(np.sqrt(np.mean(residual**2)))))
+                                 plateau_shape_rms=float(np.sqrt(np.nanmean(residual**2)))))
+            for i in np.setdiff1d(np.arange(len(v.z)),inside):
+                rows.append(dict(visit=v.name,split=v.split,model=basis,measured_z_um=v.z[i],
+                                 status="outside calibrated axial support or missing measured profile"))
     write_rows(out/"empirical-matched-holdouts.csv",rows)
 
 

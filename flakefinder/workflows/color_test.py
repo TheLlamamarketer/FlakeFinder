@@ -341,7 +341,7 @@ def main(argv=None):
                 mode.add_argument("--frames", type=int, choices=range(2, 17), default=3, metavar="2–16")
             else:
                 mode.add_argument("--frames", type=int, choices=range(2, 9), default=3)
-            mode.add_argument("--confirm-exclusive-control", action="store_true")
+            mode.add_argument("--confirm-exclusive-control", action="store_true", help=argparse.SUPPRESS)
             mode.add_argument("--stats-roi", type=int, nargs=4)
             mode.add_argument("--illumination", help="Operator record of illuminator, power and aperture")
             mode.add_argument("--pose", type=float, nargs=4, metavar=("X_MM", "Y_MM", "Z_UM", "R_DEG"))
@@ -453,7 +453,7 @@ def main(argv=None):
             not 2 <= args.frames <= 10000 or args.save_every < 1
             or (args.duration is not None and not .01 <= args.duration <= 1800)):
         parser.error("Use 2..10000 frames or a duration of 0.01..1800 s, and a positive --save-every")
-    if socket.gethostname().casefold() != "bolotin18" or not args.confirm_exclusive_control:
+    if socket.gethostname().casefold() != "bolotin18":
         parser.error("Stationary hardware tests require BOLOTIN18 and exclusive camera control")
     out = local_run_path(args.command, args.output_root)
     out.mkdir(parents=True)

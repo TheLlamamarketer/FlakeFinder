@@ -175,30 +175,124 @@ def to_png(source, destination):
         write_png(destination, read_image(source))
 
 
-def layer_analysis(stack, context, out):
-    registered, registration = register_flake(np.rint(stack.mean(0)).astype(np.uint8), context["objective"])
-    rows, comparisons = color_statistics(stack, registered)
-    write_rows(out/"layer-rgb.csv", rows)
-    write_rows(out/"layer-separation.csv", comparisons)
-    write_json(out/"registration.json", registration)
-    np.savez_compressed(out/"layer-labels.npz", labels=registered)
+def native_layer_mask(path, shape):
+    labels = np.load(path, allow_pickle=False)
+    if labels.shape != shape or labels.dtype != np.uint8 or not np.isin(labels, [0, 1, 2, 3, 4, 5, 255]).all():
+        raise ValueError(f"{path} must be a native uint8 layer mask with shape {shape}, labels 0–5, and 255 for unknown")
+    return labels
+
+
+def layer_analysis(stack, context, out, *, mask_path=None):
+    if mask_path is None:
+        registered, registration = register_flake(np.rint(stack.mean(0)).astype(np.uint8), context["objective"])
+        write_json(out/"registration-candidate.json", registration)
+        name, title = "registration-candidate.png", "Unverified reference registration"
+        result = {"layer_status": "No verified native layer mask"}
+    else:
+        registered = native_layer_mask(mask_path, stack.shape[1:3])
+        rows, comparisons = color_statistics(stack, registered)
+        write_rows(out/"layer-rgb.csv", rows)
+        write_rows(out/"layer-separation.csv", comparisons)
+        np.savez_compressed(out/"layer-labels.npz", labels=registered)
+        name, title = "registration.png", "Supplied native layer annotations"
+        result = {"layer_statistics":len(rows), "layer_pair_comparisons":len(comparisons)}
     fig,ax = pyplot().subplots(figsize=(7,7),layout="constrained")
     ax.imshow(stack[0])
-    ax.contour(registered, levels=[.5,1.5,2.5,3.5,4.5], linewidths=.6)
-    ax.set(title="Registered operator layer annotations")
-    fig.savefig(out/"registration.png",dpi=130)
+    ax.contour(np.ma.masked_equal(registered, 255), levels=[.5,1.5,2.5,3.5,4.5], linewidths=.6)
+    ax.set(title=title)
+    fig.savefig(out/name,dpi=130)
     pyplot().close(fig)
-    return {"layer_statistics":len(rows), "layer_pair_comparisons":len(comparisons)}
+    return result
 
 
-def diffraction(folder, result, out, *, spectral_responses=None):
+def bounded_shape_fit(prior, profile, valid):
+    """Fit the Fresnel shape with both intensity extrema constrained to camera DN."""
+    from scipy.optimize import lsq_linear
+
+    fitted = np.full(prior.shape, np.nan, dtype=np.float32)
+    for frame, edge, channel in np.ndindex(prior.shape[0], prior.shape[1], prior.shape[3]):
+        curve = prior[frame, edge, :, channel]
+        use = valid[frame, edge, :, channel]
+        if not np.isfinite(curve).all() or use.sum() < 2:
+            continue
+        low, high = curve.min(), curve.max()
+        if high <= low:
+            continue
+        t = (curve - low) / (high - low)
+        design = np.column_stack((1 - t, t))
+        if np.ptp(t[use]) < 1e-6:
+            continue
+        coefficients = lsq_linear(design[use], profile[frame, edge, use, channel], bounds=(0, 255)).x
+        fitted[frame, edge, :, channel] = np.clip(design @ coefficients, 0, 255)
+    return fitted
+
+
+def write_physical_comparison(out, edges, profile, point_clipped, z, prior, waves, weights, method):
+    """Keep the rendered camera prediction and score each supported point."""
+    valid = ~point_clipped & np.isfinite(profile)
+    prediction = np.clip(prior, 0, 255)
+    if not np.isfinite(prediction).any():
+        return "No supported material profiles"
+    shape = bounded_shape_fit(prior, profile, valid)
+    np.savez_compressed(out/"physical-overlays.npz", material_prior_dn=prediction,
+                        bounded_shape_fit_dn=shape, measured_point_clipped=point_clipped,
+                        material_prior_outside_camera_range=(prior < 0) | (prior > 255),
+                        z_defocus_um=z, x_px=DISTANCE, wavelength_um=waves, rgb_spectral_weights=weights,
+                        spectral_method=method)
+    rows = []
+    near = np.isclose(z, z[np.argmin(abs(z))])
+    for window, frames in (("all", np.ones(len(z), bool)), ("nearest-focus", near)):
+        for channel, color in enumerate("RGB"):
+            usable = valid[frames, :, :, channel]
+            observed = profile[frames, :, :, channel]
+            for name, curve in (("material prior", prediction), ("bounded shape fit", shape)):
+                y = curve[frames, :, :, channel]
+                latent = prior[frames, :, :, channel]
+                supported = np.isfinite(y) & usable
+                residual = (y-observed)[supported]
+                rows.append(dict(window=window, channel=color, model=name, points_total=usable.size,
+                                 points_excluded_clipping=int(point_clipped[frames, :, :, channel].sum()),
+                                 compared_points=residual.size,
+                                 rmse_dn=float(np.sqrt(np.mean(residual**2))) if residual.size else "",
+                                 mean_residual_dn=float(np.mean(residual)) if residual.size else "",
+                                 prior_below_0_points=int(((latent < 0) & supported).sum()) if name == "material prior" else "",
+                                 prior_above_255_points=int(((latent > 255) & supported).sum()) if name == "material prior" else ""))
+    write_rows(out/"physical-residuals.csv", rows)
+    i = int(np.argmin(abs(z)))
+    ids = np.flatnonzero(np.isfinite(prediction).any(axis=(0, 2, 3)))
+    fig, panel = pyplot().subplots(len(ids), 3, figsize=(10, 2.4*len(ids)), squeeze=False, layout="constrained")
+    for row, edge in enumerate(ids):
+        for c, ax in enumerate(panel[row]):
+            affected = point_clipped[i, edge, :, c]
+            observed = profile[i, edge, :, c]
+            ax.plot(DISTANCE, observed, label="Captured")
+            ax.plot(DISTANCE, prediction[i, edge, :, c], label="Fresnel prior (camera range)")
+            ax.plot(DISTANCE, shape[i, edge, :, c], label="Bounded shape fit", linestyle="--")
+            if affected.any():
+                ax.scatter(DISTANCE[affected], observed[affected], c="#333333", s=10, marker="x",
+                           label="Clipped points")
+            ax.set(title=f"{edges[edge].name} {'RGB'[c]}", xlabel="Camera-normal distance (px)", ylabel="DN")
+            lo, hi = ax.get_ylim()
+            ax.set_ylim(max(0, lo), min(255, hi))
+    # Prefer a panel with clipping for the shared legend when one is present.
+    legend_cell = max(panel.flat, key=lambda ax: len(ax.get_legend_handles_labels()[1]))
+    legend_cell.legend(fontsize=7)
+    fig.savefig(out/"physical-overlays.png", dpi=120)
+    pyplot().close(fig)
+    return f"{method}. Bounded DN comparison, clipping masked by point."
+
+
+def diffraction(folder, result, out, *, spectral_responses=None, mask_path=None, manual_edges=None):
     manifest = read(folder/"stack.json")
     frames = manifest["frames"]
     focus = result["reference_focus_um"]
     anchor = read_image(recorded_image(folder,min(frames,key=lambda f:abs(f["z_um"]-focus))))
     error = None
+    labels = None
     is_cross = result["context"].get("target_type") == "cross"
-    if is_cross:
+    if manual_edges is not None:
+        edges = manual_edges
+    elif is_cross:
         from flakefinder.optics.edge_profiles import cross_edges
         from flakefinder.optics.research_autofocus import query_geometry
         edges = cross_edges(anchor,channel=1)
@@ -208,24 +302,24 @@ def diffraction(folder, result, out, *, spectral_responses=None):
             except ValueError as exc:
                 error = str(exc)
     else:
-        try:
-            labels, registration = register_flake(anchor, result["context"]["objective"])
-            write_json(out/"registration.json", registration)
-        except ValueError as exc:
-            labels, error = None, str(exc)
+        if mask_path is not None:
+            labels = native_layer_mask(mask_path, anchor.shape[:2])
         edges = boundaries(anchor, labels)
         if not edges and labels is not None:
             edges = boundaries(anchor)
     if not edges:
         return {"profile_status":"No supported straight segments", "registration_issue":error}
-    profiles, clips = [], []
+    profiles, clips, point_clips = [], [], []
     for frame in frames:
         native = read_image(recorded_image(folder,frame))
-        p,c = zip(*(sample(native,e,DISTANCE) for e in edges))
+        p,c,pc = zip(*(sample(native,e,DISTANCE,point_clipping=True) for e in edges))
         profiles.append(p)
         clips.append(c)
+        point_clips.append(pc)
     z = np.asarray([f["z_um"] for f in frames])-focus
     profile = np.asarray(profiles,np.float32)
+    clipping = np.asarray(clips,np.float32)
+    point_clipped = np.asarray(point_clips)
     from flakefinder.optics.directional import camera_normal_geometry
     calibration = ASSETS/"research-physical-dec07.json"
     scale = {}
@@ -233,7 +327,7 @@ def diffraction(folder, result, out, *, spectral_responses=None):
         matrix = np.asarray(read(calibration)["matrix"])
         _,pitch = camera_normal_geometry(matrix,[e.normal_xy for e in edges])
         scale.update(pixel_to_stage_um=matrix,distance_normal_um=pitch[:,None]*DISTANCE)
-    np.savez_compressed(out/"rgb-profiles.npz", raw_dn=profile, clipping_fraction=np.asarray(clips,np.float32),
+    np.savez_compressed(out/"rgb-profiles.npz", raw_dn=profile, clipping_fraction=clipping, point_clipped=point_clipped,
                         relative_z_um=z, measured_z_um=[f["z_um"] for f in frames],
                         commanded_z_um=[f["target_um"] for f in frames], distance_px=DISTANCE,
                         source_file=[f["path"] for f in frames],
@@ -252,46 +346,50 @@ def diffraction(folder, result, out, *, spectral_responses=None):
             mesh = ax.pcolormesh(DISTANCE,heights,data,shading="nearest")
             fig.colorbar(mesh,ax=ax,label="DN")
             ax.set(title=f"{e.name} {channel}",xlabel="Normal distance (px)",ylabel="Measured defocus (um)")
-            for height, curve in zip(heights,data,strict=True):
-                metrics.append(dict(edge=e.name, channel=channel, z_um=height,
-                                    **fringe_metrics(DISTANCE,curve)))
+            for j, height in enumerate(heights):
+                group = index == j
+                valid = ~point_clipped[group, k, :, c]
+                points = valid.any(axis=0)
+                row = dict(edge=e.name, channel=channel, z_um=height,
+                           usable_points=int(points.sum()), max_clipped_fraction=float(clipping[group, k, c].max()))
+                if points.all():
+                    values = profile[group, k, :, c]
+                    row.update(fringe_metrics(DISTANCE, np.where(valid, values, 0).sum(0) / valid.sum(0)))
+                metrics.append(row)
     fig.savefig(out/"diffraction-heatmap.png",dpi=130)
     pyplot().close(fig)
     write_rows(out/"fringes.csv",metrics)
     prediction_status = "unavailable"
     try:
+        if manual_edges is not None:
+            raise ValueError("Material model requires verified layer-side orientation")
+        if not is_cross and (labels is None or all(edge.name.startswith("unassigned-") for edge in edges)):
+            raise ValueError("Material model requires verified layer boundaries")
         if result["context"]["objective"] != 50:
             raise ValueError("No matching objective-specific physical calibration")
         from flakefinder.optics.research_physical import flake_profiles, spectral_weights
         waves, weights, spectral_method = spectral_weights(result["context"]["illumination"], spectral_responses)
+        # Estimate the intensity scale from reliable background points where available.
+        background = profile[:, :, -9:, :]
+        masked_background = np.ma.array(background, mask=point_clipped[:, :, -9:, :])
+        scale = np.ma.median(masked_background, axis=2, keepdims=True).filled(np.median(background, axis=2, keepdims=True))
+        model_profile = profile.copy()
+        model_profile[:, :, -9:, :] = scale
         if is_cross:
             from flakefinder.optics.research_calibration import cross_profiles
-            a,b = cross_profiles(profile,z,DISTANCE,edges,result["context"], spectral_responses=spectral_responses)
+            a,_ = cross_profiles(model_profile,z,DISTANCE,edges,result["context"], spectral_responses=spectral_responses)
         else:
-            a,b = flake_profiles(profile,z,DISTANCE,edges,result["context"], spectral_responses=spectral_responses)
-        if np.isfinite(a).any():
-            np.savez_compressed(out/"physical-overlays.npz", material_prior_dn=a, conditional_plateau_dn=b,
-                                z_defocus_um=z, x_px=DISTANCE, wavelength_um=waves, rgb_spectral_weights=weights,
-                                spectral_method=spectral_method)
-            i = int(np.argmin(abs(z)))
-            ids = [edge for edge in range(len(edges)) if np.isfinite(a[i,edge]).any()]
-            fig, panel = pyplot().subplots(len(ids),3,figsize=(10,2.4*len(ids)),squeeze=False,layout="constrained")
-            for row, edge in zip(panel,ids,strict=True):
-                for c, ax in enumerate(row):
-                    ax.plot(DISTANCE,profile[i,edge,:,c],label="Measured")
-                    ax.plot(DISTANCE,a[i,edge,:,c],label="Fresnel material prior")
-                    ax.plot(DISTANCE,b[i,edge,:,c],label="Measured plateau",linestyle="--")
-                    ax.set(title=f"{edges[edge].name} {'RGB'[c]}",xlabel="Camera-normal distance (px)",ylabel="DN")
-            panel[0,0].legend(fontsize=7)
-            fig.savefig(out/"physical-overlays.png",dpi=120)
-            pyplot().close(fig)
-            prediction_status = f"{spectral_method}. Measured positive plateau sets the DN scale."
-        else:
-            prediction_status = "No supported annotated 0L?3L boundary"
+            raise ValueError("WSe₂ diffraction prediction withheld pending material and camera validation")
+        prediction_status = write_physical_comparison(out, edges, profile, point_clipped, z, a,
+                                                      waves, weights, spectral_method)
     except (ImportError,FileNotFoundError,ValueError) as exc:
         prediction_status = str(exc)
     fig, ax = pyplot().subplots(figsize=(6,6),layout="constrained")
     ax.imshow(anchor)
+    if manual_edges is not None:
+        ax.set_title("Manually marked boundaries")
+    elif not is_cross and labels is None:
+        ax.set_title("Image-detected edges · layer identities unassigned")
     for edge in edges:
         xy = np.asarray(edge.center_xy)+np.array([[-1],[1]])*edge.half_length_px*np.asarray(edge.tangent_xy)
         ax.plot(*xy.T)
@@ -376,24 +474,36 @@ def stationary_cross(images, out, z_um):
             edges = query_geometry(center, DISTANCE, with_edges=True)
         except ValueError:
             return dict(profile_status="No qualified cross edge")
-    profiles, clipping = zip(*(zip(*(sample(image, edge, DISTANCE) for edge in edges)) for image in images))
+    profiles, clipping, point_clipped = zip(*(zip(*(sample(image, edge, DISTANCE, point_clipping=True)
+                                                  for edge in edges)) for image in images))
     raw = np.asarray(profiles, np.float32)
+    clipping = np.asarray(clipping)
+    point_clipped = np.asarray(point_clipped)
     write_json(out / "edges.json", [asdict(edge) for edge in edges])
     negative, positive = np.nanmedian(raw[:, :, :10], axis=2), np.nanmedian(raw[:, :, -10:], axis=2)
-    np.savez_compressed(out / "in-focus-profiles.npz", raw_dn=raw, clipping_fraction=np.asarray(clipping),
+    np.savez_compressed(out / "in-focus-profiles.npz", raw_dn=raw, clipping_fraction=clipping,
+                        point_clipped=point_clipped,
                         measured_z_um=z_um, distance_px=DISTANCE, negative_plateau_dn=negative,
                         positive_plateau_dn=positive)
     rows = []
     for index, edge in enumerate(edges):
         for c, channel in enumerate("RGB"):
-            rows.append(dict(edge=edge.name, channel=channel, negative_dn=float(np.nanmean(negative[:, index, c])),
-                             positive_dn=float(np.nanmean(positive[:, index, c])), **fringe_metrics(
-                                 DISTANCE, np.mean(raw[:, index, :, c], axis=0))))
+            valid = ~point_clipped[:, index, :, c]
+            points = valid.any(axis=0)
+            row = dict(edge=edge.name, channel=channel, usable_points=int(points.sum()),
+                       max_clipped_fraction=float(clipping[:, index, c].max()))
+            values = np.ma.array(raw[:, index, :, c], mask=~valid).mean(axis=0)
+            for name, flank in (("negative_dn", values[:10]), ("positive_dn", values[-10:])):
+                if flank.count():
+                    row[name] = float(np.ma.median(flank))
+            if points.all():
+                row.update(fringe_metrics(DISTANCE, values.data))
+            rows.append(row)
     write_rows(out / "in-focus-fringes.csv", rows)
     return dict(profile_status="measured", segments=len(edges))
 
 
-def replay(root, out, *, spectral_responses=None, full_diffraction_rois=False):
+def replay(root, out, *, spectral_responses=None, full_diffraction_rois=False, verified_layer_masks=None):
     notes, layer_rows, separability, autofocus = [], [], [], []
     for manifest_path in sorted(root.glob("*/*/manifest.json")):
         manifest = read(manifest_path)
@@ -407,6 +517,11 @@ def replay(root, out, *, spectral_responses=None, full_diffraction_rois=False):
             folder = base/result["product_path"]
             target = out/experiment/site/name
             target.mkdir(parents=True)
+            mask_path = None
+            if verified_layer_masks is not None:
+                candidate = verified_layer_masks/experiment/site/f"{name}.npy"
+                if candidate.is_file():
+                    mask_path = candidate
             ctx = result["context"]
             stack = (folder/"stack.json").exists()
             filename = "stack.json" if stack else "frames.json"
@@ -447,7 +562,8 @@ def replay(root, out, *, spectral_responses=None, full_diffraction_rois=False):
                 row["image_read_errors"] = len(read_errors)
             try:
                 if stack:
-                    row.update(diffraction(folder,result,target,spectral_responses=spectral_responses))
+                    row.update(diffraction(folder,result,target,spectral_responses=spectral_responses,
+                                           mask_path=mask_path))
                     if experiment == "bf-df-stack":
                         distance = min(abs(f["z_um"] - result["reference_focus_um"]) for f in frames)
                         selected = [read_image(recorded_image(folder, f)) for f in frames
@@ -456,7 +572,7 @@ def replay(root, out, *, spectral_responses=None, full_diffraction_rois=False):
                 else:
                     images = np.stack([read_image(recorded_image(folder,f)) for f in frames])
                     if experiment == "layers":
-                        row.update(layer_analysis(images,ctx,target))
+                        row.update(layer_analysis(images,ctx,target,mask_path=mask_path))
                         for fname, destination in (("layer-rgb.csv",layer_rows),("layer-separation.csv",separability)):
                             if (target/fname).is_file():
                                 with (target/fname).open(newline="",encoding="utf8") as stream:
@@ -564,6 +680,8 @@ def main(argv=None):
     p.add_argument("--full-diffraction-rois", "--full-rois", action="store_true",
                    help="Include every diffraction-stack ROI as an individually lossless PNG")
     p.add_argument("--spectral-response", type=Path, help="JSON with measured filter, lamp and RGB curves by band")
+    p.add_argument("--verified-layer-masks", type=Path,
+                   help="Directory of native label masks at EXPERIMENT/SITE/STEP.npy (255 means unknown)")
     args = p.parse_args(argv)
     responses = None
     if args.spectral_response is not None:
@@ -633,7 +751,8 @@ def main(argv=None):
                 except (OSError, ValueError) as exc:
                     row["error"] = str(exc)
                 tiles.append(row)
-    notes = replay(campaign,tree,spectral_responses=responses,full_diffraction_rois=args.full_diffraction_rois)
+    notes = replay(campaign,tree,spectral_responses=responses,full_diffraction_rois=args.full_diffraction_rois,
+                   verified_layer_masks=args.verified_layer_masks)
     campaign_figures(campaign, tree)
     sources = {row["original"] for row in tiles if "exported" in row}
     for path in tree.glob("*/*/*/images.json"):
@@ -673,7 +792,8 @@ def main(argv=None):
         "are identified in each physical overlay. "
         "Profiles have axes [frame, edge, normal distance, RGB], in unnormalized DN, "
         "with x in camera pixels and Z in measured micrometers relative to the independent bracket. "
-        "Layer numbers are transferred operator annotations and require checking the registration overlay. "
+        "Layer identities and quantitative layer comparisons use supplied native masks. "
+        "Automatic reference registration is shown separately as an unverified candidate. "
         "Fit failures and unavailable predictions are recorded separately from measurement status.\n",
         encoding="utf8")
     archive = output/f"optical-research-{args.campaign}.zip"

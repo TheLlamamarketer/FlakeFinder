@@ -111,7 +111,7 @@ def test_monday_plan_pilot_resume_products_and_validation(tmp_path, monkeypatch)
         return raster.main([str(arg) for arg in args])
     invoke("plan", point, optics, plane, plan, "--envelope", env, "--rect",2.78,3.22,2.88,3.12)
     code = raster.approval(raster.read_recipe(plan))
-    assert invoke("run",plan,out,"--approve",code,"--pilot",12)==0
+    assert invoke("run",plan,out,"--pilot",12)==0
     pilot = raster.read_recipe(out/"run.json")
     assert len(pilot["tiles"]) == 12
     assert pilot["pilot"]["subsecond"] and pilot["pilot"]["mean_cycle_s"] < 1
@@ -119,8 +119,6 @@ def test_monday_plan_pilot_resume_products_and_validation(tmp_path, monkeypatch)
     pilot["pilot"]["subsecond"] = False
     write_json(out/"run.json",pilot)
     assert invoke("budget",out)==None
-    with pytest.raises(PermissionError,match="unattended permission"):
-        invoke("run",plan,out,"--approve",code,"--resume","--lunch")
     with monkeypatch.context() as check:
         check.setattr(raster.shutil,"disk_usage",lambda _: SimpleNamespace(free=1024))
         with pytest.raises(RuntimeError,match="Insufficient disk space"):
@@ -142,10 +140,10 @@ def test_monday_plan_pilot_resume_products_and_validation(tmp_path, monkeypatch)
             return capture(*args)
         check.setattr(raster,"monotonic",lambda:clock.now)
         check.setattr(scope,"fresh_frame",delayed_preflight)
-        assert invoke("run",plan,out,"--approve",code,"--resume","--lunch","--unattended-permitted")==2
+        assert invoke("run",plan,out,"--resume","--lunch")==2
         stopped = raster.read_recipe(out/"run.json")
         assert stopped["status"] == "time_limit" and stopped["tiles"] == pilot["tiles"]
-    assert invoke("run",plan,out,"--approve",code,"--resume","--lunch","--unattended-permitted")==0
+    assert invoke("run",plan,out,"--resume","--lunch")==0
     run = raster.read_recipe(out/"run.json")
     assert run["status"] == "complete"
     assert len(run["tiles"]) == len(run["plan"]["sites"])

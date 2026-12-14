@@ -39,6 +39,8 @@ def acquire(args, recovery, *, flat=False):
     mode = 2 if args.mode == "df" else 1
     objective = args.objective
     mount = active_mount(args.campaign, args.mount)
+    if mount.get("qualification") != "interior_verified":
+        raise RuntimeError("The fixed edge surface needs a passing independent interior focus before scanning")
     group = "flatfield" if flat else "mosaics"
     root = research.campaign_path(args.campaign)
     out = root / group / args.site

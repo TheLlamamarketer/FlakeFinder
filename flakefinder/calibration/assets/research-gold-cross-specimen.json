@@ -1,0 +1,13 @@
+{
+  "oxide_um": 0.280,
+  "oxide_provenance": "Confirmed for the gold-cross specimen by the project owner",
+  "gold_um_range": [0.100, 0.200],
+  "gold_provenance": "Provisional estimate from the project owner",
+  "base_medium": "Si assumed for the optical calculation",
+  "adhesion": "Unknown. No fabrication record or measured layer was found.",
+  "optics": {
+    "objective_na": 0.49884027396388003,
+    "broadband_source_fill_at_2mm": 0.6353320898987261,
+    "historical_filter_source_fill_proxy": 0.61987
+  }
+}

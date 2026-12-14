@@ -23,7 +23,7 @@ function Get-Dec04Box($Name) {
 function Invoke-Dec04Stationary($Command, $Root, $Mag, $Point, $Light, [string[]]$Options) {
     $pose = $Point.Pose
     Invoke-FFLab -m flakefinder.workflows.color_test $Command --objective $Mag --pose @pose --illumination $Light `
-        --rotation-code $Point.Record.stage_rotation_unit_code --confirm-exclusive-control --output-root $Root @Options | Out-Host
+        --rotation-code $Point.Record.stage_rotation_unit_code --output-root $Root @Options | Out-Host
     $results = @(Get-ChildItem -LiteralPath $Root -Filter results.json -File -Recurse)
     if ($results.Count -ne 1 -or (Get-Content -Raw -LiteralPath $results[0].FullName | ConvertFrom-Json).status -ne 'complete') {
         throw "Cannot find one complete stationary run under $Root"
@@ -109,11 +109,10 @@ function Invoke-Dec04Stack {
     }
     if (-not $Roi) { $Roi = @(Get-Dec04Box "$Specimen focus ROI") }
     $envelope = if ($CrossEnvelope) { $CrossEnvelope } else { Get-MondayEnvelope $Mag $site }
-    Read-MondayYes 'Type YES after verifying the complete Z bracket, approach, return, clearance and exclusive control'
     # The existing stack CLI creates its output directory exclusively.
     $output = if ($Cross) { $root } else { Join-Path $root 'capture' }
     Invoke-FFLab -m flakefinder.workflows.friday stack $site $output --scope scan --envelope $envelope --half $half `
-        --step $step --frames 2 @direction --full-frames --target-type $kind --require-five --roi @Roi --approve-motion | Out-Host
+        --step $step --frames 2 @direction --full-frames --target-type $kind --require-five --roi @Roi | Out-Host
     [pscustomobject]@{Start=$site; Stack="$output/stack.json"; Roi=$Roi}
 }
 function Invoke-Dec04Spectrum {
@@ -128,7 +127,7 @@ function Invoke-Dec04Spectrum {
     if ($MaxMs) { $options += @('--maximize-ms',$MaxMs) }
     Invoke-FFLab -m flakefinder.workflows.filter_reflectance --fixed-profile @options --output-root $root --frames $Frames `
         --expect-gain $Gain --expect-scene $Scene --expect-wb @Wb --pose @pose --rotation-code $point.Record.stage_rotation_unit_code `
-        --illumination $MondayLight --confirm-exclusive-control
+        --illumination $MondayLight
 }
 function Invoke-Dec04Flatfield {
     param([ValidateSet(20,50)][int]$Mag, [ValidateSet(16,80)][int]$Scene = 80)
@@ -139,7 +138,6 @@ function Invoke-Dec04Flatfield {
         if ($point.Record.processing.scene -ne $Scene) { throw "Expected scene $Scene" }
         $center = $point.Record.stage_mm
         Invoke-FFLab -m flakefinder.workflows.flatfield_review plan-grid $MondayOptics $Mag "$root/$role-grid.json" --center-mm @center --size 3 | Out-Host
-        Read-MondayYes "Type YES after reviewing $root/$role-grid.json and clearing these manual positions"
         Invoke-FFLab -m flakefinder.workflows.flatfield_profiles capture-manual "$root/$role-grid.json" "$root/$role-capture" `
             --mounting $MondayMount --illumination $MondayLight --region $role --expect-scene $Scene --exclusive | Out-Host
     }
@@ -160,7 +158,6 @@ function Invoke-Dec04Placements([string]$Detector, [string]$Profile, [string]$Li
     # Keep the entire candidate and substrate boxes in view at the planned shifts.
     Invoke-FFLab -m flakefinder.workflows.flatfield_review plan-grid $MondayOptics 20 "$root/grid.json" `
         --center-mm @center --size 3 --step-fraction .23
-    Read-MondayYes 'Review grid.json. Type YES only if all native boxes remain in view and all manual positions are cleared'
     Invoke-FFLab -m flakefinder.workflows.flatfield_profiles capture-manual "$root/grid.json" "$root/capture" `
         --mounting $MondayMount --illumination $Light --region 'isolated candidate placements' --exclusive
     Invoke-FFLab -m flakefinder.analysis.dec04_followup detector $Detector "$root/comparison" `
@@ -225,7 +222,6 @@ function Invoke-Dec04Region {
     if ($point.processing.scene -ne $Scene) { throw "Expected scene $Scene" }
     $half = $SideMm/2
     $rect = @(($Center[0]-$half), ($Center[0]+$half), ($Center[1]-$half), ($Center[1]+$half))
-    Read-MondayYes 'Type YES after checking that the current filter and exposure are correct and independent focus checks pass for this plane'
     $plan = New-MondayPlan $Mag (Split-Path -Leaf $root) $start $plane (@('--rect') + $rect + @('--native-area'))
     Invoke-MondayTargets $plan "$root/raw"
     Write-Host "Export offline with Export-FlakeMosaic -Run '$root/raw' -Output '$root/map' -Native"

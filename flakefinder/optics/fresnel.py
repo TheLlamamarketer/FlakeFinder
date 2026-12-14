@@ -40,6 +40,30 @@ def measured_pair(intensity_ratio, phase_rad):
     return 1.+0j,np.sqrt(intensity_ratio)*np.exp(1j*phase_rad)
 
 
+def integrated_reflectance(pair, wavelengths_um, spectral_weights, source, polarization_weights):
+    """Specular substrate and film reflectance before imaging or camera processing.
+
+    The callback receives wavelength, transverse NA and polarization. Spectral
+    quadrature weights may have one column per camera channel.
+    """
+    wave, spectral, source, polar = map(np.asarray, (wavelengths_um, spectral_weights, source, polarization_weights))
+    if (wave.ndim != 1 or spectral.ndim not in (1, 2) or spectral.shape[0] != len(wave)
+            or source.ndim != 2 or source.shape[1] != 3 or polar.shape != (2,)
+            or any(not np.isfinite(a).all() for a in (wave, spectral, source, polar))
+            or (wave <= 0).any() or (spectral < 0).any() or (spectral.sum(axis=0) <= 0).any()
+            or (source[:, 2] < 0).any() or source[:, 2].sum() <= 0 or (polar < 0).any() or polar.sum() <= 0
+            or (np.linalg.norm(source[:, :2], axis=1) >= 1).any()):
+        raise ValueError("Supply finite wavelengths and nonnegative spectral, source and s/p weights")
+    angular = source[:, 2] / source[:, 2].sum()
+    polar = polar / polar.sum()
+    reflectance = np.zeros((len(wave), 2))
+    for i, wl in enumerate(wave):
+        for radius, aw in zip(np.linalg.norm(source[:, :2], axis=1), angular, strict=True):
+            for name, pw in zip(("s", "p"), polar, strict=True):
+                reflectance[i] += aw * pw * abs(np.asarray(pair(wl, radius, name)))**2
+    return reflectance.T @ (spectral / spectral.sum(axis=0))
+
+
 def wse2_on_oxide(wavelength_um, layer, *, transverse_na=0., polarization="s", oxide_um=.090):
     """Fresnel field prior using Hsu 1?3L WSe2 and Green silicon indices."""
     if layer not in (0,1,2,3) or oxide_um<=0:

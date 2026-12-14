@@ -47,9 +47,9 @@ class SurfaceTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "bottom_left.*clipped"):
                 surface.load_plan(path)
 
-    def test_no_capture_without_approval_or_on_another_host(self):
+    def test_no_capture_without_plan_or_on_another_host(self):
         with patch.object(surface, "devices") as hardware, patch("sys.stderr"):
-            with self.assertRaises(SystemExit):
+            with self.assertRaises(FileNotFoundError):
                 surface.main(["capture", "missing.json"])
             hardware.assert_not_called()
         with TemporaryDirectory() as folder:
@@ -58,7 +58,7 @@ class SurfaceTest(unittest.TestCase):
             with patch.object(surface, "devices") as hardware, patch("sys.stderr"), \
                     patch.object(surface.socket, "gethostname", return_value="HOME"), patch("builtins.print"):
                 with self.assertRaises(SystemExit):
-                    surface.main(["capture", str(path), "--approve-motion"])
+                    surface.main(["capture", str(path)])
                 hardware.assert_not_called()
 
     def test_heldout_prediction_remains_independent_of_its_observed_height(self):

@@ -92,16 +92,37 @@ def cross_edges(image, *, channel=None):
     return edges
 
 
-def sample(image, edge, x_px):
+def sample(image, edge, x_px, *, native_clipping=False, point_clipping=False):
     """Median along the tangent, with bilinear camera samples and exact edge normals."""
     tangent = np.linspace(-edge.half_length_px,edge.half_length_px,max(5,int(2*edge.half_length_px)+1))
     xy = (np.array(edge.center_xy)+tangent[:,None,None]*np.array(edge.tangent_xy)
           +np.asarray(x_px)[None,:,None]*np.array(edge.normal_xy))
     if np.any(xy < 0) or np.any(xy[...,0] > image.shape[1]-1) or np.any(xy[...,1] > image.shape[0]-1):
         raise ValueError(f"{edge.name} profile extends outside the image")
-    values = np.stack([map_coordinates(c.astype(float),xy[...,::-1].transpose(2,0,1),
-                                      order=1,prefilter=False) for c in np.moveaxis(image,-1,0)],axis=-1)
-    return np.median(values,axis=0),np.mean((values>=254.5)|(values<=.5),axis=(0,1))
+    x0, y0 = np.floor(xy.min(axis=(0, 1))).astype(int)
+    x1, y1 = np.ceil(xy.max(axis=(0, 1))).astype(int) + 1
+    coordinates = (xy - [x0, y0])[..., ::-1].transpose(2, 0, 1)
+    channels = np.moveaxis(image[y0:y1, x0:x1], -1, 0)
+    values = np.stack([map_coordinates(c.astype(float), coordinates, order=1, prefilter=False)
+                       for c in channels], axis=-1)
+    median = np.median(values, axis=0)
+    if point_clipping:
+        def endpoint_hits(endpoint):
+            return np.stack([map_coordinates((c == endpoint).astype(np.float32), coordinates,
+                                             order=1, prefilter=False) > 0
+                             for c in channels], axis=-1)
+        floor, ceiling = endpoint_hits(0), endpoint_hits(255)
+        # A clipped tangent sample only affects the median if it can change a middle order statistic.
+        lower = np.median(np.where(floor, -np.inf, values), axis=0)
+        upper = np.median(np.where(ceiling, np.inf, values), axis=0)
+        return median, (floor | ceiling).mean(axis=(0, 1)), lower != upper
+    if native_clipping:
+        clipped = np.stack([map_coordinates(((c == 0) | (c == 255)).astype(np.float32), coordinates,
+                                            order=1, prefilter=False) > 0
+                            for c in channels], axis=-1)
+    else:
+        clipped = (values >= 254.5) | (values <= .5)
+    return median, clipped.mean(axis=(0, 1))
 
 
 def align(x_px, profile, reference_channel, maximum_shift_px):

@@ -58,7 +58,7 @@ def test_friday_campaign_and_full_roi_export(tmp_path, monkeypatch):
     monkeypatch.setenv("FLAKEFINDER_DATA",str(tmp_path))
     monkeypatch.setattr(research,"attended",lambda:True)
     monkeypatch.setattr(research,"instruments",instruments)
-    monkeypatch.setattr(research,"confirm",confirm)
+    monkeypatch.setattr(research,"wait_for_setup",confirm)
     monkeypatch.setattr(research,"set_aperture",lambda directory,v,**_:cfg.update(aperture_mm=v))
     monkeypatch.setattr(research,"imaging_optics",lambda _:dict(cfg))
     monkeypatch.setattr(research,"first_scene_frame",lambda *_:frame())
@@ -79,9 +79,8 @@ def test_friday_campaign_and_full_roi_export(tmp_path, monkeypatch):
                 args.extend(["--verified-z-range","2","16"])
             assert research.main(args) == 0
             assert drive.um == 10.
-    # Six band changes, two mode changes, and two 100x clearance confirmations.
-    assert len(confirmations)==10
-    assert sum("Approve bounded Z" in prompt for prompt in confirmations)==2
+    # Six band changes and two mode changes require physical setup changes.
+    assert len(confirmations)==8
     root=tmp_path/"research/synthetic-friday"
     cross=root/"filtered-cross/synthetic"
     manifest=json.loads((cross/"manifest.json").read_bytes())
@@ -101,7 +100,12 @@ def test_friday_campaign_and_full_roi_export(tmp_path, monkeypatch):
         files = archive.namelist()
         roi_names=[f for f in files if "/filtered-cross/synthetic/green-560/roi_" in f]
         assert len(roi_names)==50
-        assert any(f.endswith("/filtered-cross/synthetic/green-560/physical-overlays.npz") for f in files)
+        assert not any(f.endswith("/filtered-cross/synthetic/green-560/physical-overlays.npz") for f in files)
+        assert any("/layers/" in f and f.endswith("/registration-candidate.png") for f in files)
+        assert not any("/layers/" in f and f.endswith(("/layer-rgb.csv", "/layer-separation.csv")) for f in files)
+        for f in files:
+            if "/diffraction/" in f and f.endswith("/edges.json"):
+                assert all(edge["name"].startswith("unassigned-") for edge in json.loads(archive.read(f)))
         ref=next(f for f in files if f.endswith("/filtered-cross/synthetic/green-560/images.json"))
         for item in json.loads(archive.read(ref)):
             exported=delivered.parent/"optical-research/filtered-cross/synthetic/green-560"/item["exported"]

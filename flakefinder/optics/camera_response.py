@@ -6,6 +6,19 @@ import numpy as np
 from scipy.ndimage import gaussian_filter
 
 
+def linear_exposure_dn(intensity, exposure_us, gain_dn_per_unit_ms, black_level_dn):
+    """Render a measured linear profile’s effective channel gain and dark offset.
+
+    Gain is a radiometric calibration at the selected hardware settings, not
+    the camera's dimensionless gain code.
+    """
+    signal, gain, dark = map(np.asarray, (intensity, gain_dn_per_unit_ms, black_level_dn))
+    if (not all(np.isfinite(a).all() for a in (signal,gain,dark,exposure_us))
+            or np.any(signal<0) or np.any(gain<=0) or np.any(dark<0) or exposure_us<=0):
+        raise ValueError("Supply finite nonnegative signal and dark level, and positive exposure and gain")
+    return np.clip(dark + signal * gain * (exposure_us / 1000), 0, 255)
+
+
 @dataclass(frozen=True)
 class CameraResponse:
     black_level: float | tuple = 0.

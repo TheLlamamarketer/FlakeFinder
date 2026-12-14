@@ -571,7 +571,7 @@ def main(argv=None):
         if command == "init":
             cmd.add_argument("--sparse", action="store_true")
         if command == "capture":
-            cmd.add_argument("--approve-motion", action="store_true")
+            cmd.add_argument("--approve-motion", action="store_true", help=argparse.SUPPRESS)
             cmd.add_argument("--output-root", type=Path)
             cmd.add_argument("--dll", type=Path)
     review = commands.add_parser("report")
@@ -597,8 +597,6 @@ def main(argv=None):
             raise FileExistsError(args.output)
         write_json(args.output, dict(source=str(args.dataset.resolve()), data_kind=data["data_kind"], **result))
         return 0
-    if args.command == "capture" and not args.approve_motion:
-        parser.error("Review the current plan and explicitly approve the motion envelope at the instrument")
     plan, objective, radius, taught = load_plan(args.plan)
     preview_plan(plan, radius, taught)
     if args.command == "plan":

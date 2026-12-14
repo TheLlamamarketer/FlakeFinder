@@ -13,13 +13,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-if (-not $ConfirmExclusiveControl) {
-    throw 'Close NIS-Elements and other camera clients and confirm exclusive camera control.'
-}
-
 $passRoot = Join-Path $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputRoot) "$Mode-$Scene"
 $common = @('--objective', '50', '--frames', '16', '--expect-scene', $Scene,
-    '--return-baseline', '--confirm-exclusive-control', '--output-root', $passRoot,
+    '--return-baseline', '--output-root', $passRoot,
     '--illumination', $Illumination, '--pose') + $Pose +
     @('--flake-roi') + $FlakeRoi + @('--substrate-roi') + $SubstrateRoi +
     @('--stats-roi') + $SubstrateRoi

@@ -235,3 +235,12 @@ def test_off_axis_fit_and_holdouts_use_camera_angles():
     evidence = angular_holdout(alpha, values[1], np.tile(np.arange(8), 2))
     assert evidence["quadrature"]["rms"] < 1e-12
     assert evidence["cardinal"]["rms"] > .1
+def test_reflectance_integrates_intensity_before_forming_ratios():
+    from flakefinder.optics.fresnel import integrated_reflectance
+
+    def pair(wave, angle, polarization):
+        scale = .8 if polarization == "s" else .4
+        return scale * wave, scale * (wave + angle) * 1j
+
+    result = integrated_reflectance(pair, [.5,.6], [[1.,0.],[1.,2.]], [[0.,0.,1.],[.2,0.,1.]], [.5,.5])
+    assert np.allclose(result, .4 * np.array([[.305,.36],[.435,.5]]))

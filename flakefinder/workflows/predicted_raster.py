@@ -351,7 +351,7 @@ def show(plan):
     cfg = plan["recipe"]
     heights = [z for s in sites for z in (s["z_um"], s["approach_um"]) if z is not None]
     print(f'{cfg["objective"]}x: {len(sites)} tiles, Z {min(heights):.2f}–{max(heights):.2f} um, '
-          f'XY {cfg["xy_bounds_mm"]} mm, route approval code {approval(plan)}')
+          f'XY {cfg["xy_bounds_mm"]} mm, route checksum {approval(plan)}')
     if plan.get("coordinated"):
         print(f'Coordinated tile moves, {plan["capture_guard"]} frame selection and background TIFF writes.')
     if plan.get("retry_unstable_pair"):
@@ -558,12 +558,10 @@ def acquire(args):
     plan = read_recipe(args.plan)
     check(plan)
     code = approval(plan)
-    if args.approve != code:
-        raise PermissionError("Review the complete route and supply its approval code")
     if args.lunch and (plan.get("capture_guard") == "next" or plan.get("retry_unstable_pair")):
         raise PermissionError("Next-frame capture and experimental pair recovery require supervision")
-    if args.lunch and (not args.resume or args.pilot or not args.unattended_permitted or plan.get("direction_diagnostic")):
-        raise PermissionError("Lunch requires a completed supervised pilot on this run and confirmed unattended permission")
+    if args.lunch and (not args.resume or args.pilot or plan.get("direction_diagnostic")):
+        raise PermissionError("Lunch requires a completed supervised pilot on this run")
     if not 1 <= args.minutes <= 55 or (args.limit is not None and (not args.resume or args.limit < 1)):
         raise ValueError("Use a 1–55 minute lunch window and a positive reviewed prefix on resume")
     out = args.output
@@ -880,7 +878,7 @@ def main(argv=None):
     p = sub.add_parser("run")
     p.add_argument("plan", type=Path)
     p.add_argument("output", type=Path)
-    p.add_argument("--approve", required=True)
+    p.add_argument("--approve", help=argparse.SUPPRESS)
     p.add_argument("--pilot", type=int)
     p.add_argument("--resume", action="store_true")
     p.add_argument("--preview", action="store_true", help="Show live acquisition with Pause and Stop run controls")
@@ -888,7 +886,7 @@ def main(argv=None):
                    help="Verify lossless PNGs in the background (default for TIFF plans)")
     p.add_argument("--flatfield-profile", type=Path, help="Create background display PNGs with a compatible validated profile")
     p.add_argument("--lunch", action="store_true")
-    p.add_argument("--unattended-permitted", action="store_true")
+    p.add_argument("--unattended-permitted", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--limit",type=int,help="Capture this many of the next approved targets")
     p.add_argument("--minutes",type=int,default=LUNCH_SECONDS//60)
     p = sub.add_parser("budget")

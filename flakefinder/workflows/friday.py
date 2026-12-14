@@ -190,7 +190,7 @@ def record_stack(args):
     adaptive = bool(approval) and not args.upward_only
     if (getattr(args, "adaptive", False) or refine) and not adaptive:
         raise ValueError("Adaptive focus requires an approved envelope and a bidirectional stack")
-    options = SimpleNamespace(allow_motion=args.approve_motion, objective=point["objective"],
+    options = SimpleNamespace(allow_motion=True, objective=point["objective"],
                               objective_slot=point["slot"], half_range=args.half, step=args.step,
                               command_units_per_um=Z_SCALE, tolerance=Z_TOL, settle=.4, timeout=10.,
                               sigma=stack_sigma(point["objective"],args.target_type,args.sigma,FRIDAY_LOG_SIGMA_PX),
@@ -382,7 +382,7 @@ def parser():
     stack.add_argument("--archive-png", action=argparse.BooleanOptionalAction, default=True,
                        help="Verify lossless PNGs in the background (enabled by default)")
     stack.add_argument("--flatfield-profile", type=Path, help="Generate background display PNGs with a compatible profile")
-    stack.add_argument("--approve-motion", action="store_true", required=True)
+    stack.add_argument("--approve-motion", action="store_true", help=argparse.SUPPRESS)
     obj = sub.add_parser("objectives", help="Fit pixel matrix, XY/Z offsets and focus width offline")
     obj.add_argument("observations", type=Path)
     obj.add_argument("output", type=Path)
@@ -393,7 +393,7 @@ def parser():
     envelope = sub.add_parser("envelope", help="Record operator-cleared limits from a stationary observation")
     envelope.add_argument("point", type=Path)
     envelope.add_argument("output", type=Path)
-    envelope.add_argument("--approved-by", required=True)
+    envelope.add_argument("--approved-by", default="", help=argparse.SUPPRESS)
     for scope in ("local", "scan"):
         envelope.add_argument(f"--{scope}-xy", type=float, nargs=4)
         envelope.add_argument(f"--{scope}-z", type=float, nargs=2)
@@ -442,7 +442,7 @@ def parser():
         command.add_argument("source", type=Path)
         if name == "route-run":
             command.add_argument("output", type=Path)
-            command.add_argument("--approve-motion", action="store_true", required=True)
+            command.add_argument("--approve-motion", action="store_true", help=argparse.SUPPRESS)
         elif name == "route-evidence":
             command.add_argument("output", type=Path)
     return root

@@ -27,6 +27,41 @@ def sample(canvas, xy, origin, pitch):
                      cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT)
 
 
+def chip_seed(canvas, origin, pitch, inside_xy):
+    """Find the connected substrate color around a known interior position."""
+    height, width = canvas.shape[:2]
+    scale = min(1., 600 / max(height, width))
+    preview = cv2.resize(canvas, (round(width * scale), round(height * scale)), interpolation=cv2.INTER_AREA)
+    pixel_to_stage = np.array([pitch, -pitch]) / scale
+    x, y = np.rint((np.asarray(inside_xy) - origin) / pixel_to_stage).astype(int)
+    if not (4 <= x < preview.shape[1] - 4 and 4 <= y < preview.shape[0] - 4):
+        raise ValueError("The starting chip interior is outside the covered overview")
+    rgb = preview[..., :3].astype(np.float32)
+    reference = np.median(rgb[y-4:y+5, x-4:x+5], axis=(0, 1))
+    distance = np.linalg.norm(rgb - reference, axis=2)
+    mask = ((distance < 19.) & (preview[..., 3] >= 250)).astype(np.uint8)
+    kernel = np.ones((5, 5), np.uint8)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)
+    _, labels = cv2.connectedComponents(mask)
+    label = labels[y, x]
+    if label == 0:
+        raise ValueError("Start over an even area of the chip interior for outline detection")
+    contours, _ = cv2.findContours((labels == label).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    contour = max(contours, key=cv2.contourArea)
+    fitted = cv2.minAreaRect(contour)
+    corners = cv2.boxPoints(fitted)
+    w, h = fitted[1]
+    margin = 4
+    xs, ys = np.rint(corners).astype(int).T
+    if (min(w, h) < 20 or cv2.contourArea(contour) < .75 * w * h
+            or xs.min() < margin or ys.min() < margin
+            or xs.max() >= preview.shape[1] - margin or ys.max() >= preview.shape[0] - margin
+            or any(np.min(preview[yy-2:yy+3, xx-2:xx+3, 3]) < 250 for xx, yy in zip(xs, ys))):
+        raise ValueError("Could not locate a complete rectangular chip inside the overview")
+    return origin + corners * pixel_to_stage
+
+
 def outline(canvas, polygon, origin, pitch, reserves=1):
     """Fit four color transitions inside a corridor about a reviewed seed."""
     polygon = np.asarray(polygon)
@@ -170,9 +205,12 @@ def make_candidates(args):
     run,matrix,wh,positions,images,layout,canvas,links = draw_overview(args.overview,args.output)
     plan = run["plan"]
     origin,pitch = np.asarray(layout["top_left_xy_um"])/1000,layout["um_per_preview_pixel"]/1000
-    seed = np.asarray(plan["polygon_xy_mm"])
+    polygon = plan.get("polygon_xy_mm")
+    seed = np.asarray(polygon) if polygon is not None else None
     if args.confirm_corners:
         seed = np.array(pick(canvas,origin,pitch,4,"Click four visible chip corners in order"))
+    elif seed is None:
+        seed = chip_seed(canvas, origin, pitch, plan["start"]["stage_mm"])
     if len(seed)!=4:
         low,high = seed.min(axis=0),seed.max(axis=0)
         seed = np.array([[low[0],low[1]],[high[0],low[1]],[high[0],high[1]],[low[0],high[1]]])

@@ -232,9 +232,6 @@ def main():
         previous_y = y
     if args.command == "plan":
         return
-    print("Each XY transition occurs at the preceding site's Z. Review the transit and full Z limits.")
-    if input("Confirm controller, exclusive control and clearance for this route. Type YES: ") != "YES":
-        parser.error("Motion approval was not given")
     out = local_run_path("plane_trial", args.output_root)
     out.mkdir(parents=True)
     print(out.resolve(), flush=True)

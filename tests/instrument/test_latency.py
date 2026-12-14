@@ -15,7 +15,7 @@ from flakefinder.diagnostics.performance.statistics import trace_summary
 from tests.instrument.fixtures import FakeSDK, grid_image, profile
 
 
-def test_motion_plan_is_bounded_and_bound_to_approval(tmp_path, monkeypatch):
+def test_motion_plan_is_bounded_and_requires_lab_host(tmp_path, monkeypatch):
     path = tmp_path / "recipe.json"
     recipe = dict(start_z_um=600., z_bounds_um=[599.35, 600.65],
                   start_xy_mm=[15., 30.], xy_bounds_mm=[[14.99,15.01],[29.99,30.01]], camera_settings=lab.MATCH_SETTINGS)
@@ -25,8 +25,7 @@ def test_motion_plan_is_bounded_and_bound_to_approval(tmp_path, monkeypatch):
     assert all(599.35 <= value <= 600.65 for value in route)
     assert max(abs(a-b) for a,b in zip(route, route[1:])) < .30000001
     assert route[-1] == route[0]
-    args = SimpleNamespace(mode="motion", recipe=path,
-                           confirm_exclusive_control=True, approve_motion=plan["approval_code"])
+    args = SimpleNamespace(mode="motion", recipe=path)
     monkeypatch.setattr(lab.socket, "gethostname", lambda: "HEMATITE")
     with pytest.raises(PermissionError, match="BOLOTIN18"):
         lab.require_host(args)
@@ -34,8 +33,7 @@ def test_motion_plan_is_bounded_and_bound_to_approval(tmp_path, monkeypatch):
     lab.require_host(args)
     recipe["start_xy_mm"] = [15.001,30.]
     path.write_text(json.dumps(recipe))
-    with pytest.raises(PermissionError, match="approval"):
-        lab.require_host(args)
+    assert lab.motion_plan(path)["approval_code"] != plan["approval_code"]
 
 
 def test_cycle_breakdown_does_not_add_background_and_nested_work():

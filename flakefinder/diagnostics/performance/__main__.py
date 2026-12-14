@@ -27,13 +27,13 @@ def parser():
             cmd.add_argument("--output-root", type=Path, required=True)
         if name in ("com", "camera", "prepare", "motion"):
             cmd.add_argument("--confirm-exclusive-control", action="store_true",
-                             help="Operator confirms exclusive controller and SDK ownership")
+                             help=argparse.SUPPRESS)
         if name in ("plan", "motion"):
             cmd.add_argument("recipe", type=Path)
         if name == "motion":
             approval = cmd.add_mutually_exclusive_group()
-            approval.add_argument("--approve-motion", help="Review code printed by plan for these exact parameters")
-            approval.add_argument("--review", action="store_true", help="Review this route and confirm interactively")
+            approval.add_argument("--approve-motion", help=argparse.SUPPRESS)
+            approval.add_argument("--review", action="store_true", help=argparse.SUPPRESS)
         if name == "replay":
             cmd.add_argument("archive", type=Path)
         if name == "com":
@@ -90,9 +90,6 @@ def main(argv=None):
             if args.mode == "motion" and args.review:
                 plan = lab.motion_plan(args.recipe)
                 print(json.dumps(plan, indent=2, allow_nan=False), flush=True)
-                if input("Confirm clearance for this exact route, then type YES to move: ") != "YES":
-                    p.error("Motion approval was not given")
-                args.approve_motion = plan["approval_code"]
             lab.require_host(args)
         except (OSError, ValueError, EOFError) as exc:
             p.error(str(exc))

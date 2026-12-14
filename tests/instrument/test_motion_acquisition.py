@@ -133,7 +133,7 @@ class MotionTests(unittest.TestCase):
                          (expected, [43.5, 22.1, 75.]))
         self.assertIn(b"moa z 75.000000000\r\n", [cmd.args[0] for cmd in serial.write.call_args_list])
 
-    def test_tango_rotation_requires_degree_mode_and_approval(self):
+    def test_tango_rotation_requires_degree_mode_and_bounds(self):
         serial = Mock()
         xy = TangoXY(settings(), False, serial)
         with self.assertRaises(PermissionError):
@@ -147,8 +147,8 @@ class MotionTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "degree units"):
             xy.rotate_deg(12, (9, 13))
         serial.write.assert_called_once_with(b"?dim\r\n")
-        with self.assertRaisesRegex(ValueError, "confirm-clearance"):
-            main(["rotate-stage", "--target-deg", "12", "--rotation-bounds", "9", "13"])
+        with self.assertRaisesRegex(ValueError, "rotation-bounds"):
+            main(["rotate-stage", "--target-deg", "12"])
 
     def test_rotary_readback_reports_native_mode_without_sending_a_move(self):
         serial = Mock()

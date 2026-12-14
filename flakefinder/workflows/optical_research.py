@@ -140,8 +140,8 @@ def pending(plan, manifest):
     return [s for s in plan if manifest["steps"].get(s[0], {}).get("status") != "complete"]
 
 
-def confirm(message):
-    if operator_input(message + "\nType YES in this viewer to proceed.").strip().upper() != "YES":
+def wait_for_setup(message):
+    if operator_input(message + "\nPress Enter after changing the setup, or enter q to stop.").strip().casefold() == "q":
         raise RuntimeError("Operator declined this step")
 
 
@@ -211,14 +211,15 @@ def wide_positions(center, bounds):
             and rounded_height(center + offset / 10) <= hi]
 
 
-def stack(folder, camera, z, verify, verified_pose, context, center, spacing, *, science=False, wide=False, half=1.2):
+def stack(folder, camera, z, verify, verified_pose, context, center, spacing, *, science=False, wide=False, half=1.2,
+          repeats=2):
     folder.mkdir()
     slot, mag = verify()
     args = SimpleNamespace(allow_motion=True, objective=mag, objective_slot=slot, step=spacing,
                            half_range=None, start_z=round(center-half, 8), end_z=round(center+half, 8),
                            z_min=z.args.z_min, z_max=z.args.z_max, command_units_per_um=SCALE,
                            tolerance=z.args.tolerance, settle=z.args.settle, timeout=z.args.timeout,
-                           sigma=1., repeats=2, roi=context["roi_xywh"], require_five=True,
+                           sigma=1., repeats=repeats, roi=context["roi_xywh"], require_five=True,
                            focus_metric="opencv_cached", crop_only=True, target_type=context["target_type"],
                            full_frames=science, all_full_frames=science, upward_only=science, native_roi=wide or max(context["roi_xywh"][2:]) > 1024)
     validate(args)
@@ -324,6 +325,15 @@ def transfer_trial(folder,camera,z,verified_pose,context,guard,initial_pixels,in
     return record
 
 
+LAYER_CEILING_LIMIT = .002
+
+
+def check_layer_exposure(pixels):
+    ceiling = (pixels == 255).mean(axis=(0, 1))
+    if ceiling.max() > LAYER_CEILING_LIMIT:
+        raise RuntimeError(f"Layer exposure clipped by channel {ceiling.tolist()}. Reduce exposure and reacquire.")
+
+
 def stationary(folder, camera, z, verified_pose, context, offsets, guard):
     folder.mkdir()
     path = folder / "frames.json"
@@ -350,6 +360,8 @@ def stationary(folder, camera, z, verified_pose, context, offsets, guard):
                                      z_before_um=before, pose=after, metadata=frame.metadata,
                                      ceiling_rgb_fraction=(pixels == 255).mean(axis=(0, 1)).tolist()))
         write_json(path, result)
+        if context.get("validate_layer_exposure"):
+            check_layer_exposure(pixels)
         if len(offsets) == 4:
             trial = folder/f"trial-{i+1:02d}"
             trial.mkdir()
@@ -470,14 +482,14 @@ def acquire(args, plan, folder, manifest, attempts):
     mag = int(name.split("-")[-1]) if is_transfer else args.objective or (100 if experiment in MODE_PAIRS else 50)
     half, spacing = {5:(8., 1.), 10:(4., .5), 20:(2., .25)}.get(mag, (1.2, .2)) if is_transfer else (1.2, .2)
     if is_transfer:
-        confirm(f"Switch to {mag}x using the interlocked microscope controls, center the same physical feature "
+        wait_for_setup(f"Switch to {mag}x using the interlocked microscope controls, center the same physical feature "
                 "in the field and verify local clearance. Use the approximately centered focus or the last measured height.")
     mode = 2 if illumination == "darkfield" else 1
     is_cross = args.target == "cross" or experiment in ("transfer", "filtered-cross", "aperture-cross", "wide-defocus")
     if experiment in ("surface-verify", "objective-transfer") and args.mount == "cross-chip":
         is_cross = True
     if experiment in ("filtered", "filtered-cross") or (experiment in MODE_PAIRS and args.mount is None):
-        confirm(f"Select and verify {illumination} using the established lab controls, with no XY move.")
+        wait_for_setup(f"Select and verify {illumination} using the established lab controls, with no XY move.")
     initial_optics = None
     with instruments(mag) as (_, z, pose, _):
         initial = pose()
@@ -510,10 +522,6 @@ def acquire(args, plan, folder, manifest, attempts):
     prediction_z = surface["predicted_z_um"] if surface else None
     center = rounded_height(prediction_z if prediction_z is not None else initial["z_um"])
     bounds = clearance_for_step(args, initial, center, surface, mag, mode)
-    if surface is None and args.verified_z_range is None:
-        confirm(f"{experiment}/{args.site} {name} at {mag:g}x. Verify the centered target, {illumination}, "
-                f"aperture {aperture if aperture else 'current'}, and clearance. Approve bounded Z "
-                f"{bounds[0]:.2f} to {bounds[1]:.2f} um at fixed XY {initial['stage_mm']}.")
     write_json(folder/"preflight.json",dict(initial_pose=initial,approved_z_um=bounds,verified_z_range_um=args.verified_z_range,
                                           experiment=experiment, surface_prediction=surface,
                                           mounting_id=mount["id"] if mount else None, site=args.site,step=name,aperture_mm=aperture,illumination=illumination))
@@ -522,7 +530,7 @@ def acquire(args, plan, folder, manifest, attempts):
             (folder/"aperture").mkdir()
             set_aperture(folder/"aperture", aperture, expected_pose=initial)
         elif initial_optics is None or initial_optics["aperture_mm"] != aperture:
-            confirm(f"Set the iris to {aperture:g} mm using the microscope controls. Keep the site and Z fixed.")
+            wait_for_setup(f"Set the iris to {aperture:g} mm using the microscope controls. Keep the site and Z fixed.")
 
     with instruments(mag, with_camera=True) as (camera, z, pose, verify):
         check_pose(pose(), initial)
@@ -577,6 +585,13 @@ def acquire(args, plan, folder, manifest, attempts):
         context = dict(**initial, target_type="cross" if is_cross else "flake",
                        objective=mag, optics=optics, illumination=illumination, approved_z_um=bounds,
                        reference_metadata=frame.metadata, roi_xywh=roi)
+        if experiment == "layers":
+            context["validate_layer_exposure"] = True
+        if is_cross and experiment in ("transfer", "surface-verify"):
+            from flakefinder.optics.research_autofocus import incompatibility, load_calibration
+            issue = incompatibility(context, load_calibration())
+            context["estimator_preflight"] = issue or "Camera and optical profile matched"
+            observed("estimator_preflight", {"status": context["estimator_preflight"]})
         if mount:
             context.update(mounting_id=mount["id"], surface_prediction=surface)
         signature = {key: frame.metadata[key] for key in ("gain", "mode", "color", "width", "height")}
@@ -585,6 +600,8 @@ def acquire(args, plan, folder, manifest, attempts):
             raise RuntimeError("Camera settings changed between conditions")
         write_tiff(folder/"observation.tif", crop(frame.pixels, roi), frame.metadata)
         write_json(folder/"observation.json", context)
+        if experiment == "layers":
+            check_layer_exposure(crop(frame.pixels, roi))
 
         def verified_pose():
             current = pose()
@@ -753,7 +770,7 @@ def main(argv=None):
     limits = manifest.get("aperture_limits_mm")
     if live_resolution and not args.dry_run:
         if not attended():
-            raise RuntimeError("Launch via ff.cmd research-acquire for service ownership and viewer approval")
+            raise RuntimeError("Launch via ff.cmd research-acquire for service ownership and observation")
         with instruments(args.objective or 50) as (_, z, pose, _):
             pose()
             measured = list(aperture_limits(z.owner))
@@ -777,7 +794,7 @@ def main(argv=None):
                               recovery=recovery), indent=2))
         return 0
     if not attended():
-        raise RuntimeError("Launch via ff.cmd research-acquire for service ownership and viewer approval")
+        raise RuntimeError("Launch via ff.cmd research-acquire for service ownership and observation")
     if args.experiment == "flatfield":
         from flakefinder.workflows.research_mosaic import flatfield
         return flatfield(args, recovery)
@@ -825,6 +842,9 @@ def main(argv=None):
     if args.experiment == "objective-transfer":
         from flakefinder.workflows.research_mount import record_transfer
         record_transfer(args, root, manifest)
+    if args.experiment == "surface-verify" and args.mount is not None:
+        from flakefinder.workflows.research_mount import record_surface_holdout
+        record_surface_holdout(args, root, manifest)
     if args.experiment in MODE_PAIRS and args.mount is not None:
         from flakefinder.workflows.research_mount import record_mode_pair
         record_mode_pair(args, root, manifest)

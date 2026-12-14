@@ -37,6 +37,12 @@ from flakefinder.storage.local_output import local_run_path
 from flakefinder.ui.viewer_stage import options as stage_options
 
 
+# Match the displayed 8.5 mm substrate RGB (78, 56, 81) from its native
+# reference (70, 92, 69). These are display gains, independent of Nikon codes.
+WSE2_PREVIEW_RGB = np.clip(np.rint(np.arange(256)[:, None] * [1.114, .613, 1.172]),
+                          0, 255).astype(np.uint8)
+
+
 STYLE = """
 QWidget { color: #e7eef3; font-size: 13px; }
 QWidget#viewer, QWidget#sidebar, QWidget#sidebarViewport, QScrollArea, QDialog { background: #10181f; }
@@ -92,6 +98,7 @@ class Preview(QWidget):
         super().__init__()
         self.pixels = self.bounds = None
         self.native_pixels = False
+        self.color_table = WSE2_PREVIEW_RGB
         self.angle = 0.
         self.setMinimumSize(300, 220)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
@@ -102,6 +109,10 @@ class Preview(QWidget):
     def set_frame(self, pixels, bounds, native_pixels):
         self.pixels, self.bounds, self.native_pixels = pixels, bounds, native_pixels
         self.repaint()
+
+    def set_preview_color(self, preset):
+        self.color_table = WSE2_PREVIEW_RGB if preset == 0 else None
+        self.update()
 
     def image_rects(self):
         height, width = self.pixels.shape[:2]
@@ -145,9 +156,10 @@ class Preview(QWidget):
             return
         source, target, scale = self.image_rects()
         y, x = source.y(), source.x()
-        pixels = np.ascontiguousarray(preview_pixels(
-            self.pixels[y:y+source.height(), x:x+source.width()]
-        ))
+        pixels = preview_pixels(self.pixels[y:y+source.height(), x:x+source.width()])
+        if self.color_table is not None and pixels.ndim == 3 and pixels.shape[-1] == 3:
+            pixels = self.color_table[pixels, np.arange(3)]
+        pixels = np.ascontiguousarray(pixels)
         image_format = QImage.Format.Format_RGB888 if pixels.ndim == 3 else QImage.Format.Format_Grayscale8
         # QImage borrows the array through drawImage, within this paint event.
         row_bytes = pixels.nbytes//source.height()
@@ -424,6 +436,12 @@ class Viewer(QWidget):
         self.zoom = QCheckBox("Focus region at 1:1")
         self.zoom.toggled.connect(self.render)
         layout.addWidget(self.zoom)
+        self.preview_color = QComboBox()
+        self.preview_color.addItems(["WSe₂ on 90 nm oxide", "Native camera RGB"])
+        self.preview_color.setAccessibleName("Preview color")
+        self.preview_color.setToolTip("Match the 8.5 mm WSe₂ reference color in the preview. Saved images keep their camera RGB.")
+        self.preview_color.currentIndexChanged.connect(self.preview.set_preview_color)
+        layout.addWidget(self.preview_color)
         rotate_row = QHBoxLayout()
         angle = QDoubleSpinBox()
         angle.setRange(-180, 180)

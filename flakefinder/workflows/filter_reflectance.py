@@ -405,7 +405,7 @@ def main(argv=None):
     bands.add_argument("--all-filters",action="store_true",help="Measure all ten archived filter wavelengths")
     bands.add_argument("--filters",type=int,nargs="+",choices=ALL_BANDS,default=PILOT_BANDS)
     parser.add_argument("--output-root",type=Path,required=True)
-    parser.add_argument("--confirm-exclusive-control",action="store_true")
+    parser.add_argument("--confirm-exclusive-control",action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--illumination",required=True,help="Record illuminator and aperture")
     parser.add_argument("--pose",nargs=4,type=float,metavar=("X_MM","Y_MM","Z_UM","R"),required=True)
     parser.add_argument("--rotation-code",type=int,help="Rotary readback unit code")
@@ -428,7 +428,7 @@ def main(argv=None):
         parser.error("Use a fixed profile and an exposure cap of 1–1000 ms")
     if args.roi is not None and len(args.roi)!=len(names):
         parser.error(f"Provide all {len(names)} ROI boxes or use interactive selection")
-    if socket.gethostname().casefold()!="bolotin18" or not args.confirm_exclusive_control:
+    if socket.gethostname().casefold()!="bolotin18":
         parser.error("Run on BOLOTIN18 with exclusive camera control")
     wavelengths = list(ALL_BANDS if args.all_filters else dict.fromkeys(args.filters))
     out = local_run_path("filter_reflectance_50x",args.output_root)
@@ -446,7 +446,6 @@ def main(argv=None):
                measurement="band-integrated relative reflected signal versus bare SiO2")
     summary = []
     try:
-        pause("Confirm 50x, same in-focus WSe2 flake, camera in manual RGB24 with trigger off, and no filter.")
         with NikonCamera() as camera:
             initial = first_scene_frame(camera, args.expect_scene)
             ConstantSettings().check(initial)
@@ -469,7 +468,7 @@ def main(argv=None):
             try:
                 labels = ["unfiltered-start",*(f"{wavelength}nm" for wavelength in wavelengths),"unfiltered-end"]
                 for label in labels:
-                    message = f"Select {label}. Confirm the illumination is unblocked and the flake and aperture are unchanged."
+                    message = f"Set the filter to {label} while keeping the flake and aperture fixed."
                     if label.endswith("nm"):
                         message += " Enter the filter part number or other edge markings if visible."
                     marking = pause(message)

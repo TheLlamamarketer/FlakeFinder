@@ -5,6 +5,7 @@
 *.egg-info/
 build/
 dist/
+*.zip
 
 # Locally restored historical snapshots (path mapping in docs/inventory/archive.csv).
 /KsCamExample/

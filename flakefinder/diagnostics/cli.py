@@ -52,7 +52,7 @@ def parser():
     p.add_argument("--target-deg",type=float,help="Absolute angle; omit to read position only")
     p.add_argument("--rotation-bounds",type=float,nargs=2,metavar=("RMIN","RMAX"))
     p.add_argument("--confirm-clearance",action="store_true",
-                   help="Confirm approved rotary travel and clearance for the full move")
+                   help=argparse.SUPPRESS)
     p = commands.add_parser("cross-height", help="Compare focus heights from saved cross stacks offline")
     p.add_argument("--site", action="append", nargs=2, required=True, metavar=("LABEL", "STACK"),
                    help="Cross label and run folder or stack.json. Repeat for other crosses.")
@@ -214,8 +214,8 @@ def main(argv=None):
         from flakefinder.hardware.motion import TangoXY
         from flakefinder.ui.viewer_stage import verify_tango_port
         moving = args.target_deg is not None
-        if moving and (not args.confirm_clearance or args.rotation_bounds is None):
-            raise ValueError("A rotary move requires --rotation-bounds and --confirm-clearance")
+        if moving and args.rotation_bounds is None:
+            raise ValueError("A rotary move requires --rotation-bounds")
         verify_tango_port(args.xy_port)
         settings = MotionSettings(xy_port=args.xy_port, xy_baud=args.xy_baud)
         with TangoXY(settings, allow_motion=moving) as stage:

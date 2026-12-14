@@ -1,5 +1,7 @@
 """Offline checks for the service-routed optical research campaign."""
+import csv
 import json
+import numpy as np
 import pytest
 from flakefinder.cli import main
 from flakefinder.workflows import optical_research as research
@@ -153,3 +155,36 @@ def test_verified_range_contains_entire_sweep(tmp_path, monkeypatch, capsys):
     assert not list(tmp_path.iterdir())
     with pytest.raises(SystemExit):
         main(["research-acquire","bf-df","site-1","--verified-z-range","620","640","--dry-run"])
+
+
+def test_native_saturation_under_interpolation_and_comparison(tmp_path):
+    from flakefinder.analysis.optical_research import DISTANCE, write_physical_comparison
+    from flakefinder.optics.edge_profiles import Edge, sample
+
+    image = np.full((16,16,3), 100, np.uint8)
+    image[:,7,0] = 255
+    edge = Edge("cross", (7.5, 7.5), (0., 1.), (1., 0.), 2.)
+    measured, clipping, clipped_point = sample(image, edge, [0.], point_clipping=True)
+    assert measured[0, 0] == 177.5
+    assert clipping.tolist() == [1., 0., 0.]
+    assert clipped_point.tolist() == [[True, False, False]]
+    image[:,7,0] = 100
+    image[6,7,0] = 255
+    _, clipping, clipped_point = sample(image, edge, [0.], point_clipping=True)
+    assert clipping[0] > 0
+    assert not clipped_point.any()
+    shape = (1, 1, len(DISTANCE), 3)
+    raw = np.broadcast_to(np.linspace(45.,235.,len(DISTANCE))[None,None,:,None], shape)
+    prediction = raw * 1.6
+    flags = np.zeros(shape, dtype=bool)
+    flags[0, 0, -4:, 0] = True
+    write_physical_comparison(tmp_path, [edge], raw, flags, np.array([0.]),
+                              prediction, [.62,.54,.46], np.eye(3), "test")
+    with np.load(tmp_path/"physical-overlays.npz") as result:
+        assert result["material_prior_dn"].max() == 255
+        assert result["measured_point_clipped"].sum() == 4
+        assert np.allclose(result["bounded_shape_fit_dn"], raw, atol=1e-4)
+    with (tmp_path/"physical-residuals.csv").open(newline="") as stream:
+        red_prior = next(csv.DictReader(stream))
+    assert red_prior["points_excluded_clipping"] == "4"
+    assert red_prior["compared_points"] == "57"

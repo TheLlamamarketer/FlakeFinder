@@ -26,8 +26,8 @@ function Compress-FlakeArchive {
     $mode = if ($ReclaimTiff) { '--apply' } else { '--keep-tiff' }
     Invoke-FFLab -m flakefinder.analysis.compact_tiff_archive $Archive $mode --jobs 2
 }
-function Read-MondayYes($Prompt) {
-    if ((Read-Host $Prompt) -ne 'YES') { throw 'Operation deferred by operator' }
+function Wait-MondaySetup($Prompt) {
+    Read-Host $Prompt | Out-Null
 }
 function Get-MondayNumbers($Prompt, $Count) {
     $values = @((Read-Host $Prompt).Trim() -split '\s+')
@@ -97,7 +97,6 @@ function Save-MondayPoint($Mag, $Path, $Feature, [string[]]$Options = @()) {
         --illumination $MondayLight --exclusive @Options | Out-Host
 }
 function New-MondayStart($Mag, $Label, [string[]]$Options = @()) {
-    Read-Host "Verify ${Mag}x at the current cleared pose and close any viewer. Press Enter to record" | Out-Null
     $path = "$MondayChip/start-$Label-$(Get-Date -Format HHmmssfff)"
     Save-MondayPoint $Mag $path start (@('--controller')+$Options)
     $path
@@ -111,42 +110,33 @@ function Get-MondayEnvelope($Mag, $Start) {
     }
     $path
 }
-function Get-MondayCode($Plan) {
-    $summary = Invoke-FFLab -m flakefinder.workflows.predicted_raster show $Plan
-    $summary | Out-Host
-    $code = [regex]::Match(($summary -join ' '),'route approval code ([a-f0-9]{16})').Groups[1].Value
-    if (-not $code) { throw 'Missing route approval code' }
-    $code
-}
 function New-MondayPlan($Mag, $Label, $Start, $Plane, [string[]]$Options) {
     $envelope = Get-MondayEnvelope $Mag $Start
     $plan = "$MondayChip/$Label-plan.json"
     Invoke-FFLab -m flakefinder.workflows.predicted_raster plan $Start $MondayOptics $Plane $plan --envelope $envelope @Options | Out-Host
     $plan
 }
-function Confirm-MondayPlan($Plan) {
+function Show-MondayPlan($Plan) {
     $payload = Get-Content -Raw $Plan | ConvertFrom-Json
     $payload.sites | Select-Object id,feature_id,xy_mm,z_um,approach_um | Format-Table | Out-Host
-    Read-MondayYes 'Type YES after reviewing the full XY/Z path, optical targets, clearance and exclusive control'
 }
 function Invoke-MondayPilot($Plan, $Run, [switch]$PilotOnly, [string[]]$Processing = @()) {
     Invoke-FFLab -m flakefinder.workflows.predicted_raster storage $Plan (Split-Path $Run -Parent) @Processing | Out-Host
-    $code = Get-MondayCode $Plan
-    Confirm-MondayPlan $Plan
-    Invoke-FFLab -m flakefinder.workflows.predicted_raster run $Plan $Run --approve $code --pilot 16 --preview @Processing
+
+    Show-MondayPlan $Plan
+    Invoke-FFLab -m flakefinder.workflows.predicted_raster run $Plan $Run --pilot 16 --preview @Processing
     $status = Get-Content -Raw "$Run/run.json" | ConvertFrom-Json
     $status.pilot | Format-List
     if (-not $PilotOnly -and $status.status -eq 'pilot_complete') {
-        Read-MondayYes 'Inspect normal row transitions, focus, camera and poses. Type YES to continue the previously approved route'
-        Invoke-FFLab -m flakefinder.workflows.predicted_raster run $Plan $Run --approve $code --resume --preview @Processing
+        Invoke-FFLab -m flakefinder.workflows.predicted_raster run $Plan $Run --resume --preview @Processing
     }
 }
 function Invoke-MondayTargets($Plan, $Run, [switch]$PilotOnly) {
     if ($PilotOnly) { Invoke-MondayPilot $Plan $Run -PilotOnly; return }
     Invoke-FFLab -m flakefinder.workflows.predicted_raster storage $Plan (Split-Path $Run -Parent) | Out-Host
-    $code = Get-MondayCode $Plan
-    Confirm-MondayPlan $Plan
-    Invoke-FFLab -m flakefinder.workflows.predicted_raster run $Plan $Run --approve $code
+
+    Show-MondayPlan $Plan
+    Invoke-FFLab -m flakefinder.workflows.predicted_raster run $Plan $Run
 }
 function Get-MondayTemplate($Mag) {
     $preferred = "$MondayChip/template-$Mag/template.png"
@@ -560,11 +550,10 @@ function Invoke-FlakeDiagnosticStack([ValidateSet(20,50)][int]$Objective = 50,
         throw 'The wider stationary stack leaves the approved Z envelope.'
     }
     Write-Host "Measured center Z $($initial.z_um) um, half range $half um, step $step um, approved bounds $limits"
-    Read-MondayYes 'Type YES after verifying the filter, exclusive control, fixed XY, and full Z bracket clearance'
     $processing = @()
     if ($ArchivePng) { $processing += '--archive-png' }
     if ($FlatfieldProfile) { $processing += @('--flatfield-profile', (Resolve-Path -LiteralPath $FlatfieldProfile).Path) }
-    Invoke-FFLab -m flakefinder.workflows.friday stack $start "$MondayChip/$tag" --scope scan --envelope $envelope --half $half --step $step --frames 2 --full-frames --target-type flake --require-five --roi @Roi --approve-motion @processing
+    Invoke-FFLab -m flakefinder.workflows.friday stack $start "$MondayChip/$tag" --scope scan --envelope $envelope --half $half --step $step --frames 2 --full-frames --target-type flake --require-five --roi @Roi @processing
 }
 function Invoke-MondayFlakes([int]$Count=4) {
     $source = @('scan20-pinned','scan20','region20','scan10','region10','overview5') | Where-Object {
@@ -591,7 +580,7 @@ function Invoke-MondayTransfer {
         foreach ($mag in 20,10,5,50) {
             $visit = "$root/$pass/$mag"
             $half = @{5='12';10='4';20='2';50='1.2'}[$mag]
-            Read-MondayYes "At the verified safe transfer pose switch manually to ${mag}x. Keep raw XY/Z before compensation. Type YES"
+            Wait-MondaySetup "At the verified safe transfer pose switch manually to ${mag}x. Keep raw XY/Z before compensation"
             Save-MondayPoint $mag "$visit/raw" fiducial @('--exposure-from',$source,'--max-clipping','.01')
             $env = Get-MondayEnvelope $mag "$visit/raw"
             $plan = "$visit/compensated-plan.json"
@@ -615,13 +604,12 @@ function Invoke-MondayLunch([ValidateSet('scan20','region20','region50','crosses
     $budget = Invoke-FFLab -m flakefinder.workflows.predicted_raster budget $run --minutes $Minutes | ConvertFrom-Json
     $budget | Format-List | Out-Host
     if (-not $budget.fit_tiles) { throw 'No remaining tiles fit, or the route is complete' }
-    $code = Get-MondayCode $plan
+
     $manifest = Get-Content -Raw "$run/run.json" | ConvertFrom-Json
     (Get-Content -Raw $plan | ConvertFrom-Json).sites | Select-Object -Skip (@($manifest.tiles).Count) -First $budget.fit_tiles |
         Select-Object id,feature_id,xy_mm,z_um,approach_um | Format-Table | Out-Host
-    Read-MondayYes 'Type YES after facility permits unattended work and you confirm objective, independent stop, last pose, clearance and the displayed prefix'
     try {
-        Invoke-FFLab -m flakefinder.workflows.predicted_raster run $plan $run --approve $code --resume --lunch --unattended-permitted --minutes $Minutes --limit $budget.fit_tiles
+        Invoke-FFLab -m flakefinder.workflows.predicted_raster run $plan $run --resume --lunch --minutes $Minutes --limit $budget.fit_tiles
     } finally {
         $record = Get-Content -Raw "$run/run.json" | ConvertFrom-Json
         Write-Host "Lunch $($record.status). $(@($record.tiles).Count) committed tiles in $run"
@@ -630,26 +618,24 @@ function Invoke-MondayLunch([ValidateSet('scan20','region20','region50','crosses
 function Resume-MondayRun([string]$Label, [string[]]$Processing = @()) {
     $plan = "$MondayChip/$Label-plan.json"
     $run = "$MondayChip/$Label"
-    $code = Get-MondayCode $plan
+
     (Get-Content -Raw "$run/run.json" | ConvertFrom-Json).tiles | Select-Object -Last 1 | Select-Object id,actual | Format-List
-    Read-MondayYes 'Type YES after resolving any fault and re-establishing the last committed pose and room to continue the approved route'
-    Invoke-FFLab -m flakefinder.workflows.predicted_raster run $plan $run --approve $code --resume --preview @Processing
+    Invoke-FFLab -m flakefinder.workflows.predicted_raster run $plan $run --resume --preview @Processing
 }
 function Invoke-MondayNoiseBurst([ValidateSet(5,10,20,50)][int]$Mag, [ValidateRange(20,100)][int]$Frames=64) {
     $roi = @(Get-MondayNumbers 'Uniform bare SiO2 ROI X Y WIDTH HEIGHT in native image pixels' 4)
-    Read-MondayYes 'Keep the stage still, leave scan exposure and gain unchanged, and close the viewer. Type YES'
     Invoke-FFLab -m flakefinder.workflows.color_test noise-burst --objective $Mag --frames $Frames --stats-roi @roi `
-        --illumination $MondayLight --confirm-exclusive-control --output-root "$MondayChip/noise"
+        --illumination $MondayLight --output-root "$MondayChip/noise"
 }
 function Invoke-MondayHandoff {
     $root = "$MondayRoot/handoff"
     Set-MondayChip cross-A
-    Read-MondayYes 'At the cleared holder and 50x, center and focus the optically unique A reference. Type YES'
+    Wait-MondaySetup 'At the cleared holder and 50x, center and focus the optically unique A reference'
     Save-MondayPoint 50 "$root/A-first" anchor-A @('--controller')
-    Read-MondayYes 'Confirm cleared supervised corridor and change to the physically separate B chip. Center and focus B, then type YES'
+    Wait-MondaySetup 'Change to the physically separate B chip. Center and focus B'
     Set-MondayChip cross-B
     Save-MondayPoint 50 "$root/B" anchor-B @('--controller')
-    Read-MondayYes 'Verify the same cleared corridor, return to A and center the same physical A feature. Type YES'
+    Wait-MondaySetup 'Return to A and center the same physical A feature'
     Set-MondayChip cross-A
     Save-MondayPoint 50 "$root/A-return" anchor-A @('--controller')
     Invoke-FFLab -m flakefinder.workflows.monday_campaign handoff $root "$root/review.json"

@@ -254,12 +254,16 @@ def incompatibility(context,a):
         actual = signature(context["reference_metadata"])
     except (ValueError,KeyError) as exc:
         return str(exc)
-    if actual!=json.loads(str(a["camera_signature"])):
-        return "Camera profile differs from December 7 calibration"
+    expected = json.loads(str(a["camera_signature"]))
+    changes = [f"{key}: {expected.get(key)} → {actual.get(key)}"
+               for key in sorted(expected.keys() | actual.keys()) if expected.get(key) != actual.get(key)]
+    exposure = context["reference_metadata"]["exposure_us"]
+    if not 30_000 <= exposure <= 40_000:
+        changes.append(f"exposure_us: calibrated 30000–40000 → {exposure}")
+    if changes:
+        return "December 7 camera profile mismatch (" + ", ".join(changes) + ")"
     if context["objective"]!=50 or context["optics"]!={"observation_mode":1,"aperture_mm":2.,"cassette_position":1}:
         return "Require the matched 50x brightfield 2.0 mm cassette-1 profile"
-    if not 30_000<=context["reference_metadata"]["exposure_us"]<=40_000:
-        return "Exposure outside archived 30–40 ms linear interval"
     return None
 
 

@@ -5,7 +5,7 @@
 
 # A1. At 5x BF, locate the gold-cross chip and note approximate chip edges and clearance readbacks.
 .\ff.cmd manual
-.\ff.cmd research-init cross-chip --campaign 2026-12-11
+.\ff.cmd research-init cross-chip --campaign 2026-12-11 --automatic
 
 # A2. At 50x BF, center a different cross before each line. Surface verification uses the saved edge plane.
 .\ff.cmd manual
@@ -48,7 +48,7 @@
 
 # B1. Mount the WSe2 chip. At 5x BF, locate and initialize the new chip.
 .\ff.cmd manual
-.\ff.cmd research-init flake-chip --campaign 2026-12-11
+.\ff.cmd research-init flake-chip --campaign 2026-12-11 --automatic
 
 # B2. Center each named target independently at 50x BF. Keep monolayer-2 held out.
 .\ff.cmd manual

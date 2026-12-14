@@ -142,7 +142,7 @@ def operator_input(question):
         db.execute('INSERT INTO prompts VALUES(?,?,?,NULL)',(uid,_active['id'],question))
     event('operator_prompt',question=question)
     while True:
-        checkpoint('waiting for operator confirmation')
+        checkpoint('waiting for setup input')
         with connection() as db:
             answer=db.execute('SELECT reply FROM prompts WHERE id=?',(uid,)).fetchone()[0]
         if answer is not None:

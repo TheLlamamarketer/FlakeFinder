@@ -1,17 +1,20 @@
 """Initialize a campaign mounting and reuse its measured focus surface."""
 import argparse
 from datetime import datetime, timezone
+from hashlib import sha256
+import json
+from pathlib import Path
 from types import SimpleNamespace
 import time
 import uuid
 
 import numpy as np
-from scipy.spatial import ConvexHull
+from scipy.spatial import ConvexHull, QhullError
 
 from flakefinder import sessions
 from flakefinder.calibration.chip_edges import assess_edge
 from flakefinder.calibration.geometry import fit_plane
-from flakefinder.calibration.map_recipe import check_xy
+from flakefinder.calibration.map_recipe import XY_TOL_MM, check_xy
 from flakefinder.hardware.camera import ConstantSettings, first_scene_frame
 from flakefinder.hardware.motion import jog_xy
 from flakefinder.hardware.optics import imaging_optics
@@ -97,11 +100,146 @@ def prediction(record, pose, mag, mode):
                 prediction_sigma_um=sigma, z_bounds_um=scope["z_bounds_um"])
 
 
+def perimeter_fit(rows):
+    return fit_plane([point["xy"] for point in rows], [point["z"] for point in rows],
+                     [point["sigma"] for point in rows])
+
+
+def manual_surface(recipe):
+    """Reproduce the hand-taught plane or the manual remount fit with a fixed anchor."""
+    z_values = np.asarray(recipe["z_bounds_um"], float)
+    if z_values.shape != (2,) or not np.isfinite(z_values).all():
+        raise ValueError("Supply finite ZMIN and ZMAX")
+    z_bounds = limit_axis(z_values)
+    rotation = float(recipe["stage_rotation_deg"])
+    units = recipe["stage_rotation_unit_code"]
+    if not np.isfinite(rotation) or units not in (2,3):
+        raise ValueError("Record the rotation readback and its native code (2) or degree code (3)")
+    rows = recipe["points"]
+    method = recipe["method"]
+    anchor = None
+    if method == "perimeter":
+        if {row["side"] for row in rows} != {"left", "right", "top", "bottom"}:
+            raise ValueError("Teach all four sides of the physical perimeter")
+    elif method == "anchored":
+        anchor = recipe["anchor"]
+        if len(rows) < 3 or not np.isfinite(anchor["sigma_um"]) or anchor["sigma_um"] <= 0:
+            raise ValueError("Teach at least three probes and record the anchor bracket uncertainty")
+    else:
+        raise ValueError("Manual method must be perimeter or anchored")
+    def pose(row):
+        xy = np.asarray(row["xy_mm"], float)
+        if xy.shape != (2,) or not np.isfinite(xy).all():
+            raise ValueError("Teach a finite XY position for each focus pose")
+        height = float(row["z_um"])
+        if not z_bounds[0] <= height <= z_bounds[1]:
+            raise ValueError("Manual pose lies outside the recorded Z interval")
+        return [*xy, height]
+
+    points = np.asarray([pose(row) for row in rows])
+    footprint = points[:, :2]
+    center = points[:, :2].mean(0)
+    design = np.c_[points[:, :2] - center, np.ones(len(points))]
+    heights = points[:, 2]
+    if anchor is not None:
+        x, y, z = pose(anchor)
+        center = np.array([x, y])
+        footprint = np.vstack((footprint, center))
+        design = points[:, :2] - center
+        heights = heights - z
+    if len(np.unique(footprint, axis=0)) != len(footprint):
+        raise ValueError("Manual fit positions must be distinct")
+    fit, _, rank, _ = np.linalg.lstsq(design, heights, rcond=None)
+    if rank != design.shape[1] or len(rows) <= rank:
+        raise ValueError("Manual observations require independent spatial and residual support")
+    residuals = heights - design @ fit
+    covariance = np.linalg.inv(design.T @ design) * (residuals @ residuals / (len(rows)-rank))
+    if anchor is not None:
+        fit = np.r_[fit, z]
+        covariance = np.pad(covariance, ((0,1),(0,1)))
+        # A fixed-anchor error changes both the intercept and the fitted slopes.
+        anchor_effect = np.r_[-np.linalg.lstsq(design, np.ones(len(rows)), rcond=None)[0], 1.]
+        covariance += anchor["sigma_um"]**2 * np.outer(anchor_effect, anchor_effect)
+    try:
+        hull = ConvexHull(footprint)
+    except QhullError as exc:
+        raise ValueError("Manual observations do not enclose a scan footprint") from exc
+    bounds = np.column_stack((footprint.min(axis=0), footprint.max(axis=0)))
+    return dict(status="complete", qualification="provisional_edge_only",
+                surface=dict(status="fit", method=method, origin_xy=center.tolist(), coefficients=fit.tolist(),
+                             covariance=covariance.tolist(), residuals_um=residuals.tolist(),
+                             rms_um=float(np.sqrt(np.mean(residuals**2))), inliers=[True]*len(rows)),
+                surface_sites=rows, manual_anchor=anchor, coverage=hull.equations.tolist(),
+                coverage_area_mm2=hull.volume, rotation=rotation, rotation_unit=units,
+                xy_bounds_mm=bounds.tolist(), optical_focus={"50:1":dict(z_bounds_um=z_bounds,
+                                   xy_offset_mm=[0.,0.], z_offset_um=0., sigma_um=0.)})
+
+
+def register_manual(args):
+    source = args.manual_survey.resolve()
+    raw = source.read_bytes()
+    state = manual_surface(json.loads(raw))
+    digest = sha256(raw).hexdigest()
+    record = record_path(args.campaign, args.mount)
+    active = record.parents[1] / "active.json"
+    if args.dry_run:
+        print(dict(output=str(record), source=str(source), **state))
+        return 0
+    if record.is_file() and not args.remount:
+        previous = research.read(record)
+        if (previous.get("manual_survey_sha256") == digest and active.is_file()
+                and research.read(active)["id"] == previous["id"]):
+            print(f"Already registered: {record}")
+            return 0
+        raise RuntimeError("This mounting already has a surface. Use --remount for a new mounting record.")
+    state.update(id=f"{args.mount}-{uuid.uuid4().hex[:12]}", name=args.mount, utc=utc(),
+                 manual_survey=str(source), manual_survey_sha256=digest)
+    record.parent.mkdir(parents=True, exist_ok=True)
+    evidence = record.parent/state["id"]
+    evidence.mkdir()
+    (evidence/"manual-survey.json").write_bytes(raw)
+    write_json(evidence/"surface.json", state)
+    write_json(record,state)
+    write_json(active,dict(id=state["id"], name=args.mount, utc=state["utc"]))
+    print(f"Registered manual surface: {record}")
+    return 0
+
+
+def record_surface_holdout(args, root, manifest):
+    """Qualify the frozen edge surface from independent native 50x BF focus."""
+    mount = active_mount(args.campaign, args.mount)
+    checks = mount.setdefault("interior_checks", {})
+    taught = [row.get("xy_mm", row.get("xy")) for row in mount.get("surface_sites", [])]
+    if mount.get("manual_anchor"):
+        taught.append(mount["manual_anchor"]["xy_mm"])
+    for step, entry in manifest["steps"].items():
+        if entry["status"] != "complete":
+            continue
+        result = research.read(root / entry["attempt"] / "result.json")
+        ctx = result["context"]
+        if (ctx["objective"] != 50 or ctx["optics"]["observation_mode"] != 1
+                or ctx.get("mounting_id") != mount["id"]):
+            continue
+        xy = np.asarray(ctx["stage_mm"])
+        if taught and np.any(np.linalg.norm(np.asarray(taught)-xy,axis=1) <= 2*XY_TOL_MM):
+            continue
+        hull = np.asarray(mount["coverage"])
+        if np.any(hull[:, :2] @ xy + hull[:, 2] >= -1e-8):
+            continue
+        error = float(result["reference_focus_um"] - prediction(mount, ctx, 50, 1)["predicted_z_um"])
+        checks.setdefault(args.site, {})[step] = dict(xy_mm=xy.tolist(), measured_minus_plane_um=error)
+    samples = [row for site in checks.values() for row in site.values()]
+    mount["qualification"] = ("interior_verified" if samples and
+                              all(abs(row["measured_minus_plane_um"]) <= .50 for row in samples)
+                              else "provisional_edge_only")
+    write_json(record_path(args.campaign, args.mount), mount)
+
+
 def initialize(args):
     record = record_path(args.campaign, args.mount)
     if args.dry_run:
         print(dict(mount=args.mount, output=str(record), objective_sequence=[5, 50],
-                   acquisition="reviewed 5x overview, ranked perimeter, eight 50x focus sites"))
+                   acquisition="5x overview and ranked perimeter within checked travel, eight 50x focus sites"))
         return 0
     if not attended():
         raise RuntimeError("Launch via ff.cmd research-init for the attended observer")
@@ -113,7 +251,7 @@ def initialize(args):
         return 0
     if not args.remount and record.is_file() and active.get("name") != args.mount:
         raise RuntimeError("The previous mounting is inactive. Use --remount to record the newly installed chip.")
-    recovery = rf".\ff.cmd research-init {args.mount} --campaign {args.campaign}"
+    recovery = rf".\ff.cmd research-init {args.mount} --campaign {args.campaign} --automatic"
     previous_id = active.get("id") if not args.remount and active.get("name") == args.mount else None
     mount_id = previous_id or f"{args.mount}-{uuid.uuid4().hex[:12]}"
     out = record.parent / mount_id
@@ -134,30 +272,37 @@ def initialize(args):
         original = state.get("start", start)
         if "start" in state:
             research.check_xy(start, {**original, "stage_mm": start["stage_mm"]})
-            seed = np.asarray(state["overview_seed_mm"])
             xy_bounds = np.asarray(state["xy_bounds_mm"])
             z5, z50, offset = state["z5_um"], state["z50_um"], state["switch_delta_um"]
-        else:
-            seed = input_values("Enter approximate chip edge coordinates XMIN XMAX YMIN YMAX in Tango mm. "
-                                "These need only locate the four edges within the overview search corridors.", 4).reshape(2, 2)
-            xy_bounds = input_values("Enter cleared XMIN XMAX YMIN YMAX in Tango mm for 5x XY navigation.", 4).reshape(2, 2)
+        if "start" not in state or args.review_xy:
+            xy_bounds = input_values(
+                "Enter the 5x travel rectangle XMIN XMAX YMIN YMAX in Tango mm. "
+                "Include the chip and its surroundings in this travel area so the overview can find the edges.", 4
+            ).reshape(2, 2)
+        saved_seed = state.get("overview_seed_mm")
+        seed = np.asarray(saved_seed) if saved_seed is not None else None
+        search_xy = np.asarray(state.get("overview_search_xy_mm", xy_bounds))
+        area = seed + [-.75, .75] if seed is not None else search_xy
+        if not np.all(np.diff(area, axis=1) > 0):
+            raise ValueError("Supply a finite XY rectangle with increasing bounds")
+        sites = [pos.tolist() for _, pos in grid(rectangle(area), NAV_MATRIX, FRAME_WH, .25,
+                                                camera_axes=seed is not None)]
+        if len(sites) > 144:
+            raise ValueError("Overview exceeds the attended 144-tile budget. Use a smaller travel rectangle.")
+        if "start" not in state:
             z5 = limit_axis(input_values("Enter cleared 5x ZMIN ZMAX in micrometers.", 2))
             z50 = limit_axis(input_values("Enter cleared 50x ZMIN ZMAX in micrometers for the perimeter, plus the 50x focus sweeps.", 2))
             offset = input_values("Enter the verified Nikon Z change from 5x to 50x on this instrument "
                                   "in micrometers. The December 7 pilot measured about -10.", 1)[0]
-        if (not np.all(np.diff(seed, axis=1) > 0) or not abs(offset) <= 50
+        if (not abs(offset) <= 50
                 or not z5[0] <= start["z_um"] <= z5[1]
                 or not z50[0] <= start["z_um"]+offset <= z50[1]):
             raise ValueError("Check geometry and objective-entry Z against the approved ranges")
         center = np.asarray(original["stage_mm"])
-        if not np.all((seed[:, 0] <= center) & (center <= seed[:, 1])):
+        if seed is not None and not np.all((seed[:, 0] <= center) & (center <= seed[:, 1])):
             raise ValueError("Start at a location inside the approximate chip outline")
         times = state["timings_s"]
         geometry = {"xy_bounds_mm": xy_bounds.tolist()}
-        sites = [pos.tolist() for _, pos in grid(rectangle(seed + [-.75, .75]), NAV_MATRIX,
-                                                FRAME_WH, .25, camera_axes=True)]
-        if len(sites) > 144:
-            raise ValueError("Overview exceeds the attended 144-tile budget. Check the approximate outline.")
 
         def check_live(expected):
             current = pose()
@@ -207,10 +352,10 @@ def initialize(args):
             z.args.z_min, z.args.z_max = bounds
             times["objective"] += time.monotonic() - t0
 
-        for point in sites:
+        for point in [start["stage_mm"], center, *sites]:
             check_xy(point, geometry)
         state.update(status="overview", start=original, xy_bounds_mm=geometry["xy_bounds_mm"],
-                     overview_seed_mm=seed.tolist(), z5_um=z5, z50_um=z50, switch_delta_um=offset)
+                     overview_search_xy_mm=search_xy.tolist(), z5_um=z5, z50_um=z50, switch_delta_um=offset)
         write_json(path, state)
         first = first_scene_frame(camera, 80)
         guard = ConstantSettings()
@@ -221,7 +366,8 @@ def initialize(args):
         run = research.read(journal) if journal.is_file() else dict(status="incomplete", tiles=[], plan=dict(
             start=dict(original, mounting_id=mount_id), sites=sites,
             pixel_to_stage_um=NAV_MATRIX.tolist(), parcentric_vs_50_um=[0., 0.],
-            polygon_xy_mm=rectangle(seed).tolist(), recipe=dict(frame_wh=FRAME_WH.tolist())))
+            polygon_xy_mm=rectangle(seed).tolist() if seed is not None else None,
+            recipe=dict(frame_wh=FRAME_WH.tolist())))
         if run["plan"]["sites"] != sites:
             raise RuntimeError("The saved overview route differs from the verified route")
         if "metadata" in run and run["status"] != "complete":
@@ -265,120 +411,162 @@ def initialize(args):
         corners = np.asarray(targets["corners_xy_mm"])
         if not ranked["approximate_xy_inside_outline"]:
             raise RuntimeError("The initial location is outside the detected chip")
-        if state.get("reviewed_outline") != outline.name:
-            research.confirm(f"Review the detected outline and ranked sides in {outline / 'targets.png'}. "
-                             "Confirm the automatic perimeter focus route on this mounting.")
-            state["reviewed_outline"] = outline.name
-            write_json(path, state)
         rows = [dict(xy=row["measured_xy_mm"], z=row["focus_um"], sigma=row["sigma_um"],
                      id=row["id"], side=row["side"]) for row in state["attempts"] if row["status"] == "focused"]
         completed = {row["slot"] for row in state["attempts"] if row["status"] == "focused"}
         rejected = {row["id"] for row in state["attempts"] if row["status"] == "rejected"}
-        groups = {}
+        groups, destinations, outside = {}, {}, {}
         for row in ranked["candidate_slots"]:
             groups.setdefault(row["side"], []).append(row)
+            for choice in row["image_evidence"]:
+                if choice["status"] != "supported" or choice["id"] in rejected:
+                    continue
+                dest = np.asarray(choice["refined_xy_mm"]) - NAV_TO_FIFTY_MM
+                try:
+                    check_xy(dest, geometry)
+                except ValueError:
+                    outside[choice["id"]] = dest.tolist()
+                else:
+                    destinations[choice["id"]] = dest
+        state["perimeter_outside_xy_mm"] = outside
+        write_json(path, state)
+        sides_available = {row["side"] for row in rows}
+        sides_available.update(row["side"] for row in ranked["candidate_slots"]
+                               if row["candidate"] not in completed
+                               and any(choice["id"] in destinations for choice in row["image_evidence"]))
+        missing_sides = sorted(set(groups) - sides_available)
+        if missing_sides:
+            raise RuntimeError(f"No supported perimeter sites within the cleared XY range on "
+                               f"{', '.join(missing_sides)}. See {path} and {outline / 'targets.png'}. "
+                               "If a wider rectangle is clear, resume with --review-xy to record it.")
+        progress(f"Perimeter route checked against saved XY travel. Outline saved in {outline / 'targets.png'}.")
         target_rows = {row["id"]: row for row in targets["edges"] + targets["alternatives"]}
         lens50 = NAV_MATRIX / 10
-        for side, slots in groups.items():
-            ordered = [slots[0], slots[-1], *slots[1:-1]]
+        def measure(side, slot_id, choice):
+            candidate = target_rows[choice["id"]]
+            dest = destinations[choice["id"]]
+            sample_dir = out / "edge" / f'{choice["id"]}-{uuid.uuid4().hex[:6]}'
+            sample_dir.mkdir(parents=True)
+            row = dict(id=choice["id"], side=side, slot=slot_id, target_xy_mm=dest.tolist(),
+                       status="started", path=sample_dir.relative_to(out).as_posix())
+            state["attempts"].append(row)
+            write_json(path, state)
+            progress(f"50x edge focus {side}: {choice['id']}")
+            move_xy(dest)
+            objective(5, 50)
+            tick = time.monotonic()
+            try:
+                before = check_live(50)
+                optics = imaging_optics(z.owner)
+                if not optics:
+                    raise RuntimeError("Missing perimeter optics readback")
+                frame = first_scene_frame(camera, 80)
+                local_guard = ConstantSettings()
+                local_guard.check(frame)
+                context = dict(before, mounting_id=mount_id, optics=optics, illumination="broadband",
+                               target_type="flake", reference_metadata=frame.metadata,
+                               approved_z_um=z50, roi_xywh=research.centered_roi(frame, 1024))
+
+                def fixed():
+                    current = check_live(50)
+                    if imaging_optics(z.owner) != optics:
+                        raise RuntimeError("Optical settings changed during perimeter acquisition")
+                    research.check_xy(current, before)
+                    return current
+
+                seed_z = min(rows, key=lambda point: np.linalg.norm(np.subtract(
+                    point["xy"], dest)))["z"] if rows else before["z_um"]
+                coarse = None
+                if rows:
+                    coarse = research.bounded_focus(sample_dir / "nearby-focus", camera, z, fixed, context,
+                                                    local_guard, seed_z, half=1.6, step=.4)
+                if coarse is None or coarse["status"] != "complete":
+                    coarse = research.bounded_focus(sample_dir / "coarse", camera, z, fixed, context,
+                                                    local_guard, seed_z, half=8., step=.8)
+                if coarse["status"] != "complete":
+                    raise RejectedSite("Coarse focus did not produce a usable bracket")
+                focus_seed = coarse["verified"]["readback_z_um"]
+                focused = camera.fresh_frame()
+                evidence_started = time.monotonic()
+                tangent = np.asarray(candidate["tangent_xy"])
+                outward = np.array([-tangent[1], tangent[0]])
+                if outward @ (dest - corners.mean(axis=0)) < 0:
+                    outward *= -1
+                edge = assess_edge(focused.pixels, (FRAME_WH - 1) / 2, lens50, tangent, outward,
+                                   half_span=350, half_tangent=190)
+                times["image_processing"] += time.monotonic() - evidence_started
+                write_json(sample_dir / "edge.json", edge)
+                if edge["status"] != "supported":
+                    raise RejectedSite("The 50x image lacks a straight chip boundary")
+                if not z50[0] <= focus_seed-1.2 <= focus_seed+1.2 <= z50[1]:
+                    raise RejectedSite("Focused edge is too near the cleared Z limit")
+                context["roi_xywh"] = [int(edge["pixel"][0])-180, int(edge["pixel"][1])-180, 360, 360]
+                yield_pose = lambda: research.read_active_objective(z.owner)
+                journal = research.stack(sample_dir / "fine-short", camera, z, yield_pose, fixed, context,
+                                         focus_seed, .2, half=.8, repeats=1)
+                try:
+                    height = research.focus_height(journal)
+                except RuntimeError:
+                    journal = research.stack(sample_dir / "fine", camera, z, yield_pose, fixed, context,
+                                             focus_seed, .2)
+                    try:
+                        height = research.focus_height(journal)
+                    except RuntimeError as exc:
+                        raise RejectedSite(str(exc)) from exc
+                fit = journal["focus"][journal["selected_focus_curve"]]
+                sigma = max(fit["forward"]["sigma_um"], fit["reverse"]["sigma_um"],
+                            fit["direction_difference_um"] / 2)
+                rows.append(dict(xy=before["stage_mm"], z=height, sigma=sigma, id=choice["id"],
+                                 side=side))
+                row.update(status="focused", measured_xy_mm=before["stage_mm"], focus_um=height, sigma_um=sigma)
+            except RejectedSite as exc:
+                row.update(status="rejected", reason=str(exc))
+                times["rejected_sites"] += time.monotonic() - tick
+            times["z_acquisition"] += time.monotonic() - tick
+            write_json(path, state)
+            objective(50, 5)
+            return row["status"] == "focused"
+
+        ordered_slots = {side: [slots[0], slots[-1], *slots[1:-1]] if len(slots) > 1 else slots
+                         for side, slots in groups.items()}
+        used = rejected | {row["id"] for row in rows}
+        for side, slots in ordered_slots.items():
             accepted = sum(row["side"] == side for row in rows)
-            for slot in ordered:
-                if accepted == 2:
+            for slot in slots:
+                if accepted >= 2:
                     break
                 slot_id = slot["candidate"]
                 if slot_id in completed:
                     continue
                 for choice in slot["image_evidence"]:
-                    if choice["status"] != "supported" or choice["id"] in rejected:
+                    if choice["id"] not in destinations or choice["id"] in used:
                         continue
-                    candidate = target_rows[choice["id"]]
-                    dest = np.asarray(choice["refined_xy_mm"]) - NAV_TO_FIFTY_MM
-                    check_xy(dest, geometry)
-                    sample_dir = out / "edge" / f'{choice["id"]}-{uuid.uuid4().hex[:6]}'
-                    sample_dir.mkdir(parents=True)
-                    row = dict(id=choice["id"], side=side, slot=slot_id, target_xy_mm=dest.tolist(),
-                               status="started", path=sample_dir.relative_to(out).as_posix())
-                    state["attempts"].append(row)
-                    write_json(path, state)
-                    progress(f"50x edge focus {side}: {choice['id']}")
-                    move_xy(dest)
-                    objective(5, 50)
-                    tick = time.monotonic()
-                    try:
-                        before = check_live(50)
-                        optics = imaging_optics(z.owner)
-                        if not optics:
-                            raise RuntimeError("Missing perimeter optics readback")
-                        frame = first_scene_frame(camera, 80)
-                        local_guard = ConstantSettings()
-                        local_guard.check(frame)
-                        context = dict(before, mounting_id=mount_id, optics=optics, illumination="broadband",
-                                       target_type="flake", reference_metadata=frame.metadata,
-                                       approved_z_um=z50, roi_xywh=research.centered_roi(frame, 1024))
-
-                        def fixed():
-                            current = check_live(50)
-                            if imaging_optics(z.owner) != optics:
-                                raise RuntimeError("Optical settings changed during perimeter acquisition")
-                            research.check_xy(current, before)
-                            return current
-
-                        seed_z = min(rows, key=lambda point: np.linalg.norm(np.subtract(
-                            point["xy"], dest)))["z"] if rows else before["z_um"]
-                        coarse = None
-                        if rows:
-                            coarse = research.bounded_focus(sample_dir / "nearby-focus", camera, z, fixed, context,
-                                                            local_guard, seed_z, half=1.6, step=.4)
-                        if coarse is None or coarse["status"] != "complete":
-                            coarse = research.bounded_focus(sample_dir / "coarse", camera, z, fixed, context,
-                                                            local_guard, seed_z, half=8., step=.8)
-                        if coarse["status"] != "complete":
-                            raise RejectedSite("Coarse focus did not produce a usable bracket")
-                        focus_seed = coarse["verified"]["readback_z_um"]
-                        focused = camera.fresh_frame()
-                        evidence_started = time.monotonic()
-                        tangent = np.asarray(candidate["tangent_xy"])
-                        outward = np.array([-tangent[1], tangent[0]])
-                        if outward @ (dest - corners.mean(axis=0)) < 0:
-                            outward *= -1
-                        edge = assess_edge(focused.pixels, (FRAME_WH - 1) / 2, lens50, tangent, outward,
-                                           half_span=350, half_tangent=190)
-                        times["image_processing"] += time.monotonic() - evidence_started
-                        write_json(sample_dir / "edge.json", edge)
-                        if edge["status"] != "supported":
-                            raise RejectedSite("The 50x image lacks a straight chip boundary")
-                        if not z50[0] <= focus_seed-1.2 <= focus_seed+1.2 <= z50[1]:
-                            raise RejectedSite("Focused edge is too near the cleared Z limit")
-                        context["roi_xywh"] = [int(edge["pixel"][0])-180, int(edge["pixel"][1])-180, 360, 360]
-                        yield_pose = lambda: research.read_active_objective(z.owner)
-                        journal = research.stack(sample_dir / "fine", camera, z, yield_pose, fixed, context,
-                                                 focus_seed, .2)
-                        try:
-                            height = research.focus_height(journal)
-                        except RuntimeError as exc:
-                            raise RejectedSite(str(exc)) from exc
-                        fit = journal["focus"][journal["selected_focus_curve"]]
-                        sigma = max(fit["forward"]["sigma_um"], fit["reverse"]["sigma_um"],
-                                    fit["direction_difference_um"] / 2)
-                        rows.append(dict(xy=before["stage_mm"], z=height, sigma=sigma, id=choice["id"],
-                                         side=side))
-                        row.update(status="focused", measured_xy_mm=before["stage_mm"], focus_um=height, sigma_um=sigma)
+                    used.add(choice["id"])
+                    if measure(side, slot_id, choice):
                         accepted += 1
-                    except RejectedSite as exc:
-                        row.update(status="rejected", reason=str(exc))
-                        times["rejected_sites"] += time.monotonic() - tick
-                    times["z_acquisition"] += time.monotonic() - tick
-                    write_json(path, state)
-                    objective(50, 5)
-                    if row["status"] == "focused":
                         break
-                if accepted == 2:
-                    break
+
+        # A local focus peak does not qualify the side. Retry only missing sides
+        # and retain every accepted height as input to the original robust fit.
+        while len({point["side"] for point in rows}) == 4:
+            model = perimeter_fit(rows)
+            if model["status"] != "fit":
+                break
+            supported = {point["side"] for point, keep in zip(rows, model["inliers"], strict=True) if keep}
+            replacement = next(((side, slot["candidate"], choice)
+                                for side, slots in ordered_slots.items() if side not in supported
+                                for slot in slots for choice in slot["image_evidence"]
+                                if choice["id"] in destinations and choice["id"] not in used), None)
+            state["perimeter_fit_status"] = dict(missing_sides=sorted(set(groups)-supported), model=model)
+            write_json(path, state)
+            if replacement is None:
+                break
+            used.add(replacement[2]["id"])
+            measure(*replacement)
         move_xy(center)
     if len({point["side"] for point in rows}) != 4:
         raise RuntimeError("The perimeter fit needs measurements from all four sides")
-    model = fit_plane([point["xy"] for point in rows], [point["z"] for point in rows],
-                      [point["sigma"] for point in rows])
+    model = perimeter_fit(rows)
     if model["status"] != "fit":
         raise RuntimeError(f"Perimeter surface fit failed: {model['status']}")
     inliers = [point for point, keep in zip(rows, model["inliers"]) if keep]
@@ -401,8 +589,17 @@ def main(argv=None):
     cli.add_argument("mount", choices=("cross-chip", "flake-chip"))
     cli.add_argument("--campaign", default="2026-12-11")
     cli.add_argument("--remount", action="store_true", help="Record a fresh physical mounting")
+    cli.add_argument("--review-xy", action="store_true", help="Enter updated 5x travel clearance on resume")
+    selection = cli.add_mutually_exclusive_group()
+    selection.add_argument("--manual-survey", type=Path, help="Register recorded 50x manual focus poses without motion")
+    selection.add_argument("--automatic", action="store_true", help="Run the separate automatic-edge experiment")
     cli.add_argument("--dry-run", action="store_true")
-    return initialize(cli.parse_args(argv))
+    args = cli.parse_args(argv)
+    if args.manual_survey:
+        return register_manual(args)
+    if not args.automatic:
+        cli.error("Supply --manual-survey FILE for scan preparation or --automatic for the edge benchmark")
+    return initialize(args)
 
 
 def record_transfer(args, root, manifest):

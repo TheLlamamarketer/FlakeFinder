@@ -2,7 +2,7 @@
 import pytest
 
 from flakefinder.analysis.research_storage import measure
-from flakefinder.imaging.images import write_tiff
+from flakefinder.imaging.images import write_json, write_tiff
 from flakefinder.workflows import optical_research, research_mosaic, research_mount
 
 
@@ -41,6 +41,31 @@ def test_mount_prediction_and_route_validation():
     assert len(research_mosaic.targets(*args, [500.,500.], False)) > 1
 
 
+def test_normal_cli_registers_manual_surface_without_automatic_initialization(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from flakefinder.cli import main
+
+    monkeypatch.setenv("FLAKEFINDER_DATA", str(tmp_path))
+    survey = tmp_path/"manual-survey.json"
+    points = [dict(side=side,xy_mm=xy,z_um=600+.1*xy[0]+.2*xy[1]) for side,xy in
+              [("left",[1,5]),("right",[9,5]),("top",[5,9]),("bottom",[5,1])]]
+    write_json(survey,dict(method="perimeter",points=points,z_bounds_um=[590,610],
+                           stage_rotation_deg=4,stage_rotation_unit_code=2))
+    assert main(["research-init", "cross-chip", "--manual-survey", str(survey)]) == 0
+    record = research_mount.active_mount("2026-12-11","cross-chip")
+    assert record["qualification"] == "provisional_edge_only"
+    assert record["xy_bounds_mm"] == [[1,9],[1,9]]
+    pose = dict(stage_mm=[5,5],stage_rotation_deg=4,stage_rotation_unit_code=2)
+    assert research_mount.prediction(record,pose,50,1)["predicted_z_um"] == pytest.approx(601.5)
+    args = SimpleNamespace(campaign="2026-12-11",mount="cross-chip",site="interior-cross")
+    manifest = dict(steps={"check":dict(status="complete",attempt="holdout")})
+    context = dict(**pose,objective=50,optics={"observation_mode":1},mounting_id=record["id"])
+    result = tmp_path/"holdout/result.json"
+    write_json(result,dict(context=context,reference_focus_um=601.6))
+    research_mount.record_surface_holdout(args,tmp_path,manifest)
+    assert research_mount.active_mount(args.campaign,args.mount)["qualification"] == "interior_verified"
+
+
 def test_storage_preserves_metadata_and_uint16(tmp_path):
     image = np.arange(32*32*3, dtype=np.uint16).reshape((32,32,3))
     original = tmp_path / "source.tif"
@@ -51,7 +76,21 @@ def test_storage_preserves_metadata_and_uint16(tmp_path):
     assert original.is_file()
 
 
-def test_synthetic_initialization_resumes_after_overview(tmp_path, monkeypatch):
+def test_chip_outline_from_overview_without_edge_coordinates():
+    from flakefinder.workflows.monday_targets import chip_seed, outline
+
+    image = np.full((300, 400, 4), (160, 140, 50, 255), dtype=np.uint8)
+    image[45:255, 55:345, :3] = (85, 110, 100)
+    origin, pitch = np.array([4., 9.]), .01
+    corners = chip_seed(image, origin, pitch, [6., 7.5])
+    corners, edges, _ = outline(image, corners, origin, pitch)
+    assert np.min(corners, axis=0) == pytest.approx([4.55, 6.45], abs=.04)
+    assert np.max(corners, axis=0) == pytest.approx([7.45, 8.55], abs=.04)
+    assert {edge["side"] for edge in edges} == {"left", "right", "top", "bottom"}
+
+
+@pytest.mark.parametrize("recover_side", [False, True])
+def test_synthetic_initialization_resumes_after_overview(tmp_path, monkeypatch, recover_side):
     from contextlib import contextmanager
     import sqlite3
     from types import SimpleNamespace
@@ -98,6 +137,11 @@ def test_synthetic_initialization_resumes_after_overview(tmp_path, monkeypatch):
             edges.append(dict(id=label, tangent_xy=tangent))
             slots.append(dict(candidate=label, side=str(i//2), image_evidence=[
                 dict(id=label, status="supported", refined_xy_mm=point)]))
+        slots[0]["image_evidence"].insert(
+            0, dict(id="outside", status="supported", refined_xy_mm=[1., 4.]))
+        if recover_side:
+            edges.append(dict(id="reserve", tangent_xy=[1.,0.]))
+            slots[6]["image_evidence"].append(dict(id="reserve", status="supported", refined_xy_mm=[5.,3.2]))
         result = dict(approximate_xy_inside_outline=True, candidate_slots=slots)
         write_json(out/"targets.json", dict(corners_xy_mm=[[3,3],[7,3],[7,7],[3,7]], edges=edges, alternatives=[]))
         write_json(out/"initialization-plan.json", result)
@@ -105,6 +149,8 @@ def test_synthetic_initialization_resumes_after_overview(tmp_path, monkeypatch):
 
     def bracket(_folder, *_args, **_kwargs):
         height = 10. + .1 * (state["stage_mm"][0] - 5)
+        if recover_side and state["stage_mm"][1] == 3.:
+            height += .85
         fit = dict(direction_difference_um=.04, forward=dict(sigma_um=.06), reverse=dict(sigma_um=.06))
         return dict(height=height, selected_focus_curve="mock", focus={"mock":fit})
 
@@ -130,22 +176,27 @@ def test_synthetic_initialization_resumes_after_overview(tmp_path, monkeypatch):
                         lambda *_a, **_: dict(status="complete", verified=dict(readback_z_um=10.)))
     monkeypatch.setattr(optical_research, "stack", bracket)
     monkeypatch.setattr(optical_research, "focus_height", lambda journal: journal["height"])
-    answers = iter(([3,7,3,7],[2,8,2,8],[15,25],[5,15],[-10]))
+    answers = iter(([2,8,2,8],[15,25],[5,15],[-10]))
     monkeypatch.setattr(research_mount, "input_values", lambda *_: np.array(next(answers), float))
 
-    def stop_after_overview(prompt):
-        if prompt.startswith("Review"):
+    def stop_after_overview(message):
+        if message.startswith("Perimeter route checked"):
             raise RuntimeError("simulated stop")
 
-    command = ["cross-chip", "--campaign", "init-fixture"]
-    monkeypatch.setattr(optical_research, "confirm", stop_after_overview)
+    command = ["cross-chip", "--campaign", "init-fixture", "--automatic"]
+    monkeypatch.setattr(research_mount, "progress", stop_after_overview)
     with pytest.raises(RuntimeError, match="simulated stop"):
         research_mount.main(command)
-    monkeypatch.setattr(optical_research, "confirm", lambda _: None)
+    monkeypatch.setattr(research_mount, "progress", lambda _: None)
     assert research_mount.main(command) == 0
     mount = research_mount.active_mount("init-fixture", "cross-chip")
-    assert len(mount["surface_sites"]) == 8
-    assert len(mount["attempts"]) == 8
+    expected = 9 if recover_side else 8
+    assert len(mount["surface_sites"]) == expected
+    assert len(mount["attempts"]) == expected
+    if recover_side:
+        assert mount["attempts"][-1]["id"] == "reserve"
+        assert mount["surface"]["inliers"][-3:] == [False, False, True]
+    assert mount["perimeter_outside_xy_mm"] == {"outside": [1., 4.]}
     mount_dir = research_mount.record_path("init-fixture", "cross-chip").parent
     assert len(list(mount_dir.glob("*/overview/tile-*.tif"))) == 1
     assert research_mount.prediction(mount, pose(), 50, 1)["predicted_z_um"] == pytest.approx(10.)
@@ -160,7 +211,7 @@ def test_synthetic_native_mosaic_and_flatfield(tmp_path, monkeypatch):
 
     monkeypatch.setenv("FLAKEFINDER_DATA", str(tmp_path))
     root = tmp_path / "research/mosaic-fixture"
-    mount = dict(id="fixture-mount", status="complete", rotation=4., rotation_unit=2,
+    mount = dict(id="fixture-mount", status="complete", qualification="interior_verified", rotation=4., rotation_unit=2,
                  xy_bounds_mm=[[0.,10.],[0.,10.]],
                  coverage=[[-1.,0.,0.],[1.,0.,-10.],[0.,-1.,0.],[0.,1.,-10.]],
                  surface=dict(origin_xy=[5.,5.], coefficients=[0.,0.,10.],
@@ -210,7 +261,7 @@ def test_synthetic_native_mosaic_and_flatfield(tmp_path, monkeypatch):
     monkeypatch.setattr(research_mosaic, "jog_xy", jog)
     monkeypatch.setattr(optical_research, "attended", lambda: True)
     monkeypatch.setattr(optical_research, "instruments", instruments)
-    monkeypatch.setattr(optical_research, "confirm", lambda _: None)
+    monkeypatch.setattr(optical_research, "wait_for_setup", lambda _: None)
     monkeypatch.setattr(research_mosaic, "input_values", lambda _prompt, size:
                         np.array([.5,0.,0.,.5] if size == 4 else [5.,15.]))
     command = ["test-mosaic", "--mount", "flake-chip", "--objective", "50", "--size-um", "30", "30",

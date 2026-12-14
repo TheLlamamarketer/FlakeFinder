@@ -155,14 +155,14 @@ def main(argv=None):
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--replay-camera", action="store_true", help="Paced recorded-image producer on this host")
     source.add_argument("--live-camera", action="store_true", help="Stationary DS-Fi3 stream on BOLOTIN18")
-    parser.add_argument("--confirm-exclusive-control", action="store_true")
+    parser.add_argument("--confirm-exclusive-control", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--seconds", type=float, default=3.)
     args = parser.parse_args(argv)
     if args.repeats < 1 or min(args.sizes) < 0 or not 1 <= args.seconds <= 30:
         parser.error("Use positive repeats, nonnegative sizes and 1–30 seconds per contention trial")
     if not all(np.isfinite(sigma) and sigma > 0 for sigma in args.sigmas):
         parser.error("Use positive finite sigmas")
-    if args.live_camera and (socket.gethostname().casefold() != "bolotin18" or not args.confirm_exclusive_control):
+    if args.live_camera and (socket.gethostname().casefold() != "bolotin18"):
         parser.error("Live contention requires BOLOTIN18 and exclusive camera control")
     threads = None
     variants = [(backend, None) for backend in BACKENDS if backend != "numba"]

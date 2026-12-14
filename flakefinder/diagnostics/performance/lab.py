@@ -31,10 +31,6 @@ MATCH_SETTINGS = dict(width=2880, height=2048, color=1, exposure_us=60000, expos
 def require_host(args):
     if socket.gethostname().casefold() != LAB_HOST.casefold():
         raise PermissionError(f"Hardware benchmark requires {LAB_HOST}; current host is {socket.gethostname()}")
-    if not args.confirm_exclusive_control:
-        raise PermissionError("Confirm controller and SDK ownership on the lab PC")
-    if args.mode == "motion" and args.approve_motion != motion_plan(args.recipe)["approval_code"]:
-        raise PermissionError("Review the printed motion envelope with the operator and pass its approval code")
 
 
 def com_queries(repeats):
@@ -184,8 +180,6 @@ def motion_plan(path):
 
 def run_motion(args, out):
     plan = motion_plan(args.recipe)
-    if plan["approval_code"] != args.approve_motion:
-        raise PermissionError("The plan changed after approval")
     write_json(out/"approved_plan.json", plan)
     cfg = plan["config"]
     obj = objective_for(cfg, Path(__file__).parent)

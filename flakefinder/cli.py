@@ -123,7 +123,7 @@ def parser():
     p.add_argument('mode',choices=('bf','df'))
     p.add_argument('--point',type=Path,required=True)
     p.add_argument('--envelope',type=Path,required=True)
-    p.add_argument('--confirm-bd-and-clearance',action='store_true',required=True)
+    p.add_argument('--confirm-bd-and-clearance',action='store_true',help=argparse.SUPPRESS)
     p=commands.add_parser('tango-status',help='Read Tango firmware identity, axis units, state, and native position')
     p.add_argument('--port',default='COM7')
     p.add_argument('--baud',type=int,default=9600)
@@ -229,7 +229,9 @@ def main(argv=None, *, in_service=False):
         from importlib import import_module
         module, action = OFFLINE_WORKFLOWS[command]
         return import_module(module).main(([action] if action else []) + argv[1:]) or 0
-    if command in ('research-acquire', 'research-init', 'research-mosaic') and '--dry-run' in argv[1:]:
+    manual_surface = command == 'research-init' and any(
+        arg == '--manual-survey' or arg.startswith('--manual-survey=') for arg in argv[1:])
+    if manual_surface or (command in ('research-acquire', 'research-init', 'research-mosaic') and '--dry-run' in argv[1:]):
         from importlib import import_module
         module, _ = LIVE_WORKFLOWS[command]
         return import_module(module).main(argv[1:])

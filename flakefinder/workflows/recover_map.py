@@ -136,7 +136,7 @@ def parser():
             cmd.add_argument("--preview", action=argparse.BooleanOptionalAction, default=True,
                              help="Show live controls (default); with --no-preview, stop with Ctrl+C")
             cmd.add_argument("--approve-motion", action="store_true",
-                             help="Operator approves this exact path, exclusive control and sample clearance")
+                             help=argparse.SUPPRESS)
     rpt = sub.add_parser("report", help="Rebuild products from an existing or interrupted acquisition")
     rpt.add_argument("run", type=Path)
     tiles = sub.add_parser("tiles", help="Export the stitched mosaic at calibrated native sampling in 1024-pixel tiles")
@@ -241,8 +241,6 @@ def main(argv=None):
             for s in sites:
                 print(f'  {s["id"]}  X={s["x_um"]/1000:.6f}  Y={s["y_um"]/1000:.6f} mm')
             return
-        if not args.approve_motion:
-            raise ValueError("Review plan, exclusive control and clearance, then supply --approve-motion at the instrument")
     out = local_run_path("cross_map_"+args.cmd,args.output_root)
     out.mkdir(parents=True,exist_ok=False)
     print(f"Local output: {out.resolve()}", flush=True)

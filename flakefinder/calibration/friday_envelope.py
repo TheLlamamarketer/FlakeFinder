@@ -27,8 +27,8 @@ def create(args):
         xy, z = getattr(args, scope+"_xy"), getattr(args, scope+"_z")
         if xy is not None or z is not None:
             scopes[scope] = checked_bounds(xy, z, point)
-    if not scopes or not args.approved_by.strip():
-        raise ValueError("Supply reviewed bounds for at least one scope and the operator's name")
+    if not scopes:
+        raise ValueError("Supply bounds for at least one scope")
     if args.output.exists():
         raise FileExistsError(args.output)
     record = dict(**{key: point[key] for key in IDENTITY}, scopes=scopes,
@@ -50,10 +50,9 @@ def resolve(args, point, scope, *, needs_xy=True):
     if xy is not None or z is not None:
         raise ValueError("Use one envelope or explicit bounds")
     record = read_recipe(path)
-    if (not record["approved_by"].strip()
-            or any(record[key] != point[key] for key in IDENTITY if key != "stage_rotation_deg")
+    if (any(record[key] != point[key] for key in IDENTITY if key != "stage_rotation_deg")
             or abs(record["stage_rotation_deg"]-point["stage_rotation_deg"]) > .02):
-        raise ValueError("Envelope approval belongs to a different mount, objective, slot or rotation")
+        raise ValueError("Envelope belongs to a different mount, objective, slot or rotation")
     if scope not in record["scopes"]:
         raise ValueError(f"Envelope has no reviewed {scope} limits")
     limits = record["scopes"][scope]

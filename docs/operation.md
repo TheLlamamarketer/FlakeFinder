@@ -22,11 +22,15 @@ After acquisition, copy the completed run and its journals, frame files and cali
 
 ## Boundaries and focus
 
+For a 50× brightfield research mosaic, teach focus with the manual viewer and save the native XY and Z readbacks in a JSON survey. Use `method: "perimeter"` with `points` covering `left`, `right`, `top`, and `bottom`. Each point records `side`, `xy_mm`, and `z_um`. For the assisted remount method, use `method: "anchored"`, an `anchor` with `xy_mm`, `z_um`, and `sigma_um` from the local focus bracket, and at least three spatially separated `points` with `xy_mm` and `z_um`. Record `stage_rotation_deg` and the corresponding `stage_rotation_unit_code` from the Tango readback, and reuse the verified 50× motion interval as `z_bounds_um`. The taught positions determine XY coverage automatically.
+
+Register the survey with `.\ff.ps1 research-init flake-chip --campaign CAMPAIGN --manual-survey survey.json`. This reads the survey and registers the plane without contacting the microscope. Use `--remount` for a new survey of a remounted chip. Verify the frozen plane at a separate, recognizable interior focus site with `.\ff.ps1 research-acquire surface-verify SITE --campaign CAMPAIGN --mount flake-chip` before requesting `research-mosaic`. Use `cross-chip` for the cross specimen. `research-init --automatic` runs the separate edge-selection benchmark.
+
 Register reusable substrate JSON with `substrate-profile PROFILE.json`, then pass its ID to `register --substrate-profile ID`. The JSON uses `schema_version: 1` and requires `id` and `base_material`. Optional fields include oxide material, oxide thickness and its uncertainty in nanometres, surface treatment, fabrication notes, optical model references and default imaging profiles.
 
 A bidirectional `stack` with a reviewed mount-, objective-, and rotation-specific `--envelope` automatically evaluates one extra acquisition. It can extend toward a shared boundary maximum by at most three original steps and stays inside the approved Z limits. With `--refine`, it can use that same budget for a representable finer grid around two already bracketed peaks. Ambiguous, flat, or multi-peak curves stop for review. The initial stack, `adaptive-focus.json`, and any follow-up stack are retained separately. Hardware failures stop the workflow.
 
-Run `session-check MOUNT OBSERVATION` to compare a supplied recorded pose with the latest qualified surface. The command separately reports an unmeasured surface, mismatched mounting or optical profile, or XY outside the calibrated hull. A compatible observation supports an interpolated height in the recorded profile. Motion approval and clearance follow the existing workflow.
+Run `session-check MOUNT OBSERVATION` to compare a supplied recorded pose with the latest qualified surface. The command separately reports an unmeasured surface, mismatched mounting or optical profile, or XY outside the calibrated hull. A compatible observation supports an interpolated height in the recorded profile. Live commands validate travel limits and readbacks before moving. Starting a live command runs it directly once its inputs and instrument checks pass. The observer still pauses for physical setup changes, such as a filter swap.
 
 The launcher also exposes `focus-stack`, `cross-map`, `surface-survey` and `camera-rate` through the attended service. Run `cross-map-plan` or `surface-survey-plan` offline to review a saved plan.
 
@@ -51,6 +55,8 @@ For the measured 50× two-frame speed, the exact settings behind it and the sepa
 For a deliberate SDK preset comparison, pass `--expect-scene wafer-ic` to `capture` or `camera-series`, or `--expect-scene 16` to `spectra` or `flatfield`. Use `capture --expect-scene current` for a diagnostic image whose scene may be unknown. Focus and raster workflows keep their recorded profiles and check for mismatches where they consume an observation or approved plan. Acquire a new matching Linear observation and calibration before using a Linear focus or raster plan.
 
 Linear is the default for quantitative sensor response. Validate each intended optical profile with matched darks, repeat measurements at multiple unclipped exposures and residuals over the working interval. Record any clipping and keep illumination, gain, white balance and aperture fixed during the comparison. Calibrated reflectance, focus height and material thickness each need their own evidence. [Recorded camera response](scientific_evidence.md#camera-response-focus-and-spectral-contrast)
+
+The Qt manual viewer starts with the **WSe₂ on 90 nm oxide** preview color based on the December 11 8.5 mm display. Use **Native camera RGB** in the Preview panel to see the camera output directly. This display adjustment leaves camera settings and saved image pixels intact.
 
 ## Run and observe experiments
 
