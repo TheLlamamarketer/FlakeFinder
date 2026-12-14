@@ -15,7 +15,7 @@ from flakefinder.hardware.camera import (
     SCENE_PRESETS, ConstantSettings, NikonCamera, first_scene_frame, processing_codes, require_scene, verified_exposure, white_balance_codes,
 )
 from flakefinder.workflows.focus_experiment import log_energy, save_png
-from flakefinder.imaging.images import frame_pair, read_image, write_json, write_tiff
+from flakefinder.imaging.images import frame_pair, read_image, require_scan_tiff, write_json, write_tiff
 from flakefinder.storage.local_output import local_run_path
 from flakefinder.calibration.map_recipe import read_recipe
 from flakefinder.workflows.recover_scan import check_order
@@ -565,6 +565,8 @@ def main(argv=None):
         parser.error("Use 2..10000 frames or a duration of 0.01..1800 s, and a positive --save-every")
     if socket.gethostname().casefold() != "bolotin18":
         parser.error("Stationary hardware tests require BOLOTIN18 and exclusive camera control")
+    if args.command in ("high-snr", "noise-burst"):
+        require_scan_tiff(getattr(args,"tiff_level",1))
     out = local_run_path(args.command, args.output_root)
     out.mkdir(parents=True)
     print(out.resolve(), flush=True)

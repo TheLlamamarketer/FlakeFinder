@@ -164,9 +164,15 @@ def test_friday_campaign_and_full_roi_export(tmp_path, monkeypatch):
     assert manifest["aperture_limits_mm"] == [1.2, 2.7]
     assert len(confirmations) == previous_prompts
     import pytest
+    # Live aperture limits must still be checked when a condition remains.
+    manifest_path = root / "diffraction/with-max/manifest.json"
+    complete = manifest_path.read_bytes()
+    next(iter(manifest["steps"].values()))["status"] = "stopped"
+    write_json(manifest_path, manifest)
     monkeypatch.setattr(research, "aperture_limits", lambda _: (1.2, 2.8))
     with pytest.raises(RuntimeError, match="Aperture limits changed"):
         research.main(args)
+    manifest_path.write_bytes(complete)
     monkeypatch.setattr(research, "aperture_limits", lambda _: (1.2, 2.7))
     write_json(root / "mounts/active.json", dict(id="different-mount"))
     with pytest.raises(RuntimeError, match="not the active"):

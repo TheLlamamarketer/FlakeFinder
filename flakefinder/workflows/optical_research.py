@@ -20,7 +20,7 @@ from flakefinder.hardware.motion import TangoXY, verify_tango_port
 from flakefinder.hardware.optics import aperture_limits, apply_bd_preset, imaging_optics, set_aperture
 from flakefinder.hardware.z_diagnostics import read_property
 from flakefinder.imaging.focus import estimate_focus
-from flakefinder.imaging.images import write_json, write_tiff
+from flakefinder.imaging.images import require_scan_tiff, write_json, write_tiff
 from flakefinder.runtime import attended, checkpoint, event, observed, operator_input, progress
 from flakefinder.workflows.focus_experiment import collect, log_energy, read_active_objective, real_z, validate
 from flakefinder.workflows.friday import check_pose, read_pose
@@ -128,6 +128,7 @@ def parser():
     p.add_argument("--exposure-roi", type=int, nargs=4, action="append", metavar=("X", "Y", "W", "H"),
                    help="Important native pixel region to protect during exposure selection")
     p.add_argument("--fixed-exposure", action="store_true", help="Match the first condition's delivered exposure across apertures")
+    p.add_argument("--independent-focus", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--defocus-half", type=float, help="Science stack half-range in micrometers for diffraction")
     p.add_argument("--objective", type=int, choices=(5, 10, 20, 50, 100))
     p.add_argument("--mount", help="Mounting record name from research-init")
@@ -914,11 +915,24 @@ def main(argv=None):
             recovery += f' --{name.replace("_", "-")} {value}'
     manifest = read(path) if path.exists() else dict(schema=1, experiment=args.experiment, site=args.site,
                 campaign=args.campaign, site_pose=None, steps={}, recovery=recovery)
-    if manifest.get("configuration", options) != options:
-        command_parser.error("This site has a different recorded configuration. Use a new site ID.")
+    recorded_options = dict(manifest.get("configuration", options))
+    # Older saved recovery commands explicitly requested independent focus.
+    # Each condition now measures its own focus by default.
+    recorded_options.pop("independent_focus",None)
+    if recorded_options != options:
+        changed = sorted(key for key in recorded_options.keys() | options.keys()
+                         if recorded_options.get(key) != options.get(key) or
+                         (key in recorded_options) != (key in options))
+        command_parser.error(f"Recorded configuration differs for {', '.join(changed)}. "
+                             f"To resume, use: {manifest.get('recovery',recovery)}. "
+                             "Use a new site ID for changed settings.")
     live_resolution = args.apertures is not None or args.aperture == "max" or args.filter_nm is not None
     limits = manifest.get("aperture_limits_mm")
-    if live_resolution and not args.dry_run:
+    recorded_plan = manifest.get("plan")
+    already_complete = bool(recorded_plan) and not pending(recorded_plan, manifest)
+    if args.burst_seconds and not already_complete:
+        require_scan_tiff(args.burst_tiff_level or 1)
+    if live_resolution and not args.dry_run and not already_complete:
         if not attended():
             raise RuntimeError("Launch via ff.cmd research-acquire for service ownership and observation")
         with instruments(args.objective or 50) as (_, z, pose, _):
@@ -939,6 +953,7 @@ def main(argv=None):
     if args.dry_run:
         print(json.dumps(dict(output=str(root), requested=plan, pending=pending(plan, manifest),
                               resolve_aperture_on_hardware=live_resolution and limits is None,
+                              requested_apertures=args.apertures,
                               configuration=options, start_offsets_um=OFFSETS if args.experiment=="transfer" else [],
                               clearance_half_range_um=CLEARANCE, verified_z_range_um=args.verified_z_range,
                               recovery=recovery), indent=2))

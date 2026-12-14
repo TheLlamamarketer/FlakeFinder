@@ -16,6 +16,53 @@ def test_apertures_and_wide_sampling():
     assert 18.8 in heights and 18.7 not in heights and 18.5 in heights
 
 
+def test_operator_layers_command_retries_only_the_stopped_condition(tmp_path, monkeypatch):
+    from contextlib import contextmanager, nullcontext
+    from types import SimpleNamespace
+
+    monkeypatch.setenv("FLAKEFINDER_DATA",str(tmp_path))
+    monkeypatch.setattr(optical_research,"attended",lambda:True)
+    args = ["layers","annotated-20x","--campaign","winter-2026","--objective","20",
+            "--apertures","1.2,2.4,4,max","--burst-seconds","60","--burst-fps","2","--burst-post-focus"]
+    resources = []
+
+    @contextmanager
+    def instruments(mag):
+        resources.append(("readout",mag))
+        yield None,SimpleNamespace(owner=None),lambda:None,None
+
+    def camera():
+        resources.append(("camera",20))
+        return nullcontext(object())
+
+    visits = []
+
+    def measure(args, step, folder, manifest, attempts):
+        visits.append(step[1])
+        if step[1] == 2.4 and not attempts:
+            write_json(folder/"partial.json",{"status":"fixture_interrupted"})
+            raise RuntimeError("fixture interrupted")
+        return dict(site_pose={"stage_mm":[1,2]},exposure_us=20000,camera_signature={})
+
+    monkeypatch.setattr(optical_research,"instruments",instruments)
+    monkeypatch.setattr(optical_research,"NikonCamera",camera)
+    monkeypatch.setattr(optical_research,"aperture_limits",lambda _: (1.2,8.5))
+    monkeypatch.setattr(optical_research,"acquire",measure)
+    with pytest.raises(RuntimeError,match="fixture interrupted"):
+        optical_research.main(args)
+    root = tmp_path/"research/winter-2026/layers/annotated-20x"
+    manifest = root/"manifest.json"
+    interrupted = optical_research.read(manifest)["steps"]["02-aperture-2.4"]["attempt"]
+    assert optical_research.main(args) == 0
+    assert visits == [1.2,2.4,2.4,4.,8.5,1.2]
+    assert (root/interrupted/"partial.json").is_file()
+    before = manifest.read_bytes()
+    resources.clear()
+    assert optical_research.main(args) == 0
+    assert resources == []
+    assert manifest.read_bytes() == before
+
+
 def test_mount_prediction_and_route_validation():
     mount = dict(rotation=4., rotation_unit=2, xy_bounds_mm=[[0., 10.], [0., 10.]],
                  coverage=[[-1.,0.,2.],[1.,0.,-8.],[0.,-1.,2.],[0.,1.,-8.]],
