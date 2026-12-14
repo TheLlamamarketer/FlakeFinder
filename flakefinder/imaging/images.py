@@ -71,13 +71,30 @@ def read_image(path):
     return validate_pixels(data)
 
 
-def write_tiff(path, pixels, metadata=None):
+SCAN_TIFF_LEVELS = (1, 5)
+DEFAULT_SCAN_TIFF_LEVEL = 5
+
+
+def require_scan_tiff(level):
+    if level not in SCAN_TIFF_LEVELS:
+        raise ValueError("Compressed scan TIFF level must be 1 or 5")
+    try:
+        tifffile.TIFF.COMPRESSORS[50000]
+        tifffile.TIFF.DECOMPRESSORS[50000]
+    except KeyError as exc:
+        raise RuntimeError("Scan TIFFs require ZSTD support. Install the project imagecodecs dependency.") from exc
+
+
+def write_tiff(path, pixels, metadata=None, *, zstd_level=None):
     pixels = validate_pixels(pixels)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     # Exclusive creation prevents overwriting measurements, even on reruns.
+    if zstd_level is not None:
+        require_scan_tiff(zstd_level)
+    options = {} if zstd_level is None else dict(compression="zstd", compressionargs={"level": zstd_level}, predictor=2)
     with path.open("xb") as stream:
-        tifffile.imwrite(stream, pixels, compression=None,
+        tifffile.imwrite(stream, pixels, **options,
                          photometric="rgb" if pixels.ndim == 3 else "minisblack",
                          metadata=None, description=json.dumps(metadata or {}, allow_nan=False))
 

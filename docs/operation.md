@@ -1,5 +1,7 @@
 # Microscope operation and data layout
 
+For the December 15–18 winter campaign, use the [operator command file](lab/2026-12-15_OPERATOR_COMMANDS.md) and [evidence inventory](lab/2026-12-15_INVENTORY.md).
+
 ## Storage by workstation
 
 | Workstation | Role | Storage |
@@ -75,6 +77,8 @@ The Qt manual viewer starts with the **WSe₂ on 90 nm oxide** preview color bas
 | `service-status`, `service-stop` | Inspect the local owner or stop it while idle |
 
 Pass `--help` to the chosen command for its required inputs. The camera and stage checks in the original workflows remain in effect. New raster plans select coordinated XY/Z acquisition where the objective, exposure and route qualify. Select `--unattended` for plans intended to proceed through the attended pilot to unattended acquisition. The service serializes live requests on the lab host. Commands and status use a local SQLite database. A spawned hardware worker inherits the reservation. Closing the observer leaves the service running. A missing observer requests a pause at the next instrumented checkpoint. The observer keeps its controls in a fixed toolbar. Continuous camera paths display a live preview, and stationary or sampled paths show the most recent acquired frame and its age. The viewer reports workflow phase and measured stage readbacks independently of the preview, including while images are being archived or a mosaic is being registered.
+
+New area raster plans and research mosaics save one rounded pair mean per tile as **ZSTD level 5 TIFF with horizontal prediction**. They average pairs with matching manual camera settings that pass the stationary-pair screen and have at most 0.2% ceiling pixels per channel. If a pair fails these checks, both original frames are saved with the reason in the tile journal. Pair means embed both source camera records. Use `--tiff-level 1` when creating a `raster-plan` or running `research-mosaic` for faster encoding, or `--keep-frames` to save both original frames. Existing plans retain their recorded storage behavior. Standalone `capture` also defaults to ZSTD level 5 TIFF and saves each frame separately. It accepts `--tiff-level 1` or an explicit `--archive-png` for the older verified PNG output. [Codec benchmark](lab/reports/2026-12-11_STORAGE_BENCHMARK.md)
 
 Pause and Stop run acknowledge the request while the workflow finishes its current operation and reaches a checkpoint. During an accepted capture resume the software starts a new numbered segment and records its settings. When a motion workflow requires fresh pose verification after a pause, the observer directs you to stop the paused run and start again from a reviewed pose. A software stop is a scheduling action. Use the instrument controls if physical motion continues. Operator prompts for filters or flat-field positions appear in the observer.
 

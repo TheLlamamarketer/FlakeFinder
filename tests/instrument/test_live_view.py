@@ -36,6 +36,28 @@ def qt_app():
 
 
 class LiveViewTests(unittest.TestCase):
+    def test_viewer_writes_and_revises_perimeter_survey(self):
+        from flakefinder.ui import live_qt_view as qt
+
+        frame = fixture_frame()
+        pose = dict(xy_native=[3.,4.], z_um=600., rotation_native=2., rotary_dim_code=2,
+                    objective_magnification=50,optics={"observation_mode":1})
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixture = SimpleNamespace(stage=SimpleNamespace(snapshot=lambda:pose),args=SimpleNamespace(z_bounds=[590,610]),
+                                      frame=frame,paused=False,directory=root,message=Mock())
+            with patch.object(qt.QInputDialog,"getItem",return_value=("left",True)), \
+                    patch.object(qt.QInputDialog,"getText",return_value=("new-chip",True)):
+                qt.Viewer.record_perimeter(fixture)
+            survey = json.loads((root/"surface-survey.json").read_bytes())
+            point, = survey["points"]
+            self.assertEqual(point["xy_mm"],[3.,4.])
+            np.testing.assert_array_equal(read_image(root/point["image"]),frame.pixels)
+            with patch.object(qt.QInputDialog,"getItem",side_effect=lambda *a:(a[3][0],True)):
+                qt.Viewer.review_perimeter(fixture)
+            self.assertFalse(json.loads((root/"surface-survey.json").read_bytes())["points"])
+            self.assertTrue((root/point["image"]).is_file())
+
     def test_manual_camera_settings_use_delivered_readback(self):
         metadata = {"gain": 314, "sdk_image_info_hex": (bytes(124) + bytes.fromhex("4201620000006400")).hex()}
         self.assertEqual(live.setting_readback("gain", metadata, 314), (True, "gain code 314"))

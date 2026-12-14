@@ -7,7 +7,7 @@ name = "flakefinder-microscopy"
 version = "0.1.0"
 description = "Local microscope acquisition and reproducible analysis of two-dimensional materials"
 requires-python = ">=3.11"
-dependencies = ["numpy", "opencv-python", "scipy", "tifffile", "Pillow", "matplotlib", "scikit-image", "psutil"]
+dependencies = ["numpy", "opencv-python", "scipy", "tifffile", "Pillow", "matplotlib", "scikit-image", "psutil", "imagecodecs; python_version < '3.14'"]
 
 [project.optional-dependencies]
 lab = ["pywin32; sys_platform == 'win32'", "pyserial", "PyQt6"]

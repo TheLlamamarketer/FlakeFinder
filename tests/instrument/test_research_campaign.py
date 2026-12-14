@@ -1,7 +1,7 @@
 ﻿import numpy as np
 import pytest
 
-from flakefinder.analysis.research_storage import measure
+from flakefinder.analysis.research_storage import CODECS, measure
 from flakefinder.imaging.images import write_json, write_tiff
 from flakefinder.workflows import optical_research, research_mosaic, research_mount
 
@@ -57,6 +57,7 @@ def test_normal_cli_registers_manual_surface_without_automatic_initialization(tm
     assert record["xy_bounds_mm"] == [[1,9],[1,9]]
     pose = dict(stage_mm=[5,5],stage_rotation_deg=4,stage_rotation_unit_code=2)
     assert research_mount.prediction(record,pose,50,1)["predicted_z_um"] == pytest.approx(601.5)
+    assert main(["research-init", "cross-chip", "--manual-survey", str(survey), "--model-label", "comparison"]) == 0
     args = SimpleNamespace(campaign="2026-12-11",mount="cross-chip",site="interior-cross")
     manifest = dict(steps={"check":dict(status="complete",attempt="holdout")})
     context = dict(**pose,objective=50,optics={"observation_mode":1},mounting_id=record["id"])
@@ -64,14 +65,18 @@ def test_normal_cli_registers_manual_surface_without_automatic_initialization(tm
     write_json(result,dict(context=context,reference_focus_um=601.6))
     research_mount.record_surface_holdout(args,tmp_path,manifest)
     assert research_mount.active_mount(args.campaign,args.mount)["qualification"] == "interior_verified"
+    comparison = research_mount.record_path(args.campaign,args.mount).parent/record["id"]/"surface-comparisons/comparison/surface.json"
+    assert optical_research.read(comparison)["interior_checks"][args.site]["check"]["measured_minus_plane_um"] == pytest.approx(.1)
 
 
-def test_storage_preserves_metadata_and_uint16(tmp_path):
-    image = np.arange(32*32*3, dtype=np.uint16).reshape((32,32,3))
+@pytest.mark.parametrize("dtype", [np.uint8, np.uint16])
+def test_storage_preserves_metadata_and_pixels(tmp_path, dtype):
+    image = np.arange(32*32*3).astype(dtype).reshape((32,32,3))
     original = tmp_path / "source.tif"
     write_tiff(original, image, dict(exposure_us=2500, gain=200))
     rows = list(measure(original, tmp_path))
-    assert {row["codec"] for row in rows} == {"png-3", "tiff-deflate", "npz"}
+    expected = {name for name, compression, *_ in CODECS if dtype == np.uint8 or compression != "lzw"}
+    assert expected <= {row["codec"] for row in rows}
     assert all(row["pixels_equal"] and row["metadata_equal"] for row in rows)
     assert original.is_file()
 
@@ -265,12 +270,15 @@ def test_synthetic_native_mosaic_and_flatfield(tmp_path, monkeypatch):
     monkeypatch.setattr(research_mosaic, "input_values", lambda _prompt, size:
                         np.array([.5,0.,0.,.5] if size == 4 else [5.,15.]))
     command = ["test-mosaic", "--mount", "flake-chip", "--objective", "50", "--size-um", "30", "30",
-               "--mode", "bf", "--campaign", "mosaic-fixture"]
+               "--mode", "bf", "--campaign", "mosaic-fixture", "--frozen"]
     assert research_mosaic.main(command) == 0
     run = optical_research.read(root / "mosaics/test-mosaic/run.json")
     assert run["status"] == "complete"
+    assert run["frozen_surface"]["tile_z_um"] == [run["tiles"][0]["predicted_z_um"]]
+    assert run["tiles"][0]["focus_status"] == "frozen_surface"
     assert len(run["tiles"]) == 1
-    assert len(run["tiles"][0]["images"]) == 2
+    assert len(run["tiles"][0]["images"]) == 1
+    assert run["tiles"][0]["averaging"]["status"] == "averaged"
     assert (root / "mosaics/test-mosaic" / run["registration"]["image"]).is_file()
     old_index = state["index"]
     assert research_mosaic.main(command) == 0

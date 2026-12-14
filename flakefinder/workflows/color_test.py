@@ -288,7 +288,9 @@ def stability(camera, args, out, result, pending=None):
 def burst_noise(pixels, box, times):
     rois = [crop(p,box).astype(np.float32) for p in pixels]
     lags, averages = [], []
-    for n in (1,2,4,8):
+    for n in (1,2,4,8,16,32,64,128,256,512):
+        if n > 8 and n > len(rois):
+            break
         if len(rois)>n:
             statistics = []
             for a,b in zip(rois,rois[n:]):
@@ -303,15 +305,96 @@ def burst_noise(pixels, box, times):
             differences = [(b-a).std(axis=(0,1)) for a,b in zip(blocks[::2],blocks[1::2])]
             noise = np.median(differences,axis=0)/np.sqrt(2)
             averages.append(dict(frames_per_average=n, nonoverlapping_block_pairs=len(differences), noise_dn=noise.tolist()))
-    return dict(lags=lags, averaging=averages,
+    if averages:
+        floor = np.asarray(averages[0]["noise_dn"])
+        for entry in averages:
+            noise = np.asarray(entry["noise_dn"])
+            entry["ideal_noise_dn"] = (floor/np.sqrt(entry["frames_per_average"])).tolist()
+            entry["effective_independent_frames"] = [(float(a/b)**2 if b else None) for a,b in zip(floor,noise)]
+    trace = np.asarray([frame.mean(axis=(0,1)) for frame in rois])
+    centered = trace-trace.mean(axis=0)
+    energy = np.sum(centered**2,axis=0)
+    autocorrelation = [[float(v/d) if d else None for v,d in zip(np.sum(centered[:-lag]*centered[lag:],axis=0),energy)]
+                       for lag in range(1,min(17,len(trace)))]
+    return dict(lags=lags, averaging=averages, autocorrelation=autocorrelation, frame_count=len(rois),
+                complete_mean_rgb_dn=trace.mean(axis=0).tolist(), roi_trace_rgb_dn=trace.tolist(),
                 averaging_method="Spatial SD of paired nonoverlapping block-mean differences divided by sqrt(2)")
+
+
+def review_burst(directory, out, roi, flake=None, substrate=None):
+    """Replay a small native patch and a separately registered derivative."""
+    import cv2
+    from flakefinder.workflows.stationary_burst import recorded_pixels
+
+    x,y,w,h = roi
+    if not (16 <= w <= 128 and 16 <= h <= 128):
+        raise ValueError("Offline noise patches use 16..128 pixels per side")
+    patches, registered, shifts, times, contrast = [], [], [], [], []
+    reference = None
+    window = cv2.createHanningWindow((w,h),cv2.CV_32F)
+    for image, elapsed in recorded_pixels(directory):
+        boxes = [roi] if flake is None else [roi,flake,substrate]
+        if any(min(u,v) < 0 or min(a,b) < 1 or v+b > image.shape[0] or u+a > image.shape[1]
+               for u,v,a,b in boxes):
+            raise ValueError("An offline review patch is outside the saved native image")
+        patch = crop(image,roi).copy()
+        gray = cv2.cvtColor(patch,cv2.COLOR_RGB2GRAY).astype(np.float32)
+        if reference is None:
+            reference = gray.copy()
+        shift, response = cv2.phaseCorrelate(reference.copy(),gray,window)
+        finite = bool(np.isfinite([*shift,response]).all())
+        good = finite and bool(response >= .2 and np.linalg.norm(shift) <= 4)
+        shifts.append(dict(elapsed_s=elapsed, xy_px=shift if finite else None,
+                           response=response if finite else None, used=good))
+        if good:
+            matrix = np.array([[1.,0.,-shift[0]],[0.,1.,-shift[1]]])
+            registered.append((cv2.warpAffine(patch,matrix,(w,h))[5:-5,5:-5],elapsed))
+        patches.append(patch[5:-5,5:-5])
+        times.append(elapsed)
+        if flake is not None:
+            a,b = (crop(image,box) for box in (flake,substrate))
+            if np.all((a>0)&(a<255)) and np.all((b>0)&(b<255)):
+                contrast.append((a.mean((0,1)),b.mean((0,1))))
+    if not patches:
+        raise ValueError("No retained burst frames are available")
+    native = burst_noise(patches,None,np.asarray(times))
+    colors = []
+    for count in (1,2,4,8,16,32,64,128,256,512,len(contrast)):
+        if count < 1 or len(contrast) < count or any(r["frames"]==count for r in colors):
+            continue
+        values = []
+        for i in range(0,len(contrast)-count+1,count):
+            a,b = np.mean(contrast[i:i+count],axis=0)
+            values.append(100*(a/b-1))
+        colors.append(dict(frames=count,independent_blocks=len(values),mean_pct=np.mean(values,axis=0).tolist(),
+                           sample_sd_pp=np.std(values,axis=0,ddof=1).tolist() if len(values)>1 else None))
+    result = dict(roi=roi, source=str(directory), unregistered=native, displacement=shifts,
+                  registered=burst_noise([a for a,_ in registered],None,np.asarray([b for _,b in registered]))
+                  if registered else None, contrast_blocks=colors,
+                  contrast_frames_rejected=len(patches)-len(contrast) if flake is not None else None)
+    trace = np.asarray(native["roi_trace_rgb_dn"])
+    if len(trace)>1 and times[-1]>times[0]:
+        slope = np.polyfit(np.asarray(times)/60,trace,1)[0]
+        result["drift_dn_per_min"] = slope.tolist()
+        dt = np.diff(times)
+        if np.max(abs(dt-np.median(dt))) < .1*np.median(dt):
+            result["roi_temporal_spectrum"] = dict(frequency_hz=np.fft.rfftfreq(len(trace),np.median(dt)).tolist(),
+                squared_amplitude_dn2=((abs(np.fft.rfft(trace-trace.mean(0),axis=0))/len(trace))**2).tolist())
+    out.mkdir(parents=True,exist_ok=False)
+    write_json(out/"burst-review.json",result)
+    blocks = {f"native_{n}":np.mean(patches[:n],axis=0,dtype=np.float32)
+              for n in (1,8,64) if len(patches)>=n}
+    blocks["native_complete"] = np.mean(patches,axis=0,dtype=np.float32)
+    if registered:
+        blocks["registered_complete"] = np.mean([a for a,_ in registered],axis=0,dtype=np.float32)
+    np.savez(out/"roi-block-means.npz",**blocks)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="command", required=True)
     for name in ("simulate", "analyze", "replay-stack", "review",
-                 "white-balance", "exposure", "gain", "one-push", "stability", "noise-burst", "dark", "flat"):
+                 "white-balance", "exposure", "gain", "one-push", "stability", "noise-burst", "high-snr", "dark", "flat"):
         mode = modes.add_parser(name)
         mode.add_argument("--output-root", type=Path, required=True)
         mode.add_argument("--flake-roi", type=int, nargs=4)
@@ -337,6 +420,15 @@ def main(argv=None):
             elif name == "noise-burst":
                 mode.add_argument("--frames", type=int, choices=range(20,129), default=64, metavar="20–128")
                 mode.set_defaults(duration=None, save_every=1)
+            elif name == "high-snr":
+                mode.add_argument("--duration", type=int, choices=(10,30,60), default=60)
+                mode.add_argument("--frames", type=int)
+                mode.add_argument("--fps", type=float, default=2.)
+                mode.add_argument("--save-every", type=int, default=1)
+                mode.add_argument("--native-roi", type=int, nargs=4)
+                mode.add_argument("--specimen", required=True)
+                mode.add_argument("--dark-reference", action="store_true", help="Include digital zero in the dark temporal moments")
+                mode.add_argument("--tiff-level", type=int, choices=(1,5), default=1)
             elif name in ("white-balance", "exposure", "dark"):
                 mode.add_argument("--frames", type=int, choices=range(2, 17), default=3, metavar="2–16")
             else:
@@ -366,13 +458,27 @@ def main(argv=None):
                 mode.add_argument("--codes", type=int, nargs="+", required=True)
             elif name == "stability":
                 mode.add_argument("--reopen", action="store_true")
+    review = modes.add_parser("burst-review")
+    review.add_argument("image", type=Path)
+    review.add_argument("--output-root", type=Path, required=True)
+    review.add_argument("--stats-roi", type=int, nargs=4, required=True)
+    review.add_argument("--flake-roi", type=int, nargs=4)
+    review.add_argument("--substrate-roi", type=int, nargs=4)
     args = parser.parse_args(argv)
     if getattr(args, "expect_wb", None) is not None:
         args.expect_wb = tuple(args.expect_wb)
     if args.command == "noise-burst" and (args.stats_roi is None or args.interval != 0):
         parser.error("Use --stats-roi on a uniform patch and continuous delivery for noise-burst")
+    if args.command == "high-snr" and (args.expect_scene != "linear" or not 0 <= args.fps <= 30
+            or args.save_every < 1 or args.frames is not None and args.frames < 1):
+        parser.error("High-SNR capture requires Linear mode and valid rate/retention limits")
     if (args.flake_roi is None) != (args.substrate_roi is None):
         parser.error("Supply both ROI boxes or omit both")
+    if args.command == "burst-review":
+        out = local_run_path("burst-review",args.output_root)
+        review_burst(args.image,out,args.stats_roi,args.flake_roi,args.substrate_roi)
+        print(out.resolve())
+        return
     if args.command == "review":
         from flakefinder.analysis.evidence_plots import color_figures
         source = args.image / "results.json" if args.image.is_dir() else args.image
@@ -469,19 +575,43 @@ def main(argv=None):
             saved_frames = min(args.frames, args.frames//args.save_every + 2)
             if disk_usage(out).free < saved_frames*(2880*2048*3+1024**2)+128*1024**2:
                 raise RuntimeError("Insufficient local disk space for the retained stability frames")
-        if args.command == "noise-burst":
-            if disk_usage(out).free < args.frames*(2880*2048*3+1024**2)+128*1024**2:
-                raise RuntimeError("Insufficient local disk space for the original RGB burst")
-            pending = []
-            try:
-                with NikonCamera() as camera:
-                    stability(camera,args,out,result,pending=pending)
-            finally:
-                rows = result["settings"][0]["frames"] if result["settings"] else []
-                for row,pixels in zip(rows,pending):
-                    write_tiff(out/row["image"],pixels,row["metadata"])
-            times = np.array([row["metadata"]["received_monotonic_s"] for row in rows])
-            result["noise_burst"] = burst_noise(pending,args.stats_roi,times)
+        if args.command in ("high-snr", "noise-burst"):
+            from contextlib import ExitStack
+            import json
+            from flakefinder.workflows.stationary_burst import acquire_burst, recorded_pixels
+            extended = args.command == "high-snr"
+            setup = dict(specimen=getattr(args,"specimen",None),objective=args.objective,
+                         illumination=args.illumination,pose=args.pose,rotation_unit_code=args.rotation_code)
+            with ExitStack() as opened:
+                verify = lambda: None
+                if extended:
+                    from flakefinder.hardware.optics import imaging_optics
+                    from flakefinder.workflows.friday import check_pose
+                    from flakefinder.workflows.optical_research import instruments, repository_revision
+                    camera,z,live_pose,_ = opened.enter_context(instruments(args.objective,with_camera=True))
+                    setup.update(measured_pose=live_pose(),optics=imaging_optics(z.owner),dark_reference=args.dark_reference,
+                                 revision=repository_revision())
+                    if not setup["optics"]:
+                        raise RuntimeError("Read back actual aperture, mode and cassette before the burst")
+
+                    def verify():
+                        check_pose(live_pose(),setup["measured_pose"])
+                        if imaging_optics(z.owner) != setup["optics"]:
+                            raise RuntimeError("Optics changed during the stationary high-SNR burst")
+                else:
+                    camera = opened.enter_context(NikonCamera())
+                first = first_scene_frame(camera, SCENE_PRESETS[args.expect_scene])
+                check_requested_profile(first.metadata,args,result)
+                result["burst"] = acquire_burst(camera,out,first,ConstantSettings(),
+                    duration=args.duration,limit=args.frames,fps=args.fps if extended else 0,
+                    retain=args.save_every,roi=args.native_roi if extended else None,
+                    include_floor=extended and args.dark_reference, level=args.tiff_level if extended else 1,
+                    context=setup, verify=verify)
+            if not extended:
+                rows = [json.loads(line) for line in (out/"frames.jsonl").read_text(encoding="utf-8").splitlines()]
+                result["settings"] = [dict(frames=[dict(r,image=r["path"]) for r in rows])]
+                patches,times = zip(*((crop(pixels,args.stats_roi).copy(), elapsed) for pixels,elapsed in recorded_pixels(out)))
+                result["noise_burst"] = burst_noise(patches,None,np.asarray(times))
         else:
             with NikonCamera() as camera:
                 acquire(camera, args, out, result)

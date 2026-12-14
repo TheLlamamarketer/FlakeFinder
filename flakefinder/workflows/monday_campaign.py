@@ -447,7 +447,12 @@ def speed(baseline,variant,output):
             h,w=frames[0].shape[:2]
             r=min(h,w,480)//2
             patches=[p[h//2-r:h//2+r,w//2-r:w//2+r] for p in frames]
-            combined=cv2.addWeighted(patches[0],.5,patches[1],.5,0)
+            if len(patches) == 1 and tile.get("averaging", {}).get("status") == "averaged":
+                combined = patches[0]
+            elif len(patches) == 2:
+                combined = cv2.addWeighted(patches[0], .5, patches[1], .5, 0)
+            else:
+                raise ValueError(f'Tile {tile["id"]} lacks an original pair or a saved pair mean')
             stats=describe(combined)
             energy=log_energy(combined,1.)
             samples.append((energy,stats))

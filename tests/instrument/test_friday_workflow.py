@@ -392,7 +392,7 @@ def test_camera_stability_and_references_cli(tmp_path, monkeypatch):
     stats = burst_data["noise_burst"]
     assert {p.name for p in burst.parent.glob("*.tif")} == {r["image"] for r in burst_data["settings"][0]["frames"]}
     assert len(burst_data["settings"][0]["frames"]) == 20
-    assert [row["lag_frames"] for row in stats["lags"]] == [1,2,4,8]
+    assert [row["lag_frames"] for row in stats["lags"]] == [1,2,4,8,16]
     assert stats["averaging"][-1]["noise_dn"] == [0.,0.,0.]
     color_test.main(["stability", *shared, "--frames", "100", "--reopen"])
     first, = tmp_path.glob("stability_*/results.json")

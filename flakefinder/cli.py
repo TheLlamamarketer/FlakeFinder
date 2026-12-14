@@ -9,6 +9,7 @@ import uuid
 from .workspace import roots
 
 OFFLINE_WORKFLOWS = {
+    'burst-review': ('flakefinder.workflows.color_test', 'burst-review'),
     'research-storage-benchmark': ('flakefinder.analysis.research_storage', None),
     'research-export': ('flakefinder.analysis.optical_research', None),
     'compact-images': ('flakefinder.analysis.compact_tiff_archive', None),
@@ -46,15 +47,17 @@ def emit(value):
 
 
 def capture(directory,count,timeout, *, dll=None, index=None, raw=False, expect_scene='linear',
-            exposure_us=None, archive_png=True):
+            exposure_us=None, archive_png=False, tiff_level=5):
     from flakefinder.hardware.camera import (
         SCENE_PRESETS, ConstantSettings, NikonCamera, first_scene_frame, processing_codes, require_scene, verified_exposure, white_balance_codes,
     )
-    from flakefinder.imaging.images import write_tiff,write_json
+    from flakefinder.imaging.images import require_scan_tiff,write_tiff,write_json
     from flakefinder.storage.capture_archive import CaptureArchive
     from .runtime import checkpoint,event
     expected = None if expect_scene == 'current' else SCENE_PRESETS[expect_scene]
     revision=None
+    if not archive_png:
+        require_scan_tiff(tiff_level)
     archive = CaptureArchive(directory, png=True) if archive_png else None
     complete = False
     try:
@@ -81,7 +84,7 @@ def capture(directory,count,timeout, *, dll=None, index=None, raw=False, expect_
                 name=f'frame_{i+1:04d}'
                 metadata={**frame.metadata,'schema_version':1,'segment':segment,'frame_index':i+1}
                 image = directory/(name+'.tif')
-                write_tiff(image,frame.pixels,metadata)
+                write_tiff(image,frame.pixels,metadata,zstd_level=None if archive_png else tiff_level)
                 write_json(directory/(name+'.json'),metadata)
                 if raw:
                     with (directory/(name+'.bin')).open('xb') as stream:
@@ -168,7 +171,7 @@ def parser():
     surface_input.add_argument('layout',type=Path,nargs='?',help='Existing stack layout JSON')
     surface_input.add_argument('--evidence-dir',type=Path,help='Read edge and interior run folders directly')
     p.add_argument('--max-holdout-error-um',type=float,help='Required tolerance for --evidence-dir')
-    p=commands.add_parser('capture',help='Acquire native RGB frames with background PNG archival')
+    p=commands.add_parser('capture',help='Acquire native RGB frames as compressed TIFFs')
     p.add_argument('--frames',type=int,default=1)
     p.add_argument('--timeout',type=float,default=10)
     p.add_argument('--session',help='Attach output to an existing session')
@@ -176,8 +179,10 @@ def parser():
     p.add_argument('--dll', type=Path, help='Explicit camera SDK DLL')
     p.add_argument('--index', type=int, help='Physical DS-Fi3 device index')
     p.add_argument('--raw', action='store_true', help='Also retain the complete original SDK buffer')
-    p.add_argument('--archive-png', action=argparse.BooleanOptionalAction, default=True,
-                   help='Verify lossless PNGs in the background (enabled by default)')
+    p.add_argument('--archive-png', action=argparse.BooleanOptionalAction, default=False,
+                   help='Convert captures to verified PNGs instead of keeping compressed TIFFs')
+    p.add_argument('--tiff-level',type=int,choices=(1,5),default=5,
+                   help='ZSTD level (1 for speed, default: 5)')
     p.add_argument('--exposure-us',type=int,help='Request and verify an exact manual exposure in microseconds')
     p.add_argument('--expect-scene', choices=('linear','wafer-ic','default','current'), default='linear',
                    help='Select and verify the Nikon scene (default: linear); current leaves it as configured')
@@ -197,6 +202,7 @@ def parser():
                            ('point','Record a stationary mounted sample and instrument pose'),
                            ('stack','Acquire the existing motion-envelope-checked single-site stack'),
                            ('research-storage-benchmark','Verify lossless storage alternatives on saved TIFFs'),
+                           ('burst-review','Analyze saved stationary burst frames offline'),
                            ('research-export','Replay and archive saved optical research measurements'),
                            ('focus-stack','Acquire a standalone bounded focus stack'),
                            ('research-acquire','Run an attended optical research experiment'),
@@ -340,14 +346,15 @@ def main(argv=None, *, in_service=False):
                 raise ValueError('A session capture uses its session directory. For an explicit output, omit --session.')
             def workflow(directory):
                 return capture(directory,a.frames,a.timeout,dll=a.dll,index=a.index,raw=a.raw,
-                               expect_scene=a.expect_scene,exposure_us=a.exposure_us,archive_png=a.archive_png)
+                               expect_scene=a.expect_scene,exposure_us=a.exposure_us,archive_png=a.archive_png,
+                               tiff_level=a.tiff_level)
         else:
             from importlib import import_module
             module, action = LIVE_WORKFLOWS[command]
             execute = import_module(module).main
             args = ([action] if action else []) + argv[1:]
             if command=='camera-series' and args and args[0] not in (
-                    '--help','-h','exposure','gain','white-balance','one-push','noise-burst','dark','flat','stability'):
+                    '--help','-h','exposure','gain','white-balance','one-push','noise-burst','high-snr','dark','flat','stability'):
                 raise ValueError('Select a physical camera-series mode or use --help')
             if any(arg in ('--help','-h') for arg in args):
                 return execute(args)

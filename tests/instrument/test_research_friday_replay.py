@@ -1,5 +1,5 @@
 """Exercise the acquisition and export entry points on explicitly synthetic images."""
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 import json
 from types import SimpleNamespace
 from zipfile import ZipFile
@@ -58,12 +58,17 @@ def test_friday_campaign_and_full_roi_export(tmp_path, monkeypatch):
     monkeypatch.setenv("FLAKEFINDER_DATA",str(tmp_path))
     monkeypatch.setattr(research,"attended",lambda:True)
     monkeypatch.setattr(research,"instruments",instruments)
+    camera_opens = []
+    def open_camera():
+        camera_opens.append(1)
+        return nullcontext(camera)
+    monkeypatch.setattr(research,"NikonCamera",open_camera)
     monkeypatch.setattr(research,"wait_for_setup",confirm)
     monkeypatch.setattr(research,"set_aperture",lambda directory,v,**_:cfg.update(aperture_mm=v))
     monkeypatch.setattr(research,"imaging_optics",lambda _:dict(cfg))
     monkeypatch.setattr(research,"first_scene_frame",lambda *_:frame())
     monkeypatch.setattr(research,"verified_exposure",lambda *_,initial:initial)
-    monkeypatch.setattr(research,"filtered_exposure",lambda _,f,roi:f)
+    monkeypatch.setattr(research,"filtered_exposure",lambda _,f,roi,**kwargs:f)
     monkeypatch.setattr(research,"processing_codes",lambda _:{"scene":80})
     monkeypatch.setattr(research,"white_balance_codes",lambda _:(326,100,97))
     monkeypatch.setattr(focus_experiment,"read_active_objective",lambda _:(4,objective))
@@ -77,11 +82,17 @@ def test_friday_campaign_and_full_roi_export(tmp_path, monkeypatch):
             args = [experiment,site,"--campaign","synthetic-friday"]
             if experiment != "bf-df":
                 args.extend(["--verified-z-range","2","16"])
+            if experiment == "layers":
+                args.extend(["--burst-seconds","10","--burst-frames","2","--burst-fps","0","--burst-post-focus"])
             assert research.main(args) == 0
             assert drive.um == 10.
     # Six band changes and two mode changes require physical setup changes.
     assert len(confirmations)==8
     root=tmp_path/"research/synthetic-friday"
+    assert camera_opens == [1]
+    bursts = list(root.glob("layers/synthetic/*/high-snr/burst.json"))
+    assert len(bursts) == 2 and all(json.loads(p.read_bytes())["saved"] == 2 for p in bursts)
+    assert all("post_burst_focus" in json.loads((p.parent.parent/"result.json").read_bytes()) for p in bursts)
     cross=root/"filtered-cross/synthetic"
     manifest=json.loads((cross/"manifest.json").read_bytes())
     for item in manifest["steps"].values():
@@ -98,6 +109,7 @@ def test_friday_campaign_and_full_roi_export(tmp_path, monkeypatch):
     with ZipFile(delivered) as archive:
         assert archive.testzip() is None
         files = archive.namelist()
+        assert any(p.endswith("temporal-moments-center.npz") for p in files)
         roi_names=[f for f in files if "/filtered-cross/synthetic/green-560/roi_" in f]
         assert len(roi_names)==50
         assert not any(f.endswith("/filtered-cross/synthetic/green-560/physical-overlays.npz") for f in files)

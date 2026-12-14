@@ -677,6 +677,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--campaign",default="2026-12-09")
     p.add_argument("--dry-run",action="store_true")
+    p.add_argument("--compact",action="store_true",help="Include first, middle and last native mosaic tiles per route")
     p.add_argument("--full-diffraction-rois", "--full-rois", action="store_true",
                    help="Include every diffraction-stack ROI as an individually lossless PNG")
     p.add_argument("--spectral-response", type=Path, help="JSON with measured filter, lamp and RGB curves by band")
@@ -701,7 +702,9 @@ def main(argv=None):
         print(f"Would replay completed manifests in {campaign} and include {policy}")
         return 0
     manifests = sorted(campaign.glob("*/*/manifest.json"))
-    if not manifests and not (campaign / "mounts").exists() and not (campaign / "storage-benchmarks").exists():
+    has_standalone = any(campaign.glob("high-snr_*/burst.json")) or any(campaign.glob("filter_reflectance_*/run.json"))
+    if not manifests and not has_standalone and not any((campaign/name).exists() for name in
+            ("mounts","storage-benchmarks","mosaics","flatfield")):
         p.error(f"No campaign evidence at {campaign}")
     output = campaign/"exports"/uuid.uuid4().hex[:8]
     tree = output/"optical-research"
@@ -721,6 +724,27 @@ def main(argv=None):
                         relative = partial.relative_to(campaign)
                         write_json(tree/"partial-attempts"/relative,read(partial))
     included = []
+    burst_sources = set()
+    bursts = [*campaign.glob("*/*/*/high-snr/burst.json"), *campaign.glob("high-snr_*/burst.json")]
+    for burst in sorted(bursts):
+        source = burst.parent
+        destination = tree/"bursts"/source.relative_to(campaign)
+        destination.mkdir(parents=True, exist_ok=True)
+        for name in ("burst.json", "frames.jsonl"):
+            if (source/name).is_file():
+                copy2(source/name, destination/name)
+        originals = sorted(source.glob("frame-*.tif"))
+        if originals:
+            for path in dict.fromkeys((originals[0], originals[len(originals)//2], originals[-1])):
+                copy2(path,destination/path.name)
+                burst_sources.add(path.relative_to(campaign).as_posix())
+        if (source/"temporal-moments.npz").is_file():
+            with np.load(source/"temporal-moments.npz",allow_pickle=False) as data:
+                height,width = data["valid"].shape[:2]
+                y,x = max(0,(height-256)//2),max(0,(width-256)//2)
+                np.savez_compressed(destination/"temporal-moments-center.npz",
+                                    roi_xywh=[x,y,min(256,width),min(256,height)],
+                                    **{k:data[k][y:y+256,x:x+256] for k in data.files})
     for group in ("mounts", "storage-benchmarks", "mosaics", "flatfield", "objective-transfer", "bf-df", "bf-df-stack"):
         for path in sorted((campaign/group).rglob("*")):
             if not path.is_file() or path.suffix.lower() not in (".json", ".png", ".csv", ".npz"):
@@ -736,9 +760,27 @@ def main(argv=None):
             dest.parent.mkdir(parents=True, exist_ok=True)
             copy2(path, dest)
             included.append(relative.as_posix())
+            if group == "mounts" and path.name in ("mount.json", "surface.json"):
+                choices = read(path).get("manual_image_sources",[])
+                for sample in choices[:2] if args.compact else choices:
+                    native = Path(sample["path"])
+                    if native.is_file() and sha256(native.read_bytes()).hexdigest() == sample["sha256"]:
+                        copy2(native,dest.with_name(f"{dest.stem}-{native.name}"))
+    for root in sorted([*campaign.glob("filter_reflectance_*"), *campaign.glob("exposure_*")]):
+        for path in sorted(root.rglob("*")):
+            if not path.is_file() or path.suffix not in (".json", ".csv") and path.name not in ("reference-rois.png", "roi-preview.png"):
+                continue
+            relative = path.relative_to(campaign)
+            dest = tree/"campaign"/relative
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            copy2(path,dest)
+            included.append(relative.as_posix())
     tiles = []
     for journal in sorted((campaign / "mosaics").glob("*/run.json")):
-        for tile in read(journal)["tiles"]:
+        entries = read(journal)["tiles"]
+        if args.compact and entries:
+            entries = [entries[i] for i in sorted({0,len(entries)//2,len(entries)-1})]
+        for tile in entries:
             for name in tile["images"]:
                 source = journal.parent / name
                 relative = source.relative_to(campaign)
@@ -754,7 +796,7 @@ def main(argv=None):
     notes = replay(campaign,tree,spectral_responses=responses,full_diffraction_rois=args.full_diffraction_rois,
                    verified_layer_masks=args.verified_layer_masks)
     campaign_figures(campaign, tree)
-    sources = {row["original"] for row in tiles if "exported" in row}
+    sources = burst_sources | {row["original"] for row in tiles if "exported" in row}
     for path in tree.glob("*/*/*/images.json"):
         sources.update(row["original"] for row in read(path))
     excluded = [path.relative_to(campaign).as_posix() for path in sorted(campaign.rglob("*.tif"))
@@ -796,6 +838,20 @@ def main(argv=None):
         "Automatic reference registration is shown separately as an unverified candidate. "
         "Fit failures and unavailable predictions are recorded separately from measurement status.\n",
         encoding="utf8")
+    import hashlib
+    scripts = tree/"replay-source"
+    scripts.mkdir()
+    for name in ("workflows/stationary_burst.py","workflows/color_test.py","workflows/optical_research.py",
+                 "analysis/optical_research.py"):
+        target = scripts/name
+        target.parent.mkdir(exist_ok=True)
+        copy2(repo/"flakefinder"/name,target)
+    with (tree/"SHA256SUMS").open("w",encoding="utf-8") as checksums:
+        for item in sorted(tree.rglob("*")):
+            if item.is_file() and item.name != "SHA256SUMS":
+                with item.open("rb") as stream:
+                    digest = hashlib.file_digest(stream,"sha256").hexdigest()
+                checksums.write(f"{digest}  {item.relative_to(tree).as_posix()}\n")
     archive = output/f"optical-research-{args.campaign}.zip"
     with ZipFile(archive,"x",compression=ZIP_DEFLATED,compresslevel=5) as z:
         for path in sorted(tree.rglob("*")):

@@ -78,7 +78,7 @@ def active_mount(campaign, name):
     return record
 
 
-def prediction(record, pose, mag, mode):
+def prediction(record, pose, mag, mode, *, allow_outside=False):
     if (pose["stage_rotation_unit_code"] != record["rotation_unit"]
             or abs(pose["stage_rotation_deg"] - record["rotation"]) > .02):
         raise RuntimeError("Rotation differs from the initialized mounting")
@@ -87,6 +87,9 @@ def prediction(record, pose, mag, mode):
     xy = np.asarray(pose["stage_mm"]) - np.asarray(scope["xy_offset_mm"] if scope else [0., 0.])
     hull = np.asarray(record["coverage"])
     if np.any(hull[:, :2] @ xy + hull[:, 2] > 1e-8):
+        if allow_outside:
+            return dict(status="outside_hull", predicted_z_um=None,
+                        z_bounds_um=scope["z_bounds_um"] if scope else None)
         raise RuntimeError("Site is outside the calibrated surface hull")
     if scope is None:
         return dict(status="unmeasured_optical_offset", predicted_z_um=None)
@@ -178,10 +181,37 @@ def manual_surface(recipe):
 def register_manual(args):
     source = args.manual_survey.resolve()
     raw = source.read_bytes()
-    state = manual_surface(json.loads(raw))
+    survey = json.loads(raw)
+    state = manual_surface(survey)
     digest = sha256(raw).hexdigest()
+    images = []
+    for row in survey["points"]:
+        if "image" not in row:
+            continue
+        image = (source.parent/row["image"]).resolve()
+        if image.parent != source.parent or not image.is_file():
+            raise ValueError(f"Survey native image is missing or outside its viewer directory: {row['image']}")
+        images.append(dict(path=str(image), sha256=sha256(image.read_bytes()).hexdigest()))
+    state.update(manual_image_sources=images, physical_mounting_label=survey.get("mounting_label"))
     record = record_path(args.campaign, args.mount)
     active = record.parents[1] / "active.json"
+    label = getattr(args, "model_label", None)
+    if label is not None:
+        if args.remount:
+            raise ValueError("A comparison surface must use the existing physical mounting")
+        research.check_id(label)
+        previous = active_mount(args.campaign, args.mount)
+        if state["rotation_unit"] != previous["rotation_unit"] or abs(state["rotation"]-previous["rotation"]) > .02:
+            raise RuntimeError("The comparison survey differs from the active physical mounting")
+        state.update(id=previous["id"], name=args.mount, utc=utc(), label=label, manual_survey=str(source),
+                     manual_survey_sha256=digest)
+        model = record.parent/previous["id"]/"surface-comparisons"/label
+        if not args.dry_run:
+            model.mkdir(parents=True, exist_ok=False)
+            (model/"manual-survey.json").write_bytes(raw)
+            write_json(model/"surface.json",state)
+        print(f"Comparison surface: {model}")
+        return 0
     if args.dry_run:
         print(dict(output=str(record), source=str(source), **state))
         return 0
@@ -192,11 +222,19 @@ def register_manual(args):
             print(f"Already registered: {record}")
             return 0
         raise RuntimeError("This mounting already has a surface. Use --remount for a new mounting record.")
-    state.update(id=f"{args.mount}-{uuid.uuid4().hex[:12]}", name=args.mount, utc=utc(),
+    pending = research.read(active) if active.is_file() and not args.remount else {}
+    existing_id = pending.get("id") if pending.get("name") == args.mount else None
+    evidence = record.parent/existing_id if existing_id else None
+    if evidence is not None and (evidence/"progress.json").is_file():
+        interrupted = research.read(evidence/"progress.json").get("start")
+        if interrupted and (interrupted["stage_rotation_unit_code"] != state["rotation_unit"] or
+                abs(interrupted["stage_rotation_deg"]-state["rotation"]) > .02):
+            raise RuntimeError("The manual survey differs from the interrupted automatic mounting rotation")
+    state.update(id=existing_id or f"{args.mount}-{uuid.uuid4().hex[:12]}", name=args.mount, utc=utc(),
                  manual_survey=str(source), manual_survey_sha256=digest)
     record.parent.mkdir(parents=True, exist_ok=True)
     evidence = record.parent/state["id"]
-    evidence.mkdir()
+    evidence.mkdir(exist_ok=bool(existing_id))
     (evidence/"manual-survey.json").write_bytes(raw)
     write_json(evidence/"surface.json", state)
     write_json(record,state)
@@ -209,6 +247,8 @@ def record_surface_holdout(args, root, manifest):
     """Qualify the frozen edge surface from independent native 50x BF focus."""
     mount = active_mount(args.campaign, args.mount)
     checks = mount.setdefault("interior_checks", {})
+    compared = [(file, research.read(file)) for file in
+                (record_path(args.campaign,args.mount).parent/mount["id"]/"surface-comparisons").glob("*/surface.json")]
     taught = [row.get("xy_mm", row.get("xy")) for row in mount.get("surface_sites", [])]
     if mount.get("manual_anchor"):
         taught.append(mount["manual_anchor"]["xy_mm"])
@@ -221,10 +261,28 @@ def record_surface_holdout(args, root, manifest):
                 or ctx.get("mounting_id") != mount["id"]):
             continue
         xy = np.asarray(ctx["stage_mm"])
+        for path, model in compared:
+            training = [r["xy_mm"] for r in model["surface_sites"]]
+            if model.get("manual_anchor"):
+                training.append(model["manual_anchor"]["xy_mm"])
+            hull_model = np.asarray(model["coverage"])
+            row = dict(xy_mm=xy.tolist(), measured_um=result["reference_focus_um"], status="independent")
+            if np.any(np.linalg.norm(np.asarray(training)-xy,axis=1) <= 2*XY_TOL_MM):
+                row["status"] = "training_position"
+            elif np.any(hull_model[:,:2]@xy + hull_model[:,2] >= -1e-8):
+                row["status"] = "outside_interior_hull"
+            else:
+                surface = model["surface"]
+                expected = float(np.r_[xy-surface["origin_xy"],1]@surface["coefficients"])
+                row.update(predicted_um=expected, measured_minus_plane_um=row["measured_um"]-expected)
+            model.setdefault("interior_checks", {}).setdefault(args.site, {})[step] = row
+            write_json(path,model)
         if taught and np.any(np.linalg.norm(np.asarray(taught)-xy,axis=1) <= 2*XY_TOL_MM):
             continue
         hull = np.asarray(mount["coverage"])
         if np.any(hull[:, :2] @ xy + hull[:, 2] >= -1e-8):
+            mount.setdefault("outside_hull_checks",{}).setdefault(args.site,{})[step] = dict(
+                xy_mm=xy.tolist(), measured_um=result["reference_focus_um"], status="outside_interior_hull")
             continue
         error = float(result["reference_focus_um"] - prediction(mount, ctx, 50, 1)["predicted_z_um"])
         checks.setdefault(args.site, {})[step] = dict(xy_mm=xy.tolist(), measured_minus_plane_um=error)
@@ -589,6 +647,7 @@ def main(argv=None):
     cli.add_argument("mount", choices=("cross-chip", "flake-chip"))
     cli.add_argument("--campaign", default="2026-12-11")
     cli.add_argument("--remount", action="store_true", help="Record a fresh physical mounting")
+    cli.add_argument("--model-label", help="Freeze a manual comparison on the current mounting without activating it")
     cli.add_argument("--review-xy", action="store_true", help="Enter updated 5x travel clearance on resume")
     selection = cli.add_mutually_exclusive_group()
     selection.add_argument("--manual-survey", type=Path, help="Register recorded 50x manual focus poses without motion")

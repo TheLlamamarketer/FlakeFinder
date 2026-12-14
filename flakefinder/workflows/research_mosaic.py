@@ -11,17 +11,18 @@ from flakefinder.calibration.map_recipe import check_xy
 from flakefinder.hardware.camera import ConstantSettings, first_scene_frame, verified_exposure
 from flakefinder.hardware.motion import jog_xy
 from flakefinder.hardware.optics import apply_bd_preset, imaging_optics
-from flakefinder.imaging.images import write_json, write_tiff
+from flakefinder.imaging.images import (DEFAULT_SCAN_TIFF_LEVEL, SCAN_TIFF_LEVELS, require_scan_tiff,
+                                        write_json, write_tiff)
 from flakefinder.runtime import attended, checkpoint, event, observed, progress
 from flakefinder.workflows import optical_research as research
-from flakefinder.workflows.predicted_raster import grid
+from flakefinder.workflows.predicted_raster import grid, save_scan_tile
 from flakefinder.workflows.research_mount import FRAME_WH, active_mount, input_values, limit_axis, prediction, rectangle
 
 
-def targets(center, matrix, frame_wh, size, flat):
+def targets(center, matrix, frame_wh, size, flat, objective=50):
     if flat:
         from flakefinder.workflows.flatfield_review import grid_plan
-        template = grid_plan(50, matrix, frame_wh, center, 3, .22)
+        template = grid_plan(objective, matrix, frame_wh, center, 3, .22)
         return [(index, np.asarray(site["stage_mm"])) for index, site in enumerate(template["sites"])]
     area = rectangle(np.asarray(center)[:, None] + np.asarray(size)[:, None] * [-.0005, .0005])
     return list(grid(area, matrix, frame_wh, .25, camera_axes=True))
@@ -46,12 +47,27 @@ def acquire(args, recovery, *, flat=False):
     out = root / group / args.site
     path = out / "run.json"
     previous = research.read(path) if path.is_file() else None
+    frozen = not flat and getattr(args, "frozen", False)
     configured = dict(mounting_id=mount["id"], objective=objective, mode=mode, size_um=args.size_um)
+    match_site = getattr(args,"match",None)
+    if match_site:
+        configured["matched_site"] = match_site
     if previous and previous["configuration"] != configured:
         raise RuntimeError("The saved route has a different configuration or mounting")
+    if previous and bool(previous.get("frozen_route", previous.get("frozen_surface"))) != frozen:
+        raise RuntimeError("Resume with the original frozen or adaptive route mode")
     if previous and previous["status"] == "complete":
         print(f"Already complete: {path}")
         return 0
+    requested = dict(zstd_level=getattr(args, "tiff_level", None) or DEFAULT_SCAN_TIFF_LEVEL,
+                     average=not getattr(args, "keep_frames", False))
+    storage = previous.get("tile_storage") if previous else requested
+    if flat:
+        storage = None
+    if storage:
+        if previous and (getattr(args, "tiff_level", None) is not None or getattr(args, "keep_frames", False)) and storage != requested:
+            raise RuntimeError("Resume with the original mosaic storage settings")
+        require_scan_tiff(storage["zstd_level"])
     out.mkdir(parents=True, exist_ok=True)
     event("dataset_destination", path=str(out))
     attempt = out / f"attempt-{uuid.uuid4().hex[:8]}"
@@ -61,6 +77,17 @@ def acquire(args, recovery, *, flat=False):
         if previous:
             research.check_xy(start, previous["plan"]["start"])
         reference = None
+        geometry_reference = None
+        if match_site:
+            source = root/"mosaics"/match_site/"run.json"
+            if not source.is_file():
+                raise RuntimeError("The matched source mosaic has no saved route")
+            geometry_reference = research.read(source)
+            original = geometry_reference["configuration"]
+            if (geometry_reference["status"] != "complete" or any(original[key] != configured[key]
+                    for key in ("mounting_id","objective","mode","size_um"))):
+                raise RuntimeError("Match a completed mosaic with the same mounting, objective, mode and dimensions")
+            research.check_xy(start,geometry_reference["plan"]["start"])
         if not flat and mode == 2:
             brightfield = root / "mosaics" / args.site.removesuffix("-df") / "run.json"
             if brightfield.is_file():
@@ -70,17 +97,18 @@ def acquire(args, recovery, *, flat=False):
                     raise RuntimeError("Matched brightfield mosaic has incompatible geometry or mounting")
                 research.check_xy(start, reference["plan"]["start"])
         frame_wh = FRAME_WH
-        if previous or reference:
-            plan = (previous or reference)["plan"]
+        source_route = previous or geometry_reference or reference
+        if source_route:
+            plan = source_route["plan"]
             matrix = np.asarray(plan["pixel_to_stage_um"])
         else:
             matrix = input_values(f"Enter the verified {objective}x pixel-to-stage matrix in micrometers per pixel "
                                   "as M00 M01 M10 M11. Use the same native camera field.", 4).reshape(2, 2)
         centering_move([0, 0], matrix)
-        points = targets(np.asarray(start["stage_mm"]), matrix, frame_wh, args.size_um, flat)
+        points = targets(np.asarray(start["stage_mm"]), matrix, frame_wh, args.size_um, flat, objective)
         points = [(row, target.tolist()) for row, target in points]
-        if previous or reference:
-            points = (previous or reference)["plan"]["sites"]
+        if source_route:
+            points = source_route["plan"]["sites"]
         if not points or len(points) > 400:
             raise ValueError("Choose a mosaic with 1 to 400 positions")
         for _, target in points:
@@ -118,7 +146,10 @@ def acquire(args, recovery, *, flat=False):
         plan = dict(start=start, sites=points, pixel_to_stage_um=matrix.tolist(), recipe=dict(frame_wh=frame_wh.tolist()),
                     parcentric_vs_50_um=[0., 0.], overlap=.25)
         run = previous or dict(status="incomplete", configuration=configured, plan=plan, tiles=[],
-                               settings=settings, recovery=recovery, attempts=[])
+                               settings=settings, recovery=recovery, attempts=[], revision=research.repository_revision())
+        if storage:
+            run["tile_storage"] = storage
+        run["frozen_route"] = frozen
         run["attempts"].append(dict(path=attempt.name, clearance_um=clearance))
         write_json(path, run)
 
@@ -142,15 +173,25 @@ def acquire(args, recovery, *, flat=False):
         if not clearance[0] <= seed <= clearance[1]:
             raise RuntimeError("Center focus estimate is outside the local route clearance")
         context = dict(start, approved_z_um=clearance, roi_xywh=research.centered_roi(first, 1024))
-        focus = research.bounded_focus(attempt / "local-focus", camera, z, lambda: verify(start["stage_mm"]),
-                                       context, guard, seed, half=3., step=.5)
-        if focus["status"] != "complete":
-            raise RuntimeError("The route center did not yield an independent bounded focus bracket")
-        height = focus["verified"]["readback_z_um"]
-        center = [*start["stage_mm"], height]
-        adjustment = 0. if local["predicted_z_um"] is None else height - local["predicted_z_um"]
-        planned = [research.rounded_height(tile_depth(mount, dict(start, stage_mm=point), center, adjustment,
-                                                      objective, mode)) for _, point in points]
+        if frozen and run.get("frozen_surface"):
+            old = run["frozen_surface"]
+            height, adjustment, planned = old["anchor_z_um"], old["correction_um"], old["tile_z_um"]
+        else:
+            if frozen and local["predicted_z_um"] is None:
+                raise RuntimeError("Frozen scanning requires a measured objective and mode offset")
+            focus = research.bounded_focus(attempt / "local-focus", camera, z, lambda: verify(start["stage_mm"]),
+                                           context, guard, seed, half=3., step=.5)
+            if focus["status"] != "complete":
+                raise RuntimeError("The route center did not yield an independent bounded focus bracket")
+            height = focus["verified"]["readback_z_um"]
+            center = [*start["stage_mm"], height]
+            adjustment = 0. if local["predicted_z_um"] is None else height - local["predicted_z_um"]
+            planned = [research.rounded_height(tile_depth(mount, dict(start, stage_mm=point), center, adjustment,
+                                                          objective, mode)) for _, point in points]
+            if frozen:
+                run["frozen_surface"] = dict(model=mount["surface"], optical_scope=mount["optical_focus"][f"{objective}:{mode}"],
+                                             anchor_xy_mm=start["stage_mm"], anchor_z_um=height,
+                                             correction_um=adjustment, tile_z_um=planned)
         from shutil import disk_usage
         remaining = len(points) - len(run["tiles"])
         required = remaining * (3 if flat else 2) * (first.pixels.nbytes + 8192)
@@ -183,7 +224,7 @@ def acquire(args, recovery, *, flat=False):
             needs_refinement = (uncertainty is not None and uncertainty > .25
                                 or uncertainty is None and np.linalg.norm(np.subtract(point, center[:2])) > .15)
             landing = z_target
-            if not flat and needs_refinement:
+            if not (flat or frozen) and needs_refinement:
                 focus_context = dict(here, approved_z_um=clearance, roi_xywh=context["roi_xywh"])
                 trial = research.bounded_focus(attempt / f"tile-{i+1:03d}-focus", camera, z,
                                                lambda: verify(point), focus_context, guard,
@@ -204,15 +245,28 @@ def acquire(args, recovery, *, flat=False):
             for frame in frames:
                 guard.check(frame)
             after = verify(point, actual)
-            paths = [f"{attempt.name}/tile-{i+1:03d}-{j}.tif" for j in range(len(frames))]
-            for image, frame in zip(paths, frames, strict=True):
-                write_tiff(out / image, frame.pixels, frame.metadata)
+            if frozen:
+                from flakefinder.workflows.predicted_raster import pair_quality
+                quality = pair_quality(*(f.pixels for f in frames))
+                if not quality["stable"]:
+                    observed("focus_quality", {"tile":i+1, "status":"unstable pair", **quality})
+                adjustment_status = "frozen_surface"
+            if storage:
+                names, _, averaging = save_scan_tile(attempt, frames, storage, stem=f"tile-{i+1:03d}")
+                paths = [(attempt/name).relative_to(out).as_posix() for name in names]
+                product = dict(averaging=averaging)
+            else:
+                paths = [f"{attempt.name}/tile-{i+1:03d}-{j}.tif" for j in range(len(frames))]
+                for image, frame in zip(paths, frames, strict=True):
+                    write_tiff(out / image, frame.pixels, frame.metadata)
+                product = {}
             levels = [frame.pixels.mean((0, 1)).tolist() for frame in frames]
             run["tiles"].append(dict(index=i, row=row, actual=after, before=before, predicted_z_um=z_target,
                                     focus_status=adjustment_status, prediction_sigma_um=uncertainty,
                                     focus_correction_um=actual-z_target, images=paths,
                                     settings=[frame.metadata for frame in frames],
-                                    mean_rgb_dn=levels, elapsed_s=time.monotonic() - tick))
+                                    delivered_z_um=after["z_um"], pair_quality=quality if frozen else None,
+                                    mean_rgb_dn=levels, elapsed_s=time.monotonic() - tick, **product))
             write_json(path, run)
     if not flat:
         render = attempt / "registered"
@@ -235,7 +289,8 @@ def acquire(args, recovery, *, flat=False):
         except (OSError, ValueError, RuntimeError) as exc:
             write_json(validation, dict(status="review_needed", reason=str(exc)))
         else:
-            write_json(validation, dict(status="independent_fit", product=attempt.name + "/flatfield-review"))
+            write_json(validation, dict(status="fit_candidate", product=attempt.name + "/flatfield-review",
+                                       independent_validation_required=True))
     run["status"] = "complete"
     write_json(path, run)
     print(out)
@@ -256,16 +311,33 @@ def main(argv=None):
     cli.add_argument("--size-um", required=True, type=float, nargs=2)
     cli.add_argument("--mode", choices=("bf", "df"), required=True)
     cli.add_argument("--campaign", default="2026-12-11")
+    cli.add_argument("--tiff-level", type=int, choices=SCAN_TIFF_LEVELS,
+                     help="ZSTD level for scan tiles (1 for speed, default: 5)")
+    cli.add_argument("--keep-frames", action="store_true", help="Save separate TIFFs instead of averaging the two tile frames")
+    cli.add_argument("--frozen", action="store_true", help="Freeze the qualified surface and route Z after one pre-scan reference")
+    cli.add_argument("--match", help="Reuse the exact grid and calibration of a completed mosaic at this objective")
     cli.add_argument("--dry-run", action="store_true")
     args = cli.parse_args(argv)
     research.check_id(args.site)
     research.check_id(args.mount)
+    if args.match:
+        research.check_id(args.match)
+        if args.match == args.site:
+            cli.error("Use a different site ID for the matched acquisition")
     if not all(np.isfinite(value) and 0 < value <= 4000 for value in args.size_um):
         cli.error("Supply positive finite dimensions no greater than 4000 um")
     if args.mode == "df" and args.objective != 100:
         cli.error("Darkfield uses the qualified 100x BD objective")
     recovery = (rf".\ff.cmd research-mosaic {args.site} --mount {args.mount} --objective {args.objective} "
                 f"--size-um {args.size_um[0]:g} {args.size_um[1]:g} --mode {args.mode} --campaign {args.campaign}")
+    if args.tiff_level is not None:
+        recovery += f" --tiff-level {args.tiff_level}"
+    if args.keep_frames:
+        recovery += " --keep-frames"
+    if args.frozen:
+        recovery += " --frozen"
+    if args.match:
+        recovery += f" --match {args.match}"
     if args.dry_run:
         print(dict(recovery=recovery, overlap=.25, frames_per_tile=2, verified_at_runtime="mount, pose, optics, route"))
         return 0

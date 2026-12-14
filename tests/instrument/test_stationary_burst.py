@@ -1,0 +1,80 @@
+﻿"""Offline checks for the campaign's bounded burst and exposure controller."""
+import json
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+from flakefinder.hardware.camera import ConstantSettings, Frame
+from flakefinder.imaging.images import read_image
+from flakefinder.workflows import color_test, optical_research, stationary_burst
+
+
+def frame(number, dn=40, exposure=10000):
+    return Frame(np.full((20, 20, 3), dn, np.uint8),
+                 dict(frame_number=number, received_monotonic_s=float(number), exposure_us=exposure,
+                      exposure_mode=2, trigger_mode=0, sdk_image_info_hex="00"*256))
+
+
+def test_bounded_burst_retention_and_masked_moments(tmp_path):
+    first, two, last = frame(65535), frame(0, 60), frame(2, 255)
+    for i, sample in enumerate((first,two,last)):
+        sample.metadata["received_monotonic_s"] = float(i)
+    frames = iter([two, last])
+    result = stationary_burst.acquire_burst(SimpleNamespace(next_frame=lambda:next(frames)), tmp_path,
+              first, ConstantSettings(), duration=None, limit=3, fps=0, retain=2, depth=1)
+    assert (result["received"], result["saved"], result["intentionally_not_saved"],
+            result["missing_camera_ids"], result["maximum_pending"]) == (3, 2, 1, 1, 1)
+    with np.load(tmp_path/"temporal-moments.npz") as m:
+        np.testing.assert_array_equal(m["sample_count"], np.full(first.pixels.shape, 2))
+        np.testing.assert_allclose(m["mean_dn"], (first.pixels.astype(float)+two.pixels)/2)
+        np.testing.assert_allclose(m["sample_variance_dn2"], 200)
+    np.testing.assert_array_equal(read_image(tmp_path/"frame-000001.tif"), first.pixels)
+    color_test.review_burst(tmp_path,tmp_path/"offline",(0,0,20,20))
+    assert (tmp_path/"offline/burst-review.json").is_file()
+
+
+def test_burst_preserves_completed_frames_after_writer_failure(tmp_path, monkeypatch):
+    original = stationary_burst.write_tiff
+    def write(path, *args, **kwargs):
+        if path.name == "frame-000002.tif":
+            raise OSError("fixture writer failed")
+        return original(path,*args,**kwargs)
+    monkeypatch.setattr(stationary_burst,"write_tiff",write)
+    frames = iter([frame(2),frame(3)])
+    with pytest.raises(OSError,match="fixture writer"):
+        stationary_burst.acquire_burst(SimpleNamespace(next_frame=lambda:next(frames)), tmp_path,
+                    frame(1), ConstantSettings(),duration=None,limit=3,fps=0,depth=1)
+    result=json.loads((tmp_path/"burst.json").read_bytes())
+    assert result["status"]=="partial" and result["received"]==2 and result["saved"]==1 and result["failed"]==1
+    assert (tmp_path/"frame-000001.tif").is_file()
+
+
+def test_duration_stops_before_requesting_another_frame(tmp_path, monkeypatch):
+    clock = SimpleNamespace(now=0., frames=1)
+    def wait(seconds):
+        clock.now += seconds
+    def deliver():
+        clock.frames += 1
+        return frame(clock.frames)
+    monkeypatch.setattr(stationary_burst,"perf_counter",lambda:clock.now)
+    monkeypatch.setattr(stationary_burst,"sleep",wait)
+    result = stationary_burst.acquire_burst(SimpleNamespace(next_frame=deliver), tmp_path,
+              frame(1), ConstantSettings(),duration=1.,fps=2,depth=1)
+    assert result["capture_s"] == 1. and clock.frames == result["saved"] == 2
+
+
+def test_exposure_checks_small_protected_region(tmp_path, monkeypatch):
+    initial = frame(1,80)
+    initial.pixels[4:8,4:8] = 255
+    targets=[]
+    def delivered(_camera, exposure, *, initial):
+        targets.append(exposure)
+        return frame(2,130,exposure)
+    monkeypatch.setattr(optical_research,"verified_exposure",delivered)
+    roi=(0,0,20,20)
+    accepted=optical_research.filtered_exposure(None,initial,roi,regions=[(4,4,4,4)],evidence=tmp_path/"probes")
+    assert targets == [4000] and accepted.metadata["exposure_us"]==4000
+    assert len(json.loads((tmp_path/"probes/exposure.json").read_bytes())["probes"])==2
+    with pytest.raises(RuntimeError,match="unclipped"):
+        optical_research.filtered_exposure(None,initial,roi,regions=[(4,4,4,4)],fixed=True)

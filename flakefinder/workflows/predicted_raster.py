@@ -19,7 +19,9 @@ from flakefinder.workflows.focus_experiment import collect
 from flakefinder.imaging.focus import STACK_METRICS, stack_score, stack_sigma
 from flakefinder.calibration.config import Objective
 from flakefinder.calibration.crosses import detect_crosses
-from flakefinder.imaging.images import read_image, write_json, write_png, write_tiff
+from flakefinder.imaging.images import (DEFAULT_SCAN_TIFF_LEVEL, SCAN_TIFF_LEVELS, read_image,
+                                        require_scan_tiff, write_json, write_png, write_tiff)
+from flakefinder.hardware.camera import ConstantSettings
 from flakefinder.calibration.imaging_profile import exposure_predictions
 from flakefinder.ui.map_preview import OperatorStop
 from flakefinder.calibration.map_recipe import Z_SCALE, Z_TOL, check_xy, example, finite_array, read_recipe, snapped_z
@@ -186,6 +188,9 @@ def build(args):
     if getattr(args, "image_format", None) == "png" or args.png_compression is not None:
         raise ValueError("New raster plans save TIFF. Convert losslessly after acquisition.")
     plan["image_format"] = "tiff"
+    if not (args.focus_half or args.direction_diagnostic):
+        plan["tile_storage"] = dict(zstd_level=getattr(args, "tiff_level", DEFAULT_SCAN_TIFF_LEVEL),
+                                    average=not targeted and not getattr(args, "keep_frames", False))
     apply_raster_policy(plan, unattended=getattr(args, "unattended", False))
     if args.output.exists():
         raise FileExistsError(args.output)
@@ -216,6 +221,11 @@ def check(plan):
         raise ValueError("Unexpected camera guard selection")
     if plan.get("image_format", "png") not in ("png", "tiff"):
         raise ValueError("Unexpected raster image format")
+    storage = plan.get("tile_storage")
+    if storage and (plan.get("image_format") != "tiff" or storage["zstd_level"] not in SCAN_TIFF_LEVELS
+                    or not isinstance(storage["average"], bool)
+                    or plan.get("focus_half_um") or plan.get("direction_diagnostic")):
+        raise ValueError("Compressed tile storage requires an ordinary TIFF raster")
     if plan.get("retry_unstable_pair") and (plan.get("image_format") != "tiff"
             or plan.get("focus_half_um") or plan.get("direction_diagnostic")):
         raise ValueError("Stationary pair recovery requires an ordinary TIFF raster")
@@ -540,7 +550,7 @@ def validate_focus(scan, plan, site, folder, predicted_pair, pose, template=None
 def archive_tiffs(plan, args):
     requested = getattr(args, "archive_png", None)
     if requested is None:
-        return plan.get("image_format") == "tiff"
+        return plan.get("image_format") == "tiff" and "tile_storage" not in plan
     return requested
 
 
@@ -554,9 +564,46 @@ def save_raster_pair(paths, pair, compression):
     return monotonic()-started
 
 
+def save_scan_tile(folder, frames, storage, *, stem="rgb"):
+    """Store a checked pair mean, or preserve the originals when the pair is unsuitable."""
+    averaging = dict(status="disabled")
+    images = [(f.pixels, f.metadata) for f in frames]
+    if storage["average"] and len(frames) == 2:
+        a, b = frames
+        try:
+            settings = ConstantSettings()
+            for frame in frames:
+                settings.check(frame)
+        except RuntimeError as exc:
+            averaging = dict(status="originals_kept", reason=str(exc))
+        else:
+            if a.pixels.dtype != b.pixels.dtype or a.pixels.shape != b.pixels.shape:
+                averaging = dict(status="originals_kept", reason="Frame shape or dtype differs")
+            else:
+                quality = pair_quality(a.pixels, b.pixels)
+                ceiling = max(float(np.max((f.pixels == np.iinfo(f.pixels.dtype).max).mean(axis=(0, 1))))
+                              for f in frames)
+                averaging = dict(status="originals_kept", quality=quality, maximum_clipped_fraction=ceiling)
+                if quality["stable"] and ceiling <= .002:
+                    averaging["status"] = "averaged"
+                    source = [frame.metadata for frame in frames]
+                    metadata = dict(source[0], image_product="mean_of_two_frames", source_frames=source)
+                    images = [(cv2.addWeighted(a.pixels, .5, b.pixels, .5, 0), metadata)]
+                else:
+                    averaging["reason"] = "Unstable pair or clipped channel"
+    names = [f"{stem}_mean.tif"] if averaging["status"] == "averaged" else [
+        f"{stem}_{n}.tif" for n in range(1, len(images)+1)]
+    for name, (pixels, metadata) in zip(names, images, strict=True):
+        write_tiff(folder/name, pixels, metadata, zstd_level=storage["zstd_level"])
+    return names, [meta for _, meta in images], averaging
+
+
 def acquire(args):
     plan = read_recipe(args.plan)
     check(plan)
+    storage = plan.get("tile_storage")
+    if storage:
+        require_scan_tiff(storage["zstd_level"])
     code = approval(plan)
     if args.lunch and (plan.get("capture_guard") == "next" or plan.get("retry_unstable_pair")):
         raise PermissionError("Next-frame capture and experimental pair recovery require supervision")
@@ -662,8 +709,16 @@ def acquire(args):
                 cycle_intervals.append(committed-previous_commit)
                 previous_commit = committed
                 if postprocess:
-                    for image, metadata in zip(row["images"], row["frames"], strict=True):
+                    for image, metadata in zip(row["images"], row.get("image_metadata", row["frames"]), strict=True):
                         postprocess.submit(out/image, metadata=metadata)
+
+            def store(folder, paths, pair, compression):
+                if not storage:
+                    return {}, save_raster_pair(paths, pair, compression)
+                started = monotonic()
+                names, metadata, averaging = save_scan_tile(folder, [frame for frame, _, _ in pair], storage)
+                return dict(images=[(folder/name).relative_to(out).as_posix() for name in names],
+                            image_metadata=metadata, averaging=averaging), monotonic()-started
 
             def finish_pending(*, wait=True):
                 nonlocal pending
@@ -673,7 +728,8 @@ def acquire(args):
                 if not wait and not future.done():
                     return
                 pending = None
-                row["timings_s"]["storage"] = future.result()
+                product, row["timings_s"]["storage"] = future.result()
+                row.update(product)
                 commit(row, folder, started)
 
             try:
@@ -758,10 +814,11 @@ def acquire(args):
                         row["timings_s"]["pair_quality_and_retry"] = after_pair-quality_started
                     compression = plan.get("png_compression",3)
                     if writer is not None:
-                        pending = writer.submit(save_raster_pair, paths, pair, compression), row, folder, started
+                        pending = writer.submit(store, folder, paths, pair, compression), row, folder, started
                         expected_pose = actual
                         continue
-                    save_raster_pair(paths, pair, compression)
+                    product, _ = store(folder, paths, pair, compression)
+                    row.update(product)
                     if ordinary_pair:
                         for n,(frame,_,_) in enumerate(ordinary_pair,1):
                             path = folder/f"ordinary_{n}.{suffix}"
@@ -864,6 +921,9 @@ def main(argv=None):
     p.add_argument("--overlap", type=float, default=.2)
     p.add_argument("--grid", choices=("stage","camera"), default="stage", help="Grid axes (default: stage)")
     p.add_argument("--image-format", choices=("tiff",), help="Lossless original frame format (TIFF)")
+    p.add_argument("--tiff-level", type=int, choices=SCAN_TIFF_LEVELS, default=DEFAULT_SCAN_TIFF_LEVEL,
+                   help="ZSTD level for scan tiles (1 for speed, default: 5)")
+    p.add_argument("--keep-frames", action="store_true", help="Save separate TIFFs instead of averaging the two tile frames")
     p.add_argument("--unattended", action="store_true",
                    help="Prepare a plan that can undergo the attended pilot for unattended acquisition")
     p.add_argument("--png-compression", type=int, choices=(0,1,3),help=argparse.SUPPRESS)
@@ -883,7 +943,7 @@ def main(argv=None):
     p.add_argument("--resume", action="store_true")
     p.add_argument("--preview", action="store_true", help="Show live acquisition with Pause and Stop run controls")
     p.add_argument("--archive-png", action=argparse.BooleanOptionalAction,
-                   help="Verify lossless PNGs in the background (default for TIFF plans)")
+                   help="Convert saved TIFF products to verified PNGs (legacy plans default to PNG archival)")
     p.add_argument("--flatfield-profile", type=Path, help="Create background display PNGs with a compatible validated profile")
     p.add_argument("--lunch", action="store_true")
     p.add_argument("--unattended-permitted", action="store_true", help=argparse.SUPPRESS)

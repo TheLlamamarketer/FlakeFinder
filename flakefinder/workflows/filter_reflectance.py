@@ -6,6 +6,7 @@ from pathlib import Path
 from shutil import disk_usage
 import socket
 from time import sleep
+from uuid import uuid4
 
 import cv2
 import numpy as np
@@ -13,7 +14,7 @@ import numpy as np
 from flakefinder.hardware.camera import (
     LINEAR_SCENE, ConstantSettings, NikonCamera, first_scene_frame, processing_codes, require_scene, verified_exposure, white_balance_codes,
 )
-from flakefinder.imaging.images import write_json, write_png, write_tiff
+from flakefinder.imaging.images import read_image, write_json, write_png, write_tiff
 from flakefinder.storage.local_output import local_run_path
 from flakefinder.workflows.recover_scan import check_order
 from flakefinder.workflows.color_test import crop, wait_for
@@ -327,8 +328,8 @@ def analyze_fixed_band(light, dark, repeat, names):
 
 
 def acquire_band(camera, root, label, reference, rois, result, *, names=ROI_NAMES, fixed=False,
-                 maximum=None, light_frames=LIGHT_FRAMES):
-    dest = root/label
+                 maximum=None, light_frames=LIGHT_FRAMES, attempt=None):
+    dest = root/(attempt or label)
     dest.mkdir()
     profiles = (white_balance_codes(camera.original),) if fixed else WB
     gains = (camera.original["gain"],) if fixed else (200,800)
@@ -407,7 +408,10 @@ def main(argv=None):
     parser.add_argument("--output-root",type=Path,required=True)
     parser.add_argument("--confirm-exclusive-control",action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--illumination",required=True,help="Record illuminator and aperture")
-    parser.add_argument("--pose",nargs=4,type=float,metavar=("X_MM","Y_MM","Z_UM","R"),required=True)
+    parser.add_argument("--pose",nargs=4,type=float,metavar=("X_MM","Y_MM","Z_UM","R"),help="Legacy operator readback; otherwise measure pose on the microscope")
+    parser.add_argument("--specimen",help="Physical specimen ID")
+    parser.add_argument("--filter-placement",help="Physical location of the filters in the optical path")
+    parser.add_argument("--resume",type=Path,help="Resume unfinished bands in the same spectrum directory")
     parser.add_argument("--rotation-code",type=int,help="Rotary readback unit code")
     parser.add_argument("--expect-gain",type=int)
     parser.add_argument("--expect-wb",type=int,nargs=3)
@@ -431,8 +435,9 @@ def main(argv=None):
     if socket.gethostname().casefold()!="bolotin18":
         parser.error("Run on BOLOTIN18 with exclusive camera control")
     wavelengths = list(ALL_BANDS if args.all_filters else dict.fromkeys(args.filters))
-    out = local_run_path("filter_reflectance_50x",args.output_root)
-    out.mkdir(parents=True)
+    out = args.resume or local_run_path("filter_reflectance_50x",args.output_root)
+    if not args.resume:
+        out.mkdir(parents=True)
     profiles = 1 if args.fixed_profile else 2
     approx_bytes = (len(wavelengths)+2)*(4*profiles*(args.frames+DARK_FRAMES)+args.frames)*2880*2048*3
     if disk_usage(out).free < approx_bytes*1.1:
@@ -443,10 +448,46 @@ def main(argv=None):
                pose_operator_recorded=args.pose,rotation_unit_code=args.rotation_code,
                illumination_operator_recorded=args.illumination,
                coordinates="native pixels, top left",white_balance_profiles=WB,bands=[],
+               specimen=args.specimen, filter_placement=args.filter_placement, nominal_filter_fwhm_nm=20,
                measurement="band-integrated relative reflected signal versus bare SiO2")
     summary = []
+    signature = dict(wavelengths=wavelengths, illumination=args.illumination, specimen=args.specimen,
+                     filter_placement=args.filter_placement, fixed=args.fixed_profile, names=list(names),
+                     maximum_ms=args.maximize_ms, frames=args.frames, scene=args.expect_scene)
+    if args.resume:
+        import json
+        run = json.loads((out/"run.json").read_bytes())
+        if run.get("configuration") != signature or args.pose is not None:
+            parser.error("Resume with the original options and live measured pose")
+        if run["status"] == "complete":
+            print(f"Already complete: {out}")
+            return
+        summary = [dict(band=b["label"],gain=b["gain"],**row) for b in run["bands"]
+                   if b["status"]=="complete" for row in b["channels"]]
+    run["configuration"] = signature
     try:
-        with NikonCamera() as camera:
+        from contextlib import ExitStack
+        from flakefinder.hardware.optics import imaging_optics
+        from flakefinder.workflows.friday import check_pose
+        from flakefinder.workflows.optical_research import instruments, repository_revision
+        if "revision" not in run:
+            run["revision"] = repository_revision()
+        with ExitStack() as opened:
+            if args.pose is None:
+                _, z, live_pose, _ = opened.enter_context(instruments(50))
+                run.setdefault("measured_pose",live_pose())
+                run.setdefault("optics",imaging_optics(z.owner))
+                if not run["optics"] or run["optics"]["observation_mode"] != 1:
+                    raise RuntimeError("Verify 50× brightfield before stationary spectra")
+
+                def verify():
+                    check_pose(live_pose(), run["measured_pose"])
+                    if imaging_optics(z.owner) != run["optics"]:
+                        raise RuntimeError("Nikon optics changed during the fixed spectral sequence")
+            else:
+                def verify():
+                    pass
+            camera = opened.enter_context(NikonCamera())
             initial = first_scene_frame(camera, args.expect_scene)
             ConstantSettings().check(initial)
             m = initial.metadata
@@ -457,31 +498,48 @@ def main(argv=None):
                 raise RuntimeError("Delivered gain or WB differs from the paired spectrum settings")
             scene = require_scene(m, args.expect_scene)
             stationary = StationaryCamera(camera,initial)
-            run.update(initial_camera=m,scene=scene,expected_scene_code=args.expect_scene)
-            reference = initial.pixels.copy()
-            rois = choose_rois(reference,args.roi,names)
+            if args.resume:
+                verify()
+                earlier = run["initial_camera"]
+                if (m["gain"] != earlier["gain"] or white_balance_codes(m)!=white_balance_codes(earlier)
+                        or processing_codes(m)!=processing_codes(earlier)):
+                    raise RuntimeError("The resumed spectrum's camera profile differs")
+                reference = read_image(out/"reference.tif")
+                rois = [run["rois"][name] for name in names]
+            else:
+                reference = initial.pixels.copy()
+                rois = choose_rois(reference,args.roi,names)
+                write_tiff(out/"reference.tif",reference,m)
+                write_png(out/"reference-rois.png",draw_boxes(reference,rois,names),m)
+            run.setdefault("initial_camera",m)
+            run.update(scene=scene,expected_scene_code=args.expect_scene,status="running")
             run["rois"] = dict(zip(names,rois,strict=True))
             if args.fixed_profile:
                 run["white_balance_profiles"] = [white_balance_codes(m)]
-            write_png(out/"reference-rois.png",draw_boxes(reference,rois,names),m)
             write_json(out/"run.json",run)
             try:
                 labels = ["unfiltered-start",*(f"{wavelength}nm" for wavelength in wavelengths),"unfiltered-end"]
                 for label in labels:
+                    if any(b["label"]==label and b["status"]=="complete" for b in run["bands"]):
+                        continue
                     message = f"Set the filter to {label} while keeping the flake and aperture fixed."
                     if label.endswith("nm"):
                         message += " Enter the filter part number or other edge markings if visible."
                     marking = pause(message)
                     sleep(.75)
-                    band = dict(label=label,status="running",filter_marking_operator_recorded=marking or None)
+                    verify()
+                    attempt = f"{label}-{uuid4().hex[:8]}"
+                    band = dict(label=label,status="running",attempt=attempt,filter_marking_operator_recorded=marking or None)
                     run["bands"].append(band)
+                    write_json(out/"run.json",run)
                     try:
                         summary.extend(acquire_band(stationary,out,label,reference,rois,band,
                                                     names=names,fixed=args.fixed_profile,
                                                     maximum=round(args.maximize_ms*1000) if args.maximize_ms else None,
-                                                    light_frames=args.frames))
+                                                    light_frames=args.frames,attempt=attempt))
                     except ValueError as exc:
                         band.update(status="rejected",reason=str(exc))
+                    verify()
                     write_json(out/"run.json",run)
                     write_summary(out/"band-summary.csv",summary)
                     print(label,band["status"],
@@ -494,7 +552,8 @@ def main(argv=None):
                     print("Camera settings restoration could not be verified.",flush=True)
                     raise
         run["unfiltered_start_end"] = unfiltered_check(summary)
-        run["status"] = "complete"
+        run["status"] = ("complete" if all(any(b["label"]==label and b["status"]=="complete" for b in run["bands"])
+                                         for label in labels) else "partial")
     except BaseException as exc:
         run.update(status="stopped",reason=f"{type(exc).__name__}: {exc}")
         raise

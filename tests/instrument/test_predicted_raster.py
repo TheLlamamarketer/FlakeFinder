@@ -7,6 +7,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 import cv2
+import tifffile
 
 from flakefinder.workflows import friday, predicted_raster as raster
 from flakefinder.workflows import focus_experiment, recover_scan
@@ -17,6 +18,30 @@ from flakefinder.analysis.monday_products import main as products
 from flakefinder.workflows.monday_focus import main as focus
 from flakefinder.workflows import monday_campaign as campaign
 from flakefinder.hardware.camera import Frame
+
+
+@pytest.mark.parametrize("level", [1, 5])
+def test_scan_tile_storage_roundtrip_and_clipping_fallback(tmp_path, level):
+    metadata = dict(exposure_mode=2, trigger_mode=0, exposure_us=14000, sdk_image_info_hex="00"*256)
+    a = Frame(np.full((32, 32, 3), 80, np.uint8), dict(metadata, frame_number=1))
+    b = Frame(a.pixels.copy(), dict(metadata, frame_number=2))
+    b.pixels[12:20, 12:20] = 82
+    storage = dict(zstd_level=level, average=True)
+    names, _, report = raster.save_scan_tile(tmp_path, [a, b], storage)
+    assert names == ["rgb_mean.tif"] and report["status"] == "averaged"
+    expected = a.pixels.copy()
+    expected[12:20, 12:20] = 81
+    np.testing.assert_array_equal(read_image(tmp_path/names[0]), expected)
+    with tifffile.TiffFile(tmp_path/names[0]) as tif:
+        page = tif.pages[0]
+        assert int(page.compression) == 50000 and int(page.predictor) == 2
+        assert json.loads(page.description)["source_frames"] == [a.metadata, b.metadata]
+    a.pixels[:1, :, 0] = 255
+    b.pixels[:1, :, 0] = 255
+    names, _, report = raster.save_scan_tile(tmp_path, [a, b], storage, stem="clipped")
+    assert report["status"] == "originals_kept" and report["quality"]["stable"]
+    for name, frame in zip(names, (a, b), strict=True):
+        np.testing.assert_array_equal(read_image(tmp_path/name), frame.pixels)
 
 
 @pytest.mark.parametrize("side_bias", [False, True])
@@ -148,6 +173,8 @@ def test_monday_plan_pilot_resume_products_and_validation(tmp_path, monkeypatch)
     assert run["status"] == "complete"
     assert len(run["tiles"]) == len(run["plan"]["sites"])
     assert all(len(set(f["frame_number"] for f in row["frames"])) == 2 for row in run["tiles"])
+    assert run["plan"]["tile_storage"] == {"zstd_level": 5, "average": True}
+    assert all(len(row["images"]) == 1 and row["averaging"]["status"] == "averaged" for row in run["tiles"])
     figures = tmp_path/"figures"
     products(["raster",str(out),str(figures),"--full-png"])
     assert (figures/"registered/mosaic.png").is_file()
@@ -180,7 +207,8 @@ def test_monday_plan_pilot_resume_products_and_validation(tmp_path, monkeypatch)
     monkeypatch.setattr(scope,"fresh_frame",profile_capture)
     # Exercise an existing approved-plan format retained for reproducibility.
     variant_plan = raster.read_recipe(plan)
-    variant_plan.update(speed_baseline=raster.approval(variant_plan), sites=variant_plan["sites"][:12],
+    variant_plan.pop("tile_storage")
+    variant_plan.update(speed_baseline=run["approval"], sites=variant_plan["sites"][:12],
                         capture_guard="pinned", retry_unstable_pair=True)
     pair_checks = []
     def quality(first,second):

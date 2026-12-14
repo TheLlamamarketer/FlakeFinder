@@ -26,7 +26,7 @@ from PyQt6.QtWidgets import (
 from flakefinder.calibration.config import NIKON_Z_UNITS_PER_UM
 from flakefinder.imaging.focus import METRICS, score
 from flakefinder.hardware.camera import white_balance_codes
-from flakefinder.imaging.images import new_run_directory, write_json
+from flakefinder.imaging.images import new_run_directory, write_json, write_tiff
 from flakefinder.calibration.imaging_profile import matched_objective_exposure
 from flakefinder.diagnostics.lab_support import Evidence, error_detail
 from flakefinder.ui.live_view import (
@@ -426,6 +426,8 @@ class Viewer(QWidget):
         self.save_button.setObjectName("save")
         self.save_button.setToolTip("Save the displayed frame at its original resolution and bit depth (S)")
         layout.addWidget(self.save_button)
+        layout.addWidget(button("Record perimeter point…", self.record_perimeter))
+        layout.addWidget(button("Review or remove perimeter point…", self.review_perimeter))
         actions = QHBoxLayout()
         self.pause_button = button("Pause preview", self.toggle_pause, enabled=False)
         self.pause_button.setToolTip("Pause or resume the preview (Space)")
@@ -859,6 +861,61 @@ class Viewer(QWidget):
         self.center = (x, y)
         self.reset_focus()
         self.render()
+
+    def record_perimeter(self):
+        pose = self.stage.snapshot() if self.stage else None
+        bounds = self.args.z_bounds
+        if (self.frame is None or self.paused or pose is None or not bounds or pose.get("z_um") is None
+                or not bounds[0] <= pose["z_um"] <= bounds[1] or pose.get("xy_native") is None
+                or pose.get("objective_magnification") != 50 or pose.get("optics",{}).get("observation_mode") != 1
+                or pose.get("rotary_dim_code") not in (2,3) or pose.get("rotation_native") is None):
+            self.message.setText("Use live 50× brightfield with verified Z clearance and a fresh stage readback.")
+            return
+        frame = self.frame
+        path = self.directory/"surface-survey.json"
+        survey = json.loads(path.read_bytes()) if path.is_file() else None
+        side, accepted = QInputDialog.getItem(self, "Perimeter point", "Edge side", ["left","right","top","bottom"], 0, False)
+        if not accepted:
+            return
+        if survey is None:
+            mounting, accepted = QInputDialog.getText(self, "Surface survey", "Physical mounting ID or specimen label")
+            if not accepted or not mounting.strip():
+                return
+            survey = dict(method="perimeter", mounting_label=mounting.strip(), points=[], z_bounds_um=list(bounds),
+                          stage_rotation_deg=pose["rotation_native"], stage_rotation_unit_code=pose["rotary_dim_code"])
+        if (survey["stage_rotation_unit_code"] != pose["rotary_dim_code"] or
+                abs(survey["stage_rotation_deg"]-pose["rotation_native"]) > .02 or survey["z_bounds_um"] != list(bounds)):
+            self.message.setText("Rotation or Z clearance differs from the saved survey. Start a new viewer survey.")
+            return
+        from uuid import uuid4
+        image = f"perimeter-{side}-{uuid4().hex[:8]}.tif"
+        entry = dict(side=side,xy_mm=pose["xy_native"],z_um=pose["z_um"],stage=pose,
+                     image=image,timestamp=datetime.now().astimezone().isoformat())
+        try:
+            write_tiff(self.directory/image, frame.pixels, dict(camera=frame.metadata, point=entry), zstd_level=1)
+            survey["points"].append(entry)
+            write_json(path,survey)
+        except (OSError,ValueError) as exc:
+            self.message.setText(f"Surface point save failed: {exc}")
+            return
+        self.message.setText(f"Recorded {side} point {len(survey['points'])}. Survey: {path}")
+
+    def review_perimeter(self):
+        path = self.directory/"surface-survey.json"
+        if not path.is_file():
+            self.message.setText("No perimeter points recorded in this viewer session.")
+            return
+        survey = json.loads(path.read_bytes())
+        labels = [f"{i+1}: {p['side']} at {p['xy_mm']}, Z {p['z_um']:.2f} µm"
+                  for i,p in enumerate(survey["points"])]
+        if not labels:
+            return
+        chosen, accepted = QInputDialog.getItem(self, "Review perimeter", "Select a point to remove from the fit, or Cancel", labels, 0, False)
+        if accepted:
+            point = survey["points"].pop(labels.index(chosen))
+            survey.setdefault("removed_points", []).append(point)
+            write_json(path,survey)
+            self.message.setText("Point removed from the survey. Its native image is preserved.")
 
     def snapshot(self):
         if self.frame is None or self.closing or self.restarting or self.save_thread is not None:

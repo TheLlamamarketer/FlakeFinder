@@ -3,6 +3,7 @@ from unittest.mock import Mock, call
 
 import numpy as np
 import pytest
+import tifffile
 
 from flakefinder import cli
 from flakefinder.hardware import camera, probing
@@ -19,7 +20,7 @@ def synthetic_frame(scene, gain=200):
 
 @pytest.mark.parametrize(("scenes", "count", "options", "saved", "requested", "error"), [
     ([80], 1, {}, 1, [], None),
-    ([80], 1, {"archive_png": False}, 1, [], None),
+    ([80], 1, {"archive_png": True}, 1, [], None),
     ([16, 80], 1, {}, 1, [80], None),
     ([16, 16], 1, {}, 0, [80], "Expected linear scene code 80, received 16"),
     ([80, 16], 2, {}, 1, [], "Expected linear scene code 80, received 16"),
@@ -39,12 +40,16 @@ def test_capture_checks_delivered_scene_before_saving(
     else:
         cli.capture(tmp_path, count, 1, **options)
     assert device.set_scene.call_args_list == [call(code) for code in requested]
-    suffix = "tif" if error or options.get("archive_png") is False else "png"
+    suffix = "png" if not error and options.get("archive_png") else "tif"
     assert len(list(tmp_path.glob(f"*.{suffix}"))) == saved
     if suffix == "png":
         assert not list(tmp_path.glob("*.tif"))
-    elif options.get("archive_png") is False:
+    elif not options.get("archive_png"):
         assert not list(tmp_path.glob("*.png"))
+        for path in tmp_path.glob("*.tif"):
+            with tifffile.TiffFile(path) as tif:
+                assert int(tif.pages[0].compression) == 50000
+                assert int(tif.pages[0].predictor) == 2
     else:
         assert not (tmp_path/"PNG_CONVERSION/images.json").exists()
     assert len(list(tmp_path.glob("*.json"))) == saved
@@ -95,7 +100,7 @@ def test_capture_preserves_tiff_if_background_verification_fails(tmp_path, monke
     device.fresh_frame.return_value = frame
     monkeypatch.setattr(camera, "NikonCamera", lambda *args, **kwargs: nullcontext(device))
     monkeypatch.setattr(capture_archive, "convert_frame", Mock(side_effect=OSError("cannot verify PNG")))
-    cli.capture(tmp_path, 1, 1)
+    cli.capture(tmp_path, 1, 1, archive_png=True)
     np.testing.assert_array_equal(read_image(tmp_path/"frame_0001.tif"), frame.pixels)
     assert not list(tmp_path.glob("*.png"))
     assert "cannot verify PNG" in capsys.readouterr().out
@@ -128,6 +133,6 @@ def test_capture_encodes_first_frame_while_next_frame_is_being_acquired(tmp_path
     monkeypatch.setattr(camera, "NikonCamera", lambda *args, **kwargs: nullcontext(device))
     monkeypatch.setattr(capture_archive, "convert_frame", convert)
 
-    cli.capture(tmp_path, 2, 1)
+    cli.capture(tmp_path, 2, 1, archive_png=True)
     assert len(list(tmp_path.glob("*.png"))) == 2
     assert not list(tmp_path.glob("*.tif"))

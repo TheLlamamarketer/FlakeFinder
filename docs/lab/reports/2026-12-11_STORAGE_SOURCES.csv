@@ -1,0 +1,8 @@
+objective,experiment,aperture_mm,source
+5,overview-substrate,,2026-12-11/research/2026-12-11/mounts/cross-chip/cross-chip-4dc941969fb6/overview/tile-012-24c67a.tif
+5,overview-cross-chip,,2026-12-11/research/2026-12-11/mounts/cross-chip/cross-chip-4dc941969fb6/overview/tile-069-26cd4a.tif
+50,patterned-gold,2,2026-12-11/research/2026-12-11/wide-defocus/cross-wide/01-aperture-2-a0643fba/surface-first.tif
+50,patterned-gold,8.5,2026-12-11/research/2026-12-11/wide-defocus/cross-wide/02-aperture-8.5-807b1c0a/surface-first.tif
+50,wse2-flake-field,8.5,2026-12-11/research/2026-12-11/diffraction/multilayer-boundary/02-aperture-8.5-d3735c65/diffraction/full_0000.tif
+50,wse2-flake-field,2.4,2026-12-11/research/2026-12-11/diffraction/multilayer-boundary/03-aperture-2.4-0ba69401/diffraction/full_0000.tif
+50,wse2-flake-field,1.2,2026-12-11/research/2026-12-11/layers/multilayer-aperture/03-aperture-1.2-a5c62637/observation.tif
