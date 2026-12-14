@@ -1,5 +1,6 @@
 """Run reviewed research mosaics and centered flat-field validation dithers."""
 import argparse
+from pathlib import Path
 import time
 import uuid
 
@@ -17,6 +18,23 @@ from flakefinder.runtime import attended, checkpoint, event, observed, progress
 from flakefinder.workflows import optical_research as research
 from flakefinder.workflows.predicted_raster import grid, save_scan_tile
 from flakefinder.workflows.research_mount import FRAME_WH, active_mount, input_values, limit_axis, prediction, rectangle
+from flakefinder.workspace import roots
+
+
+def verified_matrix(objective, slot, frame_wh, path=None):
+    history = roots()["history"]
+    paths = [path] if path else [history/"2026-11-30/objectives.json", history/"2026-11-27/optics-primary/objectives.json"]
+    for candidate in paths:
+        if not candidate.is_file():
+            continue
+        record = research.read(candidate).get("objectives",{}).get(str(objective),{})
+        if record.get("ready") and record.get("slot") == slot and record.get("frame_wh") == list(frame_wh):
+            matrix = np.asarray(record["pixel_to_stage_um"],float)
+            centering_move([0,0],matrix)
+            return matrix,str(candidate)
+    if path:
+        raise ValueError("Calibration does not qualify this objective slot and native frame size")
+    return None,None
 
 
 def targets(center, matrix, frame_wh, size, flat, objective=50):
@@ -72,7 +90,7 @@ def acquire(args, recovery, *, flat=False):
     event("dataset_destination", path=str(out))
     attempt = out / f"attempt-{uuid.uuid4().hex[:8]}"
     attempt.mkdir()
-    with research.instruments(objective, with_camera=True, with_xy=True) as (camera, z, pose, _, xy):
+    with research.instruments(objective, with_camera=True, with_xy=True) as (camera, z, pose, verify_objective, xy):
         start = pose()
         if previous:
             research.check_xy(start, previous["plan"]["start"])
@@ -101,9 +119,12 @@ def acquire(args, recovery, *, flat=False):
         if source_route:
             plan = source_route["plan"]
             matrix = np.asarray(plan["pixel_to_stage_um"])
+            matrix_source = plan.get("matrix_source")
         else:
-            matrix = input_values(f"Enter the verified {objective}x pixel-to-stage matrix in micrometers per pixel "
-                                  "as M00 M01 M10 M11. Use the same native camera field.", 4).reshape(2, 2)
+            matrix,matrix_source = verified_matrix(objective,verify_objective()[0],frame_wh,getattr(args,"calibration",None))
+            if matrix is None:
+                matrix = input_values(f"No matching saved {objective}x calibration. Enter a verified native matrix "
+                                      "in micrometers per pixel as M00 M01 M10 M11.",4).reshape(2,2)
         centering_move([0, 0], matrix)
         points = targets(np.asarray(start["stage_mm"]), matrix, frame_wh, args.size_um, flat, objective)
         points = [(row, target.tolist()) for row, target in points]
@@ -144,7 +165,7 @@ def acquire(args, recovery, *, flat=False):
                     if not (out / frame).is_file():
                         raise RuntimeError(f"Missing original from completed tile: {frame}")
         plan = dict(start=start, sites=points, pixel_to_stage_um=matrix.tolist(), recipe=dict(frame_wh=frame_wh.tolist()),
-                    parcentric_vs_50_um=[0., 0.], overlap=.25)
+                    parcentric_vs_50_um=[0., 0.], overlap=.25, matrix_source=matrix_source)
         run = previous or dict(status="incomplete", configuration=configured, plan=plan, tiles=[],
                                settings=settings, recovery=recovery, attempts=[], revision=research.repository_revision())
         if storage:
@@ -316,6 +337,7 @@ def main(argv=None):
     cli.add_argument("--keep-frames", action="store_true", help="Save separate TIFFs instead of averaging the two tile frames")
     cli.add_argument("--frozen", action="store_true", help="Freeze the qualified surface and route Z after one pre-scan reference")
     cli.add_argument("--match", help="Reuse the exact grid and calibration of a completed mosaic at this objective")
+    cli.add_argument("--calibration",type=Path,help="Verified objectives.json; otherwise use the archived calibration")
     cli.add_argument("--dry-run", action="store_true")
     args = cli.parse_args(argv)
     research.check_id(args.site)
@@ -338,6 +360,8 @@ def main(argv=None):
         recovery += " --frozen"
     if args.match:
         recovery += f" --match {args.match}"
+    if args.calibration:
+        recovery += f' --calibration "{args.calibration}"'
     if args.dry_run:
         print(dict(recovery=recovery, overlap=.25, frames_per_tile=2, verified_at_runtime="mount, pose, optics, route"))
         return 0

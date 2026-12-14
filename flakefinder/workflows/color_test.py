@@ -429,6 +429,7 @@ def main(argv=None):
                 mode.add_argument("--specimen", required=True)
                 mode.add_argument("--dark-reference", action="store_true", help="Include digital zero in the dark temporal moments")
                 mode.add_argument("--tiff-level", type=int, choices=(1,5), default=1)
+                mode.add_argument("--rate-report", type=Path, help="Write the result of a 10-second uncapped qualification")
             elif name in ("white-balance", "exposure", "dark"):
                 mode.add_argument("--frames", type=int, choices=range(2, 17), default=3, metavar="2–16")
             else:
@@ -472,6 +473,9 @@ def main(argv=None):
     if args.command == "high-snr" and (args.expect_scene != "linear" or not 0 <= args.fps <= 30
             or args.save_every < 1 or args.frames is not None and args.frames < 1):
         parser.error("High-SNR capture requires Linear mode and valid rate/retention limits")
+    if args.command == "high-snr" and args.rate_report and (args.duration != 10 or args.fps != 0
+            or args.frames is not None or args.save_every != 1 or args.native_roi is not None):
+        parser.error("A rate report requires a 10-second uncapped, full-frame burst retaining every image")
     if (args.flake_roi is None) != (args.substrate_roi is None):
         parser.error("Supply both ROI boxes or omit both")
     if args.command == "burst-review":
@@ -607,6 +611,12 @@ def main(argv=None):
                     retain=args.save_every,roi=args.native_roi if extended else None,
                     include_floor=extended and args.dark_reference, level=args.tiff_level if extended else 1,
                     context=setup, verify=verify)
+            if extended and args.rate_report:
+                report = result["burst"]
+                if "suggested_sustained_fps" not in report:
+                    raise RuntimeError("The writer qualification did not retain enough frames")
+                write_json(args.rate_report,dict(report,source=str(out)))
+                print(f"Suggested sustained cap: {report['suggested_sustained_fps']:g} fps",flush=True)
             if not extended:
                 rows = [json.loads(line) for line in (out/"frames.jsonl").read_text(encoding="utf-8").splitlines()]
                 result["settings"] = [dict(frames=[dict(r,image=r["path"]) for r in rows])]

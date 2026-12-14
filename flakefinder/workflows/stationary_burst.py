@@ -21,6 +21,9 @@ class PixelMoments:
         self.mean = np.zeros(shape, np.float32)
         self.m2 = np.zeros_like(self.mean)
         self.count = np.zeros(shape, np.uint32)
+        self.unconditional_mean = np.zeros_like(self.mean)
+        self.unconditional_m2 = np.zeros_like(self.mean)
+        self.samples = 0
         self.floor = np.zeros(3, np.int64)
         self.ceiling = np.zeros(3, np.int64)
         self.include_floor = include_floor
@@ -28,6 +31,7 @@ class PixelMoments:
     def add(self, pixels):
         if pixels.dtype != np.uint8 or pixels.shape != self.mean.shape:
             raise ValueError("Burst requires a fixed native RGB24 frame shape")
+        self.samples += 1
         for start in range(0, len(pixels), 64):
             sl = slice(start, start+64)
             chunk = pixels[sl]
@@ -39,6 +43,10 @@ class PixelMoments:
             delta = np.where(valid, chunk-mean, 0)
             mean += delta/np.maximum(count, 1)
             self.m2[sl] += delta*(chunk-mean)
+            full = self.unconditional_mean[sl]
+            delta = chunk-full
+            full += delta/self.samples
+            self.unconditional_m2[sl] += delta*(chunk-full)
 
     def write(self, output):
         variance = np.full_like(self.m2, np.nan)
@@ -48,7 +56,11 @@ class PixelMoments:
             np.divide(self.m2[sl], np.maximum(count, 1)-1, out=variance[sl], where=count > 1)
         valid = self.count > 0
         self.mean[~valid] = np.nan
+        full_variance = (self.unconditional_m2/(self.samples-1) if self.samples > 1
+                         else np.full_like(self.unconditional_mean, np.nan))
         np.savez(output, mean_dn=self.mean, sample_variance_dn2=variance,
+                 unconditional_mean_dn=self.unconditional_mean,
+                 unconditional_sample_variance_dn2=full_variance, unconditional_samples=self.samples,
                  sample_std_dn=np.sqrt(variance), sample_count=self.count, valid=valid)
 
 
@@ -74,7 +86,7 @@ def acquire_burst(camera, directory, first, guard, *, duration, limit=None, fps=
                   duration_s=duration, frame_limit=limit, rate_cap_fps=fps, retained_every=retain,
                   roi_xywh=roi, include_floor=include_floor, compression=dict(codec="zstd", level=level, predictor=2), queue_limit=depth,
                   received=0, analyzed=0, saved=0, intentionally_not_saved=0, missing_camera_ids=0,
-                  dropped=0, failed=0, maximum_pending=0, backlog_wait_s=0., bytes=0, writer_s=0.)
+                  dropped=0, failed=0, maximum_pending=0, backlog_wait_s=0., backlog_blocks=0, bytes=0, writer_s=0.)
     process = psutil.Process()
     start_rss = process.memory_info().rss
     result["rss_start_bytes"] = result["rss_sampled_peak_bytes"] = start_rss
@@ -131,6 +143,8 @@ def acquire_burst(camera, directory, first, guard, *, duration, limit=None, fps=
                                               (duration is not None and perf_counter()-start >= duration)):
                         break
                     if len(pending) >= depth:
+                        if not pending[0][0].done():
+                            result["backlog_blocks"] += 1
                         before = perf_counter()
                         failure = finish()
                         result["backlog_wait_s"] += perf_counter()-before
@@ -195,8 +209,13 @@ def acquire_burst(camera, directory, first, guard, *, duration, limit=None, fps=
                           floor_counts=moments.floor.tolist(), ceiling_counts=moments.ceiling.tolist())
             if result["received"] and capture_elapsed:
                 result["accepted_fps"] = (result["received"]-result["dropped"])/capture_elapsed
+                result["saved_fps"] = result["saved"]/result["elapsed_s"]
             if result["writer_s"]:
                 result["consumer_fps"] = result["analyzed"]/result["writer_s"]
+            if fps == 0 and result["status"] == "complete" and result["saved"] >= 5 and retain == 1:
+                # The observed producer and consumer rates both bound the later run.
+                limit_fps = .8 * min(result["accepted_fps"],result["consumer_fps"],30.)
+                result["suggested_sustained_fps"] = max(.01, int(limit_fps*100)/100)
             if result["analyzed"]:
                 try:
                     temporary = directory/"temporal-moments.partial.npz"

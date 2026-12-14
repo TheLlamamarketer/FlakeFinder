@@ -390,8 +390,13 @@ def unfiltered_check(rows):
             continue
         if "substrate_rate_dn_per_ms" in start:
             rate = 100*(end["substrate_rate_dn_per_ms"]/start["substrate_rate_dn_per_ms"]-1)
-            gap = max(abs(end[key]-start[key]) for key in start
-                      if key.endswith("_pct") and key.removesuffix("_pct") in ROI_NAMES+ISOLATED_ROIS)
+            differences = [abs(end[f"{name}_pct"]-start[f"{name}_pct"])
+                           for key in start if key.endswith("_repeat_se_pp")
+                           for name in [key.removesuffix("_repeat_se_pp")]
+                           if start.get(f"{name}_pct") is not None and end.get(f"{name}_pct") is not None]
+            if not differences:
+                continue
+            gap = max(differences)
         else:
             rate = 100*(end["wb100_substrate_rate_dn_per_ms"]/start["wb100_substrate_rate_dn_per_ms"]-1)
             gap = end["wb100_bilayer_minus_mono_pp"]-start["wb100_bilayer_minus_mono_pp"]
@@ -410,6 +415,10 @@ def main(argv=None):
     parser.add_argument("--illumination",required=True,help="Record illuminator and aperture")
     parser.add_argument("--pose",nargs=4,type=float,metavar=("X_MM","Y_MM","Z_UM","R"),help="Legacy operator readback; otherwise measure pose on the microscope")
     parser.add_argument("--specimen",help="Physical specimen ID")
+    parser.add_argument("--mounting-id",help="Physical mounting identifier")
+    parser.add_argument("--oxide-nm",type=float)
+    parser.add_argument("--oxide-source",choices=("nominal","confirmed"))
+    parser.add_argument("--layer-labels",nargs="+",help="Verified terrace labels; then select two bare-oxide references")
     parser.add_argument("--filter-placement",help="Physical location of the filters in the optical path")
     parser.add_argument("--resume",type=Path,help="Resume unfinished bands in the same spectrum directory")
     parser.add_argument("--rotation-code",type=int,help="Rotary readback unit code")
@@ -425,7 +434,15 @@ def main(argv=None):
     parser.add_argument("--roi",action="append",type=int,nargs=4,metavar=("X","Y","W","H"),
                         help="Give boxes in specimen then bare-left, bare-right order, or select them interactively")
     args = parser.parse_args(argv)
-    names = ISOLATED_ROIS if args.isolated else ROI_NAMES
+    if (args.oxide_nm is None) != (args.oxide_source is None) or (args.oxide_nm is not None and
+            (not np.isfinite(args.oxide_nm) or args.oxide_nm <= 0)):
+        parser.error("Provide a positive oxide thickness and its evidence status together")
+    if args.layer_labels and (args.isolated or not args.fixed_profile or
+            len(set(args.layer_labels)) != len(args.layer_labels) or
+            set(args.layer_labels) & {"substrate_left","substrate_right"}):
+        parser.error("Use unique layer labels with --fixed-profile; two substrate references are added automatically")
+    names = (*args.layer_labels,"substrate_left","substrate_right") if args.layer_labels else (
+        ISOLATED_ROIS if args.isolated else ROI_NAMES)
     if args.isolated and not args.fixed_profile:
         parser.error("Use --fixed-profile for an isolated candidate")
     if args.maximize_ms is not None and (not args.fixed_profile or not 1 <= args.maximize_ms <= 1000):
@@ -449,11 +466,14 @@ def main(argv=None):
                illumination_operator_recorded=args.illumination,
                coordinates="native pixels, top left",white_balance_profiles=WB,bands=[],
                specimen=args.specimen, filter_placement=args.filter_placement, nominal_filter_fwhm_nm=20,
+               mounting_id=args.mounting_id, oxide_nm=args.oxide_nm, oxide_source=args.oxide_source,
                measurement="band-integrated relative reflected signal versus bare SiO2")
     summary = []
     signature = dict(wavelengths=wavelengths, illumination=args.illumination, specimen=args.specimen,
                      filter_placement=args.filter_placement, fixed=args.fixed_profile, names=list(names),
                      maximum_ms=args.maximize_ms, frames=args.frames, scene=args.expect_scene)
+    if args.mounting_id is not None or args.oxide_nm is not None:
+        signature.update(mounting_id=args.mounting_id,oxide_nm=args.oxide_nm,oxide_source=args.oxide_source)
     if args.resume:
         import json
         run = json.loads((out/"run.json").read_bytes())

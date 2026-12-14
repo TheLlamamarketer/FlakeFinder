@@ -642,6 +642,91 @@ def initialize(args):
     return 0
 
 
+def acquire_interior_grid(args):
+    from flakefinder.calibration.map_recipe import example, prepare, window
+    from flakefinder.hardware.camera import require_scene
+    from flakefinder.workflows.recover_map import devices
+    from flakefinder.workflows.recover_scan import collect
+    from flakefinder.workflows.research_mosaic import verified_matrix
+
+    mount = active_mount(args.campaign,args.mount)
+    taught = research.read(args.interior_grid)
+    if (taught["rotation"][1] != mount["rotation_unit"] or
+            abs(taught["rotation"][0]-mount["rotation"]) > .02):
+        raise ValueError("The taught cross grid has a different mounting rotation")
+    if not all(name in taught for name in ("origin","row","column")):
+        raise ValueError("Teach the origin and both far crosses in the manual viewer")
+    edges = [np.asarray(taught[k]["xy_mm"]) for k in ("origin","column","row")]
+    origin, column, row = edges
+    matrix, source = verified_matrix(50,4,FRAME_WH,args.calibration)
+    if matrix is None:
+        raise ValueError("The 50× interior route needs a saved verified calibration")
+    size = args.grid_size
+    scope = mount["optical_focus"]["50:1"]
+    lo = max(taught["z_bounds_um"][0],scope["z_bounds_um"][0])
+    hi = min(taught["z_bounds_um"][1],scope["z_bounds_um"][1])
+    cfg = dict(example(50),rows=size,columns=size,origin_mm=origin.tolist(),
+               column_neighbor_mm=(origin+(column-origin)/(size-1)).tolist(),
+               row_neighbor_mm=(origin+(row-origin)/(size-1)).tolist(),pixel_to_stage_um=matrix.tolist(),
+               xy_bounds_mm=mount["xy_bounds_mm"],z_bounds_um=[lo,hi],seed_z_um=taught["origin"]["z_um"],
+               stage_rotation_deg=mount["rotation"],stage_rotation_unit_code=mount["rotation_unit"])
+    objective,sites,radius = prepare(cfg,args.interior_grid.parent)
+    for site in sites:
+        pose = dict(stage_mm=[site["x_um"]/1000,site["y_um"]/1000],stage_rotation_deg=mount["rotation"],
+                    stage_rotation_unit_code=mount["rotation_unit"])
+        site["seed_z_um"] = prediction(mount,pose,50,1)["predicted_z_um"]
+        window(site["seed_z_um"],cfg["coarse_half_um"],cfg["coarse_step_um"],(lo,hi))
+    center = next(s for s in sites if s["row"]==s["column"]==size//2)
+    sites = [dict(center,id="central_before"),*sites,dict(center,id="central_after")]
+    if args.dry_run:
+        print(dict(sites=sites,calibration=source,z_bounds_um=[lo,hi]))
+        return 0
+    if not attended():
+        raise RuntimeError("Launch the holdout grid through the attended service")
+    output = record_path(args.campaign,args.mount).parent/mount["id"]/f"interior-grid-{uuid.uuid4().hex[:8]}"
+    output.mkdir()
+    comparisons = [research.read(p) for p in (output.parent/"surface-comparisons").glob("*/surface.json")]
+    write_json(output/"frozen-models.json",dict(active=mount,comparisons=comparisons,taught=taught,calibration=source))
+    with devices(cfg,None,True) as (camera,xy,z,verify,slot):
+        if slot != 4 or (imaging_optics(z.owner) or {}).get("observation_mode") != 1:
+            raise RuntimeError("Verify the calibrated 50× brightfield objective")
+        require_scene(camera.fresh_frame().metadata,80)
+        run = collect(cfg,objective,sites,min(radius,75.),output,camera,xy,z,verify,slot)
+    measurements = []
+    for site in run["sites"]:
+        if site["status"]!="accepted":
+            continue
+        xy = np.asarray(site["cross_xy_um"])/1000
+        for model in (mount,*comparisons):
+            hull = np.asarray(model["coverage"])
+            rows = model.get("surface_sites",[])
+            taught_xy = [r.get("xy_mm",r.get("xy")) for r in rows]
+            if model.get("manual_anchor"):
+                taught_xy.append(model["manual_anchor"]["xy_mm"])
+            entry = dict(site=site["id"],model=model.get("label","active"),xy_mm=xy.tolist(),measured_um=site["height_um"])
+            if np.any(hull[:,:2]@xy+hull[:,2] >= -1e-8):
+                entry["status"] = "outside_interior_hull"
+            elif any(p is not None and np.linalg.norm(xy-p)<=2*XY_TOL_MM for p in taught_xy):
+                entry["status"] = "training_position"
+            else:
+                surface = model["surface"]
+                estimate = float(np.r_[xy-surface["origin_xy"],1]@surface["coefficients"])
+                entry.update(status="independent",predicted_um=estimate,residual_um=site["height_um"]-estimate)
+            measurements.append(entry)
+    summaries = []
+    for model in (mount,*comparisons):
+        label = model.get("label","active")
+        residuals = [row["residual_um"] for row in measurements
+                     if row["model"] == label and row["status"] == "independent"
+                     and row["site"] not in ("central_before","central_after")]
+        summaries.append(dict(model=label, independent_sites=len(residuals),
+                              rms_um=float(np.sqrt(np.mean(np.square(residuals)))) if residuals else None))
+    enough_sites = all(summary["independent_sites"] >= size**2 for summary in summaries)
+    write_json(output/"holdouts.json",dict(measurements=measurements,models=summaries,requested_sites=size**2))
+    print(output)
+    return 0 if run["status"]=="complete" and enough_sites else 2
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("mount", choices=("cross-chip", "flake-chip"))
@@ -652,8 +737,13 @@ def main(argv=None):
     selection = cli.add_mutually_exclusive_group()
     selection.add_argument("--manual-survey", type=Path, help="Register recorded 50x manual focus poses without motion")
     selection.add_argument("--automatic", action="store_true", help="Run the separate automatic-edge experiment")
+    selection.add_argument("--interior-grid",type=Path,help="Measure an independent viewer-taught interior grid")
+    cli.add_argument("--grid-size",type=int,choices=(3,5),default=3)
+    cli.add_argument("--calibration",type=Path,help="Verified objectives.json for the interior grid")
     cli.add_argument("--dry-run", action="store_true")
     args = cli.parse_args(argv)
+    if args.interior_grid:
+        return acquire_interior_grid(args)
     if args.manual_survey:
         return register_manual(args)
     if not args.automatic:

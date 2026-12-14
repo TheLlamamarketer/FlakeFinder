@@ -427,6 +427,7 @@ class Viewer(QWidget):
         self.save_button.setToolTip("Save the displayed frame at its original resolution and bit depth (S)")
         layout.addWidget(self.save_button)
         layout.addWidget(button("Record perimeter point…", self.record_perimeter))
+        layout.addWidget(button("Teach interior cross grid…", self.record_cross_grid))
         layout.addWidget(button("Review or remove perimeter point…", self.review_perimeter))
         actions = QHBoxLayout()
         self.pause_button = button("Pause preview", self.toggle_pause, enabled=False)
@@ -861,6 +862,30 @@ class Viewer(QWidget):
         self.center = (x, y)
         self.reset_focus()
         self.render()
+
+    def record_cross_grid(self):
+        pose = self.stage.snapshot() if self.stage else None
+        bounds = self.args.z_bounds
+        if (not pose or not bounds or pose.get("objective_magnification") != 50
+                or pose.get("optics",{}).get("observation_mode") != 1 or pose.get("rotary_dim_code") not in (2,3)
+                or pose.get("xy_native") is None or pose.get("z_um") is None
+                or not bounds[0] <= pose["z_um"] <= bounds[1]):
+            self.message.setText("Center a cross at 50× brightfield with verified Z clearance and a fresh stage readback.")
+            return
+        labels = {"Origin cross":"origin", "Far cross in same row":"column", "Far cross in same column":"row"}
+        label, accepted = QInputDialog.getItem(self,"Teach interior cross grid","Centered cross",list(labels),0,False)
+        if not accepted:
+            return
+        path = self.directory/"interior-grid.json"
+        grid = json.loads(path.read_bytes()) if path.is_file() else {}
+        rotation = [pose["rotation_native"],pose["rotary_dim_code"]]
+        if grid and (grid["rotation"] != rotation or grid["z_bounds_um"] != list(bounds)):
+            self.message.setText("Rotation or clearance changed. Teach all three crosses in a fresh viewer session.")
+            return
+        grid.update(rotation=rotation,z_bounds_um=list(bounds))
+        grid[labels[label]] = dict(xy_mm=pose["xy_native"],z_um=pose["z_um"])
+        write_json(path,grid)
+        self.message.setText(f"Recorded {label}. Grid file: {path}")
 
     def record_perimeter(self):
         pose = self.stage.snapshot() if self.stage else None

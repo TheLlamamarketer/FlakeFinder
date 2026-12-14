@@ -41,7 +41,8 @@ def test_mount_prediction_and_route_validation():
     assert len(research_mosaic.targets(*args, [500.,500.], False)) > 1
 
 
-def test_normal_cli_registers_manual_surface_without_automatic_initialization(tmp_path, monkeypatch):
+def test_normal_cli_registers_manual_surface_without_automatic_initialization(tmp_path, monkeypatch, capsys):
+    from ast import literal_eval
     from types import SimpleNamespace
     from flakefinder.cli import main
 
@@ -58,6 +59,26 @@ def test_normal_cli_registers_manual_surface_without_automatic_initialization(tm
     pose = dict(stage_mm=[5,5],stage_rotation_deg=4,stage_rotation_unit_code=2)
     assert research_mount.prediction(record,pose,50,1)["predicted_z_um"] == pytest.approx(601.5)
     assert main(["research-init", "cross-chip", "--manual-survey", str(survey), "--model-label", "comparison"]) == 0
+    taught = tmp_path/"interior-grid.json"
+    write_json(taught,dict(rotation=[4,2],z_bounds_um=[590,610],
+                           origin=dict(xy_mm=[4.6,4.6],z_um=601.38),
+                           column=dict(xy_mm=[5.4,4.6]),row=dict(xy_mm=[4.6,5.4])))
+    calibration = tmp_path/"objectives.json"
+    write_json(calibration,dict(objectives={"50":dict(ready=True,slot=4,frame_wh=[2880,2048],
+                                                     pixel_to_stage_um=[[.1,0],[0,.1]])}))
+    paths = [research_mount.record_path("2026-12-11","cross-chip"),
+             research_mount.record_path("2026-12-11","cross-chip").parent/record["id"]/
+             "surface-comparisons/comparison/surface.json"]
+    before = [path.read_bytes() for path in paths]
+    for size in (3,5):
+        capsys.readouterr()
+        assert main(["research-init","cross-chip","--interior-grid",str(taught),"--grid-size",str(size),
+                     "--calibration",str(calibration),"--dry-run"]) == 0
+        route = literal_eval(capsys.readouterr().out)["sites"]
+        assert len({(site["x_um"],site["y_um"]) for site in route}) == size**2
+        assert [route[0]["id"],route[-1]["id"]] == ["central_before","central_after"]
+        assert route[0]["seed_z_um"] == pytest.approx(601.5)
+    assert [path.read_bytes() for path in paths] == before
     args = SimpleNamespace(campaign="2026-12-11",mount="cross-chip",site="interior-cross")
     manifest = dict(steps={"check":dict(status="complete",attempt="holdout")})
     context = dict(**pose,objective=50,optics={"observation_mode":1},mounting_id=record["id"])

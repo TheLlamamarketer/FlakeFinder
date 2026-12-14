@@ -673,11 +673,42 @@ def campaign_figures(campaign, out):
                    original_overview=source.relative_to(campaign).as_posix()))
 
 
+def export_temporal_roi(source, destination, box, index):
+    import json
+
+    x, y, w, h = box
+    rows = [json.loads(line) for line in (source/"frames.jsonl").read_text(encoding="utf-8").splitlines()]
+    saved = [row for row in rows if row["status"] == "saved"]
+    if not saved:
+        return
+    sample = read_image(source/saved[0]["path"])
+    if min(x,y) < 0 or min(w,h) <= 0 or x+w > sample.shape[1] or y+h > sample.shape[0]:
+        raise ValueError(f"Temporal ROI {box} is outside the saved image at {source}")
+    target = destination/f"temporal-roi-{index:02d}.npy"
+    frames = np.lib.format.open_memmap(target,mode="w+",dtype=sample.dtype,
+                                      shape=(len(saved),h,w,*sample.shape[2:]))
+    try:
+        for i,row in enumerate(saved):
+            image = sample if i==0 else read_image(source/row["path"])
+            if image.shape != sample.shape or image.dtype != sample.dtype:
+                raise ValueError(f"Native burst format changed at {row['path']}")
+            frames[i] = image[y:y+h,x:x+w]
+        frames.flush()
+    finally:
+        del frames
+    write_json(target.with_suffix(".json"),dict(roi_in_saved_image_xywh=box,
+        saved_image_sensor_roi=read(source/"burst.json").get("roi_xywh"),
+        frames=[{k:r[k] for k in ("index","path","elapsed_s")} for r in saved]))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--campaign",default="2026-12-09")
     p.add_argument("--dry-run",action="store_true")
     p.add_argument("--compact",action="store_true",help="Include first, middle and last native mosaic tiles per route")
+    p.add_argument("--temporal-roi",type=int,nargs=4,action="append",metavar=("X","Y","W","H"),
+                   help="Export this native ROI losslessly for every retained frame")
+    p.add_argument("--burst-site",help="Limit temporal export to a named site (omit for all bursts)")
     p.add_argument("--full-diffraction-rois", "--full-rois", action="store_true",
                    help="Include every diffraction-stack ROI as an individually lossless PNG")
     p.add_argument("--spectral-response", type=Path, help="JSON with measured filter, lamp and RGB curves by band")
@@ -739,12 +770,10 @@ def main(argv=None):
                 copy2(path,destination/path.name)
                 burst_sources.add(path.relative_to(campaign).as_posix())
         if (source/"temporal-moments.npz").is_file():
-            with np.load(source/"temporal-moments.npz",allow_pickle=False) as data:
-                height,width = data["valid"].shape[:2]
-                y,x = max(0,(height-256)//2),max(0,(width-256)//2)
-                np.savez_compressed(destination/"temporal-moments-center.npz",
-                                    roi_xywh=[x,y,min(256,width),min(256,height)],
-                                    **{k:data[k][y:y+256,x:x+256] for k in data.files})
+            copy2(source/"temporal-moments.npz",destination/"temporal-moments.npz")
+        if args.temporal_roi and (args.burst_site is None or args.burst_site in source.relative_to(campaign).parts):
+            for index,box in enumerate(args.temporal_roi,1):
+                export_temporal_roi(source,destination,box,index)
     for group in ("mounts", "storage-benchmarks", "mosaics", "flatfield", "objective-transfer", "bf-df", "bf-df-stack"):
         for path in sorted((campaign/group).rglob("*")):
             if not path.is_file() or path.suffix.lower() not in (".json", ".png", ".csv", ".npz"):

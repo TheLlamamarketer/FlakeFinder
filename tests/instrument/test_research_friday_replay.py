@@ -104,12 +104,13 @@ def test_friday_campaign_and_full_roi_export(tmp_path, monkeypatch):
         stack=json.loads((science/"stack.json").read_bytes())
         assert len(stack["frames"])==50
         assert all((science/f["full_frame_path"]).is_file() for f in stack["frames"])
-    assert analysis.main(["--campaign","synthetic-friday","--full-diffraction-rois"])==0
+    assert analysis.main(["--campaign","synthetic-friday","--full-diffraction-rois","--temporal-roi","1","2","8","9"])==0
     delivered,=root.glob("exports/*/*.zip")
     with ZipFile(delivered) as archive:
         assert archive.testzip() is None
         files = archive.namelist()
-        assert any(p.endswith("temporal-moments-center.npz") for p in files)
+        assert any(p.endswith("temporal-moments.npz") for p in files)
+        assert any(p.endswith("temporal-roi-01.npy") for p in files)
         roi_names=[f for f in files if "/filtered-cross/synthetic/green-560/roi_" in f]
         assert len(roi_names)==50
         assert not any(f.endswith("/filtered-cross/synthetic/green-560/physical-overlays.npz") for f in files)

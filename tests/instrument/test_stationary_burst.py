@@ -29,6 +29,8 @@ def test_bounded_burst_retention_and_masked_moments(tmp_path):
         np.testing.assert_array_equal(m["sample_count"], np.full(first.pixels.shape, 2))
         np.testing.assert_allclose(m["mean_dn"], (first.pixels.astype(float)+two.pixels)/2)
         np.testing.assert_allclose(m["sample_variance_dn2"], 200)
+        np.testing.assert_allclose(m["unconditional_mean_dn"], (40+60+255)/3, rtol=1e-6)
+        np.testing.assert_allclose(m["unconditional_sample_variance_dn2"], np.var([40,60,255],ddof=1),rtol=1e-6)
     np.testing.assert_array_equal(read_image(tmp_path/"frame-000001.tif"), first.pixels)
     color_test.review_burst(tmp_path,tmp_path/"offline",(0,0,20,20))
     assert (tmp_path/"offline/burst-review.json").is_file()
@@ -48,6 +50,20 @@ def test_burst_preserves_completed_frames_after_writer_failure(tmp_path, monkeyp
     result=json.loads((tmp_path/"burst.json").read_bytes())
     assert result["status"]=="partial" and result["received"]==2 and result["saved"]==1 and result["failed"]==1
     assert (tmp_path/"frame-000001.tif").is_file()
+
+
+def test_ordinary_illuminated_moments_preserve_zero_in_unconditional_statistics(tmp_path):
+    moments = stationary_burst.PixelMoments((1,1,3))
+    for level in (0,10,20,255):
+        moments.add(np.full((1,1,3),level,np.uint8))
+    path = tmp_path/"moments.npz"
+    moments.write(path)
+    with np.load(path) as stats:
+        assert stats["unconditional_samples"] == 4
+        np.testing.assert_array_equal(stats["sample_count"],2)
+        np.testing.assert_allclose(stats["mean_dn"],15)
+        np.testing.assert_allclose(stats["unconditional_mean_dn"],np.mean([0,10,20,255]))
+        np.testing.assert_allclose(stats["unconditional_sample_variance_dn2"],np.var([0,10,20,255],ddof=1))
 
 
 def test_duration_stops_before_requesting_another_frame(tmp_path, monkeypatch):
