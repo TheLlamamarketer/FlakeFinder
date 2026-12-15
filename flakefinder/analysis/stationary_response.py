@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from flakefinder.analysis.flake_candidates import csv_write, detect
+from flakefinder.imaging.display_contrast import crop_box
 from flakefinder.imaging.images import read_image, write_json
 from flakefinder.calibration.map_recipe import read_recipe
 from flakefinder.workflows.color_test import crop
@@ -29,7 +30,7 @@ def measurements(path, boxes):
             source = path.parent / row["image"]
             rgb = read_image(source if source.is_file() else source.with_suffix(".png"))
             for series, box in zip(samples, boxes, strict=True):
-                series.append(crop(rgb, box).copy())
+                series.append(crop_box(rgb,box).copy() if box is not None else rgb.copy())
         yield signature, [np.stack(series) for series in samples]
 
 

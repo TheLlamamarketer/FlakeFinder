@@ -23,6 +23,8 @@ Run the fresh-session setup above, then initialize the new placement IDs below. 
 
 Reserve the last **15 minutes** for the bare-substrate evidence that still fits and closeout. Protect **40 minutes** for the independent chip. If the annotated 20x work uses more than about 60 minutes, move to the independent chip and defer the annotated 50x block. The archive already has short annotated 50x aperture samples. Preserve the independent 20x pair and capture its 50x references before returning to any deferred annotated 50x work.
 
+Allocate **15 minutes** for the dedicated WB block after preserving the two primary 20x series. If the schedule is tight, trade the optional annotated 50x repeat for that block. Fit display presets offline after capture.
+
 ```powershell
 $Placement = Get-Date -Format yyyyMMdd
 $FlakeMount = "annotated-$Placement"
@@ -109,6 +111,84 @@ Reserve the final **10 minutes** to confirm that the journal has closed, check s
 ```powershell
 .\ff.cmd research-export --campaign winter-2026 --daily-review
 ```
+
+## WSe2 white balance and display contrast: 15-minute block
+
+Use the annotated 20x multilayer field at **one fixed aperture**, preferably the widest discovery setting. Give this block its own saved run and keep the main aperture sweep on its original WB profile. In the manual viewer, record the original exposure, gain and R/G/B codes. Select native full-frame boxes inside verified bare oxide, 1L and 2L terraces. Keep lamp power, scene 80, gain, exposure, field and aperture fixed during the WB comparison. Start with headroom in the protected boxes for the blue-code increase. If access is tight, complete the independent WSe2 aperture work first.
+
+The December 11 display stretch used separate black points and gains. Its 8.5 mm 1L contrast moved from red/green -18.54%/-4.80% to -46.87%/-17.94% when recalculated from display RGB. The December 4 Linear test at 50x measured an 18% red slope decrease for R 322 to 260 and a 37% blue slope increase for B 98 to 135. Other channel slopes changed by less than 0.6% in those conditions. Use these codes as test points and measure the 20x response independently. [December 11 display comparison](2026-12-11_RESULTS.md#display-color-and-quantitative-contrast) | [December 4 camera evidence](../scientific_evidence.md#camera-response-focus-and-spectral-contrast)
+
+### Camera acquisition profile
+
+Allow about 5 minutes for the one-channel sweep, 5 minutes for the baseline and combined-profile bursts, and the final 5 minutes for restoring the original profile and recording the outcome. Close the manual viewer before each command. The sweep changes red alone and blue alone, records a return group, and verifies restoration. Enter the printed run directory after the sweep.
+
+```powershell
+$ZeroBox = (Read-Host 'Native 0L substrate box X Y W H') -split '\s+' | ForEach-Object { [int]$_ }
+$MonoBox = (Read-Host 'Native verified 1L box X Y W H') -split '\s+' | ForEach-Object { [int]$_ }
+$BiBox = (Read-Host 'Native verified 2L box X Y W H') -split '\s+' | ForEach-Object { [int]$_ }
+.\ff.cmd camera-series white-balance --objective 20 --red-codes 260 360 --blue-codes 80 135 --frames 4 --return-baseline --stats-roi @ZeroBox --exposure-roi @ZeroBox --exposure-roi @MonoBox --exposure-roi @BiBox --output-root $CampaignData
+$SweepRun = Read-Host 'Printed white-balance run directory'
+$SweepJournal = Join-Path $SweepRun 'results.json'
+$Sweep = Get-Content -Raw -LiteralPath $SweepJournal | ConvertFrom-Json
+$BaseWb = @($Sweep.initial_white_balance_rgb)
+$BaseGain = $Sweep.initial_camera.gain
+$BaseExposure = ([double]$Sweep.initial_camera.exposure_us / 1000).ToString([System.Globalization.CultureInfo]::InvariantCulture)
+if ($Sweep.status -ne 'complete' -or ($Sweep.restored_white_balance_rgb -join ',') -ne ($BaseWb -join ',')) { throw 'WB sweep did not verify restoration. Restore the original camera profile before proceeding.' }
+$WbIris = Read-Host 'Fixed iris readback in mm, using a decimal point'
+$WbRecipe = Join-Path $SweepRun 'wb-review-input.json'
+$LayerBoxes = [ordered]@{'0L'=$ZeroBox; '1L'=$MonoBox; '2L'=$BiBox}
+@{sweep=$SweepJournal; layer_rois=$LayerBoxes} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $WbRecipe -Encoding utf8
+.\ff.cmd research-export --campaign winter-2026 --wb-review $WbRecipe
+```
+
+Open `wb-response.png`, `wb-roi-response.csv` and `wb-pair-separation.csv` from the printed review directory. Compare usable DN headroom, fractional clipping, changes in the other channels, paired temporal noise, substrate-relative layer contrast and noise-scaled separation. Compare each endpoint to the restored baseline and prefer a combination with headroom in all protected ROIs. If the sweep or restoration fails, restore the original settings and leave the combined profile for another session.
+
+With the original profile still delivered, capture a baseline burst. Open the viewer and set the proposed combined R/B codes, preserving gain, exposure, field and aperture. Close it and capture the proposed-profile burst. Restore the original R/B codes in the viewer afterward. The final two-frame check verifies the restored exposure, gain, WB and Linear scene before resuming the aperture work.
+
+```powershell
+.\ff.cmd camera-series high-snr --objective 20 --specimen annotated-wse2 --duration 30 --fps $BurstFps --expect-ms $BaseExposure --expect-gain $BaseGain --expect-wb @BaseWb --expect-aperture-mm $WbIris --exposure-roi @ZeroBox --exposure-roi @MonoBox --exposure-roi @BiBox --illumination "WB baseline; annotated mount=$FlakeMount; fixed iris" --output-root $CampaignData
+$BaseBurst = Read-Host 'Printed baseline high-SNR directory'
+$TrialR = [int](Read-Host 'Combined red code set in the viewer')
+$TrialB = [int](Read-Host 'Combined blue code set in the viewer')
+$TrialWb = @($TrialR,$BaseWb[1],$TrialB)
+.\ff.cmd camera-series high-snr --objective 20 --specimen annotated-wse2 --duration 30 --fps $BurstFps --expect-ms $BaseExposure --expect-gain $BaseGain --expect-wb @TrialWb --expect-aperture-mm $WbIris --exposure-roi @ZeroBox --exposure-roi @MonoBox --exposure-roi @BiBox --illumination "WB combined; annotated mount=$FlakeMount; fixed iris" --output-root $CampaignData
+$TrialBurst = Read-Host 'Printed combined-profile high-SNR directory'
+# Restore the original R/B in the manual viewer before running this verification.
+.\ff.cmd camera-series high-snr --objective 20 --specimen annotated-wse2 --duration 10 --frames 2 --fps 2 --expect-profile $SweepJournal --expect-aperture-mm $WbIris --illumination "WB restored; annotated mount=$FlakeMount; fixed iris" --output-root $CampaignData
+$CombinedRecipe = Join-Path $SweepRun 'wb-combined-input.json'
+@{bursts=[ordered]@{baseline=$BaseBurst; combined=$TrialBurst}; layer_rois=$LayerBoxes} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $CombinedRecipe -Encoding utf8
+.\ff.cmd research-export --campaign winter-2026 --wb-review $CombinedRecipe
+```
+
+Use the combined profile only as a candidate. Repeat the matched original/candidate comparison on an independently verified flake before changing the campaign WB. If pursuing more usable signal, test the candidate's higher unclipped exposure in a separate block after the equal-exposure comparison. Record the optical settings and the native noise-aware metrics from that repeat. Pairwise CNR uses the variation of simultaneous ROI-mean differences across frames, so it measures the sampled ROIs and delivered frame sequence. Gain alone can change DN contrast and noise together.
+
+For the main aperture series, pass the same verified thin-layer and substrate boxes as repeated `--exposure-roi X Y W H` options when the field contains bright bulk or debris. For example, append `--exposure-roi @ZeroBox --exposure-roi @MonoBox --exposure-roi @BiBox` to a new annotated run using those native coordinates. Use the same options on its recovery command. Exposure selection and QA use the protected regions, while full native frames and whole-image clipping evidence are retained. The protected boxes must still cover the same regions at every aperture.
+
+### Discovery and classification display
+
+These offline presets act on substrate-relative RGB before making a display-only PNG. Discovery fits a robust symmetric range using substrate and selected thin layers when labels are present. Classification fits separate channel ranges to the selected verified neighboring layers. Both accept individual channel gains and offsets. Exclusion boxes or a native boolean `exclude_mask` keep bulk, dust and unrelated bright material out of range fitting. These pixels stay in the rendered image. Native clipping is recorded separately.
+
+Use a native TIFF or a high-SNR `temporal-moments.npz` with unconditional means. Supply a native uint8 layer label map for classification, using 0 for oxide, 1?5 for verified terraces and 255 for unknown pixels. A verified same-geometry gain map may be supplied as `flatfield_gain` for offline shading correction. The optional live preset uses the same fixed LUT for previews without a spatial gain map. Load a `*-preset.json` through **Load contrast preset?** and switch back to **Native camera RGB** to inspect the camera colors.
+
+Example JSON recipe, using coordinates and filenames from the chosen native image:
+
+```json
+{
+  "image": "temporal-moments.npz",
+  "substrate_roi": [90, 110, 30, 30],
+  "labels": "verified-layer-mask.npy",
+  "exclude_rois": [[1700, 1300, 480, 430]],
+  "discovery": {"percentiles": [1, 99], "thin_layers": [1, 2], "gains": [1.2, 1, 0.8], "offsets": [0, 0, 0]},
+  "classification": {"percentiles": [2, 98], "classification_layers": [1, 2], "gains": [1, 1, 1], "offsets": [4, 0, -4]}
+}
+```
+
+```powershell
+$DisplayRecipe = Read-Host 'Display recipe JSON path'
+.\ff.cmd research-export --campaign winter-2026 --display-contrast $DisplayRecipe
+```
+
+Keep acquisition claims in the native WB report. The output `display-vs-native.csv` explicitly separates camera contrast from display-code means and saturation. A prettier preview is evidence about visualization.
 
 ## Choose a session that fits
 

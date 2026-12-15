@@ -27,17 +27,19 @@ def read(path):
 
 def inspect_frames(folder, frames, *, key="path", expected_exposure=None, threshold=None):
     """Check every recorded frame. Read lossless historical replacements when needed."""
-    issues, clipped, signature = [], [], set()
+    issues, clipped, protected_clipping, signature = [], [], [], set()
     for entry in frames:
         native = folder/entry[key]
         try:
             if not native.exists() and native.suffix.lower() in (".tif",".tiff"):
                 native = native.with_suffix(".png")
             rgb = read_image(native)
-            fraction = entry.get("ceiling_rgb_fraction",entry.get("clip"))
+            fraction = entry.get("ceiling_rgb_fraction",entry.get("ceiling_fraction",entry.get("clip")))
             if fraction is None:
                 fraction = (rgb==255).mean(axis=(0,1))
             clipped.append(float(np.max(fraction)))
+            if "protected_ceiling_rgb_fraction" in entry:
+                protected_clipping.append(float(np.max(entry["protected_ceiling_rgb_fraction"])))
         except (OSError,ValueError) as exc:
             issues.append(f"{entry[key]}: {exc}")
         metadata = entry.get("metadata",{})
@@ -54,9 +56,12 @@ def inspect_frames(folder, frames, *, key="path", expected_exposure=None, thresh
     if len(signature)>1:
         issues.append("Delivered camera metadata changed within the condition")
     maximum = max(clipped,default=None)
-    if threshold is not None and maximum is not None and maximum>threshold:
-        issues.append(f"Measurement ROI clipping {maximum:.2%} exceeds {threshold:.2%}")
-    return dict(frames_expected=len(frames),frames_readable=len(clipped),max_clipped_fraction=maximum),issues
+    protected_max = max(protected_clipping,default=None)
+    if threshold is not None and maximum is not None and (protected_max if protected_max is not None else maximum)>threshold:
+        effective = protected_max if protected_max is not None else maximum
+        issues.append(f"Measurement ROI clipping {effective:.2%} exceeds {threshold:.2%}")
+    return dict(frames_expected=len(frames),frames_readable=len(clipped),max_clipped_fraction=maximum,
+                max_protected_clipped_fraction=protected_max),issues
 
 
 def qualification(bracket):
@@ -72,7 +77,8 @@ def burst_review(path):
     frames = [json.loads(line) for line in (path.parent/"frames.jsonl").read_text(encoding="utf-8").splitlines()]
     saved = [r for r in frames if r["status"]=="saved"]
     stats, issues = inspect_frames(path.parent,saved,
-        expected_exposure=saved[0].get("metadata",{}).get("exposure_us") if saved else None)
+        expected_exposure=saved[0].get("metadata",{}).get("exposure_us") if saved else None,
+        threshold=.002 if burst.get("context",{}).get("exposure_roi") else None)
     if len(saved)!=burst["saved"] or len(set(r["path"] for r in saved))!=len(saved):
         issues.append("Retained-frame journal and saved count differ")
     if burst.get("failed",0) or burst.get("dropped",0):
@@ -396,7 +402,12 @@ def run_review(args,campaign,output):
         daily(campaign,output,expected=expected)
         return
     output.mkdir(parents=True,exist_ok=True)
-    if getattr(args,"dark_plan",None):
+    profile_recipe = getattr(args,"display_contrast",None) or getattr(args,"wb_review",None)
+    if profile_recipe:
+        from flakefinder.analysis.wse2_profiles import compare_wb, prepare_displays
+        review = prepare_displays if args.display_contrast else compare_wb
+        review(read(profile_recipe),profile_recipe.parent,output)
+    elif getattr(args,"dark_plan",None):
         plan = matched_dark_plan(campaign,args.dark_plan)
         write_json(output/"matched-darks.json",plan)
         write_rows(output/"matched-darks.csv",plan["rows"])

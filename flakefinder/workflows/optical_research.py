@@ -369,6 +369,7 @@ def stationary(folder, camera, z, verified_pose, context, offsets, guard):
     folder.mkdir()
     path = folder / "frames.json"
     result = dict(status="incomplete", context=context, frames=[])
+    protected = context.get("exposure_roi",[])
     write_json(path, result)
     previous = None
     for i, offset in enumerate(offsets):
@@ -390,6 +391,9 @@ def stationary(folder, camera, z, verified_pose, context, offsets, guard):
         result["frames"].append(dict(path=name, requested_offset_um=offset, target_um=requested,
                                      z_before_um=before, pose=after, metadata=frame.metadata,
                                      ceiling_rgb_fraction=(pixels == 255).mean(axis=(0, 1)).tolist()))
+        if protected:
+            result["frames"][-1]["protected_ceiling_rgb_fraction"] = np.max([
+                (crop(frame.pixels,box)==255).mean(axis=(0,1)) for box in protected],axis=0).tolist()
         write_json(path, result)
         if context.get("validate_layer_exposure"):
             for box in context.get("exposure_roi",[context["roi_xywh"]]):

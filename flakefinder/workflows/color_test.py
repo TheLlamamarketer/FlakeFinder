@@ -98,6 +98,13 @@ def check_requested_profile(metadata, args, result):
             ("exposure (us)", None if expected_ms is None else round(expected_ms * 1000), metadata["exposure_us"])):
         if wanted is not None and wanted != actual:
             raise RuntimeError(f"Expected delivered {label} {wanted}, received {actual}")
+    expected_profile = getattr(args,"expect_profile",None)
+    if expected_profile is not None:
+        original = read_recipe(expected_profile)["initial_camera"]
+        guard = ConstantSettings()
+        guard.check(SimpleNamespace(metadata=original))
+        guard.check(SimpleNamespace(metadata=metadata))
+        result["verified_profile_source"] = str(expected_profile)
 
 
 def stationary(camera, args, out, result):
@@ -170,6 +177,10 @@ def stationary(camera, args, out, result):
                     raise RuntimeError("Camera processing codes changed across settings")
                 image_path = f"setting_{index+offset:02d}_frame_{n:02d}.tif"
                 stats = sample_stats(frame.pixels, args)
+                boxes = getattr(args,"exposure_roi",None)
+                if boxes:
+                    stats["protected_ceiling_rgb_fraction"] = np.max([
+                        (crop(frame.pixels,box)==255).mean(axis=(0,1)) for box in boxes],axis=0).tolist()
                 write_tiff(out/image_path,frame.pixels,m)
                 rows.append(dict(image=image_path, metadata=m, white_balance_rgb=white_balance_codes(m),
                                  processing=processing_codes(m), **stats))
@@ -195,6 +206,9 @@ def stationary(camera, args, out, result):
                 else:
                     camera.set_white_balance(rgb[0], rgb[2])
                 restored = wait_for(camera, exposure, rgb, gain)
+                guard = ConstantSettings()
+                guard.check(initial)
+                guard.check(restored)
                 result["restored_white_balance_rgb"] = white_balance_codes(restored.metadata)
                 result["restored_exposure_us"] = exposure
                 result["restored_gain"] = gain
@@ -498,6 +512,7 @@ def main(argv=None):
                 mode.add_argument("--native-roi", type=int, nargs=4)
                 mode.add_argument("--specimen", required=True)
                 mode.add_argument("--dark-reference", action="store_true", help="Include digital zero in the dark temporal moments")
+                mode.add_argument("--expect-profile",type=Path,help="Verify against initial camera metadata in a saved camera-series journal")
                 mode.add_argument("--expect-aperture-mm",type=float,help="Verify the delivered iris opening before capture")
                 mode.add_argument("--tiff-level", type=int, choices=(1,5), default=1)
                 mode.add_argument("--rate-report", type=Path, help="Write the result of a 10-second uncapped qualification")
@@ -507,6 +522,9 @@ def main(argv=None):
                 mode.add_argument("--frames", type=int, choices=range(2, 9), default=3)
             mode.add_argument("--confirm-exclusive-control", action="store_true", help=argparse.SUPPRESS)
             mode.add_argument("--stats-roi", type=int, nargs=4)
+            if name in ("high-snr","white-balance"):
+                mode.add_argument("--exposure-roi",type=int,nargs=4,action="append",metavar=("X","Y","W","H"),
+                                  help="Report clipping in protected substrate or thin-layer ROIs")
             mode.add_argument("--illumination", help="Operator record of illuminator, power and aperture")
             mode.add_argument("--pose", type=float, nargs=4, metavar=("X_MM", "Y_MM", "Z_UM", "R_DEG"))
             mode.add_argument("--rotation-code", type=int, help="Unit code accompanying the rotary readback")
@@ -668,6 +686,8 @@ def main(argv=None):
             extended = args.command == "high-snr"
             setup = dict(specimen=getattr(args,"specimen",None),objective=args.objective,
                          illumination=args.illumination,pose=args.pose,rotation_unit_code=args.rotation_code)
+            if extended and args.exposure_roi:
+                setup["exposure_roi"] = args.exposure_roi
             with ExitStack() as opened:
                 verify = lambda: None
                 if extended:

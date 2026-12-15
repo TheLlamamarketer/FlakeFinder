@@ -26,6 +26,7 @@ class PixelMoments:
         self.samples = 0
         self.floor = np.zeros(3, np.int64)
         self.ceiling = np.zeros(3, np.int64)
+        self.ceiling_mask = np.zeros(shape,bool)
         self.include_floor = include_floor
 
     def add(self, pixels):
@@ -35,9 +36,11 @@ class PixelMoments:
         for start in range(0, len(pixels), 64):
             sl = slice(start, start+64)
             chunk = pixels[sl]
-            valid = (chunk < 255) if self.include_floor else (chunk > 0) & (chunk < 255)
+            clipped = chunk==255
+            valid = ~clipped if self.include_floor else (chunk > 0) & ~clipped
             self.floor += (chunk == 0).sum(axis=(0, 1))
-            self.ceiling += (chunk == 255).sum(axis=(0, 1))
+            self.ceiling += clipped.sum(axis=(0, 1))
+            self.ceiling_mask[sl] |= clipped
             count, mean = self.count[sl], self.mean[sl]
             count += valid
             delta = np.where(valid, chunk-mean, 0)
@@ -61,7 +64,8 @@ class PixelMoments:
         np.savez(output, mean_dn=self.mean, sample_variance_dn2=variance,
                  unconditional_mean_dn=self.unconditional_mean,
                  unconditional_sample_variance_dn2=full_variance, unconditional_samples=self.samples,
-                 sample_std_dn=np.sqrt(variance), sample_count=self.count, valid=valid)
+                 sample_std_dn=np.sqrt(variance), sample_count=self.count, valid=valid,
+                 ceiling_mask_packed=np.packbits(self.ceiling_mask))
 
 
 def acquire_burst(camera, directory, first, guard, *, duration, limit=None, fps=2., retain=1,
@@ -82,6 +86,10 @@ def acquire_burst(camera, directory, first, guard, *, duration, limit=None, fps=
         x=y=0
         h,w=first.pixels.shape[:2]
     moments = PixelMoments((h,w,3), include_floor=include_floor)
+    protected = (context or {}).get("exposure_roi",[])
+    if any(min(u,v)<0 or min(a,b)<1 or u+a>first.pixels.shape[1] or v+b>first.pixels.shape[0]
+           for u,v,a,b in protected):
+        raise ValueError("A protected exposure ROI is outside the native sensor")
     result = dict(status="running", started_utc=datetime.now(timezone.utc).isoformat(), context=context or {},
                   duration_s=duration, frame_limit=limit, rate_cap_fps=fps, retained_every=retain,
                   roi_xywh=roi, include_floor=include_floor, compression=dict(codec="zstd", level=level, predictor=2), queue_limit=depth,
@@ -108,6 +116,9 @@ def acquire_burst(camera, directory, first, guard, *, duration, limit=None, fps=
         moments.add(selected)
         row["mean_rgb_dn"] = selected.mean(axis=(0,1)).tolist()
         row["ceiling_fraction"] = (selected == 255).mean(axis=(0,1)).tolist()
+        if protected:
+            row["protected_ceiling_rgb_fraction"] = np.max([
+                (pixels[v:v+b,u:u+a]==255).mean(axis=(0,1)) for u,v,a,b in protected],axis=0).tolist()
         row["consumer_s"] = perf_counter()-tick
         return row
 

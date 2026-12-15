@@ -6,6 +6,7 @@ from datetime import datetime
 import json
 import math
 import multiprocessing as mp
+from pathlib import Path
 import queue
 import subprocess
 import sys
@@ -17,7 +18,7 @@ import numpy as np
 from PyQt6.QtCore import QRect, QRectF, QSignalBlocker, Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QColor, QImage, QKeySequence, QPainter, QPainterPath, QPen, QShortcut, QTransform
 from PyQt6.QtWidgets import (
-    QApplication, QCheckBox, QComboBox, QDial, QDialog, QDialogButtonBox, QDoubleSpinBox, QFrame,
+    QApplication, QCheckBox, QComboBox, QDial, QDialog, QDialogButtonBox, QDoubleSpinBox, QFileDialog, QFrame,
     QGridLayout, QHBoxLayout, QInputDialog,
     QLabel, QLineEdit, QMessageBox, QPushButton, QScrollArea, QSizePolicy, QSlider,
     QVBoxLayout, QWidget,
@@ -99,6 +100,7 @@ class Preview(QWidget):
         self.pixels = self.bounds = None
         self.native_pixels = False
         self.color_table = WSE2_PREVIEW_RGB
+        self.loaded_table = None
         self.angle = 0.
         self.setMinimumSize(300, 220)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
@@ -111,7 +113,7 @@ class Preview(QWidget):
         self.repaint()
 
     def set_preview_color(self, preset):
-        self.color_table = WSE2_PREVIEW_RGB if preset == 0 else None
+        self.color_table = (WSE2_PREVIEW_RGB,None,self.loaded_table)[preset]
         self.update()
 
     def image_rects(self):
@@ -445,6 +447,7 @@ class Viewer(QWidget):
         self.preview_color.setToolTip("Match the 8.5 mm WSe₂ reference color in the preview. Saved images keep their camera RGB.")
         self.preview_color.currentIndexChanged.connect(self.preview.set_preview_color)
         layout.addWidget(self.preview_color)
+        layout.addWidget(button("Load contrast preset…",self.load_contrast_preset))
         rotate_row = QHBoxLayout()
         angle = QDoubleSpinBox()
         angle.setRange(-180, 180)
@@ -857,6 +860,21 @@ class Viewer(QWidget):
         pixels = None if self.frame is None else self.frame.pixels
         bounds = None if pixels is None else roi_bounds(pixels.shape, self.center, self.args.roi_size)
         self.preview.set_frame(pixels, bounds, self.zoom.isChecked())
+
+    def load_contrast_preset(self):
+        from flakefinder.imaging.display_contrast import display_table
+        name, _ = QFileDialog.getOpenFileName(self,"Load display-only contrast preset","","JSON (*.json)")
+        if not name:
+            return
+        try:
+            self.preview.loaded_table = display_table(json.loads(Path(name).read_bytes()))
+        except (OSError,ValueError,TypeError,KeyError) as exc:
+            self.message.setText(f"Could not load contrast preset: {exc}")
+            return
+        if self.preview_color.count()==2:
+            self.preview_color.addItem("Loaded substrate-relative contrast")
+        self.preview_color.setCurrentIndex(2)
+        self.preview.set_preview_color(2)
 
     def select_roi(self, x, y):
         self.center = (x, y)

@@ -32,6 +32,7 @@ def test_bounded_burst_retention_and_masked_moments(tmp_path):
         np.testing.assert_allclose(m["sample_variance_dn2"], 200)
         np.testing.assert_allclose(m["unconditional_mean_dn"], (40+60+255)/3, rtol=1e-6)
         np.testing.assert_allclose(m["unconditional_sample_variance_dn2"], np.var([40,60,255],ddof=1),rtol=1e-6)
+        assert np.unpackbits(m["ceiling_mask_packed"],count=last.pixels.size).all()
     np.testing.assert_array_equal(read_image(tmp_path/"frame-000001.tif"), first.pixels)
     color_test.review_burst(tmp_path,tmp_path/"offline",(0,0,20,20))
     assert (tmp_path/"offline/burst-review.json").is_file()

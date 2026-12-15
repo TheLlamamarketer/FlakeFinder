@@ -739,11 +739,14 @@ def main(argv=None):
     review.add_argument("--surface-grid",type=Path,nargs="+",help="Review one or more completed interior routes")
     review.add_argument("--historical-surfaces",type=Path,help="Replay Nov 27 and Dec 2 under this history root")
     review.add_argument("--dark-plan",nargs="+",metavar="SITE",help="Print matched-dark settings from completed light bursts")
+    review.add_argument("--display-contrast",type=Path,help="Fit substrate-relative display presets from a JSON recipe")
+    review.add_argument("--wb-review",type=Path,help="Compare native WB sweeps and high-SNR profiles using labeled ROIs")
     p.add_argument("--source-root",type=Path,help="Use a directly specified campaign directory for daily review")
     p.add_argument("--review-output",type=Path,help="Destination for offline review products")
     p.add_argument("--expected-conditions",type=Path,help="JSON mapping experiment names to required site IDs")
     args = p.parse_args(argv)
-    if args.daily_review or args.benchmark or args.surface_grid or args.historical_surfaces or args.dark_plan:
+    if any((args.daily_review,args.benchmark,args.surface_grid,args.historical_surfaces,args.dark_plan,
+            args.display_contrast,args.wb_review)):
         campaign = args.source_root or campaign_path(args.campaign)
         output = args.review_output or campaign/"reviews"/uuid.uuid4().hex[:8]
         if args.dry_run:
