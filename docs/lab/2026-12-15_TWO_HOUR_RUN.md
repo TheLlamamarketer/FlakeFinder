@@ -27,7 +27,7 @@ $CampaignData
 Get-PSDrive C | Select-Object Name,Free
 $Placement = Get-Date -Format yyyyMMdd-HHmmss
 $FlakeMount = "annotated-$Placement"
-$MonoMount = "mono-$Placement"
+$MonoMount = "$FlakeMount"
 $Annotated20 = "annotated-20x-short-$Placement"
 $Independent20 = "independent-20x-short-$Placement"
 $AnnotatedDarkPlan = Join-Path $CampaignData "reviews/dark-plan-$Annotated20"

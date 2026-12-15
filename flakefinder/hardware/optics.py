@@ -150,7 +150,7 @@ def aperture_limits(owner):
     return lo / 10, hi / 10
 
 
-def set_aperture(directory, target_mm, *, expected_pose=None):
+def set_aperture(directory, target_mm, *, expected_pose=None, expected_objective=50):
     import pythoncom
     from types import SimpleNamespace
     from flakefinder.calibration.config import MotionSettings
@@ -162,6 +162,8 @@ def set_aperture(directory, target_mm, *, expected_pose=None):
     from flakefinder.workflows.friday import check_pose
     from flakefinder.workflows.recover_map import checked_rotation
 
+    if expected_objective not in (20, 50) or (expected_objective == 20 and expected_pose is None):
+        raise ValueError('The 20x iris check requires a verified starting pose')
     scaled = target_mm * 10
     if not math.isfinite(scaled) or not math.isclose(scaled, round(scaled), rel_tol=0, abs_tol=1e-8):
         raise ValueError('Enter an aperture in 0.1 mm increments')
@@ -169,6 +171,13 @@ def set_aperture(directory, target_mm, *, expected_pose=None):
     verify_tango_port('COM7')
     journal_path = directory / 'aperture.json'
     journal = {'target_mm': target_mm, 'status': 'incomplete'}
+    if expected_objective == 20:
+        journal['qualification'] = {
+            'unknown': 'Can the mounted 20x brightfield iris reach the requested value under software control?',
+            'method': 'One iris command inside the controller limits at a fixed measured pose',
+            'success': 'Target readback agrees and the pose and optical state remain fixed',
+            'failure': 'Stop the sequence and inspect the saved readbacks',
+        }
     with real_z(SimpleNamespace(), connect=True) as z, TangoXY(MotionSettings()) as xy:
         owner = z.owner
         aperture = owner.EpiApertureStop
@@ -195,9 +204,9 @@ def set_aperture(directory, target_mm, *, expected_pose=None):
             write_json(journal_path, journal)
             if expected_pose is not None:
                 check_pose(before, expected_pose)
-            if (before['mounted'] != 1 or before['mode'] != 1 or before['objective'][1] != 50
+            if (before['mounted'] != 1 or before['mode'] != 1 or before['objective'][1] != expected_objective
                     or before['interlock'] != 1 or before['aperture_unit'] != 'mm'):
-                raise RuntimeError('A mounted 50x brightfield setup with the Nikon interlock enabled is required')
+                raise RuntimeError(f'A mounted {expected_objective}x brightfield setup with the Nikon interlock enabled is required')
             start_mm = before['aperture_mm']
             lo, hi = before['limits']
             if (not lo <= before['raw_value'] <= hi

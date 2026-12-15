@@ -247,7 +247,11 @@ def main(argv=None, *, in_service=False):
         import socket
         if socket.gethostname().casefold() == "bolotin18":
             location = roots()["data"]
-            if location.drive.casefold() == os.environ.get("SystemDrive", "").casefold():
+            configured_data = os.environ.get("FLAKEFINDER_DATA")
+            explicit_data_directory = bool(configured_data and location.is_absolute()
+                                           and location != location.parent and location.is_dir())
+            if (location.drive.casefold() == os.environ.get("SystemDrive", "").casefold()
+                    and not explicit_data_directory):
                 parser().error("Configure the local data root on the acquisition drive before a research run")
     if command in service.LIVE and not in_service and not any(arg in ('--help','-h') for arg in argv):
         return service.submit((['--session',attached] if attached else [])+argv)

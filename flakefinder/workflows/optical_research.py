@@ -111,6 +111,8 @@ def parser():
     p.add_argument("--campaign", default="2026-12-09")
     p.add_argument("--aperture", type=aperture_value, help="Filtered aperture in mm or max")
     p.add_argument("--apertures", type=aperture_list, help="full or a comma-separated sequence of mm values and max")
+    p.add_argument("--automatic-iris", action="store_true",
+                   help="Verify and change the mounted epi iris automatically for 20x layers or diffraction")
     p.add_argument("--target", choices=("cross", "flake"))
     p.add_argument("--filter-nm", type=int)
     p.add_argument("--specimen", help="Stable physical specimen ID")
@@ -125,6 +127,8 @@ def parser():
     p.add_argument("--burst-save-every", type=int, help="Compute moments on every frame, retain every Nth original")
     p.add_argument("--burst-tiff-level", type=int, choices=(1,5), help="ZSTD level (default 1 for stationary bursts)")
     p.add_argument("--burst-roi", type=int, nargs=4, metavar=("X", "Y", "W", "H"), help="Retain a native crop instead of the full sensor")
+    p.add_argument("--focus-roi", type=int, nargs=4, metavar=("X", "Y", "W", "H"),
+                   help="Native region for the focus bracket in a 20x layers series")
     p.add_argument("--exposure-roi", type=int, nargs=4, action="append", metavar=("X", "Y", "W", "H"),
                    help="Important native pixel region to protect during exposure selection")
     p.add_argument("--fixed-exposure", action="store_true", help="Match the first condition's delivered exposure across apertures")
@@ -599,7 +603,11 @@ def acquire(args, plan, folder, manifest, attempts):
             (folder/"aperture").mkdir()
             set_aperture(folder/"aperture", aperture, expected_pose=initial)
         elif initial_optics is None or initial_optics["aperture_mm"] != aperture:
-            wait_for_setup(f"Set the iris to {aperture:g} mm using the microscope controls. Keep the site and Z fixed.")
+            if getattr(args, "automatic_iris", False):
+                (folder/"aperture").mkdir()
+                set_aperture(folder/"aperture", aperture, expected_pose=initial, expected_objective=20)
+            else:
+                wait_for_setup(f"Set the iris to {aperture:g} mm using the microscope controls. Keep the site and Z fixed.")
 
     shared_camera = getattr(args,"stream_camera",None)
     with instruments(mag, with_camera=shared_camera is None) as (camera, z, pose, verify):
@@ -634,6 +642,13 @@ def acquire(args, plan, folder, manifest, attempts):
         if experiment == "layers" and args.objective is not None:
             h, w = frame.pixels.shape[:2]
             roi = [0, 0, w, h]
+        focus_roi = getattr(args, "focus_roi", None)
+        if focus_roi is not None:
+            x, y, width, height = focus_roi
+            frame_height, frame_width = frame.pixels.shape[:2]
+            if (min(x, y) < 0 or not 16 <= min(width, height) <= max(width, height) <= 1024
+                    or x + width > frame_width or y + height > frame_height):
+                raise ValueError("The focus ROI must fit inside the native frame with sides of 16..1024 pixels")
         if (getattr(args,"fixed_exposure",False) or getattr(args,"exposure_roi",None)
                 or getattr(args,"burst_seconds",None) or illumination.endswith("-nm") or experiment in MODE_PAIRS or (args.apertures is not None and
                 (np.max((crop(frame.pixels, roi) == 255).mean(axis=(0, 1))) > .002
@@ -754,7 +769,8 @@ def acquire(args, plan, folder, manifest, attempts):
             local_holdout = experiment == "surface-verify" and prediction_z is None
             if bounds[0] <= center-half and center+half <= bounds[1] and (
                     local_holdout or not (surface and surface["status"] != "surface")):
-                ref = stack(reference_folder, camera, z, verify, verified_pose, context, center, spacing, half=half)
+                focus_context = context if focus_roi is None else dict(context, roi_xywh=focus_roi)
+                ref = stack(reference_folder, camera, z, verify, verified_pose, focus_context, center, spacing, half=half)
                 try:
                     focus = focus_height(ref)
                 except RuntimeError:
@@ -773,6 +789,8 @@ def acquire(args, plan, folder, manifest, attempts):
                 reference_folder = folder / "reference-recovered" if ref is not None else reference_folder
                 ref = stack(reference_folder, camera, z, verify, verified_pose, context, seed, spacing, half=half)
                 focus = focus_height(ref)
+        if focus_roi is not None:
+            context["focus_roi_xywh"] = focus_roi
         context["reference_focus_um"] = focus
         if initial_trial is not None:
             landed = initial_trial["final_z_um"]
@@ -872,6 +890,10 @@ def main(argv=None):
             command_parser.error("--verified-z-range requires two finite, increasing Nikon Z values")
     if args.experiment in MODE_PAIRS and args.objective not in (None, 100):
         command_parser.error("The qualified brightfield/darkfield path uses 100x")
+    if args.focus_roi is not None and (args.experiment != "layers" or args.objective != 20):
+        command_parser.error("--focus-roi is for a 20x layers series")
+    if args.automatic_iris and (args.experiment not in ("layers", "diffraction") or args.objective != 20):
+        command_parser.error("--automatic-iris is for 20x layers or diffraction")
     if args.objective in (5, 10):
         command_parser.error("This acquisition requires the qualified 20x, 50x or 100x imaging path")
     if args.defocus_half is not None and (args.experiment != "diffraction" or not 1 <= args.defocus_half <= 3):
@@ -897,11 +919,13 @@ def main(argv=None):
     root = campaign_path(args.campaign) / args.experiment / args.site
     path = root / "manifest.json"
     recovery = rf".\ff.cmd research-acquire {args.experiment} {args.site} --campaign {args.campaign}"
+    if args.automatic_iris:
+        recovery += " --automatic-iris"
     options = dict(mount=args.mount, objective=args.objective, aperture=args.aperture,
                    apertures=args.apertures, target=args.target, filter_nm=args.filter_nm,
                    verified_z_range=args.verified_z_range)
     for key in ("specimen","mounting_id","oxide_nm","oxide_source","burst_seconds","burst_all","burst_frames","burst_fps","burst_save_every","burst_roi","burst_tiff_level",
-                "exposure_roi","fixed_exposure","defocus_half","burst_post_focus"):
+                "exposure_roi","focus_roi","fixed_exposure","defocus_half","burst_post_focus"):
         value = getattr(args,key)
         if value is not None and value is not False:
             options[key] = value
@@ -915,7 +939,7 @@ def main(argv=None):
                 recovery += "".join(f" {flag} "+" ".join(map(str, box)) for box in value)
                 continue
             if isinstance(value, list):
-                value = (" " if name in ("verified_z_range","burst_roi") else ",").join(map(str, value))
+                value = (" " if name in ("verified_z_range","burst_roi","focus_roi") else ",").join(map(str, value))
             recovery += f' --{name.replace("_", "-")} {value}'
     manifest = read(path) if path.exists() else dict(schema=1, experiment=args.experiment, site=args.site,
                 campaign=args.campaign, site_pose=None, steps={}, recovery=recovery)
