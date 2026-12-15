@@ -5,7 +5,7 @@ import time
 
 import numpy as np
 
-from flakefinder.hardware.camera import ConstantSettings, NikonCamera
+from flakefinder.hardware.camera import ConstantSettings, NikonCamera, acquire_frames
 from flakefinder.imaging.focus import METRICS, score
 from flakefinder.imaging.images import new_run_directory, write_json, write_tiff
 from flakefinder.diagnostics.lab_support import Evidence, error_detail
@@ -49,7 +49,7 @@ def collect(args):
                     from flakefinder.hardware.z_diagnostics import read_property
                     native = evidence.attempt("Manual Z readback",lambda: read_property(drive,"Position"))
                 before = time.monotonic()
-                frames = [camera.fresh_frame(args.timeout) for _ in range(3)]
+                frames = list(acquire_frames(camera,3,mode="fresh",timeout=args.timeout))
                 wait = time.monotonic()-before
                 metrics = {name:[] for name in METRICS}
                 for frame in frames:

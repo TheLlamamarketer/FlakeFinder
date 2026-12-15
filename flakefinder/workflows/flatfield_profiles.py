@@ -8,11 +8,10 @@ import shutil
 import numpy as np
 from PIL import Image
 
-from flakefinder.hardware.camera import LINEAR_SCENE, ConstantSettings, first_scene_frame, require_scene
+from flakefinder.hardware.camera import LINEAR_SCENE, ConstantSettings, acquire_frames, first_scene_frame, require_scene
 from flakefinder.imaging.images import read_image, write_json, write_tiff
 from flakefinder.calibration.map_recipe import example, read_recipe, Z_TOL
 from flakefinder.calibration.objective_review import profile, verify_profile
-from flakefinder.workflows.recover_scan import check_order
 from flakefinder.workflows.flatfield_review import apply_gain
 from flakefinder.workflows.friday import check_pose, read_pose
 from flakefinder.workflows.recover_map import devices
@@ -100,8 +99,8 @@ def capture(args):
             count=5 if target["id"].startswith("center") or target["grid_rc"] in ([0,0],[1,0]) else 3
             burst=[]
             guard=ConstantSettings()
-            for index in range(count):
-                frame = first_scene_frame(camera, args.expect_scene) if index == 0 else camera.fresh_frame()
+            first = first_scene_frame(camera,args.expect_scene)
+            for frame in acquire_frames(camera,count,first=first,mode="fresh"):
                 guard.check(frame)
                 setting=profile(dict(metadata=frame.metadata,illumination=args.illumination))
                 if setting["color"]!=1 or list(frame.pixels.shape[1::-1])!=planned["frame_wh"]:
@@ -111,7 +110,6 @@ def capture(args):
                     expected_profile=setting
                 verify_profile(frame.metadata,expected_profile)
                 burst.append(frame)
-            check_order([f.metadata for f in burst])
             actual=read_pose(xy,z,verify)
             check_pose(actual,initial,tolerance=Z_TOL)
         paths=[f'{target["id"]}/rgb_{k+1}.tif' for k in range(count)]

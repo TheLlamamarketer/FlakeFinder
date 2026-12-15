@@ -13,7 +13,7 @@ import time
 import cv2
 import numpy as np
 
-from flakefinder.hardware.camera import ConstantSettings, NikonCamera
+from flakefinder.hardware.camera import ConstantSettings, NikonCamera, acquire_frames, check_frame_order
 from flakefinder.storage.capture_archive import CaptureArchive
 from flakefinder.imaging.focus import estimate_focus, stack_sigma, tenengrad
 from flakefinder.imaging.images import gray, write_json, write_png as save_png, write_tiff
@@ -400,7 +400,7 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
             raise ValueError('ROI extends outside the acquired image')
         warm_roi = reference.pixels[y:y+rh,x:x+rw]
         log_energy(warm_roi,args.sigma,log_backend)  # validate and warm before motion
-        from flakefinder.workflows.recover_scan import (CONTINUOUS_BLOCK_SIZE, SHORT_DWELL_MAX_UM, check_order,
+        from flakefinder.workflows.recover_scan import (CONTINUOUS_BLOCK_SIZE, SHORT_DWELL_MAX_UM,
                                    continuous_camera, sweep_frame_selection)
         selection, reason = sweep_frame_selection(
             args.objective, reference.metadata, continuous_requested=getattr(args, 'continuous_requested', getattr(args, 'fast_short_moves', False)),
@@ -492,18 +492,18 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
                     before_z = z.move(target)
                 move_s = time.perf_counter()-t0
                 t1 = time.perf_counter()
-                first = camera.next_frame if use_block else camera.fresh_frame
-                pair = [first(args.timeout)]
                 repeats = args.repeats
                 limit = getattr(args, "repeat_near_focus_bounds", None)
                 if limit is not None and not limit[0] <= target <= limit[1]:
                     repeats = 1
-                pair.extend(camera.next_frame(args.timeout) for _ in range(repeats-1))
+                pair = list(acquire_frames(camera, repeats, timeout=args.timeout,
+                                           mode="continuous" if use_block else "stationary",
+                                           require_sdk_time=use_block))
                 captured_s = time.perf_counter()-start_time
                 sample_xy = measured_xy
                 metadata = [previous, *(frame.metadata for frame in pair)]
                 if use_block or all('sdk_end_time64' in frame for frame in metadata):
-                    check_order(metadata)
+                    check_frame_order(metadata[:2])
                 previous = metadata[-1]
                 if use_block:
                     after_z = before_z
@@ -518,9 +518,6 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
                 if max(abs(before_z-target), abs(after_z-target)) > args.tolerance:
                     raise RuntimeError('Z readback left tolerance during acquisition')
                 last_target = target
-                frame_ids = [frame.metadata['frame_number'] for frame in pair]
-                if any(not 0 < (b-a) % 65536 < 32768 for a,b in zip(frame_ids, frame_ids[1:])):
-                    raise RuntimeError('Repeated or reversed frame in focus stack')
                 crops = []
                 for frame in pair:
                     guard.check(frame)

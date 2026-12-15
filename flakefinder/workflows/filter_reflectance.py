@@ -12,11 +12,11 @@ import cv2
 import numpy as np
 
 from flakefinder.hardware.camera import (
-    LINEAR_SCENE, ConstantSettings, NikonCamera, first_scene_frame, processing_codes, require_scene, verified_exposure, white_balance_codes,
+    LINEAR_SCENE, ConstantSettings, NikonCamera, acquire_frames, first_scene_frame, processing_codes,
+    require_scene, verified_exposure, white_balance_codes,
 )
 from flakefinder.imaging.images import read_image, write_json, write_png, write_tiff
 from flakefinder.storage.local_output import local_run_path
-from flakefinder.workflows.recover_scan import check_order
 from flakefinder.workflows.color_test import crop, wait_for
 
 
@@ -192,10 +192,9 @@ def burst(camera, directory, name, rois, gain, exposure, profile, count, alignme
     evidence = None
     if alignment is not None:
         rois,evidence = locate(alignment[0],first.pixels,alignment[1],alignment[2])
-    for index in range(count):
-        frame = first if index == 0 else camera.verify(camera.camera.next_frame(),exposure,wb,gain)
-        if rows:
-            check_order([rows[-1]["metadata"],frame.metadata])
+    for index, frame in enumerate(acquire_frames(camera.camera,count,first=first,mode="continuous")):
+        if index:
+            camera.verify(frame,exposure,wb,gain)
         stats = box_stats(frame.pixels,rois)
         path = f"{name}/frame-{index+1:02d}.tif"
         write_tiff(directory/path,frame.pixels,frame.metadata)

@@ -12,13 +12,13 @@ from types import SimpleNamespace
 import numpy as np
 
 from flakefinder.hardware.camera import (
-    SCENE_PRESETS, ConstantSettings, NikonCamera, first_scene_frame, processing_codes, require_scene, verified_exposure, white_balance_codes,
+    SCENE_PRESETS, ConstantSettings, NikonCamera, acquire_frames, check_frame_order, first_scene_frame,
+    processing_codes, require_scene, verified_exposure, white_balance_codes,
 )
 from flakefinder.workflows.focus_experiment import log_energy, save_png
 from flakefinder.imaging.images import frame_pair, read_image, require_scan_tiff, write_json, write_tiff
 from flakefinder.storage.local_output import local_run_path
 from flakefinder.calibration.map_recipe import read_recipe
-from flakefinder.workflows.recover_scan import check_order
 
 
 def crop(image, box):
@@ -153,14 +153,8 @@ def stationary(camera, args, out, result):
             frame = (camera.next_frame() if requested_rgb is None else
                      wait_for(camera, requested_us, requested_rgb, requested_gain))
             guard = ConstantSettings()
-            frames = [frame]
-            for _ in range(args.frames-1):
-                if args.interval:
-                    sleep(args.interval)
-                    frames.append(camera.fresh_frame())
-                else:
-                    frames.append(camera.next_frame())
-            check_order([frame.metadata for frame in frames])
+            frames = list(acquire_frames(camera,args.frames,first=frame,
+                                         mode="fresh" if args.interval else "continuous",interval=args.interval))
             rows = []
             for n, frame in enumerate(frames):
                 if requested_rgb is not None:
@@ -240,7 +234,7 @@ def stability(camera, args, out, result, pending=None):
             raise
         if rows:
             try:
-                check_order([rows[-1]["metadata"], metadata])
+                check_frame_order([rows[-1]["metadata"], metadata])
             except RuntimeError:
                 group.update(frame_order_consistent=False, rejected_frame=metadata)
                 raise

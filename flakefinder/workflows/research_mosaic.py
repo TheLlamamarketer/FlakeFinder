@@ -9,7 +9,7 @@ import numpy as np
 from flakefinder.workflows.monday_targets import draw_overview
 from flakefinder.calibration.geometry import centering_move
 from flakefinder.calibration.map_recipe import check_xy
-from flakefinder.hardware.camera import ConstantSettings, first_scene_frame, verified_exposure
+from flakefinder.hardware.camera import ConstantSettings, acquire_frames, first_scene_frame, verified_exposure
 from flakefinder.hardware.motion import jog_xy
 from flakefinder.hardware.optics import aperture_limits, apply_bd_preset, imaging_optics, set_aperture
 from flakefinder.imaging.images import (DEFAULT_SCAN_TIFF_LEVEL, SCAN_TIFF_LEVELS, require_scan_tiff,
@@ -278,11 +278,7 @@ def acquire(args, recovery, *, flat=False):
                 here = verify(point)
             actual = z.move(landing, expected_z=here["z_um"])
             before = verify(point, actual)
-            frames = [camera.fresh_frame()]
-            for _ in range(2 if flat else 1):
-                frames.append(camera.next_frame())
-            from flakefinder.workflows.recover_scan import check_order
-            check_order([f.metadata for f in frames])
+            frames = list(acquire_frames(camera, 3 if flat else 2))
             for frame in frames:
                 guard.check(frame)
             after = verify(point, actual)

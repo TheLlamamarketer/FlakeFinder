@@ -161,7 +161,8 @@ class FakeCamera:
             image[:] = 30
         metadata = dict(exposure_mode=2, trigger_mode=0, exposure_us=1000, gain=100,
                         width=192, height=192, color=3, roi_left=0, roi_top=0, mode=1,
-                        frame_number=self.count, sdk_image_info_hex=bytes(256).hex())
+                        frame_number=self.count, sdk_end_time64=self.count,
+                        sdk_image_info_hex=bytes(256).hex())
         return Frame(image, metadata)
 
     fresh_frame = next_frame

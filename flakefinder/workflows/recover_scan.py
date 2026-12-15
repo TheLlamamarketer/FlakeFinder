@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 
 from flakefinder.ui.map_preview import OperatorStop
-from flakefinder.hardware.camera import ConstantSettings, Frame
+from flakefinder.hardware.camera import ConstantSettings, Frame, check_frame_order as check_order
 from flakefinder.calibration.crosses import CrossTracker, detect_crosses
 from flakefinder.imaging.focus import estimate_focus
 from flakefinder.workflows.focus_experiment import Z_FEEDBACK_MAX_AGE_S, log_energy, save_png
@@ -40,12 +40,6 @@ def sweep_frame_selection(objective, metadata, *, continuous_requested, streamin
     if not continuous_camera(metadata):
         return "stationary_pair", "camera_profile_not_qualified"
     return "continuous_pair", "verified_50x_profile"
-
-
-def check_order(metadata):
-    ids = [(m["frame_number"], m["sdk_end_time64"]) for m in metadata]
-    if any(not 0 < (b[0]-a[0]) % 65536 < 32768 or b[1] <= a[1] for a,b in zip(ids,ids[1:])):
-        raise RuntimeError("Repeated or reversed camera frames")
 
 
 class SiteRejected(Exception):

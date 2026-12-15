@@ -87,6 +87,44 @@ def require_scene(metadata, expected):
     return actual
 
 
+def check_frame_order(metadata, *, require_sdk_time=True):
+    """Verify frame order across 16-bit ID wraparound and the delivered SDK clock."""
+    for before, after in zip(metadata, metadata[1:]):
+        advance = (after["frame_number"] - before["frame_number"]) % 65536
+        if require_sdk_time or ("sdk_end_time64" in before and "sdk_end_time64" in after):
+            time_reversed = after["sdk_end_time64"] <= before["sdk_end_time64"]
+        else:
+            time_reversed = False
+        if not 0 < advance < 32768 or time_reversed:
+            raise RuntimeError("Repeated or reversed camera frames")
+
+
+def acquire_frames(camera, count, *, mode="stationary", first=None, timeout=None,
+                   interval=0., require_sdk_time=True):
+    """Yield one ordered group using the requested delivery policy.
+
+    Stationary groups flush once before taking consecutive frames. Continuous
+    groups read the next delivered frame. Fresh groups flush before each read.
+    Pass an already verified first frame when setup selected its settings.
+    """
+    if mode not in ("stationary", "continuous", "fresh") or count < 1:
+        raise ValueError("Choose a frame delivery mode and a positive frame count")
+    previous = None
+    for i in range(count):
+        if i == 0 and first is not None:
+            frame = first
+        else:
+            if i and interval:
+                time.sleep(interval)
+            flush = mode == "fresh" or (mode == "stationary" and i == 0)
+            receive = camera.fresh_frame if flush else camera.next_frame
+            frame = receive() if timeout is None else receive(timeout)
+        if previous is not None:
+            check_frame_order([previous, frame.metadata], require_sdk_time=require_sdk_time)
+        previous = frame.metadata
+        yield frame
+
+
 def first_scene_frame(camera, expected, timeout=10.0):
     """Select the SDK preset if needed, then verify a fresh delivered frame."""
     frame = camera.fresh_frame(timeout)
