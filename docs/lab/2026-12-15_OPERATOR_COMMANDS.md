@@ -1,5 +1,7 @@
 # December 15–18 operator commands
 
+Use the [December 16 single-chip command sequence](2026-12-16_COMMANDS.md) for the next laboratory session. It supersedes the older two-chip examples below for that day.
+
 Run one command at a time from the repository root on BOLOTIN18. Keep the same campaign ID `winter-2026` throughout. Use new, stable site IDs for additional physical fields. Keep the mount unchanged through each specimen block. Keep all scientific frames on the lab acquisition drive. Do not copy the full archive into Git.
 
 ## Start or resume from a fresh PowerShell session

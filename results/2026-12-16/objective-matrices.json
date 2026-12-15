@@ -1,0 +1,43 @@
+{
+  "source": "lab-data/2026-11-30/objectives.json",
+  "sha256": "a61380d2d92deab25adb93f955461cd04395d9a24846a8c8fa0687351a304776",
+  "description": "Verified native pixel-to-stage matrices only. Measure surface and objective transfer for the current placement.",
+  "objectives": {
+    "20": {
+      "ready": true,
+      "slot": 3,
+      "frame_wh": [
+        2880,
+        2048
+      ],
+      "pixel_to_stage_um": [
+        [
+          -0.23765144454798276,
+          0.011649580615097195
+        ],
+        [
+          0.009319664492077757,
+          0.2446411929170411
+        ]
+      ]
+    },
+    "50": {
+      "ready": true,
+      "slot": 4,
+      "frame_wh": [
+        2880,
+        2048
+      ],
+      "pixel_to_stage_um": [
+        [
+          -0.0975609756097598,
+          -0.0
+        ],
+        [
+          0.004355400696864277,
+          0.1071428571428612
+        ]
+      ]
+    }
+  }
+}

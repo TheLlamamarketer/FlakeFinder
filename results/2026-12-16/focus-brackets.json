@@ -1,0 +1,90 @@
+[
+  {
+    "stride": 1,
+    "repeats": 2,
+    "roi": "all",
+    "count": 10,
+    "rejected": 1,
+    "rescued_full_rejection": 0,
+    "median_delta_um": 0.0,
+    "max_delta_um": 2.2737367544323206e-13,
+    "retained_operation_s": 114.39407004999703
+  },
+  {
+    "stride": 1,
+    "repeats": 2,
+    "roi": "1024_crop",
+    "count": 5,
+    "rejected": 0,
+    "rescued_full_rejection": 0,
+    "median_delta_um": 0.0,
+    "max_delta_um": 2.2737367544323206e-13,
+    "retained_operation_s": 98.7892998000134
+  },
+  {
+    "stride": 1,
+    "repeats": 1,
+    "roi": "all",
+    "count": 10,
+    "rejected": 1,
+    "rescued_full_rejection": 0,
+    "median_delta_um": 0.007412867232233111,
+    "max_delta_um": 0.020411151504731606,
+    "retained_operation_s": 105.48810054998648
+  },
+  {
+    "stride": 1,
+    "repeats": 1,
+    "roi": "1024_crop",
+    "count": 5,
+    "rejected": 0,
+    "rescued_full_rejection": 0,
+    "median_delta_um": 0.007412867232233111,
+    "max_delta_um": 0.020411151504731606,
+    "retained_operation_s": 97.13448950000748
+  },
+  {
+    "stride": 2,
+    "repeats": 2,
+    "roi": "all",
+    "count": 10,
+    "rejected": 3,
+    "rescued_full_rejection": 0,
+    "median_delta_um": 0.031945135337309694,
+    "max_delta_um": 0.042760290385331245,
+    "retained_operation_s": 60.407309199994415
+  },
+  {
+    "stride": 2,
+    "repeats": 2,
+    "roi": "1024_crop",
+    "count": 5,
+    "rejected": 1,
+    "rescued_full_rejection": 0,
+    "median_delta_um": 0.03617895636909907,
+    "max_delta_um": 0.042760290385331245,
+    "retained_operation_s": 52.3025783999874
+  },
+  {
+    "stride": 2,
+    "repeats": 1,
+    "roi": "all",
+    "count": 10,
+    "rejected": 3,
+    "rescued_full_rejection": 0,
+    "median_delta_um": 0.024592857000925505,
+    "max_delta_um": 0.04355105302920492,
+    "retained_operation_s": 55.70358244999261
+  },
+  {
+    "stride": 2,
+    "repeats": 1,
+    "roi": "1024_crop",
+    "count": 5,
+    "rejected": 1,
+    "rescued_full_rejection": 0,
+    "median_delta_um": 0.03782568680287568,
+    "max_delta_um": 0.04355105302920492,
+    "retained_operation_s": 51.432589899981394
+  }
+]
