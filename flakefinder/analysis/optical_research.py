@@ -17,7 +17,7 @@ from scipy.ndimage import distance_transform_edt
 
 from flakefinder.analysis.report import pyplot
 from flakefinder.imaging.images import read_image, write_json, write_png
-from flakefinder.optics.edge_profiles import Edge, fringe_metrics, sample
+from flakefinder.optics.edge_profiles import Edge, align, fringe_metrics, sample
 from flakefinder.optics.prepare import write_rows
 from flakefinder.workflows.optical_research import campaign_path, read
 
@@ -42,7 +42,9 @@ def register_flake(pixels, objective):
     mask = cv2.dilate((labels > 0).astype(np.uint8), np.ones((25,25), np.uint8)) * 255
     registration = register_views(reference, pixels, mask, {}, exclude_bottom=0)
     if not registration or registration["inliers"] < 10 or registration["inlier_reference_coverage"] < .025:
-        expected = {50:.57,100:1.17}[objective]
+        expected = {50:.57,100:1.17}.get(objective)
+        if expected is None:
+            raise ValueError(f"No supported reference registration at {objective}x; provide a verified native mask")
         registration = template_registration(reference,pixels,mask,expected)
         if not registration or registration["template_score"] < .40:
             raise ValueError("Reference flake could not be registered with a supported silhouette")
@@ -189,10 +191,14 @@ def layer_analysis(stack, context, out, *, mask_path=None):
         name, title = "registration-candidate.png", "Unverified reference registration"
         result = {"layer_status": "No verified native layer mask"}
     else:
+        from flakefinder.analysis.flake_benchmark import layer_measurements
         registered = native_layer_mask(mask_path, stack.shape[1:3])
         rows, comparisons = color_statistics(stack, registered)
         write_rows(out/"layer-rgb.csv", rows)
         write_rows(out/"layer-separation.csv", comparisons)
+        interior, pairs = layer_measurements(stack,registered)
+        write_rows(out/"interior-contrast.csv",interior)
+        write_rows(out/"interior-separation.csv",pairs)
         np.savez_compressed(out/"layer-labels.npz", labels=registered)
         name, title = "registration.png", "Supplied native layer annotations"
         result = {"layer_statistics":len(rows), "layer_pair_comparisons":len(comparisons)}
@@ -305,8 +311,16 @@ def diffraction(folder, result, out, *, spectral_responses=None, mask_path=None,
         if mask_path is not None:
             labels = native_layer_mask(mask_path, anchor.shape[:2])
         edges = boundaries(anchor, labels)
-        if not edges and labels is not None:
-            edges = boundaries(anchor)
+    if labels is not None:
+        from flakefinder.analysis.flake_benchmark import layer_measurements
+        interior, separation = [], []
+        for height, group in itertools.groupby(sorted(frames,key=lambda f:f["z_um"]), key=lambda f:f["z_um"]):
+            repeats = np.stack([read_image(recorded_image(folder,f)) for f in group])
+            layers, pairs = layer_measurements(repeats,labels)
+            interior.extend(dict(defocus_um=height-focus,**row) for row in layers)
+            separation.extend(dict(defocus_um=height-focus,**row) for row in pairs)
+        write_rows(out/"defocus-interior-contrast.csv",interior)
+        write_rows(out/"defocus-interior-separation.csv",separation)
     if not edges:
         return {"profile_status":"No supported straight segments", "registration_issue":error}
     profiles, clips, point_clips = [], [], []
@@ -354,7 +368,12 @@ def diffraction(folder, result, out, *, spectral_responses=None, mask_path=None,
                            usable_points=int(points.sum()), max_clipped_fraction=float(clipping[group, k, c].max()))
                 if points.all():
                     values = profile[group, k, :, c]
-                    row.update(fringe_metrics(DISTANCE, np.where(valid, values, 0).sum(0) / valid.sum(0)))
+                    line = np.where(valid, values, 0).sum(0) / valid.sum(0)
+                    row.update(fringe_metrics(DISTANCE,line))
+                    _, offset = align(DISTANCE,line[:,None],0,6.)
+                    row["boundary_offset_px"] = offset if np.isfinite(offset) else ""
+                    if "distance_normal_um" in scale and np.isfinite(offset):
+                        row["boundary_offset_um"] = float(offset*pitch[k])
                 metrics.append(row)
     fig.savefig(out/"diffraction-heatmap.png",dpi=130)
     pyplot().close(fig)
@@ -625,7 +644,7 @@ def campaign_figures(campaign, out):
             continue
         model, scope = mount["surface"], mount["coverage"]
         rows = mount["surface_sites"]
-        xy = np.array([row["xy"] for row in rows])
+        xy = np.array([row.get("xy_mm",row.get("xy")) for row in rows])
         low, high = xy.min(0), xy.max(0)
         x, y = np.meshgrid(np.linspace(low[0],high[0],60), np.linspace(low[1],high[1],60))
         design = np.stack((x-model["origin_xy"][0], y-model["origin_xy"][1], np.ones_like(x)), axis=-1)
@@ -637,7 +656,7 @@ def campaign_figures(campaign, out):
         name = path.parent.name
         np.savez_compressed(products / f"{name}-surface.npz", x_mm=x, y_mm=y, z_um=predicted,
                             conditional_sigma_um=sigma, covered=covered, edge_xy_mm=xy,
-                            edge_z_um=[row["z"] for row in rows], inlier=model["inliers"])
+                            edge_z_um=[row.get("z_um",row.get("z")) for row in rows], inlier=model["inliers"])
         fig, axes = pyplot().subplots(1,2,figsize=(10,4),layout="constrained")
         for ax, samples, title in zip(axes, (predicted, sigma), ("Focus height", "Conditional uncertainty"), strict=True):
             mesh = ax.pcolormesh(x, y, np.ma.masked_where(~covered,samples), shading="auto")
@@ -714,7 +733,26 @@ def main(argv=None):
     p.add_argument("--spectral-response", type=Path, help="JSON with measured filter, lamp and RGB curves by band")
     p.add_argument("--verified-layer-masks", type=Path,
                    help="Directory of native label masks at EXPERIMENT/SITE/STEP.npy (255 means unknown)")
+    review = p.add_mutually_exclusive_group()
+    review.add_argument("--daily-review",action="store_true",help="Review journals and native frames without archiving")
+    review.add_argument("--benchmark",type=Path,help="Evaluate independently labeled detection cases from JSON")
+    review.add_argument("--surface-grid",type=Path,nargs="+",help="Review one or more completed interior routes")
+    review.add_argument("--historical-surfaces",type=Path,help="Replay Nov 27 and Dec 2 under this history root")
+    review.add_argument("--dark-plan",nargs="+",metavar="SITE",help="Print matched-dark settings from completed light bursts")
+    p.add_argument("--source-root",type=Path,help="Use a directly specified campaign directory for daily review")
+    p.add_argument("--review-output",type=Path,help="Destination for offline review products")
+    p.add_argument("--expected-conditions",type=Path,help="JSON mapping experiment names to required site IDs")
     args = p.parse_args(argv)
+    if args.daily_review or args.benchmark or args.surface_grid or args.historical_surfaces or args.dark_plan:
+        campaign = args.source_root or campaign_path(args.campaign)
+        output = args.review_output or campaign/"reviews"/uuid.uuid4().hex[:8]
+        if args.dry_run:
+            print(f"Would write offline review to {output}")
+            return 0
+        from flakefinder.analysis.campaign_quality import run_review
+        run_review(args,campaign,output)
+        print(output)
+        return 0
     responses = None
     if args.spectral_response is not None:
         from flakefinder.optics.research_physical import spectral_weights
@@ -774,9 +812,10 @@ def main(argv=None):
         if args.temporal_roi and (args.burst_site is None or args.burst_site in source.relative_to(campaign).parts):
             for index,box in enumerate(args.temporal_roi,1):
                 export_temporal_roi(source,destination,box,index)
-    for group in ("mounts", "storage-benchmarks", "mosaics", "flatfield", "objective-transfer", "bf-df", "bf-df-stack"):
+    for group in ("mounts", "storage-benchmarks", "mosaics", "flatfield", "objective-transfer", "bf-df", "bf-df-stack",
+                  "reviews"):
         for path in sorted((campaign/group).rglob("*")):
-            if not path.is_file() or path.suffix.lower() not in (".json", ".png", ".csv", ".npz"):
+            if not path.is_file() or path.suffix.lower() not in (".json", ".png", ".csv", ".npz", ".md"):
                 continue
             relative = path.relative_to(campaign)
             summaries = {"objective-transfer":"objective-offsets.json", "bf-df":"mode-offset.json",

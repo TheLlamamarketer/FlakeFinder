@@ -234,7 +234,16 @@ def acquire_burst(camera, directory, first, guard, *, duration, limit=None, fps=
 
 def recorded_pixels(directory):
     import json
-    with (Path(directory)/"frames.jsonl").open(encoding="utf-8") as journal:
+    directory = Path(directory)
+    if not (directory/"frames.jsonl").is_file():
+        old = json.loads((directory/"results.json").read_bytes())
+        if old.get("test") != "noise-burst" or len(old.get("settings",[])) != 1:
+            raise ValueError("Expected a native burst journal or a single historical noise stream")
+        for row in old["settings"][0]["frames"]:
+            path = directory/row["image"]
+            yield read_image(path if path.is_file() else path.with_suffix(".png")), row["elapsed_s"]
+        return
+    with (directory/"frames.jsonl").open(encoding="utf-8") as journal:
         for line in journal:
             row = json.loads(line)
             if row["status"] == "saved":

@@ -108,8 +108,8 @@ def test_normal_cli_registers_manual_surface_without_automatic_initialization(tm
     assert main(["research-init", "cross-chip", "--manual-survey", str(survey), "--model-label", "comparison"]) == 0
     taught = tmp_path/"interior-grid.json"
     write_json(taught,dict(rotation=[4,2],z_bounds_um=[590,610],
-                           origin=dict(xy_mm=[4.6,4.6],z_um=601.38),
-                           column=dict(xy_mm=[5.4,4.6]),row=dict(xy_mm=[4.6,5.4])))
+                           origin=dict(xy_mm=[3.2,3.2],z_um=600.96),
+                           column=dict(xy_mm=[6.8,3.2]),row=dict(xy_mm=[3.2,6.8])))
     calibration = tmp_path/"objectives.json"
     write_json(calibration,dict(objectives={"50":dict(ready=True,slot=4,frame_wh=[2880,2048],
                                                      pixel_to_stage_um=[[.1,0],[0,.1]])}))
@@ -131,10 +131,20 @@ def test_normal_cli_registers_manual_surface_without_automatic_initialization(tm
     context = dict(**pose,objective=50,optics={"observation_mode":1},mounting_id=record["id"])
     result = tmp_path/"holdout/result.json"
     write_json(result,dict(context=context,reference_focus_um=601.6))
-    research_mount.record_surface_holdout(args,tmp_path,manifest)
+    verdict = research_mount.record_surface_holdout(args,tmp_path,manifest)
+    assert verdict["status"] == "qualified"
     assert research_mount.active_mount(args.campaign,args.mount)["qualification"] == "interior_verified"
     comparison = research_mount.record_path(args.campaign,args.mount).parent/record["id"]/"surface-comparisons/comparison/surface.json"
     assert optical_research.read(comparison)["interior_checks"][args.site]["check"]["measured_minus_plane_um"] == pytest.approx(.1)
+    model_before = research_mount.active_mount(args.campaign,args.mount)["surface"]
+    args.site = "right-holdout"
+    write_json(result,dict(context=dict(context,stage_mm=[8.5,5.]),reference_focus_um=602.557))
+    verdict = research_mount.record_surface_holdout(args,tmp_path,manifest)
+    assert verdict["status"] == "failed_holdout"
+    assert verdict["site_max_error_um"] == pytest.approx(.707)
+    assert research_mount.active_mount(args.campaign,args.mount)["surface"] == model_before
+    with pytest.raises(RuntimeError,match="passing independent interior focus"):
+        research_mosaic.acquire(SimpleNamespace(campaign=args.campaign,mount=args.mount,mode="bf",objective=20),"fixture")
 
 
 @pytest.mark.parametrize("dtype", [np.uint8, np.uint16])

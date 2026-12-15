@@ -495,6 +495,7 @@ def collect(cfg, obj, sites, radius, out, camera, xy, z, verify, slot, pilot=Fal
                 except SiteRejected as exc:
                     site.update(status="skipped", reason=str(exc))
                 site["elapsed_s"] = perf_counter()-started
+                site["run_elapsed_s"] = perf_counter()-scan.started
                 print(f'  {site["status"]}: {site.get("reason", site.get("height_um"))}', flush=True)
                 write_json(out/"run.json", run)
             final_xy, final_z = scan.position()

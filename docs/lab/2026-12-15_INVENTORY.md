@@ -28,3 +28,29 @@ The checked-out base and local `origin/main` were `79d8364`. The requested `b83b
 - **New cross chip:** record unique specimen and mount, cross spacing, substrate, metal, visible damage and rotation before comparing models.
 
 See the [operator commands](2026-12-15_OPERATOR_COMMANDS.md). Current measurements and runtime-dependent durations remain to be verified on BOLOTIN18.
+
+## Offline daily review and validation
+
+Run `ff.cmd research-export --campaign winter-2026 --daily-review` on a machine that can read the original acquisition directory. The report lists each incomplete or invalid condition, with the 20x WSe2 work first. It decodes the recorded science, focus, burst, mosaic and spectral images where these have journals. The report also checks returned apertures, focus brackets, matched geometry, and the known raw storage remaining in recorded plans. Friday's replay found 17 complete conditions and flagged the 4 mm WSe2 station for ROI clipping (48.30% in the most heavily clipped recorded channel). When reporting clipping as a scientific failure, retain the original data and reacquire a matched unclipped exposure.
+
+### High-SNR evidence
+
+Use `ff.cmd burst-review RUN --stats-roi X Y W H --output-root REVIEW_ROOT` with a stationary native patch. Coordinates are in the saved image, including when a native crop was acquired. For per-layer uncertainty, repeat `--layer-roi LABEL X Y W H` for verified terrace interiors and include an independently chosen bare-oxide `0L` box. The review compares registration on the same accepted frames and reports pair-difference noise, the independent-sample estimate, common-mode temporal correlations, illumination slope and measured XY displacement. A plot and lossless NPZ averages accompany the JSON. Registration interpolates nearby pixels and can change measured noise. The layer uncertainty is the variation between contiguous blocks of retained frames. Gaps between retained frames change their timing.
+
+For dark-pattern estimates, use `--matched-dark-moments FILE` with a stationary shutter-closed burst recorded at the same delivered profile and native crop. The estimator subtracts the finite-average temporal variance from the spatial variance of the dark mean. Spatial variance in an illuminated field also contains specimen and illumination structure. The variance and pixel count distributions retain both masked and unconditional moment products. Put reviewed burst outputs under the campaign's `reviews` folder for inclusion in the compact export.
+
+The 32-frame archive replay at 20x produced RGB noise of 2.316, 2.047 and 2.148 DN at one frame, and 0.853, 0.785 and 0.767 DN at eight frames. The eight-frame effective counts were 7.37, 6.80 and 7.84, estimated from two block pairs. This archive used scene 16. Use the new Linear bursts to characterize the campaign profile.
+
+### Detection and defocus benchmark
+
+Run `ff.cmd research-export --benchmark CASES.json --review-output OUTPUT`. Paths are relative to the JSON. Each case records `id`, physical `specimen`, `objective`, `aperture_mm`, `exposure_ms`, measured `defocus_um`, `pixel_um`, `coordinate_id`, ordered native `images`, a native uint8 NumPy `labels` map and `annotation_source`. Use label 0 for verified bare substrate, positive labels for independently identified layers, 254 for contamination, and 255 to exclude unverified pixels. Use an optional native `reference` image in the same coordinates to compare RGB contrast. A `prediction` NumPy map can contain a frozen detector's output. Alternatively provide frozen `contrast_centers` in the top-level spec and a per-case `substrate_roi` to exercise the existing RGB distance classifier. List all contributing `training_specimens` at the top level. With no prediction or classifier, the command measures interior statistics only.
+
+Keep the sampling coordinates and validation specimen constant when comparing aperture, exposure, averaging or defocus on the same feature. Include verified negative fields and difficult boundaries. Results include size-stratified recall, with a 4-to-6 um bin, and boundary error only where the edge is inside independently labeled coverage. The historical WSe2 reference replay measured five annotated terraces. The unlabeled background was excluded from scoring. The independently defined synthetic case verifies small-object, contamination, layer and boundary scoring.
+
+Optional top-level `focus_criteria` accepts `min_precision`, `min_recall`, `max_false_positives_per_mm2`, and `max_boundary_error_um`. The output is the tested passing range around zero at each objective, aperture, exposure, and averaging count. It provides no tolerance beyond the measured offsets. Establish acceptance criteria before inspecting the validation results. Verified masks supplied to the normal research export also produce per-height interior contrast, covariance, and edge and fringe measurements.
+
+### Surface replay
+
+Run `ff.cmd research-export --historical-surfaces HISTORY_ROOT --review-output OUTPUT` before using the independent cross. The November 27 replay gave 0.10087 um manual-plane RMS on 13 independent crosses, 0.13344 um with the robust manual perimeter fit and 0.39160 um with the archived edge-stack plane. The December 2 anchored fit had 0.00747 um fitted RMS and no independent holdouts.
+
+Use `ff.cmd research-export --surface-grid ROUTE_DIR [EXTENDED_ROUTE_DIR] --review-output OUTPUT` for the upcoming cross chip. It scores the frozen perimeter models on accepted interior sites. The complexity comparison fits even grid rows and holds out odd rows. Same-cross returns estimate drift relative to the start of each route and are excluded from complexity fitting. The report lists hull coverage, residual maps, and RMS, MAE and maximum error. Paired 3-by-3 and 5-by-5 data report shared sites on the same mount; compare temporal references before pooling visits taken during different runs.

@@ -1,5 +1,6 @@
 ﻿"""Offline checks for the campaign's bounded burst and exposure controller."""
 import json
+from contextlib import contextmanager
 from types import SimpleNamespace
 
 import numpy as np
@@ -94,3 +95,19 @@ def test_exposure_checks_small_protected_region(tmp_path, monkeypatch):
     assert len(json.loads((tmp_path/"probes/exposure.json").read_bytes())["probes"])==2
     with pytest.raises(RuntimeError,match="unclipped"):
         optical_research.filtered_exposure(None,initial,roi,regions=[(4,4,4,4)],fixed=True)
+
+
+def test_matched_dark_rejects_wrong_iris_before_frame_read(tmp_path, monkeypatch):
+    @contextmanager
+    def instruments(mag, *, with_camera=False):
+        assert mag==20 and with_camera
+        yield None,SimpleNamespace(owner=None),lambda:{"stage_mm":[1,2]},None
+
+    monkeypatch.setattr(color_test.socket,"gethostname",lambda:"BOLOTIN18")
+    monkeypatch.setattr(optical_research,"instruments",instruments)
+    monkeypatch.setattr("flakefinder.hardware.optics.imaging_optics",lambda _:{"aperture_mm":8.5})
+    args = ["high-snr","--objective","20","--specimen","annotated-wse2","--duration","30",
+            "--dark-reference","--expect-ms","16.25","--expect-aperture-mm","1.2","--output-root",str(tmp_path)]
+    with pytest.raises(RuntimeError,match="Expected iris 1.2 mm, read 8.5 mm"):
+        color_test.main(args)
+    assert not list(tmp_path.rglob("frames.jsonl"))

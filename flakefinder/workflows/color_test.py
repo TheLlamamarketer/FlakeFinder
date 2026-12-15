@@ -321,7 +321,7 @@ def burst_noise(pixels, box, times):
                 averaging_method="Spatial SD of paired nonoverlapping block-mean differences divided by sqrt(2)")
 
 
-def review_burst(directory, out, roi, flake=None, substrate=None):
+def review_burst(directory, out, roi, flake=None, substrate=None, *, layer_rois=None, dark_moments=None):
     """Replay a small native patch and a separately registered derivative."""
     import cv2
     from flakefinder.workflows.stationary_burst import recorded_pixels
@@ -330,10 +330,14 @@ def review_burst(directory, out, roi, flake=None, substrate=None):
     if not (16 <= w <= 128 and 16 <= h <= 128):
         raise ValueError("Offline noise patches use 16..128 pixels per side")
     patches, registered, shifts, times, contrast = [], [], [], [], []
+    accepted_native = []
+    layer_rois = layer_rois or {}
+    paired_traces = {label: [] for label in layer_rois}
+    fixed_pattern = None
     reference = None
     window = cv2.createHanningWindow((w,h),cv2.CV_32F)
     for image, elapsed in recorded_pixels(directory):
-        boxes = [roi] if flake is None else [roi,flake,substrate]
+        boxes = [roi,*layer_rois.values()] if flake is None else [roi,flake,substrate,*layer_rois.values()]
         if any(min(u,v) < 0 or min(a,b) < 1 or v+b > image.shape[0] or u+a > image.shape[1]
                for u,v,a,b in boxes):
             raise ValueError("An offline review patch is outside the saved native image")
@@ -349,8 +353,13 @@ def review_burst(directory, out, roi, flake=None, substrate=None):
         if good:
             matrix = np.array([[1.,0.,-shift[0]],[0.,1.,-shift[1]]])
             registered.append((cv2.warpAffine(patch,matrix,(w,h))[5:-5,5:-5],elapsed))
+            accepted_native.append(patch[5:-5,5:-5])
         patches.append(patch[5:-5,5:-5])
         times.append(elapsed)
+        for label, box in layer_rois.items():
+            values = crop(image,box)
+            valid = (values < 255).all(axis=2)
+            paired_traces[label].append(values[valid].mean(0) if valid.any() else np.full(3,np.nan))
         if flake is not None:
             a,b = (crop(image,box) for box in (flake,substrate))
             if np.all((a>0)&(a<255)) and np.all((b>0)&(b<255)):
@@ -372,6 +381,52 @@ def review_burst(directory, out, roi, flake=None, substrate=None):
                   registered=burst_noise([a for a,_ in registered],None,np.asarray([b for _,b in registered]))
                   if registered else None, contrast_blocks=colors,
                   contrast_frames_rejected=len(patches)-len(contrast) if flake is not None else None)
+    if registered:
+        result["unregistered_on_registered_frames"] = burst_noise(accepted_native,None,
+            np.asarray([t for _,t in registered]))
+        motion_t = np.asarray([r["elapsed_s"] for r in shifts if r["used"]])
+        motion_xy = np.asarray([r["xy_px"] for r in shifts if r["used"]])
+        if len(motion_t)>1 and motion_t[-1]>motion_t[0]:
+            result["mechanical_drift"] = dict(registered_frames=len(motion_t),peak_to_peak_px=np.ptp(motion_xy,axis=0).tolist(),
+                slope_px_per_min=np.polyfit((motion_t-motion_t[0])/60,motion_xy,1)[0].tolist())
+    layer_summary = {}
+    for label, values in paired_traces.items():
+        if label == "0L":
+            continue
+        series = np.asarray([values,paired_traces["0L"]]).transpose(1,0,2)
+        layer_summary[label] = []
+        for count in sorted(set([len(series),*(2**j for j in range(len(series).bit_length()))])):
+            groups = series[:(len(series)//count)*count].reshape(-1,count,2,3).mean(1)
+            groups = groups[np.isfinite(groups).all((1,2)) & (groups[:,1]>0).all(1)]
+            if not len(groups):
+                continue
+            ratios = 100*(groups[:,0]/groups[:,1]-1)
+            sd = ratios.std(0,ddof=1) if len(ratios)>1 else None
+            layer_summary[label].append(dict(frames=count,blocks=len(ratios),mean_pct=ratios.mean(0).tolist(),
+                block_sd_pp=sd.tolist() if sd is not None else None,
+                block_covariance_pp2=np.cov(ratios,rowvar=False).tolist() if sd is not None else None))
+    result["verified_layer_contrast"] = layer_summary
+    moment_path = directory/"temporal-moments.npz"
+    if moment_path.is_file():
+        with np.load(moment_path,allow_pickle=False) as moments:
+            result["moment_distributions"] = {key:[
+                np.percentile(valid,[5,50,95],axis=0).tolist() if len(valid) else None
+                for channel in crop(moments[key],roi).transpose(2,0,1)
+                for valid in [channel[np.isfinite(channel)]]] for key in
+                ("mean_dn","sample_variance_dn2","sample_count",
+                 "unconditional_mean_dn","unconditional_sample_variance_dn2") if key in moments}
+    if dark_moments is not None:
+        with np.load(dark_moments,allow_pickle=False) as m:
+            dark = crop(m["unconditional_mean_dn"],roi)
+            variance = crop(m["unconditional_sample_variance_dn2"],roi)
+            # Remove independent temporal estimation variance from the spatial dark map.
+            raw = dark.var((0,1),ddof=1) - variance.mean((0,1))/int(m["unconditional_samples"])
+            fixed_pattern = [float(np.sqrt(max(0,v))) if np.isfinite(v) else None for v in raw]
+        result["matched_dark_pattern_rms_dn"] = fixed_pattern
+        result["matched_dark_moments"] = str(dark_moments)
+    if len(patches) > 1:
+        spatial = np.std(np.stack(patches).astype(np.float32),axis=0,ddof=1)
+        result["temporal_spatial_sd_dn_percentiles"] = np.percentile(spatial,[5,50,95],axis=(1,0)).tolist()
     trace = np.asarray(native["roi_trace_rgb_dn"])
     if len(trace)>1 and times[-1]>times[0]:
         slope = np.polyfit(np.asarray(times)/60,trace,1)[0]
@@ -388,6 +443,21 @@ def review_burst(directory, out, roi, flake=None, substrate=None):
     if registered:
         blocks["registered_complete"] = np.mean([a for a,_ in registered],axis=0,dtype=np.float32)
     np.savez(out/"roi-block-means.npz",**blocks)
+    from flakefinder.analysis.report import pyplot
+    fig, axes = pyplot().subplots(1,2,figsize=(9,3.8),layout="constrained")
+    points = native["averaging"]
+    positive = any(p["noise_dn"][c]>0 for p in points for c in range(3))
+    for c,channel in enumerate("RGB"):
+        draw = axes[0].loglog if positive else axes[0].plot
+        draw([p["frames_per_average"] for p in points],
+                       [p["noise_dn"][c] for p in points],"o-",color=channel.lower(),label=channel)
+        draw([p["frames_per_average"] for p in points],
+                       [p["ideal_noise_dn"][c] for p in points],"--",color=channel.lower())
+        axes[1].plot(times,trace[:,c],color=channel.lower(),label=channel)
+    axes[0].set(xlabel="Frames averaged",ylabel="Pair-difference noise (DN)")
+    axes[1].set(xlabel="Elapsed (s)",ylabel="Mean ROI signal (DN)")
+    fig.savefig(out/"noise-and-drift.png",dpi=130)
+    pyplot().close(fig)
 
 
 def main(argv=None):
@@ -428,6 +498,7 @@ def main(argv=None):
                 mode.add_argument("--native-roi", type=int, nargs=4)
                 mode.add_argument("--specimen", required=True)
                 mode.add_argument("--dark-reference", action="store_true", help="Include digital zero in the dark temporal moments")
+                mode.add_argument("--expect-aperture-mm",type=float,help="Verify the delivered iris opening before capture")
                 mode.add_argument("--tiff-level", type=int, choices=(1,5), default=1)
                 mode.add_argument("--rate-report", type=Path, help="Write the result of a 10-second uncapped qualification")
             elif name in ("white-balance", "exposure", "dark"):
@@ -465,6 +536,8 @@ def main(argv=None):
     review.add_argument("--stats-roi", type=int, nargs=4, required=True)
     review.add_argument("--flake-roi", type=int, nargs=4)
     review.add_argument("--substrate-roi", type=int, nargs=4)
+    review.add_argument("--layer-roi",action="append",nargs=5,metavar=("LABEL","X","Y","W","H"))
+    review.add_argument("--matched-dark-moments",type=Path)
     args = parser.parse_args(argv)
     if getattr(args, "expect_wb", None) is not None:
         args.expect_wb = tuple(args.expect_wb)
@@ -473,14 +546,21 @@ def main(argv=None):
     if args.command == "high-snr" and (args.expect_scene != "linear" or not 0 <= args.fps <= 30
             or args.save_every < 1 or args.frames is not None and args.frames < 1):
         parser.error("High-SNR capture requires Linear mode and valid rate/retention limits")
+    if args.command == "high-snr" and args.expect_aperture_mm is not None and (
+            not np.isfinite(args.expect_aperture_mm) or args.expect_aperture_mm <= 0):
+        parser.error("Specify a positive finite aperture in millimeters")
     if args.command == "high-snr" and args.rate_report and (args.duration != 10 or args.fps != 0
             or args.frames is not None or args.save_every != 1 or args.native_roi is not None):
         parser.error("A rate report requires a 10-second uncapped, full-frame burst retaining every image")
     if (args.flake_roi is None) != (args.substrate_roi is None):
         parser.error("Supply both ROI boxes or omit both")
     if args.command == "burst-review":
+        layers = {row[0]:tuple(map(int,row[1:])) for row in args.layer_roi or []}
+        if layers and ("0L" not in layers or len(layers)!=len(args.layer_roi)):
+            parser.error("Provide unique verified layer boxes including substrate 0L")
         out = local_run_path("burst-review",args.output_root)
-        review_burst(args.image,out,args.stats_roi,args.flake_roi,args.substrate_roi)
+        review_burst(args.image,out,args.stats_roi,args.flake_roi,args.substrate_roi,
+                     layer_rois=layers,dark_moments=args.matched_dark_moments)
         print(out.resolve())
         return
     if args.command == "review":
@@ -599,6 +679,11 @@ def main(argv=None):
                                  revision=repository_revision())
                     if not setup["optics"]:
                         raise RuntimeError("Read back actual aperture, mode and cassette before the burst")
+                    expected_aperture = args.expect_aperture_mm
+                    if expected_aperture is not None:
+                        actual_aperture = setup["optics"].get("aperture_mm")
+                        if actual_aperture is None or abs(actual_aperture-expected_aperture)>1e-6:
+                            raise RuntimeError(f"Expected iris {expected_aperture:g} mm, read {actual_aperture} mm")
 
                     def verify():
                         check_pose(live_pose(),setup["measured_pose"])

@@ -1014,7 +1014,11 @@ def main(argv=None):
             record_transfer(args, root, manifest)
     if args.experiment == "surface-verify" and args.mount is not None:
         from flakefinder.workflows.research_mount import record_surface_holdout
-        record_surface_holdout(args, root, manifest)
+        verdict = record_surface_holdout(args, root, manifest)
+        print(f"Surface verification: {verdict['status']} ({verdict['qualification']}). "
+              f"Evidence: {root/'surface-verification.json'}",flush=True)
+        if verdict["status"]!="qualified":
+            return 2
     if args.experiment in MODE_PAIRS and args.mount is not None:
         from flakefinder.workflows.research_mount import record_mode_pair
         record_mode_pair(args, root, manifest)

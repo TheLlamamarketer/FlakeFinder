@@ -287,10 +287,26 @@ def record_surface_holdout(args, root, manifest):
         error = float(result["reference_focus_um"] - prediction(mount, ctx, 50, 1)["predicted_z_um"])
         checks.setdefault(args.site, {})[step] = dict(xy_mm=xy.tolist(), measured_minus_plane_um=error)
     samples = [row for site in checks.values() for row in site.values()]
+    tolerance_um = .50
     mount["qualification"] = ("interior_verified" if samples and
-                              all(abs(row["measured_minus_plane_um"]) <= .50 for row in samples)
+                              all(abs(row["measured_minus_plane_um"]) <= tolerance_um for row in samples)
                               else "provisional_edge_only")
     write_json(record_path(args.campaign, args.mount), mount)
+    site_rows = checks.get(args.site,{})
+    errors = [abs(row["measured_minus_plane_um"]) for row in site_rows.values()]
+    if not errors:
+        status = "not_independent"
+    elif max(errors)>tolerance_um:
+        status = "failed_holdout"
+    elif mount["qualification"]!="interior_verified":
+        status = "previous_holdout_failed"
+    else:
+        status = "qualified"
+    verdict = dict(status=status,qualification=mount["qualification"],mounting_id=mount["id"],
+                   holdout_limit_um=tolerance_um,site_max_error_um=max(errors) if errors else None,
+                   independent_checks=len(samples))
+    write_json(root/"surface-verification.json",verdict)
+    return verdict
 
 
 def initialize(args):
@@ -658,6 +674,12 @@ def acquire_interior_grid(args):
         raise ValueError("Teach the origin and both far crosses in the manual viewer")
     edges = [np.asarray(taught[k]["xy_mm"]) for k in ("origin","column","row")]
     origin, column, row = edges
+    hull_area = mount["coverage_area_mm2"]
+    route_area = abs(float(np.linalg.det(np.column_stack((column-origin,row-origin)))))
+    coverage_fraction = route_area/hull_area
+    if coverage_fraction < .35:
+        raise ValueError(f"Taught grid spans {coverage_fraction:.0%} of the calibrated hull. "
+                         "Teach farther crosses in the same row and column (multiples of four spacings).")
     matrix, source = verified_matrix(50,4,FRAME_WH,args.calibration)
     if matrix is None:
         raise ValueError("The 50× interior route needs a saved verified calibration")
@@ -679,14 +701,15 @@ def acquire_interior_grid(args):
     center = next(s for s in sites if s["row"]==s["column"]==size//2)
     sites = [dict(center,id="central_before"),*sites,dict(center,id="central_after")]
     if args.dry_run:
-        print(dict(sites=sites,calibration=source,z_bounds_um=[lo,hi]))
+        print(dict(sites=sites,calibration=source,z_bounds_um=[lo,hi],hull_area_fraction=coverage_fraction))
         return 0
     if not attended():
         raise RuntimeError("Launch the holdout grid through the attended service")
     output = record_path(args.campaign,args.mount).parent/mount["id"]/f"interior-grid-{uuid.uuid4().hex[:8]}"
     output.mkdir()
     comparisons = [research.read(p) for p in (output.parent/"surface-comparisons").glob("*/surface.json")]
-    write_json(output/"frozen-models.json",dict(active=mount,comparisons=comparisons,taught=taught,calibration=source))
+    write_json(output/"frozen-models.json",dict(active=mount,comparisons=comparisons,taught=taught,
+                                              hull_area_fraction=coverage_fraction,calibration=source))
     with devices(cfg,None,True) as (camera,xy,z,verify,slot):
         if slot != 4 or (imaging_optics(z.owner) or {}).get("observation_mode") != 1:
             raise RuntimeError("Verify the calibrated 50× brightfield objective")
