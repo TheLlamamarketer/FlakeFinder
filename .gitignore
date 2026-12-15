@@ -15,11 +15,9 @@ dist/
 /cross_png_conversion.json
 /data/**/*.tif
 /data/**/*.krz
-/results/**/*.png
 /results/**/*.tif
 /results/**/*.npz
 /results/**/*.npy
-/results/**/*.pdf
 /results/**/*.gif
 /results/**/*.zip
 /hardware_reference/**/*.vi

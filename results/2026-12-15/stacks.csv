@@ -1,0 +1,15 @@
+path,finish_local,elapsed_s,frames,status,fwd_accepted,rev_accepted,direction_difference_um,error
+diffraction/annotated-20x-defocus-wide-20261215-185319/01-aperture-8.5-003d1297/diffraction/stack.json,2026-12-15T19:12:58,0,0,failed,,,,ValueError: Z 1053.2 um lies outside the approved interval
+diffraction/annotated-20x-defocus-wide-20261215-185319/01-aperture-8.5-003d1297/reference/stack.json,2026-12-15T19:12:58,95.88971500000116,68,complete,True,True,0.1203737719745277,
+diffraction/annotated-defocus-20x-20261215/01-aperture-1.2-3df2596a/diffraction/stack.json,2026-12-15T18:37:22,40.66801040000064,22,complete,True,False,,
+diffraction/annotated-defocus-20x-20261215/01-aperture-1.2-3df2596a/reference/stack.json,2026-12-15T18:36:40,115.33006440000099,68,complete,True,True,0.01611852295695826,
+layers/annotated-20x-1p2-bright-20261215/01-aperture-1.2-20428c0d/reference/stack.json,2026-12-15T18:30:02,137.6901891999987,68,complete,True,True,0.0014016460554557852,
+layers/annotated-20x-iris-full-20261215-185319/01-aperture-1.2-7f69c0f0/reference/stack.json,2026-12-15T18:57:56,135.7762244000005,68,complete,False,True,,
+layers/annotated-20x-iris-full-20261215-185319-crop/01-aperture-1.2-284cf51c/reference/stack.json,2026-12-15T19:01:10,112.76807399999961,68,complete,True,True,0.041681461685357135,
+layers/annotated-20x-iris-full-20261215-185319-crop/02-aperture-2.4-a8d107b1/reference/stack.json,2026-12-15T19:03:50,103.11131389999719,68,complete,True,True,0.007588753838945195,
+layers/annotated-20x-iris-full-20261215-185319-crop/03-aperture-4-259bde4e/reference/stack.json,2026-12-15T19:05:52,90.83161230000042,68,complete,True,True,0.03361607981810266,
+layers/annotated-20x-iris-full-20261215-185319-crop/04-aperture-8.5-0a7bd882/reference/stack.json,2026-12-15T19:07:52,96.29707960000087,68,complete,True,True,0.0888529204551105,
+layers/annotated-20x-iris-full-20261215-185319-crop/05-aperture-1.2-43e0ba73/reference/stack.json,2026-12-15T19:10:48,118.70513779999965,68,complete,True,True,0.009267888566228066,
+layers/annotated-20x-short-20261215-180736/01-aperture-1.2-f21383f0/reference/stack.json,2026-12-15T18:21:16,120.02493180000238,68,complete,True,True,0.03400177242792779,
+layers/annotated-20x-short-20261215-180736/02-aperture-8.5-6d386c1e/reference/stack.json,2026-12-15T18:24:16,119.45885500000077,68,complete,True,True,0.06033209647421245,
+layers/annotated-20x-short-20261215-180736/03-aperture-1.2-b5a7db27/reference/stack.json,2026-12-15T18:27:14,120.72096779999993,68,complete,True,True,0.011591157733846558,
