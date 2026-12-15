@@ -84,7 +84,10 @@ def aperture_sequence(selection, limits, *, return_reference=False):
 
 def make_plan(args, limits=None):
     if args.experiment == "objective-transfer":
-        values = (20, 50, 100, 50) if args.mount == "flake-chip" else (5, 10, 20, 50, 100, 50)
+        if getattr(args,"transfer_20_50",False):
+            values = (50,20,50)
+        else:
+            values = (20, 50, 100, 50) if args.mount == "flake-chip" else (5, 10, 20, 50, 100, 50)
         return [(f"{i:02d}-objective-{mag}", None, "broadband") for i, mag in enumerate(values, 1)]
     if args.experiment in ("filtered", "filtered-cross") and args.filter_nm is not None:
         wavelength = args.filter_nm
@@ -134,6 +137,9 @@ def parser():
     p.add_argument("--fixed-exposure", action="store_true", help="Match the first condition's delivered exposure across apertures")
     p.add_argument("--independent-focus", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--defocus-half", type=float, help="Science stack half-range in micrometers for diffraction")
+    p.add_argument("--shorten-defocus", action="store_true", help="Use the largest symmetric sweep that fits the approved Z interval")
+    p.add_argument("--fast-focus", action="store_true", help="Try a sparse 20× crop bracket before the full bracket")
+    p.add_argument("--transfer-20-50",action="store_true",help="Measure a 50× → 20× → 50× brightfield transfer")
     p.add_argument("--objective", type=int, choices=(5, 10, 20, 50, 100))
     p.add_argument("--mount", help="Mounting record name from research-init")
     p.add_argument("--verified-z-range", type=float, nargs=2, metavar=("MIN_UM", "MAX_UM"),
@@ -244,6 +250,23 @@ def wide_positions(center, bounds):
     return [rounded_height(center + offset / 10) for offset in offsets
             if round(rounded_height(center + offset / 10) - .1, 8) >= lo
             and rounded_height(center + offset / 10) <= hi]
+
+
+def defocus_plan(center, half, spacing, bounds, *, shorten=False):
+    """Reserve the upward approach before budgeting science heights."""
+    lo, hi = bounds
+    requested = round(half/spacing)
+    if not np.isclose(requested*spacing,half):
+        raise ValueError("Defocus half-range must be a multiple of the Z step")
+    safe = int(np.floor(min(center-lo-spacing,hi-center)/spacing+1e-8))
+    count = min(requested,safe)
+    if count < 2 or (count < requested and not shorten):
+        raise ValueError(f"Defocus around {center:g} µm needs upward approach at {center-(requested+1)*spacing:.2f} µm "
+                         f"and upper target at {center+requested*spacing:.2f} µm within {lo:g}..{hi:g} µm. "
+                         f"Safe symmetric half-range is {max(0,safe)*spacing:.2f} µm.")
+    return dict(center_um=center, requested_half_um=half, actual_half_um=round(count*spacing,8),
+                spacing_um=spacing, upward_approach_um=round(center-(count+1)*spacing,8),
+                heights=2*count+1, shortened=count<requested)
 
 
 def stack(folder, camera, z, verify, verified_pose, context, center, spacing, *, science=False, wide=False, half=1.2,
@@ -473,7 +496,7 @@ def completed_products(attempts, product, filename, current_frame, context):
         path = directory/filename
         if not path.is_file():
             continue
-        saved = qualified_reference(path) if product == "reference" else read(path)
+        saved = qualified_reference(path) if product.startswith("reference") else read(path)
         if saved is None or saved["status"] != "complete":
             continue
         # The acquisition journal, unlike observation.json, includes the bracket
@@ -627,10 +650,14 @@ def acquire(args, plan, folder, manifest, attempts):
         if experiment in ("layers", "diffraction", "aperture-cross") or name == "white-after":
             exposure = manifest.get("fixed_exposure_us", exposure)
         previous_exposure = None
+        references = ("reference","reference-fast","reference-recovered")
         for attempt in attempts:
-            reference = qualified_reference(attempt/"reference/stack.json")
-            if reference is not None:
-                previous_exposure = reference["reference_metadata"]["exposure_us"]
+            for name_ref in references:
+                reference = qualified_reference(attempt/name_ref/"stack.json")
+                if reference is not None:
+                    previous_exposure = reference["reference_metadata"]["exposure_us"]
+                    break
+            if previous_exposure is not None:
                 break
         if previous_exposure is not None:
             exposure = previous_exposure
@@ -712,9 +739,12 @@ def acquire(args, plan, folder, manifest, attempts):
 
         reference_folder = folder/"reference"
         focus = None
-        saved_reference = next(completed_products(attempts, "reference", "stack.json", frame, context), None)
-        if saved_reference is None:
-            saved_reference = next(completed_products(attempts, "reference-recovered", "stack.json", frame, context), None)
+        focus_context = context if focus_roi is None else dict(context, roi_xywh=focus_roi)
+        saved_reference = None
+        for name_ref in references:
+            saved_reference = next(completed_products(attempts,name_ref,"stack.json",frame,focus_context),None)
+            if saved_reference is not None:
+                break
         if saved_reference:
             reference_folder, ref = saved_reference
             focus = focus_height(ref)
@@ -769,17 +799,26 @@ def acquire(args, plan, folder, manifest, attempts):
             local_holdout = experiment == "surface-verify" and prediction_z is None
             if bounds[0] <= center-half and center+half <= bounds[1] and (
                     local_holdout or not (surface and surface["status"] != "surface")):
-                focus_context = context if focus_roi is None else dict(context, roi_xywh=focus_roi)
-                ref = stack(reference_folder, camera, z, verify, verified_pose, focus_context, center, spacing, half=half)
-                try:
-                    focus = focus_height(ref)
-                except RuntimeError:
-                    if not mount:
-                        raise
+                if getattr(args,"fast_focus",False):
+                    fast_folder = folder/"reference-fast"
+                    fast = stack(fast_folder,camera,z,verify,verified_pose,focus_context,center,2*spacing,half=half,repeats=1)
+                    try:
+                        focus = focus_height(fast)
+                    except RuntimeError:
+                        observed("focus_bracket",{"status":"sparse_rejected","fallback":"full"})
+                    else:
+                        reference_folder = fast_folder
+                if focus is None:
+                    ref = stack(reference_folder,camera,z,verify,verified_pose,focus_context,center,spacing,half=half)
+                    try:
+                        focus = focus_height(ref)
+                    except RuntimeError:
+                        if not mount:
+                            raise
             if focus is None:
                 if not mount:
                     raise RuntimeError("Independent focus bracket does not fit the approved range")
-                search = bounded_focus(folder / "coarse-search", camera, z, verified_pose, context, guard,
+                search = bounded_focus(folder / "coarse-search", camera, z, verified_pose, focus_context, guard,
                                        center, half=8., step=.8)
                 if search["status"] != "complete":
                     raise RuntimeError("Bounded automatic focus search rejected its focus curve")
@@ -787,7 +826,7 @@ def acquire(args, plan, folder, manifest, attempts):
                 if not bounds[0] <= seed-half <= seed+half <= bounds[1]:
                     raise RuntimeError("Recovered focus is too near the approved limit")
                 reference_folder = folder / "reference-recovered" if ref is not None else reference_folder
-                ref = stack(reference_folder, camera, z, verify, verified_pose, context, seed, spacing, half=half)
+                ref = stack(reference_folder, camera, z, verify, verified_pose, focus_context, seed, spacing, half=half)
                 focus = focus_height(ref)
         if focus_roi is not None:
             context["focus_roi_xywh"] = focus_roi
@@ -811,9 +850,16 @@ def acquire(args, plan, folder, manifest, attempts):
         if saved is None:
             if scientific:
                 travel = getattr(args,"defocus_half",None)
-                stack(product_folder, camera, z, verify, verified_pose, context,
-                      rounded_height(focus), .2 if travel and mag==20 else .1,
-                      half=travel or 1.2, science=True, wide=experiment == "wide-defocus")
+                science_spacing = .2 if travel and mag==20 else .1
+                science_half = travel or 1.2
+                if experiment=="diffraction":
+                    plan = defocus_plan(rounded_height(focus),science_half,science_spacing,bounds,
+                                        shorten=getattr(args,"shorten_defocus",False))
+                    context["science_z_plan"] = plan
+                    observed("science_z_plan",plan)
+                    science_half = plan["actual_half_um"]
+                stack(product_folder, camera, z, verify, verified_pose, context, rounded_height(focus),
+                      science_spacing,half=science_half,science=True,wide=experiment=="wide-defocus")
             else:
                 stationary(product_folder, camera, z, verified_pose, context,
                            OFFSETS if experiment == "transfer" else (0.,)*5, guard)
@@ -892,12 +938,18 @@ def main(argv=None):
         command_parser.error("The qualified brightfield/darkfield path uses 100x")
     if args.focus_roi is not None and (args.experiment != "layers" or args.objective != 20):
         command_parser.error("--focus-roi is for a 20x layers series")
+    if args.fast_focus and args.focus_roi is None:
+        command_parser.error("--fast-focus requires an explicit 20x --focus-roi")
+    if args.transfer_20_50 and args.experiment!="objective-transfer":
+        command_parser.error("--transfer-20-50 requires objective-transfer")
     if args.automatic_iris and (args.experiment not in ("layers", "diffraction") or args.objective != 20):
         command_parser.error("--automatic-iris is for 20x layers or diffraction")
     if args.objective in (5, 10):
         command_parser.error("This acquisition requires the qualified 20x, 50x or 100x imaging path")
     if args.defocus_half is not None and (args.experiment != "diffraction" or not 1 <= args.defocus_half <= 3):
         command_parser.error("Use --defocus-half 1..3 only with diffraction")
+    if args.shorten_defocus and args.experiment!="diffraction":
+        command_parser.error("--shorten-defocus requires diffraction")
     filtered = args.experiment in ("filtered", "filtered-cross")
     if (args.target is not None or args.filter_nm is not None or args.aperture is not None) and not filtered:
         command_parser.error("--aperture, --target and --filter-nm are for filtered repeats")
@@ -925,7 +977,8 @@ def main(argv=None):
                    apertures=args.apertures, target=args.target, filter_nm=args.filter_nm,
                    verified_z_range=args.verified_z_range)
     for key in ("specimen","mounting_id","oxide_nm","oxide_source","burst_seconds","burst_all","burst_frames","burst_fps","burst_save_every","burst_roi","burst_tiff_level",
-                "exposure_roi","focus_roi","fixed_exposure","defocus_half","burst_post_focus"):
+                "exposure_roi","focus_roi","fast_focus","fixed_exposure","defocus_half","shorten_defocus",
+                "transfer_20_50","burst_post_focus"):
         value = getattr(args,key)
         if value is not None and value is not False:
             options[key] = value

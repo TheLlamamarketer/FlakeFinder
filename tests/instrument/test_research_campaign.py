@@ -16,6 +16,33 @@ def test_apertures_and_wide_sampling():
     assert 18.8 in heights and 18.7 not in heights and 18.5 in heights
 
 
+def test_defocus_reserves_the_upward_approach():
+    with pytest.raises(ValueError,match=r"1053.20"):
+        optical_research.defocus_plan(1054.4,1.,.2,[1053.3,1058.2])
+    plan = optical_research.defocus_plan(1054.4,1.,.2,[1053.3,1058.2],shorten=True)
+    assert plan["actual_half_um"]==.8 and plan["upward_approach_um"]==1053.4
+    assert plan["heights"]==9 and plan["shortened"]
+    with pytest.raises(ValueError, match="Safe symmetric half-range"):
+        optical_research.defocus_plan(1054.4,1.,.2,[1054.,1058.2],shorten=True)
+
+
+def test_recovery_distinguishes_focus_and_science_roi(tmp_path):
+    from types import SimpleNamespace
+
+    frame = SimpleNamespace(metadata=dict(exposure_mode=2,trigger_mode=0,sdk_image_info_hex="00"*256))
+    context = dict(stage_mm=[1,2],z_um=12.,stage_rotation_deg=1.,stage_rotation_unit_code=2,
+                   optics={"aperture_mm":2.4},illumination="broadband",reference_metadata=frame.metadata)
+    science = dict(context,roi_xywh=[0,0,2880,2048])
+    focus = dict(context,roi_xywh=[928,512,1024,1024])
+    accepted = {"accepted":True,"z_um":12.}
+    bracket = dict(focus, status="complete", frames=[],selected_focus_curve="log_energy",
+                   focus={"log_energy":dict(forward=accepted,reverse=accepted,direction_difference_um=0.)})
+    write_json(tmp_path/"reference-fast/stack.json",bracket)
+    assert len(list(optical_research.completed_products([tmp_path],"reference-fast","stack.json",frame,focus)))==1
+    with pytest.raises(RuntimeError,match="ROI"):
+        list(optical_research.completed_products([tmp_path],"reference-fast","stack.json",frame,science))
+
+
 def test_operator_layers_command_retries_only_the_stopped_condition(tmp_path, monkeypatch):
     from contextlib import contextmanager, nullcontext
     from types import SimpleNamespace
@@ -301,6 +328,7 @@ def test_synthetic_native_mosaic_and_flatfield(tmp_path, monkeypatch):
                               covariance=(np.eye(3)*.0004).tolist()),
                  optical_focus={"50:1":dict(xy_offset_mm=[0.,0.], z_offset_um=0., sigma_um=.05,
                                             z_bounds_um=[5.,15.])})
+    mount["optical_focus"]["20:1"] = mount["optical_focus"]["50:1"]
     write_json(root / "mounts/flake-chip/mount.json", mount)
     write_json(root / "mounts/active.json", dict(id=mount["id"]))
     state = dict(z=10., xy=[5.,5.], index=0, motion=0)
@@ -332,8 +360,9 @@ def test_synthetic_native_mosaic_and_flatfield(tmp_path, monkeypatch):
     z.move = move
     xy = SimpleNamespace(position_native=lambda: list(state["xy"]))
     @contextmanager
-    def instruments(_mag, **_):
-        yield SimpleNamespace(fresh_frame=frame, next_frame=frame), z, pose, lambda: (4,50), xy
+    def instruments(mag, *, with_xy=False, **_):
+        setup = (SimpleNamespace(fresh_frame=frame, next_frame=frame),z,pose,lambda:(4 if mag==50 else 3,mag))
+        yield (*setup,xy) if with_xy else setup
 
     optics = dict(observation_mode=1, aperture_mm=2., cassette_position=1)
     monkeypatch.setattr(research_mosaic, "FRAME_WH", np.array([128,128]))
@@ -361,6 +390,23 @@ def test_synthetic_native_mosaic_and_flatfield(tmp_path, monkeypatch):
     old_index = state["index"]
     assert research_mosaic.main(command) == 0
     assert state["index"] == old_index
+
+    calls = []
+    def set_iris(_path,value,*,expected_pose,expected_objective):
+        assert expected_pose == pose() and expected_objective == 20
+        optics["aperture_mm"] = value
+        calls.append(value)
+    monkeypatch.setattr(research_mosaic,"aperture_limits",lambda _: (1.2,8.5))
+    monkeypatch.setattr(research_mosaic,"set_aperture",set_iris)
+    command20 = ["iris-wide","--mount","flake-chip","--objective","20","--size-um","30","30",
+                 "--mode","bf","--campaign","mosaic-fixture","--frozen","--aperture","max",
+                 "--expect-ms","40","--expect-gain","100","--expect-wb","0","0","0"]
+    assert research_mosaic.main(command20)==0
+    command20[0]="iris-mid"
+    command20[command20.index("max")]="2.4"
+    assert research_mosaic.main([*command20,"--match","iris-wide"])==0
+    assert calls==[8.5,2.4]
+    assert optical_research.read(root/"mosaics/iris-mid/run.json")["settings"]["optics"]["aperture_mm"]==2.4
 
     monkeypatch.setattr(flatfield_review, "evaluate", lambda *_: None)
     assert optical_research.main(["flatfield","test-flat","--objective","50","--mount","flake-chip",

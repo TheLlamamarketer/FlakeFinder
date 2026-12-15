@@ -11,7 +11,7 @@ from flakefinder.calibration.geometry import centering_move
 from flakefinder.calibration.map_recipe import check_xy
 from flakefinder.hardware.camera import ConstantSettings, first_scene_frame, verified_exposure
 from flakefinder.hardware.motion import jog_xy
-from flakefinder.hardware.optics import apply_bd_preset, imaging_optics
+from flakefinder.hardware.optics import aperture_limits, apply_bd_preset, imaging_optics, set_aperture
 from flakefinder.imaging.images import (DEFAULT_SCAN_TIFF_LEVEL, SCAN_TIFF_LEVELS, require_scan_tiff,
                                         write_json, write_tiff)
 from flakefinder.runtime import attended, checkpoint, event, observed, progress
@@ -67,6 +67,9 @@ def acquire(args, recovery, *, flat=False):
     previous = research.read(path) if path.is_file() else None
     frozen = not flat and getattr(args, "frozen", False)
     configured = dict(mounting_id=mount["id"], objective=objective, mode=mode, size_um=args.size_um)
+    aperture = getattr(args,"aperture",None)
+    if aperture is not None:
+        configured["aperture"] = aperture
     match_site = getattr(args,"match",None)
     if match_site:
         configured["matched_site"] = match_site
@@ -90,8 +93,22 @@ def acquire(args, recovery, *, flat=False):
     event("dataset_destination", path=str(out))
     attempt = out / f"attempt-{uuid.uuid4().hex[:8]}"
     attempt.mkdir()
+    print(f"Recovery: {recovery}",flush=True)
+    if aperture is not None:
+        with research.instruments(20) as (_,z,read_pose,_):
+            aperture_start = read_pose()
+            aperture = research.aperture_sequence([aperture],aperture_limits(z.owner))[0]
+            actual_optics = imaging_optics(z.owner)
+        if not actual_optics or actual_optics["observation_mode"]!=1:
+            raise RuntimeError("The qualified 20× iris control requires brightfield")
+        if actual_optics["aperture_mm"]!=aperture:
+            destination = attempt/"aperture"
+            destination.mkdir()
+            set_aperture(destination,aperture,expected_pose=aperture_start,expected_objective=20)
     with research.instruments(objective, with_camera=True, with_xy=True) as (camera, z, pose, verify_objective, xy):
         start = pose()
+        if aperture is not None:
+            research.check_pose(start,aperture_start)
         if previous:
             research.check_xy(start, previous["plan"]["start"])
         reference = None
@@ -147,11 +164,14 @@ def acquire(args, recovery, *, flat=False):
         optics = imaging_optics(z.owner)
         if objective == 100:
             optics = apply_bd_preset(z.owner, mode, pose, start, clearance)
-        if not optics or optics["observation_mode"] != mode:
+        if not optics or optics["observation_mode"] != mode or (aperture is not None and optics["aperture_mm"]!=aperture):
             raise RuntimeError("Set and verify the requested illumination mode")
         observed("optics", optics)
         first = first_scene_frame(camera, 80)
         first = verified_exposure(camera, first.metadata["exposure_us"], initial=first)
+        if any(getattr(args,name,None) is not None for name in ("expect_ms","expect_gain","expect_wb")):
+            from flakefinder.workflows.color_test import check_requested_profile
+            check_requested_profile(first.metadata,args,{})
         if list(first.pixels.shape[:2][::-1]) != frame_wh.tolist():
             raise RuntimeError("The route requires the full calibrated native sensor")
         guard = ConstantSettings()
@@ -338,8 +358,14 @@ def main(argv=None):
     cli.add_argument("--frozen", action="store_true", help="Freeze the qualified surface and route Z after one pre-scan reference")
     cli.add_argument("--match", help="Reuse the exact grid and calibration of a completed mosaic at this objective")
     cli.add_argument("--calibration",type=Path,help="Verified objectives.json; otherwise use the archived calibration")
+    cli.add_argument("--aperture",type=research.aperture_value,help="Set and verify an iris in 20× brightfield")
+    cli.add_argument("--expect-ms",type=float,help="Verify the delivered reference exposure")
+    cli.add_argument("--expect-gain",type=int)
+    cli.add_argument("--expect-wb",nargs=3,type=int)
     cli.add_argument("--dry-run", action="store_true")
     args = cli.parse_args(argv)
+    if args.expect_wb is not None:
+        args.expect_wb = tuple(args.expect_wb)
     research.check_id(args.site)
     research.check_id(args.mount)
     if args.match:
@@ -350,6 +376,10 @@ def main(argv=None):
         cli.error("Supply positive finite dimensions no greater than 4000 um")
     if args.mode == "df" and args.objective != 100:
         cli.error("Darkfield uses the qualified 100x BD objective")
+    if args.aperture is not None and (args.objective!=20 or args.mode!="bf"):
+        cli.error("--aperture uses qualified 20x brightfield control")
+    if args.expect_ms is not None and (not np.isfinite(args.expect_ms) or args.expect_ms<=0):
+        cli.error("--expect-ms requires a positive finite exposure")
     recovery = (rf".\ff.cmd research-mosaic {args.site} --mount {args.mount} --objective {args.objective} "
                 f"--size-um {args.size_um[0]:g} {args.size_um[1]:g} --mode {args.mode} --campaign {args.campaign}")
     if args.tiff_level is not None:
@@ -362,6 +392,11 @@ def main(argv=None):
         recovery += f" --match {args.match}"
     if args.calibration:
         recovery += f' --calibration "{args.calibration}"'
+    for key in ("aperture","expect_ms","expect_gain","expect_wb"):
+        value = getattr(args,key)
+        if value is not None:
+            formatted = " ".join(map(str,value)) if isinstance(value,list) else str(value)
+            recovery += f" --{key.replace('_','-')} {formatted}"
     if args.dry_run:
         print(dict(recovery=recovery, overlap=.25, frames_per_tile=2, verified_at_runtime="mount, pose, optics, route"))
         return 0
