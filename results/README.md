@@ -2,6 +2,8 @@
 
 ## Frequently used results
 
+- [16 December 2026 · WSe₂ microscope recap](2026-12-16/LAB_RECAP.md)
+
 - [3D edge-derived focus plane and independent cross measurements](calibration/2026-11-27_cross_experiment_analysis/edge_only_focus/edge-only-focus-3d.html) · [Numerical summary](calibration/2026-11-27_cross_experiment_analysis/edge_only_focus/summary.json)
 - [2 December microscope maps and color analysis](calibration/2026-12-02_offline_analysis/external_handoff/REPORT.md) · [Detector and flat-field follow-up](calibration/2026-12-02_offline_analysis/followup_handoff/REPORT.md)
 - [3 December directional diffraction results and figures](calibration/2026-12-03_optical_model/directional/REPORT.md)

@@ -240,6 +240,30 @@ class LiveViewTests(unittest.TestCase):
             viewer.close()
             app.processEvents()
 
+    def test_z_slider_range_leaves_motion_bounds_and_stage_unchanged(self):
+        from flakefinder.diagnostics.cli import parser
+        from flakefinder.ui import live_qt_view as qt
+
+        app = qt_app()
+        args = parser().parse_args(["view", "--z-bounds", "0", "10000"])
+        with tempfile.TemporaryDirectory() as folder:
+            viewer = qt.Viewer(args, Path(folder))
+            stage = Mock(latest={"z": 3100.0, "motion_fault": None}, queued_jog=None, pending=None)
+            stage.snapshot.return_value = {"z_um": 3100.0}
+            viewer.stage = stage
+            try:
+                for value, expected in (("3090 3110", (3090, 3110)),
+                                        ("-1 3110", (3090, 3110)), ("", None)):
+                    with patch.object(qt.QInputDialog, "getText", return_value=(value, True)):
+                        viewer.configure_z_slider()
+                    self.assertEqual(viewer.z_slider_bounds, expected)
+                    self.assertEqual(viewer.z_origin, expected[0] if expected else 0)
+                    self.assertEqual(viewer.args.z_bounds, [0, 10000])
+                stage.close.assert_not_called()
+            finally:
+                viewer.close()
+                app.processEvents()
+
     def test_objective_dropdown_activates_immediately_in_default_viewer(self):
         from flakefinder.diagnostics.cli import parser
         from flakefinder.ui import live_qt_view as qt

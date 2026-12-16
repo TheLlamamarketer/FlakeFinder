@@ -140,6 +140,8 @@ def parser():
     p.add_argument("--shorten-defocus", action="store_true", help="Use the largest symmetric sweep that fits the approved Z interval")
     p.add_argument("--fast-focus", action="store_true", help="Try a sparse 20× crop bracket before the full bracket")
     p.add_argument("--transfer-20-50",action="store_true",help="Measure a 50× → 20× → 50× brightfield transfer")
+    p.add_argument("--automatic-objectives", action="store_true",
+                   help="Switch objectives for a verified stationary 50x to 20x to 50x transfer")
     p.add_argument("--objective", type=int, choices=(5, 10, 20, 50, 100))
     p.add_argument("--mount", help="Mounting record name from research-init")
     p.add_argument("--verified-z-range", type=float, nargs=2, metavar=("MIN_UM", "MAX_UM"),
@@ -571,13 +573,50 @@ def clearance_for_step(args, initial, center, surface, mag, mode):
     return bounds
 
 
+def switch_transfer_objective(mag, bounds, folder, mount, anchor):
+    from flakefinder.ui.viewer_stage import switch_objective
+    from flakefinder.workflows.research_mount import prediction
+
+    with instruments(None) as (_, z, pose, verify):
+        before = pose()
+        slot, current = verify()
+        optics = imaging_optics(z.owner)
+        lo, hi = bounds
+        if current not in (20, 50) or not optics or optics["observation_mode"] != 1 or not lo <= before["z_um"] <= hi:
+            raise RuntimeError("The live objective, brightfield mode, or Z clearance differs from the transfer setup")
+        if prediction(mount, before, current, 1)["status"] == "outside_hull":
+            raise RuntimeError("Automatic objective transfer requires a site inside the taught hull")
+        if anchor is not None:
+            check_xy(before, anchor)
+        path = folder / "objective-switch.json"
+        journal = dict(status="started", before=before, target=mag, approved_z_um=bounds)
+        write_json(path, journal)
+        if current != mag:
+            nose = z.owner.Nosepiece
+            slots = {read_property(lens, "Position"): read_property(lens, "Magnification")
+                     for lens in nose.Objectives}
+            target_slot = next(key for key, value in slots.items() if value == mag)
+            checkpoint(f"Interlocked objective transfer to {mag}x")
+            journal["switch"] = switch_objective(nose, z, slots, slot, target_slot, before["z_um"])
+        after = pose()
+        check_xy(after, before)
+        delivered = imaging_optics(z.owner)
+        if (verify()[1] != mag or not lo <= after["z_um"] <= hi
+                or not delivered or delivered["observation_mode"] != 1):
+            raise RuntimeError("Objective transfer did not settle in the verified brightfield interval")
+        write_json(path, dict(journal, status="complete", after=after))
+
+
 def acquire(args, plan, folder, manifest, attempts):
     name, aperture, illumination = plan
     experiment = args.experiment
     is_transfer = experiment == "objective-transfer"
     mag = int(name.split("-")[-1]) if is_transfer else args.objective or (100 if experiment in MODE_PAIRS else 50)
     half, spacing = {5:(8., 1.), 10:(4., .5), 20:(2., .25)}.get(mag, (1.2, .2))
-    if is_transfer:
+    automatic_transfer = is_transfer and getattr(args, "automatic_objectives", False)
+    if automatic_transfer:
+        switch_transfer_objective(mag, args.verified_z_range, folder, args.mount_record, manifest["site_pose"])
+    elif is_transfer:
         wait_for_setup(f"Switch to {mag}x using the interlocked microscope controls, center the same physical feature "
                 "in the field and verify local clearance. Use the approximately centered focus or the last measured height.")
     mode = 2 if illumination == "darkfield" else 1
@@ -616,7 +655,7 @@ def acquire(args, plan, folder, manifest, attempts):
         surface = prediction(mount, initial, mag, mode, allow_outside=experiment == "surface-verify")
         observed("surface_prediction", surface)
     prediction_z = surface["predicted_z_um"] if surface else None
-    center = rounded_height(prediction_z if prediction_z is not None else initial["z_um"])
+    center = rounded_height(initial["z_um"] if automatic_transfer or prediction_z is None else prediction_z)
     bounds = clearance_for_step(args, initial, center, surface, mag, mode)
     write_json(folder/"preflight.json",dict(initial_pose=initial,approved_z_um=bounds,verified_z_range_um=args.verified_z_range,
                                           experiment=experiment, surface_prediction=surface,
@@ -930,7 +969,7 @@ def main(argv=None):
         command_parser.error("Use a frame rate in 0..30 and positive frame/retention counts")
     if args.verified_z_range is not None:
         low, high = args.verified_z_range
-        if args.experiment in MODE_PAIRS or args.experiment == "objective-transfer":
+        if args.experiment in MODE_PAIRS or (args.experiment == "objective-transfer" and not args.automatic_objectives):
             command_parser.error("--verified-z-range is for single-objective brightfield experiments")
         if not np.isfinite([low, high]).all() or low >= high:
             command_parser.error("--verified-z-range requires two finite, increasing Nikon Z values")
@@ -940,6 +979,9 @@ def main(argv=None):
         command_parser.error("--focus-roi is for a 20x layers series")
     if args.fast_focus and args.focus_roi is None:
         command_parser.error("--fast-focus requires an explicit 20x --focus-roi")
+    if args.automatic_objectives and (args.experiment != "objective-transfer" or not args.transfer_20_50
+                                      or args.verified_z_range is None):
+        command_parser.error("--automatic-objectives requires objective-transfer --transfer-20-50 and --verified-z-range")
     if args.transfer_20_50 and args.experiment!="objective-transfer":
         command_parser.error("--transfer-20-50 requires objective-transfer")
     if args.automatic_iris and (args.experiment not in ("layers", "diffraction") or args.objective != 20):
@@ -978,7 +1020,7 @@ def main(argv=None):
                    verified_z_range=args.verified_z_range)
     for key in ("specimen","mounting_id","oxide_nm","oxide_source","burst_seconds","burst_all","burst_frames","burst_fps","burst_save_every","burst_roi","burst_tiff_level",
                 "exposure_roi","focus_roi","fast_focus","fixed_exposure","defocus_half","shorten_defocus",
-                "transfer_20_50","burst_post_focus"):
+                "transfer_20_50","automatic_objectives","burst_post_focus"):
         value = getattr(args,key)
         if value is not None and value is not False:
             options[key] = value

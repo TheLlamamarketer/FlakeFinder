@@ -545,6 +545,8 @@ class Viewer(QWidget):
                 self.jog_buttons.append((axis, control))
         self.z_setup_button = button("Set Z bounds", self.configure_z, enabled=False)
         jogs.addWidget(self.z_setup_button, 0, 2)
+        self.z_slider_setup_button = button("Set Z slider range", self.configure_z_slider, enabled=False)
+        jogs.addWidget(self.z_slider_setup_button, 0, 3)
         layout.addLayout(jogs)
         stage_actions = QHBoxLayout()
         self.rotation_button = button("Rotate stage…", self.request_rotation, enabled=False)
@@ -731,6 +733,38 @@ class Viewer(QWidget):
         self.args = new_args
         self.reconnect_stage()
 
+    def configure_z_slider(self):
+        bounds = self.args.z_bounds
+        if not bounds or not self.z_setup_available() or self.closing:
+            return
+        pose = self.stage.snapshot()
+        height = pose.get("z_um") if pose else None
+        if height is None:
+            return
+        lo, hi = bounds
+        suggested = (max(lo, height - 10), min(hi, height + 10))
+        if self.z_slider_bounds:
+            suggested = self.z_slider_bounds
+        elif suggested[0] >= suggested[1]:
+            suggested = bounds
+        value, accepted = QInputDialog.getText(
+            self, "Z slider range",
+            "Enter a slider range in µm, or leave blank for the full Z bounds.",
+            text=f"{suggested[0]:g} {suggested[1]:g}",
+        )
+        if not accepted or self.closing or not self.z_setup_available():
+            return
+        try:
+            slider_bounds = None
+            if value.strip():
+                minimum, maximum = map(float, value.split())
+                if not lo <= minimum < maximum <= hi:
+                    raise ValueError(f"Enter an increasing range within {lo:g} to {hi:g} µm")
+                slider_bounds = (minimum, maximum)
+            self.set_z_slider_range(self.args, slider_bounds)
+        except ValueError as exc:
+            self.message.setText(f"Z slider range not set: {exc}")
+
     def reconnect_stage(self):
         if self.closing or not self.z_setup_available():
             return
@@ -739,12 +773,13 @@ class Viewer(QWidget):
         self.stage = open_stage(self.context, self.args, self.evidence, default_z=True)
         self.message.setText("Reading Nikon and Tango positions.")
 
-    def set_z_slider_range(self, args):
-        lo, hi = args.z_bounds or (0, 1)
+    def set_z_slider_range(self, args, slider_bounds=None):
+        lo, hi = slider_bounds or args.z_bounds or (0, 1)
         scale = NIKON_Z_UNITS_PER_UM if args.z_bounds else 1
         count = (hi-lo)*scale
         if not 0 <= count <= 2_147_483_647:
             raise ValueError("Z bounds exceed the slider range at the configured command scale")
+        self.z_slider_bounds = slider_bounds
         self.z_origin, self.z_scale = lo, scale
         self.z_drag_start = None
         self.z_slider.setEnabled(False)
@@ -1080,6 +1115,7 @@ class Viewer(QWidget):
         self.stage_reconnect_button.setEnabled(stage_idle)
         self.z_setup_button.setEnabled(stage_idle and self.stage.latest is not None
                                        and self.stage.latest["z"] is not None)
+        self.z_slider_setup_button.setEnabled(self.z_setup_button.isEnabled() and bool(self.args.z_bounds))
         if self.objective_selector is not None:
             self.update_objective_controls(live)
         idle = not (self.stage.queued_jog or isinstance(self.stage.pending, tuple))
@@ -1090,6 +1126,9 @@ class Viewer(QWidget):
         for axis, control in self.jog_buttons:
             control.setEnabled(live and idle and self.stage.ready(axis))
         ready = live and idle and self.stage.ready("z")
+        if ready and self.z_slider_bounds:
+            lo, hi = self.z_slider_bounds
+            ready = lo <= self.stage.latest["z"] <= hi
         if not ready:
             self.z_drag_start = None
         self.z_slider.setEnabled(ready)
@@ -1122,10 +1161,14 @@ class Viewer(QWidget):
 
     def update_z_feedback(self, live, reading):
         bounds = self.args.z_bounds
-        self.z_range.setText(
-            f"{bounds[0]:g} to {bounds[1]:g} µm  ·  Step {self.args.z_step_um:g} µm"
-            if bounds else "Set the Z bounds to enable focus movement."
-        )
+        if bounds:
+            text = f"Z bounds {bounds[0]:g} to {bounds[1]:g} µm  ·  Step {self.args.z_step_um:g} µm"
+            if self.z_slider_bounds:
+                lo, hi = self.z_slider_bounds
+                text += f"  ·  Slider {lo:g} to {hi:g} µm"
+        else:
+            text = "Set the Z bounds to enable focus movement."
+        self.z_range.setText(text)
         if self.z_drag_start is not None:
             return
         action = self.stage.queued_jog or self.stage.pending
@@ -1144,6 +1187,8 @@ class Viewer(QWidget):
         elif self.last_z_move and "actual" in self.last_z_move:
             move = self.last_z_move
             text = f'Last move  {move["target"]:.3f} → {move["actual"]:.3f} µm (measured)'
+        elif self.z_slider_bounds and not lo <= reading["z"] <= hi:
+            text = "Current Z is outside the slider range. Adjust the range or jog Z."
         elif bounds and self.stage.ready("z"):
             text = "Drag to set target Z"
         else:
