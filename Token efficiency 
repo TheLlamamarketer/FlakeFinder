@@ -1,0 +1,18 @@
+Token Efficiency and Testing
+
+Optimize for minimal token consumption while maintaining code quality and correctness.
+
+* Run targeted tests for modified components first.
+* Only run the full test suite when necessary or explicitly requested.
+* Use concise test reporters and suppress unnecessary successful test output.
+* Save verbose logs to temporary files instead of loading them into the conversation.
+* Inspect only relevant error messages and stack traces.
+* Avoid repeatedly reading unchanged files.
+* Search for specific symbols rather than scanning entire directories.
+* Batch related changes before rerunning tests.
+* Avoid redundant verification and speculative refactoring.
+* After three unsuccessful attempts to resolve the same failure, stop and report the blocker.
+* Do not weaken, skip or remove tests to achieve passing results.
+* Keep progress updates and final summaries concise.
+* Prefer the simplest correct implementation.
+* Avoid unrelated changes and unnecessary exploration.
