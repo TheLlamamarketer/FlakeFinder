@@ -16,3 +16,8 @@ Optimize for minimal token consumption while maintaining code quality and correc
 * Keep progress updates and final summaries concise.
 * Prefer the simplest correct implementation.
 * Avoid unrelated changes and unnecessary exploration.
+
+
+
+
+Lab mode. Use docs/lab/2026-12-16_COMMANDS.md and the existing run journals. Work on one experiment at a time. Reuse the printed recovery command for an interrupted run on the same mounting. Read only the relevant journal fields and error lines. Keep image review and repo searches to what the current issue requires. Preserve motion checks and native data. Reply with the next command or the exact blocker in three lines.
