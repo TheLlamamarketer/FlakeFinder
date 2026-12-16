@@ -707,8 +707,6 @@ def main():
     picker.add_argument("site",type=Path)
     picker.add_argument("output",type=Path)
     picker.add_argument("--layers",type=int,choices=LAYERS,nargs="+",required=True)
-    for mode in (review,classify,validation,training):
-        mode.add_argument("--native-diagnostics",action="store_true",help="Allow explicitly uncalibrated historical replay")
     args=parser.parse_args()
     if args.command=="replay":
         replay(args.archive,args.output)

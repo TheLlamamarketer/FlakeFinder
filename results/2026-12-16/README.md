@@ -47,6 +47,6 @@ In the 1.2 mm, 145 ms sweep, the oxide red response fitted **0.217 DN per WB cod
 
 - [December 16 operator command sequence](../../docs/lab/2026-12-16_COMMANDS.md)
 - `python -m tools.lab.dec16_focus_replay ../lab-data/winter-2026 results/2026-12-16`
-- `python -m flakefinder.analysis.layer_profiles replay ../lab-data/winter-2026 results/2026-12-16 --native-diagnostics` reproduces the historical native comparison.
+- `python -m flakefinder.analysis.layer_profiles replay ../lab-data/winter-2026 results/2026-12-16` reproduces the historical comparison with the available calibration.
 - `python -m tools.lab.dec16_terraces ../lab-data/winter-2026 results/2026-12-16`
 - [Profiles for original-tile evaluation](profiles.json) · [Archived native pixel-to-stage matrices](objective-matrices.json)
