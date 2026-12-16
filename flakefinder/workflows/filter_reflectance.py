@@ -150,8 +150,9 @@ def select_high_exposure(camera, reference, rois, wb, gain, maximum):
     """Find the longest tested exposure with headroom in every measured channel."""
     probes = []
     low, high, best = 400, maximum, None
-    while low <= high:
-        exposure = high if not probes else (low + high) // 2
+    for exposure in (5000000, 4000000, 2000000, 1000000, 500000, 200000, 100000, 40000, 20000, 10000, 5000, 1000):
+        if exposure > maximum:
+            continue
         frame = camera.apply(exposure, wb, gain)
         initial = box_stats(frame.pixels, rois)
         stats = initial
@@ -174,7 +175,7 @@ def select_high_exposure(camera, reference, rois, wb, gain, maximum):
                            full_frame_clip_by_channel=(frame.pixels == 255).mean(axis=(0, 1)).tolist()))
         if safe:
             best = exposure, (stats["mean_dn"].min(axis=0) >= 20)
-            low = exposure + 1
+            break
         else:
             high = exposure - 1
         if len(probes) >= 14 or (best and high - low <= max(100, best[0] * .01)):
@@ -444,8 +445,8 @@ def main(argv=None):
         ISOLATED_ROIS if args.isolated else ROI_NAMES)
     if args.isolated and not args.fixed_profile:
         parser.error("Use --fixed-profile for an isolated candidate")
-    if args.maximize_ms is not None and (not args.fixed_profile or not 1 <= args.maximize_ms <= 1000):
-        parser.error("Use a fixed profile and an exposure cap of 1–1000 ms")
+    if args.maximize_ms is not None and (not args.fixed_profile or not 1 <= args.maximize_ms <= 32000):
+        parser.error("Use a fixed profile and an exposure cap of 1–32000 ms")
     if args.roi is not None and len(args.roi)!=len(names):
         parser.error(f"Provide all {len(names)} ROI boxes or use interactive selection")
     if socket.gethostname().casefold()!="bolotin18":
@@ -510,8 +511,8 @@ def main(argv=None):
             initial = first_scene_frame(camera, args.expect_scene)
             ConstantSettings().check(initial)
             m = initial.metadata
-            if m["color"]!=1 or m["exposure_us"]>1_000_000 or white_balance_codes(m)[1]!=100:
-                raise RuntimeError("Use RGB24, manual exposure up to 1000 ms, and green WB code 100")
+            if m["color"]!=1 or m["exposure_us"]>32_000_000 or white_balance_codes(m)[1]!=100:
+                raise RuntimeError("Use RGB24, manual exposure up to 32000 ms, and green WB code 100")
             if (args.expect_gain is not None and m["gain"] != args.expect_gain
                     or args.expect_wb is not None and white_balance_codes(m) != tuple(args.expect_wb)):
                 raise RuntimeError("Delivered gain or WB differs from the paired spectrum settings")

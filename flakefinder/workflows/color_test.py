@@ -50,7 +50,7 @@ def describe(pixels, flake=None, substrate=None):
 
 
 def wait_for(camera, exposure, rgb, gain):
-    deadline = perf_counter()+8
+    deadline = perf_counter()+max(8, 5*exposure/1e6+5)
     matches = 0
     while (remaining := deadline-perf_counter()) > 0:
         frame = camera.next_frame(remaining)
