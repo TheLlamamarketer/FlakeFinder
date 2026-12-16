@@ -1,6 +1,6 @@
 ﻿"""Native WSe2 aperture profiles, spatial evaluation, and original-tile classification."""
 import argparse
-from itertools import pairwise
+from itertools import combinations, pairwise
 from pathlib import Path
 
 import cv2
@@ -16,6 +16,7 @@ from flakefinder.workflows.optical_research import read
 
 UNKNOWN = 255
 LAYERS = tuple(range(6))
+LAYER_COLORS = ("#aaaaaa", "#3887ff", "#d65de8", "#ed6c4a", "#ffd651", "#4ed497")
 ASSET = Path(__file__).parents[1]/"calibration/assets/research-wse2-reference.npz"
 
 
@@ -115,11 +116,42 @@ def evaluate(labels, truth, keep, label):
     return rows
 
 
+def aperture_comparisons(views, truth, test, exposures, frame_intervals):
+    """Compare equal spatial support, including rejection, at each frame budget."""
+    expected = truth[test]
+    rows = []
+    for size in (1, 2):
+        for irises in combinations(sorted(views), size):
+            common_counts = set.intersection(*(set(views[iris]) for iris in irises))
+            for count in sorted(common_counts):
+                inputs = [views[iris][count] for iris in irises]
+                result, _ = classify_views(inputs)
+                labels = result.ravel()
+                usable = np.logical_and.reduce([view[1].ravel() for view in inputs])
+                name = f"{' + '.join(f'{iris:g}' for iris in irises)} mm, {count} frame(s) per iris"
+                for row in evaluate(labels, expected, np.ones_like(expected, bool), name):
+                    layer = row["layer"]
+                    predicted = labels == layer
+                    row.update(
+                        irises_mm=list(irises),
+                        frames_per_iris=count,
+                        total_frames=size*count,
+                        exposure_floor_ms=count*sum(exposures[iris] for iris in irises)/1000,
+                        estimated_sample_ms=count*sum(frame_intervals[iris] for iris in irises)
+                        if all(frame_intervals[iris] is not None for iris in irises) else None,
+                        precision=float(np.mean(expected[predicted] == layer)) if predicted.any() else None,
+                        invalid_input_pixels=int((~usable & (expected==layer)).sum()),
+                    )
+                    rows.append(row)
+    return rows
+
+
 def replay(root,out):
     site,records = ref_data(root)
     out.mkdir(parents=True,exist_ok=True)
-    stats, support, separations, evals, boundary = [],[],[],[],[]
-    profile_views,profiles = {},{}
+    stats, support, separations, boundary, narrow = [],[],[],[],[]
+    sample_views,profiles = {},{}
+    exposures, frame_intervals = {}, {}
     for iris,(r,files,journal) in records.items():
         first = read_image(files[0])
         truth,evidence = masks_from_archive(root,first.shape[:2])
@@ -134,6 +166,9 @@ def replay(root,out):
         # The verified 0L box is small. Reserve its right half for evaluation.
         train[y:y+h,x:x+w] = core[y:y+h,x:x+w] & (xx[:,x:x+w]<x+w//2)
         test[y:y+h,x:x+w] = core[y:y+h,x:x+w] & ~train[y:y+h,x:x+w]
+        if sample_views and (not np.array_equal(truth, common_truth) or not np.array_equal(test, common_test)):
+            raise ValueError("Aperture comparisons require identical registered annotation support")
+        common_truth, common_test = truth, test
         # Expand the mask's interior sample support without copying unknown onto 0L.
         full = averaged(files)
         anchor=np.median(full[y:y+h,x:x+w],axis=(0,1))
@@ -144,12 +179,14 @@ def replay(root,out):
         if 0 not in models and len(oxide)>=12:
             c,inv,cut=gaussian_model(oxide)
             models[0]=[c.tolist(),inv.tolist(),cut]
+        sample_views[iris] = {}
+        exposures[iris] = r["exposure_us"]
+        received = [entry["metadata"]["received_monotonic_s"] for entry in journal["frames"]]
+        frame_intervals[iris] = 1000*float(np.median(np.diff(received))) if len(received)>1 else None
         for n in sorted({1,2,len(files)}):
             sample = averaged(files[:n])
             normalized,usable,_ = features(sample,anchor)
-            predicted,_ = classify_views([(normalized,usable,models)])
-            evals.extend(evaluate(predicted,truth,test,f"{iris:g} mm, {n} frame(s)"))
-        profile_views[iris]=(colors,valid,models,truth,test)
+            sample_views[iris][n] = (normalized[test][None], usable[test][None], models)
         groups={}
         # Replay the same interiors on individual already registered frames.
         traces={layer:[] for layer in LAYERS}
@@ -164,6 +201,14 @@ def replay(root,out):
         for layer in LAYERS:
             pixels=100*colors[(truth==layer)&core&valid]
             merged = 100*colors[(truth==layer)&valid]
+            if layer in (3,4):
+                distance = distance_transform_edt(truth==layer)
+                for low,high in ((0,1),(1,2),(2,3),(3,np.inf)):
+                    band = 100*colors[(distance>low)&(distance<=high)&valid]
+                    if len(band):
+                        narrow.append(dict(iris_mm=iris,layer=layer,min_exclusive_px=low,
+                                           max_inclusive_px=high,pixels=len(band),
+                                           q05_q50_q95_rgb_pct=np.percentile(band,[5,50,95],axis=0).tolist()))
             support.append(dict(iris_mm=iris,layer=layer,registered_pixels=int((truth==layer).sum()),
                                 usable_mask_pixels=len(merged),usable_interior_pixels=len(pixels),
                                 trained=layer in models,
@@ -203,26 +248,56 @@ def replay(root,out):
                                   exposure_us=r["exposure_us"],models=models,background_fit=bg_evidence,
                                   frame_wh=list(first.shape[:2][::-1]),source=str(files[0].parent.relative_to(root)),
                                   training_field="annotated_multilayer_only",source_setting=r["context"]["optics"])
-    p,q=profile_views[2.4],profile_views[8.5]
-    paired=(p[3]==q[3]) & p[4] & q[4]
-    predicted,_ = classify_views([p[:3],q[:3]])
-    evals.extend(evaluate(predicted,p[3],paired,"2.4 + 8.5 mm, 5 frames each"))
+    evals = aperture_comparisons(sample_views, common_truth, common_test, exposures, frame_intervals)
     write_json(out/"profiles.json",dict(training_mount=read(site/"manifest.json")["configuration"]["mounting_id"],
                                        profiles=profiles,holdout="Spatial blocks within one annotated field"))
     for name,rows in (("mask-contrast",stats),("mask-support",support),("adjacent-separation",separations),("classification-replay",evals),
-                      ("boundary-profiles",boundary)):
+                      ("boundary-profiles",boundary),("narrow-layer-distance",narrow)):
         write_rows(out/(name+".csv"),rows)
     fig,axes=pyplot().subplots(1,2,figsize=(10,4),layout="constrained")
     for iris in sorted(records):
         group=[r for r in stats if r["iris_mm"]==iris]
         axes[0].plot([r["layer"] for r in group],[r["q50_rgb_pct"][0] for r in group],"o-",label=f"{iris:g} mm")
-    for name in ("2.4 mm, 1 frame(s)","2.4 mm, 5 frame(s)","8.5 mm, 5 frame(s)","2.4 + 8.5 mm, 5 frames each"):
+    for name in ("1.2 mm, 5 frame(s) per iris","4 mm, 5 frame(s) per iris",
+                 "8.5 mm, 5 frame(s) per iris","2.4 + 8.5 mm, 5 frame(s) per iris"):
         group=[r for r in evals if r["mode"]==name]
         axes[1].plot([r["layer"] for r in group],[100*r["correct"] for r in group],"o-",label=name)
     axes[0].set(xlabel="Annotated layer",ylabel="Median native red contrast (%)")
     axes[1].set(xlabel="Annotated layer",ylabel="Spatial holdout correct (%)")
     for ax in axes: ax.legend(fontsize=8)
     fig.savefig(out/"mask-profiles.png",dpi=130)
+    pyplot().close(fig)
+    fig,axes = pyplot().subplots(1,3,figsize=(10,3.8),layout="constrained")
+    for channel,ax in enumerate(axes):
+        for layer in (0,1,2,5):
+            samples = sorted((row for row in stats if row["layer"]==layer),key=lambda r:r["iris_mm"])
+            if not samples:
+                continue
+            iris = [row["iris_mm"] for row in samples]
+            quantiles = [[row[key][channel] for row in samples]
+                         for key in ("q05_rgb_pct","q50_rgb_pct","q95_rgb_pct")]
+            ax.fill_between(iris,quantiles[0],quantiles[2],color=LAYER_COLORS[layer],alpha=.16)
+            ax.plot(iris,quantiles[1],"o-",color=LAYER_COLORS[layer],label=f"{layer}L")
+        ax.set(title="RGB"[channel],xlabel="Iris (mm)")
+    axes[0].set_ylabel("Native contrast (%)")
+    axes[-1].legend()
+    fig.savefig(out/"aperture-rgb-distributions.png",dpi=150)
+    pyplot().close(fig)
+    modes = sorted({row["mode"] for row in evals if row["frames_per_iris"]==5})
+    layers = sorted({row["layer"] for row in evals})
+    image = np.full((len(modes), len(layers)), np.nan)
+    for row in evals:
+        if row["frames_per_iris"]==5 and row["mode"] in modes:
+            image[modes.index(row["mode"]), layers.index(row["layer"])] = 100*row["correct"]
+    fig,ax=pyplot().subplots(figsize=(7,5),layout="constrained")
+    heat=ax.imshow(image,vmin=0,vmax=100,cmap="viridis")
+    ax.set_xticks(range(len(layers)),[f"{i}L" for i in layers])
+    ax.set_yticks(range(len(modes)),[mode.split(" mm")[0]+" mm" for mode in modes])
+    for y,x in zip(*np.where(np.isfinite(image))):
+        ax.text(x,y,f"{image[y,x]:.1f}",ha="center",va="center",color="black" if image[y,x]>65 else "white")
+    fig.colorbar(heat,ax=ax,label="Held-out recall (%)")
+    ax.set_title("20× annotated field · five frames per aperture")
+    fig.savefig(out/"aperture-classification.png",dpi=150)
     pyplot().close(fig)
     fig,axes=pyplot().subplots(1,2,figsize=(9,3.8),sharey=True,layout="constrained")
     for ax,iris in zip(axes,(2.4,8.5),strict=True):
@@ -248,16 +323,22 @@ def layer_regions(labels,confidence,matrix,xy,tile):
     _,instances,rows = extract_regions(labels,max(25,int(5/pixel_area)),3,0,
                                        forbidden=labels==UNKNOWN,layer_names=[f"{l}L" for l in LAYERS[1:]])
     center=(np.array(labels.shape[::-1])-1)/2
+    kept = []
     for row in rows:
+        width_um = row["width_px"]*float(pitch[0])
+        height_um = row["height_px"]*float(pitch[1])
+        if max(width_um,height_um)<5:
+            continue
         mask=instances==row["region_id"]
         yy,xx=np.where(mask)
         corners=np.array([[xx.min(),yy.min()],[xx.max(),yy.min()],[xx.max(),yy.max()],[xx.min(),yy.max()]])
         polygon=xy+(corners-center)@matrix.T/1000
         stage=xy+matrix@(np.array([row["center_x_px"],row["center_y_px"]])-center)/1000
         row.update(tile=tile,stage_mm=stage.tolist(),box_stage_mm=polygon.tolist(),
-                   area_um2=row["area_px"]*pixel_area,width_um=row["width_px"]*float(pitch[0]),
-                   height_um=row["height_px"]*float(pitch[1]),score_margin=float(np.median(confidence[mask])))
-    return rows
+                   area_um2=row["area_px"]*pixel_area,width_um=width_um,
+                   height_um=height_um,score_margin=float(np.median(confidence[mask])))
+        kept.append(row)
+    return kept
 
 
 def mark_duplicates(rows):
@@ -328,19 +409,52 @@ def verify_monolayer(site, profile_path, mask_path, out):
         colors,valid,_=features(rgb,anchor)
         view=(colors,valid,profile["models"])
         views[iris]=(rgb,view)
-        predicted,_=classify_views([view])
-        report.extend(evaluate(predicted,truth,truth!=UNKNOWN,f"{iris:g} mm"))
-    if not report:
+    if not views:
         raise ValueError("No compatible completed validation condition")
-    if 2.4 in views and 8.5 in views:
-        first,a=views[2.4]
-        second,b=views[8.5]
-        aligned,_,_=align_view(first,second,b)
-        predicted,_=classify_views([a,aligned])
-        report.extend(evaluate(predicted,truth,truth!=UNKNOWN,"2.4 + 8.5 mm"))
     out.mkdir(parents=True,exist_ok=True)
+    primary = next(iter(views))
+    first, first_view = views[primary]
+    predicted, _ = classify_views([first_view])
+    report.extend(evaluate(predicted,truth,truth!=UNKNOWN,f"{primary:g} mm"))
+    save_classification_figure(first, predicted, out/f"separate-monolayer-{primary:g}mm.png", truth=truth)
+    alignment = []
+    for iris, (rgb, view) in list(views.items())[1:]:
+        try:
+            aligned, shift, response = align_view(first,rgb,view)
+        except ValueError as exc:
+            alignment.append(dict(iris_mm=iris,status="unavailable",reason=str(exc)))
+            continue
+        alignment.append(dict(iris_mm=iris,status="registered",shift_px=shift,response=response))
+        predicted, _ = classify_views([aligned])
+        report.extend(evaluate(predicted,truth,truth!=UNKNOWN,f"{iris:g} mm"))
+        predicted, _ = classify_views([first_view,aligned])
+        report.extend(evaluate(predicted,truth,truth!=UNKNOWN,f"{primary:g} + {iris:g} mm"))
+        save_classification_figure(first, predicted, out/f"separate-monolayer-{primary:g}-{iris:g}mm.png", truth=truth)
     write_rows(out/"separate-monolayer.csv",report)
-    write_json(out/"separate-monolayer.json",dict(site=manifest["site"],mask=str(mask_path),results=report))
+    write_json(out/"separate-monolayer.json",dict(site=manifest["site"],mask=str(mask_path),
+               mask_reference_iris_mm=primary,alignment=alignment,results=report))
+
+
+def save_classification_figure(rgb, predicted, output, *, truth=None):
+    from matplotlib.colors import to_rgb
+
+    panels = [(rgb, "Native tile")]
+    for labels, caption in ((truth,"Verified annotation"), (predicted,"Optical classification")):
+        if labels is None:
+            continue
+        overlay = rgb.astype(np.float32)/255
+        overlay[labels==UNKNOWN] *= .55
+        for layer,color in enumerate(LAYER_COLORS):
+            if layer:
+                overlay[labels==layer] = .45*overlay[labels==layer] + .55*np.asarray(to_rgb(color))
+        panels.append((overlay,caption))
+    fig,axes = pyplot().subplots(1,len(panels),figsize=(4*len(panels),4),layout="constrained")
+    for ax,(panel,caption) in zip(axes,panels,strict=True):
+        ax.imshow(panel)
+        ax.set_title(caption)
+        ax.set_axis_off()
+    fig.savefig(output,dpi=150)
+    pyplot().close(fig)
 
 
 def teach(site, mask_path, output):
@@ -383,6 +497,33 @@ def teach(site, mask_path, output):
     write_json(output,dict(profiles=result,training_field=manifest["site"],mask=str(mask_path)))
 
 
+def pick_interiors(site, output, layers):
+    from flakefinder.workflows.monday_campaign import view_pick
+
+    if 0 not in layers or len(set(layers)) != len(layers):
+        raise ValueError("Select distinct layers including 0L")
+    manifest = read(site/"manifest.json")
+    step = next((entry for entry in manifest["steps"].values() if entry["status"]=="complete"), None)
+    if step is None:
+        raise ValueError("The site needs a completed native condition before annotation")
+    result = read(site/step["attempt"]/"result.json")
+    folder = site/result["product_path"]
+    image = read_image(folder/read(folder/"frames.json")["frames"][0]["path"])
+    points = view_pick(image, 2*len(layers), "Select opposite corners of clean interiors in order: "
+                       + ", ".join(f"{layer}L" for layer in layers))
+    mask = np.full(image.shape[:2],UNKNOWN,np.uint8)
+    for i,layer in enumerate(layers):
+        x,y = np.min(points[2*i:2*i+2],axis=0).astype(int)
+        right,bottom = np.max(points[2*i:2*i+2],axis=0).astype(int)
+        box = mask[y:bottom,x:right]
+        if not (0<=x<right<=mask.shape[1] and 0<=y<bottom<=mask.shape[0]) or np.any(box!=UNKNOWN):
+            raise ValueError("Use distinct nonoverlapping interiors")
+        box[:] = layer
+    output.parent.mkdir(parents=True,exist_ok=True)
+    with output.open("xb") as stream:
+        np.save(stream,mask,allow_pickle=False)
+
+
 def align_view(first,second,view):
     def texture(im):
         gray=cv2.cvtColor(im,cv2.COLOR_RGB2GRAY).astype(np.float32)
@@ -397,6 +538,53 @@ def align_view(first,second,view):
             cv2.warpAffine(valid.astype(np.uint8),transform,(w,h),flags=cv2.INTER_NEAREST)>0,models),shift,response
 
 
+def save_mosaic_candidates(path, run, rows, out):
+    registration = run.get("registration")
+    if not registration:
+        return
+    from matplotlib.patches import Polygon
+
+    rgb = read_image(path.parent/registration["image"])
+    layout = registration["layout"]
+    origin = np.asarray(layout["top_left_xy_um"])
+    offsets = {tile["index"]: np.subtract(tile["registered_xy_mm"],tile["measured_xy_mm"])
+               for tile in registration["tile_centers"]}
+    fig,axes = pyplot().subplots(1,2,figsize=(10,5),layout="constrained")
+    for ax, title in zip(axes,("Native mosaic","Optical candidates"),strict=True):
+        ax.imshow(rgb)
+        ax.set_title(title)
+        ax.set_axis_off()
+    for row in rows:
+        if "duplicate_of" in row:
+            continue
+        corners = np.asarray(row["box_stage_mm"])[[0,1,3,2]] + offsets[row["tile"]]
+        points = (1000*corners-origin)*[1,-1]/layout["um_per_preview_pixel"]
+        axes[1].add_patch(Polygon(points,fill=False,edgecolor=LAYER_COLORS[row["layer"]],linewidth=.8))
+    fig.savefig(out/"mosaic-candidates.png",dpi=160)
+    pyplot().close(fig)
+
+
+def save_candidate_examples(path, tiles, rows, out):
+    examples = []
+    for layer in (1,2,3):
+        candidates = [row for row in rows if row["layer"]==layer and "duplicate_of" not in row]
+        if candidates:
+            examples.append(max(candidates,key=lambda row:row["area_um2"]))
+    if not examples:
+        return
+    fig,axes = pyplot().subplots(1,len(examples),figsize=(3.3*len(examples),3.7),
+                                 layout="constrained",squeeze=False)
+    for ax,row in zip(axes[0],examples,strict=True):
+        image = read_image(path.parent/tiles[row["tile"]]["images"][0])
+        x,y = round(row["center_x_px"]),round(row["center_y_px"])
+        half = max(25,int(max(row["width_px"],row["height_px"])*.8))
+        ax.imshow(image[max(0,y-half):y+half+1,max(0,x-half):x+half+1])
+        ax.set_title(f"{row['layer']}L candidate · tile {row['tile']}",color=LAYER_COLORS[row["layer"]])
+        ax.set_axis_off()
+    fig.savefig(out/"candidate-examples.png",dpi=160)
+    pyplot().close(fig)
+
+
 def mosaic(paths,profile_path,out):
     journals=[read(p) for p in paths]
     profiles=read(profile_path)["profiles"]
@@ -409,6 +597,7 @@ def mosaic(paths,profile_path,out):
     tiles=[{t["index"]:t for t in j["tiles"]} for j in journals]
     out.mkdir(parents=True,exist_ok=True)
     records,checks=[],[]
+    preview = None
     for index in sorted(set.intersection(*(set(t) for t in tiles))):
         inputs=[]
         try:
@@ -433,7 +622,10 @@ def mosaic(paths,profile_path,out):
                 details.update(paired_shift_px=shift,alignment_response=confidence)
             labels,margin=classify_views(views)
             np.savez_compressed(out/f"tile-{index:04d}.npz",labels=labels,score_margin=margin)
-            records.extend(layer_regions(labels,margin,matrix,xy,index))
+            regions = layer_regions(labels,margin,matrix,xy,index)
+            records.extend(regions)
+            if preview is None or len(regions)>preview[0]:
+                preview = len(regions), index, primary_rgb, labels
             checks.append(dict(details,status="classified",unknown_fraction=float(np.mean(labels==UNKNOWN))))
         except (OSError,ValueError,KeyError) as exc:
             checks.append(dict(tile=index,status="unavailable",reason=str(exc)))
@@ -443,6 +635,10 @@ def mosaic(paths,profile_path,out):
               confidence="Normalized model-score margin, not a probability",classes={"0":"oxide","1–5":"layers","255":"unknown"}))
     if not any(row["status"]=="classified" for row in checks):
         raise RuntimeError(f"No native tiles could be classified. See {out/'classification.json'}")
+    _, index, rgb, labels = preview
+    save_classification_figure(rgb, labels, out/f"classified-tile-{index:04d}.png")
+    save_mosaic_candidates(paths[0],primary,records,out)
+    save_candidate_examples(paths[0],tiles[0],records,out)
 
 
 def main():
@@ -464,6 +660,10 @@ def main():
     training.add_argument("site",type=Path)
     training.add_argument("labels",type=Path)
     training.add_argument("output",type=Path)
+    picker=modes.add_parser("pick-interiors",help="Mark verified interiors on the first completed full native condition")
+    picker.add_argument("site",type=Path)
+    picker.add_argument("output",type=Path)
+    picker.add_argument("--layers",type=int,choices=LAYERS,nargs="+",required=True)
     args=parser.parse_args()
     if args.command=="replay":
         replay(args.archive,args.output)
@@ -471,6 +671,8 @@ def main():
         verify_monolayer(args.site,args.profiles,args.labels,args.output)
     elif args.command=="teach":
         teach(args.site,args.labels,args.output)
+    elif args.command=="pick-interiors":
+        pick_interiors(args.site,args.output,args.layers)
     else:
         if len(args.runs)>2:
             parser.error("Use one iris or two matched iris routes")

@@ -17,6 +17,20 @@ def test_offline_plan(experiment, tmp_path, monkeypatch, capsys):
     assert not list(tmp_path.iterdir())
 
 
+def test_intermediate_apertures_plan_with_crop_and_sparse_focus(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("FLAKEFINDER_DATA", str(tmp_path))
+    args = ["layers", "annotated-intermediate", "--objective","20","--automatic-iris",
+            "--apertures","2.4,1.6,2.0,2.8,3.2,6.0","--verified-z-range","1051","1058",
+            "--focus-roi","928","512","1024","1024","--fast-focus","--dry-run"]
+    assert main(["research-acquire", *args])==0
+    data = json.loads(capsys.readouterr().out)
+    expected = [2.4,1.6,2.,2.8,3.2,6.]
+    assert data["resolve_aperture_on_hardware"]
+    assert data["requested_apertures"]==expected
+    plan = research.make_plan(research.parser().parse_args(args),(1.2,8.5))
+    assert [iris for _,iris,_ in plan]==expected+[2.4]
+
+
 def test_independent_condition_resume(tmp_path, monkeypatch):
     monkeypatch.setenv("FLAKEFINDER_DATA", str(tmp_path))
     monkeypatch.setattr(research, "attended", lambda: True)
