@@ -126,6 +126,8 @@ def test_friday_campaign_and_full_roi_export(tmp_path, monkeypatch):
         report = json.loads(archive.read("optical-research/analysis.json"))
         assert len(report)==19
         assert not any("analysis_error" in r for r in report),report
+        assert all(r["measurement_status"]=="native_uncalibrated"
+                   for r in report if r["experiment"] in ("layers","filtered-cross","diffraction","aperture-cross"))
 
     # Exercise the new, mount-scoped workflow with real stack collect and a
     # mock iris whose maximum differs from the historical qualification.

@@ -390,10 +390,9 @@ def collect(camera, z, args, directory, *, context=None, verify_xy=None):
         guard.check(reference)
         archive_png = getattr(args, "archive_png", False)
         flatfield = getattr(args, "flatfield_profile", None)
-        if archive_png or flatfield:
-            postprocess = CaptureArchive(out, png=archive_png, profile=flatfield)
-            postprocess.check_profile(args.objective, journal.get("illumination") or getattr(args, "illumination", None),
-                                      reference.metadata,optics=journal.get("optics"))
+        postprocess = CaptureArchive(out, png=archive_png, profile=flatfield)
+        postprocess.check_profile(args.objective, journal.get("illumination") or getattr(args, "illumination", None),
+                                  reference.metadata,optics=journal.get("optics"))
         h, w = reference.pixels.shape[:2]
         x, y, rw, rh = args.roi or (max(0,(w-512)//2), max(0,(h-512)//2), min(w,512), min(h,512))
         if x+rw > w or y+rh > h:

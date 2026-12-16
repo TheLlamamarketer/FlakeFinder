@@ -11,6 +11,7 @@ import numpy as np
 import psutil
 
 from flakefinder.imaging.images import require_scan_tiff, read_image, write_json, write_tiff
+from flakefinder.imaging.flatfield import FlatFields, gain_view
 from flakefinder.runtime import camera_preview_stream, checkpoint, observed, progress
 
 
@@ -51,7 +52,7 @@ class PixelMoments:
             full += delta/self.samples
             self.unconditional_m2[sl] += delta*(chunk-full)
 
-    def write(self, output):
+    def write(self, output, gain=None):
         variance = np.full_like(self.m2, np.nan)
         for start in range(0, len(self.count), 64):
             sl = slice(start, start+64)
@@ -61,11 +62,19 @@ class PixelMoments:
         self.mean[~valid] = np.nan
         full_variance = (self.unconditional_m2/(self.samples-1) if self.samples > 1
                          else np.full_like(self.unconditional_mean, np.nan))
+        corrected = {}
+        if gain is not None:
+            if gain.ndim==2:
+                gain = gain[...,None]
+            squared = gain**2
+            corrected = dict(measurement_mean_dn=self.mean*gain, measurement_variance_dn2=variance*squared,
+                             measurement_unconditional_mean_dn=self.unconditional_mean*gain,
+                             measurement_unconditional_variance_dn2=full_variance*squared)
         np.savez(output, mean_dn=self.mean, sample_variance_dn2=variance,
                  unconditional_mean_dn=self.unconditional_mean,
                  unconditional_sample_variance_dn2=full_variance, unconditional_samples=self.samples,
                  sample_std_dn=np.sqrt(variance), sample_count=self.count, valid=valid,
-                 ceiling_mask_packed=np.packbits(self.ceiling_mask))
+                 ceiling_mask_packed=np.packbits(self.ceiling_mask), **corrected)
 
 
 def acquire_burst(camera, directory, first, guard, *, duration, limit=None, fps=2., retain=1,
@@ -86,11 +95,14 @@ def acquire_burst(camera, directory, first, guard, *, duration, limit=None, fps=
         x=y=0
         h,w=first.pixels.shape[:2]
     moments = PixelMoments((h,w,3), include_floor=include_floor)
+    calibration = FlatFields().measurement([first.metadata],context or {})
+    field = gain_view(calibration.field.gain,(h,w),(x,y)) if calibration.field is not None else None
     protected = (context or {}).get("exposure_roi",[])
     if any(min(u,v)<0 or min(a,b)<1 or u+a>first.pixels.shape[1] or v+b>first.pixels.shape[0]
            for u,v,a,b in protected):
         raise ValueError("A protected exposure ROI is outside the native sensor")
     result = dict(status="running", started_utc=datetime.now(timezone.utc).isoformat(), context=context or {},
+                  flatfield=calibration.evidence(),
                   duration_s=duration, frame_limit=limit, rate_cap_fps=fps, retained_every=retain,
                   roi_xywh=roi, include_floor=include_floor, compression=dict(codec="zstd", level=level, predictor=2), queue_limit=depth,
                   received=0, analyzed=0, saved=0, intentionally_not_saved=0, missing_camera_ids=0,
@@ -115,6 +127,8 @@ def acquire_burst(camera, directory, first, guard, *, duration, limit=None, fps=
             row["bytes"] = image.stat().st_size
         moments.add(selected)
         row["mean_rgb_dn"] = selected.mean(axis=(0,1)).tolist()
+        if field is not None:
+            row["measurement_mean_rgb_dn"] = calibration.pixels(selected,origin=(x,y)).mean(axis=(0,1), dtype=np.float64).tolist()
         row["ceiling_fraction"] = (selected == 255).mean(axis=(0,1)).tolist()
         if protected:
             row["protected_ceiling_rgb_fraction"] = np.max([
@@ -230,7 +244,7 @@ def acquire_burst(camera, directory, first, guard, *, duration, limit=None, fps=
             if result["analyzed"]:
                 try:
                     temporary = directory/"temporal-moments.partial.npz"
-                    moments.write(temporary)
+                    moments.write(temporary,field)
                     temporary.rename(directory/"temporal-moments.npz")
                     result["moments"] = "temporal-moments.npz"
                 except OSError as exc:

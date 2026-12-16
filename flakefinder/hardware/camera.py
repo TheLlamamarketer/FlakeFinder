@@ -62,17 +62,69 @@ def white_balance_codes(metadata):
     return tuple(int.from_bytes(info[i:i+2], "little") for i in (124, 130, 126))
 
 
-# DSCamFeature.h, ECamPresetsId. These are delivered CAM_ImageInfo codes.
-MAX_EXPOSURE_US = 32_000_000
+MIN_EXPOSURE_US = 100
+MAX_EXPOSURE_US = 30_000_000  # Nikon DS-Fi3 specified manual maximum.
+EXPOSURE_RANGE_MS = f"{MIN_EXPOSURE_US / 1000:g} to {MAX_EXPOSURE_US / 1000:g} ms"
+FRESH_GUARD_PERIODS = 2
+FRESH_DISCARD_FRAMES = 2
 
 
-def exposure_timeout(timeout, exposure_us, periods=1):
+def exposure_timeout(timeout, exposure_us, periods=1, *, shutter_delay_us=0):
     """Preserve short-frame timeouts and allow full long integrations."""
+    if not np.isfinite(timeout) or timeout <= 0:
+        raise ValueError("Frame timeout must be positive and finite")
     if exposure_us <= 1_000_000:
         return timeout
-    return max(timeout, periods * exposure_us / 1e6 + 2)
+    return max(timeout, (periods * exposure_us + shutter_delay_us) / 1e6 + 2)
 
 
+def valid_manual_exposure(exposure_us):
+    return type(exposure_us) is int and MIN_EXPOSURE_US <= exposure_us <= MAX_EXPOSURE_US
+
+
+def manual_exposure_us(milliseconds):
+    if not MIN_EXPOSURE_US / 1000 <= milliseconds <= MAX_EXPOSURE_US / 1000:
+        raise ValueError(f"Manual exposure must be {EXPOSURE_RANGE_MS}")
+    return round(milliseconds * 1000)
+
+
+def exposure_matches(metadata, exposure_us):
+    if exposure_us is None:
+        return metadata.get("exposure_mode") == 0
+    return metadata.get("exposure_mode") == 2 and metadata.get("exposure_us") == exposure_us
+
+
+def request_exposure(camera, exposure_us):
+    """Return the SDK write error when frame readback can still confirm the request."""
+    try:
+        camera.set_exposure(exposure_us)
+    except abi.SDKError as exc:
+        if exc.action != "set camera exposure" or exc.code != -4:
+            raise
+        return exc
+    return None
+
+
+def fresh_frame_timeout(timeout, exposure_us, *, shutter_delay_us=0, in_flight_frames=0):
+    periods = FRESH_GUARD_PERIODS + FRESH_DISCARD_FRAMES + 1 + in_flight_frames
+    return exposure_timeout(timeout, exposure_us, periods, shutter_delay_us=shutter_delay_us)
+
+
+def flush_frames(metadata, timeout, wait_guard, read_frames, *, in_flight_frames=0):
+    """Wait for integrations begun before the acquisition barrier to clear."""
+    exposure_us, shutter_delay_us = metadata["exposure_us"], metadata["shutter_delay_us"]
+    guard = (FRESH_GUARD_PERIODS * exposure_us + shutter_delay_us) / 1e6
+    budget = fresh_frame_timeout(timeout, exposure_us, shutter_delay_us=shutter_delay_us,
+                                 in_flight_frames=in_flight_frames)
+    if guard >= budget:
+        raise TimeoutError("Exposure needs a longer fresh-frame timeout")
+    deadline = time.monotonic() + budget
+    with span("camera.explicit_guard", requested_s=guard):
+        wait_guard(guard)
+    return read_frames(FRESH_DISCARD_FRAMES + 1 + in_flight_frames, deadline)
+
+
+# DSCamFeature.h, ECamPresetsId. These are delivered CAM_ImageInfo codes.
 SCENE_PRESETS = {"default": 0, "wafer-ic": 16, "linear": 80}
 LINEAR_SCENE = SCENE_PRESETS["linear"]
 
@@ -182,30 +234,36 @@ def verified_exposure(camera, exposure_us, *, initial=None, timeout=15.0):
     """Apply one exposure request, then trust only a matching delivered frame."""
     from flakefinder.runtime import event
 
-    def matches(frame):
-        return frame.metadata.get("exposure_mode") == 2 and frame.metadata.get("exposure_us") == exposure_us
-
-    if type(exposure_us) is not int or not 100 <= exposure_us <= MAX_EXPOSURE_US:
-        raise ValueError("Manual exposure must be 0.1 to 32000 ms")
-    frame = initial if initial is not None else camera.next_frame(exposure_timeout(timeout, MAX_EXPOSURE_US))
-    if matches(frame):
+    if not valid_manual_exposure(exposure_us):
+        raise ValueError(f"Manual exposure must be {EXPOSURE_RANGE_MS}")
+    frame = initial if initial is not None else camera.next_frame(timeout)
+    if exposure_matches(frame.metadata, exposure_us):
         return frame
-    error = None
-    try:
-        camera.set_exposure(exposure_us)
-    except abi.SDKError as exc:
-        if exc.action != "set camera exposure" or exc.code != -4:
-            raise
-        error = exc
-    delivered = camera.fresh_frame(exposure_timeout(timeout, exposure_us, periods=5))
+    error = request_exposure(camera, exposure_us)
+    delivered = camera.fresh_frame(timeout)
     event("exposure_request", requested_exposure_us=exposure_us,
           delivered_exposure_us=delivered.metadata.get("exposure_us"),
           delivered_exposure_mode=delivered.metadata.get("exposure_mode"),
           write_error_code=error.code if error else None)
-    if not matches(delivered):
+    if not exposure_matches(delivered.metadata, exposure_us):
         raise RuntimeError(f"Requested {exposure_us} us, delivered {delivered.metadata.get('exposure_us')} us "
                            f"in mode {delivered.metadata.get('exposure_mode')}") from error
     return delivered
+
+
+def wait_for_manual_profile(camera, exposure_us, rgb, gain):
+    """Require three consecutive readbacks before measuring a changed profile."""
+    deadline = time.monotonic() + exposure_timeout(8, exposure_us, periods=5)
+    matches = 0
+    while (remaining := deadline - time.monotonic()) > 0:
+        frame = camera.next_frame(remaining)
+        metadata = frame.metadata
+        stable = (exposure_matches(metadata, exposure_us) and metadata["gain"] == gain
+                  and white_balance_codes(metadata) == rgb)
+        matches = matches + 1 if stable else 0
+        if matches == 3:
+            return frame
+    raise RuntimeError(f"Frames did not confirm {exposure_us} us, gain {gain} and WB {rgb}")
 
 
 class NikonCamera:
@@ -232,6 +290,7 @@ class NikonCamera:
         self.error = None
         self.last_identity = None
         self.last_frame = None
+        self.pending_exposure = ()
         self.callback = None
         if not isinstance(access_retries,int) or not 0 <= access_retries <= 10:
             raise ValueError("access_retries must be 0..10")
@@ -255,10 +314,18 @@ class NikonCamera:
 
     def set_exposure(self, exposure_us=None):
         """Select auto exposure or apply a manual exposure in microseconds."""
-        if exposure_us is not None and (type(exposure_us) is not int or not 100 <= exposure_us <= MAX_EXPOSURE_US):
-            raise ValueError("Viewer exposure must be 0.1 to 32000 ms")
+        if exposure_us is not None and not valid_manual_exposure(exposure_us):
+            raise ValueError(f"Manual exposure must be {EXPOSURE_RANGE_MS}")
         settings = [(1, 0)] if exposure_us is None else [(1, 2), (3, exposure_us)]
-        self._set_integer_features(settings, "exposure")
+        # A write can be reflected in delivered frames even when DSCam reports -4.
+        pending = self.pending_exposure
+        self.pending_exposure = (exposure_us, self._timing_exposure_us())
+        try:
+            self._set_integer_features(settings, "exposure")
+        except Exception as exc:
+            if not (isinstance(exc, abi.SDKError) and exc.action == "set camera exposure" and exc.code == -4):
+                self.pending_exposure = pending
+            raise
 
     def set_white_balance(self, red, blue):
         """Request only the public R/B features. Verify on delivered frames."""
@@ -386,12 +453,21 @@ class NikonCamera:
             self.close(suppress=True)
             raise
 
+    def _timing_exposure_us(self):
+        delivered = (self.last_frame or {}).get("exposure_us", MAX_EXPOSURE_US)
+        if self.pending_exposure:
+            requested, previous = self.pending_exposure
+            return max(delivered, previous, MAX_EXPOSURE_US if requested is None else requested)
+        return delivered
+
     def next_frame(self, timeout=10.0):
-        if not np.isfinite(timeout) or timeout <= 0:
-            raise ValueError("Frame timeout must be positive and finite")
+        shutter_delay_us = (self.last_frame or {}).get("shutter_delay_us", 0)
+        budget = exposure_timeout(timeout, self._timing_exposure_us(), shutter_delay_us=shutter_delay_us)
+        return self._read_frame(time.monotonic() + budget)
+
+    def _read_frame(self, deadline):
         if not self.handle or not self.start_attempted:
             raise RuntimeError("Camera stream is not open")
-        deadline = time.monotonic() + timeout
         access_errors = 0
         while True:
             with span("camera.event_wait"), self.condition:
@@ -459,6 +535,8 @@ class NikonCamera:
                                       access_errors_recovered_this_call=access_errors)
                 # Retain metadata only, not a full frame history.
                 self.last_frame = dict(frame.metadata)
+                if self.pending_exposure and exposure_matches(self.last_frame, self.pending_exposure[0]):
+                    self.pending_exposure = ()
             frame_received(frame)
             return frame
 
@@ -469,21 +547,18 @@ class NikonCamera:
         then discard two unique completed frames. This must be checked for
         motion contamination on hardware; host receipt is not exposure start.
         """
-        metadata = self.last_frame or self.next_frame(exposure_timeout(timeout, MAX_EXPOSURE_US)).metadata
-        deadline = time.monotonic() + exposure_timeout(timeout, metadata["exposure_us"], periods=5)
-        guard = (2*metadata["exposure_us"] + metadata["shutter_delay_us"]) / 1e6
-        if guard >= deadline - time.monotonic():
-            raise TimeoutError("Exposure needs a longer fresh-frame timeout")
-        with span("camera.explicit_guard", requested_s=guard):
-            time.sleep(guard)
+        metadata = self.last_frame or self.next_frame(timeout).metadata
+        timing = dict(metadata, exposure_us=self._timing_exposure_us())
+        return flush_frames(timing, timeout, time.sleep, self._read_after_guard)
+
+    def _read_after_guard(self, count, deadline):
         with self.condition:
             self.consumed = self.generation
-        for index in range(3):
-            left = deadline - time.monotonic()
-            if left <= 0:
+        for index in range(count):
+            if time.monotonic() >= deadline:
                 raise TimeoutError("Timed out flushing frames after movement")
-            with span("camera.flush_frame", discard=index < 2):
-                frame = self.next_frame(left)
+            with span("camera.flush_frame", discard=index < count - 1):
+                frame = self._read_frame(deadline)
         return frame
 
     def close(self, suppress=False):

@@ -664,7 +664,7 @@ def acquire(args):
     motion_context = ThreadPoolExecutor(max_workers=1) if plan.get("coordinated") else nullcontext()
     postprocess = None
     try:
-        if archive_png or flatfield:
+        if plan.get("image_format")=="tiff":
             postprocess = CaptureArchive(out, png=archive_png, profile=flatfield)
         with devices(cfg, None, True, getattr(args, "preview", False)) as (camera, xy, z, verify, slot), (
             out/"events.jsonl").open("a", encoding="utf-8") as stream, writer_context as writer, motion_context as motion_pool:

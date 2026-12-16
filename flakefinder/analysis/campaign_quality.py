@@ -6,7 +6,7 @@ from shutil import disk_usage
 import numpy as np
 
 from flakefinder.analysis.report import pyplot
-from flakefinder.hardware.camera import processing_codes, white_balance_codes
+from flakefinder.hardware.camera import processing_codes, valid_manual_exposure, white_balance_codes
 from flakefinder.imaging.images import read_image, write_json
 from flakefinder.optics.prepare import write_rows
 
@@ -363,7 +363,7 @@ def matched_dark_plan(campaign, sites):
             objective = int(context["objective"])
             wb = white_balance_codes(delivered)
             processing = processing_codes(delivered)
-            if (not np.isfinite(aperture) or aperture <= 0 or not 100 <= exposure <= 1_000_000
+            if (not np.isfinite(aperture) or aperture <= 0 or not valid_manual_exposure(exposure)
                     or optics.get("observation_mode") != 1 or processing["scene"] != 80
                     or delivered.get("exposure_mode") != 2 or delivered.get("trigger_mode") != 0
                     or delivered.get("color") != 1):

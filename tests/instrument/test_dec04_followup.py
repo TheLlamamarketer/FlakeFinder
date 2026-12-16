@@ -6,6 +6,7 @@ from PIL import Image
 
 from flakefinder.workflows import filter_reflectance
 from flakefinder.imaging.images import write_json
+from flakefinder.imaging.flatfield import FlatFields, apply_gain
 from flakefinder.calibration.map_recipe import read_recipe
 from flakefinder.calibration.objective_review import profile
 from flakefinder.analysis import dec04_followup, stationary_response
@@ -23,7 +24,7 @@ def test_high_exposure_keeps_gain_and_limits_clipping(monkeypatch):
     gain, ladder, usable, probes = filter_reflectance.select_high_exposure(
         SimpleNamespace(apply=apply), None, [[0, 0, 8, 8]] * 3, (322, 100, 98), 200, 100_000)
     assert gain == 200 and all(usable)
-    assert 24_200 < ladder[-1] < 24_600
+    assert ladder == [5000,10000,15000,20000]
     assert all(wb == (322, 100, 98) and code == 200 for _, wb, code in settings)
     assert probes[0]["max_roi_clip"] == 1
     assert any(probe["accepted"] for probe in probes)
@@ -57,6 +58,45 @@ def stationary_fixture(path, exposures, wb, *, dark=False):
                           xyzr_operator_recorded=[40, 23, 626, 52.6464], rotation_unit_code=2,
                           illumination_operator_recorded="fixed lamp", initial_scene_code=80,
                           initial_camera=metadata, initial_white_balance_rgb=wb))
+
+
+def test_default_flatfield_requires_matching_optics_and_keeps_native_clip(tmp_path):
+    source = tmp_path/"captures"/"results.json"
+    stationary_fixture(source,[10],(246,100,195))
+    metadata = read_recipe(source)["initial_camera"]
+    directory = tmp_path/"50x-560nm"
+    directory.mkdir()
+    gain = np.ones((48,48),np.float32)
+    gain[9:11,6:8] = 1.5
+    path = directory/"gain.npy"
+    np.save(path,gain)
+    optics = dict(aperture_mm=2.4,observation_mode=1,cassette_position=1)
+    camera = profile(dict(metadata=metadata,illumination="560 nm"))
+    write_json(directory/"profile.json",dict(
+        objective=50,frame_wh=[48,48],camera=camera,optics=optics,band="560nm",
+        filter_placement="illumination holder",gain_file=path.name,independent_validation="repeat scan",
+        exposure_range_us=[8000,16000],sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+    fields = FlatFields(tmp_path)
+    field = fields.match(dict(metadata,exposure_us=12000),50,optics,"560nm","illumination holder")
+    assert fields.match(metadata,50,optics,"560nm") is None
+    assert fields.match(metadata,50,optics,"540nm","illumination holder") is None
+    assert fields.match(metadata,50,dict(optics,aperture_mm=8.5),"560nm","illumination holder") is None
+    assert fields.match(dict(metadata,exposure_us=20000),50,optics,"560nm","illumination holder") is None
+    image = np.full((48,48,3),200,np.uint8)
+    image[9,6,0] = 255
+    stats = filter_reflectance.box_stats(image,[(6,9,2,2)],shading=field.gain)
+    np.testing.assert_array_equal(stats["clip"],[[.25,0,0]])
+    np.testing.assert_allclose(stats["mean_dn"],[[320.625,300,300]])
+    assert apply_gain(image[9:11,6:8],field.gain,origin=(6,9)).max() == 382.5
+    assert image[10,7,0] == 200
+    native = directory/"native.png"
+    Image.fromarray(image).save(native)
+    group = dict(rois=[(6,9,2,2)],frames=[dict(metadata=metadata,file=native.name,clip=[[.25,0,0]])])
+    match = filter_reflectance.correct_band_frames(directory,[group],fields,optics,"560nm","illumination holder")
+    assert match == dict(status="applied",sha256=field.digest)
+    np.testing.assert_allclose(group["frames"][0]["mean_dn"],stats["mean_dn"])
+    assert group["frames"][0]["clip"] == [[.25,0,0]]
+    np.testing.assert_array_equal(np.asarray(Image.open(native)),image)
 
 
 def test_light_dark_outputs_feed_wb_and_matched_integration(tmp_path):

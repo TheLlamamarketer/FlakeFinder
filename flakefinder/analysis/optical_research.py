@@ -17,6 +17,7 @@ from scipy.ndimage import distance_transform_edt
 
 from flakefinder.analysis.report import pyplot
 from flakefinder.imaging.images import read_image, write_json, write_png
+from flakefinder.imaging.flatfield import FlatFields
 from flakefinder.optics.edge_profiles import Edge, align, fringe_metrics, sample
 from flakefinder.optics.prepare import write_rows
 from flakefinder.workflows.optical_research import campaign_path, read
@@ -88,7 +89,7 @@ def register_flake(pixels, objective):
     return mapped, registration
 
 
-def color_statistics(stack, labels):
+def color_statistics(stack, labels, *, native=None):
     rows = []
     means = {}
     for layer in sorted(set(np.unique(labels)) - {0, 255}):
@@ -104,7 +105,8 @@ def color_statistics(stack, labels):
             spatial = values.mean(0).std(0, ddof=1)
             row = dict(layer=int(layer), distance_low_px=low, distance_high_px=high if np.isfinite(high) else "",
                        pixels=int(select.sum()), rgb_mean=mean.tolist(), rgb_temporal_variance=temporal.tolist(),
-                       rgb_spatial_std=spatial.tolist(), fraction_ceiling=(values==255).mean((0,1)).tolist())
+                       rgb_spatial_std=spatial.tolist(),
+                       fraction_ceiling=((values if native is None else native[:,select])==255).mean((0,1)).tolist())
             rows.append(row)
             if low == 15:
                 means[layer] = (mean, spatial)
@@ -184,26 +186,27 @@ def native_layer_mask(path, shape):
     return labels
 
 
-def layer_analysis(stack, context, out, *, mask_path=None):
+def layer_analysis(stack, context, out, *, mask_path=None, native=None):
     if mask_path is None:
-        registered, registration = register_flake(np.rint(stack.mean(0)).astype(np.uint8), context["objective"])
+        rendered = stack if native is None else native
+        registered, registration = register_flake(np.rint(rendered.mean(0)).astype(np.uint8), context["objective"])
         write_json(out/"registration-candidate.json", registration)
         name, title = "registration-candidate.png", "Unverified reference registration"
         result = {"layer_status": "No verified native layer mask"}
     else:
         from flakefinder.analysis.flake_benchmark import layer_measurements
         registered = native_layer_mask(mask_path, stack.shape[1:3])
-        rows, comparisons = color_statistics(stack, registered)
+        rows, comparisons = color_statistics(stack, registered,native=native)
         write_rows(out/"layer-rgb.csv", rows)
         write_rows(out/"layer-separation.csv", comparisons)
-        interior, pairs = layer_measurements(stack,registered)
+        interior, pairs = layer_measurements(stack,registered,native=native)
         write_rows(out/"interior-contrast.csv",interior)
         write_rows(out/"interior-separation.csv",pairs)
         np.savez_compressed(out/"layer-labels.npz", labels=registered)
         name, title = "registration.png", "Supplied native layer annotations"
         result = {"layer_statistics":len(rows), "layer_pair_comparisons":len(comparisons)}
     fig,ax = pyplot().subplots(figsize=(7,7),layout="constrained")
-    ax.imshow(stack[0])
+    ax.imshow(stack[0] if native is None else np.clip(stack[0]/255,0,1))
     ax.contour(np.ma.masked_equal(registered, 255), levels=[.5,1.5,2.5,3.5,4.5], linewidths=.6)
     ax.set(title=title)
     fig.savefig(out/name,dpi=130)
@@ -288,9 +291,10 @@ def write_physical_comparison(out, edges, profile, point_clipped, z, prior, wave
     return f"{method}. Bounded DN comparison, clipping masked by point."
 
 
-def diffraction(folder, result, out, *, spectral_responses=None, mask_path=None, manual_edges=None):
+def diffraction(folder, result, out, *, spectral_responses=None, mask_path=None, manual_edges=None, photometric=None):
     manifest = read(folder/"stack.json")
     frames = manifest["frames"]
+    roi = manifest.get("roi_xywh")
     focus = result["reference_focus_um"]
     anchor = read_image(recorded_image(folder,min(frames,key=lambda f:abs(f["z_um"]-focus))))
     error = None
@@ -316,17 +320,21 @@ def diffraction(folder, result, out, *, spectral_responses=None, mask_path=None,
         interior, separation = [], []
         for height, group in itertools.groupby(sorted(frames,key=lambda f:f["z_um"]), key=lambda f:f["z_um"]):
             repeats = np.stack([read_image(recorded_image(folder,f)) for f in group])
-            layers, pairs = layer_measurements(repeats,labels)
+            corrected = repeats if photometric is None else np.stack([photometric.saved_pixels(im,roi) for im in repeats])
+            layers, pairs = layer_measurements(corrected,labels,native=repeats)
             interior.extend(dict(defocus_um=height-focus,**row) for row in layers)
             separation.extend(dict(defocus_um=height-focus,**row) for row in pairs)
         write_rows(out/"defocus-interior-contrast.csv",interior)
         write_rows(out/"defocus-interior-separation.csv",separation)
     if not edges:
         return {"profile_status":"No supported straight segments", "registration_issue":error}
-    profiles, clips, point_clips = [], [], []
+    profiles, clips, point_clips, originals = [], [], [], []
     for frame in frames:
         native = read_image(recorded_image(folder,frame))
-        p,c,pc = zip(*(sample(native,e,DISTANCE,point_clipping=True) for e in edges))
+        corrected = native if photometric is None else photometric.saved_pixels(native,roi)
+        p,c,pc = zip(*(sample(corrected,e,DISTANCE,point_clipping=True,native=native) for e in edges))
+        if photometric is not None:
+            originals.append([sample(native,e,DISTANCE)[0] for e in edges])
         profiles.append(p)
         clips.append(c)
         point_clips.append(pc)
@@ -341,7 +349,8 @@ def diffraction(folder, result, out, *, spectral_responses=None, mask_path=None,
         matrix = np.asarray(read(calibration)["matrix"])
         _,pitch = camera_normal_geometry(matrix,[e.normal_xy for e in edges])
         scale.update(pixel_to_stage_um=matrix,distance_normal_um=pitch[:,None]*DISTANCE)
-    np.savez_compressed(out/"rgb-profiles.npz", raw_dn=profile, clipping_fraction=clipping, point_clipped=point_clipped,
+    signals = {"raw_dn":profile} if photometric is None else dict(raw_dn=np.asarray(originals),corrected_dn=profile)
+    np.savez_compressed(out/"rgb-profiles.npz", **signals, clipping_fraction=clipping, point_clipped=point_clipped,
                         relative_z_um=z, measured_z_um=[f["z_um"] for f in frames],
                         commanded_z_um=[f["target_um"] for f in frames], distance_px=DISTANCE,
                         source_file=[f["path"] for f in frames],
@@ -482,25 +491,28 @@ def comparison(fig_path, samples):
     pyplot().close(fig)
 
 
-def stationary_cross(images, out, z_um):
+def stationary_cross(images, out, z_um, *, native=None):
     from flakefinder.optics.edge_profiles import cross_edges
     from flakefinder.optics.research_autofocus import query_geometry
 
-    center = images[0]
+    center = (images if native is None else native)[0]
     edges = cross_edges(center, channel=1)
     if len(edges) < 4:
         try:
             edges = query_geometry(center, DISTANCE, with_edges=True)
         except ValueError:
             return dict(profile_status="No qualified cross edge")
-    profiles, clipping, point_clipped = zip(*(zip(*(sample(image, edge, DISTANCE, point_clipping=True)
-                                                  for edge in edges)) for image in images))
+    originals = images if native is None else native
+    profiles, clipping, point_clipped = zip(*(zip(*(sample(image, edge, DISTANCE, point_clipping=True,native=raw_image)
+                                                  for edge in edges)) for image,raw_image in zip(images,originals,strict=True)))
     raw = np.asarray(profiles, np.float32)
     clipping = np.asarray(clipping)
     point_clipped = np.asarray(point_clipped)
     write_json(out / "edges.json", [asdict(edge) for edge in edges])
     negative, positive = np.nanmedian(raw[:, :, :10], axis=2), np.nanmedian(raw[:, :, -10:], axis=2)
-    np.savez_compressed(out / "in-focus-profiles.npz", raw_dn=raw, clipping_fraction=clipping,
+    signals = {"raw_dn":raw} if native is None else dict(corrected_dn=raw,
+        raw_dn=np.asarray([[sample(image,edge,DISTANCE)[0] for edge in edges] for image in originals]))
+    np.savez_compressed(out / "in-focus-profiles.npz", **signals, clipping_fraction=clipping,
                         point_clipped=point_clipped,
                         measured_z_um=z_um, distance_px=DISTANCE, negative_plateau_dn=negative,
                         positive_plateau_dn=positive)
@@ -524,6 +536,7 @@ def stationary_cross(images, out, z_um):
 
 def replay(root, out, *, spectral_responses=None, full_diffraction_rois=False, verified_layer_masks=None):
     notes, layer_rows, separability, autofocus = [], [], [], []
+    fields = FlatFields()
     for manifest_path in sorted(root.glob("*/*/manifest.json")):
         manifest = read(manifest_path)
         experiment, site = manifest["experiment"], manifest["site"]
@@ -572,6 +585,10 @@ def replay(root, out, *, spectral_responses=None, full_diffraction_rois=False, v
             row = dict(experiment=experiment, site=site, step=name, exposure_us=result["exposure_us"],
                        aperture_mm=ctx["optics"]["aperture_mm"], reference_focus_um=result["reference_focus_um"],
                        mounting_id=ctx.get("mounting_id"), surface_error_um=ctx.get("surface_error_um"))
+            calibration = fields.measurement((f.get("metadata") for f in frames),ctx)
+            row.update(flatfield_status=calibration.status,flatfield_sha256=calibration.evidence()["sha256"])
+            row["measurement_status"] = "flatfield_corrected" if calibration.field else "native_uncalibrated"
+            photometric = calibration if calibration.field is not None else None
             if (target / "adaptive.json").is_file():
                 adaptive = read(target / "adaptive.json")
                 row.update(autofocus_status=adaptive["status"], autofocus_residual_um=adaptive["residual_um"],
@@ -582,16 +599,22 @@ def replay(root, out, *, spectral_responses=None, full_diffraction_rois=False, v
             try:
                 if stack:
                     row.update(diffraction(folder,result,target,spectral_responses=spectral_responses,
-                                           mask_path=mask_path))
+                                           mask_path=mask_path,photometric=photometric))
                     if experiment == "bf-df-stack":
                         distance = min(abs(f["z_um"] - result["reference_focus_um"]) for f in frames)
                         selected = [read_image(recorded_image(folder, f)) for f in frames
                                     if abs(f["z_um"] - result["reference_focus_um"]) <= distance + 1e-8]
+                        if photometric:
+                            selected = [photometric.saved_pixels(image,journal.get("roi_xywh")) for image in selected]
                         bfdf.append((name, np.mean(selected, axis=0)))
                 else:
-                    images = np.stack([read_image(recorded_image(folder,f)) for f in frames])
+                    originals = np.stack([read_image(recorded_image(folder,f)) for f in frames])
+                    roi = journal.get("roi_xywh",ctx.get("roi_xywh"))
+                    images = originals if photometric is None else np.stack(
+                        [photometric.saved_pixels(image,roi) for image in originals])
+                    native = originals if photometric is not None else None
                     if experiment == "layers":
-                        row.update(layer_analysis(images,ctx,target,mask_path=mask_path))
+                        row.update(layer_analysis(images,ctx,target,mask_path=mask_path,native=native))
                         for fname, destination in (("layer-rgb.csv",layer_rows),("layer-separation.csv",separability)):
                             if (target/fname).is_file():
                                 with (target/fname).open(newline="",encoding="utf8") as stream:
@@ -600,7 +623,7 @@ def replay(root, out, *, spectral_responses=None, full_diffraction_rois=False, v
                     elif experiment == "bf-df":
                         bfdf.append((name,images.mean(0)))
                     elif experiment == "aperture-cross":
-                        row.update(stationary_cross(images, target, [f["z_before_um"] for f in frames]))
+                        row.update(stationary_cross(images, target, [f["z_before_um"] for f in frames],native=native))
                     elif experiment == "transfer":
                         for trial in sorted(folder.glob("trial-*/adaptive.json")):
                             trial_target = target/trial.parent.name
@@ -614,7 +637,7 @@ def replay(root, out, *, spectral_responses=None, full_diffraction_rois=False, v
                                     elif not dest.exists():
                                         copy2(native, dest)
                         from flakefinder.optics.research_autofocus import evaluate_series
-                        autofocus.extend(evaluate_series(images,frames,ctx,site,target))
+                        autofocus.extend(evaluate_series(originals,frames,ctx,site,target))
             except Exception as exc:
                 row["analysis_error"] = f"{type(exc).__name__}: {exc}"
             notes.append(row)

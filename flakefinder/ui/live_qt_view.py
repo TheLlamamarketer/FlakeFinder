@@ -26,7 +26,7 @@ from PyQt6.QtWidgets import (
 
 from flakefinder.calibration.config import NIKON_Z_UNITS_PER_UM
 from flakefinder.imaging.focus import METRICS, score
-from flakefinder.hardware.camera import MAX_EXPOSURE_US, exposure_timeout, white_balance_codes
+from flakefinder.hardware.camera import EXPOSURE_RANGE_MS, exposure_timeout, manual_exposure_us, white_balance_codes
 from flakefinder.imaging.images import new_run_directory, write_json, write_tiff
 from flakefinder.calibration.imaging_profile import matched_objective_exposure
 from flakefinder.diagnostics.lab_support import Evidence, error_detail
@@ -326,9 +326,9 @@ class Viewer(QWidget):
         self.observed_slot = self.stable_slot = self.pending_switch = None
         self.exposure_presets = {}
         for power, milliseconds in getattr(args, "objective_exposure", ()):
-            if not math.isfinite(power) or power <= 0 or not .1 <= milliseconds <= MAX_EXPOSURE_US / 1000:
-                raise ValueError("Objective presets require a positive magnification and 0.1–32000 ms")
-            self.exposure_presets[power] = round(milliseconds * 1000)
+            if not math.isfinite(power) or power <= 0:
+                raise ValueError("Objective presets require a positive finite magnification")
+            self.exposure_presets[power] = manual_exposure_us(milliseconds)
         self.save_exposure_for = None
         self.objective_choices = {}
         self.objective_selector = None
@@ -659,11 +659,10 @@ class Viewer(QWidget):
 
     def apply_exposure(self):
         try:
-            value = None if self.exposure_mode.currentText() == "Auto" else round(float(self.exposure_ms.text())*1000)
-            if value is not None and not 100 <= value <= MAX_EXPOSURE_US:
-                raise ValueError
+            value = (None if self.exposure_mode.currentText() == "Auto"
+                     else manual_exposure_us(float(self.exposure_ms.text())))
         except (ValueError, OverflowError):
-            self.message.setText("Enter a manual exposure from 0.1 to 32000 ms.")
+            self.message.setText(f"Enter a manual exposure from {EXPOSURE_RANGE_MS}.")
             return
         if self.request_camera_control("exposure", value) and value is not None and self.match_brightness.isChecked():
             reading = self.stage.latest if self.stage else None

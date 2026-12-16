@@ -49,11 +49,14 @@ def emit(value):
 def capture(directory,count,timeout, *, dll=None, index=None, raw=False, expect_scene='linear',
             exposure_us=None, archive_png=False, tiff_level=5):
     from flakefinder.hardware.camera import (
-        SCENE_PRESETS, ConstantSettings, NikonCamera, first_scene_frame, processing_codes, require_scene, verified_exposure, white_balance_codes,
+        EXPOSURE_RANGE_MS, SCENE_PRESETS, ConstantSettings, NikonCamera, exposure_matches, first_scene_frame,
+        processing_codes, require_scene, valid_manual_exposure, verified_exposure, white_balance_codes,
     )
     from flakefinder.imaging.images import require_scan_tiff,write_tiff,write_json
     from flakefinder.storage.capture_archive import CaptureArchive
     from .runtime import checkpoint,event
+    if exposure_us is not None and not valid_manual_exposure(exposure_us):
+        raise ValueError(f"Manual exposure must be {EXPOSURE_RANGE_MS}")
     expected = None if expect_scene == 'current' else SCENE_PRESETS[expect_scene]
     revision=None
     if not archive_png:
@@ -68,7 +71,7 @@ def capture(directory,count,timeout, *, dll=None, index=None, raw=False, expect_
                 if exposure_us is not None:
                     if i == 0:
                         frame = verified_exposure(camera,exposure_us,initial=frame,timeout=timeout)
-                    elif frame.metadata.get('exposure_mode') != 2 or frame.metadata.get('exposure_us') != exposure_us:
+                    elif not exposure_matches(frame.metadata, exposure_us):
                         raise RuntimeError('Delivered exposure differs from the requested capture setting')
                 if expected is not None:
                     require_scene(frame.metadata, expected)

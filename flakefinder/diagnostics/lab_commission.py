@@ -15,7 +15,9 @@ import time
 import numpy as np
 import psutil
 
-from flakefinder.hardware.camera import ConstantSettings, NikonCamera
+from flakefinder.hardware.camera import (
+    MAX_EXPOSURE_US, ConstantSettings, NikonCamera, exposure_timeout, fresh_frame_timeout,
+)
 from flakefinder.diagnostics.diagnostics import environment, resources
 from flakefinder.imaging.focus import score
 from flakefinder.imaging.images import gray, new_run_directory, read_image, write_json, write_tiff
@@ -110,11 +112,14 @@ def camera_soak(args, evidence):
     return result
 
 
+FRESH_LATENCY_SAMPLES = 20
+
+
 def fresh_latency(args,evidence):
     times = []
     with camera_open(args,evidence) as camera:
         camera.next_frame(args.timeout)
-        for i in range(20):
+        for i in range(FRESH_LATENCY_SAMPLES):
             start = time.monotonic()
             frame = camera.fresh_frame(args.timeout)
             dt = time.monotonic()-start
@@ -236,9 +241,14 @@ def lab_check(args):
     if args.only in ("all","xy"):
         phases += [("xy_status","xy",None,20)]
     if args.only in ("all","camera"):
-        phases += [("camera_soak","camera",None,args.seconds+60),
-                   ("camera_reopen_1","camera",None,65),("camera_reopen_2","camera",None,65),
-                   ("fresh_without_saving","fresh",None,90),("storage_compare","storage",None,120)]
+        read_budget = exposure_timeout(args.timeout, MAX_EXPOSURE_US)
+        flush_budget = fresh_frame_timeout(args.timeout, MAX_EXPOSURE_US)
+        soak_overhead = max(60, 2 * read_budget + 15)
+        phases += [("camera_soak","camera",None,args.seconds + soak_overhead),
+                   ("camera_reopen_1","camera",None,5 + soak_overhead),
+                   ("camera_reopen_2","camera",None,5 + soak_overhead),
+                   ("fresh_without_saving","fresh",None,read_budget + FRESH_LATENCY_SAMPLES * flush_budget + 30),
+                   ("storage_compare","storage",None,120 + read_budget)]
     for name,kind,backend,deadline in phases:
         directory = out/name
         cmd = [sys.executable,"-u","-m","flakefinder.diagnostics.lab_commission","--worker",kind,

@@ -11,6 +11,7 @@ from flakefinder.analysis.flake_candidates import fit_substrate, valid_pixels
 from flakefinder.analysis.report import pyplot
 from flakefinder.detection.region_layer_map import contrast_features, gaussian_model, model_scores, extract_regions
 from flakefinder.imaging.images import read_image, write_json
+from flakefinder.imaging.flatfield import FlatFields, apply_gain
 from flakefinder.optics.prepare import write_rows
 from flakefinder.workflows.optical_research import read
 
@@ -25,17 +26,38 @@ def averaged(paths):
     return np.rint(np.mean(frames,axis=0,dtype=np.float32)).astype(np.uint8)
 
 
-def background(image, anchor):
+def background(image, anchor, field=None):
     valid = valid_pixels(image,None,None,None)
-    estimate, evidence = fit_substrate(image,valid,np.asarray(anchor))
+    measured = image if field is None else apply_gain(image, field.gain)
+    estimate, evidence = fit_substrate(measured,valid,np.asarray(anchor))
     if estimate is None:
         raise ValueError(f"Insufficient oxide-colored support for background: {evidence}")
     return estimate,valid.astype(bool),evidence
 
 
-def features(image, anchor):
-    bare,valid,evidence = background(image,anchor)
-    return contrast_features(cv2.bilateralFilter(image,5,8,2),bare),valid,evidence
+def features(image, anchor, field=None):
+    bare,valid,evidence = background(image,anchor,field)
+    measured = image if field is None else apply_gain(image, field.gain)
+    return contrast_features(cv2.bilateralFilter(measured,5,8,2),bare),valid,evidence
+
+
+def training_field(fields, metadata, context, *, required=False):
+    calibration = fields.measurement(metadata,context)
+    if required and calibration.field is None:
+        raise ValueError(f"Matching flat field required for layer measurements: {calibration.status}")
+    return calibration.field
+
+
+def matching_training_field(fields, model, metadata, context, *, required=False):
+    digest = model.get("flatfield_sha256")
+    if digest is None:
+        if required:
+            raise ValueError("Fit the layer profile with a matching flat field before scoring")
+        return None
+    field = training_field(fields, metadata, context,required=required)
+    if field is None or field.digest!=digest:
+        raise ValueError("Flat-field calibration differs from the frozen layer profile")
+    return field
 
 
 def fit_models(colors, masks, training):
@@ -146,12 +168,13 @@ def aperture_comparisons(views, truth, test, exposures, frame_intervals):
     return rows
 
 
-def replay(root,out):
+def replay(root,out, *, require_calibrated=False):
     site,records = ref_data(root)
     out.mkdir(parents=True,exist_ok=True)
     stats, support, separations, boundary, narrow = [],[],[],[],[]
     sample_views,profiles = {},{}
     exposures, frame_intervals = {}, {}
+    fields = FlatFields()
     for iris,(r,files,journal) in records.items():
         first = read_image(files[0])
         truth,evidence = masks_from_archive(root,first.shape[:2])
@@ -171,8 +194,13 @@ def replay(root,out):
         common_truth, common_test = truth, test
         # Expand the mask's interior sample support without copying unknown onto 0L.
         full = averaged(files)
-        anchor=np.median(full[y:y+h,x:x+w],axis=(0,1))
-        colors,valid,bg_evidence = features(full,anchor)
+        field = training_field(fields,(frame.get("metadata") for frame in journal["frames"]),r["context"],
+                               required=require_calibrated)
+        patch = full[y:y+h,x:x+w]
+        if field is not None:
+            patch = apply_gain(patch,field.gain,origin=(x,y))
+        anchor=np.median(patch,axis=(0,1))
+        colors,valid,bg_evidence = features(full,anchor,field)
         models=fit_models(colors,truth,train&valid)
         # 0L has one small verified box. Its spatial sample cannot justify a minimum of 100 pixels per split.
         oxide=colors[(truth==0)&train&valid]
@@ -185,16 +213,16 @@ def replay(root,out):
         frame_intervals[iris] = 1000*float(np.median(np.diff(received))) if len(received)>1 else None
         for n in sorted({1,2,len(files)}):
             sample = averaged(files[:n])
-            normalized,usable,_ = features(sample,anchor)
+            normalized,usable,_ = features(sample,anchor,field)
             sample_views[iris][n] = (normalized[test][None], usable[test][None], models)
         groups={}
         # Replay the same interiors on individual already registered frames.
         traces={layer:[] for layer in LAYERS}
-        contrast_bg,_,_=background(full,anchor)
+        contrast_bg,_,_=background(full,anchor,field)
         for file in files:
             frame=read_image(file)
             usable=valid_pixels(frame,None,None,None).astype(bool)
-            corrected=contrast_features(frame,contrast_bg)
+            corrected=contrast_features(frame if field is None else apply_gain(frame,field.gain),contrast_bg)
             for layer in LAYERS:
                 keep=core&(truth==layer)&usable
                 traces[layer].append(corrected[keep].mean(0) if keep.any() else np.full(3,np.nan))
@@ -247,7 +275,8 @@ def replay(root,out):
         profiles[str(iris)] = dict(iris_mm=iris,objective=20,anchor_rgb_dn=anchor.tolist(),camera_signature=r["camera_signature"],
                                   exposure_us=r["exposure_us"],models=models,background_fit=bg_evidence,
                                   frame_wh=list(first.shape[:2][::-1]),source=str(files[0].parent.relative_to(root)),
-                                  training_field="annotated_multilayer_only",source_setting=r["context"]["optics"])
+                                  training_field="annotated_multilayer_only",source_setting=r["context"]["optics"],
+                                  flatfield_sha256=field.digest if field else None)
     evals = aperture_comparisons(sample_views, common_truth, common_test, exposures, frame_intervals)
     write_json(out/"profiles.json",dict(training_mount=read(site/"manifest.json")["configuration"]["mounting_id"],
                                        profiles=profiles,holdout="Spatial blocks within one annotated field"))
@@ -377,7 +406,7 @@ def validate_camera(image, journal, profile):
     return settings["exposure_us"]
 
 
-def verify_monolayer(site, profile_path, mask_path, out):
+def verify_monolayer(site, profile_path, mask_path, out, *, require_calibrated=False):
     """Score only the separate verified field using the frozen annotated profiles."""
     manifest = read(site/"manifest.json")
     if not manifest["site"].startswith("verified-mono-") or manifest["configuration"].get("specimen")!="wse2-chip":
@@ -388,6 +417,7 @@ def verify_monolayer(site, profile_path, mask_path, out):
         raise ValueError("Supply the independently verified native uint8 0L/1L/255 mask")
     views={}
     report=[]
+    fields = FlatFields()
     for step in manifest["steps"].values():
         if step["status"]!="complete":
             continue
@@ -406,7 +436,9 @@ def verify_monolayer(site, profile_path, mask_path, out):
         if any(optics.get(k)!=profile["source_setting"].get(k) for k in ("observation_mode","cassette_position")):
             raise ValueError("Validation mode or cassette differs from training")
         anchor=np.asarray(profile["anchor_rgb_dn"])*r["exposure_us"]/profile["exposure_us"]
-        colors,valid,_=features(rgb,anchor)
+        field = matching_training_field(fields,profile,(frame.get("metadata") for frame in j["frames"]),r["context"],
+                                        required=require_calibrated)
+        colors,valid,_=features(rgb,anchor,field)
         view=(colors,valid,profile["models"])
         views[iris]=(rgb,view)
     if not views:
@@ -457,7 +489,7 @@ def save_classification_figure(rgb, predicted, output, *, truth=None):
     pyplot().close(fig)
 
 
-def teach(site, mask_path, output):
+def teach(site, mask_path, output, *, require_calibrated=False):
     """Create fresh aperture profiles from a user-verified training field and native masks."""
     manifest=read(site/"manifest.json")
     if not manifest["site"].startswith(("annotated-","verified-trilayer-reference-")):
@@ -469,6 +501,7 @@ def teach(site, mask_path, output):
     for layer in LAYERS:
         core |= distance_transform_edt(truth==layer)>3
     result={}
+    fields = FlatFields()
     for step in manifest["steps"].values():
         if step["status"]!="complete":
             continue
@@ -478,20 +511,24 @@ def teach(site, mask_path, output):
         if ctx["objective"]!=20 or str(iris) in result:
             continue
         folder=site/r["product_path"]
-        rgb=averaged([folder/f["path"] for f in read(folder/"frames.json")["frames"]])
+        frames = read(folder/"frames.json")["frames"]
+        rgb=averaged([folder/f["path"] for f in frames])
         if rgb.shape[:2]!=truth.shape:
             raise ValueError("Training labels must use the saved native image geometry")
         oxide=(truth==0)&core&np.all((rgb>7)&(rgb<254),axis=2)
         if oxide.sum()<100:
             raise ValueError("Supply the native field geometry and a verified unclipped substrate interior")
-        anchor=np.median(rgb[oxide],axis=0)
-        colors,valid,_=features(rgb,anchor)
+        field = training_field(fields,(frame.get("metadata") for frame in frames),ctx,required=require_calibrated)
+        measured = rgb if field is None else apply_gain(rgb,field.gain)
+        anchor=np.median(measured[oxide],axis=0)
+        colors,valid,_=features(rgb,anchor,field)
         models=fit_models(colors,truth,core&valid)
         if 0 not in models or len(models)<2:
             raise ValueError(f"No supported substrate and layer pair at {iris:g} mm")
         result[str(iris)]=dict(iris_mm=iris,objective=20,anchor_rgb_dn=anchor.tolist(),camera_signature=r["camera_signature"],
                                exposure_us=r["exposure_us"],models=models,frame_wh=list(rgb.shape[:2][::-1]),
-                               source_setting=ctx["optics"],training_field=manifest["site"])
+                               source_setting=ctx["optics"],training_field=manifest["site"],
+                               flatfield_sha256=field.digest if field else None)
     if not result:
         raise ValueError("No complete 20× training conditions")
     write_json(output,dict(profiles=result,training_field=manifest["site"],mask=str(mask_path)))
@@ -585,7 +622,7 @@ def save_candidate_examples(path, tiles, rows, out):
     pyplot().close(fig)
 
 
-def mosaic(paths,profile_path,out):
+def mosaic(paths,profile_path,out, *, require_calibrated=False):
     journals=[read(p) for p in paths]
     profiles=read(profile_path)["profiles"]
     primary=journals[0]
@@ -598,6 +635,7 @@ def mosaic(paths,profile_path,out):
     out.mkdir(parents=True,exist_ok=True)
     records,checks=[],[]
     preview = None
+    fields = FlatFields()
     for index in sorted(set.intersection(*(set(t) for t in tiles))):
         inputs=[]
         try:
@@ -608,12 +646,17 @@ def mosaic(paths,profile_path,out):
                 exposure=validate_camera(rgb,j,profile)
                 expected=profile["anchor_rgb_dn"]
                 anchor=np.asarray(expected)*exposure/profile["exposure_us"]
-                colors,valid,_=features(rgb,anchor)
-                inputs.append((rgb,(colors,valid,profile["models"]),tile,exposure))
-            primary_rgb,first,primary_tile,exposure=inputs[0]
+                field = matching_training_field(fields, profile, tile.get("settings",[]),
+                    dict(objective=j["configuration"]["objective"], optics=j["settings"]["optics"],
+                         illumination="broadband" if j["configuration"]["mode"]=="bf" else None),
+                    required=require_calibrated)
+                colors,valid,_=features(rgb,anchor,field)
+                inputs.append((rgb,(colors,valid,profile["models"]),tile,exposure,profile.get("flatfield_sha256")))
+            primary_rgb,first,primary_tile,exposure,_=inputs[0]
             xy=np.asarray(primary_tile["actual"]["stage_mm"])
             views=[first]
-            details=dict(tile=index,exposure_us=[item[3] for item in inputs])
+            details=dict(tile=index,exposure_us=[item[3] for item in inputs],
+                         flatfield_sha256=[item[4] for item in inputs])
             if len(inputs)>1:
                 if np.linalg.norm(np.subtract(xy,inputs[1][2]["actual"]["stage_mm"]))>.002:
                     raise ValueError("Matched tile centers differ by more than 2 µm")
@@ -664,6 +707,8 @@ def main():
     picker.add_argument("site",type=Path)
     picker.add_argument("output",type=Path)
     picker.add_argument("--layers",type=int,choices=LAYERS,nargs="+",required=True)
+    for mode in (review,classify,validation,training):
+        mode.add_argument("--native-diagnostics",action="store_true",help="Allow explicitly uncalibrated historical replay")
     args=parser.parse_args()
     if args.command=="replay":
         replay(args.archive,args.output)

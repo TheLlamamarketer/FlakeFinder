@@ -8,6 +8,7 @@ import cv2
 import numpy as np
 
 from flakefinder.imaging.images import read_image, write_json
+from flakefinder.imaging.flatfield import apply_gain as apply_native_gain, valid_gain
 from flakefinder.calibration.map_recipe import read_recipe
 from flakefinder.analysis.monday_products import ARCHIVE_ANALYSIS, registration, registration_evidence
 
@@ -215,12 +216,9 @@ def native_gain(coef, shape, model):
 
 def apply_gain(image, gain, dark=None):
     """Export floating-point relative intensity without clipping or RGB rescaling."""
-    pixels = np.asarray(image,dtype=np.float32)
-    if gain.shape != pixels.shape[:2] or np.any(~np.isfinite(gain)) or np.min(gain)<=0:
+    if gain.ndim!=2 or not valid_gain(gain,image.shape[:2][::-1]):
         raise ValueError("Use a positive shared gain with the original sensor dimensions")
-    if dark is not None:
-        pixels = pixels-dark
-    return pixels*gain[...,None]
+    return apply_native_gain(image,gain,dark)
 
 
 def evaluate(manifest, output, validation=None, reference=None, frame_limit=None):

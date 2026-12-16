@@ -10,6 +10,7 @@ from PIL import Image
 
 from flakefinder.hardware.camera import LINEAR_SCENE, ConstantSettings, acquire_frames, first_scene_frame, require_scene
 from flakefinder.imaging.images import read_image, write_json, write_tiff
+from flakefinder.imaging.flatfield import FlatFields
 from flakefinder.calibration.map_recipe import example, read_recipe, Z_TOL
 from flakefinder.calibration.objective_review import profile, verify_profile
 from flakefinder.workflows.flatfield_review import apply_gain
@@ -66,6 +67,24 @@ def correct(args):
     corrected=apply_gain(read_image(args.image),np.load(gain,allow_pickle=False))
     with args.output.open("xb") as file:
         np.save(file,corrected,allow_pickle=False)
+
+
+def measure(args):
+    """Derive a calibrated intensity image from any recorded native RGB frame."""
+    journal = read_recipe(args.journal)
+    context = journal.get("context",journal)
+    metadata = image_metadata(args.image)
+    calibration = FlatFields().measurement([metadata.get("camera",metadata)],context)
+    native = read_image(args.image)
+    if calibration.field:
+        corrected = calibration.saved_pixels(native,args.native_roi or journal.get("roi_xywh",context.get("roi_xywh")))
+        intensities = dict(corrected_dn=corrected)
+    else:
+        intensities = dict(native_dn=native)
+    with args.output.open("xb") as stream:
+        np.savez_compressed(stream,**intensities,native_clipping=native==np.iinfo(native.dtype).max,
+                            flatfield_sha256=calibration.evidence()["sha256"] or "",
+                            flatfield_status=calibration.status,native_file=str(args.image))
 
 
 def capture(args):
@@ -131,6 +150,10 @@ def main(argv=None):
     for arg in ("profile","image","output"):app.add_argument(arg,type=Path)
     app.add_argument("--objective",required=True,type=int)
     app.add_argument("--illumination",required=True)
+    measured = sub.add_parser("measure",help="Export intensities, calibration status and the native clipping mask")
+    for arg in ("image","journal","output"):
+        measured.add_argument(arg,type=Path)
+    measured.add_argument("--native-roi",nargs=4,type=int,metavar=("X","Y","W","H"))
     take=sub.add_parser("capture-manual")
     for arg in ("grid","output"):take.add_argument(arg,type=Path)
     for field in ("mounting","illumination","region"):take.add_argument("--"+field,required=True)
@@ -140,6 +163,7 @@ def main(argv=None):
     args=parser.parse_args(argv)
     if args.command=="package-20x":package(args.archive,args.output)
     elif args.command=="apply":correct(args)
+    elif args.command=="measure":measure(args)
     else:capture(args)
 
 

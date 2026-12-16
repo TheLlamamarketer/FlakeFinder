@@ -68,8 +68,11 @@ def test_scene_write_uses_public_feature_and_checks_profile(monkeypatch):
         camera.first_scene_frame(device, 80)
     device.set_scene.assert_called_once_with(80)
 
-@pytest.mark.parametrize(("actual", "sdk_code"), [(40000, -4), (125000, -4), (40000, -9), (40000, None)])
-def test_requested_exposure_must_match_fresh_delivered_frame(actual, sdk_code):
+@pytest.mark.parametrize(("requested", "actual", "sdk_code"), [
+    (40_000, 40_000, -4), (40_000, 125_000, -4), (40_000, 40_000, -9),
+    (40_000, 40_000, None), (30_000_000, 30_000_000, None), (30_000_000, 40_000, -4),
+])
+def test_requested_exposure_must_match_fresh_delivered_frame(requested, actual, sdk_code):
     device = Mock()
     first = synthetic_frame(80)
     first.metadata["exposure_us"] = 125000
@@ -80,14 +83,14 @@ def test_requested_exposure_must_match_fresh_delivered_frame(actual, sdk_code):
         device.set_exposure.side_effect = probing.SDKError("set camera exposure", sdk_code)
     if sdk_code == -9:
         with pytest.raises(probing.SDKError):
-            camera.verified_exposure(device, 40000, initial=first)
+            camera.verified_exposure(device, requested, initial=first)
         device.fresh_frame.assert_not_called()
-    elif actual != 40000:
-        with pytest.raises(RuntimeError, match="Requested 40000 us, delivered 125000 us"):
-            camera.verified_exposure(device, 40000, initial=first)
+    elif actual != requested:
+        with pytest.raises(RuntimeError, match=f"Requested {requested} us, delivered {actual} us"):
+            camera.verified_exposure(device, requested, initial=first)
     else:
-        assert camera.verified_exposure(device, 40000, initial=first) is delivered
-    device.set_exposure.assert_called_once_with(40000)
+        assert camera.verified_exposure(device, requested, initial=first) is delivered
+    device.set_exposure.assert_called_once_with(requested)
 
 def test_capture_preserves_tiff_if_background_verification_fails(tmp_path, monkeypatch, capsys):
     from contextlib import nullcontext

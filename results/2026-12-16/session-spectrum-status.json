@@ -1,0 +1,82 @@
+[
+  {
+    "run": "filter_reflectance_50x_20261216_173636_872897_bb9e3a",
+    "status": "stopped",
+    "bands": [
+      {
+        "label": "unfiltered-start",
+        "status": "running"
+      }
+    ]
+  },
+  {
+    "run": "filter_reflectance_50x_20261216_173922_953201_b554e2",
+    "status": "stopped",
+    "bands": [
+      {
+        "label": "unfiltered-start",
+        "status": "running"
+      }
+    ]
+  },
+  {
+    "run": "filter_reflectance_50x_20261216_174646_783334_200109",
+    "status": "stopped",
+    "bands": [
+      {
+        "label": "unfiltered-start",
+        "status": "running"
+      }
+    ]
+  },
+  {
+    "run": "filter_reflectance_50x_20261216_174805_207329_2c933d",
+    "status": "stopped",
+    "bands": [
+      {
+        "label": "unfiltered-start",
+        "status": "running"
+      }
+    ]
+  },
+  {
+    "run": "filter_reflectance_50x_20261216_175302_115469_3fffa7",
+    "status": "stopped",
+    "bands": [
+      {
+        "label": "unfiltered-start",
+        "status": "running"
+      }
+    ]
+  },
+  {
+    "run": "filter_reflectance_50x_20261216_175452_349034_e96d0d",
+    "status": "running",
+    "bands": [
+      {
+        "label": "unfiltered-start",
+        "status": "complete"
+      },
+      {
+        "label": "460nm",
+        "status": "complete"
+      },
+      {
+        "label": "500nm",
+        "status": "complete"
+      },
+      {
+        "label": "540nm",
+        "status": "complete"
+      },
+      {
+        "label": "580nm",
+        "status": "complete"
+      },
+      {
+        "label": "620nm",
+        "status": "running"
+      }
+    ]
+  }
+]

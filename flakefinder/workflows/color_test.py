@@ -12,8 +12,9 @@ from types import SimpleNamespace
 import numpy as np
 
 from flakefinder.hardware.camera import (
-    SCENE_PRESETS, ConstantSettings, NikonCamera, acquire_frames, check_frame_order, first_scene_frame,
-    processing_codes, require_scene, verified_exposure, white_balance_codes,
+    EXPOSURE_RANGE_MS, SCENE_PRESETS, ConstantSettings, NikonCamera, acquire_frames, check_frame_order,
+    first_scene_frame, manual_exposure_us, processing_codes, require_scene, valid_manual_exposure,
+    verified_exposure, wait_for_manual_profile, white_balance_codes,
 )
 from flakefinder.workflows.focus_experiment import log_energy, save_png
 from flakefinder.imaging.images import frame_pair, read_image, require_scan_tiff, write_json, write_tiff
@@ -47,19 +48,6 @@ def describe(pixels, flake=None, substrate=None):
                       pooled_roi_cnr_rgb=[float((f-s)/n) if n > 0 else None
                                          for f, s, n in zip(a, b, noise)])
     return result
-
-
-def wait_for(camera, exposure, rgb, gain):
-    deadline = perf_counter()+max(8, 5*exposure/1e6+5)
-    matches = 0
-    while (remaining := deadline-perf_counter()) > 0:
-        frame = camera.next_frame(remaining)
-        m = frame.metadata
-        matches = matches+1 if (m["exposure_mode"] == 2 and m["exposure_us"] == exposure
-                                and m["gain"] == gain and white_balance_codes(m) == rgb) else 0
-        if matches == 3:
-            return frame
-    raise RuntimeError(f"Frames did not confirm {exposure} us, gain {gain} and WB {rgb}")
 
 
 def sample_stats(pixels, args):
@@ -121,9 +109,9 @@ def stationary(camera, args, out, result):
     result.setdefault("initial_white_balance_rgb", rgb)
     settings = [(exposure, rgb, gain)]
     if args.command == "exposure":
-        if not 100 <= exposure <= 1_000_000:
+        if not valid_manual_exposure(exposure):
             raise ValueError("Start at a manual exposure within the available restore range")
-        settings.extend((round(ms*1000), rgb, gain) for ms in args.ms)
+        settings.extend((manual_exposure_us(ms), rgb, gain) for ms in args.ms)
     elif args.command == "white-balance":
         settings.extend((exposure, code, gain) for code in white_balance_settings(args, rgb))
     elif args.command == "gain":
@@ -151,7 +139,7 @@ def stationary(camera, args, out, result):
                 else:
                     camera.one_push_white_balance()
             frame = (camera.next_frame() if requested_rgb is None else
-                     wait_for(camera, requested_us, requested_rgb, requested_gain))
+                     wait_for_manual_profile(camera, requested_us, requested_rgb, requested_gain))
             guard = ConstantSettings()
             frames = list(acquire_frames(camera,args.frames,first=frame,
                                          mode="fresh" if args.interval else "continuous",interval=args.interval))
@@ -199,7 +187,7 @@ def stationary(camera, args, out, result):
                     camera.set_gain(gain)
                 else:
                     camera.set_white_balance(rgb[0], rgb[2])
-                restored = wait_for(camera, exposure, rgb, gain)
+                restored = wait_for_manual_profile(camera, exposure, rgb, gain)
                 guard = ConstantSettings()
                 guard.check(initial)
                 guard.check(restored)
@@ -508,6 +496,8 @@ def main(argv=None):
                 mode.add_argument("--dark-reference", action="store_true", help="Include digital zero in the dark temporal moments")
                 mode.add_argument("--expect-profile",type=Path,help="Verify against initial camera metadata in a saved camera-series journal")
                 mode.add_argument("--expect-aperture-mm",type=float,help="Verify the delivered iris opening before capture")
+                mode.add_argument("--band",default="broadband",help="Physical illumination band for flat-field matching, e.g. 560nm")
+                mode.add_argument("--filter-placement",help="Recorded filter holder for a narrowband flat field")
                 mode.add_argument("--tiff-level", type=int, choices=(1,5), default=1)
                 mode.add_argument("--rate-report", type=Path, help="Write the result of a 10-second uncapped qualification")
             elif name in ("white-balance", "exposure", "dark"):
@@ -637,8 +627,14 @@ def main(argv=None):
                    original=before, simulated=describe(simulated, args.flake_roi, args.substrate_roi)))
         print(out.resolve())
         return
-    if args.command == "exposure" and (len(args.ms) > 8 or not all(.1 <= ms <= 1000 for ms in args.ms)):
-        parser.error("Use up to eight exposures in the range 0.1..1000 ms")
+    if args.command == "exposure":
+        if len(args.ms) > 8:
+            parser.error(f"Use up to eight exposures in the range {EXPOSURE_RANGE_MS}")
+        try:
+            for ms in args.ms:
+                manual_exposure_us(ms)
+        except ValueError as exc:
+            parser.error(str(exc))
     if args.command == "white-balance":
         sweep = (args.red_codes or []) + (args.blue_codes or [])
         if (args.rb is None) == (not sweep):
@@ -690,6 +686,7 @@ def main(argv=None):
                     from flakefinder.workflows.optical_research import instruments, repository_revision
                     camera,z,live_pose,_ = opened.enter_context(instruments(args.objective,with_camera=True))
                     setup.update(measured_pose=live_pose(),optics=imaging_optics(z.owner),dark_reference=args.dark_reference,
+                                 band=args.band,filter_placement=args.filter_placement,
                                  revision=repository_revision())
                     if not setup["optics"]:
                         raise RuntimeError("Read back actual aperture, mode and cassette before the burst")

@@ -144,6 +144,9 @@ def qualify(fit_path, check_path, review_path, output):
             or after["median_brightness_pct"] >= before["median_brightness_pct"]
             or corner(after)["median_pct"] >= corner(before)["median_pct"]):
         raise ValueError("Independent median and corner overlap errors must both improve")
+    optical_key = {key:fit[key] for key in ("optics","band","filter_placement","exposure_range_us") if key in fit}
+    if any(fit.get(key)!=check.get(key) for key in ("optics","band","filter_placement","exposure_range_us")):
+        raise ValueError("Independent flat-field check must match the recorded optical and exposure scope")
     source = review_path.parent / "full-gain.npy"
     gain = np.load(source, allow_pickle=False)
     if list(gain.shape[::-1]) != fit["frame_wh"] or not np.isfinite(gain).all() or gain.min() <= 0:
@@ -154,7 +157,7 @@ def qualify(fit_path, check_path, review_path, output):
     write_json(output/"profile.json", dict(objective=fit["objective"], frame_wh=fit["frame_wh"], camera=camera,
                gain_file=path.name, sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                source=str(fit_path), independent_validation=str(check_path), uncorrected=before, corrected=after,
-               policy="One shared RGB gain, independently qualified for overlap brightness only"))
+               policy="One shared RGB gain, independently qualified for overlap brightness only", **optical_key))
 
 
 def detector_observation(image, gain, model, stage, boxes):

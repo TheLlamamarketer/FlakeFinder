@@ -59,13 +59,18 @@ def test_ordinary_illuminated_moments_preserve_zero_in_unconditional_statistics(
     for level in (0,10,20,255):
         moments.add(np.full((1,1,3),level,np.uint8))
     path = tmp_path/"moments.npz"
-    moments.write(path)
+    moments.write(path,np.full((1,1),2.,np.float32))
     with np.load(path) as stats:
         assert stats["unconditional_samples"] == 4
         np.testing.assert_array_equal(stats["sample_count"],2)
         np.testing.assert_allclose(stats["mean_dn"],15)
         np.testing.assert_allclose(stats["unconditional_mean_dn"],np.mean([0,10,20,255]))
         np.testing.assert_allclose(stats["unconditional_sample_variance_dn2"],np.var([0,10,20,255],ddof=1))
+        np.testing.assert_allclose(stats["measurement_mean_dn"],30)
+        np.testing.assert_allclose(stats["measurement_variance_dn2"],200)
+        np.testing.assert_allclose(stats["measurement_unconditional_mean_dn"],
+                                   2*stats["unconditional_mean_dn"])
+        np.testing.assert_array_equal(np.unpackbits(stats["ceiling_mask_packed"],count=3),1)
 
 
 def test_duration_stops_before_requesting_another_frame(tmp_path, monkeypatch):

@@ -6,7 +6,7 @@ from time import monotonic
 import cv2
 import numpy as np
 
-from flakefinder.hardware.camera import NikonCamera
+from flakefinder.hardware.camera import MAX_EXPOSURE_US, NikonCamera, exposure_timeout, flush_frames
 from flakefinder.ui.focus_plot import draw
 from flakefinder.trace import active_trace, span
 from flakefinder import runtime
@@ -140,19 +140,17 @@ class MapPreview:
 
     def next_frame(self, timeout=10):
         self.checkpoint()
-        return self._wait(1,monotonic()+timeout)
+        with self.condition:
+            metadata = self.latest.metadata if self.latest is not None else {}
+        budget = exposure_timeout(timeout, metadata.get("exposure_us", MAX_EXPOSURE_US),
+                                  shutter_delay_us=metadata.get("shutter_delay_us", 0))
+        return self._wait(1, monotonic() + budget)
 
     def fresh_frame(self, timeout=10, *, exposure_metadata=None):
         self.checkpoint()
-        deadline = monotonic()+timeout
-        m = self._wait(1,deadline).metadata if exposure_metadata is None else exposure_metadata
-        delay = (2*m["exposure_us"]+m["shutter_delay_us"])/1e6
-        if monotonic()+delay >= deadline:
-            raise TimeoutError("Exposure exceeds fresh frame timeout")
-        with span("camera.explicit_guard", requested_s=delay):
-            self.stopped.wait(delay)
-        # One read may already be underway at the barrier. Discard it and two more.
-        return self._wait(4,deadline)
+        metadata = self.next_frame(timeout).metadata if exposure_metadata is None else exposure_metadata
+        # A separate reader can already be in CAM_GetImage at the barrier.
+        return flush_frames(metadata, timeout, self.stopped.wait, self._wait, in_flight_frames=1)
 
     def __enter__(self):
         workers = (self.display, self.capture) if self.show else (self.capture,)

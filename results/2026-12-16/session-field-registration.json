@@ -1,0 +1,321 @@
+[
+  {
+    "site": "annotated-intermediate-20261216-134817",
+    "attempt": "01-aperture-2.4-3eade021",
+    "iris_mm": 2.4,
+    "exposure_ms": 10.0,
+    "focus_um": 3117.174401596545,
+    "accepted": true,
+    "evidence": {
+      "matrix_reference_to_target": [
+        [
+          1.000033472790644,
+          0.009706255235401145,
+          6.207482820362362
+        ],
+        [
+          -0.009706255235401145,
+          1.000033472790644,
+          -23.106781901399042
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 1.0000805757999753,
+      "rotation_degrees": -0.5560913835771129,
+      "matches": 1964,
+      "inliers": 1741,
+      "inlier_rmse_target_px": 0.5710809826850891,
+      "inlier_reference_coverage": 0.722411865616997,
+      "reference_prescale": 1.0
+    }
+  },
+  {
+    "site": "annotated-intermediate-20261216-134817",
+    "attempt": "02-aperture-1.6-4db610fe",
+    "iris_mm": 1.6,
+    "exposure_ms": 10.0,
+    "focus_um": 3117.6013407007063,
+    "accepted": true,
+    "evidence": {
+      "matrix_reference_to_target": [
+        [
+          1.0001467302750582,
+          0.009672063783532964,
+          6.100699898793097
+        ],
+        [
+          -0.009672063783532964,
+          1.0001467302750582,
+          -23.33659642178959
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 1.0001934967283692,
+      "rotation_degrees": -0.5540698605934736,
+      "matches": 1173,
+      "inliers": 908,
+      "inlier_rmse_target_px": 0.725917398929596,
+      "inlier_reference_coverage": 0.791055581518968,
+      "reference_prescale": 1.0
+    }
+  },
+  {
+    "site": "annotated-intermediate-20261216-134817",
+    "attempt": "03-aperture-2-31349020",
+    "iris_mm": 2.0,
+    "exposure_ms": 10.0,
+    "focus_um": 3117.3210546206515,
+    "accepted": true,
+    "evidence": {
+      "matrix_reference_to_target": [
+        [
+          1.0000885202736502,
+          0.009658964748308333,
+          6.360201164017682
+        ],
+        [
+          -0.009658964748308333,
+          1.0000885202736502,
+          -23.246225974647068
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 1.0001351628570752,
+      "rotation_degrees": -0.5533517252216447,
+      "matches": 1413,
+      "inliers": 1188,
+      "inlier_rmse_target_px": 0.6662139892578125,
+      "inlier_reference_coverage": 0.8269027353187997,
+      "reference_prescale": 1.0
+    }
+  },
+  {
+    "site": "annotated-intermediate-20261216-134817",
+    "attempt": "04-aperture-2.8-441ff75d",
+    "iris_mm": 2.8,
+    "exposure_ms": 10.0,
+    "focus_um": 3116.6527866501665,
+    "accepted": true,
+    "evidence": {
+      "matrix_reference_to_target": [
+        [
+          1.0000007796284196,
+          0.009681352476808864,
+          6.517611310301375
+        ],
+        [
+          -0.009681352476808864,
+          1.0000007796284196,
+          -23.124605774389284
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 1.000047642786696,
+      "rotation_degrees": -0.5546828750193001,
+      "matches": 1826,
+      "inliers": 1627,
+      "inlier_rmse_target_px": 0.6119257807731628,
+      "inlier_reference_coverage": 0.8311760820082105,
+      "reference_prescale": 1.0
+    }
+  },
+  {
+    "site": "annotated-intermediate-20261216-134817",
+    "attempt": "05-aperture-3.2-fc9aba04",
+    "iris_mm": 3.2,
+    "exposure_ms": 5.0,
+    "focus_um": 3115.1560913853455,
+    "accepted": true,
+    "evidence": {
+      "matrix_reference_to_target": [
+        [
+          1.000168546730531,
+          0.009649827841606782,
+          10.06746387788649
+        ],
+        [
+          -0.009649827841606782,
+          1.000168546730531,
+          -21.74896346023155
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 1.000215097389774,
+      "rotation_degrees": -0.5527840834528943,
+      "matches": 948,
+      "inliers": 634,
+      "inlier_rmse_target_px": 0.8435608744621277,
+      "inlier_reference_coverage": 0.6710643252265498,
+      "reference_prescale": 1.0
+    }
+  },
+  {
+    "site": "annotated-intermediate-20261216-134817",
+    "attempt": "06-aperture-6-5badc2f8",
+    "iris_mm": 6.0,
+    "exposure_ms": 4.0,
+    "focus_um": 3114.5754191692668,
+    "accepted": true,
+    "evidence": {
+      "matrix_reference_to_target": [
+        [
+          0.9994749134315185,
+          0.009695709374221838,
+          11.138680419247123
+        ],
+        [
+          -0.009695709374221838,
+          0.9994749134315185,
+          -21.088349039317613
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 0.9995219404091192,
+      "rotation_degrees": -0.5557976434441484,
+      "matches": 719,
+      "inliers": 513,
+      "inlier_rmse_target_px": 0.896421492099762,
+      "inlier_reference_coverage": 0.7112440361208441,
+      "reference_prescale": 0.5
+    }
+  },
+  {
+    "site": "annotated-intermediate-20261216-134817",
+    "attempt": "07-aperture-2.4-caa7b844",
+    "iris_mm": 2.4,
+    "exposure_ms": 10.0,
+    "focus_um": 3115.727652842459,
+    "accepted": true,
+    "evidence": {
+      "matrix_reference_to_target": [
+        [
+          0.9999808661416459,
+          0.009725868864274716,
+          10.009745726328056
+        ],
+        [
+          -0.009725868864274716,
+          0.9999808661416459,
+          -21.801461540274854
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 1.000028162190726,
+      "rotation_degrees": -0.557244329978961,
+      "matches": 1852,
+      "inliers": 1637,
+      "inlier_rmse_target_px": 0.5914227962493896,
+      "inlier_reference_coverage": 0.7257609308177473,
+      "reference_prescale": 1.0
+    }
+  },
+  {
+    "site": "annotated-extended-defocus-2p4mm-20261216-134817",
+    "attempt": "01-aperture-2.4-fb98b4ce",
+    "iris_mm": 2.4,
+    "exposure_ms": 17.0,
+    "focus_um": 3117.2603283364306,
+    "accepted": true,
+    "evidence": {
+      "matrix_reference_to_target": [
+        [
+          1.0000002540641755,
+          0.009664719068363197,
+          6.350843128864223
+        ],
+        [
+          -0.009664719068363197,
+          1.0000002540641755,
+          -23.355622297875673
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 1.000046956359093,
+      "rotation_degrees": -0.5537302318255822,
+      "matches": 2391,
+      "inliers": 2199,
+      "inlier_rmse_target_px": 0.5775912404060364,
+      "inlier_reference_coverage": 0.7227060771964732,
+      "reference_prescale": 1.0
+    }
+  },
+  {
+    "site": "annotated-extended-defocus-8p5mm-20261216-134817",
+    "attempt": "01-aperture-8.5-1426c07e",
+    "iris_mm": 8.5,
+    "exposure_ms": 4.0,
+    "focus_um": 3115.807748603217,
+    "accepted": true,
+    "evidence": {
+      "matrix_reference_to_target": [
+        [
+          0.9995802549644712,
+          0.00964278677691767,
+          7.662583333489183
+        ],
+        [
+          -0.00964278677691767,
+          0.9995802549644712,
+          -22.74168973099801
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 0.9996267650736761,
+      "rotation_degrees": -0.5527058430161557,
+      "matches": 668,
+      "inliers": 471,
+      "inlier_rmse_target_px": 0.9035844206809998,
+      "inlier_reference_coverage": 0.8039665459613761,
+      "reference_prescale": 0.5
+    }
+  },
+  {
+    "site": "annotated-reference-defocus-20261216-133544",
+    "attempt": "01-aperture-2.4-80d9b7b2",
+    "iris_mm": 2.4,
+    "exposure_ms": 20.0,
+    "focus_um": 3117.909544947089,
+    "accepted": true,
+    "evidence": {
+      "matrix_reference_to_target": [
+        [
+          1.0000407143457861,
+          0.009669857527083721,
+          5.886210641187619
+        ],
+        [
+          -0.009669857527083721,
+          1.0000407143457861,
+          -22.90999416275626
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 1.0000874644218996,
+      "rotation_degrees": -0.5540022025542811,
+      "matches": 2976,
+      "inliers": 2711,
+      "inlier_rmse_target_px": 0.5305114984512329,
+      "inlier_reference_coverage": 0.8536318828338393,
+      "reference_prescale": 1.0
+    }
+  },
+  {
+    "site": "annotated-wide-defocus-20261216-131225",
+    "attempt": "01-aperture-8.5-e3a8665f",
+    "iris_mm": 8.5,
+    "exposure_ms": 6.0,
+    "focus_um": 3116.3165487976567,
+    "accepted": true,
+    "evidence": {
+      "matrix_reference_to_target": [
+        [
+          0.9995348571339586,
+          0.009759002435545908,
+          5.979088849558712
+        ],
+        [
+          -0.009759002435545908,
+          0.9995348571339586,
+          -21.605411945957282
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 0.9995824972228856,
+      "rotation_degrees": -0.5593920827537981,
+      "matches": 945,
+      "inliers": 764,
+      "inlier_rmse_target_px": 0.8089945912361145,
+      "inlier_reference_coverage": 0.8233092129270869,
+      "reference_prescale": 0.5
+    }
+  }
+]

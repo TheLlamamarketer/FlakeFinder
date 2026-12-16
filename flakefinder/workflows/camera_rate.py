@@ -6,21 +6,14 @@ from time import perf_counter
 
 import numpy as np
 
-from flakefinder.hardware.camera import NikonCamera
+from flakefinder.hardware.camera import NikonCamera, manual_exposure_us, valid_manual_exposure, verified_exposure
 from flakefinder.imaging.images import write_json
 from flakefinder.storage.local_output import local_run_path
 from flakefinder.runtime import checkpoint
 
 
-def measure(camera, exposure, seconds):
-    camera.set_exposure(exposure)
-    deadline = perf_counter()+10
-    while perf_counter() < deadline:
-        first = camera.next_frame().metadata
-        if first["exposure_mode"] == 2 and first["exposure_us"] == exposure:
-            break
-    else:
-        raise RuntimeError(f"Camera did not report requested exposure {exposure} us")
+def measure(camera, exposure, seconds, *, initial=None):
+    first = verified_exposure(camera, exposure, initial=initial).metadata
     times = [perf_counter()]
     ids = [first["frame_number"]]
     next_checkpoint = times[0] + .5
@@ -48,8 +41,12 @@ def main(argv=None):
     p.add_argument("--seconds", type=float, default=10)
     p.add_argument("--output-root", type=Path)
     args = p.parse_args(argv)
-    if not 1 <= args.seconds <= 300 or not all(.1 <= t <= 1000 for t in args.ms):
-        p.error("Use 1..300 seconds and exposures of 0.1..1000 ms")
+    if not 1 <= args.seconds <= 300:
+        p.error("Use a measurement duration of 1..300 seconds")
+    try:
+        exposures = [manual_exposure_us(ms) for ms in args.ms]
+    except ValueError as exc:
+        p.error(str(exc))
     out = local_run_path("camera_rate",args.output_root)
     out.mkdir(parents=True,exist_ok=False)
     result = dict(host=socket.gethostname(),status="started",runs=[])
@@ -57,20 +54,23 @@ def main(argv=None):
     print(path,flush=True)
     try:
         with NikonCamera() as camera:
-            original = camera.next_frame().metadata
+            initial = camera.next_frame()
+            original = initial.metadata
             result["initial"] = original
-            if original["exposure_mode"] != 2 or original["trigger_mode"] != 0:
+            if (original["exposure_mode"] != 2 or original["trigger_mode"] != 0
+                    or not valid_manual_exposure(original["exposure_us"])):
                 raise ValueError("Set manual exposure and trigger off in the project viewer first")
             try:
-                for ms in args.ms:
+                for ms, exposure in zip(args.ms, exposures, strict=True):
                     checkpoint("before camera exposure change")
-                    row = measure(camera,round(ms*1000),args.seconds)
+                    row = measure(camera, exposure, args.seconds, initial=initial)
+                    initial = None
                     result["runs"].append(row)
                     write_json(path,result)
                     print(f"{ms:g} ms: {row['delivered_fps']:.2f} delivered fps, "
                           f"p95 interval {row['p95_ms']:.1f} ms, {row['skipped_numbers']} skipped numbers",flush=True)
             finally:
-                camera.set_exposure(original["exposure_us"])
+                verified_exposure(camera, original["exposure_us"])
         result["status"] = "complete"
     except BaseException as exc:
         result.update(status="failed",error=f"{type(exc).__name__}: {exc}")

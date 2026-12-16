@@ -1,5 +1,7 @@
 # December 17 supervisor briefing
 
+The completed December 16 session has its own report, including the independent monolayer, surface repeatability and the corrected spectral wavelengths. [December 16 session results](SESSION.md)
+
 ## Result to present
 
 The December 15 20× sweep found a stronger monolayer-to-oxide red signal at maximum aperture. The three-box red contrast moved from −5.45% at 1.2 mm to −12.45% at 8.5 mm. The registered full-mask replay supports a useful adjacent-layer comparison at both 2.4 and 8.5 mm. Its 1L-to-2L mean red gap was 8.00 percentage points at 2.4 mm and 6.77 at 8.5 mm. The pooled spatial Mahalanobis distance was 3.99 and 5.69, respectively. Raw channel gap and covariance-weighted separability capture different properties of the distributions. [December 15 measurements](../2026-12-15/README.md) · [Full-mask profiles](mask-profiles.png) · [Adjacent-layer statistics](adjacent-separation.csv)
@@ -45,6 +47,6 @@ In the 1.2 mm, 145 ms sweep, the oxide red response fitted **0.217 DN per WB cod
 
 - [December 16 operator command sequence](../../docs/lab/2026-12-16_COMMANDS.md)
 - `python -m tools.lab.dec16_focus_replay ../lab-data/winter-2026 results/2026-12-16`
-- `python -m flakefinder.analysis.layer_profiles replay ../lab-data/winter-2026 results/2026-12-16`
+- `python -m flakefinder.analysis.layer_profiles replay ../lab-data/winter-2026 results/2026-12-16 --native-diagnostics` reproduces the historical native comparison.
 - `python -m tools.lab.dec16_terraces ../lab-data/winter-2026 results/2026-12-16`
 - [Profiles for original-tile evaluation](profiles.json) · [Archived native pixel-to-stage matrices](objective-matrices.json)

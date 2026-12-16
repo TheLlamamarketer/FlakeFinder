@@ -14,6 +14,7 @@ from flakefinder.hardware.motion import jog_xy
 from flakefinder.hardware.optics import aperture_limits, apply_bd_preset, imaging_optics, set_aperture
 from flakefinder.imaging.images import (DEFAULT_SCAN_TIFF_LEVEL, SCAN_TIFF_LEVELS, require_scan_tiff,
                                         write_json, write_tiff)
+from flakefinder.imaging.flatfield import FlatFields
 from flakefinder.runtime import attended, checkpoint, event, observed, progress
 from flakefinder.workflows import optical_research as research
 from flakefinder.workflows.predicted_raster import grid, save_scan_tile
@@ -178,6 +179,8 @@ def acquire(args, recovery, *, flat=False):
         guard.check(first)
         from flakefinder.calibration.objective_review import profile, verify_profile
         settings = profile(dict(metadata=first.metadata, illumination=args.mode, optics=optics))
+        flatfields = FlatFields()
+        measurement_context = dict(optics=optics,objective=objective,band="broadband")
         if previous:
             verify_profile(first.metadata, previous["settings"], optics=optics)
             for tile in previous["tiles"]:
@@ -298,6 +301,11 @@ def acquire(args, recovery, *, flat=False):
                     write_tiff(out / image, frame.pixels, frame.metadata)
                 product = {}
             levels = [frame.pixels.mean((0, 1)).tolist() for frame in frames]
+            calibration = flatfields.measurement((frame.metadata for frame in frames),measurement_context)
+            product["flatfield"] = calibration.evidence()
+            if calibration.field is not None:
+                product["measurement_mean_rgb_dn"] = [calibration.pixels(frame.pixels).mean(
+                    (0,1),dtype=np.float64).tolist() for frame in frames]
             run["tiles"].append(dict(index=i, row=row, actual=after, before=before, predicted_z_um=z_target,
                                     focus_status=adjustment_status, prediction_sigma_um=uncertainty,
                                     focus_correction_um=actual-z_target, images=paths,

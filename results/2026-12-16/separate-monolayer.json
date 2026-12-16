@@ -1,0 +1,85 @@
+{
+  "site": "verified-mono-20261216-124602",
+  "mask": "..\\lab-data\\FlakeFinder-2026-12-16-before-172056\\research\\winter-2026\\reviews\\offline-20261216-131122\\independent-mask.npy",
+  "mask_reference_iris_mm": 2.4,
+  "alignment": [
+    {
+      "iris_mm": 8.5,
+      "status": "registered",
+      "shift_px": [
+        0.4103535258120701,
+        0.025187139069089426
+      ],
+      "response": 0.9096327842523654
+    }
+  ],
+  "results": [
+    {
+      "mode": "2.4 mm",
+      "layer": 0,
+      "pixels": 2500,
+      "correct": 0.0,
+      "unknown": 1.0,
+      "counts": {
+        "255": 2500
+      }
+    },
+    {
+      "mode": "2.4 mm",
+      "layer": 1,
+      "pixels": 1296,
+      "correct": 0.9567901234567902,
+      "unknown": 0.041666666666666664,
+      "counts": {
+        "1": 1240,
+        "2": 2,
+        "255": 54
+      }
+    },
+    {
+      "mode": "8.5 mm",
+      "layer": 0,
+      "pixels": 2500,
+      "correct": 0.8756,
+      "unknown": 0.1244,
+      "counts": {
+        "0": 2189,
+        "255": 311
+      }
+    },
+    {
+      "mode": "8.5 mm",
+      "layer": 1,
+      "pixels": 1296,
+      "correct": 0.4351851851851852,
+      "unknown": 0.2569444444444444,
+      "counts": {
+        "1": 564,
+        "2": 399,
+        "255": 333
+      }
+    },
+    {
+      "mode": "2.4 + 8.5 mm",
+      "layer": 0,
+      "pixels": 2500,
+      "correct": 0.0,
+      "unknown": 1.0,
+      "counts": {
+        "255": 2500
+      }
+    },
+    {
+      "mode": "2.4 + 8.5 mm",
+      "layer": 1,
+      "pixels": 1296,
+      "correct": 0.6257716049382716,
+      "unknown": 0.2970679012345679,
+      "counts": {
+        "1": 811,
+        "2": 100,
+        "255": 385
+      }
+    }
+  ]
+}

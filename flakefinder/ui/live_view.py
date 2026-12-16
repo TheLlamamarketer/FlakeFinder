@@ -12,7 +12,10 @@ import time
 
 import numpy as np
 
-from flakefinder.hardware.camera import MAX_EXPOSURE_US, Frame, NikonCamera, exposure_timeout, white_balance_codes
+from flakefinder.hardware.camera import (
+    MAX_EXPOSURE_US, Frame, NikonCamera, exposure_matches, exposure_timeout, request_exposure,
+    white_balance_codes,
+)
 from flakefinder.imaging.images import preview_pixels, validate_pixels, write_json, write_png, write_tiff
 from flakefinder.diagnostics.lab_support import Evidence, error_detail
 
@@ -51,10 +54,7 @@ def open_stage(context,args,evidence, *, default_z=False):
 def setting_readback(action, metadata, value):
     """Compare delivered settings against a manual viewer request."""
     if action == "exposure":
-        mode = metadata["exposure_mode"]
-        delivered = metadata["exposure_us"]
-        matches = mode == 0 if value is None else mode == 2 and delivered == value
-        return matches, exposure_label(metadata)
+        return exposure_matches(metadata, value), exposure_label(metadata)
     if action == "gain":
         delivered = metadata["gain"]
         return delivered == value, f"gain code {delivered}"
@@ -144,9 +144,10 @@ def acquire(slot,stop,options,directory,controls=None):
                         pass
                     else:
                         control_result = None
+                        write_error = None
                         try:
                             if action == "exposure":
-                                camera.set_exposure(value)
+                                write_error = request_exposure(camera, value)
                             elif action == "gain":
                                 camera.set_gain(value)
                             elif action == "manual_white_balance":
@@ -157,7 +158,7 @@ def acquire(slot,stop,options,directory,controls=None):
                             else:
                                 raise ValueError("Unknown camera control")
                             current_us = (camera.last_frame or {}).get("exposure_us", 0)
-                            requested_us = value if action == "exposure" and value is not None else 0
+                            requested_us = (MAX_EXPOSURE_US if value is None else value) if action == "exposure" else 0
                             settle = exposure_timeout(5, max(current_us, requested_us), periods=3)
                             setting_pending = ((request_id, action, value, time.monotonic() + settle, 0)
                                                if control_result is None else None)
@@ -166,11 +167,9 @@ def acquire(slot,stop,options,directory,controls=None):
                             setting_pending = None
                             control_result = {"id": request_id, "message": f"Camera setting failed: {exc}"}
                         evidence.log("Camera control requested", id=request_id, action_name=action, value=value,
+                                     write_error_code=write_error.code if write_error else None,
                                      immediate_result=control_result)
-                current_us = (camera.last_frame or {}).get("exposure_us", MAX_EXPOSURE_US)
-                pending_us = (setting_pending[2] or 0) if setting_pending and setting_pending[1] == "exposure" else 0
-                timeout = exposure_timeout(options["timeout"], max(current_us, pending_us), periods=2 if pending_us else 1)
-                frame = camera.next_frame(timeout)
+                frame = camera.next_frame(options["timeout"])
                 now = time.monotonic()
                 if setting_pending is not None:
                     request_id, action, value, deadline, streak = setting_pending

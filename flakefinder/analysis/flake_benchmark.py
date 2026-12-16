@@ -9,7 +9,7 @@ from flakefinder.analysis.flake_candidates import classify
 from flakefinder.imaging.images import read_image
 
 
-def layer_measurements(stack, labels, inset=3):
+def layer_measurements(stack, labels, inset=3, *, native=None):
     """Measure interior RGB contrast and covariance from equally weighted paired frames."""
     trace, feature, rows = {}, {}, []
     for layer in sorted(set(np.unique(labels)) - {254, 255}):
@@ -17,7 +17,7 @@ def layer_measurements(stack, labels, inset=3):
         if not region.any():
             continue
         rgb = stack[:, region].astype(np.float32)
-        usable = (rgb < 255).all(axis=2)
+        usable = ((rgb if native is None else native[:,region]) < 255).all(axis=2)
         mean = np.divide((rgb * usable[...,None]).sum(1), usable.sum(1)[:,None],
                          out=np.full((len(stack),3),np.nan),where=usable.sum(1)[:,None]>0)
         trace[int(layer)] = mean

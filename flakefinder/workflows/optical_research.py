@@ -14,12 +14,13 @@ import numpy as np
 
 from flakefinder.calibration.config import MotionSettings, NIKON_Z_UNITS_PER_UM as SCALE
 from flakefinder.calibration.map_recipe import XY_TOL_MM
-from flakefinder.hardware.camera import (ConstantSettings, NikonCamera, first_scene_frame,
+from flakefinder.hardware.camera import (MAX_EXPOSURE_US, ConstantSettings, NikonCamera, first_scene_frame,
     processing_codes, verified_exposure, white_balance_codes)
 from flakefinder.hardware.motion import TangoXY, verify_tango_port
 from flakefinder.hardware.optics import aperture_limits, apply_bd_preset, imaging_optics, set_aperture
 from flakefinder.hardware.z_diagnostics import read_property
 from flakefinder.imaging.focus import estimate_focus
+from flakefinder.imaging.flatfield import FlatFields
 from flakefinder.imaging.images import require_scan_tiff, write_json, write_tiff
 from flakefinder.runtime import attended, checkpoint, event, observed, operator_input, progress
 from flakefinder.workflows.focus_experiment import collect, log_energy, read_active_objective, real_z, validate
@@ -399,6 +400,7 @@ def stationary(folder, camera, z, verified_pose, context, offsets, guard):
     path = folder / "frames.json"
     result = dict(status="incomplete", context=context, frames=[])
     protected = context.get("exposure_roi",[])
+    flatfields = FlatFields()
     write_json(path, result)
     previous = None
     for i, offset in enumerate(offsets):
@@ -415,11 +417,16 @@ def stationary(folder, camera, z, verified_pose, context, offsets, guard):
         after = verified_pose()
         check_pose(after, {**context, "z_um": before})
         pixels = crop(frame.pixels, context["roi_xywh"])
+        calibration = flatfields.measurement([frame.metadata],context)
         name = f"frame-{i+1:02d}.tif"
         write_tiff(folder/name, pixels, frame.metadata)
         result["frames"].append(dict(path=name, requested_offset_um=offset, target_um=requested,
                                      z_before_um=before, pose=after, metadata=frame.metadata,
-                                     ceiling_rgb_fraction=(pixels == 255).mean(axis=(0, 1)).tolist()))
+                                     ceiling_rgb_fraction=(pixels == 255).mean(axis=(0, 1)).tolist(),
+                                     flatfield=calibration.evidence()))
+        if calibration.field is not None:
+            result["frames"][-1]["measurement_mean_rgb_dn"] = calibration.saved_pixels(
+                pixels,context["roi_xywh"]).mean((0,1), dtype=np.float64).tolist()
         if protected:
             result["frames"][-1]["protected_ceiling_rgb_fraction"] = np.max([
                 (crop(frame.pixels,box)==255).mean(axis=(0,1)) for box in protected],axis=0).tolist()
@@ -471,7 +478,7 @@ def filtered_exposure(camera, frame, roi, *, regions=(), evidence=None, fixed=Fa
         factor = min(8., 110/max(1., signal), 218/max(1., upper))
         if upper >= 255 or clipped > LAYER_CEILING_LIMIT:
             factor = min(factor, .5)
-        target = int(np.clip(round(exposure*factor/1000)*1000, 1000, 950_000))
+        target = int(np.clip(round(exposure*factor/1000)*1000, 1000, MAX_EXPOSURE_US))
         seen.add(exposure)
         if fixed or target in seen or index == 7:
             raise RuntimeError("Exposure cannot give usable unclipped signal in the measured regions")

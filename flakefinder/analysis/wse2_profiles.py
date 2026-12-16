@@ -1,11 +1,13 @@
 ﻿"""Review WSe2 white balance on native data and build separate display products."""
 from itertools import combinations
+import json
 
 import numpy as np
 
 from flakefinder.analysis.stationary_response import measurements
 from flakefinder.hardware.camera import processing_codes, white_balance_codes
 from flakefinder.imaging.display_contrast import contrast_profile, crop_box, render_display
+from flakefinder.imaging.flatfield import FlatFields, apply_gain
 from flakefinder.imaging.images import read_image, write_json, write_png, preview_pixels
 from flakefinder.optics.prepare import write_rows
 
@@ -41,9 +43,23 @@ def prepare_displays(config, base, output):
         crop_box(exclude,box)[:] = True
     include = optional_map(config,"include_mask",base,shape)
     flat = optional_map(config,"flatfield_gain",base,shape)
+    flat_source = config.get("flatfield_gain")
+    origin = (0,0)
     if flat is not None and (not np.isfinite(flat).all() or (flat<=0).any()):
         raise ValueError("Flat-field gain must be finite and positive")
-    corrected = image if flat is None else image*flat[...,None]
+    if flat is None and path.suffix==".npz" and (path.parent/"burst.json").is_file():
+        burst = json.loads((path.parent/"burst.json").read_bytes())
+        ctx = burst.get("context", {})
+        journal = path.parent/"frames.jsonl"
+        if ctx.get("illumination")=="broadband" and ctx.get("optics") and ctx.get("objective") and journal.is_file():
+            with journal.open(encoding="utf-8") as stream:
+                frame = next((row for line in stream if (row := json.loads(line))["status"]=="saved"),None)
+            if frame is not None:
+                field = FlatFields().match(frame["metadata"],ctx["objective"],ctx["optics"])
+                if field is not None:
+                    flat, flat_source = field.gain, field.digest
+                    origin = tuple((burst.get("roi_xywh") or [0,0])[:2])
+    corrected = image if flat is None else apply_gain(image,flat,origin=origin)
     output.mkdir(parents=True,exist_ok=True)
     records = {}
     write_png(output/"native-rgb-preview.png",preview_pixels(np.rint(image).astype(np.uint8)))
@@ -53,7 +69,7 @@ def prepare_displays(config, base, output):
         settings = config.get(purpose,{})
         profile = contrast_profile(corrected,config["substrate_roi"],include=include,exclude=exclude,
                                    labels=labels,purpose=purpose,native_clipped=clipped,**settings)
-        profile.update(source=str(path),live_compatible=flat is None,flatfield_gain_source=config.get("flatfield_gain"),
+        profile.update(source=str(path),live_compatible=flat is None,flatfield_gain_source=flat_source,
                        substrate_roi=config["substrate_roi"],source_frame_wh=list(shape[::-1]))
         preview = render_display(corrected,profile)
         write_png(output/f"{purpose}-display.png",preview)

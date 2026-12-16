@@ -12,12 +12,13 @@ import cv2
 import numpy as np
 
 from flakefinder.hardware.camera import (
-    LINEAR_SCENE, ConstantSettings, NikonCamera, acquire_frames, first_scene_frame, processing_codes,
-    require_scene, verified_exposure, white_balance_codes,
+    LINEAR_SCENE, MAX_EXPOSURE_US, ConstantSettings, NikonCamera, acquire_frames, exposure_matches,
+    first_scene_frame, manual_exposure_us, processing_codes, require_scene, valid_manual_exposure,
+    verified_exposure, wait_for_manual_profile, white_balance_codes,
 )
 from flakefinder.imaging.images import read_image, write_json, write_png, write_tiff
 from flakefinder.storage.local_output import local_run_path
-from flakefinder.workflows.color_test import crop, wait_for
+from flakefinder.workflows.color_test import crop
 
 
 ROI_NAMES = ("A_1L", "B_2L", "C_1L", "substrate_left", "substrate_right")
@@ -38,11 +39,16 @@ def pause(message):
     return reply
 
 
-def box_stats(pixels, rois):
+def box_stats(pixels, rois, *, shading=None):
     means, clips, p99 = [], [], []
     for roi in rois:
-        patch = crop(pixels, roi).reshape(-1, 3)
-        means.append(patch.mean(axis=0))
+        native = crop(pixels, roi)
+        patch = native.reshape(-1, 3)
+        if shading is None:
+            means.append(patch.mean(axis=0))
+        else:
+            from flakefinder.imaging.flatfield import apply_gain
+            means.append(apply_gain(native, shading, origin=roi[:2]).mean(axis=(0,1), dtype=np.float64))
         clips.append((patch == 255).mean(axis=0))
         p99.append(np.percentile(patch, 99, axis=0))
     return dict(mean_dn=np.array(means), clip=np.array(clips), p99=np.array(p99))
@@ -104,8 +110,7 @@ class StationaryCamera:
 
     def verify(self, frame, exposure, wb, gain):
         m = frame.metadata
-        if (m["exposure_mode"] != 2 or m["trigger_mode"] != 0
-                or m["exposure_us"] != exposure or m["gain"] != gain
+        if (not exposure_matches(m, exposure) or m["trigger_mode"] != 0 or m["gain"] != gain
                 or white_balance_codes(m) != wb
                 or any(m[key] != self.original[key] for key in GEOMETRY)
                 or processing_codes(m) != processing_codes(self.original)):
@@ -122,7 +127,7 @@ class StationaryCamera:
         if self.wb != wb:
             self.camera.set_white_balance(wb[0],wb[2])
             self.wb = wb
-        return self.verify(wait_for(self.camera,exposure,wb,gain),exposure,wb,gain)
+        return self.verify(wait_for_manual_profile(self.camera,exposure,wb,gain),exposure,wb,gain)
 
     def restore(self):
         return self.apply(self.original["exposure_us"],white_balance_codes(self.original),self.original["gain"])
@@ -149,8 +154,13 @@ def select_exposures(camera, rois, profiles=WB, gains=(200,800)):
 def select_high_exposure(camera, reference, rois, wb, gain, maximum):
     """Find the longest tested exposure with headroom in every measured channel."""
     probes = []
-    low, high, best = 400, maximum, None
-    for exposure in (5000000, 4000000, 2000000, 1000000, 500000, 200000, 100000, 40000, 20000, 10000, 5000, 1000):
+    best = None
+    probes_us = (5_000_000, 4_000_000, 2_000_000, 1_000_000, 500_000, 200_000,
+                 100_000, 40_000, 20_000, 10_000, 5_000, 1_000)
+    if maximum > probes_us[0]:
+        long_probes = (exposure for exposure in (20_000_000, 10_000_000) if exposure < maximum)
+        probes_us = (maximum, *long_probes, *probes_us)
+    for exposure in probes_us:
         if exposure > maximum:
             continue
         frame = camera.apply(exposure, wb, gain)
@@ -162,11 +172,8 @@ def select_high_exposure(camera, reference, rois, wb, gain, maximum):
                 shifted, _ = locate(reference, frame.pixels, rois, channel)
             except ValueError:
                 # This setting did not expose a usable stationary landmark.
-                low = exposure + 1
                 probes.append(dict(exposure_us=exposure, accepted=False, gain=gain,
                                    reason="Unverified image registration"))
-                if len(probes) >= 14:
-                    break
                 continue
             stats = box_stats(frame.pixels, shifted)
         safe = bool(np.all(stats["clip"] == 0) and np.all(stats["p99"] <= 245))
@@ -175,10 +182,6 @@ def select_high_exposure(camera, reference, rois, wb, gain, maximum):
                            full_frame_clip_by_channel=(frame.pixels == 255).mean(axis=(0, 1)).tolist()))
         if safe:
             best = exposure, (stats["mean_dn"].min(axis=0) >= 20)
-            break
-        else:
-            high = exposure - 1
-        if len(probes) >= 14 or (best and high - low <= max(100, best[0] * .01)):
             break
     if best is None or not best[1].any():
         return None, [], np.zeros(3, dtype=bool), probes
@@ -327,8 +330,20 @@ def analyze_fixed_band(light, dark, repeat, names):
     return rows
 
 
+def correct_band_frames(directory, groups, fields, optics, band, placement):
+    calibration = fields.measurement((frame["metadata"] for group in groups for frame in group["frames"]),
+                                    dict(objective=50,optics=optics,band=band,filter_placement=placement))
+    if calibration.field:
+        for group in groups:
+            for frame in group["frames"]:
+                stats = box_stats(read_image(directory/frame["file"]), group["rois"], shading=calibration.field.gain)
+                frame["mean_dn"] = stats["mean_dn"]
+    return calibration.evidence()
+
+
 def acquire_band(camera, root, label, reference, rois, result, *, names=ROI_NAMES, fixed=False,
-                 maximum=None, light_frames=LIGHT_FRAMES, attempt=None):
+                 maximum=None, light_frames=LIGHT_FRAMES, attempt=None, flatfields=None,
+                 optics=None, filter_placement=None):
     dest = root/(attempt or label)
     dest.mkdir()
     profiles = (white_balance_codes(camera.original),) if fixed else WB
@@ -362,7 +377,14 @@ def acquire_band(camera, root, label, reference, rois, result, *, names=ROI_NAME
     sleep(.75)
     dark = [burst(camera,dest,f"dark-wb{profile}-{exposure}",shifted,gain,exposure,profile,DARK_FRAMES,
                   profiles=profiles) for profile in range(len(profiles)) for exposure in exposures]
+    if flatfields is not None:
+        band = "broadband" if label.startswith("unfiltered") else label
+        result["flatfield"] = correct_band_frames(dest, [*light,repeat,*dark], flatfields, optics, band,
+                                                 filter_placement if band!="broadband" else None)
     rows = analyze_fixed_band(light,dark,repeat,names) if fixed else analyze_band(light,dark,repeat)
+    if result.get("flatfield",{}).get("status") not in (None,"applied"):
+        for row in rows:
+            row["flatfield_status"] = result["flatfield"]["status"]
     if maximum is not None:
         for channel, row in enumerate(rows):
             if any(np.max(frame["clip"], axis=0)[channel] > 0
@@ -376,7 +398,7 @@ def acquire_band(camera, root, label, reference, rois, result, *, names=ROI_NAME
 def write_summary(path, rows):
     if rows:
         with path.open("w",newline="",encoding="utf-8") as file:
-            writer = csv.DictWriter(file,fieldnames=list(rows[0]))
+            writer = csv.DictWriter(file,fieldnames=list(dict.fromkeys(key for row in rows for key in row)))
             writer.writeheader()
             writer.writerows(rows)
 
@@ -445,8 +467,9 @@ def main(argv=None):
         ISOLATED_ROIS if args.isolated else ROI_NAMES)
     if args.isolated and not args.fixed_profile:
         parser.error("Use --fixed-profile for an isolated candidate")
-    if args.maximize_ms is not None and (not args.fixed_profile or not 1 <= args.maximize_ms <= 32000):
-        parser.error("Use a fixed profile and an exposure cap of 1–32000 ms")
+    if args.maximize_ms is not None and (not args.fixed_profile or not 1 <= args.maximize_ms <= MAX_EXPOSURE_US / 1000):
+        parser.error(f"Use a fixed profile and an exposure cap of 1 to {MAX_EXPOSURE_US / 1000:g} ms")
+    maximum = manual_exposure_us(args.maximize_ms) if args.maximize_ms is not None else None
     if args.roi is not None and len(args.roi)!=len(names):
         parser.error(f"Provide all {len(names)} ROI boxes or use interactive selection")
     if socket.gethostname().casefold()!="bolotin18":
@@ -488,11 +511,13 @@ def main(argv=None):
     try:
         from contextlib import ExitStack
         from flakefinder.hardware.optics import imaging_optics
+        from flakefinder.imaging.flatfield import FlatFields
         from flakefinder.workflows.friday import check_pose
         from flakefinder.workflows.optical_research import instruments, repository_revision
         if "revision" not in run:
             run["revision"] = repository_revision()
         with ExitStack() as opened:
+            flatfields = FlatFields()
             if args.pose is None:
                 _, z, live_pose, _ = opened.enter_context(instruments(50))
                 run.setdefault("measured_pose",live_pose())
@@ -511,8 +536,8 @@ def main(argv=None):
             initial = first_scene_frame(camera, args.expect_scene)
             ConstantSettings().check(initial)
             m = initial.metadata
-            if m["color"]!=1 or m["exposure_us"]>32_000_000 or white_balance_codes(m)[1]!=100:
-                raise RuntimeError("Use RGB24, manual exposure up to 32000 ms, and green WB code 100")
+            if m["color"]!=1 or not valid_manual_exposure(m["exposure_us"]) or white_balance_codes(m)[1]!=100:
+                raise RuntimeError(f"Use RGB24, manual exposure up to {MAX_EXPOSURE_US / 1000:g} ms, and green WB code 100")
             if (args.expect_gain is not None and m["gain"] != args.expect_gain
                     or args.expect_wb is not None and white_balance_codes(m) != tuple(args.expect_wb)):
                 raise RuntimeError("Delivered gain or WB differs from the paired spectrum settings")
@@ -555,8 +580,9 @@ def main(argv=None):
                     try:
                         summary.extend(acquire_band(stationary,out,label,reference,rois,band,
                                                     names=names,fixed=args.fixed_profile,
-                                                    maximum=round(args.maximize_ms*1000) if args.maximize_ms else None,
-                                                    light_frames=args.frames,attempt=attempt))
+                                                    maximum=maximum,
+                                                    light_frames=args.frames,attempt=attempt,flatfields=flatfields,
+                                                    optics=run.get("optics"),filter_placement=args.filter_placement))
                     except ValueError as exc:
                         band.update(status="rejected",reason=str(exc))
                     verify()

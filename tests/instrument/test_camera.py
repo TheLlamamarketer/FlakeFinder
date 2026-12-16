@@ -8,7 +8,7 @@ import numpy as np
 import tifffile
 
 from flakefinder.hardware import probing as abi
-from flakefinder.hardware.camera import ConstantSettings, NikonCamera, decode
+from flakefinder.hardware.camera import ConstantSettings, NikonCamera, decode, manual_exposure_us
 from flakefinder.imaging.images import read_image, write_tiff
 from tests.instrument.fixtures import FakeSDK, raw_frame
 
@@ -41,6 +41,7 @@ class CameraTests(unittest.TestCase):
             sdk = FakeSDK(send_frames=False)
             with self.subTest(error=error), self.assertRaises((TimeoutError, RuntimeError)):
                 with NikonCamera(sdk=sdk) as camera:
+                    camera.last_frame = {"exposure_us": 40_000}
                     if error is not None:
                         sdk.event(error)
                     camera.next_frame(0.01)
@@ -176,7 +177,43 @@ class CameraTests(unittest.TestCase):
         camera = NikonCamera()
         camera.last_frame = {"exposure_us": 1000, "shutter_delay_us": 200}
         dummy = FakeCamera(FakeZ()).next_frame()
-        with patch.object(camera, "next_frame", return_value=dummy) as get, patch("time.sleep") as sleep:
+        with patch.object(camera, "_read_frame", return_value=dummy) as get, patch("time.sleep") as sleep:
             camera.fresh_frame(2)
             self.assertEqual(get.call_count, 3)
             sleep.assert_called_once_with(0.0022)
+
+    def test_long_exposure_budget_covers_startup_and_both_transition_directions(self):
+        camera = NikonCamera()
+        self.assertEqual(manual_exposure_us(30_000), 30_000_000)
+        with self.assertRaises(ValueError):
+            manual_exposure_us(30_001)
+        with patch.object(camera, "_set_integer_features"), patch("time.monotonic", return_value=100):
+            with patch.object(camera, "_read_frame") as read:
+                camera.next_frame(10)
+                read.assert_called_once_with(132)
+            for previous, requested in ((40_000, 30_000_000), (30_000_000, 40_000)):
+                with self.subTest(previous=previous, requested=requested):
+                    camera.pending_exposure = ()
+                    camera.last_frame = {"exposure_us": previous, "shutter_delay_us": 25_000}
+                    camera.set_exposure(requested)
+                    with patch.object(camera, "_read_frame") as read, patch("time.sleep") as sleep:
+                        camera.fresh_frame(10)
+                        sleep.assert_called_once_with(60.025)
+                        self.assertEqual(read.call_count, 3)
+                        self.assertAlmostEqual(read.call_args.args[0], 252.025)
+
+    def test_threaded_preview_uses_same_guard_and_budgets_for_in_flight_frame(self):
+        from types import SimpleNamespace
+
+        from flakefinder.ui.map_preview import MapPreview
+
+        preview = MapPreview(show=False)
+        preview.latest = SimpleNamespace(metadata={"exposure_us": 30_000_000, "shutter_delay_us": 25_000})
+        with (patch("time.monotonic", return_value=100), patch("flakefinder.ui.map_preview.monotonic", return_value=100),
+              patch.object(preview, "_wait", return_value=preview.latest) as read,
+              patch.object(preview.stopped, "wait") as guard):
+            self.assertIs(preview.fresh_frame(10), preview.latest)
+            self.assertEqual([call.args[0] for call in read.call_args_list], [1, 4])
+            self.assertAlmostEqual(read.call_args_list[0].args[1], 132.025)
+            self.assertAlmostEqual(read.call_args_list[1].args[1], 282.025)
+            guard.assert_called_once_with(60.025)
