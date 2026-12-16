@@ -12,7 +12,7 @@ import time
 
 import numpy as np
 
-from flakefinder.hardware.camera import Frame, NikonCamera, white_balance_codes
+from flakefinder.hardware.camera import MAX_EXPOSURE_US, Frame, NikonCamera, exposure_timeout, white_balance_codes
 from flakefinder.imaging.images import preview_pixels, validate_pixels, write_json, write_png, write_tiff
 from flakefinder.diagnostics.lab_support import Evidence, error_detail
 
@@ -30,6 +30,11 @@ def exposure_label(metadata):
     mode = metadata.get("exposure_mode")
     name = {0: "auto", 1: "one-push auto", 2: "manual", 3: "multi"}.get(mode, f"mode {mode}")
     return f"{metadata['exposure_us']/1000:.2f} ms ({name})"
+
+
+def camera_wait(timeout, frame=None, pending=False):
+    exposure = MAX_EXPOSURE_US if frame is None or pending else frame.metadata["exposure_us"]
+    return exposure_timeout(timeout, exposure, periods=2 if pending else 1)
 
 
 def camera_options(args):
@@ -151,7 +156,10 @@ def acquire(slot,stop,options,directory,controls=None):
                                 control_result = {"id": request_id, "message": "Camera accepted the white balance request."}
                             else:
                                 raise ValueError("Unknown camera control")
-                            setting_pending = ((request_id, action, value, time.monotonic() + 5, 0)
+                            current_us = (camera.last_frame or {}).get("exposure_us", 0)
+                            requested_us = value if action == "exposure" and value is not None else 0
+                            settle = exposure_timeout(5, max(current_us, requested_us), periods=3)
+                            setting_pending = ((request_id, action, value, time.monotonic() + settle, 0)
                                                if control_result is None else None)
                             frame_times.clear()
                         except Exception as exc:
@@ -159,7 +167,10 @@ def acquire(slot,stop,options,directory,controls=None):
                             control_result = {"id": request_id, "message": f"Camera setting failed: {exc}"}
                         evidence.log("Camera control requested", id=request_id, action_name=action, value=value,
                                      immediate_result=control_result)
-                frame = camera.next_frame(options["timeout"])
+                current_us = (camera.last_frame or {}).get("exposure_us", MAX_EXPOSURE_US)
+                pending_us = (setting_pending[2] or 0) if setting_pending and setting_pending[1] == "exposure" else 0
+                timeout = exposure_timeout(options["timeout"], max(current_us, pending_us), periods=2 if pending_us else 1)
+                frame = camera.next_frame(timeout)
                 now = time.monotonic()
                 if setting_pending is not None:
                     request_id, action, value, deadline, streak = setting_pending
@@ -231,8 +242,8 @@ def stability_text(statistics):
     return f" | {first}, stable from ~{stable:.1f}s" if stable is not None else f" | {first}, no plateau"
 
 
-def preview_ready(statistics):
-    return (time.monotonic()-statistics['published_monotonic_s'] < 2.
+def preview_ready(statistics, exposure_us=0):
+    return (time.monotonic()-statistics['published_monotonic_s'] < exposure_timeout(2., exposure_us)
             and statistics.get('startup_stability',{}).get('status') != 'measuring')
 
 

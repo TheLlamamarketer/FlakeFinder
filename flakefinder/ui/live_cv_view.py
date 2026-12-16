@@ -11,7 +11,7 @@ import numpy as np
 from flakefinder.imaging.focus import METRICS,score
 from flakefinder.imaging.images import new_run_directory,write_json
 from flakefinder.diagnostics.lab_support import Evidence
-from flakefinder.ui.live_view import (LatestFrame, acquire, camera_options, exposure_label, open_stage, preview_pixels, preview_ready,
+from flakefinder.ui.live_view import (LatestFrame, acquire, camera_options, camera_wait, exposure_label, open_stage, preview_pixels, preview_ready,
                         roi_bounds, save_snapshot, stability_text)
 from flakefinder.storage.local_output import local_run_path
 
@@ -109,7 +109,7 @@ def _run(args):
                               (int(dx+(x1-vx)*sx),int(dy+(y1-vy)*sy)),(240,230,70),1)
                 m,s = frame.metadata,statistics
                 age = max(0,now-s["published_monotonic_s"])
-                state = "CAMERA STOPPED" if not process.is_alive() else "PAUSED" if paused else "STALE" if age>2 else "LIVE"
+                state = "CAMERA STOPPED" if not process.is_alive() else "PAUSED" if paused else "STALE" if age>camera_wait(2, frame) else "LIVE"
                 text(f"{state} | Frame {m['frame_number']} | Age {age:.2f}s | Camera delivery {s['fps']:.1f} fps | Skipped {s['skipped']} | Recovered errors {s['recovered_errors']}"+stability_text(s),12,22)
                 text(f"{m['width']}x{m['height']} {m['color_format']} | Exposure {exposure_label(m)} | Gain code {m['gain']} | {metric}: {history[-1] if history else 0:.2f}",12,45)
             else:
@@ -142,7 +142,7 @@ def _run(args):
                 failed |= result["status"]!="complete"
                 evidence.log("CAMERA PROCESS ENDED",result=result)
                 message = "Camera stopped: "+str(result.get("error",{}).get("message",result["status"]))+". Close and reopen viewer to retry."
-            if alive and now-(slot.heartbeat.value or started)>args.timeout+3:
+            if alive and now-(slot.heartbeat.value or started)>camera_wait(args.timeout, frame)+3:
                 text("CAMERA NOT RESPONDING. Q closes and bounds camera shutdown.",12,670,(50,100,255))
             cv2.imshow(title,panel)
             key = cv2.waitKey(20)&0xff
@@ -188,7 +188,7 @@ def _run(args):
         if stage:
             stage.close()
         if process is not None:
-            process.join(2)
+            process.join(camera_wait(2, frame))
             if process.is_alive():
                 failed=True
                 evidence.log("Forced camera termination after shutdown deadline; SDK cleanup could not finish")

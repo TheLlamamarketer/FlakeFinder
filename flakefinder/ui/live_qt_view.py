@@ -26,12 +26,12 @@ from PyQt6.QtWidgets import (
 
 from flakefinder.calibration.config import NIKON_Z_UNITS_PER_UM
 from flakefinder.imaging.focus import METRICS, score
-from flakefinder.hardware.camera import white_balance_codes
+from flakefinder.hardware.camera import MAX_EXPOSURE_US, exposure_timeout, white_balance_codes
 from flakefinder.imaging.images import new_run_directory, write_json, write_tiff
 from flakefinder.calibration.imaging_profile import matched_objective_exposure
 from flakefinder.diagnostics.lab_support import Evidence, error_detail
 from flakefinder.ui.live_view import (
-    LatestFrame, acquire, camera_options, exposure_label, open_stage, preview_pixels,
+    LatestFrame, acquire, camera_options, camera_wait, exposure_label, open_stage, preview_pixels,
     preview_ready, recent_fps, roi_bounds, save_snapshot, stability_text,
 )
 from flakefinder.storage.local_output import local_run_path
@@ -326,8 +326,8 @@ class Viewer(QWidget):
         self.observed_slot = self.stable_slot = self.pending_switch = None
         self.exposure_presets = {}
         for power, milliseconds in getattr(args, "objective_exposure", ()):
-            if not math.isfinite(power) or power <= 0 or not .1 <= milliseconds <= 1000:
-                raise ValueError("Objective presets require a positive magnification and 0.1–1000 ms")
+            if not math.isfinite(power) or power <= 0 or not .1 <= milliseconds <= MAX_EXPOSURE_US / 1000:
+                raise ValueError("Objective presets require a positive magnification and 0.1–32000 ms")
             self.exposure_presets[power] = round(milliseconds * 1000)
         self.save_exposure_for = None
         self.objective_choices = {}
@@ -660,10 +660,10 @@ class Viewer(QWidget):
     def apply_exposure(self):
         try:
             value = None if self.exposure_mode.currentText() == "Auto" else round(float(self.exposure_ms.text())*1000)
-            if value is not None and not 100 <= value <= 1_000_000:
+            if value is not None and not 100 <= value <= MAX_EXPOSURE_US:
                 raise ValueError
         except (ValueError, OverflowError):
-            self.message.setText("Enter a manual exposure from 0.1 to 1000 ms.")
+            self.message.setText("Enter a manual exposure from 0.1 to 32000 ms.")
             return
         if self.request_camera_control("exposure", value) and value is not None and self.match_brightness.isChecked():
             reading = self.stage.latest if self.stage else None
@@ -671,7 +671,7 @@ class Viewer(QWidget):
                 self.save_exposure_for = reading["objective_slots"].get(self.stable_slot)
 
     def apply_gain(self):
-        if not self.camera_live():
+        if not self.camera_live(allow_long=True):
             return
         code, accepted = QInputDialog.getInt(self, "Gain", "Nikon gain code",
                                              self.frame.metadata["gain"], 100, 6400)
@@ -679,7 +679,7 @@ class Viewer(QWidget):
             self.request_camera_control("gain", code)
 
     def apply_white_balance(self):
-        if not self.camera_live():
+        if not self.camera_live(allow_long=True):
             return
         red, _, blue = white_balance_codes(self.frame.metadata)
         red, accepted = QInputDialog.getInt(self, "White balance", "Red code", red, 0, 799)
@@ -690,7 +690,7 @@ class Viewer(QWidget):
             self.request_camera_control("manual_white_balance", (red, blue))
 
     def request_camera_control(self, action, value=None):
-        if self.control_pending or not self.camera_live():
+        if self.control_pending or not self.camera_live(allow_long=True):
             return False
         self.control_id += 1
         try:
@@ -808,9 +808,10 @@ class Viewer(QWidget):
         if abs(target-self.stage.latest["z"]) >= .5/self.z_scale:
             self.stage.jog_to_z(target, self.camera_live())
 
-    def camera_live(self):
+    def camera_live(self, *, allow_long=False):
+        exposure = self.frame.metadata["exposure_us"] if allow_long and self.frame is not None else 0
         return (self.frame is not None and not (self.paused or self.closing or self.restarting)
-                and self.process.is_alive() and preview_ready(self.statistics))
+                and self.process.is_alive() and preview_ready(self.statistics, exposure))
 
     def reconnect(self):
         if self.closing or self.restarting:
@@ -1037,7 +1038,7 @@ class Viewer(QWidget):
             m, s = self.frame.metadata, self.statistics
             age = max(0, now-s["published_monotonic_s"])
             displayed = recent_fps(self.display_times, time.monotonic())
-            state = "Paused" if self.paused else "Stale" if age >= 2 else "Live"
+            state = "Paused" if self.paused else "Stale" if age >= exposure_timeout(2, m["exposure_us"]) else "Live"
             if alive and not (self.closing or self.restarting):
                 self.set_status(state, f"Frame {m['frame_number']}  ·  Age {age:.2f} s"+stability_text(s))
             self.information.setText(
@@ -1050,7 +1051,7 @@ class Viewer(QWidget):
                 f"Skipped {s['skipped']}   ·   Recovered errors {s['recovered_errors']}"
             )
         last_publish = self.slot.heartbeat.value or self.open_started
-        if alive and not (self.closing or self.restarting) and now-last_publish > self.args.timeout+3:
+        if alive and not (self.closing or self.restarting) and now-last_publish > camera_wait(self.args.timeout, self.frame, self.control_pending)+3:
             self.set_status("Stale", "Camera unresponsive. Reconnect or close the viewer.")
         if not alive and not self.error_seen:
             self.error_seen = True
@@ -1223,10 +1224,11 @@ class Viewer(QWidget):
         alive = self.process.is_alive()
         self.update_frame_status(now, alive)
         live = self.camera_live()
-        self.exposure_button.setEnabled(live and not self.control_pending)
-        self.white_button.setEnabled(live and not self.control_pending)
-        self.gain_button.setEnabled(live and not self.control_pending)
-        self.manual_white_button.setEnabled(live and not self.control_pending)
+        controls_ready = self.camera_live(allow_long=True) and not self.control_pending
+        self.exposure_button.setEnabled(controls_ready)
+        self.white_button.setEnabled(controls_ready)
+        self.gain_button.setEnabled(controls_ready)
+        self.manual_white_button.setEnabled(controls_ready)
         self.pause_button.setEnabled(self.frame is not None and not (self.closing or self.restarting))
         self.save_button.setEnabled(self.pause_button.isEnabled() and self.save_thread is None)
         if self.stage and not self.closing:
@@ -1249,7 +1251,7 @@ class Viewer(QWidget):
         self.timer.start(max(1, 25-spent_ms))
 
     def stop_overdue_camera(self, alive, now, started):
-        if alive and now-started > 2:
+        if alive and now-started > camera_wait(2, self.frame, self.control_pending):
             self.evidence.log("Forced camera process termination; SDK cleanup could not finish")
             self.had_error = True
             self.process.terminate()
@@ -1282,7 +1284,7 @@ class Viewer(QWidget):
         if self.stage:
             self.stage.close()
         if self.process is not None:
-            self.process.join(2)
+            self.process.join(camera_wait(2, self.frame, self.control_pending))
             if self.process.is_alive():
                 self.had_error = True
                 self.process.terminate()

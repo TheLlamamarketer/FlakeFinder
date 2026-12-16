@@ -99,7 +99,9 @@ def supervise(job,log):
     if argv[0]=='capture':
         from .cli import parser
         timeout=parser().parse_args(argv).timeout
-        watchdog=max(45.,min(timeout,120.)+30.)
+        from .hardware.camera import MAX_EXPOSURE_US, exposure_timeout
+        # Startup can flush once before and once after a scene change.
+        watchdog=max(45.,exposure_timeout(timeout,MAX_EXPOSURE_US,periods=11)+30.)
     else:
         watchdog=None
     with log.open('x',encoding='utf8') as stream:

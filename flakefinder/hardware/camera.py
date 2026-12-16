@@ -63,6 +63,16 @@ def white_balance_codes(metadata):
 
 
 # DSCamFeature.h, ECamPresetsId. These are delivered CAM_ImageInfo codes.
+MAX_EXPOSURE_US = 32_000_000
+
+
+def exposure_timeout(timeout, exposure_us, periods=1):
+    """Preserve short-frame timeouts and allow full long integrations."""
+    if exposure_us <= 1_000_000:
+        return timeout
+    return max(timeout, periods * exposure_us / 1e6 + 2)
+
+
 SCENE_PRESETS = {"default": 0, "wafer-ic": 16, "linear": 80}
 LINEAR_SCENE = SCENE_PRESETS["linear"]
 
@@ -175,9 +185,9 @@ def verified_exposure(camera, exposure_us, *, initial=None, timeout=15.0):
     def matches(frame):
         return frame.metadata.get("exposure_mode") == 2 and frame.metadata.get("exposure_us") == exposure_us
 
-    if type(exposure_us) is not int or not 100 <= exposure_us <= 1_000_000:
-        raise ValueError("Manual exposure must be 0.1 to 1000 ms")
-    frame = initial if initial is not None else camera.next_frame(timeout)
+    if type(exposure_us) is not int or not 100 <= exposure_us <= MAX_EXPOSURE_US:
+        raise ValueError("Manual exposure must be 0.1 to 32000 ms")
+    frame = initial if initial is not None else camera.next_frame(exposure_timeout(timeout, MAX_EXPOSURE_US))
     if matches(frame):
         return frame
     error = None
@@ -187,7 +197,7 @@ def verified_exposure(camera, exposure_us, *, initial=None, timeout=15.0):
         if exc.action != "set camera exposure" or exc.code != -4:
             raise
         error = exc
-    delivered = camera.fresh_frame(timeout)
+    delivered = camera.fresh_frame(exposure_timeout(timeout, exposure_us, periods=5))
     event("exposure_request", requested_exposure_us=exposure_us,
           delivered_exposure_us=delivered.metadata.get("exposure_us"),
           delivered_exposure_mode=delivered.metadata.get("exposure_mode"),
@@ -245,8 +255,8 @@ class NikonCamera:
 
     def set_exposure(self, exposure_us=None):
         """Select auto exposure or apply a manual exposure in microseconds."""
-        if exposure_us is not None and (type(exposure_us) is not int or not 100 <= exposure_us <= 1_000_000):
-            raise ValueError("Viewer exposure must be 0.1 to 1000 ms")
+        if exposure_us is not None and (type(exposure_us) is not int or not 100 <= exposure_us <= MAX_EXPOSURE_US):
+            raise ValueError("Viewer exposure must be 0.1 to 32000 ms")
         settings = [(1, 0)] if exposure_us is None else [(1, 2), (3, exposure_us)]
         self._set_integer_features(settings, "exposure")
 
@@ -459,8 +469,8 @@ class NikonCamera:
         then discard two unique completed frames. This must be checked for
         motion contamination on hardware; host receipt is not exposure start.
         """
-        deadline = time.monotonic() + timeout
-        metadata = self.last_frame or self.next_frame(timeout).metadata
+        metadata = self.last_frame or self.next_frame(exposure_timeout(timeout, MAX_EXPOSURE_US)).metadata
+        deadline = time.monotonic() + exposure_timeout(timeout, metadata["exposure_us"], periods=5)
         guard = (2*metadata["exposure_us"] + metadata["shutter_delay_us"]) / 1e6
         if guard >= deadline - time.monotonic():
             raise TimeoutError("Exposure needs a longer fresh-frame timeout")
