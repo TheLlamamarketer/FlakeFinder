@@ -44,6 +44,41 @@ def test_native_zero_spectrum_matches_a_zero_dark_ladder():
         assert row["max_dark_dn"] is None
         assert row["A_pct"]==reference["A_pct"]
         assert row["quality"]==reference["quality"]=="passes"
+    quick = filter_reflectance.analyze_fixed_band(lights[-1:],None,lights[-1],names)
+    assert quick[0]["exposure_levels"]==1 and quick[0]["max_fit_residual_dn"] is None
+
+
+def test_quick_exposure_verifies_scaled_probe(monkeypatch):
+    settings = []
+    def apply(exposure, wb, gain):
+        settings.append(exposure)
+        level = min(255,exposure//5000)
+        return SimpleNamespace(pixels=np.full((24,24,3),level,np.uint8),metadata={"exposure_us":exposure})
+    boxes = [[0,0,4,4],[5,0,4,4],[10,0,4,4]]
+    monkeypatch.setattr(filter_reflectance,"locate",lambda ref,pixels,rois,channel:(rois,{}))
+    frame, selected, _, _, probes = filter_reflectance.quick_exposure(
+        SimpleNamespace(apply=apply),None,boxes,(246,100,195),200,5_000_000)
+    assert settings == [100_000,900_000]
+    assert frame.metadata["exposure_us"]==900_000 and selected==boxes and probes[-1]["accepted"]
+
+
+def test_exposure_only_change_uses_verified_frame(monkeypatch):
+    profile = dict(width=32,height=32,roi_left=1,roi_top=1,mode=1,color=1,gain=200,
+                   exposure_mode=2,trigger_mode=0,exposure_us=100_000,sdk_image_info_hex="00"*256)
+    initial = SimpleNamespace(metadata=profile)
+    delivered = SimpleNamespace(metadata=dict(profile,exposure_us=5_000_000))
+    calls = []
+
+    def verified(camera, exposure, *, initial):
+        calls.append((exposure,initial.metadata["exposure_us"]))
+        return delivered
+
+    monkeypatch.setattr(filter_reflectance,"verified_exposure",verified)
+    camera = SimpleNamespace(next_frame=lambda timeout: delivered)
+    stationary = filter_reflectance.StationaryCamera(camera,initial)
+    assert stationary.apply(5_000_000,(0,0,0),200) is delivered
+    assert stationary.apply(5_000_000,(0,0,0),200) is delivered
+    assert calls==[(5_000_000,100_000)]
 
 
 def stationary_fixture(path, exposures, wb, *, dark=False):

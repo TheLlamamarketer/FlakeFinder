@@ -5,14 +5,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 from shutil import disk_usage
 import socket
-from time import sleep
+from time import perf_counter, sleep
+from types import SimpleNamespace
 from uuid import uuid4
 
 import cv2
 import numpy as np
 
 from flakefinder.hardware.camera import (
-    LINEAR_SCENE, MAX_EXPOSURE_US, ConstantSettings, NikonCamera, acquire_frames, exposure_matches,
+    LINEAR_SCENE, MAX_EXPOSURE_US, ConstantSettings, NikonCamera, acquire_frames, exposure_matches, exposure_timeout,
     first_scene_frame, manual_exposure_us, processing_codes, require_scene, valid_manual_exposure,
     verified_exposure, wait_for_manual_profile, white_balance_codes,
 )
@@ -107,6 +108,7 @@ class StationaryCamera:
         self.wb = white_balance_codes(self.original)
         self.gain = self.original["gain"]
         self.exposure = self.original["exposure_us"]
+        self.last_metadata = self.original
 
     def verify(self, frame, exposure, wb, gain):
         m = frame.metadata
@@ -118,16 +120,24 @@ class StationaryCamera:
         return frame
 
     def apply(self, exposure, wb, gain):
+        frame = None
         if self.exposure != exposure:
-            verified_exposure(self.camera,exposure)
+            frame = verified_exposure(self.camera,exposure,initial=SimpleNamespace(metadata=self.last_metadata))
             self.exposure = exposure
+        color_changed = self.gain != gain or self.wb != wb
         if self.gain != gain:
             self.camera.set_gain(gain)
             self.gain = gain
         if self.wb != wb:
             self.camera.set_white_balance(wb[0],wb[2])
             self.wb = wb
-        return self.verify(wait_for_manual_profile(self.camera,exposure,wb,gain),exposure,wb,gain)
+        if color_changed:
+            frame = wait_for_manual_profile(self.camera,exposure,wb,gain)
+        elif frame is None:
+            frame = self.camera.next_frame(exposure_timeout(10,exposure))
+        frame = self.verify(frame,exposure,wb,gain)
+        self.last_metadata = frame.metadata
+        return frame
 
     def restore(self):
         return self.apply(self.original["exposure_us"],white_balance_codes(self.original),self.original["gain"])
@@ -189,10 +199,45 @@ def select_high_exposure(camera, reference, rois, wb, gain, maximum):
     return gain, [round(exposure * fraction) for fraction in (.25, .5, .75, 1.)], usable, probes
 
 
-def burst(camera, directory, name, rois, gain, exposure, profile, count, alignment=None, profiles=WB):
+def quick_exposure(camera, reference, rois, wb, gain, maximum):
+    preview_us = min(100_000,maximum)
+    preview = camera.apply(preview_us,wb,gain)
+    peak = box_stats(preview.pixels,rois)["p99"].max()
+    exposure = min(maximum,max(1000,round(preview_us*.18/max(peak,1))*1000))
+    probes = []
+    for _ in range(5):
+        trial = preview if exposure==preview_us and not probes else camera.apply(exposure,wb,gain)
+        stats = box_stats(trial.pixels,rois)
+        if stats["clip"].max()==0 and stats["p99"].max()<=245:
+            proposed = min(maximum,exposure*2)
+            channel = int(stats["mean_dn"][-2:].mean(axis=0).argmax())
+            if stats["mean_dn"][:,channel].min()>=20:
+                try:
+                    shifted, position = locate(reference,trial.pixels,rois,channel)
+                    checked = box_stats(trial.pixels,shifted)
+                    if checked["clip"].max()==0 and checked["p99"].max()<=245:
+                        probes.append(dict(exposure_us=exposure,accepted=True))
+                        return trial, shifted, position, channel, probes
+                    proposed = max(1000,exposure//2)
+                except ValueError:
+                    pass
+        else:
+            proposed = max(1000,exposure//2)
+        probes.append(dict(exposure_us=exposure,accepted=False))
+        if proposed==exposure or any(p["exposure_us"]==proposed for p in probes):
+            break
+        exposure = proposed
+    return None, None, None, None, probes
+
+
+def burst(camera, directory, name, rois, gain, exposure, profile, count, alignment=None, profiles=WB, first=None):
     rows = []
+    write_s = 0.
     wb = profiles[profile]
-    first = camera.apply(exposure,wb,gain)
+    if first is None:
+        first = camera.apply(exposure,wb,gain)
+    else:
+        camera.verify(first,exposure,wb,gain)
     evidence = None
     if alignment is not None:
         rois,evidence = locate(alignment[0],first.pixels,alignment[1],alignment[2])
@@ -201,9 +246,11 @@ def burst(camera, directory, name, rois, gain, exposure, profile, count, alignme
             camera.verify(frame,exposure,wb,gain)
         stats = box_stats(frame.pixels,rois)
         path = f"{name}/frame-{index+1:02d}.tif"
+        started = perf_counter()
         write_tiff(directory/path,frame.pixels,frame.metadata)
+        write_s += perf_counter()-started
         rows.append(dict(file=path,metadata=frame.metadata,**{k:v.tolist() for k,v in stats.items()}))
-    result = dict(name=name,profile=profile,exposure_us=exposure,gain=gain,rois=rois,frames=rows)
+    result = dict(name=name,profile=profile,exposure_us=exposure,gain=gain,rois=rois,frames=rows,tiff_write_s=write_s)
     if evidence is not None:
         result["alignment"] = evidence
     write_json(directory/name/"capture.json",result)
@@ -327,7 +374,9 @@ def analyze_fixed_band(light, dark, repeat, names):
     for channel, label in enumerate("RGB"):
         row = dict(channel=label, quality="passes" if valid[channel] else "review",
                    substrate_rate_dn_per_ms=finite(bare[channel]), substrate_mismatch_pct=finite(mismatch[channel]),
-                   return_drift_pct=finite(drift[channel]), max_fit_residual_dn=finite(residual[:,channel].max()),
+                   return_drift_pct=finite(drift[channel]),
+                   max_fit_residual_dn=finite(residual[:,channel].max()) if len(t)>1 else None,
+                   exposure_levels=len(t),
                    max_clip_fraction=finite(clip[channel]), max_dark_dn=finite(dark_max[channel]) if dark is not None else None)
         for i,name in enumerate(names[:-2]):
             row[f"{name}_pct"] = finite(contrast[i,channel])
@@ -349,36 +398,46 @@ def correct_band_frames(directory, groups, fields, optics, band, placement):
 
 def acquire_band(camera, root, label, reference, rois, result, *, names=ROI_NAMES, fixed=False,
                  maximum=None, light_frames=LIGHT_FRAMES, attempt=None, flatfields=None,
-                 optics=None, filter_placement=None, native_zero=False):
+                 optics=None, filter_placement=None, native_zero=False, quick=False):
+    start = perf_counter()
     dest = root/(attempt or label)
     dest.mkdir()
     profiles = (white_balance_codes(camera.original),) if fixed else WB
     gains = (camera.original["gain"],) if fixed else (200,800)
-    if maximum is None:
+    if quick:
+        gain = gains[0]
+        trial, shifted, position, channel, probes = quick_exposure(camera,reference,rois,profiles[0],gain,maximum)
+        exposures = [trial.metadata["exposure_us"]] if trial is not None else []
+        if not exposures:
+            gain = None
+    elif maximum is None:
         gain, exposures, usable, probes = select_exposures(camera,rois,profiles,gains)
     else:
         gain, exposures, usable, probes = select_high_exposure(camera,reference,rois,profiles[0],gains[0],maximum)
     result["pilot"] = probes
     if gain is None:
-        result["status"] = "no_common_usable_exposure"
+        result.update(status="no_common_usable_exposure",timing_s={"pilot":perf_counter()-start})
         return []
     result.update(gain=gain,exposures_us=exposures)
-    trial = camera.apply(exposures[-1],profiles[0],gain)
-    active = np.where(usable,box_stats(trial.pixels,rois)["mean_dn"][-2:].mean(axis=0),-np.inf)
-    channel = int(np.argmax(active))
-    shifted, position = locate(reference,trial.pixels,rois,channel)
+    if not quick:
+        trial = camera.apply(exposures[-1],profiles[0],gain)
+        active = np.where(usable,box_stats(trial.pixels,rois)["mean_dn"][-2:].mean(axis=0),-np.inf)
+        channel = int(np.argmax(active))
+        shifted, position = locate(reference,trial.pixels,rois,channel)
     result["registration"] = position
     write_png(dest/"roi-preview.png",draw_boxes(trial.pixels,shifted,names),trial.metadata)
     print(f"{label}: gain {gain}, exposures {[t/1000 for t in exposures]} ms",flush=True)
     field = (trial.pixels,shifted,channel)
+    pilot_end = perf_counter()
     light = []
     for profile in range(len(profiles)):
         for exposure in exposures:
             light.append(burst(camera,dest,f"light-wb{profile}-{exposure}",shifted,gain,exposure,
-                               profile,light_frames,alignment=field if exposure == exposures[-1] else None,
-                               profiles=profiles))
-    repeat = burst(camera,dest,"light-wb0-return",shifted,gain,exposures[-1],0,light_frames,
+                               profile,light_frames,alignment=field if exposure == exposures[-1] and not quick else None,
+                               profiles=profiles,first=trial if quick else None))
+    repeat = burst(camera,dest,"light-wb0-return",shifted,gain,exposures[-1],0,1 if quick else light_frames,
                    alignment=field,profiles=profiles)
+    light_end = perf_counter()
     dark = None
     if not native_zero:
         pause(f"{label}: close the illumination shutter or block the lamp beam. Keep this filter in place.")
@@ -387,6 +446,7 @@ def acquire_band(camera, root, label, reference, rois, result, *, names=ROI_NAME
                       profiles=profiles) for profile in range(len(profiles)) for exposure in exposures]
     else:
         result["dark_reference"] = "December 16 WSe2 Linear RGB dark-ROI audit; no dark acquired for this run"
+    dark_end = perf_counter()
     if flatfields is not None:
         band = "broadband" if label.startswith("unfiltered") else label
         result["flatfield"] = correct_band_frames(dest, [*light,repeat,*(dark or [])], flatfields, optics, band,
@@ -402,6 +462,9 @@ def acquire_band(camera, root, label, reference, rois, result, *, names=ROI_NAME
                 row.update(quality="review", rejection="Clipped retained measurement ROI")
     result["status"] = "complete"
     result["channels"] = rows
+    result["timing_s"] = dict(pilot=pilot_end-start,light_acquisition=light_end-pilot_end,
+                              shutter_and_dark=dark_end-light_end,postprocessing=perf_counter()-dark_end,
+                              tiff_write_within_acquisition=sum(g["tiff_write_s"] for g in [*light,repeat,*(dark or [])]))
     return [dict(band=label,gain=gain,**row) for row in rows]
 
 
@@ -455,6 +518,7 @@ def main(argv=None):
     parser.add_argument("--resume",type=Path,help="Resume unfinished bands in the same spectrum directory")
     parser.add_argument("--reference-run",type=Path,help="Reuse ROI boxes from a registered prior spectrum")
     parser.add_argument("--native-zero",action="store_true",help="Use the audited WSe2 Linear RGB zero-dark protocol")
+    parser.add_argument("--quick",action="store_true",help="Use one verified exposure per band and a same-setting repeat")
     parser.add_argument("--dry-run",action="store_true",help="Check the sequence offline")
     parser.add_argument("--rotation-code",type=int,help="Rotary readback unit code")
     parser.add_argument("--expect-gain",type=int)
@@ -483,6 +547,8 @@ def main(argv=None):
     if args.maximize_ms is not None and (not args.fixed_profile or not 1 <= args.maximize_ms <= MAX_EXPOSURE_US / 1000):
         parser.error(f"Use a fixed profile and an exposure cap of 1 to {MAX_EXPOSURE_US / 1000:g} ms")
     maximum = manual_exposure_us(args.maximize_ms) if args.maximize_ms is not None else None
+    if args.quick and (not args.fixed_profile or maximum is None):
+        parser.error("--quick requires --fixed-profile and --maximize-ms")
     if args.roi is not None and len(args.roi)!=len(names):
         parser.error(f"Provide all {len(names)} ROI boxes or use interactive selection")
     if args.reference_run and args.roi:
@@ -493,7 +559,8 @@ def main(argv=None):
         parser.error("Native-zero requires the audited WSe2 Linear profile at gain 200, WB 246 100 195 and at most 5 s")
     wavelengths = list(ALL_BANDS if args.all_filters else dict.fromkeys(args.filters))
     if args.dry_run:
-        print(f"Broadband, {wavelengths}, broadband; {'native-zero' if args.native_zero else 'matched darks'}")
+        print(f"Broadband, {wavelengths}, broadband; {'native-zero' if args.native_zero else 'matched darks'}; "
+              f"{'one verified exposure per band' if args.quick else 'four-exposure ladder'}")
         return
     if socket.gethostname().casefold()!="bolotin18":
         parser.error("Run on BOLOTIN18 with exclusive camera control")
@@ -502,7 +569,8 @@ def main(argv=None):
         out.mkdir(parents=True)
     profiles = 1 if args.fixed_profile else 2
     dark_frames = 0 if args.native_zero else DARK_FRAMES
-    approx_bytes = (len(wavelengths)+2)*(4*profiles*(args.frames+dark_frames)+args.frames)*2880*2048*3
+    levels = 1 if args.quick else 4
+    approx_bytes = (len(wavelengths)+2)*(levels*profiles*(args.frames+dark_frames)+args.frames)*2880*2048*3
     if disk_usage(out).free < approx_bytes*1.1:
         raise RuntimeError(f"Free at least {approx_bytes*1.1/1e9:.1f} GB for this run")
     print(out.resolve(),flush=True)
@@ -520,6 +588,8 @@ def main(argv=None):
                      maximum_ms=args.maximize_ms, frames=args.frames, scene=args.expect_scene)
     if args.native_zero:
         signature["native_zero"] = True
+    if args.quick:
+        signature["quick"] = True
     if args.mounting_id is not None or args.oxide_nm is not None:
         signature.update(mounting_id=args.mounting_id,oxide_nm=args.oxide_nm,oxide_source=args.oxide_source)
     if args.resume:
@@ -609,11 +679,16 @@ def main(argv=None):
                     message = f"Set the filter to {label} while keeping the flake and aperture fixed."
                     if label.endswith("nm"):
                         message += " Enter the filter part number or other edge markings if visible."
+                    if not args.native_zero:
+                        message += " Reopen the shutter for light capture."
+                    wait_start = perf_counter()
                     marking = pause(message)
+                    filter_prompt_s = perf_counter()-wait_start
                     sleep(.75)
                     verify()
                     attempt = f"{label}-{uuid4().hex[:8]}"
-                    band = dict(label=label,status="running",attempt=attempt,filter_marking_operator_recorded=marking or None)
+                    band = dict(label=label,status="running",attempt=attempt,filter_marking_operator_recorded=marking or None,
+                                filter_prompt_s=filter_prompt_s)
                     run["bands"].append(band)
                     write_json(out/"run.json",run)
                     try:
@@ -622,7 +697,7 @@ def main(argv=None):
                                                     maximum=maximum,
                                                     light_frames=args.frames,attempt=attempt,flatfields=flatfields,
                                                     optics=run.get("optics"),filter_placement=args.filter_placement,
-                                                    native_zero=args.native_zero))
+                                                    native_zero=args.native_zero,quick=args.quick))
                     except ValueError as exc:
                         band.update(status="rejected",reason=str(exc))
                     verify()

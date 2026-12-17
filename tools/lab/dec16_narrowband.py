@@ -122,13 +122,38 @@ def audit_band(folder, physical_nm, gain=None):
     return result,frames,lights[-1]["example"],lights[-1]["boxes"]
 
 
+def timing_from_journal(run, out):
+    rows = []
+    for band in run.iterdir():
+        groups = [read(path) for path in band.glob("*/capture.json")]
+        if not groups:
+            continue
+        times = [[f["metadata"]["received_monotonic_s"] for f in g["frames"]] for g in groups]
+        first, last = min(t[0] for t in times), max(t[-1] for t in times)
+        integration = {"light":0., "dark":0.}
+        for g in groups:
+            integration[g["name"].split("-")[0]] += len(g["frames"])*g["exposure_us"]/1e6
+        inside_groups = sum(t[-1]-t[0] for t in times)
+        rows.append(dict(folder=band.name,first_received_s=first,last_received_s=last,
+                         light_integration_s=integration["light"],dark_integration_s=integration["dark"],
+                         band_span_s=last-first,within_groups_s=inside_groups,between_groups_s=last-first-inside_groups))
+    rows.sort(key=lambda row:row["first_received_s"])
+    for i,row in enumerate(rows):
+        row["from_previous_band_s"] = row["first_received_s"]-rows[i-1]["last_received_s"] if i else None
+    write_rows(out/"narrowband-timing.csv",rows)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run",type=Path)
     parser.add_argument("output",type=Path)
     parser.add_argument("--sensitivity-gain",type=Path,help="Probe a historical map without qualifying it for use")
+    parser.add_argument("--timing-only",action="store_true",help="Summarize retained frame timestamps without decoding images")
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
+    timing_from_journal(args.run,args.output)
+    if args.timing_only:
+        return
     note=next(args.run.glob("*important.txt")).read_text(encoding="utf-8-sig").lower()
     if not all(token in note for token in ("540nm","560nm")):
         raise ValueError("Check the physical filter correction note")
