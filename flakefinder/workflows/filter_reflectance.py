@@ -398,7 +398,7 @@ def correct_band_frames(directory, groups, fields, optics, band, placement):
 
 def acquire_band(camera, root, label, reference, rois, result, *, names=ROI_NAMES, fixed=False,
                  maximum=None, light_frames=LIGHT_FRAMES, attempt=None, flatfields=None,
-                 optics=None, filter_placement=None, native_zero=False, quick=False):
+                 optics=None, filter_placement=None, native_zero=False, quick=False, no_dark=False):
     start = perf_counter()
     dest = root/(attempt or label)
     dest.mkdir()
@@ -439,13 +439,15 @@ def acquire_band(camera, root, label, reference, rois, result, *, names=ROI_NAME
                    alignment=field,profiles=profiles)
     light_end = perf_counter()
     dark = None
-    if not native_zero:
+    if not (native_zero or no_dark):
         pause(f"{label}: close the illumination shutter or block the lamp beam. Keep this filter in place.")
         sleep(.75)
         dark = [burst(camera,dest,f"dark-wb{profile}-{exposure}",shifted,gain,exposure,profile,DARK_FRAMES,
                       profiles=profiles) for profile in range(len(profiles)) for exposure in exposures]
-    else:
+    elif native_zero:
         result["dark_reference"] = "December 16 WSe2 Linear RGB dark-ROI audit; no dark acquired for this run"
+    else:
+        result["dark_reference"] = "No dark acquired or subtracted; relative camera contrast"
     dark_end = perf_counter()
     if flatfields is not None:
         band = "broadband" if label.startswith("unfiltered") else label
@@ -518,6 +520,7 @@ def main(argv=None):
     parser.add_argument("--resume",type=Path,help="Resume unfinished bands in the same spectrum directory")
     parser.add_argument("--reference-run",type=Path,help="Reuse ROI boxes from a registered prior spectrum")
     parser.add_argument("--native-zero",action="store_true",help="Use the audited WSe2 Linear RGB zero-dark protocol")
+    parser.add_argument("--no-dark",action="store_true",help="Fixed-profile relative contrast without dark subtraction")
     parser.add_argument("--quick",action="store_true",help="Use one verified exposure per band and a same-setting repeat")
     parser.add_argument("--dry-run",action="store_true",help="Check the sequence offline")
     parser.add_argument("--rotation-code",type=int,help="Rotary readback unit code")
@@ -558,8 +561,11 @@ def main(argv=None):
             or args.maximize_ms is None or args.maximize_ms>5000 or args.pose is not None):
         parser.error("Native-zero requires the audited WSe2 Linear profile at gain 200, WB 246 100 195 and at most 5 s")
     wavelengths = list(ALL_BANDS if args.all_filters else dict.fromkeys(args.filters))
+    if args.no_dark and (not args.fixed_profile or args.native_zero):
+        parser.error("--no-dark requires --fixed-profile and is separate from --native-zero")
+    skip_dark = args.native_zero or args.no_dark
     if args.dry_run:
-        print(f"Broadband, {wavelengths}, broadband; {'native-zero' if args.native_zero else 'matched darks'}; "
+        print(f"Broadband, {wavelengths}, broadband; {'no dark subtraction' if skip_dark else 'matched darks'}; "
               f"{'one verified exposure per band' if args.quick else 'four-exposure ladder'}")
         return
     if socket.gethostname().casefold()!="bolotin18":
@@ -568,7 +574,7 @@ def main(argv=None):
     if not args.resume:
         out.mkdir(parents=True)
     profiles = 1 if args.fixed_profile else 2
-    dark_frames = 0 if args.native_zero else DARK_FRAMES
+    dark_frames = 0 if skip_dark else DARK_FRAMES
     levels = 1 if args.quick else 4
     approx_bytes = (len(wavelengths)+2)*(levels*profiles*(args.frames+dark_frames)+args.frames)*2880*2048*3
     if disk_usage(out).free < approx_bytes*1.1:
@@ -588,6 +594,8 @@ def main(argv=None):
                      maximum_ms=args.maximize_ms, frames=args.frames, scene=args.expect_scene)
     if args.native_zero:
         signature["native_zero"] = True
+    if args.no_dark:
+        signature["no_dark"] = True
     if args.quick:
         signature["quick"] = True
     if args.mounting_id is not None or args.oxide_nm is not None:
@@ -679,7 +687,7 @@ def main(argv=None):
                     message = f"Set the filter to {label} while keeping the flake and aperture fixed."
                     if label.endswith("nm"):
                         message += " Enter the filter part number or other edge markings if visible."
-                    if not args.native_zero:
+                    if not skip_dark:
                         message += " Reopen the shutter for light capture."
                     wait_start = perf_counter()
                     marking = pause(message)
@@ -697,7 +705,7 @@ def main(argv=None):
                                                     maximum=maximum,
                                                     light_frames=args.frames,attempt=attempt,flatfields=flatfields,
                                                     optics=run.get("optics"),filter_placement=args.filter_placement,
-                                                    native_zero=args.native_zero,quick=args.quick))
+                                                    native_zero=args.native_zero,quick=args.quick,no_dark=args.no_dark))
                     except ValueError as exc:
                         band.update(status="rejected",reason=str(exc))
                     verify()
@@ -720,7 +728,7 @@ def main(argv=None):
         raise
     finally:
         write_json(out/"run.json",run)
-        if not args.native_zero:
+        if not skip_dark:
             print("If the light was blocked for a dark capture, reopen the shutter manually.",flush=True)
     if run["status"]!="complete":
         print(f"Partial spectrum at {out}. Repeat the same sequence on this placement to resume.",flush=True)

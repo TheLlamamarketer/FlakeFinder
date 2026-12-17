@@ -33,7 +33,8 @@ def spectra(args, directory):
     if cross:
         flags.append("--isolated")
     else:
-        flags += ["--native-zero","--layer-labels",*(["1L"] if args.phase=="monolayer" else ["A","B"])]
+        flags += ["--layer-labels",*(["1L"] if args.phase=="monolayer" else ["A","B"])]
+    flags.append("--no-dark" if cross else "--native-zero")
     if not args.ladder:
         flags.append("--quick")
     if args.reference_run:
@@ -48,7 +49,9 @@ def spectra(args, directory):
         run = json.loads(path.read_bytes())
         config = run.get("configuration",{})
         if (config.get("mounting_id")==placement and config.get("illumination")==illumination
-                and config.get("wavelengths")==filters and bool(config.get("quick")) != args.ladder):
+                and config.get("wavelengths")==filters and bool(config.get("quick")) != args.ladder
+                and bool(config.get("no_dark")) == cross
+                and bool(config.get("native_zero")) == (not cross)):
             matching.append((run["created_utc"],path.parent,run["status"]))
     if matching:
         _,folder,status = max(matching)
