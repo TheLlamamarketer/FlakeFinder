@@ -295,19 +295,25 @@ def finite(value):
 
 
 def analyze_fixed_band(light, dark, repeat, names):
-    covered = {group["exposure_us"]: means(group, "mean_dn") for group in dark}
     light_values = [means(group, "mean_dn") for group in light]
-    dark_values = [covered[group["exposure_us"]] for group in light]
+    light_se2 = np.array([a.var(axis=0, ddof=1)/len(a) for a in light_values])
+    y = np.array([a.mean(axis=0) for a in light_values])
+    post = means(repeat,"mean_dn").mean(axis=0)
+    dark_max = np.zeros(3)
+    sample_se2 = light_se2
+    if dark is not None:
+        covered = {group["exposure_us"]: means(group, "mean_dn") for group in dark}
+        dark_values = [covered[group["exposure_us"]] for group in light]
+        dark_mean = np.array([b.mean(axis=0) for b in dark_values])
+        y -= dark_mean
+        post -= dark_mean[-1]
+        sample_se2 += np.array([b.var(axis=0, ddof=1)/len(b) for b in dark_values])
+        dark_max = dark_mean.max(axis=(0,1))
     t = np.asarray([group["exposure_us"] / 1000 for group in light])
-    y = np.array([a.mean(axis=0) - b.mean(axis=0) for a,b in zip(light_values,dark_values,strict=True)])
     slopes = np.tensordot(t, y, axes=1) / (t@t)
-    sample_se2 = np.array([(a.var(axis=0, ddof=1)/len(a) + b.var(axis=0, ddof=1)/len(b))
-                           for a,b in zip(light_values,dark_values,strict=True)])
     slope_se2 = np.tensordot(t*t, sample_se2, axes=1) / (t@t)**2
     residual = np.max(np.abs(y - t[:,None,None]*slopes), axis=0)
     clip = np.max([means(group, "clip").max(axis=0) for group in [*light,repeat]],axis=(0,1))
-    dark_max = np.max([group.mean(axis=0) for group in dark_values],axis=(0,1))
-    post = means(repeat,"mean_dn").mean(axis=0) - dark_values[-1].mean(axis=0)
     with np.errstate(divide="ignore", invalid="ignore"):
         drift = np.max(100*np.abs(post-y[-1])/np.maximum(y[-1],1e-6),axis=0)
         bare = slopes[-2:].mean(axis=0)
@@ -322,7 +328,7 @@ def analyze_fixed_band(light, dark, repeat, names):
         row = dict(channel=label, quality="passes" if valid[channel] else "review",
                    substrate_rate_dn_per_ms=finite(bare[channel]), substrate_mismatch_pct=finite(mismatch[channel]),
                    return_drift_pct=finite(drift[channel]), max_fit_residual_dn=finite(residual[:,channel].max()),
-                   max_clip_fraction=finite(clip[channel]), max_dark_dn=finite(dark_max[channel]))
+                   max_clip_fraction=finite(clip[channel]), max_dark_dn=finite(dark_max[channel]) if dark is not None else None)
         for i,name in enumerate(names[:-2]):
             row[f"{name}_pct"] = finite(contrast[i,channel])
             row[f"{name}_repeat_se_pp"] = finite(contrast_se[i,channel])
@@ -343,7 +349,7 @@ def correct_band_frames(directory, groups, fields, optics, band, placement):
 
 def acquire_band(camera, root, label, reference, rois, result, *, names=ROI_NAMES, fixed=False,
                  maximum=None, light_frames=LIGHT_FRAMES, attempt=None, flatfields=None,
-                 optics=None, filter_placement=None):
+                 optics=None, filter_placement=None, native_zero=False):
     dest = root/(attempt or label)
     dest.mkdir()
     profiles = (white_balance_codes(camera.original),) if fixed else WB
@@ -373,13 +379,17 @@ def acquire_band(camera, root, label, reference, rois, result, *, names=ROI_NAME
                                profiles=profiles))
     repeat = burst(camera,dest,"light-wb0-return",shifted,gain,exposures[-1],0,light_frames,
                    alignment=field,profiles=profiles)
-    pause(f"{label}: close the illumination shutter or block the lamp beam. Keep this filter in place.")
-    sleep(.75)
-    dark = [burst(camera,dest,f"dark-wb{profile}-{exposure}",shifted,gain,exposure,profile,DARK_FRAMES,
-                  profiles=profiles) for profile in range(len(profiles)) for exposure in exposures]
+    dark = None
+    if not native_zero:
+        pause(f"{label}: close the illumination shutter or block the lamp beam. Keep this filter in place.")
+        sleep(.75)
+        dark = [burst(camera,dest,f"dark-wb{profile}-{exposure}",shifted,gain,exposure,profile,DARK_FRAMES,
+                      profiles=profiles) for profile in range(len(profiles)) for exposure in exposures]
+    else:
+        result["dark_reference"] = "December 16 WSe2 Linear RGB dark-ROI audit; no dark acquired for this run"
     if flatfields is not None:
         band = "broadband" if label.startswith("unfiltered") else label
-        result["flatfield"] = correct_band_frames(dest, [*light,repeat,*dark], flatfields, optics, band,
+        result["flatfield"] = correct_band_frames(dest, [*light,repeat,*(dark or [])], flatfields, optics, band,
                                                  filter_placement if band!="broadband" else None)
     rows = analyze_fixed_band(light,dark,repeat,names) if fixed else analyze_band(light,dark,repeat)
     if result.get("flatfield",{}).get("status") not in (None,"applied"):
@@ -443,6 +453,9 @@ def main(argv=None):
     parser.add_argument("--layer-labels",nargs="+",help="Verified terrace labels; then select two bare-oxide references")
     parser.add_argument("--filter-placement",help="Physical location of the filters in the optical path")
     parser.add_argument("--resume",type=Path,help="Resume unfinished bands in the same spectrum directory")
+    parser.add_argument("--reference-run",type=Path,help="Reuse ROI boxes from a registered prior spectrum")
+    parser.add_argument("--native-zero",action="store_true",help="Use the audited WSe2 Linear RGB zero-dark protocol")
+    parser.add_argument("--dry-run",action="store_true",help="Check the sequence offline")
     parser.add_argument("--rotation-code",type=int,help="Rotary readback unit code")
     parser.add_argument("--expect-gain",type=int)
     parser.add_argument("--expect-wb",type=int,nargs=3)
@@ -472,14 +485,24 @@ def main(argv=None):
     maximum = manual_exposure_us(args.maximize_ms) if args.maximize_ms is not None else None
     if args.roi is not None and len(args.roi)!=len(names):
         parser.error(f"Provide all {len(names)} ROI boxes or use interactive selection")
+    if args.reference_run and args.roi:
+        parser.error("Choose reference registration or supplied ROI boxes")
+    if args.native_zero and (not args.fixed_profile or args.expect_scene!=LINEAR_SCENE or args.expect_gain!=200
+            or args.expect_wb!=[246,100,195] or args.specimen!="wse2-chip"
+            or args.maximize_ms is None or args.maximize_ms>5000 or args.pose is not None):
+        parser.error("Native-zero requires the audited WSe2 Linear profile at gain 200, WB 246 100 195 and at most 5 s")
+    wavelengths = list(ALL_BANDS if args.all_filters else dict.fromkeys(args.filters))
+    if args.dry_run:
+        print(f"Broadband, {wavelengths}, broadband; {'native-zero' if args.native_zero else 'matched darks'}")
+        return
     if socket.gethostname().casefold()!="bolotin18":
         parser.error("Run on BOLOTIN18 with exclusive camera control")
-    wavelengths = list(ALL_BANDS if args.all_filters else dict.fromkeys(args.filters))
     out = args.resume or local_run_path("filter_reflectance_50x",args.output_root)
     if not args.resume:
         out.mkdir(parents=True)
     profiles = 1 if args.fixed_profile else 2
-    approx_bytes = (len(wavelengths)+2)*(4*profiles*(args.frames+DARK_FRAMES)+args.frames)*2880*2048*3
+    dark_frames = 0 if args.native_zero else DARK_FRAMES
+    approx_bytes = (len(wavelengths)+2)*(4*profiles*(args.frames+dark_frames)+args.frames)*2880*2048*3
     if disk_usage(out).free < approx_bytes*1.1:
         raise RuntimeError(f"Free at least {approx_bytes*1.1/1e9:.1f} GB for this run")
     print(out.resolve(),flush=True)
@@ -495,6 +518,8 @@ def main(argv=None):
     signature = dict(wavelengths=wavelengths, illumination=args.illumination, specimen=args.specimen,
                      filter_placement=args.filter_placement, fixed=args.fixed_profile, names=list(names),
                      maximum_ms=args.maximize_ms, frames=args.frames, scene=args.expect_scene)
+    if args.native_zero:
+        signature["native_zero"] = True
     if args.mounting_id is not None or args.oxide_nm is not None:
         signature.update(mounting_id=args.mounting_id,oxide_nm=args.oxide_nm,oxide_source=args.oxide_source)
     if args.resume:
@@ -524,6 +549,8 @@ def main(argv=None):
                 run.setdefault("optics",imaging_optics(z.owner))
                 if not run["optics"] or run["optics"]["observation_mode"] != 1:
                     raise RuntimeError("Verify 50× brightfield before stationary spectra")
+                if args.native_zero and not np.isclose(run["optics"]["aperture_mm"],2.4):
+                    raise RuntimeError("The December WSe2 sequence requires the measured 2.4 mm iris")
 
                 def verify():
                     check_pose(live_pose(), run["measured_pose"])
@@ -553,7 +580,19 @@ def main(argv=None):
                 rois = [run["rois"][name] for name in names]
             else:
                 reference = initial.pixels.copy()
-                rois = choose_rois(reference,args.roi,names)
+                rois = args.roi
+                if args.reference_run:
+                    from flakefinder.calibration.map_recipe import read_recipe
+                    prior = read_recipe(args.reference_run/"run.json")
+                    try:
+                        if prior.get("objective_operator_confirmed")!=50 or prior.get("specimen")!=args.specimen:
+                            raise ValueError("Reference objective or specimen differs")
+                        saved_boxes = [prior["rois"][name] for name in names]
+                        rois, proof = locate(read_image(args.reference_run/"reference.tif"),reference,saved_boxes,1)
+                        run["roi_reference"] = dict(path=str(args.reference_run),**proof)
+                    except (ValueError, KeyError) as exc:
+                        print(f"Select the ROIs once for the current field: {exc}",flush=True)
+                rois = choose_rois(reference,rois,names)
                 write_tiff(out/"reference.tif",reference,m)
                 write_png(out/"reference-rois.png",draw_boxes(reference,rois,names),m)
             run.setdefault("initial_camera",m)
@@ -582,7 +621,8 @@ def main(argv=None):
                                                     names=names,fixed=args.fixed_profile,
                                                     maximum=maximum,
                                                     light_frames=args.frames,attempt=attempt,flatfields=flatfields,
-                                                    optics=run.get("optics"),filter_placement=args.filter_placement))
+                                                    optics=run.get("optics"),filter_placement=args.filter_placement,
+                                                    native_zero=args.native_zero))
                     except ValueError as exc:
                         band.update(status="rejected",reason=str(exc))
                     verify()
@@ -605,8 +645,13 @@ def main(argv=None):
         raise
     finally:
         write_json(out/"run.json",run)
-        print("If the light was blocked for a dark capture, reopen the shutter manually.",flush=True)
+        if not args.native_zero:
+            print("If the light was blocked for a dark capture, reopen the shutter manually.",flush=True)
+    if run["status"]!="complete":
+        print(f"Partial spectrum at {out}. Repeat the same sequence on this placement to resume.",flush=True)
+        return 2
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

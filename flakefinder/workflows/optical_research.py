@@ -138,7 +138,7 @@ def parser():
     p.add_argument("--fixed-exposure", action="store_true", help="Match the first condition's delivered exposure across apertures")
     p.add_argument("--independent-focus", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--defocus-half", type=float, help="Science stack half-range in micrometers for diffraction")
-    p.add_argument("--shorten-defocus", action="store_true", help="Use the largest symmetric sweep that fits the approved Z interval")
+    p.add_argument("--shorten-defocus", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--fast-focus", action="store_true", help="Try a sparse 20× crop bracket before the full bracket")
     p.add_argument("--transfer-20-50",action="store_true",help="Measure a 50× → 20× → 50× brightfield transfer")
     p.add_argument("--automatic-objectives", action="store_true",
@@ -255,7 +255,7 @@ def wide_positions(center, bounds):
             and rounded_height(center + offset / 10) <= hi]
 
 
-def defocus_plan(center, half, spacing, bounds, *, shorten=False):
+def defocus_plan(center, half, spacing, bounds):
     """Reserve the upward approach before budgeting science heights."""
     lo, hi = bounds
     requested = round(half/spacing)
@@ -263,7 +263,7 @@ def defocus_plan(center, half, spacing, bounds, *, shorten=False):
         raise ValueError("Defocus half-range must be a multiple of the Z step")
     safe = int(np.floor(min(center-lo-spacing,hi-center)/spacing+1e-8))
     count = min(requested,safe)
-    if count < 2 or (count < requested and not shorten):
+    if count < 2:
         raise ValueError(f"Defocus around {center:g} µm needs upward approach at {center-(requested+1)*spacing:.2f} µm "
                          f"and upper target at {center+requested*spacing:.2f} µm within {lo:g}..{hi:g} µm. "
                          f"Safe symmetric half-range is {max(0,safe)*spacing:.2f} µm.")
@@ -545,7 +545,14 @@ def clearance_for_step(args, initial, center, surface, mag, mode):
     if extended and explicit is None and mounted is None:
         raise RuntimeError("An extended diffraction stack needs a verified Z interval")
     if extended and surface is None:
+        if not explicit[0]<=initial["z_um"]<=explicit[1]:
+            raise RuntimeError("The live Z is outside the verified interval")
         return explicit
+    if args.experiment=="diffraction" and surface is None and explicit is not None:
+        if not explicit[0]<=initial["z_um"]<=explicit[1]:
+            raise RuntimeError("The live Z is outside the verified interval")
+        nominal = acquisition_bounds(center,None)
+        return [max(nominal[0],explicit[0]),min(nominal[1],explicit[1])]
     if surface is None and not wide:
         return acquisition_bounds(center, explicit)
     if explicit is None and (wide or mounted is None):
@@ -859,20 +866,21 @@ def acquire(args, plan, folder, manifest, attempts):
                     try:
                         focus = focus_height(ref)
                     except RuntimeError:
-                        if not mount:
-                            raise
+                        observed("focus_bracket",{"status":"full_rejected","fallback":"bounded_search"})
             if focus is None:
-                if not mount:
-                    raise RuntimeError("Independent focus bracket does not fit the approved range")
+                # Sample the available interval densely enough to bracket a peak even in a short travel window.
+                coarse_spacing = min(.8,max(.1,round((bounds[1]-bounds[0])/8,1)))
                 search = bounded_focus(folder / "coarse-search", camera, z, verified_pose, focus_context, guard,
-                                       center, half=8., step=.8)
+                                       center, half=8., step=coarse_spacing)
                 if search["status"] != "complete":
                     raise RuntimeError("Bounded automatic focus search rejected its focus curve")
-                seed = search["verified"]["readback_z_um"]
-                if not bounds[0] <= seed-half <= seed+half <= bounds[1]:
-                    raise RuntimeError("Recovered focus is too near the approved limit")
+                seed = rounded_height(search["verified"]["readback_z_um"])
+                count = int(np.floor(min(half,seed-bounds[0],bounds[1]-seed)/spacing+1e-8))
+                if count<2:
+                    raise RuntimeError("Recovered focus is too near the approved limit for five symmetric reference heights")
                 reference_folder = folder / "reference-recovered" if ref is not None else reference_folder
-                ref = stack(reference_folder, camera, z, verify, verified_pose, focus_context, seed, spacing, half=half)
+                ref = stack(reference_folder, camera, z, verify, verified_pose, focus_context, seed, spacing,
+                            half=round(count*spacing,8))
                 focus = focus_height(ref)
         if focus_roi is not None:
             context["focus_roi_xywh"] = focus_roi
@@ -899,8 +907,7 @@ def acquire(args, plan, folder, manifest, attempts):
                 science_spacing = .2 if travel and mag==20 else .1
                 science_half = travel or 1.2
                 if experiment=="diffraction":
-                    plan = defocus_plan(rounded_height(focus),science_half,science_spacing,bounds,
-                                        shorten=getattr(args,"shorten_defocus",False))
+                    plan = defocus_plan(rounded_height(focus),science_half,science_spacing,bounds)
                     context["science_z_plan"] = plan
                     observed("science_z_plan",plan)
                     science_half = plan["actual_half_um"]
@@ -1026,7 +1033,7 @@ def main(argv=None):
                    apertures=args.apertures, target=args.target, filter_nm=args.filter_nm,
                    verified_z_range=args.verified_z_range)
     for key in ("specimen","mounting_id","oxide_nm","oxide_source","burst_seconds","burst_all","burst_frames","burst_fps","burst_save_every","burst_roi","burst_tiff_level",
-                "exposure_roi","focus_roi","fast_focus","fixed_exposure","defocus_half","shorten_defocus",
+                "exposure_roi","focus_roi","fast_focus","fixed_exposure","defocus_half",
                 "transfer_20_50","automatic_objectives","burst_post_focus"):
         value = getattr(args,key)
         if value is not None and value is not False:
@@ -1049,6 +1056,7 @@ def main(argv=None):
     # Older saved recovery commands explicitly requested independent focus.
     # Each condition now measures its own focus by default.
     recorded_options.pop("independent_focus",None)
+    recorded_options.pop("shorten_defocus",None)
     if recorded_options != options:
         changed = sorted(key for key in recorded_options.keys() | options.keys()
                          if recorded_options.get(key) != options.get(key) or

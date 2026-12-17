@@ -30,6 +30,22 @@ def test_high_exposure_keeps_gain_and_limits_clipping(monkeypatch):
     assert any(probe["accepted"] for probe in probes)
 
 
+def test_native_zero_spectrum_matches_a_zero_dark_ladder():
+    def group(exposure, values):
+        mean = [[values*1.1]*3, [values]*3, [values]*3]
+        return dict(exposure_us=exposure, frames=[dict(mean_dn=mean, clip=[[0]*3]*3)]*3)
+
+    lights = [group(i*1000,i*20) for i in range(1,5)]
+    darks = [group(g["exposure_us"],0) for g in lights]
+    names = ("A","oxide_left","oxide_right")
+    native = filter_reflectance.analyze_fixed_band(lights,None,lights[-1],names)
+    matched = filter_reflectance.analyze_fixed_band(lights,darks,lights[-1],names)
+    for row,reference in zip(native,matched,strict=True):
+        assert row["max_dark_dn"] is None
+        assert row["A_pct"]==reference["A_pct"]
+        assert row["quality"]==reference["quality"]=="passes"
+
+
 def stationary_fixture(path, exposures, wb, *, dark=False):
     groups = []
     for group, ms in enumerate(exposures):

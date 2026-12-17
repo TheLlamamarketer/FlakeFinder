@@ -17,13 +17,11 @@ def test_apertures_and_wide_sampling():
 
 
 def test_defocus_reserves_the_upward_approach():
-    with pytest.raises(ValueError,match=r"1053.20"):
-        optical_research.defocus_plan(1054.4,1.,.2,[1053.3,1058.2])
-    plan = optical_research.defocus_plan(1054.4,1.,.2,[1053.3,1058.2],shorten=True)
+    plan = optical_research.defocus_plan(1054.4,1.,.2,[1053.3,1058.2])
     assert plan["actual_half_um"]==.8 and plan["upward_approach_um"]==1053.4
     assert plan["heights"]==9 and plan["shortened"]
     with pytest.raises(ValueError, match="Safe symmetric half-range"):
-        optical_research.defocus_plan(1054.4,1.,.2,[1054.,1058.2],shorten=True)
+        optical_research.defocus_plan(1054.4,1.,.2,[1054.,1058.2])
 
 
 def test_recovery_distinguishes_focus_and_science_roi(tmp_path):
