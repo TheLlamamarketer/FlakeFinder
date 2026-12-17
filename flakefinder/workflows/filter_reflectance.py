@@ -199,11 +199,18 @@ def select_high_exposure(camera, reference, rois, wb, gain, maximum):
     return gain, [round(exposure * fraction) for fraction in (.25, .5, .75, 1.)], usable, probes
 
 
+def quick_probe_step(exposure):
+    if exposure <= 1_000_000:
+        return exposure
+    presets = (1_000_000, 2_000_000, 4_000_000, 5_000_000, 10_000_000, 20_000_000, MAX_EXPOSURE_US)
+    return max(step for step in presets if step <= exposure)
+
+
 def quick_exposure(camera, reference, rois, wb, gain, maximum):
     preview_us = min(100_000,maximum)
     preview = camera.apply(preview_us,wb,gain)
     peak = box_stats(preview.pixels,rois)["p99"].max()
-    exposure = min(maximum,max(1000,round(preview_us*.18/max(peak,1))*1000))
+    exposure = quick_probe_step(min(maximum, max(1000, round(preview_us*.18/max(peak,1))*1000)))
     probes = []
     for _ in range(5):
         trial = preview if exposure==preview_us and not probes else camera.apply(exposure,wb,gain)
@@ -224,6 +231,7 @@ def quick_exposure(camera, reference, rois, wb, gain, maximum):
         else:
             proposed = max(1000,exposure//2)
         probes.append(dict(exposure_us=exposure,accepted=False))
+        proposed = quick_probe_step(proposed)
         if proposed==exposure or any(p["exposure_us"]==proposed for p in probes):
             break
         exposure = proposed

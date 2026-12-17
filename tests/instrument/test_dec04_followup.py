@@ -62,6 +62,12 @@ def test_quick_exposure_verifies_scaled_probe(monkeypatch):
     assert frame.metadata["exposure_us"]==900_000 and selected==boxes and probes[-1]["accepted"]
 
 
+def test_quick_probe_rounds_long_exposures_down_to_presets():
+    assert filter_reflectance.quick_probe_step(900_000) == 900_000
+    assert filter_reflectance.quick_probe_step(1_286_000) == 1_000_000
+    assert filter_reflectance.quick_probe_step(5_500_000) == 5_000_000
+
+
 def test_exposure_only_change_uses_verified_frame(monkeypatch):
     profile = dict(width=32,height=32,roi_left=1,roi_top=1,mode=1,color=1,gain=200,
                    exposure_mode=2,trigger_mode=0,exposure_us=100_000,sdk_image_info_hex="00"*256)
