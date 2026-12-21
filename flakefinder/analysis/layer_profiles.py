@@ -10,6 +10,7 @@ from scipy.ndimage import distance_transform_edt
 from flakefinder.analysis.flake_candidates import fit_substrate, valid_pixels
 from flakefinder.analysis.report import pyplot
 from flakefinder.detection.region_layer_map import contrast_features, gaussian_model, model_scores, extract_regions
+from flakefinder.history import history_path
 from flakefinder.imaging.images import read_image, write_json
 from flakefinder.imaging.flatfield import FlatFields, apply_gain
 from flakefinder.optics.prepare import write_rows
@@ -100,7 +101,8 @@ def classify_views(views):
 
 
 def ref_data(root):
-    site = next((root/"layers").glob("annotated-20x-iris-full-*-crop"))
+    layers = history_path(root.parent, Path(root.name) / "layers")
+    site = next(layers.glob("annotated-20x-iris-full-*-crop"))
     manifest = read(site/"manifest.json")
     records = {}
     for step,entry in manifest["steps"].items():
@@ -116,7 +118,8 @@ def ref_data(root):
 
 
 def masks_from_archive(root, shape):
-    evidence_path = next((root/"reviews").glob("annotated-chain-*/verified-boxes.json"))
+    reviews = history_path(root.parent, Path(root.name) / "reviews")
+    evidence_path = next(reviews.glob("annotated-chain-*/verified-boxes.json"))
     evidence = read(evidence_path)
     transform = np.asarray(evidence["matrix"],float)
     with np.load(ASSET,allow_pickle=False) as data:

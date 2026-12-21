@@ -2,6 +2,8 @@
 import argparse
 from pathlib import Path
 
+from flakefinder.history import history_path
+
 import cv2
 import numpy as np
 from matplotlib.patches import Rectangle
@@ -118,7 +120,7 @@ def wb_response(rows, out):
 
 
 def historical_intermediate(history, out):
-    site = history/"2026-12-07"/"flake-0002-183320"
+    site = history_path(history, "2026-12-07/flake-0002-183320")
     if not (site/"progress.json").is_file():
         return
     flake_box = (1498,910,24,20)

@@ -5,6 +5,7 @@ import pytest
 
 from flakefinder.imaging.focus import estimate_focus
 from flakefinder.workflows.focus_recovery import plan
+from flakefinder.history import history_path
 from flakefinder.workspace import roots
 
 
@@ -34,7 +35,7 @@ def test_flat_and_conflicting_curves_do_not_extend():
 
 
 def test_recovery_replays_december_brackets_without_assuming_clearance():
-    session = roots()["history"] / "2026-12-04/flakefinder/dec04-candidate"
+    session = history_path(roots()["history"], "2026-12-04/flakefinder/dec04-candidate")
     if not session.is_dir():
         pytest.skip("External physical December corpus unavailable")
     remaining, = session.glob("remaining-*")

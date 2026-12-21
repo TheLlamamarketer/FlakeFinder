@@ -13,6 +13,7 @@ import numpy as np
 from scipy.optimize import minimize_scalar
 
 from flakefinder.analysis.report import pyplot
+from flakefinder.history import history_path
 from flakefinder.imaging.images import write_json
 from flakefinder.optics import research_physical as legacy
 from flakefinder.optics.directional import camera_normal_geometry
@@ -70,7 +71,7 @@ def recorded_filters(history, *, all_visits=False, failures=None):
     from flakefinder.imaging.images import read_image
     from flakefinder.optics.edge_profiles import cross_edges, sample
 
-    root = history/"2026-11-30/filter-cross50"
+    root = history_path(history, "2026-11-30/filter-cross50")
     selected = [(540,"540-nm/164516853","G","fit"), (560,"560-nm/164821161","G","fit"),
                 (600,"600-nm/165527524","R","filter-and-site-holdout")]
     if all_visits:
@@ -121,7 +122,7 @@ def recorded_filters(history, *, all_visits=False, failures=None):
 
 
 def visits_from(source,history,max_rotations=None, *, all_filters=False, failures=None):
-    matrix = np.asarray(json.loads((history/"2026-11-30/objectives.json").read_bytes())
+    matrix = np.asarray(json.loads(history_path(history, "2026-11-30/objectives.json").read_bytes())
                         ["objectives"]["50"]["pixel_to_stage_um"])
     prefix = "optical/2026-12-07/"
     with ZipFile(source) as archive:

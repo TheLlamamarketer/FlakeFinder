@@ -10,6 +10,7 @@ import pytest
 from flakefinder.catalogue import describe_readbacks
 
 from flakefinder import ownership, runtime, sessions
+from flakefinder.history import history_path
 from flakefinder.workspace import roots
 from flakefinder.hardware.optics import snapshot
 
@@ -178,7 +179,7 @@ def test_named_optics_readback_is_separate_from_physical_state():
 def test_external_dec04_regression():
     from flakefinder.friday_review import review
     from flakefinder.workspace import ROOT
-    path=roots()['history']/'2026-12-04/flakefinder/dec04-candidate'
+    path=history_path(roots()['history'], '2026-12-04/flakefinder/dec04-candidate')
     if not path.is_dir():
         pytest.skip('External physical 4 December corpus unavailable')
     expected=json.loads((ROOT/'docs/inventory/dec04-replay.json').read_bytes())
@@ -197,7 +198,7 @@ def test_external_dec04_regression():
 def test_registered_initialization_plan_replays_saved_overview(tmp_path):
     from flakefinder.workflows.chip_initialization import plan
 
-    overview = roots()['history']/'2026-11-30/sample/overview5'
+    overview = history_path(roots()['history'], '2026-11-30/sample/overview5')
     if not overview.is_dir():
         pytest.skip('External physical 5x overview unavailable')
     original = json.loads((overview/'run.json').read_bytes())['plan']

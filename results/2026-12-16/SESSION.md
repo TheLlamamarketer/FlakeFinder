@@ -52,4 +52,4 @@ Every filtered channel remains flagged for review by the existing quality criter
 2. Measure false-positive performance on homogeneous oxide and validate local background normalization on a second field. Keep the existing separate monolayer outside training and threshold selection. Once the surface passes, a small matched mosaic is the most valuable demonstration.
 3. Use the existing 50× terrace views to define independently supported interiors. If spectral time is available, repeat the priority bands with local oxide references and an immediate same-band return. The completed intermediate sweep and existing defocus stacks already support further offline work.
 
-Replay from the repository root with `python -m tools.lab.dec16_session ../lab-data/FlakeFinder-2026-12-16-before-172056 ../lab-data/winter-2026 results/2026-12-16`. The native files stay in the data archive.
+The [December 21 aperture replay](../2026-12-21/optical-replay/aperture-edge-ringing-50x.png) compares measured 1L–2L edge profiles and model predictions across iris settings.

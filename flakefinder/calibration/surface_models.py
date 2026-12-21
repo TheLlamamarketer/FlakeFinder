@@ -3,6 +3,8 @@
 import numpy as np
 from matplotlib.tri import LinearTriInterpolator, Triangulation
 
+from flakefinder.history import history_path
+
 
 def design(xy, quadratic=False):
     x, y = np.atleast_2d(xy).T
@@ -193,7 +195,7 @@ def historical_review(history):
     from pathlib import Path
     from scipy.spatial import ConvexHull
     root = Path(history)
-    edge = root/"2026-11-27/chip-edge-focus"
+    edge = history_path(root, "2026-11-27/chip-edge-focus")
     manual = json.loads((edge/"manual-outline-and-plane.json").read_bytes())
     auto = json.loads((edge/"edge_plane.json").read_bytes())
     points = [dict(xy_mm=e["edge_xy_mm"],z_um=e["pose_xyz"][2]) for e in manual["edge_sites"]]
@@ -203,7 +205,7 @@ def historical_review(history):
                                   coverage=ConvexHull(manual["corners_xy_mm"]).equations),
              automatic_edge_stack=dict(auto["plane"],coverage=ConvexHull([r["xy_mm"] for r in auto["edges"]]).equations)),
         perimeter=dict(robust_manual_perimeter=points))
-    anchor = json.loads((root/"2026-12-02/flake-session-20261202/plane50.json").read_bytes())
+    anchor = json.loads(history_path(root, "2026-12-02/flake-session-20261202/plane50.json").read_bytes())
     fitted = anchor["models"]["remount_fit"]["rows"]
     p = anchor["plane"]
     residual = [float(np.r_[np.subtract(r["xy_mm"],p["origin_xy_mm"]),1.]@p["coefficients"]-r["z_um"])

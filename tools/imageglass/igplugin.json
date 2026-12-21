@@ -1,0 +1,8 @@
+{
+  "id": "Plugin_FlakeFinderTiff",
+  "name": "FlakeFinder TIFF",
+  "description": "Opens Zstandard-compressed TIFFs directly using LibTIFF.",
+  "version": "1.0.0",
+  "kind": "Codec",
+  "executable": "FlakeFinderTiff.dll"
+}

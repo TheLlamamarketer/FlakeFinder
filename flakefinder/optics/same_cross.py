@@ -8,6 +8,8 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+
+from flakefinder.history import history_path
 from scipy.ndimage import binary_fill_holes, distance_transform_edt, gaussian_filter, gaussian_filter1d, shift, zoom
 
 from flakefinder.hardware.camera import white_balance_codes
@@ -35,7 +37,7 @@ class Sweep:
 
 
 def load_sweep(root, manifest, channel, band=600):
-    p = root/manifest
+    p = history_path(root, manifest)
     record = read_json(p)
     if wavelength(manifest,record)["wavelength_nm"] != band:
         raise ValueError(f"{manifest} must be a {band} nm archive")
@@ -222,7 +224,7 @@ def evaluate(root,output,baseline=None):
     from matplotlib import pyplot as plt
     reference,repeat = [load_sweep(root,p,0) for p in (REFERENCE,REPEAT)]
     verify_identity(reference,repeat)
-    geometry = np.array(read_json(root/"2026-11-30/objectives.json")["objectives"]["50"]["pixel_to_stage_um"])
+    geometry = np.array(read_json(history_path(root, "2026-11-30/objectives.json"))["objectives"]["50"]["pixel_to_stage_um"])
     train = np.arange(0,len(reference.z),2)
     within = np.setdiff1d(np.arange(len(reference.z)),train)
     peak = int(train[np.argmax(reference.log[train])])

@@ -38,7 +38,7 @@ def contrast_roi(image, oxide, masks):
             for layer,keep in masks.items() if keep.any()]
 
 
-def field_replay(campaign, previous, out):
+def field_replay(campaign, previous, out, *, focus_root=None):
     _, old = ref_data(previous)
     template = read_image(old[2.4][1][0])
     truth,evidence = masks_from_archive(previous,template.shape[:2])
@@ -48,7 +48,8 @@ def field_replay(campaign, previous, out):
     cache = {}
     registrations, iris_rows, z_rows = [],[],[]
     for kind in ("layers","diffraction"):
-        for site,result in completed(campaign,kind):
+        root = (focus_root or campaign) if kind == "diffraction" else campaign
+        for site,result in completed(root,kind):
             if not site.name.startswith("annotated-"):
                 continue
             product = site/result["product_path"]
@@ -138,9 +139,12 @@ def spectral_run(campaign, out):
     return rows
 
 
-def burst_controls(campaign,out):
+def burst_controls(campaign,out, *, calibration=None):
     summaries=[]
-    for p in sorted(campaign.glob("**/burst.json")):
+    paths = set(campaign.glob("**/burst.json"))
+    if calibration is not None:
+        paths.update(calibration.glob("**/burst.json"))
+    for p in sorted(paths):
         j=read(p)
         if j["status"]!="complete":
             continue
@@ -153,7 +157,8 @@ def burst_controls(campaign,out):
         green=flat[...,1]
         level=float(np.median(green))
         noise=np.diff(pixels.astype(np.float32),axis=0).std((1,2)).mean(0)/np.sqrt(2) if len(frames)>1 else None
-        summaries.append(dict(source=p.parent.relative_to(campaign).as_posix(), illumination=c.get("illumination"),
+        source_root = campaign if p.is_relative_to(campaign) else calibration
+        summaries.append(dict(source=p.parent.relative_to(source_root).as_posix(), illumination=c.get("illumination"),
                               iris_mm=c.get("optics",{}).get("aperture_mm"),retained=j["saved"],
                               sample_frames=len(frames), fps=j["accepted_fps"],backlog_wait_s=j["backlog_wait_s"],
                               rgb_mean_dn=pixels.mean((0,1,2)).tolist(),rgb_ceiling_fraction=(pixels==255).mean((0,1,2)).tolist(),
@@ -162,13 +167,13 @@ def burst_controls(campaign,out):
     write_rows(out/"session-bursts.csv",summaries)
 
 
-def monolayer_noise(campaign, site, mask_file, out):
+def monolayer_noise(campaign, site, mask_file, out, *, calibration=None):
     mask=np.load(mask_file,allow_pickle=False)
     review=read(out/"separate-monolayer.json")
     shifts={review["mask_reference_iris_mm"]:(0,0)}
     shifts.update({a["iris_mm"]:a["shift_px"] for a in review["alignment"] if a["status"]=="registered"})
     darks={}
-    for path in campaign.glob("high-snr*/burst.json"):
+    for path in (calibration or campaign).glob("high-snr*/burst.json"):
         journal=read(path)
         if "matched light " in journal["context"].get("illumination",""):
             target=journal["context"]["illumination"].split("matched light ")[-1]
@@ -325,18 +330,24 @@ def main():
     parser.add_argument("--spectra",type=Path,help="Spectral campaign directory if archived separately")
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
-    campaign=args.archive/"research/winter-2026"
-    spectra=spectral_run(args.spectra or campaign,args.output)
-    aperture,defocus=field_replay(campaign,args.previous,args.output)
-    burst_controls(campaign,args.output)
-    queue=next(args.archive.glob("lab-queue-*"))
+    organized = (args.archive / "Layers and aperture").is_dir()
+    campaign = args.archive / ("Layers and aperture" if organized else "research/winter-2026")
+    spectra_root = args.archive / "Spectra" if organized else campaign
+    focus_root = args.archive / "Focus and surface" if organized else campaign
+    calibration = args.archive / "Calibration" if organized else campaign
+    studies = args.archive / "Studies" if organized else args.archive
+    reviews = args.archive / "Reviews/reviews" if organized else campaign / "reviews"
+    spectra=spectral_run(args.spectra or spectra_root,args.output)
+    aperture,defocus=field_replay(campaign,args.previous,args.output,focus_root=focus_root)
+    burst_controls(campaign,args.output,calibration=calibration)
+    queue=next(studies.glob("lab-queue-*"))
     repeat=read(queue/"plane-repeatability/status.json")["sites"]
     write_rows(args.output/"session-plane-repeats.csv",repeat)
     figures(args.output,aperture,defocus,spectra,repeat)
-    mask=next(campaign.glob("reviews/offline-*/independent-mask.npy"))
+    mask=next(reviews.glob("offline-*/independent-mask.npy"))
     site=next((campaign/"layers").glob("verified-mono-*"))
     verify_monolayer(site,args.output/"profiles.json",mask,args.output)
-    monolayer_noise(campaign,site,mask,args.output)
+    monolayer_noise(campaign,site,mask,args.output,calibration=calibration)
     monolayer_background(site,mask,args.output)
 
 

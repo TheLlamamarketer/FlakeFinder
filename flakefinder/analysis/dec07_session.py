@@ -16,6 +16,7 @@ from flakefinder.analysis.report import pyplot
 from flakefinder.imaging.images import read_image, write_json
 from flakefinder.optics.directional import DirectionalModel, angular_holdout
 from flakefinder.optics.edge_profiles import cross_edges, sample
+from flakefinder.history import history_path
 from flakefinder.workspace import evidence, roots
 
 
@@ -92,7 +93,7 @@ def profiles(folder, *, angle=0., center=None):
 
 
 def angular(root,out):
-    base = root/"rotary-cross-live"
+    base = history_path(root.parent, Path(root.name) / "rotary-cross-live")
     progress = read(base/"progress.json")
     rows, skipped = [], {}
     for visit in progress["samples"]:
@@ -138,7 +139,7 @@ def angular(root,out):
     cross_checks = {}
     grid = np.linspace(Z_OFFSETS[0], Z_OFFSETS[-1], 81)
     for label in ("B", "C"):
-        location = root/"focus/signed-defocus/neighbor-tests"/label/"reference"
+        location = history_path(root.parent, Path(root.name) / "focus/signed-defocus/neighbor-tests" / label / "reference")
         try:
             other = profiles(location)
             if not other:
@@ -170,7 +171,7 @@ def angular(root,out):
 
 
 def aperture(root,out):
-    base = root/"optics/aperture-focus-curves"
+    base = history_path(root.parent, Path(root.name) / "optics/aperture-focus-curves")
     with (base/"summary.csv").open(newline="",encoding="utf-8-sig") as stream:
         table = list(csv.DictReader(stream))
     fig,axes = pyplot().subplots(1,3,figsize=(11,3.8),layout="constrained")
@@ -212,7 +213,7 @@ def aperture(root,out):
 
 
 def flake_boundary(root,out):
-    base = root/"flake-0002-183320"
+    base = history_path(root.parent, Path(root.name) / "flake-0002-183320")
     images = [read_image(base/"100x-BF/aperture-2.0mm.tif"),read_image(base/"100x-DF/darkfield.tif")]
     # Gradient magnitude is a boundary cue. Retain all patch shifts as a registration check.
     window = (slice(400,1200),slice(1750,2550))
@@ -305,7 +306,7 @@ def candidate_maps(out):
 def fourth_side(root):
     from flakefinder.calibration.chip_edges import assess_edge
 
-    base = root/"chip-initialization"
+    base = history_path(root.parent, Path(root.name) / "chip-initialization")
     outline = read(base/"sparse-overview.json")
     approval = read(base/"approved-pilot.json")
     center = np.mean([row["stage_xy_mm"] for row in outline["corners"]], axis=0)

@@ -11,6 +11,7 @@ import numpy as np
 from scipy.ndimage import gaussian_filter1d
 from matplotlib.backends.backend_pdf import PdfPages
 
+from flakefinder.history import history_path
 from flakefinder.imaging.focus import estimate_focus, tenengrad
 from flakefinder.imaging.images import gray, read_image, write_json
 from flakefinder.imaging.log_backends import numba_kernel, reference_response, score
@@ -93,7 +94,7 @@ def cross_metrics(path,root,backend,doc=None):
     if doc["status"] not in ("complete","accepted","rejected"):
         raise ValueError("Incomplete stack")
     run = path.parent.relative_to(root).as_posix()
-    is_a0 = run == "2026-11-27/objective-points/50/A0_stack"
+    is_a0 = path.parent == history_path(root, "2026-11-27/objective-points/50/A0_stack")
     point = path.parent.with_name(path.parent.name.removesuffix("_stack"))/"observation.json"
     manual = load_json(point)["z_um"] if point.is_file() and "objective" in run else None
     rows, timing = [], []
@@ -221,7 +222,7 @@ def read_csv(path):
 
 
 def direction_runs(root):
-    path = root/"2026-11-27/z-direction-check"
+    path = history_path(root, "2026-11-27/z-direction-check")
     for protocol in (path,path/"long-wait"):
         if not (protocol/"run.json").is_file():
             continue
@@ -429,7 +430,7 @@ def main(argv=None):
         table(out/(name+".csv"),rows)
     write_json(out/"inventory.json",dict(cross_stacks=len({r["run"] for r in crosses}),edge_stacks=len({r["run"] for r in edges}),
                                          independent_crosses=len(refs),backend=backend,skipped=skipped))
-    a0 = "2026-11-27/objective-points/50/A0_stack"
+    a0 = history_path(root, "2026-11-27/objective-points/50/A0_stack").relative_to(root).as_posix()
     if any(r["run"]==a0 for r in crosses):
         cross_plot(out,[r for r in crosses if r["run"]==a0],[r for r in crossfits if r["run"]==a0])
         objective_plots(out,crosses,crossfits)

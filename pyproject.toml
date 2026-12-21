@@ -24,6 +24,7 @@ flakefinder = ["methods.json"]
 "flakefinder.optics" = ["wavelength_corrections.json", "research-optical-constants.npz"]
 "flakefinder.hardware" = ["DSCam.dll"]
 "flakefinder.calibration" = ["assets/*.json", "assets/*.png", "assets/*.npz", "assets/*.csv"]
+"flakefinder.analysis" = ["history_browser.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,6 +1,7 @@
 """Exercise the saved-data entry point with a real Tk window and offline fixtures."""
 
 import tkinter as tk
+from tkinter import font, ttk
 
 import numpy as np
 import pytest
@@ -38,6 +39,15 @@ def test_saved_view_displays_image_and_journal_without_runtime(tmp_path, monkeyp
         document, = widgets(window, tk.Text)
         assert document.get('1.0', 'end-1c') == '{"accepted": false}'
         assert document.cget('state') == 'disabled'
+        listing_font = font.nametofont(listing.cget('font'), root=window)
+        document_font = font.nametofont(document.cget('font'), root=window)
+        initial_sizes = [abs(f.cget('size')) for f in (listing_font, document_font)]
+        buttons = {button.cget('text'): button for button in widgets(window, ttk.Button)}
+        buttons['A+'].invoke()
+        assert all(abs(f.cget('size')) > before
+                   for f, before in zip((listing_font, document_font), initial_sizes, strict=True))
+        buttons['A−'].invoke()
+        assert [abs(f.cget('size')) for f in (listing_font, document_font)] == initial_sizes
 
     def unexpected_runtime():
         pytest.fail('The saved-data viewer accessed the live runtime database')

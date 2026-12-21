@@ -34,8 +34,10 @@ def load_group(folder, journal, gain=None):
     means = pixels.mean(2)
     if not np.allclose(means, [row["mean_dn"] for row in group["frames"]],atol=1e-8,rtol=0):
         raise ValueError(f"Native pixels disagree with saved ROI measurements: {journal}")
-    differences = np.diff(pixels.astype(np.float32),axis=0)
-    noise = np.sqrt(differences.var(2,ddof=1).mean(0)/2)
+    noise = None
+    if len(pixels) > 1:
+        differences = np.diff(pixels.astype(np.float32),axis=0)
+        noise = np.sqrt(differences.var(2,ddof=1).mean(0)/2)
     times = [r["metadata"]["received_monotonic_s"] for r in group["frames"]]
     return dict(name=group["name"],t=group["exposure_us"]/1000,frames=len(pixels),means=means,
                 corrected_means=np.asarray(corrected) if corrected else None,

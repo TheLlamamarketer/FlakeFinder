@@ -13,6 +13,8 @@ Configure and verify `.local/workspace.json` separately on each computer. For a 
 
 After acquisition, copy the completed run and its journals, frame files and calibration dependencies to the date-organized collection on Hematite. Verify the copy while the lab originals are available. Each workstation has its own service database and each `data` root has its own `sessions.sqlite3`. Switching roots does not migrate sessions. `.local/scratch/` holds temporary outputs and `.local/transfer.json` tracks the home computer's measured transfers. [Repository and archive layout](repository_layout.md)
 
+On Hematite, use `START HERE.html` or open a date's physical collections in Explorer. Filter the index across dates by scene, objective, aperture and band. Use the archive organizer on the verified copy of a completed session. It removes transport wrappers, groups related research and retains the original acquisition addresses in the path map. See [browsing and maintaining the archive](history_archive.md).
+
 ## Flat-field correction
 
 Save native frames and use the calibrated gain in sensor coordinates for every quantitative image measurement. The resolver is shared by campaign exports, spectra, layer analysis, stationary samples, bursts, and scan and focus archive previews. It looks under the configured `reference/flatfields` directory. Set `FLAKEFINDER_FLATFIELDS` to use a different local calibration directory. Give each qualified calibration a subdirectory containing its `profile.json` and gain file. WSe₂ layer profiles retain the gain checksum used in training so holdout and mosaic scoring use the same calibration.

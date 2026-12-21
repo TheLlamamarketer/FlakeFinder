@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 from scipy.ndimage import distance_transform_edt,shift
 
+from flakefinder.history import history_path
 from flakefinder.optics.calibration import edge_basis,edge_intensity
 from flakefinder.optics.datasets import read_json
 from flakefinder.optics.prepare import write_rows
@@ -129,7 +130,7 @@ def main(argv=None):
     p.add_argument("output",type=Path)
     args = p.parse_args(argv)
     args.output.mkdir(parents=True,exist_ok=False)
-    matrix = np.array(read_json(args.archive/"2026-11-30/objectives.json")["objectives"]["50"]["pixel_to_stage_um"])
+    matrix = np.array(read_json(history_path(args.archive, "2026-11-30/objectives.json"))["objectives"]["50"]["pixel_to_stage_um"])
     reference = load_sweep(args.archive,REFERENCE,0)
     train = np.arange(0,len(reference.z),2)
     anchor = reference.images[train[np.argmax(reference.log[train])]].mean(axis=0)

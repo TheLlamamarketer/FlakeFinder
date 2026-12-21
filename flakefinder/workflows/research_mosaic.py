@@ -23,8 +23,12 @@ from flakefinder.workspace import roots
 
 
 def verified_matrix(objective, slot, frame_wh, path=None):
+    from flakefinder.history import history_path
+
     history = roots()["history"]
-    paths = [path] if path else [history/"2026-11-30/objectives.json", history/"2026-11-27/optics-primary/objectives.json"]
+    paths = [path] if path else [history_path(history, location) for location in (
+        "2026-11-30/objectives.json", "2026-11-27/optics-primary/objectives.json",
+    )]
     for candidate in paths:
         if not candidate.is_file():
             continue

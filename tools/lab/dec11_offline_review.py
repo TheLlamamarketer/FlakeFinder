@@ -6,6 +6,8 @@ import json
 import subprocess
 from pathlib import Path
 
+from flakefinder.history import history_path
+
 import cv2
 import numpy as np
 from scipy.spatial import ConvexHull
@@ -72,7 +74,7 @@ def surface(history, campaign, out):
                          origin=a["origin_xy_mm"])
     assert np.allclose(model["coefficients"], a["coefficients"], atol=1e-10)
     table["nov25_perimeter_crosses"] = dict(**model, source=str(source))
-    source = history/"2026-11-27/chip-edge-focus/manual-outline-and-plane.json"
+    source = history_path(history, "2026-11-27/chip-edge-focus/manual-outline-and-plane.json")
     a = read(source)
     model = linear_plane([p["edge_xy_mm"] for p in a["edge_sites"]], [p["pose_xyz"][2] for p in a["edge_sites"]])
     assert np.allclose(model["coefficients"], a["manual_plane_coefficients"], atol=1e-10)
@@ -85,7 +87,7 @@ def surface(history, campaign, out):
     model = linear_plane([p["xy_mm"] for p in points], [p["z_um"] for p in points], origin=a["plane"]["origin_xy_mm"])
     assert np.allclose(model["coefficients"], a["plane"]["coefficients"], atol=1e-10)
     table["dec01_upper_substrate"] = dict(**model, source=str(source))
-    source = history/"2026-12-02/flake-session-20261202/plane50.json"
+    source = history_path(history, "2026-12-02/flake-session-20261202/plane50.json")
     a = read(source)
     points = a["models"][a["selected"]]["rows"]
     model = linear_plane([p["xy_mm"] for p in points], [p["z_um"] for p in points], origin=a["plane"]["origin_xy_mm"],
@@ -241,7 +243,7 @@ def camera(campaign, out):
 
 
 def camera_transfer(history, out):
-    source = history/"2026-12-04/flakefinder/dec04-candidate/linear50-spectrum-summary.json"
+    source = history_path(history, "2026-12-04/flakefinder/dec04-candidate/linear50-spectrum-summary.json")
     rows = []
     for band, condition in read(source).items():
         if not isinstance(condition,dict) or "dark_subtracted_rgb" not in condition:
@@ -527,7 +529,7 @@ def main():
     args = p.parse_args()
     if not args.output.is_dir():
         p.error("Supply the existing review output directory")
-    campaign = args.history/"2026-12-11/research/2026-12-11"
+    campaign = history_path(args.history, "2026-12-11/research/2026-12-11")
     mount, progress, model, _ = surface(args.history, campaign, args.output)
     camera(campaign, args.output)
     camera_transfer(args.history,args.output)

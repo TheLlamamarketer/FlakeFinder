@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import uuid
 
+from .history import history_path
 from .workspace import roots
 
 OFFLINE_WORKFLOWS = {
@@ -281,7 +282,7 @@ def main(argv=None, *, in_service=False):
         print(catalogue(a.root or roots()['history'],a.output),'journals indexed')
     elif command=='review-friday':
         from .friday_review import review
-        root=a.root or roots()['history']/'2026-12-04/flakefinder/dec04-candidate'
+        root=a.root or history_path(roots()['history'], '2026-12-04/flakefinder/dec04-candidate')
         if a.output.resolve().is_relative_to(root.resolve()):
             raise ValueError('Store replay products outside the source dataset')
         if a.output.exists():

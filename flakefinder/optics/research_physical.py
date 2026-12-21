@@ -8,6 +8,8 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import numpy as np
+
+from flakefinder.history import history_path
 from scipy.interpolate import PchipInterpolator
 from scipy.optimize import least_squares
 
@@ -154,7 +156,7 @@ def filtered(archive,history,matrix):
     cases = ((540,"540-nm/164516853","G","fit"),(560,"560-nm/164821161","G","fit"),
              (600,"600-nm/165527524","R","filter-and-site-holdout"))
     for band,label,channel,split in cases:
-        journal = history/"2026-11-30/filter-cross50"/label/"stack/stack.json"
+        journal = history_path(history, "2026-11-30/filter-cross50")/label/"stack/stack.json"
         if not journal.is_file():
             continue
         fit = json.loads(journal.read_bytes())["focus"]["log_energy"]["forward"]
@@ -185,7 +187,7 @@ def site_holdouts(history):
     visits = []
     for site in ("B","C"):
         try:
-            path,j = focused_stack(history/f"2026-12-07/focus/signed-defocus/neighbor-tests/{site}/reference")
+            path,j = focused_stack(history_path(history, f"2026-12-07/focus/signed-defocus/neighbor-tests/{site}/reference"))
         except (ValueError,OSError):
             continue
         fit = j["focus"]["log_energy"]["forward"]["z_um"]
@@ -210,7 +212,7 @@ def site_holdouts(history):
 
 def load_inputs(source,history):
     root = "optical/2026-12-07/"
-    calibration = json.loads((history/"2026-11-30/objectives.json").read_bytes())["objectives"]["50"]
+    calibration = json.loads(history_path(history, "2026-11-30/objectives.json").read_bytes())["objectives"]["50"]
     matrix = np.asarray(calibration["pixel_to_stage_um"])
     with ZipFile(source) as archive:
         cases = (("aperture-1.2mm",1.2,"fit"),("aperture-1.6mm",1.6,"aperture-holdout"),

@@ -7,6 +7,8 @@ import json
 import re
 from pathlib import Path
 
+from flakefinder.history import history_path
+
 import numpy as np
 
 from flakefinder.analysis.optical_research import recorded_image
@@ -56,7 +58,7 @@ def extract_filtered(history):
     rows = []
     for visit in measured:
         band,number = visit.name.split("/")
-        folder = history/"2026-11-30/filter-cross50"/band/number/"stack"
+        folder = history_path(history, "2026-11-30/filter-cross50")/band/number/"stack"
         journal = read(folder/"stack.json")
         focus = journal["focus"]["log_energy"]
         frames = [f for f in journal["frames"] if focus[f["direction"]]["accepted"]]
@@ -282,7 +284,7 @@ def wse_audit(out, tables, record):
 
 
 def camera_audit(history, out):
-    root = history/"2026-12-04/flakefinder/dec04-candidate"
+    root = history_path(history, "2026-12-04/flakefinder/dec04-candidate")
     data = read(root/"linear50-reference-focused-WB/response.json")
     dark = read(root/"linear-dark-154816-290875/matched-response.json")
     write_json(out/"nikon-dark-and-scene-controls.json",dark)
@@ -313,7 +315,7 @@ def camera_audit(history, out):
 
 def historical_surface(history, out):
     """Compare saved visual focus with native rim stacks before assigning a side bias."""
-    root = history/"2026-11-27/chip-edge-focus"
+    root = history_path(history, "2026-11-27/chip-edge-focus")
     report = read(root/"edge_plane.json")
     rows = []
     for site in report["edges"]:
@@ -323,7 +325,7 @@ def historical_surface(history, out):
     for site in report["rejected"]:
         rows.append(dict(site=site["site"],side=site["site"].split("_")[0],status="rejected"))
     write_rows(out/"historical-rim-and-manual.csv",rows)
-    pilot = history/"2026-12-07/chip-initialization/live-pilot-recovery"
+    pilot = history_path(history, "2026-12-07/chip-initialization/live-pilot-recovery")
     pilot_data = read(pilot/"surface-review.json")
     residuals = np.asarray(pilot_data["model"]["residuals_um"])
     right = []
@@ -349,7 +351,7 @@ def historical_surface(history, out):
         pred = np.r_[np.asarray(point["xy_mm"])-perimeter["origin_xy"],1.] @ perimeter["coefficients"]
         heldout.append(dict(xy_mm=point["xy_mm"],observed_um=point["z_um"],predicted_um=pred,
                             residual_um=point["z_um"]-pred))
-    dec = read(history/"2026-12-02/flake-session-20261202/plane50.json")
+    dec = read(history_path(history, "2026-12-02/flake-session-20261202/plane50.json"))
     anchor,*probes = dec["models"][dec["selected"]]["rows"]
     # Rotation and limits above serve the offline replay only. Anchor uncertainty does not change the fit.
     anchored = manual_surface(dict(**fixture,method="anchored",anchor=dict(**anchor,sigma_um=.05),
@@ -359,7 +361,7 @@ def historical_surface(history, out):
         nov27_heldout_rms_um=float(np.sqrt(np.mean([p["residual_um"]**2 for p in heldout]))),
         dec02=anchored,dec02_including_anchor_rms_um=anchored["rms_um"]*np.sqrt(3/4),
         dec02_independent_holdout=None))
-    current = next((history/"2026-12-11/research/2026-12-11/mounts/cross-chip").glob(
+    current = next(history_path(history, "2026-12-11/research/2026-12-11/mounts/cross-chip").glob(
         "*/edge/right_1_alt2-96831d/fine/best_sample.png")).parents[3]
     fig,axes = pyplot().subplots(2,3,figsize=(10,6),layout="constrained")
     images = [(root/"stacks/right_3/best_sample.png","Nov 27 right, accepted"),

@@ -5,6 +5,8 @@ import csv
 import json
 from pathlib import Path
 
+from flakefinder.history import history_path
+
 import numpy as np
 
 from flakefinder.imaging.images import read_image
@@ -95,7 +97,7 @@ def main(argv=None):
                    help="Also extract a catalogued cross stack whose manifest contains this text")
     args = p.parse_args(argv)
     args.output.mkdir(parents=True,exist_ok=False)
-    optics = read_json(args.optics or args.archive/"2026-11-30/objectives.json")
+    optics = read_json(args.optics or history_path(args.archive, "2026-11-30/objectives.json"))
     datasets,frames,canonical = catalogue(args.archive,optics)
     write_rows(args.output/"datasets.csv",datasets)
     write_rows(args.output/"frames.csv",frames)

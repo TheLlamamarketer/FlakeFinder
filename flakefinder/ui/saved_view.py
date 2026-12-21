@@ -1,8 +1,10 @@
 """Browse one saved measurement folder without opening the instrument service."""
 
+from contextlib import contextmanager
 from pathlib import Path
+import sys
 import tkinter as tk
-from tkinter import filedialog, ttk
+from tkinter import filedialog, font, ttk
 
 from PIL import Image, ImageTk
 
@@ -40,7 +42,42 @@ def preview(path):
     return Image.fromarray(preview_pixels(pixels)), f'{width} × {height} · {pixels.dtype}'
 
 
+@contextmanager
+def dpi_aware():
+    """Set DPI awareness before creating Tk windows on this thread."""
+    get_dpi = None
+    previous = None
+    if sys.platform == 'win32':
+        import ctypes
+
+        user32 = ctypes.WinDLL('user32')
+        try:
+            set_context = user32.SetThreadDpiAwarenessContext
+            get_window_dpi = user32.GetDpiForWindow
+        except AttributeError:
+            pass
+        else:
+            set_context.argtypes = [ctypes.c_void_p]
+            set_context.restype = ctypes.c_void_p
+            get_window_dpi.argtypes = [ctypes.c_void_p]
+            get_window_dpi.restype = ctypes.c_uint
+            per_monitor_v2 = -4
+            system_aware = -2
+            previous = set_context(per_monitor_v2) or set_context(system_aware)
+            get_dpi = get_window_dpi
+    try:
+        yield get_dpi
+    finally:
+        if previous is not None:
+            set_context(previous)
+
+
 def show(source):
+    with dpi_aware() as get_dpi:
+        show_window(source, get_dpi)
+
+
+def show_window(source, get_dpi):
     window = tk.Tk()
     window.title('FlakeFinder · Saved measurements')
     window.geometry('1150x750')
@@ -49,19 +86,46 @@ def show(source):
     info = tk.StringVar()
     paths = []
     picture = None
+    ui_font = font.nametofont('TkDefaultFont', root=window).copy()
+    document_font = font.nametofont('TkFixedFont', root=window).copy()
+    text_scale = 100
+    rendered_scale = None
+    style = ttk.Style(window)
+    style.configure('Saved.TButton', font=ui_font)
+    style.configure('Saved.TLabel', font=ui_font)
+
+    def update_fonts(event=None):
+        nonlocal rendered_scale
+        if event is not None and event.widget is not window:
+            return
+        dpi = (get_dpi(window.winfo_id()) if get_dpi else 0) or window.winfo_fpixels('1i')
+        if rendered_scale != (dpi, text_scale):
+            ui_font.configure(size=-round(10 * dpi * text_scale / 7200))
+            document_font.configure(size=-round(11 * dpi * text_scale / 7200))
+            rendered_scale = (dpi, text_scale)
+
+    def resize_text(step=None):
+        nonlocal text_scale
+        text_scale = 100 if step is None else min(180, max(80, text_scale + step))
+        update_fonts()
+        return 'break'
 
     toolbar = ttk.Frame(window, padding=8)
     toolbar.pack(fill='x')
-    ttk.Button(toolbar, text='Up', command=lambda: load(Path(folder.get()).parent)).pack(side='left', padx=(0, 6))
-    ttk.Button(toolbar, text='Open folder…', command=lambda: browse()).pack(side='left')
-    ttk.Button(toolbar, text='Open file…', command=lambda: browse(file=True)).pack(side='left', padx=6)
-    ttk.Label(toolbar, textvariable=folder).pack(side='left', padx=8)
+    ttk.Button(toolbar, text='Up', style='Saved.TButton',
+               command=lambda: load(Path(folder.get()).parent)).pack(side='left', padx=(0, 6))
+    ttk.Button(toolbar, text='Open folder…', style='Saved.TButton', command=lambda: browse()).pack(side='left')
+    ttk.Button(toolbar, text='Open file…', style='Saved.TButton', command=lambda: browse(file=True)).pack(side='left', padx=6)
+    ttk.Button(toolbar, text='A+', width=4, style='Saved.TButton', command=lambda: resize_text(10)).pack(side='right')
+    ttk.Button(toolbar, text='A−', width=4, style='Saved.TButton', command=lambda: resize_text(-10)).pack(side='right')
+    ttk.Label(toolbar, text='Text size', style='Saved.TLabel').pack(side='right', padx=6)
+    ttk.Entry(window, textvariable=folder, font=ui_font, state='readonly').pack(fill='x', padx=8, pady=(0, 6))
 
     panels = ttk.Panedwindow(window, orient='horizontal')
     panels.pack(fill='both', expand=True, padx=8)
     sidebar = ttk.Frame(panels)
     panels.add(sidebar, weight=1)
-    listing = tk.Listbox(sidebar, width=30, exportselection=False)
+    listing = tk.Listbox(sidebar, width=30, font=ui_font, exportselection=False)
     list_scroll = ttk.Scrollbar(sidebar, command=listing.yview)
     listing.configure(yscrollcommand=list_scroll.set)
     list_scroll.pack(side='right', fill='y')
@@ -71,12 +135,12 @@ def show(source):
     image = tk.Canvas(area, background='#202020', highlightthickness=0, width=1, height=1)
     displayed = image.create_image(0, 0)
     document = ttk.Frame(area)
-    body = tk.Text(document, wrap='word', state='disabled')
+    body = tk.Text(document, wrap='word', state='disabled', font=document_font, padx=10, pady=8)
     doc_scroll = ttk.Scrollbar(document, command=body.yview)
     body.configure(yscrollcommand=doc_scroll.set)
     doc_scroll.pack(side='right', fill='y')
     body.pack(side='left', fill='both', expand=True)
-    ttk.Label(window, textvariable=info, padding=8).pack(anchor='w')
+    ttk.Label(window, textvariable=info, padding=8, style='Saved.TLabel').pack(anchor='w')
 
     def fit(_=None):
         if picture is not None:
@@ -165,5 +229,11 @@ def show(source):
     listing.bind('<Double-Button-1>', open_selected)
     listing.bind('<Return>', open_selected)
     image.bind('<Configure>', fit)
+    window.bind('<Configure>', update_fonts)
+    window.bind('<Control-plus>', lambda _: resize_text(10))
+    window.bind('<Control-equal>', lambda _: resize_text(10))
+    window.bind('<Control-minus>', lambda _: resize_text(-10))
+    window.bind('<Control-0>', lambda _: resize_text())
+    update_fonts()
     load(source)
     window.mainloop()
