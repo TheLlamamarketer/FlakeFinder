@@ -1,0 +1,29 @@
+field,aperture_mm,name,segmentation,candidates,valid_area_mm2,known_1L_overlap_fraction,known_1L_class_overlap_fraction,false_proposals_per_mm2,truth_scope
+01-aperture-2.4-cbb49e64,2.4,legacy plane | native | frozen,production regions,6,0.3428507688722817,0.9567901234567902,0.9567901234567902,,known positive interior only
+01-aperture-2.4-cbb49e64,2.4,legacy plane | native | frozen,region class,2,0.3428507688722817,0.0,0.0,,known positive interior only
+01-aperture-2.4-cbb49e64,2.4,global shape | gain | refit,production regions,19,0.3427365447343507,0.0,0.0,,known positive interior only
+01-aperture-2.4-cbb49e64,2.4,global shape | gain | refit,region class,1,0.3427365447343507,0.9490740740740741,0.9490740740740741,,known positive interior only
+01-aperture-2.4-cbb49e64,2.4,local oxide | native | refit,production regions,141,0.3428507688722817,0.0,0.0,,known positive interior only
+01-aperture-2.4-cbb49e64,2.4,local oxide | native | refit,region class,4,0.3428507688722817,0.9490740740740741,0.9490740740740741,,known positive interior only
+01-aperture-2.4-cbb49e64,2.4,local oxide | gain | refit,production regions,216,0.3428507688722817,0.18287037037037038,0.18287037037037038,,known positive interior only
+01-aperture-2.4-cbb49e64,2.4,local oxide | gain | refit,region class,2,0.3428507688722817,0.9498456790123457,0.9498456790123457,,known positive interior only
+02-aperture-8.5-7b6a6298,8.5,legacy plane | native | frozen,production regions,2,0.34341781220872153,0.0,0.0,,known positive interior only
+02-aperture-8.5-7b6a6298,8.5,legacy plane | native | frozen,region class,2,0.34341781220872153,0.9529320987654321,0.0,,known positive interior only
+03-aperture-2.4-595a33b0,2.4,legacy plane | native | frozen,production regions,3,0.34285560344823696,0.9421296296296297,0.9421296296296297,,known positive interior only
+03-aperture-2.4-595a33b0,2.4,legacy plane | native | frozen,region class,3,0.34285560344823696,0.033179012345679014,0.033179012345679014,,known positive interior only
+03-aperture-2.4-595a33b0,2.4,global shape | gain | refit,production regions,21,0.34273607875112605,0.07330246913580248,0.07330246913580248,,known positive interior only
+03-aperture-2.4-595a33b0,2.4,global shape | gain | refit,region class,2,0.34273607875112605,0.9467592592592593,0.9467592592592593,,known positive interior only
+03-aperture-2.4-595a33b0,2.4,local oxide | native | refit,production regions,122,0.34285560344823696,0.07484567901234568,0.07484567901234568,,known positive interior only
+03-aperture-2.4-595a33b0,2.4,local oxide | native | refit,region class,2,0.34285560344823696,0.9467592592592593,0.9467592592592593,,known positive interior only
+03-aperture-2.4-595a33b0,2.4,local oxide | gain | refit,production regions,200,0.34285560344823696,0.11959876543209877,0.11959876543209877,,known positive interior only
+03-aperture-2.4-595a33b0,2.4,local oxide | gain | refit,region class,3,0.34285560344823696,0.9483024691358025,0.9483024691358025,,known positive interior only
+high-snr_20261216_130720_289441_2d50bf,2.4,legacy plane | native | frozen,production regions,5,0.34077539608570223,,,14.672420771664338,operator bare field
+high-snr_20261216_130720_289441_2d50bf,2.4,legacy plane | native | frozen,region class,0,0.34077539608570223,,,0.0,operator bare field
+high-snr_20261216_130720_289441_2d50bf,2.4,global shape | gain | refit,production regions,27,0.3396319315004274,,,79.49782542742457,operator bare field
+high-snr_20261216_130720_289441_2d50bf,2.4,global shape | gain | refit,region class,0,0.3396319315004274,,,0.0,operator bare field
+high-snr_20261216_130720_289441_2d50bf,2.4,local oxide | native | refit,production regions,124,0.34077539608570223,,,363.8760351372756,operator bare field
+high-snr_20261216_130720_289441_2d50bf,2.4,local oxide | native | refit,region class,0,0.34077539608570223,,,0.0,operator bare field
+high-snr_20261216_130720_289441_2d50bf,2.4,local oxide | gain | refit,production regions,185,0.34077539608570223,,,542.8795685515805,operator bare field
+high-snr_20261216_130720_289441_2d50bf,2.4,local oxide | gain | refit,region class,1,0.34077539608570223,,,2.9344841543328677,operator bare field
+high-snr_20261216_130755_531065_c0144a,8.5,legacy plane | native | frozen,production regions,0,0.3427763863000543,,,0.0,operator bare field
+high-snr_20261216_130755_531065_c0144a,8.5,legacy plane | native | frozen,region class,0,0.3427763863000543,,,0.0,operator bare field

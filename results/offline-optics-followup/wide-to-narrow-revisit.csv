@@ -1,0 +1,17 @@
+wide,revisit,revisit_model,wide_candidate,wide_extent_um,associated,association_distance_um,wide_verified_1L_overlap,revisit_verified_1L_overlap,wide_layer,revisit_layer
+02-aperture-8.5-7b6a6298,01-aperture-2.4-cbb49e64,legacy plane | native | frozen,883,36.92594160064133,False,,0.9529320987654321,,2,
+02-aperture-8.5-7b6a6298,01-aperture-2.4-cbb49e64,legacy plane | native | frozen,953,7.240380706008104,False,,0.0,,2,
+02-aperture-8.5-7b6a6298,01-aperture-2.4-cbb49e64,global shape | gain | refit,883,36.92594160064133,True,1.172113867528336,0.9529320987654321,0.9490740740740741,2,1
+02-aperture-8.5-7b6a6298,01-aperture-2.4-cbb49e64,global shape | gain | refit,953,7.240380706008104,False,,0.0,,2,
+02-aperture-8.5-7b6a6298,01-aperture-2.4-cbb49e64,local oxide | native | refit,883,36.92594160064133,True,1.1990519498534074,0.9529320987654321,0.9490740740740741,2,1
+02-aperture-8.5-7b6a6298,01-aperture-2.4-cbb49e64,local oxide | native | refit,953,7.240380706008104,False,,0.0,,2,
+02-aperture-8.5-7b6a6298,01-aperture-2.4-cbb49e64,local oxide | gain | refit,883,36.92594160064133,True,1.0682175845964708,0.9529320987654321,0.9498456790123457,2,1
+02-aperture-8.5-7b6a6298,01-aperture-2.4-cbb49e64,local oxide | gain | refit,953,7.240380706008104,True,1.421692668308392,0.0,0.0,2,2
+02-aperture-8.5-7b6a6298,03-aperture-2.4-595a33b0,legacy plane | native | frozen,883,36.92594160064133,True,5.911352864089101,0.9529320987654321,0.033179012345679014,2,1
+02-aperture-8.5-7b6a6298,03-aperture-2.4-595a33b0,legacy plane | native | frozen,953,7.240380706008104,False,,0.0,,2,
+02-aperture-8.5-7b6a6298,03-aperture-2.4-595a33b0,global shape | gain | refit,883,36.92594160064133,True,1.1389580308546352,0.9529320987654321,0.9467592592592593,2,1
+02-aperture-8.5-7b6a6298,03-aperture-2.4-595a33b0,global shape | gain | refit,953,7.240380706008104,False,,0.0,,2,
+02-aperture-8.5-7b6a6298,03-aperture-2.4-595a33b0,local oxide | native | refit,883,36.92594160064133,True,1.1590795440580786,0.9529320987654321,0.9467592592592593,2,1
+02-aperture-8.5-7b6a6298,03-aperture-2.4-595a33b0,local oxide | native | refit,953,7.240380706008104,False,,0.0,,2,
+02-aperture-8.5-7b6a6298,03-aperture-2.4-595a33b0,local oxide | gain | refit,883,36.92594160064133,True,1.1182107053543977,0.9529320987654321,0.9483024691358025,2,1
+02-aperture-8.5-7b6a6298,03-aperture-2.4-595a33b0,local oxide | gain | refit,953,7.240380706008104,True,1.4092118551194641,0.0,0.0,2,2

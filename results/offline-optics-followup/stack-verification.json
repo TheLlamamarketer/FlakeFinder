@@ -1,0 +1,441 @@
+{
+  "matrix_max_abs_field_error": 5.661048867003676e-16,
+  "cases": 240,
+  "hsu_source_rows": {
+    "1": 1973,
+    "2": 1973,
+    "3": 1973
+  },
+  "nominal_monolayer_nm": 0.7,
+  "nominal_oxide_nm": 90.0,
+  "reference": "air/WSe2/SiO2/Si",
+  "parameters": {
+    "Nominal / fold 0": {
+      "parameters": {},
+      "bounds": {},
+      "jacobian_singular_values": [],
+      "held_wavelength_nm": [
+        440.0,
+        480.0,
+        520.0,
+        600.0
+      ]
+    },
+    "Nominal / fold 1": {
+      "parameters": {},
+      "bounds": {},
+      "jacobian_singular_values": [],
+      "held_wavelength_nm": [
+        460.0,
+        500.0,
+        560.0,
+        620.0
+      ]
+    },
+    "Thickness convention / 85\u201395 nm oxide / fold 0": {
+      "parameters": {
+        "oxide": 94.99999999999999,
+        "layer_nm": 0.6000000000000002,
+        "na": 7.35699690021938e-16
+      },
+      "bounds": {
+        "oxide": [
+          85.0,
+          95.0
+        ],
+        "layer_nm": [
+          0.6,
+          0.8
+        ],
+        "na": [
+          0.0,
+          0.65
+        ]
+      },
+      "jacobian_singular_values": [
+        53.93111661992919,
+        1.6811593934222637,
+        7.494383138331549e-07
+      ],
+      "held_wavelength_nm": [
+        440.0,
+        480.0,
+        520.0,
+        600.0
+      ]
+    },
+    "Thickness convention / 85\u201395 nm oxide / fold 1": {
+      "parameters": {
+        "oxide": 94.99999999999999,
+        "layer_nm": 0.6000000000000001,
+        "na": 1.7525932241859127e-16
+      },
+      "bounds": {
+        "oxide": [
+          85.0,
+          95.0
+        ],
+        "layer_nm": [
+          0.6,
+          0.8
+        ],
+        "na": [
+          0.0,
+          0.65
+        ]
+      },
+      "jacobian_singular_values": [
+        58.88197886458467,
+        1.8269596281627134,
+        2.645275836010916e-07
+      ],
+      "held_wavelength_nm": [
+        460.0,
+        500.0,
+        560.0,
+        620.0
+      ]
+    },
+    "Oxide within 70\u2013110 nm / fold 0": {
+      "parameters": {
+        "oxide": 107.43820033835682,
+        "na": 3.261150047956815e-10
+      },
+      "bounds": {
+        "oxide": [
+          70.0,
+          110.0
+        ],
+        "na": [
+          0.0,
+          0.65
+        ]
+      },
+      "jacobian_singular_values": [
+        3.9809244574608167,
+        5.82987099581201e-07
+      ],
+      "held_wavelength_nm": [
+        440.0,
+        480.0,
+        520.0,
+        600.0
+      ]
+    },
+    "Oxide within 70\u2013110 nm / fold 1": {
+      "parameters": {
+        "oxide": 107.71700339743542,
+        "na": 1.1980939483548713e-09
+      },
+      "bounds": {
+        "oxide": [
+          70.0,
+          110.0
+        ],
+        "na": [
+          0.0,
+          0.65
+        ]
+      },
+      "jacobian_singular_values": [
+        3.3652826706788868,
+        1.4062711289396993e-06
+      ],
+      "held_wavelength_nm": [
+        460.0,
+        500.0,
+        560.0,
+        620.0
+      ]
+    },
+    "Shared residue / fold 0": {
+      "parameters": {
+        "oxide": 107.43819695787172,
+        "cover": 2.505472458511796e-12,
+        "n_cover": 1.5499507720659955,
+        "na": 2.1535318030219016e-10
+      },
+      "bounds": {
+        "oxide": [
+          70.0,
+          110.0
+        ],
+        "cover": [
+          0.0,
+          20.0
+        ],
+        "n_cover": [
+          1.33,
+          1.55
+        ],
+        "na": [
+          0.0,
+          0.65
+        ]
+      },
+      "jacobian_singular_values": [
+        4.817295009123131,
+        0.6420047011924274,
+        2.1901080024975764e-06,
+        0.0
+      ],
+      "held_wavelength_nm": [
+        440.0,
+        480.0,
+        520.0,
+        600.0
+      ]
+    },
+    "Shared residue / fold 1": {
+      "parameters": {
+        "oxide": 107.71702519148054,
+        "cover": 1.1419233022892775e-10,
+        "n_cover": 1.3300000000048422,
+        "na": 2.1460459680313712e-05
+      },
+      "bounds": {
+        "oxide": [
+          70.0,
+          110.0
+        ],
+        "cover": [
+          0.0,
+          20.0
+        ],
+        "n_cover": [
+          1.33,
+          1.55
+        ],
+        "na": [
+          0.0,
+          0.65
+        ]
+      },
+      "jacobian_singular_values": [
+        3.5790065728409886,
+        0.3933505137167164,
+        1.5640499355112654e-06,
+        0.0
+      ],
+      "held_wavelength_nm": [
+        460.0,
+        500.0,
+        560.0,
+        620.0
+      ]
+    },
+    "Flake-only residue / fold 0": {
+      "parameters": {
+        "oxide": 109.9305977612417,
+        "cover": 4.739328253737719,
+        "n_cover": 1.330000000000296,
+        "na": 0.6499999999999999
+      },
+      "bounds": {
+        "oxide": [
+          70.0,
+          110.0
+        ],
+        "cover": [
+          0.0,
+          20.0
+        ],
+        "n_cover": [
+          1.33,
+          1.55
+        ],
+        "na": [
+          0.0,
+          0.65
+        ]
+      },
+      "jacobian_singular_values": [
+        96.8062155333234,
+        26.827028699862645,
+        0.19081776840568318,
+        0.0037482246723813386
+      ],
+      "held_wavelength_nm": [
+        440.0,
+        480.0,
+        520.0,
+        600.0
+      ]
+    },
+    "Flake-only residue / fold 1": {
+      "parameters": {
+        "oxide": 107.3669110981848,
+        "cover": 8.166044160129644,
+        "n_cover": 1.3300000000000116,
+        "na": 0.6499999999999995
+      },
+      "bounds": {
+        "oxide": [
+          70.0,
+          110.0
+        ],
+        "cover": [
+          0.0,
+          20.0
+        ],
+        "n_cover": [
+          1.33,
+          1.55
+        ],
+        "na": [
+          0.0,
+          0.65
+        ]
+      },
+      "jacobian_singular_values": [
+        120.3191999130493,
+        36.75328039961505,
+        0.18712929058841285,
+        0.013015133988767934
+      ],
+      "held_wavelength_nm": [
+        460.0,
+        500.0,
+        560.0,
+        620.0
+      ]
+    },
+    "Buried gap / fold 0": {
+      "parameters": {
+        "oxide": 109.7632697777799,
+        "gap": 2.2379589633010797,
+        "n_gap": 1.499999999999981,
+        "na": 0.6499999999999999
+      },
+      "bounds": {
+        "oxide": [
+          70.0,
+          110.0
+        ],
+        "gap": [
+          0.0,
+          10.0
+        ],
+        "n_gap": [
+          1.0,
+          1.5
+        ],
+        "na": [
+          0.0,
+          0.65
+        ]
+      },
+      "jacobian_singular_values": [
+        85.00786398987331,
+        17.25269667404054,
+        0.1892847996658319,
+        0.037853417816236495
+      ],
+      "held_wavelength_nm": [
+        440.0,
+        480.0,
+        520.0,
+        600.0
+      ]
+    },
+    "Buried gap / fold 1": {
+      "parameters": {
+        "oxide": 107.58951778911282,
+        "gap": 3.6217823212399742,
+        "n_gap": 1.499999999999995,
+        "na": 0.6499999999999999
+      },
+      "bounds": {
+        "oxide": [
+          70.0,
+          110.0
+        ],
+        "gap": [
+          0.0,
+          10.0
+        ],
+        "n_gap": [
+          1.0,
+          1.5
+        ],
+        "na": [
+          0.0,
+          0.65
+        ]
+      },
+      "jacobian_singular_values": [
+        85.90402788758345,
+        26.491695986975106,
+        0.18528184956821717,
+        0.027366587232621017
+      ],
+      "held_wavelength_nm": [
+        460.0,
+        500.0,
+        560.0,
+        620.0
+      ]
+    },
+    "Wide oxide counterfactual / fold 0": {
+      "parameters": {
+        "oxide": 332.49356250695206,
+        "na": 0.6499999999999565
+      },
+      "bounds": {
+        "oxide": [
+          40.0,
+          350.0
+        ],
+        "na": [
+          0.0,
+          0.65
+        ]
+      },
+      "jacobian_singular_values": [
+        133.56570751667786,
+        0.24654497924371674
+      ],
+      "held_wavelength_nm": [
+        440.0,
+        480.0,
+        520.0,
+        600.0
+      ]
+    },
+    "Wide oxide counterfactual / fold 1": {
+      "parameters": {
+        "oxide": 309.1620778921346,
+        "na": 3.186523149435054e-07
+      },
+      "bounds": {
+        "oxide": [
+          40.0,
+          350.0
+        ],
+        "na": [
+          0.0,
+          0.65
+        ]
+      },
+      "jacobian_singular_values": [
+        3.1444942720295037,
+        4.361805996585882e-06
+      ],
+      "held_wavelength_nm": [
+        460.0,
+        500.0,
+        560.0,
+        620.0
+      ]
+    }
+  },
+  "retrospective_held_wavelength_rms_pp": {
+    "Nominal": 39.992698491768394,
+    "Thickness convention / 85\u201395 nm oxide": 26.66627906593043,
+    "Oxide within 70\u2013110 nm": 12.041136877214683,
+    "Shared residue": 12.0411380696873,
+    "Flake-only residue": 10.802108703491536,
+    "Buried gap": 10.833787284156617,
+    "Wide oxide counterfactual": 10.725722632081888
+  }
+}

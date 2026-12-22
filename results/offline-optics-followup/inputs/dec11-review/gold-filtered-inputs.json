@@ -1,0 +1,204 @@
+{
+  "visits": [
+    {
+      "visit": "440-nm/155038956",
+      "channel": "B",
+      "wavelength_nm": 440.0,
+      "observed_ratio": 1.1773423391198463,
+      "near_focus_substrate_dn": 148.40912876342722,
+      "near_focus_gold_dn": 176.8718851741491,
+      "near_focus_max_dn": 190,
+      "scene": 16,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "gain_code": 200,
+      "exposure_us": 950000,
+      "native_ceiling_fraction": 0.0
+    },
+    {
+      "visit": "500-nm/163736622",
+      "channel": "G",
+      "wavelength_nm": 500.0,
+      "observed_ratio": 0.8077741760687405,
+      "near_focus_substrate_dn": 63.50780072741833,
+      "near_focus_gold_dn": 50.871789385013244,
+      "near_focus_max_dn": 98,
+      "scene": 16,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "gain_code": 800,
+      "exposure_us": 950000,
+      "native_ceiling_fraction": 0.0
+    },
+    {
+      "visit": "520-nm/164006126",
+      "channel": "G",
+      "wavelength_nm": 520.0,
+      "observed_ratio": 0.8760562753946473,
+      "near_focus_substrate_dn": 101.76880591808553,
+      "near_focus_gold_dn": 89.15902847700927,
+      "near_focus_max_dn": 144,
+      "scene": 16,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "gain_code": 800,
+      "exposure_us": 950000,
+      "native_ceiling_fraction": 0.0
+    },
+    {
+      "visit": "540-nm/164516853",
+      "channel": "G",
+      "wavelength_nm": 540.0,
+      "observed_ratio": 1.2926784403829485,
+      "near_focus_substrate_dn": 99.97678941206462,
+      "near_focus_gold_dn": 129.07250788957253,
+      "near_focus_max_dn": 154,
+      "scene": 16,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "gain_code": 200,
+      "exposure_us": 950000,
+      "native_ceiling_fraction": 0.0
+    },
+    {
+      "visit": "560-nm/164821161",
+      "channel": "G",
+      "wavelength_nm": 560.0,
+      "observed_ratio": 2.0845186385318994,
+      "near_focus_substrate_dn": 70.78470998588513,
+      "near_focus_gold_dn": 147.05649357842918,
+      "near_focus_max_dn": 176,
+      "scene": 16,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "gain_code": 200,
+      "exposure_us": 950000,
+      "native_ceiling_fraction": 0.0
+    },
+    {
+      "visit": "580-nm/165217248",
+      "channel": "R",
+      "wavelength_nm": 580.0,
+      "observed_ratio": 3.7490694069329,
+      "near_focus_substrate_dn": 10.913002267494651,
+      "near_focus_gold_dn": 40.49239591038182,
+      "near_focus_max_dn": 55,
+      "scene": 16,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "gain_code": 200,
+      "exposure_us": 950000,
+      "native_ceiling_fraction": 0.0
+    },
+    {
+      "visit": "600-nm/154100971",
+      "channel": "R",
+      "wavelength_nm": 600.0,
+      "observed_ratio": 4.243849380857343,
+      "near_focus_substrate_dn": 12.961330178507126,
+      "near_focus_gold_dn": 54.37643754322441,
+      "near_focus_max_dn": 68,
+      "scene": 16,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "gain_code": 200,
+      "exposure_us": 300000,
+      "native_ceiling_fraction": 0.0
+    },
+    {
+      "visit": "600-nm/165527524",
+      "channel": "R",
+      "wavelength_nm": 600.0,
+      "observed_ratio": 4.277427197284174,
+      "near_focus_substrate_dn": 11.06183777820274,
+      "near_focus_gold_dn": 46.50277911267143,
+      "near_focus_max_dn": 60,
+      "scene": 16,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "gain_code": 200,
+      "exposure_us": 300000,
+      "native_ceiling_fraction": 0.0
+    },
+    {
+      "visit": "620-nm/165739518",
+      "channel": "R",
+      "wavelength_nm": 620.0,
+      "observed_ratio": 3.6771076895591035,
+      "near_focus_substrate_dn": 23.27671594307178,
+      "near_focus_gold_dn": 84.86312968133856,
+      "near_focus_max_dn": 100,
+      "scene": 16,
+      "wb": [
+        100,
+        100,
+        100
+      ],
+      "gain_code": 200,
+      "exposure_us": 950000,
+      "native_ceiling_fraction": 0.0
+    }
+  ],
+  "failures": [
+    {
+      "visit": "440-nm/155734232",
+      "band_nm": 440,
+      "channel": "B",
+      "reason": "Both native focus directions rejected"
+    },
+    {
+      "visit": "460-nm/160052809",
+      "band_nm": 460,
+      "channel": "B",
+      "reason": "Both native focus directions rejected"
+    },
+    {
+      "visit": "460-nm/160444199",
+      "band_nm": 460,
+      "channel": "B",
+      "reason": "Both native focus directions rejected"
+    },
+    {
+      "visit": "480-nm/163323795",
+      "band_nm": 480,
+      "channel": "B",
+      "reason": "Both native focus directions rejected"
+    },
+    {
+      "visit": "540-nm/164310649",
+      "band_nm": 540,
+      "channel": "G",
+      "reason": "Both native focus directions rejected"
+    },
+    {
+      "visit": "620-nm/154626606",
+      "band_nm": 620,
+      "channel": "R",
+      "reason": "Both native focus directions rejected"
+    }
+  ]
+}

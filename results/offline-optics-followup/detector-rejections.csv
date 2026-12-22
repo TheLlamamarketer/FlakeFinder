@@ -1,0 +1,7 @@
+field,aperture_mm,method,gain,reason
+01-aperture-2.4-cbb49e64,2.4,legacy plane,True,"No legacy substrate plane: {'blocks': 0, 'fraction': 0.0012044270833333334}"
+02-aperture-8.5-7b6a6298,8.5,legacy plane,False,Insufficient training support for oxide and 1L
+02-aperture-8.5-7b6a6298,8.5,global shape,False,Insufficient training support for oxide and 1L
+02-aperture-8.5-7b6a6298,8.5,local oxide,False,Insufficient training support for oxide and 1L
+03-aperture-2.4-595a33b0,2.4,legacy plane,True,"No legacy substrate plane: {'blocks': 0, 'fraction': 0.0014539930555555556}"
+high-snr_20261216_130755_531065_c0144a,8.5,local oxide,False,Insufficient training support for oxide and 1L

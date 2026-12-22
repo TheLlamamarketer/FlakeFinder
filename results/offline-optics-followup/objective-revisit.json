@@ -1,0 +1,295 @@
+{
+  "proposals_per_field": {
+    "fixed red threshold": {
+      "20": 179,
+      "50": 23,
+      "100": 7
+    },
+    "red\u2013green hysteresis": {
+      "20": 47,
+      "50": 4,
+      "100": 4
+    }
+  },
+  "pitch_um": {
+    "20": 0.24134602353360346,
+    "50": 0.10223972648865345,
+    "100": 0.050749994451761045
+  },
+  "scale_source": "20\u00d7 and 50\u00d7 stage calibration; 100\u00d7 from measured 100\u00d7 to 50\u00d7 image scale",
+  "confirmed_geometry": [
+    {
+      "method": "fixed red threshold",
+      "discovery_objective": 20,
+      "revisit_objective": 50,
+      "matched": false,
+      "overlap_iou": 0.018584255585717267,
+      "discovery": {
+        "id": 1846,
+        "center": [
+          1489.6194690265486,
+          923.1592920353983
+        ],
+        "area_um2": 6.582013047529542,
+        "extent_um": 5.5509585412728795,
+        "bbox": [
+          1483,
+          912,
+          15,
+          23
+        ],
+        "measured_rgb_contrast_pct": [
+          -6.058287620544434,
+          3.8691282272338867,
+          5.481624603271484
+        ]
+      },
+      "revisit": {
+        "id": 1258,
+        "center": [
+          1509.842668110596,
+          926.5012352363871
+        ],
+        "area_um2": 308.87456445995394,
+        "extent_um": 29.240561775754887,
+        "bbox": [
+          1355,
+          784,
+          284,
+          286
+        ],
+        "measured_rgb_contrast_pct": [
+          -5.510717391967773,
+          5.411338806152344,
+          5.714130401611328
+        ]
+      },
+      "registration": {
+        "matrix_reference_to_target": [
+          [
+            0.4016095062238417,
+            0.00014204669734753047,
+            891.8069077729606
+          ],
+          [
+            -0.00014204669734753047,
+            0.4016095062238417,
+            566.0639347913221
+          ]
+        ],
+        "pixel_scale_relative_to_reference": 0.40160953134434213,
+        "rotation_degrees": -0.020265147578127855,
+        "matches": 59,
+        "inliers": 58,
+        "inlier_rmse_target_px": 0.5428593158721924,
+        "inlier_reference_coverage": 0.4897085009201485,
+        "reference_prescale": 0.25
+      }
+    },
+    {
+      "method": "fixed red threshold",
+      "discovery_objective": 50,
+      "revisit_objective": 100,
+      "matched": true,
+      "overlap_iou": 0.4004333212966307,
+      "discovery": {
+        "id": 1258,
+        "center": [
+          1509.842668110596,
+          926.5012352363871
+        ],
+        "area_um2": 308.87456445995394,
+        "extent_um": 29.240561775754887,
+        "bbox": [
+          1355,
+          784,
+          284,
+          286
+        ],
+        "measured_rgb_contrast_pct": [
+          -5.510717391967773,
+          5.411338806152344,
+          5.714130401611328
+        ]
+      },
+      "revisit": {
+        "id": 598,
+        "center": [
+          2233.0452313911105,
+          728.7283629014148
+        ],
+        "area_um2": 745.4835248126415,
+        "extent_um": 39.28049570566305,
+        "bbox": [
+          1812,
+          333,
+          724,
+          774
+        ],
+        "measured_rgb_contrast_pct": [
+          -10.72830581665039,
+          0.3681778907775879,
+          3.2418131828308105
+        ]
+      },
+      "registration": {
+        "matrix_reference_to_target": [
+          [
+            0.4963823197126223,
+            0.00013404865479312326,
+            435.56733520086107
+          ],
+          [
+            -0.00013404865479312326,
+            0.4963823197126223,
+            536.1209295945285
+          ]
+        ],
+        "pixel_scale_relative_to_reference": 0.49638233781262386,
+        "rotation_degrees": -0.015472795217189715,
+        "matches": 93,
+        "inliers": 89,
+        "inlier_rmse_target_px": 0.7667200565338135,
+        "inlier_reference_coverage": 0.5363172873143353,
+        "reference_prescale": 0.2
+      }
+    },
+    {
+      "method": "red\u2013green hysteresis",
+      "discovery_objective": 20,
+      "revisit_objective": 50,
+      "matched": true,
+      "overlap_iou": 0.73118600258475,
+      "discovery": {
+        "id": 725,
+        "center": [
+          1510.471824387632,
+          926.5830544773123
+        ],
+        "area_um2": 435.1700838769311,
+        "extent_um": 32.34036715350286,
+        "bbox": [
+          1439,
+          855,
+          125,
+          134
+        ],
+        "measured_rgb_contrast_pct": [
+          -2.7836620807647705,
+          6.7847490310668945,
+          7.7353835105896
+        ]
+      },
+      "revisit": {
+        "id": 30,
+        "center": [
+          1541.1914762599254,
+          900.9807810727597
+        ],
+        "area_um2": 645.0522648084117,
+        "extent_um": 37.21526044186986,
+        "bbox": [
+          1356,
+          715,
+          337,
+          364
+        ],
+        "measured_rgb_contrast_pct": [
+          -4.720607280731201,
+          6.1985015869140625,
+          6.457185745239258
+        ]
+      },
+      "registration": {
+        "matrix_reference_to_target": [
+          [
+            0.4016095062238417,
+            0.00014204669734753047,
+            891.8069077729606
+          ],
+          [
+            -0.00014204669734753047,
+            0.4016095062238417,
+            566.0639347913221
+          ]
+        ],
+        "pixel_scale_relative_to_reference": 0.40160953134434213,
+        "rotation_degrees": -0.020265147578127855,
+        "matches": 59,
+        "inliers": 58,
+        "inlier_rmse_target_px": 0.5428593158721924,
+        "inlier_reference_coverage": 0.4897085009201485,
+        "reference_prescale": 0.25
+      }
+    },
+    {
+      "method": "red\u2013green hysteresis",
+      "discovery_objective": 50,
+      "revisit_objective": 100,
+      "matched": true,
+      "overlap_iou": 0.7945491023736939,
+      "discovery": {
+        "id": 30,
+        "center": [
+          1541.1914762599254,
+          900.9807810727597
+        ],
+        "area_um2": 645.0522648084117,
+        "extent_um": 37.21526044186986,
+        "bbox": [
+          1356,
+          715,
+          337,
+          364
+        ],
+        "measured_rgb_contrast_pct": [
+          -4.720607280731201,
+          6.1985015869140625,
+          6.457185745239258
+        ]
+      },
+      "revisit": {
+        "id": 26,
+        "center": [
+          2230.338151309503,
+          736.7150224324193
+        ],
+        "area_um2": 795.0888477164452,
+        "extent_um": 39.28049570566305,
+        "bbox": [
+          1817,
+          338,
+          720,
+          774
+        ],
+        "measured_rgb_contrast_pct": [
+          -10.693317413330078,
+          0.3891110420227051,
+          3.880918025970459
+        ]
+      },
+      "registration": {
+        "matrix_reference_to_target": [
+          [
+            0.4963823197126223,
+            0.00013404865479312326,
+            435.56733520086107
+          ],
+          [
+            -0.00013404865479312326,
+            0.4963823197126223,
+            536.1209295945285
+          ]
+        ],
+        "pixel_scale_relative_to_reference": 0.49638233781262386,
+        "rotation_degrees": -0.015472795217189715,
+        "matches": 93,
+        "inliers": 89,
+        "inlier_rmse_target_px": 0.7667200565338135,
+        "inlier_reference_coverage": 0.5363172873143353,
+        "reference_prescale": 0.2
+      }
+    }
+  ],
+  "scope": "Previously targeted candidate. No independent layer assignment or whole-field labels."
+}
