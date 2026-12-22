@@ -1,0 +1,4 @@
+wavelength_nm,attempt,reason,accepted_tiles,median_tile_disagreement_px
+560,540nm-b27bfaee,independent registration failed,5,2.0
+580,580nm-75c76a3f,independent registration failed,5,2.0
+620,620nm-ee8a1c95,independent registration failed,5,3.0
