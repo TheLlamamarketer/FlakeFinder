@@ -1,0 +1,161 @@
+visit,iris_mm,model,scope,rms_pp
+01-aperture-1.2-911b3a13,1.2,Gaussian,all,4.385327049084767
+01-aperture-1.2-911b3a13,1.2,Gaussian,held edges,4.487032915625302
+01-aperture-1.2-911b3a13,1.2,reference odd,all,4.467752996742188
+01-aperture-1.2-911b3a13,1.2,reference odd,held edges,4.524653170328902
+01-aperture-1.2-911b3a13,1.2,reference even,all,4.3679493525531505
+01-aperture-1.2-911b3a13,1.2,reference even,held edges,4.457121749142145
+01-aperture-1.2-911b3a13,1.2,reference full,all,4.416853348858613
+01-aperture-1.2-911b3a13,1.2,reference full,held edges,4.490105887791008
+01-aperture-1.2-911b3a13,1.2,Hsu fixed,all,6.181144331787156
+01-aperture-1.2-911b3a13,1.2,Hsu fixed,held edges,5.935821576172511
+01-aperture-1.2-911b3a13,1.2,amplitude only,all,4.367902592241456
+01-aperture-1.2-911b3a13,1.2,amplitude only,held edges,4.457100276008281
+01-aperture-1.2-911b3a13,1.2,constant radians,all,4.479696823639661
+01-aperture-1.2-911b3a13,1.2,constant radians,held edges,4.532948050777074
+01-aperture-1.2-911b3a13,1.2,gold NA,all,4.384032385330747
+01-aperture-1.2-911b3a13,1.2,gold NA,held edges,4.482369829788776
+01-aperture-1.2-911b3a13,1.2,gold fill,all,4.403261693593297
+01-aperture-1.2-911b3a13,1.2,gold fill,held edges,4.486824121688941
+01-aperture-1.2-911b3a13,1.2,gold iris law,all,4.463453292275203
+01-aperture-1.2-911b3a13,1.2,gold iris law,held edges,4.524770076330691
+01-aperture-1.2-911b3a13,1.2,gold off-axis source,all,4.451845692868599
+01-aperture-1.2-911b3a13,1.2,gold off-axis source,held edges,4.5146041770244665
+01-aperture-1.2-911b3a13,1.2,gold annular source,all,4.518644946031783
+01-aperture-1.2-911b3a13,1.2,gold annular source,held edges,4.557487705890084
+01-aperture-1.2-911b3a13,1.2,gold elliptical pupil,all,4.46122070576667
+01-aperture-1.2-911b3a13,1.2,gold elliptical pupil,held edges,4.515647208617535
+01-aperture-1.2-911b3a13,1.2,gold spherical,all,6.870393244041744
+01-aperture-1.2-911b3a13,1.2,gold spherical,held edges,6.837694830953246
+01-aperture-1.2-911b3a13,1.2,gold astigmatism,all,4.757367803489216
+01-aperture-1.2-911b3a13,1.2,gold astigmatism,held edges,4.668786944740162
+01-aperture-1.2-911b3a13,1.2,gold chromatic,all,4.466842174483806
+01-aperture-1.2-911b3a13,1.2,gold chromatic,held edges,4.520353969063431
+01-aperture-1.2-911b3a13,1.2,finite 1 px ramp,all,4.471380025480149
+01-aperture-1.2-911b3a13,1.2,finite 1 px ramp,held edges,4.526109795947517
+01-aperture-1.2-911b3a13,1.2,finite 3 px ramp,all,4.498207674566926
+01-aperture-1.2-911b3a13,1.2,finite 3 px ramp,held edges,4.5376258129095595
+01-aperture-1.2-911b3a13,1.2,red tail 10%,all,4.466362281002931
+01-aperture-1.2-911b3a13,1.2,red tail 10%,held edges,4.52297359785859
+01-aperture-1.2-911b3a13,1.2,red tail 25%,all,4.464198078772501
+01-aperture-1.2-911b3a13,1.2,red tail 25%,held edges,4.520401268511345
+03-aperture-1.2-a5c62637,1.2,Gaussian,all,4.600234950518197
+03-aperture-1.2-a5c62637,1.2,Gaussian,held edges,5.045714225350718
+03-aperture-1.2-a5c62637,1.2,reference odd,all,4.683969280141832
+03-aperture-1.2-a5c62637,1.2,reference odd,held edges,5.080927113032911
+03-aperture-1.2-a5c62637,1.2,reference even,all,4.576841498186427
+03-aperture-1.2-a5c62637,1.2,reference even,held edges,5.005356645439929
+03-aperture-1.2-a5c62637,1.2,reference full,all,4.6315302094176
+03-aperture-1.2-a5c62637,1.2,reference full,held edges,5.044548403106794
+03-aperture-1.2-a5c62637,1.2,Hsu fixed,all,6.376272501153132
+03-aperture-1.2-a5c62637,1.2,Hsu fixed,held edges,6.4294018332071685
+03-aperture-1.2-a5c62637,1.2,amplitude only,all,4.576844598087435
+03-aperture-1.2-a5c62637,1.2,amplitude only,held edges,5.005384125431589
+03-aperture-1.2-a5c62637,1.2,constant radians,all,4.696567439769748
+03-aperture-1.2-a5c62637,1.2,constant radians,held edges,5.089422439935058
+03-aperture-1.2-a5c62637,1.2,gold NA,all,4.606496815971635
+03-aperture-1.2-a5c62637,1.2,gold NA,held edges,5.049329425927175
+03-aperture-1.2-a5c62637,1.2,gold fill,all,4.620535277700224
+03-aperture-1.2-a5c62637,1.2,gold fill,held edges,5.045455143029899
+03-aperture-1.2-a5c62637,1.2,gold iris law,all,4.681318582563986
+03-aperture-1.2-a5c62637,1.2,gold iris law,held edges,5.083537213560104
+03-aperture-1.2-a5c62637,1.2,gold off-axis source,all,4.669107277662335
+03-aperture-1.2-a5c62637,1.2,gold off-axis source,held edges,5.072681159808416
+03-aperture-1.2-a5c62637,1.2,gold annular source,all,4.734180653624405
+03-aperture-1.2-a5c62637,1.2,gold annular source,held edges,5.112490864279836
+03-aperture-1.2-a5c62637,1.2,gold elliptical pupil,all,4.678328288600927
+03-aperture-1.2-a5c62637,1.2,gold elliptical pupil,held edges,5.0763260531701295
+03-aperture-1.2-a5c62637,1.2,gold spherical,all,6.999837720168049
+03-aperture-1.2-a5c62637,1.2,gold spherical,held edges,7.242258787843916
+03-aperture-1.2-a5c62637,1.2,gold astigmatism,all,4.950559561161831
+03-aperture-1.2-a5c62637,1.2,gold astigmatism,held edges,5.2016957473298335
+03-aperture-1.2-a5c62637,1.2,gold chromatic,all,4.684256482103579
+03-aperture-1.2-a5c62637,1.2,gold chromatic,held edges,5.077145094157734
+03-aperture-1.2-a5c62637,1.2,finite 1 px ramp,all,4.687168769595587
+03-aperture-1.2-a5c62637,1.2,finite 1 px ramp,held edges,5.0816602573976475
+03-aperture-1.2-a5c62637,1.2,finite 3 px ramp,all,4.71103678266123
+03-aperture-1.2-a5c62637,1.2,finite 3 px ramp,held edges,5.088220373660591
+03-aperture-1.2-a5c62637,1.2,red tail 10%,all,4.68210655923625
+03-aperture-1.2-a5c62637,1.2,red tail 10%,held edges,5.078495828441126
+03-aperture-1.2-a5c62637,1.2,red tail 25%,all,4.679226596824623
+03-aperture-1.2-a5c62637,1.2,red tail 25%,held edges,5.074785905557047
+01-aperture-2-1bcae8d2,2.0,Gaussian,all,3.751977744963404
+01-aperture-2-1bcae8d2,2.0,Gaussian,held edges,3.6179204790244954
+01-aperture-2-1bcae8d2,2.0,reference odd,all,3.598681749485722
+01-aperture-2-1bcae8d2,2.0,reference odd,held edges,3.4763611917464385
+01-aperture-2-1bcae8d2,2.0,reference even,all,3.7828371793402567
+01-aperture-2-1bcae8d2,2.0,reference even,held edges,3.6358730054826514
+01-aperture-2-1bcae8d2,2.0,reference full,all,3.585819008641988
+01-aperture-2-1bcae8d2,2.0,reference full,held edges,3.455583218722959
+01-aperture-2-1bcae8d2,2.0,Hsu fixed,all,5.696403835496543
+01-aperture-2-1bcae8d2,2.0,Hsu fixed,held edges,5.646560820106879
+01-aperture-2-1bcae8d2,2.0,amplitude only,all,3.780278815544468
+01-aperture-2-1bcae8d2,2.0,amplitude only,held edges,3.633414784415492
+01-aperture-2-1bcae8d2,2.0,constant radians,all,3.5801278147024282
+01-aperture-2-1bcae8d2,2.0,constant radians,held edges,3.4627055379949594
+01-aperture-2-1bcae8d2,2.0,gold NA,all,3.5932708050216307
+01-aperture-2-1bcae8d2,2.0,gold NA,held edges,3.477293755994803
+01-aperture-2-1bcae8d2,2.0,gold fill,all,3.586558841348033
+01-aperture-2-1bcae8d2,2.0,gold fill,held edges,3.4755427526013385
+01-aperture-2-1bcae8d2,2.0,gold iris law,all,3.598681749485722
+01-aperture-2-1bcae8d2,2.0,gold iris law,held edges,3.4763611917464385
+01-aperture-2-1bcae8d2,2.0,gold off-axis source,all,3.5797997662680023
+01-aperture-2-1bcae8d2,2.0,gold off-axis source,held edges,3.455839987162218
+01-aperture-2-1bcae8d2,2.0,gold annular source,all,3.616403981799409
+01-aperture-2-1bcae8d2,2.0,gold annular source,held edges,3.484522708525702
+01-aperture-2-1bcae8d2,2.0,gold elliptical pupil,all,3.593598198614956
+01-aperture-2-1bcae8d2,2.0,gold elliptical pupil,held edges,3.4402314627111865
+01-aperture-2-1bcae8d2,2.0,gold spherical,all,4.019228662910147
+01-aperture-2-1bcae8d2,2.0,gold spherical,held edges,3.8111540376527695
+01-aperture-2-1bcae8d2,2.0,gold astigmatism,all,3.7780754884979744
+01-aperture-2-1bcae8d2,2.0,gold astigmatism,held edges,3.560199991664167
+01-aperture-2-1bcae8d2,2.0,gold chromatic,all,3.5960830902800827
+01-aperture-2-1bcae8d2,2.0,gold chromatic,held edges,3.471506800421739
+01-aperture-2-1bcae8d2,2.0,finite 1 px ramp,all,3.5999593842601856
+01-aperture-2-1bcae8d2,2.0,finite 1 px ramp,held edges,3.477562260257435
+01-aperture-2-1bcae8d2,2.0,finite 3 px ramp,all,3.610229115539209
+01-aperture-2-1bcae8d2,2.0,finite 3 px ramp,held edges,3.487375677227279
+01-aperture-2-1bcae8d2,2.0,red tail 10%,all,3.59926641597528
+01-aperture-2-1bcae8d2,2.0,red tail 10%,held edges,3.4767980248274326
+01-aperture-2-1bcae8d2,2.0,red tail 25%,all,3.600193437681959
+01-aperture-2-1bcae8d2,2.0,red tail 25%,held edges,3.4774994254951443
+03-aperture-2.4-0ba69401,2.4,Gaussian,all,2.8241238976616954
+03-aperture-2.4-0ba69401,2.4,Gaussian,held edges,2.7249089039030903
+03-aperture-2.4-0ba69401,2.4,reference odd,all,2.5716446734787133
+03-aperture-2.4-0ba69401,2.4,reference odd,held edges,2.4763037350789565
+03-aperture-2.4-0ba69401,2.4,reference even,all,2.8245300326207947
+03-aperture-2.4-0ba69401,2.4,reference even,held edges,2.711748321271403
+03-aperture-2.4-0ba69401,2.4,reference full,all,2.6017506732730418
+03-aperture-2.4-0ba69401,2.4,reference full,held edges,2.4995461687693856
+03-aperture-2.4-0ba69401,2.4,Hsu fixed,all,4.05451805035539
+03-aperture-2.4-0ba69401,2.4,Hsu fixed,held edges,4.064578854375642
+03-aperture-2.4-0ba69401,2.4,amplitude only,all,2.8222470584153916
+03-aperture-2.4-0ba69401,2.4,amplitude only,held edges,2.709509029501538
+03-aperture-2.4-0ba69401,2.4,constant radians,all,2.547346972286695
+03-aperture-2.4-0ba69401,2.4,constant radians,held edges,2.4572318739736194
+03-aperture-2.4-0ba69401,2.4,gold NA,all,2.596002952162913
+03-aperture-2.4-0ba69401,2.4,gold NA,held edges,2.5135581185599047
+03-aperture-2.4-0ba69401,2.4,gold fill,all,2.5956026420828606
+03-aperture-2.4-0ba69401,2.4,gold fill,held edges,2.52472306936441
+03-aperture-2.4-0ba69401,2.4,gold iris law,all,2.589890966917232
+03-aperture-2.4-0ba69401,2.4,gold iris law,held edges,2.4873305254593143
+03-aperture-2.4-0ba69401,2.4,gold off-axis source,all,2.55623153264441
+03-aperture-2.4-0ba69401,2.4,gold off-axis source,held edges,2.4532023035400363
+03-aperture-2.4-0ba69401,2.4,gold annular source,all,2.5893605927968406
+03-aperture-2.4-0ba69401,2.4,gold annular source,held edges,2.474811561251595
+03-aperture-2.4-0ba69401,2.4,gold elliptical pupil,all,2.5708996391311714
+03-aperture-2.4-0ba69401,2.4,gold elliptical pupil,held edges,2.4445913085320625
+03-aperture-2.4-0ba69401,2.4,gold spherical,all,2.477978438139943
+03-aperture-2.4-0ba69401,2.4,gold spherical,held edges,2.410941482907167
+03-aperture-2.4-0ba69401,2.4,gold astigmatism,all,2.674005399787509
+03-aperture-2.4-0ba69401,2.4,gold astigmatism,held edges,2.519495573767705
+03-aperture-2.4-0ba69401,2.4,gold chromatic,all,2.5649708964694105
+03-aperture-2.4-0ba69401,2.4,gold chromatic,held edges,2.469987484404536
+03-aperture-2.4-0ba69401,2.4,finite 1 px ramp,all,2.5707955953674415
+03-aperture-2.4-0ba69401,2.4,finite 1 px ramp,held edges,2.475526505979269
+03-aperture-2.4-0ba69401,2.4,finite 3 px ramp,all,2.565862643369102
+03-aperture-2.4-0ba69401,2.4,finite 3 px ramp,held edges,2.4712732802198514
+03-aperture-2.4-0ba69401,2.4,red tail 10%,all,2.5729024068167425
+03-aperture-2.4-0ba69401,2.4,red tail 10%,held edges,2.4771111471114504
+03-aperture-2.4-0ba69401,2.4,red tail 25%,all,2.574882336170459
+03-aperture-2.4-0ba69401,2.4,red tail 25%,held edges,2.4784071197887876
