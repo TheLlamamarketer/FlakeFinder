@@ -1,0 +1,35 @@
+day,run,attempt,nominal_label,wavelength_nm,wavelength_evidence,archived_state,camera_use,light_levels,returns,dark_levels,archived_frame_files
+2026-12-16,filter_reflectance_50x_20261216_175452_349034_e96d0d,460nm-dbbf4c48,460nm,460,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,4,31
+2026-12-16,filter_reflectance_50x_20261216_175452_349034_e96d0d,500nm-e89f115c,500nm,500,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,4,31
+2026-12-16,filter_reflectance_50x_20261216_175452_349034_e96d0d,540nm-b27bfaee,540nm,560,Documented filter correction from operator note,complete,optical audit only,4,1,4,31
+2026-12-16,filter_reflectance_50x_20261216_175452_349034_e96d0d,580nm-75c76a3f,580nm,580,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,4,31
+2026-12-16,filter_reflectance_50x_20261216_175452_349034_e96d0d,620nm-ee8a1c95,620nm,620,Nominal label; passband and physical marking not independently verified,running,optical audit only,4,1,4,31
+2026-12-17,Gold cross 440 nm 50x 2.4 mm - 163628,440nm-b0e99f5e,440nm,440,Nominal label; passband and physical marking not independently verified,no_common_usable_exposure,optical audit only,0,0,0,0
+2026-12-17,Gold cross spectrum 50x 2.4 mm - 161144,440nm-db25922e,440nm,440,Nominal label; passband and physical marking not independently verified,no_common_usable_exposure,optical audit only,0,0,0,0
+2026-12-17,Gold cross spectrum 50x 2.4 mm - 161144,460nm-18dbb28b,460nm,460,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,0,15
+2026-12-17,Gold cross spectrum 50x 2.4 mm - 161144,480nm-a00f2656,480nm,480,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,0,15
+2026-12-17,Gold cross spectrum 50x 2.4 mm - 161144,500nm-141ea74e,500nm,500,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,0,15
+2026-12-17,Gold cross spectrum 50x 2.4 mm - 161144,520nm-397baa8d,520nm,520,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,0,15
+2026-12-17,Gold cross spectrum 50x 2.4 mm - 161144,540nm-5e5fa589,540nm,540,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,0,15
+2026-12-17,Gold cross spectrum 50x 2.4 mm - 161144,560nm-919b26df,560nm,560,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,0,15
+2026-12-17,Gold cross spectrum 50x 2.4 mm - 161144,580nm-1fb12fa8,580nm,580,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,0,15
+2026-12-17,Gold cross spectrum 50x 2.4 mm - 161144,600nm-562d0dbf,600nm,600,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,0,15
+2026-12-17,Gold cross spectrum 50x 2.4 mm - 161144,620nm-ae84587d,620nm,620,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,0,15
+2026-12-17,WSe2 monolayer 50x 2.4 mm - 154859,500nm-9a598fb2,500nm,500,Nominal label; passband and physical marking not independently verified,complete,optical audit only; detector validation field,1,1,0,4
+2026-12-17,WSe2 monolayer 50x 2.4 mm - 154859,560nm-e5b43491,560nm,560,Nominal label; passband and physical marking not independently verified,running,optical audit only; detector validation field,0,0,0,0
+2026-12-17,WSe2 monolayer 50x 2.4 mm - 154859,560nm-260142c9,560nm,560,Nominal label; passband and physical marking not independently verified,running,optical audit only; detector validation field,0,0,0,0
+2026-12-17,WSe2 monolayer 50x 2.4 mm - 154859,560nm-11093b0f,560nm,560,Nominal label; passband and physical marking not independently verified,complete,optical audit only; detector validation field,1,1,0,4
+2026-12-17,WSe2 monolayer 50x 2.4 mm - 154859,620nm-e530e389,620nm,620,Nominal label; passband and physical marking not independently verified,complete,optical audit only; detector validation field,1,1,0,4
+2026-12-17,WSe2 monolayer 50x 2.4 mm - 154859,460nm-15f5aa70,460nm,460,Nominal label; passband and physical marking not independently verified,complete,optical audit only; detector validation field,1,1,0,4
+2026-12-17,WSe2 monolayer 50x 2.4 mm - 154859,580nm-093bc51b,580nm,,Suspect: oxide RGB signature matches the same-field 560 nm group,complete,optical audit only; detector validation field,1,1,0,4
+2026-12-17,WSe2 monolayer 50x 2.4 mm - 154859,440nm-aa3b8a48,440nm,440,Nominal label; passband and physical marking not independently verified,complete,optical audit only; detector validation field,1,1,0,4
+2026-12-17,WSe2 monolayer 50x 2.4 mm - 154859,480nm-6d0f4d5c,480nm,480,Nominal label; passband and physical marking not independently verified,complete,optical audit only; detector validation field,1,1,0,4
+2026-12-17,WSe2 monolayer 50x 2.4 mm - 154859,520nm-61cc64f5,520nm,520,Nominal label; passband and physical marking not independently verified,complete,optical audit only; detector validation field,1,1,0,4
+2026-12-17,WSe2 monolayer 50x 2.4 mm - 154859,540nm-0f8861f2,540nm,,Suspect: oxide RGB signature matches the same-field 560 nm group,complete,optical audit only; detector validation field,1,1,0,4
+2026-12-17,WSe2 monolayer 50x 2.4 mm - 154859,600nm-503c5d0c,600nm,600,Nominal label; passband and physical marking not independently verified,complete,optical audit only; detector validation field,1,1,0,4
+2026-12-17,WSe2 terraces 50x 2.4 mm - 151031,440nm-b368a28c,440nm,440,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,0,15
+2026-12-17,WSe2 terraces 50x 2.4 mm - 151031,480nm-309cdf2a,480nm,480,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,0,15
+2026-12-17,WSe2 terraces 50x 2.4 mm - 151031,520nm-1c5b7818,520nm,520,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,0,15
+2026-12-17,WSe2 terraces 50x 2.4 mm - 151031,560nm-04bb3f7d,560nm,560,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,0,15
+2026-12-17,WSe2 terraces 50x 2.4 mm - 151031,600nm-466fd5e3,600nm,600,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,0,15
+2026-12-17,WSe2 terraces 540 nm 50x 2.4 mm - 153524,540nm-3f3a7591,540nm,540,Nominal label; passband and physical marking not independently verified,complete,optical audit only,4,1,0,15

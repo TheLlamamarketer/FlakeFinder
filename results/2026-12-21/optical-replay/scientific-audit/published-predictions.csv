@@ -1,0 +1,368 @@
+task,model,aperture,layer,channel,split,measured,predicted,predicted_minus_measured,units,wavelength_nm,tile_y,tile_x,pixels,tile_rms_dn
+interior relative RGB,Nominal 90 nm,1.2 mm,1,R,fixed forward comparator,-9.359264957237013,-49.19462329273308,-39.83535833549607,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,1.2 mm,1,G,fixed forward comparator,2.6031771869449827,-51.17885821323739,-53.78203540018237,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,1.2 mm,1,B,fixed forward comparator,3.09263228249248,-21.33161248712766,-24.42424476962014,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,1.2 mm,2,R,fixed forward comparator,-1.8046288417507217,-60.59122001887387,-58.78659117712315,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,1.2 mm,2,G,fixed forward comparator,7.553619653636967,-60.418489585640565,-67.97210923927753,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,1.2 mm,2,B,fixed forward comparator,2.534865774112549,-29.722147479456506,-32.257013253569056,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,1.2 mm,1,R,fit,-9.359264957237013,-8.025920571161771,1.3333443860752414,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,1.2 mm,1,G,fit,2.6031771869449827,-2.4342462741754556,-5.037423461120438,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,1.2 mm,1,B,fit,3.09263228249248,5.163810549081438,2.0711782665889578,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,1.2 mm,2,R,fit,-1.8046288417507217,1.8822194323499408,3.6868482741006625,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,1.2 mm,2,G,fit,7.553619653636967,2.381783515057778,-5.171836138579189,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,1.2 mm,2,B,fit,2.534865774112549,7.210736366890647,4.6758705927780975,percentage points,,,,,
+interior relative RGB,Empirical log iris,1.2 mm,1,R,fit,-9.359264957237013,-9.35926495723701,3.552713678800501e-15,percentage points,,,,,
+interior relative RGB,Empirical log iris,1.2 mm,1,G,fit,2.6031771869449827,2.603177186944982,-8.881784197001252e-16,percentage points,,,,,
+interior relative RGB,Empirical log iris,1.2 mm,1,B,fit,3.09263228249248,3.0926322824924783,-1.7763568394002505e-15,percentage points,,,,,
+interior relative RGB,Empirical log iris,1.2 mm,2,R,fit,-1.8046288417507217,-1.80462884175072,1.7763568394002505e-15,percentage points,,,,,
+interior relative RGB,Empirical log iris,1.2 mm,2,G,fit,7.553619653636967,7.553619653636963,-4.440892098500626e-15,percentage points,,,,,
+interior relative RGB,Empirical log iris,1.2 mm,2,B,fit,2.534865774112549,2.534865774112548,-8.881784197001252e-16,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,1.2 mm repeat,1,R,fixed forward comparator,-9.391767460921585,-49.19462329273308,-39.80285583181149,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,1.2 mm repeat,1,G,fixed forward comparator,2.608971738897514,-51.17885821323739,-53.787829952134906,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,1.2 mm repeat,1,B,fixed forward comparator,3.1448150292530785,-21.33161248712766,-24.47642751638074,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,1.2 mm repeat,2,R,fixed forward comparator,-1.9030748585423307,-60.59122001887387,-58.68814516033154,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,1.2 mm repeat,2,G,fixed forward comparator,7.5240611383744715,-60.418489585640565,-67.94255072401504,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,1.2 mm repeat,2,B,fixed forward comparator,2.512384941040313,-29.722147479456506,-32.23453242049682,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,1.2 mm repeat,1,R,retrospective holdout,-9.391767460921585,-8.025920571161771,1.3658468897598137,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,1.2 mm repeat,1,G,retrospective holdout,2.608971738897514,-2.4342462741754556,-5.04321801307297,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,1.2 mm repeat,1,B,retrospective holdout,3.1448150292530785,5.163810549081438,2.0189955198283593,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,1.2 mm repeat,2,R,retrospective holdout,-1.9030748585423307,1.8822194323499408,3.7852942908922715,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,1.2 mm repeat,2,G,retrospective holdout,7.5240611383744715,2.381783515057778,-5.142277623316693,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,1.2 mm repeat,2,B,retrospective holdout,2.512384941040313,7.210736366890647,4.698351425850333,percentage points,,,,,
+interior relative RGB,Empirical log iris,1.2 mm repeat,1,R,retrospective holdout,-9.391767460921585,-9.35926495723701,0.032502503684575856,percentage points,,,,,
+interior relative RGB,Empirical log iris,1.2 mm repeat,1,G,retrospective holdout,2.608971738897514,2.603177186944982,-0.005794551952532423,percentage points,,,,,
+interior relative RGB,Empirical log iris,1.2 mm repeat,1,B,retrospective holdout,3.1448150292530785,3.0926322824924783,-0.052182746760600196,percentage points,,,,,
+interior relative RGB,Empirical log iris,1.2 mm repeat,2,R,retrospective holdout,-1.9030748585423307,-1.80462884175072,0.0984460167916108,percentage points,,,,,
+interior relative RGB,Empirical log iris,1.2 mm repeat,2,G,retrospective holdout,7.5240611383744715,7.553619653636963,0.029558515262491092,percentage points,,,,,
+interior relative RGB,Empirical log iris,1.2 mm repeat,2,B,retrospective holdout,2.512384941040313,2.534865774112548,0.02248083307223503,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,2.0 mm,1,R,fixed forward comparator,-11.61128600570256,-49.19462329273308,-37.58333728703052,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,2.0 mm,1,G,fixed forward comparator,1.2042625192830059,-51.17885821323739,-52.383120732520396,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,2.0 mm,1,B,fixed forward comparator,2.5332582332820763,-21.33161248712766,-23.864870720409737,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,2.0 mm,2,R,fixed forward comparator,-5.284585996067936,-60.59122001887387,-55.30663402280593,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,2.0 mm,2,G,fixed forward comparator,5.181284665090091,-60.418489585640565,-65.59977425073066,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,2.0 mm,2,B,fixed forward comparator,1.7584233892723677,-29.722147479456506,-31.480570868728876,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,2.0 mm,1,R,fit,-11.61128600570256,-8.585623396108055,3.025662609594505,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,2.0 mm,1,G,fit,1.2042625192830059,-3.0297993531277156,-4.234061872410722,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,2.0 mm,1,B,fit,2.5332582332820763,4.997508658192307,2.4642504249102304,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,2.0 mm,2,R,fit,-5.284585996067936,-3.087100722625069,2.1974852734428674,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,2.0 mm,2,G,fit,5.181284665090091,-1.3879959827627575,-6.569280647852849,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,2.0 mm,2,B,fit,1.7584233892723677,5.916790976743935,4.1583675874715675,percentage points,,,,,
+interior relative RGB,Empirical log iris,2.0 mm,1,R,fit,-11.61128600570256,-11.611286005702555,5.329070518200751e-15,percentage points,,,,,
+interior relative RGB,Empirical log iris,2.0 mm,1,G,fit,1.2042625192830059,1.2042625192830054,-4.440892098500626e-16,percentage points,,,,,
+interior relative RGB,Empirical log iris,2.0 mm,1,B,fit,2.5332582332820763,2.533258233282075,-1.3322676295501878e-15,percentage points,,,,,
+interior relative RGB,Empirical log iris,2.0 mm,2,R,fit,-5.284585996067936,-5.284585996067934,2.6645352591003757e-15,percentage points,,,,,
+interior relative RGB,Empirical log iris,2.0 mm,2,G,fit,5.181284665090091,5.181284665090088,-3.552713678800501e-15,percentage points,,,,,
+interior relative RGB,Empirical log iris,2.0 mm,2,B,fit,1.7584233892723677,1.7584233892723669,-8.881784197001252e-16,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,2.4 mm,1,R,fixed forward comparator,-13.450139459793675,-49.19462329273308,-35.7444838329394,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,2.4 mm,1,G,fixed forward comparator,-0.35877602174326784,-51.17885821323739,-50.82008219149412,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,2.4 mm,1,B,fixed forward comparator,1.9580485568827966,-21.33161248712766,-23.289661044010458,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,2.4 mm,2,R,fixed forward comparator,-8.191369298894669,-60.59122001887387,-52.3998507199792,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,2.4 mm,2,G,fixed forward comparator,2.882041554104986,-60.418489585640565,-63.30053113974555,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,2.4 mm,2,B,fixed forward comparator,0.6715462789259163,-29.722147479456506,-30.393693758382422,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,2.4 mm,1,R,retrospective holdout,-13.450139459793675,-9.002037796585793,4.448101663207883,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,2.4 mm,1,G,retrospective holdout,-0.35877602174326784,-3.4879378884654977,-3.12916186672223,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,2.4 mm,1,B,retrospective holdout,1.9580485568827966,4.856306185294756,2.89825762841196,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,2.4 mm,2,R,retrospective holdout,-8.191369298894669,-6.8459817440066235,1.3453875548880454,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,2.4 mm,2,G,retrospective holdout,2.882041554104986,-4.301734940634361,-7.183776494739347,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,2.4 mm,2,B,retrospective holdout,0.6715462789259163,4.865934364150082,4.1943880852241655,percentage points,,,,,
+interior relative RGB,Empirical log iris,2.4 mm,1,R,retrospective holdout,-13.450139459793675,-12.415067109050426,1.035072350743249,percentage points,,,,,
+interior relative RGB,Empirical log iris,2.4 mm,1,G,retrospective holdout,-0.35877602174326784,0.7049682627621761,1.063744284505444,percentage points,,,,,
+interior relative RGB,Empirical log iris,2.4 mm,1,B,retrospective holdout,1.9580485568827966,2.3336089934293405,0.3755604365465439,percentage points,,,,,
+interior relative RGB,Empirical log iris,2.4 mm,2,R,retrospective holdout,-8.191369298894669,-6.52663646580323,1.6647328330914393,percentage points,,,,,
+interior relative RGB,Empirical log iris,2.4 mm,2,G,retrospective holdout,2.882041554104986,4.334561657814368,1.4525201037093822,percentage points,,,,,
+interior relative RGB,Empirical log iris,2.4 mm,2,B,retrospective holdout,0.6715462789259163,1.4812991069757484,0.8097528280498321,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,4.0 mm,1,R,fixed forward comparator,-17.942719254975014,-49.19462329273308,-31.251904037758063,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,4.0 mm,1,G,clipped/unscored,,-51.17885821323739,,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,4.0 mm,1,B,fixed forward comparator,0.11747074485226605,-21.33161248712766,-21.449083231979927,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,4.0 mm,2,R,fixed forward comparator,-16.658501088365174,-60.59122001887387,-43.9327189305087,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,4.0 mm,2,G,clipped/unscored,,-60.418489585640565,,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,4.0 mm,2,B,fixed forward comparator,0.03632462341158771,-29.722147479456506,-29.758472102868094,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,4.0 mm,1,R,retrospective holdout,-17.942719254975014,-10.147462305294297,7.7952569496807165,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,4.0 mm,1,G,clipped/unscored,,-4.821323847049486,,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,4.0 mm,1,B,retrospective holdout,0.11747074485226605,4.3757695013560305,4.258298756503764,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,4.0 mm,2,R,retrospective holdout,-16.658501088365174,-17.417346802642818,-0.7588457142776441,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,4.0 mm,2,G,clipped/unscored,,-12.761651859665301,,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,4.0 mm,2,B,retrospective holdout,0.03632462341158771,1.5520223361622287,1.515697712750641,percentage points,,,,,
+interior relative RGB,Empirical log iris,4.0 mm,1,R,retrospective holdout,-17.942719254975014,-14.667088157515973,3.2756310974590406,percentage points,,,,,
+interior relative RGB,Empirical log iris,4.0 mm,1,G,clipped/unscored,,-0.6939464048998006,,percentage points,,,,,
+interior relative RGB,Empirical log iris,4.0 mm,1,B,retrospective holdout,0.11747074485226605,1.774234944218937,1.6567641993666709,percentage points,,,,,
+interior relative RGB,Empirical log iris,4.0 mm,2,R,retrospective holdout,-16.658501088365174,-10.006593620120443,6.6519074682447314,percentage points,,,,,
+interior relative RGB,Empirical log iris,4.0 mm,2,G,clipped/unscored,,1.9622266692674926,,percentage points,,,,,
+interior relative RGB,Empirical log iris,4.0 mm,2,B,retrospective holdout,0.03632462341158771,0.7048567221355672,0.6685320987239795,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,8.5 mm,1,R,fixed forward comparator,-18.06344740730993,-49.19462329273308,-31.131175885423147,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,8.5 mm,1,G,fixed forward comparator,-4.998901204128458,-51.17885821323739,-46.17995700910893,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,8.5 mm,1,B,fixed forward comparator,-0.48998064480242354,-21.33161248712766,-20.84163184232524,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,8.5 mm,2,R,fixed forward comparator,-16.76734246567634,-60.59122001887387,-43.82387755319753,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,8.5 mm,2,G,fixed forward comparator,-4.081979975696026,-60.418489585640565,-56.33650960994454,percentage points,,,,,
+interior relative RGB,Nominal 90 nm,8.5 mm,2,B,fixed forward comparator,-2.6776781635398206,-29.722147479456506,-27.044469315916686,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,8.5 mm,1,R,retrospective holdout,-18.06344740730993,-10.147462305294297,7.915985102015632,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,8.5 mm,1,G,retrospective holdout,-4.998901204128458,-4.821323847049486,0.17757735707897204,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,8.5 mm,1,B,retrospective holdout,-0.48998064480242354,4.3757695013560305,4.8657501461584545,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,8.5 mm,2,R,retrospective holdout,-16.76734246567634,-17.417346802642818,-0.6500043369664787,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,8.5 mm,2,G,retrospective holdout,-4.081979975696026,-12.761651859665301,-8.679671883969275,percentage points,,,,,
+interior relative RGB,Layer-specific dielectric,8.5 mm,2,B,retrospective holdout,-2.6776781635398206,1.5520223361622287,4.22970049970205,percentage points,,,,,
+interior relative RGB,Empirical log iris,8.5 mm,1,R,retrospective holdout,-18.06344740730993,-17.990159447825892,0.07328795948403766,percentage points,,,,,
+interior relative RGB,Empirical log iris,8.5 mm,1,G,retrospective holdout,-4.998901204128458,-2.7581780748783853,2.240723129250073,percentage points,,,,,
+interior relative RGB,Empirical log iris,8.5 mm,1,B,retrospective holdout,-0.48998064480242354,0.9488253217191593,1.4388059665215829,percentage points,,,,,
+interior relative RGB,Empirical log iris,8.5 mm,2,R,retrospective holdout,-16.76734246567634,-15.141601447378351,1.6257410182979886,percentage points,,,,,
+interior relative RGB,Empirical log iris,8.5 mm,2,G,retrospective holdout,-4.081979975696026,-1.5383792850193698,2.543600690676656,percentage points,,,,,
+interior relative RGB,Empirical log iris,8.5 mm,2,B,retrospective holdout,-2.6776781635398206,-0.44085787915566765,2.236820284384153,percentage points,,,,,
+monolayer narrowband contrast,Nominal 90 nm,2.4 mm,1,B,fixed forward comparator,2.188611,-17.194282206931966,-19.382893206931968,percentage points,440,,,,
+monolayer narrowband contrast,Nominal 90 nm,2.4 mm,1,B,fixed forward comparator,6.6946983,-16.526672373616258,-23.221370673616256,percentage points,460,,,,
+monolayer narrowband contrast,Nominal 90 nm,2.4 mm,1,B,fixed forward comparator,3.438723,-25.85675296556198,-29.29547596556198,percentage points,480,,,,
+monolayer narrowband contrast,Nominal 90 nm,2.4 mm,1,G,fixed forward comparator,-3.901291,-44.15819302183376,-40.25690202183376,percentage points,500,,,,
+monolayer narrowband contrast,Nominal 90 nm,2.4 mm,1,G,fixed forward comparator,5.325091,-54.263288270559116,-59.588379270559116,percentage points,520,,,,
+monolayer narrowband contrast,Nominal 90 nm,2.4 mm,1,G,fixed forward comparator,2.631843,-57.64512974801861,-60.27697274801861,percentage points,560,,,,
+monolayer narrowband contrast,Nominal 90 nm,2.4 mm,1,R,fixed forward comparator,-17.797428,-52.15272125323425,-34.35529325323425,percentage points,600,,,,
+monolayer narrowband contrast,Nominal 90 nm,2.4 mm,1,R,fixed forward comparator,-13.822519,-46.04469873649876,-32.22217973649876,percentage points,620,,,,
+monolayer narrowband contrast,Layer-specific dielectric,2.4 mm,1,B,used in historical dielectric fit,2.188611,4.642125128488894,2.4535141284888944,percentage points,440,,,,
+monolayer narrowband contrast,Layer-specific dielectric,2.4 mm,1,B,used in historical dielectric fit,6.6946983,7.070549792527792,0.3758514925277918,percentage points,460,,,,
+monolayer narrowband contrast,Layer-specific dielectric,2.4 mm,1,B,used in historical dielectric fit,3.438723,6.136302823428341,2.6975798234283412,percentage points,480,,,,
+monolayer narrowband contrast,Layer-specific dielectric,2.4 mm,1,G,used in historical dielectric fit,-3.901291,2.5999354646311756,6.501226464631175,percentage points,500,,,,
+monolayer narrowband contrast,Layer-specific dielectric,2.4 mm,1,G,used in historical dielectric fit,5.325091,-1.593776836962757,-6.9188678369627565,percentage points,520,,,,
+monolayer narrowband contrast,Layer-specific dielectric,2.4 mm,1,G,used in historical dielectric fit,2.631843,-4.8008894339098385,-7.432732433909838,percentage points,560,,,,
+monolayer narrowband contrast,Layer-specific dielectric,2.4 mm,1,R,used in historical dielectric fit,-17.797428,-9.905602471020924,7.891825528979076,percentage points,600,,,,
+monolayer narrowband contrast,Layer-specific dielectric,2.4 mm,1,R,used in historical dielectric fit,-13.822519,-11.212794009617033,2.6097249903829667,percentage points,620,,,,
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,calibration tile,61.24574987147935,61.25470377554587,0.008953904066522966,DN,,0,0,16384,0.92174444632425
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,calibration tile,79.51417876686901,79.5198619749401,0.005683208071090462,DN,,0,0,16384,0.9569411525009053
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,calibration tile,156.77372232917696,156.81819598609377,0.04447365691680716,DN,,0,0,16384,1.9456098193723181
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,61.57334145298228,61.53396319695423,-0.039378256028044234,DN,,0,1,16384,0.9423667315470312
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,79.9800364994444,79.90487246722604,-0.07516403221835333,DN,,0,1,16384,0.9341392496000922
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,157.6562513867393,157.58914245053467,-0.06710893620464731,DN,,0,1,16384,1.9648743805541342
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,61.81366987130605,61.90361952886182,0.08994965755577056,DN,,0,2,16384,0.9449076891120687
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.19189593894407,80.25887034271048,0.06697440376640884,DN,,0,2,16384,0.9530437656569931
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,158.17552664410323,158.12191029817996,-0.05361634592327391,DN,,0,2,16384,1.9488243081493286
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,61.89815106452443,62.018086213406356,0.11993514888192891,DN,,0,3,16384,0.9392168817254318
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.33910941518843,80.40323899776341,0.06412958257497792,DN,,0,3,16384,0.9235034914079927
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,158.42515493463725,158.52475206817883,0.09959713354157884,DN,,0,3,16384,1.92349291479151
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.00935761700384,62.00730652218742,-0.0020510948164229603,DN,,0,4,16384,0.9349032380450508
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.4597098575905,80.51242344954933,0.05271359195883463,DN,,0,4,16384,0.9308848020834098
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,158.69707083143294,158.76607266248607,0.06900183105312863,DN,,0,4,16384,1.9357903610966514
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,calibration tile,61.9618370954413,61.97942663608937,0.01758954064807483,DN,,0,5,16384,0.9495729117969436
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,calibration tile,80.52212768839672,80.49828978009828,-0.023837908298446564,DN,,0,5,16384,0.939563723226152
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,calibration tile,158.98420958034694,158.93613073518324,-0.04807884516370109,DN,,0,5,16384,1.948738364047888
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,61.87445589131676,61.834110683799636,-0.04034520751712023,DN,,0,6,16384,0.9352718563513382
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,80.93508447194472,80.90085523232639,-0.0342292396183268,DN,,0,6,16384,0.9118986811188499
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,160.2412106236443,160.14573408402606,-0.09547653961823244,DN,,0,6,16384,1.9057335657404737
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,60.93232530867681,60.71245365930527,-0.2198716493715409,DN,,0,7,16384,1.3144779941282192
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.79431125614792,80.61425034273016,-0.18006091341776198,DN,,0,7,16384,1.315020878949673
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,159.985931132904,159.91197404652002,-0.07395708638398446,DN,,0,7,16383,2.1137743071429496
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,60.261008400680886,59.94158100240862,-0.31942739827226774,DN,,0,8,13568,1.4463887308525234
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.88297629468846,80.65651496821525,-0.22646132647321338,DN,,0,8,13568,1.5229197358226962
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,159.6674494929804,159.81941445364038,0.15196496065996712,DN,,0,8,13554,2.4642986465512164
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,61.770289530279115,61.67456953863342,-0.09571999164569434,DN,,1,0,16384,0.9306793166704046
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.86729050660506,80.84502892667551,-0.022261579929548247,DN,,1,0,16384,0.9177985607160576
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,160.107370108366,160.03404535858382,-0.07332474978218784,DN,,1,0,16384,1.9197372318335155
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.08136557880789,62.033819105977656,-0.047546472830234165,DN,,1,1,16384,0.9411570812246088
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,81.44940868392587,81.41684433454438,-0.032564349381488,DN,,1,1,16384,0.9210589895342357
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,161.3159134509042,161.18164690288398,-0.1342665480202072,DN,,1,1,16384,1.9577746944735122
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,calibration tile,62.27850296208635,62.32031090432372,0.04180794223736939,DN,,1,2,16384,0.9435935600323028
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,calibration tile,81.4982981137,81.54854778855434,0.050249674854342175,DN,,1,2,16384,0.9300993306050992
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,calibration tile,161.31031883042306,161.37826793387228,0.067949103449223,DN,,1,2,16384,1.9611940289525946
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,62.307016586652026,62.33425926721743,0.027242680565407795,DN,,1,3,16384,0.9586016838246637
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,81.13419958064333,81.19573227113594,0.06153269049261212,DN,,1,3,16384,0.9116544696902737
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,160.24184981081635,160.3482242974805,0.10637448666415139,DN,,1,3,16384,1.9301724527625872
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.31870422279462,62.33041580737889,0.01171158458426902,DN,,1,4,16384,0.9408052583940543
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.88734343927354,80.9272164429848,0.03987300371126423,DN,,1,4,16384,0.9243431892929227
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,159.62214094307274,159.67759889677941,0.05545795370667861,DN,,1,4,16384,1.9357838041647937
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.296490515815094,62.24688110205665,-0.04960941375844641,DN,,1,5,16384,0.9381988251004719
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.96459237113595,80.90636768110514,-0.0582246900308121,DN,,1,5,16384,0.9311158953019871
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,159.901530938223,159.76547514947592,-0.13605578874708613,DN,,1,5,16384,1.9618680705170677
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,60.452859016135335,60.19554093048643,-0.25731808564890457,DN,,1,6,16384,1.45409709515632
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,81.27400741237216,81.02602266326457,-0.24798474910758728,DN,,1,6,16384,1.459511237389231
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,161.42102652331457,161.1301649305628,-0.29086159275175305,DN,,1,6,16366,2.263506424718231
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,calibration tile,57.491062046727166,56.889617845325,-0.6014442014021668,DN,,1,7,16384,1.9638370977252124
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,calibration tile,82.68445277190767,82.1283330860251,-0.5561196858825781,DN,,1,7,16384,1.9963660024082504
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,calibration tile,164.96867406301268,164.5238926124951,-0.44478145051758133,DN,,1,7,16372,2.6608318651810032
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,65.63560832615168,65.13559850782775,-0.5000098183239317,DN,,1,8,13568,1.7561336913615717
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,86.05009360976939,85.80265931659082,-0.24743429317857135,DN,,1,8,13568,1.5662276858032964
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,163.0595977195285,163.13674754405787,0.07714982452935715,DN,,1,8,13522,2.938563868127834
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,62.06476422888227,61.977361330455636,-0.08740289842663174,DN,,2,0,16384,0.9412583347886102
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,81.45697896415368,81.49072292480416,0.03374396065048302,DN,,2,0,16384,0.936515469631803
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,161.46984652150422,161.53168247918936,0.06183595768513328,DN,,2,0,16384,1.9813457938435792
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.3782697932329,62.33459974130264,-0.0436700519302633,DN,,2,1,16384,0.9748821649252493
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,81.8549291533418,81.82391979255993,-0.03100936078186578,DN,,2,1,16384,0.9294095811546143
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,162.19622866716236,162.1487677697083,-0.04746089745407289,DN,,2,1,16384,1.966308385680914
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.69362849718891,62.65243999407785,-0.041188503111058594,DN,,2,2,16384,0.9702254590761716
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,82.43354908609763,82.30529277617305,-0.1282563099245806,DN,,2,2,16384,0.9486259305825487
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,163.45683848578483,163.14109774779865,-0.3157407379861752,DN,,2,2,16384,2.038264692107495
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.812964824959636,62.79729874991894,-0.0156660750406985,DN,,2,3,16384,0.9392605711885758
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,82.56377977505326,82.48548957515023,-0.0782901999030372,DN,,2,3,16384,0.9365087445088357
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,163.7595543395728,163.67072284024255,-0.08883149933024015,DN,,2,3,16384,1.9415856037224046
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,calibration tile,62.796320501714945,62.75928003148171,-0.03704047023323653,DN,,2,4,16384,0.9658543523068363
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,calibration tile,82.44846657291055,82.41311238340478,-0.03535418950576741,DN,,2,4,16384,0.9302952777354572
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,calibration tile,163.36969805136323,163.41599811157542,0.046300060212189464,DN,,2,4,16384,1.9517173904031915
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,62.555869774892926,62.58328437542271,0.02741460052978084,DN,,2,5,16384,0.967874989590823
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,81.75362214399502,81.7370541658028,-0.016567978192213673,DN,,2,5,16384,0.9284037411505467
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,161.7839073203504,161.75600286865395,-0.0279044516964575,DN,,2,5,16384,1.9898684120809582
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.0479021735955,61.94416701507389,-0.10373515852161574,DN,,2,6,16384,0.9875080481169787
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,81.29131097625941,81.16583260080981,-0.12547837544960316,DN,,2,6,16384,1.0298876679722053
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,160.9434305904433,160.7110523122103,-0.23237827823299995,DN,,2,6,16384,2.018960845694305
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,72.70002881810069,72.12384925854596,-0.5761795595547312,DN,,2,7,16384,1.7626732780131245
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,98.25655379914679,97.84465280878288,-0.41190099036390393,DN,,2,7,16384,1.8296592915284575
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,178.59624394448474,178.2835534044254,-0.31269054005935004,DN,,2,7,16384,2.726284690845349
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,73.38277577032459,73.01209028440628,-0.3706854859183011,DN,,2,8,13568,1.459573233900001
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,93.26560038328171,93.1566165331462,-0.10898385013550183,DN,,2,8,13568,1.2736801358413938
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,168.8410347098549,169.09945883022806,0.25842412037314944,DN,,2,8,13489,3.3107061950072416
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.14536129962653,62.14824228795737,0.0028809883308440476,DN,,3,0,16384,0.9543188889798301
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,81.45846328511834,81.47703744772255,0.018574162604210187,DN,,3,0,16384,0.943725279406105
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,161.381955396384,161.42553596951436,0.043580573130356015,DN,,3,0,16384,1.989653839649066
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,calibration tile,62.47350009181537,62.46359299115656,-0.009907100658807622,DN,,3,1,16384,0.9851051766146979
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,calibration tile,81.86041071359068,81.82579883595119,-0.034611877639491695,DN,,3,1,16384,0.9395250430524302
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,calibration tile,162.24239899683744,162.15869562560567,-0.08370337123176341,DN,,3,1,16384,2.0094300923068165
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,62.67183205508627,62.674304865686466,0.002472810600195885,DN,,3,2,16384,0.9521778884991986
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,82.05937528703362,82.04812493699899,-0.011250350034629264,DN,,3,2,16384,0.9083446412184933
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,162.61892511416227,162.58431595480633,-0.03460915935593789,DN,,3,2,16384,1.9606133834480206
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.83684025937691,62.765344011208214,-0.0714962481686996,DN,,3,3,16384,0.9350084406914452
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,82.18052507098764,82.12800628538372,-0.052518785603922424,DN,,3,3,16384,0.9272930724235012
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,162.84125154931098,162.7040131851145,-0.1372383641964916,DN,,3,3,16384,1.9299772470461116
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.92190381092951,62.90246858246403,-0.019435228465475518,DN,,3,4,16384,0.9523024391829517
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,82.43827487900853,82.41014028027419,-0.02813459873433999,DN,,3,4,16384,0.9276683227831788
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,163.50153826083988,163.40724874573658,-0.09428951510329853,DN,,3,4,16384,1.9312471851696857
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.27051285118796,62.21952204237317,-0.050990808814788124,DN,,3,5,16384,1.4509190508719143
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,82.3842309997417,82.29330711339963,-0.09092388634206827,DN,,3,5,16384,1.4918715454695561
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,163.31763245511908,163.23211946192947,-0.08551299318961014,DN,,3,5,16382,2.201437149130988
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,calibration tile,59.62379499338567,59.30354454852831,-0.32025044485736487,DN,,3,6,16384,1.3733904865304671
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,calibration tile,82.76933577889577,82.37666312942963,-0.3926726494661352,DN,,3,6,16384,1.4072238999419673
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,calibration tile,163.56322742812335,162.96431184285123,-0.598915585272124,DN,,3,6,16384,2.2728794951341813
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,72.38444574549794,71.96171506533722,-0.42273068016072557,DN,,3,7,16384,1.6094885730740822
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,95.89471602113917,95.61592290682505,-0.27879311431412646,DN,,3,7,16384,1.5023086973289153
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,173.31937681464478,173.24883038793382,-0.0705464267109619,DN,,3,7,16384,2.8387340629053384
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,61.79375048684624,61.82894234686605,0.035191860019807564,DN,,3,8,13568,0.9481256033805581
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,79.7725206281779,79.81212971634918,0.039609088171275175,DN,,3,8,13568,0.9699197635491074
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,157.48370912446165,157.40369959826552,-0.080009526196136,DN,,3,8,13568,2.00965561943118
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.00967395515181,62.020514836976226,0.010840881824414339,DN,,4,0,16384,0.9462863302281301
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.66411515278742,80.72893530094133,0.06482014815391324,DN,,4,0,16384,0.9386847184482636
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,159.55195870622993,159.66117216997776,0.10921346374783525,DN,,4,0,16384,1.9186018292575142
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.422643773956224,62.40204556266271,-0.020598211293517465,DN,,4,1,16384,0.9535131033302088
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,81.78554997965693,81.79892122835648,0.013371248699542093,DN,,4,1,16384,0.9207597069836487
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,162.1323654782027,162.1465054593534,0.014139981150691483,DN,,4,1,16384,1.930014877887365
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.58504503918812,62.60182647009675,0.016781430908636707,DN,,4,2,16384,0.9502630535377421
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,81.61068951059133,81.63977693276296,0.029087422171627964,DN,,4,2,16384,0.9164319712235459
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,161.60079582314938,161.6010353524625,0.0002395293131201015,DN,,4,2,16384,1.9005335992299826
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,calibration tile,61.52014068257995,61.477946550361914,-0.04219413221803592,DN,,4,3,16384,1.7436984795791037
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,calibration tile,81.84839344769716,81.77472158273186,-0.07367186496530564,DN,,4,3,16384,1.712034301982812
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,calibration tile,162.44042462483048,162.36530594119796,-0.07511868363252461,DN,,4,3,16384,2.3619626225781887
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,58.8812153886538,58.61816717631334,-0.2630482123404576,DN,,4,4,16384,2.0216851433564575
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,82.26308646332473,81.96040506399817,-0.30268139932655913,DN,,4,4,16384,1.993465923495356
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,164.63863218948245,164.2690934406923,-0.3695387487901485,DN,,4,4,16384,2.6198546612909617
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,56.797394138528034,56.13690448749925,-0.660489651028783,DN,,4,5,16384,1.8004291662442826
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,83.52871618489735,82.87375052644741,-0.6549656584499388,DN,,4,5,16384,1.7923109719660093
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,166.26368890097365,165.45480408739962,-0.808884813574025,DN,,4,5,16384,2.6101491907068484
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,59.58873229660094,58.99490690876577,-0.5938253878351674,DN,,4,6,16384,1.6591412269895363
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,83.81541755306534,83.14948120175053,-0.6659363513148122,DN,,4,6,16384,1.726112737209251
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,162.47646315721795,161.692844519796,-0.783618637421938,DN,,4,6,16384,2.4312718986413175
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.43694167258218,62.406054097648,-0.030887574934176598,DN,,4,7,16384,1.1089233513282342
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.85625435551628,80.84603695509321,-0.010217400423073286,DN,,4,7,16384,1.0578288080640383
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,159.04516118066385,159.08370375651398,0.03854257585012988,DN,,4,7,16384,2.029001232166104
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,calibration tile,61.867523299354424,61.900436539459804,0.03291324010537977,DN,,4,8,13568,0.932698390062039
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,calibration tile,79.89513124441201,79.96346546280623,0.06833421839421305,DN,,4,8,13568,0.9469461713861831
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,calibration tile,157.74935190857582,157.82097447562234,0.07162256704651782,DN,,4,8,13568,1.9356544985309598
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,calibration tile,61.88293880363926,61.90510818574019,0.022169382100926782,DN,,5,0,16384,0.9404702236418843
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,calibration tile,80.28284709807485,80.33395683439136,0.05110973631650495,DN,,5,0,16384,0.9625186083702779
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,calibration tile,158.65863767825067,158.7721119781199,0.11347429986923885,DN,,5,0,16384,1.943619797804066
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,62.31862869346514,62.32957557772892,0.010946884263773882,DN,,5,1,16384,2.081270588812499
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,81.5765840834938,81.61942424279619,0.04284015930238638,DN,,5,1,16384,1.8782310731961476
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,161.1478548260429,161.2126032393953,0.06474841335239034,DN,,5,1,16355,2.3797790884415915
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,58.48115937970579,58.036343163415495,-0.4448162162902918,DN,,5,2,16384,3.702048292252069
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,83.97659456986003,83.48624730075429,-0.4903472691057402,DN,,5,2,16384,3.419901433583777
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,165.9013751967058,165.64918224072278,-0.25219295598301983,DN,,5,2,16331,3.6363555376295014
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,55.77898005768657,55.198111308425034,-0.5808687492615334,DN,,5,3,16384,2.5665044322312176
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,83.68854612414725,83.13048266044572,-0.5580634637015294,DN,,5,3,16384,2.3450720338058457
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,166.81525409996266,166.3434388533705,-0.4718152465921719,DN,,5,3,16359,2.71919614526998
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,58.44697065628134,57.821369289232,-0.6256013670493346,DN,,5,4,16384,2.540766043163038
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,84.95219781599008,84.311054922409,-0.6411428935810761,DN,,5,4,16384,2.454195475045926
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,166.43861052626744,165.92850762816363,-0.5101028981038098,DN,,5,4,16384,3.0766519293268235
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,calibration tile,62.32570426212624,61.57345875347197,-0.7522455086542692,DN,,5,5,16384,2.1089908057484386
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,calibration tile,87.87461006292142,87.04974548602084,-0.8248645769005805,DN,,5,5,16384,2.039895907852626
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,calibration tile,167.17512201471254,166.4646323565317,-0.7104896581808475,DN,,5,5,16384,2.9992862288939737
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,62.28227692563087,62.32693357099482,0.04465664536395053,DN,,5,6,16384,1.005259987735451
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,80.53995016263798,80.5399481309876,-2.031650382150474e-06,DN,,5,6,16384,0.9951654927752613
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,159.15615229774266,159.08845152290985,-0.06770077483281511,DN,,5,6,16384,1.943807225101148
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.12179363053292,62.17167781309554,0.049884182562621504,DN,,5,7,16384,0.9483991658815404
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.22719943569973,80.25590074468424,0.028701308984508955,DN,,5,7,16384,0.9262019657117537
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,158.43471561186016,158.4065396068612,-0.02817600499895434,DN,,5,7,16384,1.902981601330338
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,61.79196354887396,61.90968138307033,0.11771783419636961,DN,,5,8,13568,0.9377972378408692
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,79.81028062273872,79.87587601498943,0.06559539225071376,DN,,5,8,13568,0.9666140732120823
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,157.6890985482144,157.78168370346856,0.0925851552541701,DN,,5,8,13568,1.9329582005800456
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,61.830216569593176,61.81928285277106,-0.010933716822115969,DN,,6,0,16384,1.0111646869602136
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.26497097499669,80.34626375298072,0.08129277798403223,DN,,6,0,16384,0.9507180848526503
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,158.6909290906042,159.01720327732738,0.32627418672319664,DN,,6,0,16384,2.0783995101396844
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.07492195442319,62.10807093087402,0.033148976450831924,DN,,6,1,16384,0.9536769400575232
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.64260441018268,80.69500497539097,0.05240056520828773,DN,,6,1,16384,0.9394863614521081
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,159.53814233839512,159.7650294889605,0.2268871505653749,DN,,6,1,16384,1.9787363245810436
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,calibration tile,60.759958007140085,60.72013165623885,-0.03982635090123665,DN,,6,2,16384,1.9877847343306434
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,calibration tile,81.0712129524909,80.98104632115992,-0.09016663133097325,DN,,6,2,16384,1.9779231497731595
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,calibration tile,160.9921907344833,160.93175876070563,-0.060431973777667736,DN,,6,2,16384,2.586979133859108
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,58.752108222804964,58.34550530393285,-0.4066029188721103,DN,,6,3,16384,1.8930516568293139
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,83.75432307855226,83.26377705287713,-0.4905460256751297,DN,,6,3,16384,1.9239777169271357
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,163.57342744991183,163.17211476879993,-0.40131268111190366,DN,,6,3,16384,2.5886372816274905
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,60.41461323876865,59.990902498093945,-0.42371074067470715,DN,,6,4,16384,2.5116140312571402
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,84.74938394129276,84.26233719855927,-0.48704674273349724,DN,,6,4,16384,2.346424934500782
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,163.50986196983968,163.24266715240245,-0.26719481743722895,DN,,6,4,16314,3.232115963320322
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,61.437864324776456,61.29201262050686,-0.14585170426959593,DN,,6,5,16384,1.9608173668427324
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,82.20293783792295,82.0199324388901,-0.18300539903285085,DN,,6,5,16384,1.989258576937629
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,161.049611072056,161.0257204750347,-0.023890597021306803,DN,,6,5,16384,2.781474610050369
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.2725319552701,62.32819094738886,0.05565899211876513,DN,,6,6,16384,0.9586137563453754
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.52067070128396,80.49930720254825,-0.02136349873570964,DN,,6,6,16384,0.9404538287639918
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,159.09773023985326,159.1159285669184,0.0181983270651358,DN,,6,6,16384,1.9290903492396578
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,calibration tile,61.96632212726399,62.0171185581331,0.05079643086910579,DN,,6,7,16384,0.9504840856625034
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,calibration tile,80.05638344679028,80.088883312493,0.03249986570271801,DN,,6,7,16384,0.9322022757341506
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,calibration tile,158.19871691707522,158.28329832213046,0.08458140505524625,DN,,6,7,16384,1.9753398867712868
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,61.6484483868446,61.811071680541076,0.16262329369647688,DN,,6,8,13568,0.9722468931026266
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,79.66478925381067,79.73008599912423,0.06529674531356022,DN,,6,8,13568,0.9599643075034934
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,157.46516105588876,157.67153559097133,0.20637453508257408,DN,,6,8,13568,2.007926411899813
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,61.63439013902098,61.6099509798121,-0.024439159208881733,DN,,7,0,16384,0.9641444264777502
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,80.21719891997054,80.30294201567665,0.08574309570610694,DN,,7,0,16384,0.9432767345340456
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,158.88663536217064,159.21857957360362,0.33194421143298314,DN,,7,0,16384,1.9454442140940054
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,61.658782122889534,61.705434180551066,0.04665205766153235,DN,,7,1,16384,1.8324401110554502
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.70093433675356,80.76166524857851,0.0607309118249475,DN,,7,1,16384,1.7231043547964426
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,159.7807396510616,160.1299806573665,0.34924100630490784,DN,,7,1,16384,2.3493410400435417
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,61.65205519576557,61.743211058003006,0.09115586223743577,DN,,7,2,16384,2.4710655662974292
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,81.6071959680412,81.63687536355837,0.02967939551717791,DN,,7,2,16384,2.2548879784419564
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,161.21625700566725,161.55656638850982,0.3403093828425767,DN,,7,2,16336,2.675504793640189
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,62.221542639425024,62.3137016003661,0.09215896094107734,DN,,7,3,16384,2.060866962081397
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,81.75459801452234,81.76257834803118,0.007980333508839976,DN,,7,3,16384,1.8726437383993293
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,160.87151374095023,161.19959477871467,0.3280810377644343,DN,,7,3,16329,2.521025275418558
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,calibration tile,61.62876612809487,61.80738589582239,0.1786197677275254,DN,,7,4,16384,1.8055572448252972
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,calibration tile,80.45164569932967,80.55228897970619,0.10064328037651649,DN,,7,4,16384,1.8082178761442096
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,calibration tile,159.03812313545495,159.46131548002057,0.4231923445656207,DN,,7,4,16384,2.48346221370349
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,61.9474848411046,62.06779268053794,0.12030783943334455,DN,,7,5,16384,1.5406977755391245
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,80.56119593209587,80.67708761238481,0.11589168028893937,DN,,7,5,16384,1.5210236555610674
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,158.94398376871322,159.44109618010822,0.49711241139499407,DN,,7,5,16367,2.479824239964433
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,68.04262205068765,68.92332295733797,0.8807009066503184,DN,,7,6,12938,5.2978395947325945
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,82.71524487443176,83.10119402753662,0.38594915310486044,DN,,7,6,12759,3.371816992369309
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,157.920808943761,158.20211312194968,0.2813041781886909,DN,,7,6,12565,4.385823901554155
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,61.69130649184808,61.95594891271507,0.2646424208669913,DN,,7,7,16384,0.9649294676723116
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,79.70797552075237,79.80903194703141,0.10105642627904388,DN,,7,7,16384,0.9425208883931998
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,157.57986059971154,157.9780366291283,0.39817602941676,DN,,7,7,16384,1.9444996465342397
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,61.330628912403895,61.62154783721255,0.29091892480865766,DN,,7,8,13568,0.9935276665635207
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,79.31182272141834,79.4105672503382,0.09874452891986607,DN,,7,8,13568,0.9513564592581718
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,156.85545312008767,157.09801702006507,0.24256389997739802,DN,,7,8,13568,1.9341572453504194
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,61.44107378087938,61.516825286015006,0.0757515051356279,DN,,8,0,2048,1.0195189645816318
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.1688560321927,80.28587214981901,0.11701611762630648,DN,,8,0,2048,0.9623288225917699
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,158.97562763094902,159.37864508210686,0.4030174511578366,DN,,8,0,2048,1.986335190981829
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,calibration tile,60.548049146309495,60.80163809819976,0.253588951890265,DN,,8,1,2048,3.991196553386302
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,calibration tile,81.83826110139489,82.05180002474896,0.213538923354065,DN,,8,1,2048,3.2753341641229454
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,calibration tile,162.68776405602694,163.42785880975012,0.7400947537231843,DN,,8,1,2048,3.5614131395132578
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,60.839549247175455,60.46391907180856,-0.3756301753668936,DN,,8,2,2048,2.7685451506694645
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,81.5943199582398,81.08013834369736,-0.5141816145424372,DN,,8,2,2048,2.572736465192278
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,161.91516058892012,161.92254782794208,0.007387239021966252,DN,,8,2,2048,2.9282314842757584
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,61.886021479964256,62.122038410093914,0.23601693012965796,DN,,8,3,2048,0.9780135017441455
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.13385739922523,80.22504729257778,0.09118989335254923,DN,,8,3,2048,0.975973685585929
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,158.37988083064556,158.6241216178924,0.24424078724683795,DN,,8,3,2048,2.0406069287814903
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,61.94660444557667,62.12913651025019,0.18253206467352356,DN,,8,4,2048,0.9980836691203199
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.27481120452285,80.41356012175063,0.1387489172277867,DN,,8,4,2048,0.9951373533893045
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,158.85156820714474,159.28882034054413,0.4372521333993973,DN,,8,4,2048,2.033161769242969
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,61.9632268473506,62.17021266319355,0.2069858158429554,DN,,8,5,2048,0.9265179431037872
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,80.22700139135122,80.24959007414738,0.022588682796154558,DN,,8,5,2048,0.92708405060225
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,158.581330165267,158.85679195016127,0.27546178489427575,DN,,8,5,2048,1.9940063029800401
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,calibration tile,81.63145643717161,83.88770001193492,2.2562435747633174,DN,,8,6,707,9.611939695099318
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,calibration tile,89.28191685497313,90.15684709864603,0.8749302436728925,DN,,8,6,665,6.505101963906286
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,calibration tile,158.33407332736195,158.89597437090558,0.561901043543628,DN,,8,6,622,7.233318728324886
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,model-selection tile,61.436217568814754,61.86815128081893,0.43193371200417374,DN,,8,7,2048,1.1079612172735
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,model-selection tile,79.43862864002585,79.69285753706242,0.2542288970365689,DN,,8,7,2048,1.0135817902915094
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,model-selection tile,157.13047209382057,157.74811088936653,0.6176387955459575,DN,,8,7,2048,2.1490138161926393
+registered photograph transfer,Spatial oxide gain,2.4 mm,,R,validation tile,61.13932071091994,61.411683294661124,0.2723625837411845,DN,,8,8,1696,0.9967846606023597
+registered photograph transfer,Spatial oxide gain,2.4 mm,,G,validation tile,79.10018087333103,79.21094377884035,0.11076290550931844,DN,,8,8,1696,1.0185767631911689
+registered photograph transfer,Spatial oxide gain,2.4 mm,,B,validation tile,156.48425943446608,156.88879109142258,0.4045316569564932,DN,,8,8,1696,2.0821285093827093
