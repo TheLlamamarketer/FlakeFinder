@@ -1,0 +1,78 @@
+{
+  "by_day": {
+    "2026-11-20": {
+      "all files": 5367,
+      "image files": 5245,
+      "journal files": 10
+    },
+    "2026-11-23": {
+      "all files": 1156,
+      "image files": 991,
+      "journal files": 39
+    },
+    "2026-11-24": {
+      "all files": 111,
+      "image files": 77,
+      "journal files": 12
+    },
+    "2026-11-25": {
+      "all files": 834,
+      "image files": 668,
+      "journal files": 42
+    },
+    "2026-11-27": {
+      "all files": 7782,
+      "image files": 7318,
+      "journal files": 157
+    },
+    "2026-11-30": {
+      "all files": 4523,
+      "image files": 3641,
+      "journal files": 134
+    },
+    "2026-12-01": {
+      "all files": 5029,
+      "image files": 4765,
+      "journal files": 71
+    },
+    "2026-12-02": {
+      "all files": 3257,
+      "image files": 2207,
+      "journal files": 29
+    },
+    "2026-12-04": {
+      "all files": 3920,
+      "image files": 3651,
+      "journal files": 106
+    },
+    "2026-12-07": {
+      "all files": 2305,
+      "image files": 1839,
+      "journal files": 88
+    },
+    "2026-12-11": {
+      "all files": 3479,
+      "image files": 3207,
+      "journal files": 76
+    },
+    "2026-12-15": {
+      "all files": 1575,
+      "image files": 1408,
+      "journal files": 68
+    },
+    "2026-12-16": {
+      "all files": 3939,
+      "image files": 3407,
+      "journal files": 190
+    },
+    "2026-12-17": {
+      "all files": 670,
+      "image files": 479,
+      "journal files": 156
+    }
+  },
+  "historical_rows": 540,
+  "resolved_index_rows": 540,
+  "journal_records": 1178,
+  "note": "Topic search is inclusive. Scene header hints are not per-frame qualification."
+}

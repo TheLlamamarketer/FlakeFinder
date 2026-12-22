@@ -1,0 +1,103 @@
+task,model,group,samples,rms_pp,median_absolute_pp
+spectral holdout,nominal,WSe2,4,41.31865691550879,36.24434624048946
+spectral holdout,nominal,gold,4,251.6365803013509,139.92391183102384
+spectral holdout,shared instrument,WSe2,4,29.485378109280493,21.296213871404174
+spectral holdout,shared instrument,gold,4,174.37551714634645,71.7426000912418
+spectral holdout,shared oxide error,WSe2,4,16.768648219292977,7.607199657970959
+spectral holdout,shared oxide error,gold,4,152.3587480052129,68.0769558430926
+spectral holdout,separate stack thickness,WSe2,4,12.205349419245783,4.960256913246811
+spectral holdout,separate stack thickness,gold,4,153.02089202479453,72.8688915210681
+spectral holdout,empirical interpolation,WSe2,4,6.672992255749983,6.1290535
+spectral holdout,empirical interpolation,gold,4,18.316718400111704,17.170433294051506
+aperture color,nominal physical,20,11,45.56079090121285,44.75649274886929
+aperture color,constrained physical,20,11,11.37037931845873,7.650128368421885
+aperture color,empirical,20,11,0.9062939288902535,0.8221903190632576
+aperture color,hybrid,20,11,0.9062939288902535,0.8221903190632576
+aperture color,nominal physical,50,12,41.46385023332608,41.460315771158704
+aperture color,constrained physical,50,12,12.100540200836551,6.498478487494602
+aperture color,empirical,50,12,2.178004488928383,1.2436833291110139
+aperture color,hybrid,50,12,2.178004488928383,1.2436833291110139
+layer separation,nominal physical,20,5,12.262460428966271,12.397919694173455
+layer separation,constrained physical,20,5,10.233584591646673,9.605758181867298
+layer separation,empirical,20,5,1.1516295200485474,0.8681993310942797
+layer separation,hybrid,20,5,1.1516295200485474,0.8681993310942797
+layer separation,nominal physical,50,6,9.65786343220961,10.09886049032497
+layer separation,constrained physical,50,6,11.48214515707202,11.203210707577437
+layer separation,empirical,50,6,1.3438948441280525,0.8453956270609966
+layer separation,hybrid,50,6,1.3438948441280525,0.8453956270609966
+edge profiles,nominal physical,legacy gold scene 16 | omitted wavelength,249,155.10893772277208,108.396071932013
+edge profiles,constrained physical,legacy gold scene 16 | omitted wavelength,249,220.25739117197438,227.93691449695731
+edge profiles,empirical,legacy gold scene 16 | omitted wavelength,249,107.51804914157007,108.52563098024233
+edge profiles,hybrid,legacy gold scene 16 | omitted wavelength,249,118.8584175667789,126.87576873687811
+edge profiles,nominal physical,legacy gold scene 16 | Z holdout,24,382.8837255213702,377.28180235010154
+edge profiles,constrained physical,legacy gold scene 16 | Z holdout,24,378.7764727181547,404.2342712092989
+edge profiles,empirical,legacy gold scene 16 | Z holdout,24,30.599626829266757,30.59987134001114
+edge profiles,hybrid,legacy gold scene 16 | Z holdout,24,30.528491481568125,27.94091597806336
+edge profiles,nominal physical,legacy gold scene 16 | orientation holdout,44,391.5989146476042,378.71997835198977
+edge profiles,constrained physical,legacy gold scene 16 | orientation holdout,44,368.4167826548577,409.6020108328057
+edge profiles,empirical,legacy gold scene 16 | orientation holdout,44,26.8350365749843,27.133037177544274
+edge profiles,hybrid,legacy gold scene 16 | orientation holdout,44,26.67683938267098,24.42171476540566
+edge profiles,nominal physical,Dec07 gold broadband Linear campaign | aperture holdout,112,286.31778389820306,282.9924986675567
+edge profiles,constrained physical,Dec07 gold broadband Linear campaign | aperture holdout,112,258.9598832036202,258.69323807359046
+edge profiles,empirical,Dec07 gold broadband Linear campaign | aperture holdout,112,16.72284716606392,16.260725224477476
+edge profiles,hybrid,Dec07 gold broadband Linear campaign | aperture holdout,112,18.737448046301076,18.63357021782746
+edge profiles,nominal physical,Dec07 gold broadband Linear campaign | prior orientation replay,368,288.6699434214659,288.91285460795257
+edge profiles,constrained physical,Dec07 gold broadband Linear campaign | prior orientation replay,368,260.1425602306615,260.30479012603837
+edge profiles,empirical,Dec07 gold broadband Linear campaign | prior orientation replay,368,18.670638722841947,18.117362713338593
+edge profiles,hybrid,Dec07 gold broadband Linear campaign | prior orientation replay,368,18.739390309099036,16.875844363672087
+edge profiles,nominal physical,Dec07 gold broadband Linear campaign | additional orientation holdout,512,288.2770874125743,288.5712607907484
+edge profiles,constrained physical,Dec07 gold broadband Linear campaign | additional orientation holdout,512,260.29624579632355,260.5203680904948
+edge profiles,empirical,Dec07 gold broadband Linear campaign | additional orientation holdout,512,18.662279149472933,18.011060123589576
+edge profiles,hybrid,Dec07 gold broadband Linear campaign | additional orientation holdout,512,18.74535269358682,16.74351244254648
+edge profiles,nominal physical,WSe2 provisional terrace | aperture holdout,36,10.991223870460743,11.146943188366116
+edge profiles,constrained physical,WSe2 provisional terrace | aperture holdout,36,8.882838216455148,9.415806240476758
+edge profiles,empirical,WSe2 provisional terrace | aperture holdout,36,2.1320520495935398,2.0758148091001996
+edge profiles,hybrid,WSe2 provisional terrace | aperture holdout,36,2.129040187191259,1.980890217179089
+image crop,nominal physical,full crop | 2.4,3,37.27009489041028,39.17703138807708
+image crop,nominal physical,crop interior | 2.4,3,36.10219278313059,38.78133227340889
+image crop,nominal physical,crop edge | 2.4,3,38.310257249336466,39.536573308965295
+image crop,constrained physical,full crop | 2.4,3,13.728718458831409,15.658375341571242
+image crop,constrained physical,crop interior | 2.4,3,10.68748372584027,9.450766122986318
+image crop,constrained physical,crop edge | 2.4,3,16.01878975678673,16.675514106042257
+image crop,empirical,full crop | 2.4,3,9.724307925253358,10.247723563632373
+image crop,empirical,crop interior | 2.4,3,4.121434472253517,4.421646251326043
+image crop,empirical,crop edge | 2.4,3,12.873710923999704,13.519289807815303
+image crop,hybrid,full crop | 2.4,3,9.922369030851765,10.518302855262373
+image crop,hybrid,crop interior | 2.4,3,4.148288942004241,4.4534739082255355
+image crop,hybrid,crop edge | 2.4,3,13.152561172299464,13.899835629642228
+image crop,nominal physical,full field | 2.4,3,17.27367817543583,18.218871769124437
+image crop,nominal physical,field interior | 2.4,3,12.467971225698923,13.05850829677226
+image crop,nominal physical,field edge | 2.4,3,33.94393505409017,36.00123835140269
+image crop,constrained physical,full field | 2.4,3,7.257329777097849,8.14762048632051
+image crop,constrained physical,field interior | 2.4,3,5.608543030963162,6.074276151020339
+image crop,constrained physical,field edge | 2.4,3,13.393588556653055,13.712362062732097
+image crop,empirical,full field | 2.4,3,5.805541112958925,6.167772872259903
+image crop,empirical,field interior | 2.4,3,4.632498260925134,5.151609325837644
+image crop,empirical,field edge | 2.4,3,10.336691702263984,10.252513822783747
+image crop,hybrid,full field | 2.4,3,5.83325137456228,6.188156798150699
+image crop,hybrid,field interior | 2.4,3,4.6369644264958545,5.1541154216680605
+image crop,hybrid,field edge | 2.4,3,10.433071948169015,10.310564469427437
+image crop,nominal physical,full crop | 8.5,3,33.51273924157695,35.809119127705436
+image crop,nominal physical,crop interior | 8.5,3,34.09817934894434,36.21405838845352
+image crop,nominal physical,crop edge | 8.5,3,32.96649757353214,35.43354683703603
+image crop,constrained physical,full crop | 8.5,3,10.605630666198687,9.5738395328799
+image crop,constrained physical,crop interior | 8.5,3,10.77117865945057,7.372073401542666
+image crop,constrained physical,crop edge | 8.5,3,10.451446327830444,11.220002964777564
+image crop,empirical,full crop | 8.5,3,5.959967731336052,5.951724460795034
+image crop,empirical,crop interior | 8.5,3,3.8797179681277583,3.712875321576045
+image crop,empirical,crop edge | 8.5,3,7.368855625947456,7.434643645841582
+image crop,hybrid,full crop | 8.5,3,5.657593174188094,5.897021656052681
+image crop,hybrid,crop interior | 8.5,3,3.7402578558620543,3.6764970125303926
+image crop,hybrid,crop edge | 8.5,3,6.967016878623254,7.36734304221343
+image crop,nominal physical,full field | 8.5,3,15.418614382855505,16.47740050448373
+image crop,nominal physical,field interior | 8.5,3,11.361917985937971,12.115565414670924
+image crop,nominal physical,field edge | 8.5,3,29.777730131048344,31.882979847006844
+image crop,constrained physical,full field | 8.5,3,5.472630898168082,5.402534079971316
+image crop,constrained physical,field interior | 8.5,3,4.394798780585898,4.1699773328163285
+image crop,constrained physical,field edge | 8.5,3,9.668607499217854,9.983405387563227
+image crop,empirical,full field | 8.5,3,3.8566365895083217,3.864483062140898
+image crop,empirical,field interior | 8.5,3,3.090320764700096,3.2534416433976014
+image crop,empirical,field edge | 8.5,3,6.831889558546684,6.396536270053474
+image crop,hybrid,full field | 8.5,3,3.6970401406020756,3.819526324134985
+image crop,hybrid,field interior | 8.5,3,3.0723125875902166,3.2502579027210916
+image crop,hybrid,field edge | 8.5,3,6.239443143995353,6.215330717034531

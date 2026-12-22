@@ -1,0 +1,93 @@
+objective,visit,iris,layer,channel,measured,heterogeneity_pp,reference,model,split,predicted_pp,residual_pp
+20,02-aperture-2.4-a8d107b1,2.4,1,R,-8.461595606402133,3.321816944161906,local annotated oxide,nominal physical,whole aperture holdout,-40.316865161401516,-31.85526955499938
+20,02-aperture-2.4-a8d107b1,2.4,1,R,-8.461595606402133,3.321816944161906,local annotated oxide,constrained physical,whole aperture holdout,-3.863390455676252,4.598205150725881
+20,02-aperture-2.4-a8d107b1,2.4,1,R,-8.461595606402133,3.321816944161906,local annotated oxide,empirical,whole aperture holdout,-8.43620402389714,0.025391582504992627
+20,02-aperture-2.4-a8d107b1,2.4,1,R,-8.461595606402133,3.321816944161906,local annotated oxide,hybrid,whole aperture holdout,-8.43620402389714,0.025391582504992627
+20,02-aperture-2.4-a8d107b1,2.4,1,G,3.4505589165795185,3.136399465349616,local annotated oxide,nominal physical,whole aperture holdout,-40.316865161401516,-43.76742407798103
+20,02-aperture-2.4-a8d107b1,2.4,1,G,3.4505589165795185,3.136399465349616,local annotated oxide,constrained physical,whole aperture holdout,-13.805327633709663,-17.25588655028918
+20,02-aperture-2.4-a8d107b1,2.4,1,G,3.4505589165795185,3.136399465349616,local annotated oxide,empirical,whole aperture holdout,2.521741655620935,-0.9288172609585836
+20,02-aperture-2.4-a8d107b1,2.4,1,G,3.4505589165795185,3.136399465349616,local annotated oxide,hybrid,whole aperture holdout,2.521741655620935,-0.9288172609585836
+20,02-aperture-2.4-a8d107b1,2.4,1,B,4.4396275874677755,1.6724864967721271,local annotated oxide,nominal physical,whole aperture holdout,-40.316865161401516,-44.75649274886929
+20,02-aperture-2.4-a8d107b1,2.4,1,B,4.4396275874677755,1.6724864967721271,local annotated oxide,constrained physical,whole aperture holdout,0.3573712060180867,-4.082256381449689
+20,02-aperture-2.4-a8d107b1,2.4,1,B,4.4396275874677755,1.6724864967721271,local annotated oxide,empirical,whole aperture holdout,4.095949699462706,-0.34367788800506993
+20,02-aperture-2.4-a8d107b1,2.4,1,B,4.4396275874677755,1.6724864967721271,local annotated oxide,hybrid,whole aperture holdout,4.095949699462706,-0.34367788800506993
+20,02-aperture-2.4-a8d107b1,2.4,2,R,-1.118099041402733,8.413998599269819,local annotated oxide,nominal physical,whole aperture holdout,-47.27497241963721,-46.15687337823447
+20,02-aperture-2.4-a8d107b1,2.4,2,R,-1.118099041402733,8.413998599269819,local annotated oxide,constrained physical,whole aperture holdout,16.287275604327412,17.405374645730145
+20,02-aperture-2.4-a8d107b1,2.4,2,R,-1.118099041402733,8.413998599269819,local annotated oxide,empirical,whole aperture holdout,-1.96090678999202,-0.8428077485892871
+20,02-aperture-2.4-a8d107b1,2.4,2,R,-1.118099041402733,8.413998599269819,local annotated oxide,hybrid,whole aperture holdout,-1.96090678999202,-0.8428077485892871
+20,02-aperture-2.4-a8d107b1,2.4,2,G,7.8889278705701305,7.462889312842275,local annotated oxide,nominal physical,whole aperture holdout,-47.27497241963721,-55.16390029020734
+20,02-aperture-2.4-a8d107b1,2.4,2,G,7.8889278705701305,7.462889312842275,local annotated oxide,constrained physical,whole aperture holdout,0.23879950214824586,-7.650128368421885
+20,02-aperture-2.4-a8d107b1,2.4,2,G,7.8889278705701305,7.462889312842275,local annotated oxide,empirical,whole aperture holdout,6.823651020759271,-1.0652768498108598
+20,02-aperture-2.4-a8d107b1,2.4,2,G,7.8889278705701305,7.462889312842275,local annotated oxide,hybrid,whole aperture holdout,6.823651020759271,-1.0652768498108598
+20,04-aperture-8.5-0a7bd882,8.5,1,R,-12.014260400758799,1.1191029183021932,local annotated oxide,nominal physical,whole aperture holdout,-42.02338226416747,-30.009121863408673
+20,04-aperture-8.5-0a7bd882,8.5,1,R,-12.014260400758799,1.1191029183021932,local annotated oxide,constrained physical,whole aperture holdout,-6.637438154044128,5.376822246714671
+20,04-aperture-8.5-0a7bd882,8.5,1,R,-12.014260400758799,1.1191029183021932,local annotated oxide,empirical,whole aperture holdout,-13.928656530250393,-1.9143961294915943
+20,04-aperture-8.5-0a7bd882,8.5,1,R,-12.014260400758799,1.1191029183021932,local annotated oxide,hybrid,whole aperture holdout,-13.928656530250393,-1.9143961294915943
+20,04-aperture-8.5-0a7bd882,8.5,1,G,1.275391038573026,0.9069615824023134,local annotated oxide,nominal physical,whole aperture holdout,-42.02338226416747,-43.2987733027405
+20,04-aperture-8.5-0a7bd882,8.5,1,G,1.275391038573026,0.9069615824023134,local annotated oxide,constrained physical,whole aperture holdout,-15.809034653894305,-17.08442569246733
+20,04-aperture-8.5-0a7bd882,8.5,1,G,1.275391038573026,0.9069615824023134,local annotated oxide,empirical,whole aperture holdout,1.2513866102190754,-0.02400442835395067
+20,04-aperture-8.5-0a7bd882,8.5,1,G,1.275391038573026,0.9069615824023134,local annotated oxide,hybrid,whole aperture holdout,1.2513866102190754,-0.02400442835395067
+20,04-aperture-8.5-0a7bd882,8.5,1,B,3.5922006070853065,0.793821224968869,local annotated oxide,nominal physical,whole aperture holdout,-42.02338226416747,-45.61558287125278
+20,04-aperture-8.5-0a7bd882,8.5,1,B,3.5922006070853065,0.793821224968869,local annotated oxide,constrained physical,whole aperture holdout,-0.3615942510479364,-3.953794858133243
+20,04-aperture-8.5-0a7bd882,8.5,1,B,3.5922006070853065,0.793821224968869,local annotated oxide,empirical,whole aperture holdout,3.2672529060213824,-0.3249477010639241
+20,04-aperture-8.5-0a7bd882,8.5,1,B,3.5922006070853065,0.793821224968869,local annotated oxide,hybrid,whole aperture holdout,3.2672529060213824,-0.3249477010639241
+20,04-aperture-8.5-0a7bd882,8.5,2,R,-5.684842656128738,5.826805330135367,local annotated oxide,nominal physical,whole aperture holdout,-50.30634742159902,-44.621504765470284
+20,04-aperture-8.5-0a7bd882,8.5,2,R,-5.684842656128738,5.826805330135367,local annotated oxide,constrained physical,whole aperture holdout,12.406433793941819,18.091276450070556
+20,04-aperture-8.5-0a7bd882,8.5,2,R,-5.684842656128738,5.826805330135367,local annotated oxide,empirical,whole aperture holdout,-6.005074856535805,-0.3202322004070677
+20,04-aperture-8.5-0a7bd882,8.5,2,R,-5.684842656128738,5.826805330135367,local annotated oxide,hybrid,whole aperture holdout,-6.005074856535805,-0.3202322004070677
+20,04-aperture-8.5-0a7bd882,8.5,2,G,5.3903455753149325,5.2959086804575435,local annotated oxide,nominal physical,whole aperture holdout,-50.30634742159902,-55.69669299691395
+20,04-aperture-8.5-0a7bd882,8.5,2,G,5.3903455753149325,5.2959086804575435,local annotated oxide,constrained physical,whole aperture holdout,-2.428343452090953,-7.818689027405886
+20,04-aperture-8.5-0a7bd882,8.5,2,G,5.3903455753149325,5.2959086804575435,local annotated oxide,empirical,whole aperture holdout,6.21253589437819,0.8221903190632576
+20,04-aperture-8.5-0a7bd882,8.5,2,G,5.3903455753149325,5.2959086804575435,local annotated oxide,hybrid,whole aperture holdout,6.21253589437819,0.8221903190632576
+20,04-aperture-8.5-0a7bd882,8.5,2,B,2.394007151520341,2.3650767835200535,local annotated oxide,nominal physical,whole aperture holdout,-50.30634742159902,-52.70035457311936
+20,04-aperture-8.5-0a7bd882,8.5,2,B,2.394007151520341,2.3650767835200535,local annotated oxide,constrained physical,whole aperture holdout,2.892836869315829,0.4988297177954881
+20,04-aperture-8.5-0a7bd882,8.5,2,B,2.394007151520341,2.3650767835200535,local annotated oxide,empirical,whole aperture holdout,3.6819628189144478,1.2879556673941068
+20,04-aperture-8.5-0a7bd882,8.5,2,B,2.394007151520341,2.3650767835200535,local annotated oxide,hybrid,whole aperture holdout,3.6819628189144478,1.2879556673941068
+50,3 2.4 mm,2.4,1,R,-13.450139459793675,,oxide surface derived from reserved tiles,nominal physical,whole aperture holdout,-40.85895661555394,-27.408817155760268
+50,3 2.4 mm,2.4,1,R,-13.450139459793675,,oxide surface derived from reserved tiles,constrained physical,whole aperture holdout,-5.084786883195447,8.365352576598228
+50,3 2.4 mm,2.4,1,R,-13.450139459793675,,oxide surface derived from reserved tiles,empirical,whole aperture holdout,-13.818071010759017,-0.36793155096534136
+50,3 2.4 mm,2.4,1,R,-13.450139459793675,,oxide surface derived from reserved tiles,hybrid,whole aperture holdout,-13.818071010759017,-0.36793155096534136
+50,3 2.4 mm,2.4,1,G,-0.35877602174326784,,oxide surface derived from reserved tiles,nominal physical,whole aperture holdout,-40.85895661555394,-40.500180593810676
+50,3 2.4 mm,2.4,1,G,-0.35877602174326784,,oxide surface derived from reserved tiles,constrained physical,whole aperture holdout,-14.687107151378786,-14.328331129635519
+50,3 2.4 mm,2.4,1,G,-0.35877602174326784,,oxide surface derived from reserved tiles,empirical,whole aperture holdout,0.6019214497509475,0.9606974714942154
+50,3 2.4 mm,2.4,1,G,-0.35877602174326784,,oxide surface derived from reserved tiles,hybrid,whole aperture holdout,0.6019214497509475,0.9606974714942154
+50,3 2.4 mm,2.4,1,B,1.9580485568827966,,oxide surface derived from reserved tiles,nominal physical,whole aperture holdout,-40.85895661555394,-42.81700517243674
+50,3 2.4 mm,2.4,1,B,1.9580485568827966,,oxide surface derived from reserved tiles,constrained physical,whole aperture holdout,0.046120846526398473,-1.911927710356398
+50,3 2.4 mm,2.4,1,B,1.9580485568827966,,oxide surface derived from reserved tiles,empirical,whole aperture holdout,1.6256308365809562,-0.33241772030184036
+50,3 2.4 mm,2.4,1,B,1.9580485568827966,,oxide surface derived from reserved tiles,hybrid,whole aperture holdout,1.6256308365809562,-0.33241772030184036
+50,3 2.4 mm,2.4,2,R,-8.191369298894669,,oxide surface derived from reserved tiles,nominal physical,whole aperture holdout,-48.232581242132014,-40.04121194323734
+50,3 2.4 mm,2.4,2,R,-8.191369298894669,,oxide surface derived from reserved tiles,constrained physical,whole aperture holdout,14.587243144597295,22.778612443491966
+50,3 2.4 mm,2.4,2,R,-8.191369298894669,,oxide surface derived from reserved tiles,empirical,whole aperture holdout,-9.392505074259406,-1.2011357753647367
+50,3 2.4 mm,2.4,2,R,-8.191369298894669,,oxide surface derived from reserved tiles,hybrid,whole aperture holdout,-9.392505074259406,-1.2011357753647367
+50,3 2.4 mm,2.4,2,G,2.882041554104986,,oxide surface derived from reserved tiles,nominal physical,whole aperture holdout,-48.232581242132014,-51.114622796237
+50,3 2.4 mm,2.4,2,G,2.882041554104986,,oxide surface derived from reserved tiles,constrained physical,whole aperture holdout,-0.9276168425329412,-3.809658396637927
+50,3 2.4 mm,2.4,2,G,2.882041554104986,,oxide surface derived from reserved tiles,empirical,whole aperture holdout,4.168272436962277,1.286230882857291
+50,3 2.4 mm,2.4,2,G,2.882041554104986,,oxide surface derived from reserved tiles,hybrid,whole aperture holdout,4.168272436962277,1.286230882857291
+50,3 2.4 mm,2.4,2,B,0.6715462789259163,,oxide surface derived from reserved tiles,nominal physical,whole aperture holdout,-48.232581242132014,-48.90412752105793
+50,3 2.4 mm,2.4,2,B,0.6715462789259163,,oxide surface derived from reserved tiles,constrained physical,whole aperture holdout,3.5216184159389874,2.850072137013071
+50,3 2.4 mm,2.4,2,B,0.6715462789259163,,oxide surface derived from reserved tiles,empirical,whole aperture holdout,1.1967155883466738,0.5251693094207575
+50,3 2.4 mm,2.4,2,B,0.6715462789259163,,oxide surface derived from reserved tiles,hybrid,whole aperture holdout,1.1967155883466738,0.5251693094207575
+50,5 8.5 mm,8.5,1,R,-18.06344740730993,,oxide surface derived from reserved tiles,nominal physical,whole aperture holdout,-42.91043159330916,-24.846984185999233
+50,5 8.5 mm,8.5,1,R,-18.06344740730993,,oxide surface derived from reserved tiles,constrained physical,whole aperture holdout,-8.875079080378068,9.188368326931862
+50,5 8.5 mm,8.5,1,R,-18.06344740730993,,oxide surface derived from reserved tiles,empirical,whole aperture holdout,-20.765395811921703,-2.701948404611773
+50,5 8.5 mm,8.5,1,R,-18.06344740730993,,oxide surface derived from reserved tiles,hybrid,whole aperture holdout,-20.765395811921703,-2.701948404611773
+50,5 8.5 mm,8.5,1,G,-4.998901204128458,,oxide surface derived from reserved tiles,nominal physical,whole aperture holdout,-42.91043159330916,-37.911530389180705
+50,5 8.5 mm,8.5,1,G,-4.998901204128458,,oxide surface derived from reserved tiles,constrained physical,whole aperture holdout,-17.4264295271357,-12.427528323007241
+50,5 8.5 mm,8.5,1,G,-4.998901204128458,,oxide surface derived from reserved tiles,empirical,whole aperture holdout,-2.245066839051625,2.753834365076833
+50,5 8.5 mm,8.5,1,G,-4.998901204128458,,oxide surface derived from reserved tiles,hybrid,whole aperture holdout,-2.245066839051625,2.753834365076833
+50,5 8.5 mm,8.5,1,B,-0.48998064480242354,,oxide surface derived from reserved tiles,nominal physical,whole aperture holdout,-42.91043159330916,-42.42045094850674
+50,5 8.5 mm,8.5,1,B,-0.48998064480242354,,oxide surface derived from reserved tiles,constrained physical,whole aperture holdout,-0.9731355939126995,-0.483154949110276
+50,5 8.5 mm,8.5,1,B,-0.48998064480242354,,oxide surface derived from reserved tiles,empirical,whole aperture holdout,-0.8304731801964628,-0.34049253539403923
+50,5 8.5 mm,8.5,1,B,-0.48998064480242354,,oxide surface derived from reserved tiles,hybrid,whole aperture holdout,-0.8304731801964628,-0.34049253539403923
+50,5 8.5 mm,8.5,2,R,-16.76734246567634,,oxide surface derived from reserved tiles,nominal physical,whole aperture holdout,-51.90277899860112,-35.135436532924786
+50,5 8.5 mm,8.5,2,R,-16.76734246567634,,oxide surface derived from reserved tiles,constrained physical,whole aperture holdout,9.228685839211636,25.996028304887975
+50,5 8.5 mm,8.5,2,R,-16.76734246567634,,oxide surface derived from reserved tiles,empirical,whole aperture holdout,-21.44676419334489,-4.679421727668551
+50,5 8.5 mm,8.5,2,R,-16.76734246567634,,oxide surface derived from reserved tiles,hybrid,whole aperture holdout,-21.44676419334489,-4.679421727668551
+50,5 8.5 mm,8.5,2,G,-4.081979975696026,,oxide surface derived from reserved tiles,nominal physical,whole aperture holdout,-51.90277899860112,-47.82079902290509
+50,5 8.5 mm,8.5,2,G,-4.081979975696026,,oxide surface derived from reserved tiles,constrained physical,whole aperture holdout,-4.621759616545984,-0.5397796408499582
+50,5 8.5 mm,8.5,2,G,-4.081979975696026,,oxide surface derived from reserved tiles,empirical,whole aperture holdout,-0.6197689166419166,3.462211059054109
+50,5 8.5 mm,8.5,2,G,-4.081979975696026,,oxide surface derived from reserved tiles,hybrid,whole aperture holdout,-0.6197689166419166,3.462211059054109
+50,5 8.5 mm,8.5,2,B,-2.6776781635398206,,oxide surface derived from reserved tiles,nominal physical,whole aperture holdout,-51.90277899860112,-49.2251008350613
+50,5 8.5 mm,8.5,2,B,-2.6776781635398206,,oxide surface derived from reserved tiles,constrained physical,whole aperture holdout,1.9539262348511555,4.6316043983909765
+50,5 8.5 mm,8.5,2,B,-2.6776781635398206,,oxide surface derived from reserved tiles,empirical,whole aperture holdout,-0.8071833553578549,1.8704948081819657
+50,5 8.5 mm,8.5,2,B,-2.6776781635398206,,oxide surface derived from reserved tiles,hybrid,whole aperture holdout,-0.8071833553578549,1.8704948081819657

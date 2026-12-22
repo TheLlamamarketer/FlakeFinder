@@ -1,0 +1,31 @@
+{
+  "legacy_hybrid_opd_um": 0.0993046914669199,
+  "legacy_gaussian_width_px": 0.40000000000309777,
+  "legacy_training_nm": [
+    540,
+    560
+  ],
+  "legacy_plateau_ratios": [
+    1.301123814775147,
+    2.084736579854394
+  ],
+  "linear_gold_training_plateaus": {
+    "1.2": 1.683769587519184,
+    "2.0": 1.738675130590887
+  },
+  "linear_gold_opd_um": 0.026909959494680877,
+  "linear_gold_phase_proof": {
+    "bounds_um": [
+      -0.3,
+      0.3
+    ],
+    "training_rms_pp": 20.900021749332414,
+    "samples": 696,
+    "alternative_optima_um": [
+      0.026909959494680877,
+      0.026909959494680877,
+      0.026909959494680877
+    ]
+  },
+  "rejected": []
+}

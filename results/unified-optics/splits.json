@@ -1,0 +1,18 @@
+{
+  "base_commit": "7060149",
+  "status": "Frozen retrospective protocol. Historical exposures, scopes and figures were previously inspected.",
+  "spectral_holdout_nm": [460, 500, 560, 620],
+  "spectral_training_nm": [440, 480, 520, 540, 580, 600],
+  "dark_matched_session": "filter_reflectance_50x_20261216_175452_349034_e96d0d",
+  "response_reference_run": "WSe2 terraces 50x 2.4 mm - 151031",
+  "response_reference_extra_run": "WSe2 terraces 540 nm 50x 2.4 mm - 153524",
+  "response_dark_only_training_nm": [460, 500, 560, 580, 620],
+  "gold_legacy_spatial_train_nm": [540, 560],
+  "gold_training_abs_z_um": 0.48,
+  "gold_linear_new_orientation_codes": ["030", "040", "060", "070", "080", "100", "110", "120", "140", "150", "160", "170", "190", "200"],
+  "color_holdout_iris_mm": [2.4, 8.5],
+  "full_field_holdout_mm": [2.4, 8.5],
+  "geometry_only": "Existing annotation transfer and broadband focus origin. No photograph intensities, per-target gain, plateaus, phase, translation fit or spectral priors from a scored target enter forward material prediction.",
+  "detector_training": "Pre-existing annotated terraces for mean RGB. First half of matched December 16 bare bursts for oxide covariance. No verified flake pixels in calibration.",
+  "detector_evaluation": "Remaining cleared burst frames, verified independent December 16 monolayer, both December 4 Linear rasters and December 7 Linear target mosaic. Scene 16 classified separately as out of quantitative scope."
+}

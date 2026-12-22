@@ -68,11 +68,15 @@ def prepare(image, pitch, step=4, *, gain=None, anchor=None):
     return contrast, smooth, good & (weight > .8), ~good | (contrast.max(axis=2) > .55)
 
 
-def propose(prepared, pitch, settings):
+def propose(prepared, pitch, settings, *, score_override=None):
     """Grow region support from a stronger color core and retain edge fragments."""
     contrast, smooth, valid, bright = prepared
     r, g, b = cv2.split(smooth)
-    if settings.signal == "red":
+    if score_override is not None:
+        if score_override.shape != valid.shape or not np.isfinite(score_override).all():
+            raise ValueError("A proposal score must be finite and match the prepared image")
+        score = score_override
+    elif settings.signal == "red":
         score = -r
     elif settings.signal == "red–green":
         score = np.minimum(g-r, -2*r)

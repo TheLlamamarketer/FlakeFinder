@@ -4,6 +4,8 @@ The offline follow-up to the December 22 audit independently verifies Fresnel am
 
 The experimental mosaic replay compares native frames with bursts, tracks candidates through registered overlaps and revisits, and places no-fit bounds on visible leakage and local-reference error. [Mosaic replay and optical discriminants](../results/offline-mosaic-replay/README.md)
 
+The unified replay publishes archive coverage and compares forward optical, empirical and hybrid predictions under the same held-out conditions. [Unified optical model and detector benchmark](../results/unified-optics/README.md)
+
 The 7 December replay covers angular transfer across crosses, aperture-dependent diffraction, BF/DF boundary comparison, chip initialization, and candidate maps. [7 December results and original data inventory](lab/reports/2026-12-07_INTEGRATION.md)
 
 ## 4 December 2026 measurements
