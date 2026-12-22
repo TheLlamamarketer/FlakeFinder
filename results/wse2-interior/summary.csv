@@ -1,0 +1,32 @@
+sample,visit,reference,model,observations,rms_pp,sign_errors
+provisional 50x terrace,01-aperture-1.2-911b3a13,oxide surface,90 nm nominal,6,50.21789878099465,4
+provisional 50x terrace,01-aperture-1.2-911b3a13,oxide surface,110 nm from spectra,6,11.222729275830183,2
+provisional 50x terrace,01-aperture-1.2-911b3a13,oxide surface,110 nm + fitted pedestal,6,9.32776481988636,2
+provisional 50x terrace,01-aperture-1.2-911b3a13,nearby oxide median,90 nm nominal,6,50.913630904906064,4
+provisional 50x terrace,01-aperture-1.2-911b3a13,nearby oxide median,110 nm from spectra,6,11.340993931093589,2
+provisional 50x terrace,01-aperture-1.2-911b3a13,nearby oxide median,110 nm + fitted pedestal,6,9.482015690868637,2
+provisional 50x terrace,03-aperture-1.2-a5c62637,oxide surface,90 nm nominal,6,50.16670076326638,4
+provisional 50x terrace,03-aperture-1.2-a5c62637,oxide surface,110 nm from spectra,6,11.272885280388879,2
+provisional 50x terrace,03-aperture-1.2-a5c62637,oxide surface,110 nm + fitted pedestal,6,9.373487961792323,2
+provisional 50x terrace,03-aperture-1.2-a5c62637,nearby oxide median,90 nm nominal,6,50.893023487377,4
+provisional 50x terrace,03-aperture-1.2-a5c62637,nearby oxide median,110 nm from spectra,6,11.368487881216918,2
+provisional 50x terrace,03-aperture-1.2-a5c62637,nearby oxide median,110 nm + fitted pedestal,6,9.504894979915203,2
+provisional 50x terrace,01-aperture-2-1bcae8d2,oxide surface,90 nm nominal,6,49.82132925649552,4
+provisional 50x terrace,01-aperture-2-1bcae8d2,oxide surface,110 nm from spectra,6,11.438380302629493,2
+provisional 50x terrace,01-aperture-2-1bcae8d2,oxide surface,110 nm + fitted pedestal,6,9.687268816904266,2
+provisional 50x terrace,01-aperture-2-1bcae8d2,nearby oxide median,90 nm nominal,6,50.523014227163735,4
+provisional 50x terrace,01-aperture-2-1bcae8d2,nearby oxide median,110 nm from spectra,6,11.43058853478878,2
+provisional 50x terrace,01-aperture-2-1bcae8d2,nearby oxide median,110 nm + fitted pedestal,6,9.686156043769449,2
+provisional 50x terrace,03-aperture-2.4-0ba69401,oxide surface,90 nm nominal,6,49.04813256339742,3
+provisional 50x terrace,03-aperture-2.4-0ba69401,oxide surface,110 nm from spectra,6,11.615320307115423,2
+provisional 50x terrace,03-aperture-2.4-0ba69401,oxide surface,110 nm + fitted pedestal,6,10.007522977256507,2
+provisional 50x terrace,03-aperture-2.4-0ba69401,oxide surface,Terrace color baseline,6,0.9174550768379178,1
+provisional 50x terrace,03-aperture-2.4-0ba69401,nearby oxide median,90 nm nominal,6,49.64499071456809,4
+provisional 50x terrace,03-aperture-2.4-0ba69401,nearby oxide median,110 nm from spectra,6,11.621069836922448,3
+provisional 50x terrace,03-aperture-2.4-0ba69401,nearby oxide median,110 nm + fitted pedestal,6,9.998674788438734,3
+provisional 50x terrace,03-aperture-2.4-0ba69401,nearby oxide median,Terrace color baseline,6,0.9463684089231482,0
+verified 20x monolayer,01-aperture-2.4-cbb49e64,archived independent masks,90 nm nominal,3,44.75535288344421,2
+verified 20x monolayer,01-aperture-2.4-cbb49e64,archived independent masks,110 nm from spectra,3,10.194455194941739,1
+verified 20x monolayer,01-aperture-2.4-cbb49e64,archived independent masks,110 nm + fitted pedestal,3,8.6174947140047,1
+verified 20x monolayer,01-aperture-2.4-cbb49e64,archived independent masks,Terrace color baseline,3,0.5251732403953243,0
+verified 20x monolayer,01-aperture-2.4-cbb49e64,archived independent masks,Measured-spectrum transfer,3,2.5293448297193533,1
