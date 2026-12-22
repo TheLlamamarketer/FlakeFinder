@@ -1,7 +1,7 @@
 import numpy as np
 
 from flakefinder.optics.fresnel import reflection
-from flakefinder.optics.unified import (Instrument, Radiometry, Specimen, contrast, film_rt,
+from flakefinder.optics.unified import (Instrument, Radiometry, SpectralCalibration, Specimen, contrast, film_rt,
                                       edge_profile, hybrid_scales, image_power, plateau)
 from tools.lab.unified_detector import ColorEvidence
 
@@ -50,3 +50,15 @@ def test_statistical_detector_suppresses_achromatic_signal():
     scorer=ColorEvidence(noise,np.array([[-.05,.08,.08],[.01,.07,.02]]))
     score=scorer.score(np.array([[.08,.08,.08],[.01,.07,.02]]))
     assert score[0]<scorer.cutoff<score[1]
+
+
+def test_spectral_pedestal_matches_broadband_image_normalization():
+    fitted=SpectralCalibration(-12.,.30,.64,20.,16.)
+    instrument=fitted.instrument(.75,2.)
+    wave=np.array([.49,.53,.58])
+    weights=np.ones((3,1))/3
+    specimen=fitted.specimen("wse2")
+    levels=plateau(specimen,instrument,2.,wave,weights)
+    expected=100*(fitted.relative_image(levels,levels[0])[1:]-1)
+    np.testing.assert_allclose(fitted.predict(specimen,instrument,2.,wave,weights),expected)
+    assert fitted.instrument(.52,2.4).cone(2.4) < fitted.cone_na

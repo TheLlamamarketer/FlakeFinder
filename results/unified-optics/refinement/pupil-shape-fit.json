@@ -1,0 +1,250 @@
+{
+  "reference pupil": {
+    "bounds_um": [
+      -0.3,
+      0.3
+    ],
+    "training_rms_pp": 20.806237179032774,
+    "samples": 696,
+    "alternative_optima_um": [
+      -0.07413916286663655,
+      -0.07413034682241486,
+      -0.07413034682241486
+    ],
+    "opd_um": -0.07413916286663655,
+    "instrument": {
+      "objective_na": 0.52,
+      "fill_at_2mm": 0.62,
+      "chromatic_um_per_um": 2.4,
+      "imbalance": [
+        0.0,
+        0.0
+      ],
+      "coma_um": [
+        0.0,
+        0.0
+      ],
+      "astig_um": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "narrower pupil": {
+    "bounds_um": [
+      -0.3,
+      0.3
+    ],
+    "training_rms_pp": 21.703810737649214,
+    "samples": 696,
+    "alternative_optima_um": [
+      -0.07280579858084393,
+      -0.07282163668470207,
+      -0.07282163668470207
+    ],
+    "opd_um": -0.07280579858084393,
+    "instrument": {
+      "objective_na": 0.45,
+      "fill_at_2mm": 0.7164444444444444,
+      "chromatic_um_per_um": 2.4,
+      "imbalance": [
+        0.0,
+        0.0
+      ],
+      "coma_um": [
+        0.0,
+        0.0
+      ],
+      "astig_um": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "wider pupil": {
+    "bounds_um": [
+      -0.3,
+      0.3
+    ],
+    "training_rms_pp": 19.96458431814489,
+    "samples": 696,
+    "alternative_optima_um": [
+      -0.07921164260612366,
+      -0.07922443860427467,
+      -0.07922444265117673
+    ],
+    "opd_um": -0.07921164260612366,
+    "instrument": {
+      "objective_na": 0.62,
+      "fill_at_2mm": 0.52,
+      "chromatic_um_per_um": 2.4,
+      "imbalance": [
+        0.0,
+        0.0
+      ],
+      "coma_um": [
+        0.0,
+        0.0
+      ],
+      "astig_um": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "lower fill": {
+    "bounds_um": [
+      -0.3,
+      0.3
+    ],
+    "training_rms_pp": 20.853382475877016,
+    "samples": 696,
+    "alternative_optima_um": [
+      -0.06401097415333161,
+      -0.06402694522756593,
+      -0.06402694522756593
+    ],
+    "opd_um": -0.06402694522756593,
+    "instrument": {
+      "objective_na": 0.52,
+      "fill_at_2mm": 0.42,
+      "chromatic_um_per_um": 2.4,
+      "imbalance": [
+        0.0,
+        0.0
+      ],
+      "coma_um": [
+        0.0,
+        0.0
+      ],
+      "astig_um": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "higher fill": {
+    "bounds_um": [
+      -0.3,
+      0.3
+    ],
+    "training_rms_pp": 20.770667048524494,
+    "samples": 696,
+    "alternative_optima_um": [
+      -0.0880462091202544,
+      -0.08803895767683424,
+      -0.08803895767683424
+    ],
+    "opd_um": -0.0880462091202544,
+    "instrument": {
+      "objective_na": 0.52,
+      "fill_at_2mm": 0.82,
+      "chromatic_um_per_um": 2.4,
+      "imbalance": [
+        0.0,
+        0.0
+      ],
+      "coma_um": [
+        0.0,
+        0.0
+      ],
+      "astig_um": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "focus-control chromatic": {
+    "bounds_um": [
+      -0.3,
+      0.3
+    ],
+    "training_rms_pp": 20.106413659215974,
+    "samples": 696,
+    "alternative_optima_um": [
+      -0.05995842381367034,
+      -0.059958419620489194,
+      -0.059958419620489194
+    ],
+    "opd_um": -0.05995842381367034,
+    "instrument": {
+      "objective_na": 0.52,
+      "fill_at_2mm": 0.62,
+      "chromatic_um_per_um": -0.8174915161751117,
+      "imbalance": [
+        0.0,
+        0.0
+      ],
+      "coma_um": [
+        0.0,
+        0.0
+      ],
+      "astig_um": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "symmetric axial": {
+    "bounds_um": [
+      -0.3,
+      0.3
+    ],
+    "training_rms_pp": 20.28960325012432,
+    "samples": 696,
+    "alternative_optima_um": [
+      -0.06288546755576413,
+      -0.0628696182628086,
+      -0.0628696182628086
+    ],
+    "opd_um": -0.06288546755576413,
+    "instrument": {
+      "objective_na": 0.52,
+      "fill_at_2mm": 0.62,
+      "chromatic_um_per_um": 0.0,
+      "imbalance": [
+        0.0,
+        0.0
+      ],
+      "coma_um": [
+        0.0,
+        0.0
+      ],
+      "astig_um": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "source imbalance prior": {
+    "bounds_um": [
+      -0.3,
+      0.3
+    ],
+    "training_rms_pp": 20.799414568453454,
+    "samples": 696,
+    "alternative_optima_um": [
+      -0.07327469952803894,
+      -0.07328398767558,
+      -0.07328398767558
+    ],
+    "opd_um": -0.07327469952803894,
+    "instrument": {
+      "objective_na": 0.52,
+      "fill_at_2mm": 0.62,
+      "chromatic_um_per_um": 2.4,
+      "imbalance": [
+        0.3,
+        0.15
+      ],
+      "coma_um": [
+        0.0,
+        0.0
+      ],
+      "astig_um": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

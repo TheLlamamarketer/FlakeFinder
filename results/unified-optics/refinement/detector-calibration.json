@@ -1,0 +1,78 @@
+{
+  "20x 2.4 mm": {
+    "source": "2026-12-16\\Calibration\\high-snr_20261216_130720_289441_2d50bf",
+    "train": [
+      "frame-000001.tif",
+      "frame-000002.tif",
+      "frame-000003.tif",
+      "frame-000004.tif"
+    ],
+    "held": [
+      "frame-000005.tif",
+      "frame-000006.tif",
+      "frame-000007.tif",
+      "frame-000008.tif"
+    ],
+    "cutoff": 9.742516061497541,
+    "covariance": [
+      [
+        7.208501727933401e-05,
+        3.767048922522001e-05
+      ],
+      [
+        3.767048922522001e-05,
+        5.2878014011874334e-05
+      ]
+    ],
+    "center": [
+      0.00013223244448039103,
+      0.00039492044628162797
+    ]
+  },
+  "20x 8.5 mm": {
+    "source": "2026-12-16\\Calibration\\high-snr_20261216_130755_531065_c0144a",
+    "train": [
+      "frame-000001.tif",
+      "frame-000002.tif",
+      "frame-000003.tif",
+      "frame-000004.tif"
+    ],
+    "held": [
+      "frame-000005.tif",
+      "frame-000006.tif",
+      "frame-000007.tif",
+      "frame-000008.tif"
+    ],
+    "cutoff": 17.478488598338703,
+    "covariance": [
+      [
+        8.86483019635838e-05,
+        4.988581052982417e-05
+      ],
+      [
+        4.988581052982417e-05,
+        6.904892013277327e-05
+      ]
+    ],
+    "center": [
+      0.0004839765419898984,
+      0.0007104266327524201
+    ]
+  },
+  "50x 2 mm transfer": {
+    "source": "2026-12-04\\Studies\\Linear and darkfield qualification\\linear50-flatfield-161040-278412\\independent\\manifest.json",
+    "first_sites": 5,
+    "cutoff": 14.81001641766641,
+    "covariance": [
+      [
+        3.0101436100163318e-05,
+        1.7871862771363788e-05
+      ],
+      [
+        1.7871862771363788e-05,
+        1.8099179442500132e-05
+      ]
+    ],
+    "scope": "Transferred from independent scene-80 dither, camera settings differ"
+  }
+}

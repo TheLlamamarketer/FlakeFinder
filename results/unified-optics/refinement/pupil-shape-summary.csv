@@ -1,0 +1,46 @@
+model,split,profiles,median_shape_rms
+Gaussian shape,held Z,28,23.380790568908203
+Gaussian shape,held orientation,52,23.965827725743857
+Gaussian shape,train,24,23.477140614380403
+Gaussian shape,omitted aperture,112,21.3243234643113
+Gaussian shape,extra rotations,512,23.762868978168484
+reference pupil,held Z,28,25.654800970133977
+reference pupil,held orientation,52,26.189831606924976
+reference pupil,train,24,27.605598594236245
+reference pupil,omitted aperture,112,23.268332940346568
+reference pupil,extra rotations,512,22.09783451445856
+narrower pupil,held Z,28,26.371519174470386
+narrower pupil,held orientation,52,27.450258768355887
+narrower pupil,train,24,28.770336593421632
+narrower pupil,omitted aperture,112,24.70487908259651
+narrower pupil,extra rotations,512,22.916143998267735
+wider pupil,held Z,28,24.98533093696632
+wider pupil,held orientation,52,25.174191710748428
+wider pupil,train,24,26.63796199316618
+wider pupil,omitted aperture,112,22.340655458138137
+wider pupil,extra rotations,512,22.120412001488674
+lower fill,held Z,28,25.61813952574149
+lower fill,held orientation,52,26.188130793748243
+lower fill,train,24,27.797058822074924
+lower fill,omitted aperture,112,23.174347267143197
+lower fill,extra rotations,512,21.8784012897677
+higher fill,held Z,28,26.88226465679449
+higher fill,held orientation,52,27.15431566198002
+higher fill,train,24,28.012890034855886
+higher fill,omitted aperture,112,25.340568398381105
+higher fill,extra rotations,512,22.7954146851173
+focus-control chromatic,held Z,28,24.42295438223451
+focus-control chromatic,held orientation,52,25.541581562005746
+focus-control chromatic,train,24,26.77257395710304
+focus-control chromatic,omitted aperture,112,22.676235384957927
+focus-control chromatic,extra rotations,512,21.136685449558342
+symmetric axial,held Z,28,24.56983128150869
+symmetric axial,held orientation,52,25.739149116754277
+symmetric axial,train,24,26.990713570291895
+symmetric axial,omitted aperture,112,22.8412517034638
+symmetric axial,extra rotations,512,21.404916366759338
+source imbalance prior,held Z,28,25.716413468214654
+source imbalance prior,held orientation,52,26.08984589455669
+source imbalance prior,train,24,27.611773945306084
+source imbalance prior,omitted aperture,112,23.082089755448113
+source imbalance prior,extra rotations,512,22.10181226396781

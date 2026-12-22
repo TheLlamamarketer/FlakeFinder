@@ -2,6 +2,8 @@
 
 The archive supports a calibrated **empirical color forecast** and a reusable optical forward model. The forward model still fails to explain absolute gold and WSe₂ contrast. The hybrid diffraction renderer produces a small improvement at 8.5 mm and approximately ties the empirical blur baseline at 2.4 mm over the annotated field. The benchmark scores each task separately.
 
+[Physical-parameter transfer, pupil holdouts and operating-aperture comparison](refinement/README.md) revisits these results under identical broadband weights and a shared comparison protocol.
+
 ## Evidence and protocol
 
 The entry point scans all dated archive folders, resolves all **540** journals in the historical index through the archive move map, and records **1,178** current journals and manifests. The coverage table gives the evidence available for radiometry, spatial gain and texture, spectroscopy, aperture, edge/focus, WSe₂ transfer and mosaics. Topic counts overlap. A scene hint from an index or header helps find evidence, while quantitative use requires the profile and acquisition gates in the replay. Later reports and native inputs remain linked to the earlier index. [Dataset coverage](dataset-coverage.csv) · [Archive journal ledger](archive-journals.csv) · [Archive totals](archive-inventory.json)

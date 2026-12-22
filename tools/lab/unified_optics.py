@@ -506,5 +506,11 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("history",type=Path)
     cli.add_argument("output",type=Path,nargs="?",default=ROOT)
+    cli.add_argument("--refine",action="store_true",help="compare physical corrections under the frozen archive protocol")
     args=cli.parse_args()
-    run(args.history,args.output)
+    if args.refine:
+        from tools.lab.unified_refinement import refine
+        cv2.setNumThreads(2)
+        refine(args.history,args.output)
+    else:
+        run(args.history,args.output)

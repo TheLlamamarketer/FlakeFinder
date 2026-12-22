@@ -1,0 +1,23 @@
+visit,direction,channel,z_um,sigma_um,effective_wavelength_um,offset_to_green_um,source
+aperture-1.6mm,forward,R,626.6585623837562,0.05773502691897571,0.58557231993698,-0.20370017316065514,2026-12-07/Camera and setup/optics/aperture-focus-curves/aperture-1.6mm/stack.json
+aperture-1.6mm,forward,G,626.8622625569169,0.05773502691897571,0.5493732006944017,0.0,2026-12-07/Camera and setup/optics/aperture-focus-curves/aperture-1.6mm/stack.json
+aperture-1.6mm,forward,B,626.8713851839244,0.05773502691897571,0.4764818289310951,0.009122627007513984,2026-12-07/Camera and setup/optics/aperture-focus-curves/aperture-1.6mm/stack.json
+aperture-1.6mm,reverse,R,626.6207776422757,0.05773502691897571,0.58557231993698,-0.20741083439384056,2026-12-07/Camera and setup/optics/aperture-focus-curves/aperture-1.6mm/stack.json
+aperture-1.6mm,reverse,G,626.8281884766695,0.05773502691897571,0.5493732006944017,0.0,2026-12-07/Camera and setup/optics/aperture-focus-curves/aperture-1.6mm/stack.json
+aperture-1.6mm,reverse,B,626.8515216880589,0.05773502691897571,0.4764818289310951,0.023333211389399366,2026-12-07/Camera and setup/optics/aperture-focus-curves/aperture-1.6mm/stack.json
+matched-exposure/aperture-2mm,forward,R,626.6641431163566,0.05773502691897571,0.58557231993698,-0.15725404871250248,2026-12-07/Camera and setup/optics/aperture-focus-curves/matched-exposure/aperture-2mm/stack.json
+matched-exposure/aperture-2mm,forward,G,626.8213971650691,0.05773502691897571,0.5493732006944017,0.0,2026-12-07/Camera and setup/optics/aperture-focus-curves/matched-exposure/aperture-2mm/stack.json
+matched-exposure/aperture-2mm,forward,B,626.8918761499228,0.05773502691897571,0.4764818289310951,0.07047898485370752,2026-12-07/Camera and setup/optics/aperture-focus-curves/matched-exposure/aperture-2mm/stack.json
+matched-exposure/aperture-2mm,reverse,R,626.6543405211165,0.05773502691897571,0.58557231993698,-0.12479774109647224,2026-12-07/Camera and setup/optics/aperture-focus-curves/matched-exposure/aperture-2mm/stack.json
+matched-exposure/aperture-2mm,reverse,G,626.779138262213,0.05773502691897571,0.5493732006944017,0.0,2026-12-07/Camera and setup/optics/aperture-focus-curves/matched-exposure/aperture-2mm/stack.json
+matched-exposure/aperture-2mm,reverse,B,626.7171558938544,0.05773502691897571,0.4764818289310951,-0.06198236835859916,2026-12-07/Camera and setup/optics/aperture-focus-curves/matched-exposure/aperture-2mm/stack.json
+matched-exposure/aperture-2.4mm,forward,R,626.7441499865316,0.05773502691897571,0.58557231993698,-0.08679858506263827,2026-12-07/Camera and setup/optics/aperture-focus-curves/matched-exposure/aperture-2.4mm/stack.json
+matched-exposure/aperture-2.4mm,forward,G,626.8309485715943,0.05773502691897571,0.5493732006944017,0.0,2026-12-07/Camera and setup/optics/aperture-focus-curves/matched-exposure/aperture-2.4mm/stack.json
+matched-exposure/aperture-2.4mm,forward,B,626.8437613060887,0.05773502691897571,0.4764818289310951,0.012812734494445976,2026-12-07/Camera and setup/optics/aperture-focus-curves/matched-exposure/aperture-2.4mm/stack.json
+matched-exposure/aperture-2.4mm,reverse,R,626.6812503051722,0.05773502691897571,0.58557231993698,-0.09132998171548934,2026-12-07/Camera and setup/optics/aperture-focus-curves/matched-exposure/aperture-2.4mm/stack.json
+matched-exposure/aperture-2.4mm,reverse,G,626.7725802868877,0.05773502691897571,0.5493732006944017,0.0,2026-12-07/Camera and setup/optics/aperture-focus-curves/matched-exposure/aperture-2.4mm/stack.json
+matched-exposure/aperture-2.4mm,reverse,B,626.811355242665,0.05773502691897571,0.4764818289310951,0.03877495577728496,2026-12-07/Camera and setup/optics/aperture-focus-curves/matched-exposure/aperture-2.4mm/stack.json
+cross-original-stack-161947048,forward,R,635.8315452200766,0.05773502691897571,0.58557231993698,-0.16336859029081552,2026-12-04/Studies/Linear and darkfield qualification/cross-original-stack-161947048/stack.json
+cross-original-stack-161947048,forward,G,635.9949138103674,0.05773502691897571,0.5493732006944017,0.0,2026-12-04/Studies/Linear and darkfield qualification/cross-original-stack-161947048/stack.json
+cross-original-stack-161947048,forward,B,636.0163114376709,0.05773502691897571,0.4764818289310951,0.021397627303485933,2026-12-04/Studies/Linear and darkfield qualification/cross-original-stack-161947048/stack.json
+cross-rotated-stack-162603132,forward,R,634.1391747645457,0.05773502691897571,0.58557231993698,,2026-12-04/Studies/Linear and darkfield qualification/cross-rotated-stack-162603132/stack.json

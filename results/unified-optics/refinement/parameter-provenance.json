@@ -1,0 +1,11 @@
+{
+  "stage_pixel_matrix": "Measured stage displacement and image offsets, objective specific",
+  "band_shift": "Bounded fit to specimen spectra; white-light grid shift only a counterfactual",
+  "pedestal": "Bounded dimensionless fit; extrapolating its fraction of oxide assumes constant relative stray intensity",
+  "illumination_cone": "Fitted narrowband effective NA. Broadband transfer anchors at measured iris 2.4 mm and tests linear radius until the model clips at .985 pupil fill.",
+  "pupil": "No direct pupil images. Source and objective parameters are tested hypotheses, not certified metrology.",
+  "oxide": "Nominal specimen thickness from records; fitted offsets are hypotheses",
+  "spectral_weights": "Same archived effective weights for every broadband ablation",
+  "chromatic_focus": "Per-channel through-Z focus from independent stacks; broad-band proxy only",
+  "scope": "No ablation optimized on scores. The earlier bundled constrained scores are retained in benchmark.csv."
+}

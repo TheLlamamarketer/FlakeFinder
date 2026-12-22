@@ -1,0 +1,97 @@
+task,specimen,objective,iris_mm,model,rows,rms_pp
+narrowband omitted wavelength,WSe2,,,matched nominal,4,41.31865691550879
+narrowband omitted wavelength,gold,,,matched nominal,4,251.6365803013509
+broadband omitted setting,WSe2,20,2.4,matched nominal,5,55.23102932954329
+broadband omitted setting,WSe2,20,8.5,matched nominal,6,52.06001782239221
+broadband omitted setting,WSe2,50,2.4,matched nominal,6,49.08179526549769
+broadband omitted setting,WSe2,50,8.5,matched nominal,6,46.17614341720905
+narrowband omitted wavelength,WSe2,,,cone,4,45.772225911123236
+narrowband omitted wavelength,gold,,,cone,4,196.95732894576017
+broadband omitted setting,WSe2,20,2.4,cone,5,57.05547846133893
+broadband omitted setting,WSe2,20,8.5,cone,6,52.06001782239221
+broadband omitted setting,WSe2,50,2.4,cone,6,51.534613115956965
+broadband omitted setting,WSe2,50,8.5,cone,6,46.17614341720905
+narrowband omitted wavelength,WSe2,,,pedestal,4,31.43243091702548
+narrowband omitted wavelength,gold,,,pedestal,4,173.52591064891254
+broadband omitted setting,WSe2,20,2.4,pedestal,5,42.89529765592707
+broadband omitted setting,WSe2,20,8.5,pedestal,6,39.94935716952935
+broadband omitted setting,WSe2,50,2.4,pedestal,6,37.21356993299164
+broadband omitted setting,WSe2,50,8.5,pedestal,6,33.78994963102182
+narrowband omitted wavelength,WSe2,,,pedestal + cone,4,34.89929139880004
+narrowband omitted wavelength,gold,,,pedestal + cone,4,143.5624936096306
+broadband omitted setting,WSe2,20,2.4,pedestal + cone,5,44.301749587592184
+broadband omitted setting,WSe2,20,8.5,pedestal + cone,6,39.94935716952935
+broadband omitted setting,WSe2,50,2.4,pedestal + cone,6,39.10617290160976
+broadband omitted setting,WSe2,50,8.5,pedestal + cone,6,33.78994963102182
+narrowband omitted wavelength,WSe2,,,band shift,4,40.679748241103844
+narrowband omitted wavelength,gold,,,band shift,4,247.41497765109673
+broadband omitted setting,WSe2,20,2.4,band shift,5,54.503487081545686
+broadband omitted setting,WSe2,20,8.5,band shift,6,51.323612450136174
+broadband omitted setting,WSe2,50,2.4,band shift,6,48.32508980212311
+broadband omitted setting,WSe2,50,8.5,band shift,6,45.435552443690085
+narrowband omitted wavelength,WSe2,,,band shift + cone,4,44.33803045039367
+narrowband omitted wavelength,gold,,,band shift + cone,4,182.62435931388896
+broadband omitted setting,WSe2,20,2.4,band shift + cone,5,56.406078068840614
+broadband omitted setting,WSe2,20,8.5,band shift + cone,6,51.323612450136174
+broadband omitted setting,WSe2,50,2.4,band shift + cone,6,50.82043740831194
+broadband omitted setting,WSe2,50,8.5,band shift + cone,6,45.435552443690085
+narrowband omitted wavelength,WSe2,,,band shift + pedestal,4,30.922840985569636
+narrowband omitted wavelength,gold,,,band shift + pedestal,4,165.37823068428483
+broadband omitted setting,WSe2,20,2.4,band shift + pedestal,5,42.30968483401989
+broadband omitted setting,WSe2,20,8.5,band shift + pedestal,6,39.35182677709189
+broadband omitted setting,WSe2,50,2.4,band shift + pedestal,6,36.59862486869903
+broadband omitted setting,WSe2,50,8.5,band shift + pedestal,6,33.174151679080424
+narrowband omitted wavelength,WSe2,,,band shift + pedestal + cone,4,33.746176119922055
+narrowband omitted wavelength,gold,,,band shift + pedestal + cone,4,126.53104260027155
+broadband omitted setting,WSe2,20,2.4,band shift + pedestal + cone,5,43.775722777957725
+broadband omitted setting,WSe2,20,8.5,band shift + pedestal + cone,6,39.35182677709189
+broadband omitted setting,WSe2,50,2.4,band shift + pedestal + cone,6,38.52292651760914
+broadband omitted setting,WSe2,50,8.5,band shift + pedestal + cone,6,33.174151679080424
+narrowband omitted wavelength,WSe2,,,oxide,4,7.8894297803354485
+narrowband omitted wavelength,gold,,,oxide,4,303.7170634052026
+broadband omitted setting,WSe2,20,2.4,oxide,5,11.807162733019808
+broadband omitted setting,WSe2,20,8.5,oxide,6,10.993144267238522
+broadband omitted setting,WSe2,50,2.4,oxide,6,11.69356844164752
+broadband omitted setting,WSe2,50,8.5,oxide,6,12.494262819575559
+narrowband omitted wavelength,WSe2,,,oxide + cone,4,9.6647912742743
+narrowband omitted wavelength,gold,,,oxide + cone,4,255.7706361516492
+broadband omitted setting,WSe2,20,2.4,oxide + cone,5,11.718961575269267
+broadband omitted setting,WSe2,20,8.5,oxide + cone,6,10.993144267238522
+broadband omitted setting,WSe2,50,2.4,oxide + cone,6,10.66331456877577
+broadband omitted setting,WSe2,50,8.5,oxide + cone,6,12.494262819575559
+narrowband omitted wavelength,WSe2,,,oxide + pedestal,4,7.619894702213361
+narrowband omitted wavelength,gold,,,oxide + pedestal,4,200.459799816577
+broadband omitted setting,WSe2,20,2.4,oxide + pedestal,5,9.910131326073932
+broadband omitted setting,WSe2,20,8.5,oxide + pedestal,6,9.379496775291
+broadband omitted setting,WSe2,50,2.4,oxide + pedestal,6,10.068628200107403
+broadband omitted setting,WSe2,50,8.5,oxide + pedestal,6,11.43346027162373
+narrowband omitted wavelength,WSe2,,,oxide + pedestal + cone,4,8.006244479133665
+narrowband omitted wavelength,gold,,,oxide + pedestal + cone,4,171.85758110625676
+broadband omitted setting,WSe2,20,2.4,oxide + pedestal + cone,5,9.860002935396931
+broadband omitted setting,WSe2,20,8.5,oxide + pedestal + cone,6,9.379496775291
+broadband omitted setting,WSe2,50,2.4,oxide + pedestal + cone,6,9.104202149289186
+broadband omitted setting,WSe2,50,8.5,oxide + pedestal + cone,6,11.43346027162373
+narrowband omitted wavelength,WSe2,,,oxide + band shift,4,13.061661602865303
+narrowband omitted wavelength,gold,,,oxide + band shift,4,269.22784633779384
+broadband omitted setting,WSe2,20,2.4,oxide + band shift,5,11.717680173533424
+broadband omitted setting,WSe2,20,8.5,oxide + band shift,6,10.90788420284438
+broadband omitted setting,WSe2,50,2.4,oxide + band shift,6,11.104206362661134
+broadband omitted setting,WSe2,50,8.5,oxide + band shift,6,11.76144541380473
+narrowband omitted wavelength,WSe2,,,oxide + band shift + cone,4,15.020736716339442
+narrowband omitted wavelength,gold,,,oxide + band shift + cone,4,237.72445919101193
+broadband omitted setting,WSe2,20,2.4,oxide + band shift + cone,5,11.931351763989001
+broadband omitted setting,WSe2,20,8.5,oxide + band shift + cone,6,10.90788420284438
+broadband omitted setting,WSe2,50,2.4,oxide + band shift + cone,6,10.532153843224332
+broadband omitted setting,WSe2,50,8.5,oxide + band shift + cone,6,11.76144541380473
+narrowband omitted wavelength,WSe2,,,oxide + band shift + pedestal,4,11.354708628306376
+narrowband omitted wavelength,gold,,,oxide + band shift + pedestal,4,168.7222255639689
+broadband omitted setting,WSe2,20,2.4,oxide + band shift + pedestal,5,9.890340192139334
+broadband omitted setting,WSe2,20,8.5,oxide + band shift + pedestal,6,9.310444916508072
+broadband omitted setting,WSe2,50,2.4,oxide + band shift + pedestal,6,9.58522202948551
+broadband omitted setting,WSe2,50,8.5,oxide + band shift + pedestal,6,10.78937442048731
+narrowband omitted wavelength,WSe2,,,oxide + band shift + pedestal + cone,4,12.20534941924579
+narrowband omitted wavelength,gold,,,oxide + band shift + pedestal + cone,4,153.02089202479456
+broadband omitted setting,WSe2,20,2.4,oxide + band shift + pedestal + cone,5,10.047961921617746
+broadband omitted setting,WSe2,20,8.5,oxide + band shift + pedestal + cone,6,9.310444916508072
+broadband omitted setting,WSe2,50,2.4,oxide + band shift + pedestal + cone,6,8.950290092356076
+broadband omitted setting,WSe2,50,8.5,oxide + band shift + pedestal + cone,6,10.78937442048731

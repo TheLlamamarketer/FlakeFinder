@@ -14,7 +14,7 @@ from flakefinder.catalogue import JOURNALS
 from flakefinder.history import history_path
 from flakefinder.imaging.images import write_json
 from flakefinder.optics.prepare import write_rows
-from flakefinder.optics.unified import Instrument, Radiometry, Specimen, band_quadrature, contrast, plateau
+from flakefinder.optics.unified import Instrument, Radiometry, SpectralCalibration, Specimen, band_quadrature, plateau
 from tools.lab.dec21_color_physics import read_csv
 
 
@@ -215,10 +215,11 @@ def spectral(out, protocol):
             mask = gold==is_gold
             wavelengths,weight = band_quadrature([x[0]+shift for x,k in zip(obs,mask,strict=True) if k])
             nodes = wavelengths.ravel()
-            ray = Instrument(.75,cone/.75)
+            calibration = SpectralCalibration(shift,pedestal,cone,mono_offset,gold_offset)
+            ray = calibration.instrument(.75,2.)
             weight = np.kron(np.eye(len(wavelengths)),weight).T
-            specimen = Specimen("gold",280+gold_offset) if is_gold else Specimen("wse2",90+mono_offset)
-            pred[mask] = contrast(plateau(specimen,ray,2.,nodes,weight))[0]/(1+pedestal)
+            specimen = calibration.specimen("gold" if is_gold else "wse2")
+            pred[mask] = calibration.predict(specimen,ray,2.,nodes,weight)[0]
         return pred
 
     measured = []

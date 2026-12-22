@@ -40,6 +40,14 @@ class ColorEvidence:
         return np.max((image@OPPONENT.T-self.center)@self.directions,axis=-1).astype(np.float32)
 
 
+def region_evidence(region, model, pitch_um, correlation_um=2.):
+    """Whitened interior evidence with conservative spatial effective support."""
+    distance=cv2.distanceTransform(np.pad(region.mask.astype(np.uint8),1),cv2.DIST_L2,5)[1:-1,1:-1]
+    core_fraction=float(np.mean(distance[region.mask]*pitch_um>=correlation_um))
+    independent_area=max(1.,region.mask.sum()*pitch_um**2*core_fraction/(np.pi*correlation_um**2))
+    return float(model.score(region.color))*np.sqrt(independent_area)
+
+
 def detector(history, out, training, wave, weights, upgraded):
     from tools.lab.unified_optics import aperture_predict, flat_proxy, instrument, matrix
 
@@ -113,7 +121,8 @@ def detector(history, out, training, wave, weights, upgraded):
                                     proposals=len(regions),scope="known interior, separate field, historically inspected",
                                     **score_truth(regions,target)))
             for ordering,key in (("original color strength",lambda r:r.strength),
-                                 ("whitened forecast direction",lambda r:scorer.score(r.color))):
+                                 ("whitened forecast direction",lambda r:scorer.score(r.color)),
+                                 ("interior support score",lambda r:region_evidence(r,scorer,pt*STEP))):
                 ordered=sorted(batch[0],key=key,reverse=True)
                 ranked=next((k for k,r in enumerate(ordered,1) if score_truth([r],target)["known_interior_detected"]),None)
                 ranking.append(dict(field=name,frame=f.name,iris_mm=iris,ordering=ordering,candidates=len(ordered),
@@ -156,14 +165,21 @@ def detector(history, out, training, wave, weights, upgraded):
                 local.append(regions)
                 for review in (r for r in manual if r["dataset"]==name and r["tile"]==tile):
                     tx,ty=[(float(review[k])-(STEP-1)/2)/STEP for k in ("native_x","native_y")]
-                    near=False
+                    matches=set()
                     for r in regions:
                         x,y,right,bottom=r.bbox
                         limit=float(review["radius_px"])/STEP
                         if x-limit<=tx<=right+limit and y-limit<=ty<=bottom+limit:
                             yy,xx=np.where(r.mask)
-                            near=near or bool(np.min(np.hypot(xx+x-tx,yy+y-ty))<=limit)
-                    inspected.append(review | dict(method=method,detected=near))
+                            if np.min(np.hypot(xx+x-tx,yy+y-ty))<=limit:
+                                matches.add(id(r))
+                    record=review | dict(method=method,detected=bool(matches))
+                    if matches and method==METHODS[0]:
+                        for label,key in (("strength_rank",lambda r:r.strength),
+                                          ("interior_score_rank",lambda r:region_evidence(r,scorer,p*STEP))):
+                            record[label]=next(i for i,r in enumerate(sorted(regions,key=key,reverse=True),1)
+                                               if id(r) in matches)
+                    inspected.append(record)
         for method,local in zip(METHODS,all_regions,strict=True):
             fused=fuse(local,origins,links,p*STEP,Settings())
             results.append(dict(dataset=name,method=method,proposals=len(fused),tile_sightings=sum(map(len,local)),

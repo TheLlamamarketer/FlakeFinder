@@ -1,0 +1,497 @@
+task,specimen,model,wavelength_nm,measured_pp,predicted_pp,residual_pp,cone_clipped,objective,iris_mm,visit,channel,layer
+narrowband omitted wavelength,WSe2,matched nominal,500,-3.901291,-44.16169263997506,-40.26040163997506,False,,,,,
+narrowband omitted wavelength,WSe2,matched nominal,560,2.631843,-57.638532931553165,-60.27037593155316,False,,,,,
+narrowband omitted wavelength,WSe2,matched nominal,620,-13.822519,-46.05080984100387,-32.22829084100387,False,,,,,
+narrowband omitted wavelength,WSe2,matched nominal,460,6.6946983,-16.47521217740382,-23.169910477403818,False,,,,,
+narrowband omitted wavelength,gold,matched nominal,460,13.398622201491639,32.00393795356777,18.60531575207613,False,,,,,
+narrowband omitted wavelength,gold,matched nominal,500,-17.042803598258736,198.6701153917902,215.71291899004893,False,,,,,
+narrowband omitted wavelength,gold,matched nominal,560,191.58337340941296,641.3526108993781,449.7692374899651,False,,,,,
+narrowband omitted wavelength,gold,matched nominal,620,300.73603785098675,364.8709425229855,64.13490467199875,False,,,,,
+broadband omitted setting,WSe2,matched nominal,,-8.461595606402133,-52.030899719849664,-43.56930411344753,False,20,2.4,02-aperture-2.4-a8d107b1,R,1
+broadband omitted setting,WSe2,matched nominal,,3.4505589165795185,-54.0208636446612,-57.471422561240715,False,20,2.4,02-aperture-2.4-a8d107b1,G,1
+broadband omitted setting,WSe2,matched nominal,,4.4396275874677755,-24.420334462028226,-28.859962049496,False,20,2.4,02-aperture-2.4-a8d107b1,B,1
+broadband omitted setting,WSe2,matched nominal,,-1.118099041402733,-62.978021939157316,-61.85992289775458,False,20,2.4,02-aperture-2.4-a8d107b1,R,2
+broadband omitted setting,WSe2,matched nominal,,7.8889278705701305,-65.53815746888144,-73.42708533945157,False,20,2.4,02-aperture-2.4-a8d107b1,G,2
+broadband omitted setting,WSe2,matched nominal,,-12.014260400758799,-53.12640867956212,-41.11214827880332,True,20,8.5,04-aperture-8.5-0a7bd882,R,1
+broadband omitted setting,WSe2,matched nominal,,1.275391038573026,-55.118669955194676,-56.3940609937677,True,20,8.5,04-aperture-8.5-0a7bd882,G,1
+broadband omitted setting,WSe2,matched nominal,,3.5922006070853065,-26.242187654050632,-29.83438826113594,True,20,8.5,04-aperture-8.5-0a7bd882,B,1
+broadband omitted setting,WSe2,matched nominal,,-5.684842656128738,-65.43934087401644,-59.7544982178877,True,20,8.5,04-aperture-8.5-0a7bd882,R,2
+broadband omitted setting,WSe2,matched nominal,,5.3903455753149325,-68.08963540462425,-73.47998097993919,True,20,8.5,04-aperture-8.5-0a7bd882,G,2
+broadband omitted setting,WSe2,matched nominal,,2.394007151520341,-36.733674833740295,-39.12768198526064,True,20,8.5,04-aperture-8.5-0a7bd882,B,2
+broadband omitted setting,WSe2,matched nominal,,-13.450139459793675,-52.53987734536067,-39.089737885567,False,50,2.4,3 2.4 mm,R,1
+broadband omitted setting,WSe2,matched nominal,,-0.35877602174326784,-54.532262072821155,-54.17348605107789,False,50,2.4,3 2.4 mm,G,1
+broadband omitted setting,WSe2,matched nominal,,1.9580485568827966,-25.229505482696823,-27.18755403957962,False,50,2.4,3 2.4 mm,B,1
+broadband omitted setting,WSe2,matched nominal,,-8.191369298894669,-64.10652539446478,-55.91515609557011,False,50,2.4,3 2.4 mm,R,2
+broadband omitted setting,WSe2,matched nominal,,2.882041554104986,-66.70636125857003,-69.58840281267501,False,50,2.4,3 2.4 mm,G,2
+broadband omitted setting,WSe2,matched nominal,,0.6715462789259163,-35.14950867693176,-35.821054955857676,False,50,2.4,3 2.4 mm,B,2
+broadband omitted setting,WSe2,matched nominal,,-18.06344740730993,-53.86081965615978,-35.79737224884985,True,50,8.5,5 8.5 mm,R,1
+broadband omitted setting,WSe2,matched nominal,,-4.998901204128458,-55.84364253675924,-50.84474133263078,True,50,8.5,5 8.5 mm,G,1
+broadband omitted setting,WSe2,matched nominal,,-0.48998064480242354,-27.670013166067164,-27.180032521264742,True,50,8.5,5 8.5 mm,B,1
+broadband omitted setting,WSe2,matched nominal,,-16.76734246567634,-67.17426145319605,-50.40691898751972,True,50,8.5,5 8.5 mm,R,2
+broadband omitted setting,WSe2,matched nominal,,-4.081979975696026,-69.89107305295134,-65.80909307725531,True,50,8.5,5 8.5 mm,G,2
+broadband omitted setting,WSe2,matched nominal,,-2.6776781635398206,-38.958931764991576,-36.28125360145175,True,50,8.5,5 8.5 mm,B,2
+narrowband omitted wavelength,WSe2,cone,500,-3.901291,-50.71453017572548,-46.81323917572548,False,,,,,
+narrowband omitted wavelength,WSe2,cone,560,2.631843,-61.49867573939193,-64.13051873939193,False,,,,,
+narrowband omitted wavelength,WSe2,cone,620,-13.822519,-47.95941320004461,-34.13689420004461,False,,,,,
+narrowband omitted wavelength,WSe2,cone,460,6.6946983,-23.48569795159664,-30.18039625159664,False,,,,,
+narrowband omitted wavelength,gold,cone,460,13.398622201491639,60.228609850334514,46.829987648842874,False,,,,,
+narrowband omitted wavelength,gold,cone,500,-17.042803598258736,259.69484856796066,276.7376521662194,False,,,,,
+narrowband omitted wavelength,gold,cone,560,191.58337340941296,467.76001017496344,276.1766367655505,False,,,,,
+narrowband omitted wavelength,gold,cone,620,300.73603785098675,289.85269567128375,-10.883342179702993,False,,,,,
+broadband omitted setting,WSe2,cone,,-8.461595606402133,-53.12640867956212,-44.66481307315998,True,20,2.4,02-aperture-2.4-a8d107b1,R,1
+broadband omitted setting,WSe2,cone,,3.4505589165795185,-55.118669955194676,-58.56922887177419,True,20,2.4,02-aperture-2.4-a8d107b1,G,1
+broadband omitted setting,WSe2,cone,,4.4396275874677755,-26.242187654050632,-30.681815241518407,True,20,2.4,02-aperture-2.4-a8d107b1,B,1
+broadband omitted setting,WSe2,cone,,-1.118099041402733,-65.43934087401644,-64.32124183261371,True,20,2.4,02-aperture-2.4-a8d107b1,R,2
+broadband omitted setting,WSe2,cone,,7.8889278705701305,-68.08963540462425,-75.97856327519438,True,20,2.4,02-aperture-2.4-a8d107b1,G,2
+broadband omitted setting,WSe2,cone,,-12.014260400758799,-53.12640867956212,-41.11214827880332,True,20,8.5,04-aperture-8.5-0a7bd882,R,1
+broadband omitted setting,WSe2,cone,,1.275391038573026,-55.118669955194676,-56.3940609937677,True,20,8.5,04-aperture-8.5-0a7bd882,G,1
+broadband omitted setting,WSe2,cone,,3.5922006070853065,-26.242187654050632,-29.83438826113594,True,20,8.5,04-aperture-8.5-0a7bd882,B,1
+broadband omitted setting,WSe2,cone,,-5.684842656128738,-65.43934087401644,-59.7544982178877,True,20,8.5,04-aperture-8.5-0a7bd882,R,2
+broadband omitted setting,WSe2,cone,,5.3903455753149325,-68.08963540462425,-73.47998097993919,True,20,8.5,04-aperture-8.5-0a7bd882,G,2
+broadband omitted setting,WSe2,cone,,2.394007151520341,-36.733674833740295,-39.12768198526064,True,20,8.5,04-aperture-8.5-0a7bd882,B,2
+broadband omitted setting,WSe2,cone,,-13.450139459793675,-53.86081965615978,-40.4106801963661,True,50,2.4,3 2.4 mm,R,1
+broadband omitted setting,WSe2,cone,,-0.35877602174326784,-55.84364253675924,-55.48486651501597,True,50,2.4,3 2.4 mm,G,1
+broadband omitted setting,WSe2,cone,,1.9580485568827966,-27.670013166067164,-29.628061722949962,True,50,2.4,3 2.4 mm,B,1
+broadband omitted setting,WSe2,cone,,-8.191369298894669,-67.17426145319605,-58.98289215430138,True,50,2.4,3 2.4 mm,R,2
+broadband omitted setting,WSe2,cone,,2.882041554104986,-69.89107305295134,-72.77311460705633,True,50,2.4,3 2.4 mm,G,2
+broadband omitted setting,WSe2,cone,,0.6715462789259163,-38.958931764991576,-39.63047804391749,True,50,2.4,3 2.4 mm,B,2
+broadband omitted setting,WSe2,cone,,-18.06344740730993,-53.86081965615978,-35.79737224884985,True,50,8.5,5 8.5 mm,R,1
+broadband omitted setting,WSe2,cone,,-4.998901204128458,-55.84364253675924,-50.84474133263078,True,50,8.5,5 8.5 mm,G,1
+broadband omitted setting,WSe2,cone,,-0.48998064480242354,-27.670013166067164,-27.180032521264742,True,50,8.5,5 8.5 mm,B,1
+broadband omitted setting,WSe2,cone,,-16.76734246567634,-67.17426145319605,-50.40691898751972,True,50,8.5,5 8.5 mm,R,2
+broadband omitted setting,WSe2,cone,,-4.081979975696026,-69.89107305295134,-65.80909307725531,True,50,8.5,5 8.5 mm,G,2
+broadband omitted setting,WSe2,cone,,-2.6776781635398206,-38.958931764991576,-36.28125360145175,True,50,8.5,5 8.5 mm,B,2
+narrowband omitted wavelength,WSe2,pedestal,500,-3.901291,-33.970532799980816,-30.069241799980816,False,,,,,
+narrowband omitted wavelength,WSe2,pedestal,560,2.631843,-44.337333024271686,-46.96917602427169,False,,,,,
+narrowband omitted wavelength,WSe2,pedestal,620,-13.822519,-35.42369987769528,-21.601180877695278,False,,,,,
+narrowband omitted wavelength,WSe2,pedestal,460,6.6946983,-12.67324013646446,-19.36793843646446,False,,,,,
+narrowband omitted wavelength,gold,pedestal,460,13.398622201491639,24.618413810436746,11.219791608945107,False,,,,,
+narrowband omitted wavelength,gold,pedestal,500,-17.042803598258736,152.82316568599245,169.86596928425118,False,,,,,
+narrowband omitted wavelength,gold,pedestal,560,191.58337340941296,493.3481622302908,301.76478882087787,False,,,,,
+narrowband omitted wavelength,gold,pedestal,620,300.73603785098675,280.66995578691194,-20.066082064074806,False,,,,,
+broadband omitted setting,WSe2,pedestal,,-8.461595606402133,-40.02376901526896,-31.562173408866826,False,20,2.4,02-aperture-2.4-a8d107b1,R,1
+broadband omitted setting,WSe2,pedestal,,3.4505589165795185,-41.55451049589324,-45.00506941247276,False,20,2.4,02-aperture-2.4-a8d107b1,G,1
+broadband omitted setting,WSe2,pedestal,,4.4396275874677755,-18.78487266309864,-23.224500250566415,False,20,2.4,02-aperture-2.4-a8d107b1,B,1
+broadband omitted setting,WSe2,pedestal,,-1.118099041402733,-48.444632260890245,-47.32653321948751,False,20,2.4,02-aperture-2.4-a8d107b1,R,2
+broadband omitted setting,WSe2,pedestal,,7.8889278705701305,-50.41396728375496,-58.302895154325086,False,20,2.4,02-aperture-2.4-a8d107b1,G,2
+broadband omitted setting,WSe2,pedestal,,-12.014260400758799,-40.86646821504779,-28.852207814288988,True,20,8.5,04-aperture-8.5-0a7bd882,R,1
+broadband omitted setting,WSe2,pedestal,,1.275391038573026,-42.39897688861129,-43.67436792718431,True,20,8.5,04-aperture-8.5-0a7bd882,G,1
+broadband omitted setting,WSe2,pedestal,,3.5922006070853065,-20.186298195423568,-23.778498802508874,True,20,8.5,04-aperture-8.5-0a7bd882,B,1
+broadband omitted setting,WSe2,pedestal,,-5.684842656128738,-50.337954518474184,-44.65311186234545,True,20,8.5,04-aperture-8.5-0a7bd882,R,2
+broadband omitted setting,WSe2,pedestal,,5.3903455753149325,-52.37664261894173,-57.76698819425666,True,20,8.5,04-aperture-8.5-0a7bd882,G,2
+broadband omitted setting,WSe2,pedestal,,2.394007151520341,-28.256672949030992,-30.650680100551334,True,20,8.5,04-aperture-8.5-0a7bd882,B,2
+broadband omitted setting,WSe2,pedestal,,-13.450139459793675,-40.415290265662065,-26.96515080586839,False,50,2.4,3 2.4 mm,R,1
+broadband omitted setting,WSe2,pedestal,,-0.35877602174326784,-41.94789390217012,-41.589117880426855,False,50,2.4,3 2.4 mm,G,1
+broadband omitted setting,WSe2,pedestal,,1.9580485568827966,-19.4073119097668,-21.365360466649598,False,50,2.4,3 2.4 mm,B,1
+broadband omitted setting,WSe2,pedestal,,-8.191369298894669,-49.312711841896,-41.121342543001326,False,50,2.4,3 2.4 mm,R,2
+broadband omitted setting,WSe2,pedestal,,2.882041554104986,-51.312585583515414,-54.1946271376204,False,50,2.4,3 2.4 mm,G,2
+broadband omitted setting,WSe2,pedestal,,0.6715462789259163,-27.03808359763982,-27.709629876565735,False,50,2.4,3 2.4 mm,B,2
+broadband omitted setting,WSe2,pedestal,,-18.06344740730993,-41.43139973550751,-23.367952328197582,True,50,8.5,5 8.5 mm,R,1
+broadband omitted setting,WSe2,pedestal,,-4.998901204128458,-42.95664810519941,-37.957746901070955,True,50,8.5,5 8.5 mm,G,1
+broadband omitted setting,WSe2,pedestal,,-0.48998064480242354,-21.284625512359355,-20.794644867556933,True,50,8.5,5 8.5 mm,B,1
+broadband omitted setting,WSe2,pedestal,,-16.76734246567634,-51.67250881015081,-34.905166344474466,True,50,8.5,5 8.5 mm,R,2
+broadband omitted setting,WSe2,pedestal,,-4.081979975696026,-53.762363886885645,-49.68038391118962,True,50,8.5,5 8.5 mm,G,2
+broadband omitted setting,WSe2,pedestal,,-2.6776781635398206,-29.96840904999353,-27.29073088645371,True,50,8.5,5 8.5 mm,B,2
+narrowband omitted wavelength,WSe2,pedestal + cone,500,-3.901291,-39.01117705825038,-35.10988605825038,False,,,,,
+narrowband omitted wavelength,WSe2,pedestal + cone,560,2.631843,-47.306673645686104,-49.93851664568611,False,,,,,
+narrowband omitted wavelength,WSe2,pedestal + cone,620,-13.822519,-36.891856307726634,-23.069337307726634,False,,,,,
+narrowband omitted wavelength,WSe2,pedestal + cone,460,6.6946983,-18.06592150122818,-24.760619801228177,False,,,,,
+narrowband omitted wavelength,gold,pedestal + cone,460,13.398622201491639,46.329699884872696,32.931077683381055,False,,,,,
+narrowband omitted wavelength,gold,pedestal + cone,500,-17.042803598258736,199.7652681292005,216.80807172745924,False,,,,,
+narrowband omitted wavelength,gold,pedestal + cone,560,191.58337340941296,359.8153924422795,168.23201903286656,False,,,,,
+narrowband omitted wavelength,gold,pedestal + cone,620,300.73603785098675,222.96361205483367,-77.77242579615307,False,,,,,
+broadband omitted setting,WSe2,pedestal + cone,,-8.461595606402133,-40.86646821504779,-32.404872608645654,True,20,2.4,02-aperture-2.4-a8d107b1,R,1
+broadband omitted setting,WSe2,pedestal + cone,,3.4505589165795185,-42.39897688861129,-45.849535805190804,True,20,2.4,02-aperture-2.4-a8d107b1,G,1
+broadband omitted setting,WSe2,pedestal + cone,,4.4396275874677755,-20.186298195423568,-24.625925782891343,True,20,2.4,02-aperture-2.4-a8d107b1,B,1
+broadband omitted setting,WSe2,pedestal + cone,,-1.118099041402733,-50.337954518474184,-49.21985547707145,True,20,2.4,02-aperture-2.4-a8d107b1,R,2
+broadband omitted setting,WSe2,pedestal + cone,,7.8889278705701305,-52.37664261894173,-60.26557048951186,True,20,2.4,02-aperture-2.4-a8d107b1,G,2
+broadband omitted setting,WSe2,pedestal + cone,,-12.014260400758799,-40.86646821504779,-28.852207814288988,True,20,8.5,04-aperture-8.5-0a7bd882,R,1
+broadband omitted setting,WSe2,pedestal + cone,,1.275391038573026,-42.39897688861129,-43.67436792718431,True,20,8.5,04-aperture-8.5-0a7bd882,G,1
+broadband omitted setting,WSe2,pedestal + cone,,3.5922006070853065,-20.186298195423568,-23.778498802508874,True,20,8.5,04-aperture-8.5-0a7bd882,B,1
+broadband omitted setting,WSe2,pedestal + cone,,-5.684842656128738,-50.337954518474184,-44.65311186234545,True,20,8.5,04-aperture-8.5-0a7bd882,R,2
+broadband omitted setting,WSe2,pedestal + cone,,5.3903455753149325,-52.37664261894173,-57.76698819425666,True,20,8.5,04-aperture-8.5-0a7bd882,G,2
+broadband omitted setting,WSe2,pedestal + cone,,2.394007151520341,-28.256672949030992,-30.650680100551334,True,20,8.5,04-aperture-8.5-0a7bd882,B,2
+broadband omitted setting,WSe2,pedestal + cone,,-13.450139459793675,-41.43139973550751,-27.981260275713836,True,50,2.4,3 2.4 mm,R,1
+broadband omitted setting,WSe2,pedestal + cone,,-0.35877602174326784,-42.95664810519941,-42.597872083456146,True,50,2.4,3 2.4 mm,G,1
+broadband omitted setting,WSe2,pedestal + cone,,1.9580485568827966,-21.284625512359355,-23.242674069242153,True,50,2.4,3 2.4 mm,B,1
+broadband omitted setting,WSe2,pedestal + cone,,-8.191369298894669,-51.67250881015081,-43.48113951125614,True,50,2.4,3 2.4 mm,R,2
+broadband omitted setting,WSe2,pedestal + cone,,2.882041554104986,-53.762363886885645,-56.64440544099063,True,50,2.4,3 2.4 mm,G,2
+broadband omitted setting,WSe2,pedestal + cone,,0.6715462789259163,-29.96840904999353,-30.639955328919445,True,50,2.4,3 2.4 mm,B,2
+broadband omitted setting,WSe2,pedestal + cone,,-18.06344740730993,-41.43139973550751,-23.367952328197582,True,50,8.5,5 8.5 mm,R,1
+broadband omitted setting,WSe2,pedestal + cone,,-4.998901204128458,-42.95664810519941,-37.957746901070955,True,50,8.5,5 8.5 mm,G,1
+broadband omitted setting,WSe2,pedestal + cone,,-0.48998064480242354,-21.284625512359355,-20.794644867556933,True,50,8.5,5 8.5 mm,B,1
+broadband omitted setting,WSe2,pedestal + cone,,-16.76734246567634,-51.67250881015081,-34.905166344474466,True,50,8.5,5 8.5 mm,R,2
+broadband omitted setting,WSe2,pedestal + cone,,-4.081979975696026,-53.762363886885645,-49.68038391118962,True,50,8.5,5 8.5 mm,G,2
+broadband omitted setting,WSe2,pedestal + cone,,-2.6776781635398206,-29.96840904999353,-27.29073088645371,True,50,8.5,5 8.5 mm,B,2
+narrowband omitted wavelength,WSe2,band shift,500,-3.901291,-33.2285689235522,-29.327277923552202,False,,,,,
+narrowband omitted wavelength,WSe2,band shift,560,2.631843,-60.02520237359516,-62.65704537359515,False,,,,,
+narrowband omitted wavelength,WSe2,band shift,620,-13.822519,-50.053400620117074,-36.230881620117074,False,,,,,
+narrowband omitted wavelength,WSe2,band shift,460,6.6946983,-16.124072909541376,-22.818771209541374,False,,,,,
+narrowband omitted wavelength,gold,band shift,460,13.398622201491639,15.195959372795077,1.7973371713034378,False,,,,,
+narrowband omitted wavelength,gold,band shift,500,-17.042803598258736,117.03950003313422,134.08230363139296,False,,,,,
+narrowband omitted wavelength,gold,band shift,560,191.58337340941296,655.4936447253789,463.91027131596593,False,,,,,
+narrowband omitted wavelength,gold,band shift,620,300.73603785098675,408.72978889200436,107.99375104101762,False,,,,,
+broadband omitted setting,WSe2,band shift,,-8.461595606402133,-53.07142973627549,-44.609834129873356,False,20,2.4,02-aperture-2.4-a8d107b1,R,1
+broadband omitted setting,WSe2,band shift,,3.4505589165795185,-52.39937762524822,-55.84993654182774,False,20,2.4,02-aperture-2.4-a8d107b1,G,1
+broadband omitted setting,WSe2,band shift,,4.4396275874677755,-24.42869985758015,-28.868327445047925,False,20,2.4,02-aperture-2.4-a8d107b1,B,1
+broadband omitted setting,WSe2,band shift,,-1.118099041402733,-63.75931395728591,-62.641214915883175,False,20,2.4,02-aperture-2.4-a8d107b1,R,2
+broadband omitted setting,WSe2,band shift,,7.8889278705701305,-62.72690372410641,-70.61583159467654,False,20,2.4,02-aperture-2.4-a8d107b1,G,2
+broadband omitted setting,WSe2,band shift,,-12.014260400758799,-54.28602094873174,-42.27176054797294,True,20,8.5,04-aperture-8.5-0a7bd882,R,1
+broadband omitted setting,WSe2,band shift,,1.275391038573026,-53.54029936482323,-54.81569040339625,True,20,8.5,04-aperture-8.5-0a7bd882,G,1
+broadband omitted setting,WSe2,band shift,,3.5922006070853065,-26.051550201897587,-29.643750808982894,True,20,8.5,04-aperture-8.5-0a7bd882,B,1
+broadband omitted setting,WSe2,band shift,,-5.684842656128738,-66.39487447475628,-60.71003181862754,True,20,8.5,04-aperture-8.5-0a7bd882,R,2
+broadband omitted setting,WSe2,band shift,,5.3903455753149325,-65.38878358370417,-70.7791291590191,True,20,8.5,04-aperture-8.5-0a7bd882,G,2
+broadband omitted setting,WSe2,band shift,,2.394007151520341,-35.53846528848204,-37.93247244000238,True,20,8.5,04-aperture-8.5-0a7bd882,B,2
+broadband omitted setting,WSe2,band shift,,-13.450139459793675,-53.63456625189747,-40.18442679210379,False,50,2.4,3 2.4 mm,R,1
+broadband omitted setting,WSe2,band shift,,-0.35877602174326784,-52.92886642916634,-52.57009040742307,False,50,2.4,3 2.4 mm,G,1
+broadband omitted setting,WSe2,band shift,,1.9580485568827966,-25.148825760378955,-27.106874317261752,False,50,2.4,3 2.4 mm,B,1
+broadband omitted setting,WSe2,band shift,,-8.191369298894669,-64.96636994716248,-56.775000648267806,False,50,2.4,3 2.4 mm,R,2
+broadband omitted setting,WSe2,band shift,,2.882041554104986,-63.94114549172372,-66.8231870458287,False,50,2.4,3 2.4 mm,G,2
+broadband omitted setting,WSe2,band shift,,0.6715462789259163,-34.112956066523104,-34.78450234544902,False,50,2.4,3 2.4 mm,B,2
+broadband omitted setting,WSe2,band shift,,-18.06344740730993,-55.10612418069813,-37.0426767733882,True,50,8.5,5 8.5 mm,R,1
+broadband omitted setting,WSe2,band shift,,-4.998901204128458,-54.30409892671106,-49.305197722582605,True,50,8.5,5 8.5 mm,G,1
+broadband omitted setting,WSe2,band shift,,-0.48998064480242354,-27.327161750731456,-26.837181105929034,True,50,8.5,5 8.5 mm,B,1
+broadband omitted setting,WSe2,band shift,,-16.76734246567634,-68.25833262852186,-51.49099016284552,True,50,8.5,5 8.5 mm,R,2
+broadband omitted setting,WSe2,band shift,,-4.081979975696026,-67.29226616961657,-63.21028619392054,True,50,8.5,5 8.5 mm,G,2
+broadband omitted setting,WSe2,band shift,,-2.6776781635398206,-37.54998080903723,-34.872302645497406,True,50,8.5,5 8.5 mm,B,2
+narrowband omitted wavelength,WSe2,band shift + cone,500,-3.901291,-40.772281563684054,-36.87099056368405,False,,,,,
+narrowband omitted wavelength,WSe2,band shift + cone,560,2.631843,-62.07665669735154,-64.70849969735154,False,,,,,
+narrowband omitted wavelength,WSe2,band shift + cone,620,-13.822519,-52.392961772857575,-38.570442772857575,False,,,,,
+narrowband omitted wavelength,WSe2,band shift + cone,460,6.6946983,-22.099482413408744,-28.794180713408743,False,,,,,
+narrowband omitted wavelength,gold,band shift + cone,460,13.398622201491639,34.913527742616644,21.514905541125003,False,,,,,
+narrowband omitted wavelength,gold,band shift + cone,500,-17.042803598258736,171.92069519841388,188.9634987966726,False,,,,,
+narrowband omitted wavelength,gold,band shift + cone,560,191.58337340941296,503.07356091823124,311.4901875088183,False,,,,,
+narrowband omitted wavelength,gold,band shift + cone,620,300.73603785098675,315.24101999614214,14.504982145155395,False,,,,,
+broadband omitted setting,WSe2,band shift + cone,,-8.461595606402133,-54.28602094873174,-45.824425342329604,True,20,2.4,02-aperture-2.4-a8d107b1,R,1
+broadband omitted setting,WSe2,band shift + cone,,3.4505589165795185,-53.54029936482323,-56.990858281402744,True,20,2.4,02-aperture-2.4-a8d107b1,G,1
+broadband omitted setting,WSe2,band shift + cone,,4.4396275874677755,-26.051550201897587,-30.491177789365363,True,20,2.4,02-aperture-2.4-a8d107b1,B,1
+broadband omitted setting,WSe2,band shift + cone,,-1.118099041402733,-66.39487447475628,-65.27677543335355,True,20,2.4,02-aperture-2.4-a8d107b1,R,2
+broadband omitted setting,WSe2,band shift + cone,,7.8889278705701305,-65.38878358370417,-73.2777114542743,True,20,2.4,02-aperture-2.4-a8d107b1,G,2
+broadband omitted setting,WSe2,band shift + cone,,-12.014260400758799,-54.28602094873174,-42.27176054797294,True,20,8.5,04-aperture-8.5-0a7bd882,R,1
+broadband omitted setting,WSe2,band shift + cone,,1.275391038573026,-53.54029936482323,-54.81569040339625,True,20,8.5,04-aperture-8.5-0a7bd882,G,1
+broadband omitted setting,WSe2,band shift + cone,,3.5922006070853065,-26.051550201897587,-29.643750808982894,True,20,8.5,04-aperture-8.5-0a7bd882,B,1
+broadband omitted setting,WSe2,band shift + cone,,-5.684842656128738,-66.39487447475628,-60.71003181862754,True,20,8.5,04-aperture-8.5-0a7bd882,R,2
+broadband omitted setting,WSe2,band shift + cone,,5.3903455753149325,-65.38878358370417,-70.7791291590191,True,20,8.5,04-aperture-8.5-0a7bd882,G,2
+broadband omitted setting,WSe2,band shift + cone,,2.394007151520341,-35.53846528848204,-37.93247244000238,True,20,8.5,04-aperture-8.5-0a7bd882,B,2
+broadband omitted setting,WSe2,band shift + cone,,-13.450139459793675,-55.10612418069813,-41.655984720904456,True,50,2.4,3 2.4 mm,R,1
+broadband omitted setting,WSe2,band shift + cone,,-0.35877602174326784,-54.30409892671106,-53.945322904967796,True,50,2.4,3 2.4 mm,G,1
+broadband omitted setting,WSe2,band shift + cone,,1.9580485568827966,-27.327161750731456,-29.285210307614253,True,50,2.4,3 2.4 mm,B,1
+broadband omitted setting,WSe2,band shift + cone,,-8.191369298894669,-68.25833262852186,-60.066963329627185,True,50,2.4,3 2.4 mm,R,2
+broadband omitted setting,WSe2,band shift + cone,,2.882041554104986,-67.29226616961657,-70.17430772372155,True,50,2.4,3 2.4 mm,G,2
+broadband omitted setting,WSe2,band shift + cone,,0.6715462789259163,-37.54998080903723,-38.221527087963146,True,50,2.4,3 2.4 mm,B,2
+broadband omitted setting,WSe2,band shift + cone,,-18.06344740730993,-55.10612418069813,-37.0426767733882,True,50,8.5,5 8.5 mm,R,1
+broadband omitted setting,WSe2,band shift + cone,,-4.998901204128458,-54.30409892671106,-49.305197722582605,True,50,8.5,5 8.5 mm,G,1
+broadband omitted setting,WSe2,band shift + cone,,-0.48998064480242354,-27.327161750731456,-26.837181105929034,True,50,8.5,5 8.5 mm,B,1
+broadband omitted setting,WSe2,band shift + cone,,-16.76734246567634,-68.25833262852186,-51.49099016284552,True,50,8.5,5 8.5 mm,R,2
+broadband omitted setting,WSe2,band shift + cone,,-4.081979975696026,-67.29226616961657,-63.21028619392054,True,50,8.5,5 8.5 mm,G,2
+broadband omitted setting,WSe2,band shift + cone,,-2.6776781635398206,-37.54998080903723,-34.872302645497406,True,50,8.5,5 8.5 mm,B,2
+narrowband omitted wavelength,WSe2,band shift + pedestal,500,-3.901291,-25.560437633501685,-21.659146633501685,False,,,,,
+narrowband omitted wavelength,WSe2,band shift + pedestal,560,2.631843,-46.1732325950732,-48.805075595073205,False,,,,,
+narrowband omitted wavelength,WSe2,band shift + pedestal,620,-13.822519,-38.50261586162852,-24.68009686162852,False,,,,,
+narrowband omitted wavelength,WSe2,band shift + pedestal,460,6.6946983,-12.403133007339529,-19.09783130733953,False,,,,,
+narrowband omitted wavelength,gold,band shift + pedestal,460,13.398622201491639,11.689199517534664,-1.7094226839569746,False,,,,,
+narrowband omitted wavelength,gold,band shift + pedestal,500,-17.042803598258736,90.03038464087247,107.07318823913121,False,,,,,
+narrowband omitted wavelength,gold,band shift + pedestal,560,191.58337340941296,504.2258805579839,312.6425071485709,False,,,,,
+narrowband omitted wavelength,gold,band shift + pedestal,620,300.73603785098675,314.4075299169264,13.671492065939674,False,,,,,
+broadband omitted setting,WSe2,band shift + pedestal,,-8.461595606402133,-40.824176720211916,-32.36258111380978,False,20,2.4,02-aperture-2.4-a8d107b1,R,1
+broadband omitted setting,WSe2,band shift + pedestal,,3.4505589165795185,-40.307213557883244,-43.75777247446276,False,20,2.4,02-aperture-2.4-a8d107b1,G,1
+broadband omitted setting,WSe2,band shift + pedestal,,4.4396275874677755,-18.79130758275396,-23.230935170221734,False,20,2.4,02-aperture-2.4-a8d107b1,B,1
+broadband omitted setting,WSe2,band shift + pedestal,,-1.118099041402733,-49.04562612098916,-47.927527079586426,False,20,2.4,02-aperture-2.4-a8d107b1,R,2
+broadband omitted setting,WSe2,band shift + pedestal,,7.8889278705701305,-48.25146440315877,-56.1403922737289,False,20,2.4,02-aperture-2.4-a8d107b1,G,2
+broadband omitted setting,WSe2,band shift + pedestal,,-12.014260400758799,-41.75847765287058,-29.74421725211178,True,20,8.5,04-aperture-8.5-0a7bd882,R,1
+broadband omitted setting,WSe2,band shift + pedestal,,1.275391038573026,-41.184845665248645,-42.46023670382167,True,20,8.5,04-aperture-8.5-0a7bd882,G,1
+broadband omitted setting,WSe2,band shift + pedestal,,3.5922006070853065,-20.039654001459674,-23.63185460854498,True,20,8.5,04-aperture-8.5-0a7bd882,B,1
+broadband omitted setting,WSe2,band shift + pedestal,,-5.684842656128738,-51.07298036519714,-45.3881377090684,True,20,8.5,04-aperture-8.5-0a7bd882,R,2
+broadband omitted setting,WSe2,band shift + pedestal,,5.3903455753149325,-50.29906429515706,-55.68940987047199,True,20,8.5,04-aperture-8.5-0a7bd882,G,2
+broadband omitted setting,WSe2,band shift + pedestal,,2.394007151520341,-27.337280991140034,-29.731288142660375,True,20,8.5,04-aperture-8.5-0a7bd882,B,2
+broadband omitted setting,WSe2,band shift + pedestal,,-13.450139459793675,-41.257358655305744,-27.80721919551207,False,50,2.4,3 2.4 mm,R,1
+broadband omitted setting,WSe2,band shift + pedestal,,-0.35877602174326784,-40.71451263782028,-40.35573661607701,False,50,2.4,3 2.4 mm,G,1
+broadband omitted setting,WSe2,band shift + pedestal,,1.9580485568827966,-19.345250584906893,-21.30329914178969,False,50,2.4,3 2.4 mm,B,1
+broadband omitted setting,WSe2,band shift + pedestal,,-8.191369298894669,-49.97413072858651,-41.78276142969184,False,50,2.4,3 2.4 mm,R,2
+broadband omitted setting,WSe2,band shift + pedestal,,2.882041554104986,-49.18549653209517,-52.06753808620016,False,50,2.4,3 2.4 mm,G,2
+broadband omitted setting,WSe2,band shift + pedestal,,0.6715462789259163,-26.240735435787,-26.912281714712915,False,50,2.4,3 2.4 mm,B,2
+broadband omitted setting,WSe2,band shift + pedestal,,-18.06344740730993,-42.38932629284472,-24.32587888553479,True,50,8.5,5 8.5 mm,R,1
+broadband omitted setting,WSe2,band shift + pedestal,,-4.998901204128458,-41.77238378977775,-36.77348258564929,True,50,8.5,5 8.5 mm,G,1
+broadband omitted setting,WSe2,band shift + pedestal,,-0.48998064480242354,-21.020893654408813,-20.53091300960639,True,50,8.5,5 8.5 mm,B,1
+broadband omitted setting,WSe2,band shift + pedestal,,-16.76734246567634,-52.50640971424758,-35.739067248571246,True,50,8.5,5 8.5 mm,R,2
+broadband omitted setting,WSe2,band shift + pedestal,,-4.081979975696026,-51.763281668935825,-47.6813016932398,True,50,8.5,5 8.5 mm,G,2
+broadband omitted setting,WSe2,band shift + pedestal,,-2.6776781635398206,-28.884600622336333,-26.206922458796512,True,50,8.5,5 8.5 mm,B,2
+narrowband omitted wavelength,WSe2,band shift + pedestal + cone,500,-3.901291,-31.36329351052619,-27.46200251052619,False,,,,,
+narrowband omitted wavelength,WSe2,band shift + pedestal + cone,560,2.631843,-47.75127438257811,-50.38311738257811,False,,,,,
+narrowband omitted wavelength,WSe2,band shift + pedestal + cone,620,-13.822519,-40.30227828681352,-26.47975928681352,False,,,,,
+narrowband omitted wavelength,WSe2,band shift + pedestal + cone,460,6.6946983,-16.99960185646826,-23.69430015646826,False,,,,,
+narrowband omitted wavelength,gold,band shift + pedestal + cone,460,13.398622201491639,26.856559802012804,13.457937600521165,False,,,,,
+narrowband omitted wavelength,gold,band shift + pedestal + cone,500,-17.042803598258736,132.24668861416453,149.28949221242326,False,,,,,
+narrowband omitted wavelength,gold,band shift + pedestal + cone,560,191.58337340941296,386.9796622447933,195.39628883538035,False,,,,,
+narrowband omitted wavelength,gold,band shift + pedestal + cone,620,300.73603785098675,242.49309230472468,-58.242945546262064,False,,,,,
+broadband omitted setting,WSe2,band shift + pedestal + cone,,-8.461595606402133,-41.75847765287058,-33.29688204646845,True,20,2.4,02-aperture-2.4-a8d107b1,R,1
+broadband omitted setting,WSe2,band shift + pedestal + cone,,3.4505589165795185,-41.184845665248645,-44.63540458182816,True,20,2.4,02-aperture-2.4-a8d107b1,G,1
+broadband omitted setting,WSe2,band shift + pedestal + cone,,4.4396275874677755,-20.039654001459674,-24.47928158892745,True,20,2.4,02-aperture-2.4-a8d107b1,B,1
+broadband omitted setting,WSe2,band shift + pedestal + cone,,-1.118099041402733,-51.07298036519714,-49.9548813237944,True,20,2.4,02-aperture-2.4-a8d107b1,R,2
+broadband omitted setting,WSe2,band shift + pedestal + cone,,7.8889278705701305,-50.29906429515706,-58.18799216572719,True,20,2.4,02-aperture-2.4-a8d107b1,G,2
+broadband omitted setting,WSe2,band shift + pedestal + cone,,-12.014260400758799,-41.75847765287058,-29.74421725211178,True,20,8.5,04-aperture-8.5-0a7bd882,R,1
+broadband omitted setting,WSe2,band shift + pedestal + cone,,1.275391038573026,-41.184845665248645,-42.46023670382167,True,20,8.5,04-aperture-8.5-0a7bd882,G,1
+broadband omitted setting,WSe2,band shift + pedestal + cone,,3.5922006070853065,-20.039654001459674,-23.63185460854498,True,20,8.5,04-aperture-8.5-0a7bd882,B,1
+broadband omitted setting,WSe2,band shift + pedestal + cone,,-5.684842656128738,-51.07298036519714,-45.3881377090684,True,20,8.5,04-aperture-8.5-0a7bd882,R,2
+broadband omitted setting,WSe2,band shift + pedestal + cone,,5.3903455753149325,-50.29906429515706,-55.68940987047199,True,20,8.5,04-aperture-8.5-0a7bd882,G,2
+broadband omitted setting,WSe2,band shift + pedestal + cone,,2.394007151520341,-27.337280991140034,-29.731288142660375,True,20,8.5,04-aperture-8.5-0a7bd882,B,2
+broadband omitted setting,WSe2,band shift + pedestal + cone,,-13.450139459793675,-42.38932629284472,-28.939186833051046,True,50,2.4,3 2.4 mm,R,1
+broadband omitted setting,WSe2,band shift + pedestal + cone,,-0.35877602174326784,-41.77238378977775,-41.41360776803448,True,50,2.4,3 2.4 mm,G,1
+broadband omitted setting,WSe2,band shift + pedestal + cone,,1.9580485568827966,-21.020893654408813,-22.97894221129161,True,50,2.4,3 2.4 mm,B,1
+broadband omitted setting,WSe2,band shift + pedestal + cone,,-8.191369298894669,-52.50640971424758,-44.31504041535291,True,50,2.4,3 2.4 mm,R,2
+broadband omitted setting,WSe2,band shift + pedestal + cone,,2.882041554104986,-51.763281668935825,-54.64532322304081,True,50,2.4,3 2.4 mm,G,2
+broadband omitted setting,WSe2,band shift + pedestal + cone,,0.6715462789259163,-28.884600622336333,-29.55614690126225,True,50,2.4,3 2.4 mm,B,2
+broadband omitted setting,WSe2,band shift + pedestal + cone,,-18.06344740730993,-42.38932629284472,-24.32587888553479,True,50,8.5,5 8.5 mm,R,1
+broadband omitted setting,WSe2,band shift + pedestal + cone,,-4.998901204128458,-41.77238378977775,-36.77348258564929,True,50,8.5,5 8.5 mm,G,1
+broadband omitted setting,WSe2,band shift + pedestal + cone,,-0.48998064480242354,-21.020893654408813,-20.53091300960639,True,50,8.5,5 8.5 mm,B,1
+broadband omitted setting,WSe2,band shift + pedestal + cone,,-16.76734246567634,-52.50640971424758,-35.739067248571246,True,50,8.5,5 8.5 mm,R,2
+broadband omitted setting,WSe2,band shift + pedestal + cone,,-4.081979975696026,-51.763281668935825,-47.6813016932398,True,50,8.5,5 8.5 mm,G,2
+broadband omitted setting,WSe2,band shift + pedestal + cone,,-2.6776781635398206,-28.884600622336333,-26.206922458796512,True,50,8.5,5 8.5 mm,B,2
+narrowband omitted wavelength,WSe2,oxide,500,-3.901291,-5.469635250684179,-1.5683442506841794,False,,,,,
+narrowband omitted wavelength,WSe2,oxide,560,2.631843,-6.517013974484676,-9.148856974484676,False,,,,,
+narrowband omitted wavelength,WSe2,oxide,620,-13.822519,-1.1024712169810602,12.72004778301894,False,,,,,
+narrowband omitted wavelength,WSe2,oxide,460,6.6946983,5.6889618509939455,-1.0057364490060543,False,,,,,
+narrowband omitted wavelength,gold,oxide,460,13.398622201491639,7.5011194312171625,-5.8975027702744764,False,,,,,
+narrowband omitted wavelength,gold,oxide,500,-17.042803598258736,99.5009157042455,116.54371930250423,False,,,,,
+narrowband omitted wavelength,gold,oxide,560,191.58337340941296,722.0271279950149,530.4437545856019,False,,,,,
+narrowband omitted wavelength,gold,oxide,620,300.73603785098675,572.7441674854939,272.00812963450716,False,,,,,
+broadband omitted setting,WSe2,oxide,,-8.461595606402133,-3.863390455676252,4.598205150725881,False,20,2.4,02-aperture-2.4-a8d107b1,R,1
+broadband omitted setting,WSe2,oxide,,3.4505589165795185,-13.805327633709663,-17.25588655028918,False,20,2.4,02-aperture-2.4-a8d107b1,G,1
+broadband omitted setting,WSe2,oxide,,4.4396275874677755,0.3573712060180867,-4.082256381449689,False,20,2.4,02-aperture-2.4-a8d107b1,B,1
+broadband omitted setting,WSe2,oxide,,-1.118099041402733,16.287275604327412,17.405374645730145,False,20,2.4,02-aperture-2.4-a8d107b1,R,2
+broadband omitted setting,WSe2,oxide,,7.8889278705701305,0.23879950214824586,-7.650128368421885,False,20,2.4,02-aperture-2.4-a8d107b1,G,2
+broadband omitted setting,WSe2,oxide,,-12.014260400758799,-6.637438154044128,5.376822246714671,True,20,8.5,04-aperture-8.5-0a7bd882,R,1
+broadband omitted setting,WSe2,oxide,,1.275391038573026,-15.809034653894305,-17.08442569246733,True,20,8.5,04-aperture-8.5-0a7bd882,G,1
+broadband omitted setting,WSe2,oxide,,3.5922006070853065,-0.3615942510479364,-3.953794858133243,True,20,8.5,04-aperture-8.5-0a7bd882,B,1
+broadband omitted setting,WSe2,oxide,,-5.684842656128738,12.406433793941819,18.091276450070556,True,20,8.5,04-aperture-8.5-0a7bd882,R,2
+broadband omitted setting,WSe2,oxide,,5.3903455753149325,-2.428343452090953,-7.818689027405886,True,20,8.5,04-aperture-8.5-0a7bd882,G,2
+broadband omitted setting,WSe2,oxide,,2.394007151520341,2.892836869315829,0.4988297177954881,True,20,8.5,04-aperture-8.5-0a7bd882,B,2
+broadband omitted setting,WSe2,oxide,,-13.450139459793675,-5.084786883195447,8.365352576598228,False,50,2.4,3 2.4 mm,R,1
+broadband omitted setting,WSe2,oxide,,-0.35877602174326784,-14.687107151378786,-14.328331129635519,False,50,2.4,3 2.4 mm,G,1
+broadband omitted setting,WSe2,oxide,,1.9580485568827966,0.046120846526398473,-1.911927710356398,False,50,2.4,3 2.4 mm,B,1
+broadband omitted setting,WSe2,oxide,,-8.191369298894669,14.587243144597295,22.778612443491966,False,50,2.4,3 2.4 mm,R,2
+broadband omitted setting,WSe2,oxide,,2.882041554104986,-0.9276168425329412,-3.809658396637927,False,50,2.4,3 2.4 mm,G,2
+broadband omitted setting,WSe2,oxide,,0.6715462789259163,3.5216184159389874,2.850072137013071,False,50,2.4,3 2.4 mm,B,2
+broadband omitted setting,WSe2,oxide,,-18.06344740730993,-8.875079080378068,9.188368326931862,True,50,8.5,5 8.5 mm,R,1
+broadband omitted setting,WSe2,oxide,,-4.998901204128458,-17.4264295271357,-12.427528323007241,True,50,8.5,5 8.5 mm,G,1
+broadband omitted setting,WSe2,oxide,,-0.48998064480242354,-0.9731355939126995,-0.483154949110276,True,50,8.5,5 8.5 mm,B,1
+broadband omitted setting,WSe2,oxide,,-16.76734246567634,9.228685839211636,25.996028304887975,True,50,8.5,5 8.5 mm,R,2
+broadband omitted setting,WSe2,oxide,,-4.081979975696026,-4.621759616545984,-0.5397796408499582,True,50,8.5,5 8.5 mm,G,2
+broadband omitted setting,WSe2,oxide,,-2.6776781635398206,1.9539262348511555,4.6316043983909765,True,50,8.5,5 8.5 mm,B,2
+narrowband omitted wavelength,WSe2,oxide + cone,500,-3.901291,-10.177235423015873,-6.275944423015872,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + cone,560,2.631843,-15.362526085578242,-17.994369085578242,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + cone,620,-13.822519,-12.51223015262486,1.3102888473751406,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + cone,460,6.6946983,3.7398535580886794,-2.9548447419113204,False,,,,,
+narrowband omitted wavelength,gold,oxide + cone,460,13.398622201491639,21.89543189273049,8.49680969123885,False,,,,,
+narrowband omitted wavelength,gold,oxide + cone,500,-17.042803598258736,151.5283614880997,168.57116508635843,False,,,,,
+narrowband omitted wavelength,gold,oxide + cone,560,191.58337340941296,659.7698919463046,468.18651853689164,False,,,,,
+narrowband omitted wavelength,gold,oxide + cone,620,300.73603785098675,419.00447682132506,118.26843897033831,False,,,,,
+broadband omitted setting,WSe2,oxide + cone,,-8.461595606402133,-6.637438154044128,1.8241574523580049,True,20,2.4,02-aperture-2.4-a8d107b1,R,1
+broadband omitted setting,WSe2,oxide + cone,,3.4505589165795185,-15.809034653894305,-19.25959357047382,True,20,2.4,02-aperture-2.4-a8d107b1,G,1
+broadband omitted setting,WSe2,oxide + cone,,4.4396275874677755,-0.3615942510479364,-4.801221838515712,True,20,2.4,02-aperture-2.4-a8d107b1,B,1
+broadband omitted setting,WSe2,oxide + cone,,-1.118099041402733,12.406433793941819,13.524532835344552,True,20,2.4,02-aperture-2.4-a8d107b1,R,2
+broadband omitted setting,WSe2,oxide + cone,,7.8889278705701305,-2.428343452090953,-10.317271322661083,True,20,2.4,02-aperture-2.4-a8d107b1,G,2
+broadband omitted setting,WSe2,oxide + cone,,-12.014260400758799,-6.637438154044128,5.376822246714671,True,20,8.5,04-aperture-8.5-0a7bd882,R,1
+broadband omitted setting,WSe2,oxide + cone,,1.275391038573026,-15.809034653894305,-17.08442569246733,True,20,8.5,04-aperture-8.5-0a7bd882,G,1
+broadband omitted setting,WSe2,oxide + cone,,3.5922006070853065,-0.3615942510479364,-3.953794858133243,True,20,8.5,04-aperture-8.5-0a7bd882,B,1
+broadband omitted setting,WSe2,oxide + cone,,-5.684842656128738,12.406433793941819,18.091276450070556,True,20,8.5,04-aperture-8.5-0a7bd882,R,2
+broadband omitted setting,WSe2,oxide + cone,,5.3903455753149325,-2.428343452090953,-7.818689027405886,True,20,8.5,04-aperture-8.5-0a7bd882,G,2
+broadband omitted setting,WSe2,oxide + cone,,2.394007151520341,2.892836869315829,0.4988297177954881,True,20,8.5,04-aperture-8.5-0a7bd882,B,2
+broadband omitted setting,WSe2,oxide + cone,,-13.450139459793675,-8.875079080378068,4.575060379415607,True,50,2.4,3 2.4 mm,R,1
+broadband omitted setting,WSe2,oxide + cone,,-0.35877602174326784,-17.4264295271357,-17.067653505392432,True,50,2.4,3 2.4 mm,G,1
+broadband omitted setting,WSe2,oxide + cone,,1.9580485568827966,-0.9731355939126995,-2.931184150795496,True,50,2.4,3 2.4 mm,B,1
+broadband omitted setting,WSe2,oxide + cone,,-8.191369298894669,9.228685839211636,17.420055138106306,True,50,2.4,3 2.4 mm,R,2
+broadband omitted setting,WSe2,oxide + cone,,2.882041554104986,-4.621759616545984,-7.50380117065097,True,50,2.4,3 2.4 mm,G,2
+broadband omitted setting,WSe2,oxide + cone,,0.6715462789259163,1.9539262348511555,1.2823799559252391,True,50,2.4,3 2.4 mm,B,2
+broadband omitted setting,WSe2,oxide + cone,,-18.06344740730993,-8.875079080378068,9.188368326931862,True,50,8.5,5 8.5 mm,R,1
+broadband omitted setting,WSe2,oxide + cone,,-4.998901204128458,-17.4264295271357,-12.427528323007241,True,50,8.5,5 8.5 mm,G,1
+broadband omitted setting,WSe2,oxide + cone,,-0.48998064480242354,-0.9731355939126995,-0.483154949110276,True,50,8.5,5 8.5 mm,B,1
+broadband omitted setting,WSe2,oxide + cone,,-16.76734246567634,9.228685839211636,25.996028304887975,True,50,8.5,5 8.5 mm,R,2
+broadband omitted setting,WSe2,oxide + cone,,-4.081979975696026,-4.621759616545984,-0.5397796408499582,True,50,8.5,5 8.5 mm,G,2
+broadband omitted setting,WSe2,oxide + cone,,-2.6776781635398206,1.9539262348511555,4.6316043983909765,True,50,8.5,5 8.5 mm,B,2
+narrowband omitted wavelength,WSe2,oxide + pedestal,500,-3.901291,-4.207411731295519,-0.30612073129551876,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + pedestal,560,2.631843,-5.013087672680506,-7.6449306726805055,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + pedestal,620,-13.822519,-0.8480547822931284,12.97446421770687,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + pedestal,460,6.6946983,4.376124500764589,-2.318573799235411,False,,,,,
+narrowband omitted wavelength,gold,oxide + pedestal,460,13.398622201491639,5.77009187016706,-7.628530331324579,False,,,,,
+narrowband omitted wavelength,gold,oxide + pedestal,500,-17.042803598258736,76.53916592634269,93.58196952460142,False,,,,,
+narrowband omitted wavelength,gold,oxide + pedestal,560,191.58337340941296,555.4054830730884,363.8221096636754,False,,,,,
+narrowband omitted wavelength,gold,oxide + pedestal,620,300.73603785098675,440.57243652730307,139.83639867631632,False,,,,,
+broadband omitted setting,WSe2,oxide + pedestal,,-8.461595606402133,-2.971838812058669,5.489756794343464,False,20,2.4,02-aperture-2.4-a8d107b1,R,1
+broadband omitted setting,WSe2,oxide + pedestal,,3.4505589165795185,-10.619482795161272,-14.07004171174079,False,20,2.4,02-aperture-2.4-a8d107b1,G,1
+broadband omitted setting,WSe2,oxide + pedestal,,4.4396275874677755,0.2749009277062342,-4.164726659761541,False,20,2.4,02-aperture-2.4-a8d107b1,B,1
+broadband omitted setting,WSe2,oxide + pedestal,,-1.118099041402733,12.528673541790303,13.646772583193036,False,20,2.4,02-aperture-2.4-a8d107b1,R,2
+broadband omitted setting,WSe2,oxide + pedestal,,7.8889278705701305,0.1836919247294233,-7.705235945840707,False,20,2.4,02-aperture-2.4-a8d107b1,G,2
+broadband omitted setting,WSe2,oxide + pedestal,,-12.014260400758799,-5.10572165695703,6.908538743801769,True,20,8.5,04-aperture-8.5-0a7bd882,R,1
+broadband omitted setting,WSe2,oxide + pedestal,,1.275391038573026,-12.160795887610998,-13.436186926184025,True,20,8.5,04-aperture-8.5-0a7bd882,G,1
+broadband omitted setting,WSe2,oxide + pedestal,,3.5922006070853065,-0.2781494238830229,-3.8703500309683294,True,20,8.5,04-aperture-8.5-0a7bd882,B,1
+broadband omitted setting,WSe2,oxide + pedestal,,-5.684842656128738,9.543410610724479,15.228253266853216,True,20,8.5,04-aperture-8.5-0a7bd882,R,2
+broadband omitted setting,WSe2,oxide + pedestal,,5.3903455753149325,-1.8679565016084254,-7.258302076923358,True,20,8.5,04-aperture-8.5-0a7bd882,G,2
+broadband omitted setting,WSe2,oxide + pedestal,,2.394007151520341,2.2252591302429625,-0.16874802127737842,True,20,8.5,04-aperture-8.5-0a7bd882,B,2
+broadband omitted setting,WSe2,oxide + pedestal,,-13.450139459793675,-3.911374525534961,9.538764934258715,False,50,2.4,3 2.4 mm,R,1
+broadband omitted setting,WSe2,oxide + pedestal,,-0.35877602174326784,-11.297774731829834,-10.938998710086567,False,50,2.4,3 2.4 mm,G,1
+broadband omitted setting,WSe2,oxide + pedestal,,1.9580485568827966,0.035477574251086,-1.9225709826317106,False,50,2.4,3 2.4 mm,B,1
+broadband omitted setting,WSe2,oxide + pedestal,,-8.191369298894669,11.220956265074843,19.41232556396951,False,50,2.4,3 2.4 mm,R,2
+broadband omitted setting,WSe2,oxide + pedestal,,2.882041554104986,-0.7135514173330249,-3.595592971438011,False,50,2.4,3 2.4 mm,G,2
+broadband omitted setting,WSe2,oxide + pedestal,,0.6715462789259163,2.7089372430300074,2.037390964104091,False,50,2.4,3 2.4 mm,B,2
+broadband omitted setting,WSe2,oxide + pedestal,,-18.06344740730993,-6.826983907983141,11.236463499326788,True,50,8.5,5 8.5 mm,R,1
+broadband omitted setting,WSe2,oxide + pedestal,,-4.998901204128458,-13.404945790104394,-8.406044585975936,True,50,8.5,5 8.5 mm,G,1
+broadband omitted setting,WSe2,oxide + pedestal,,-0.48998064480242354,-0.7485658414713159,-0.25858519666889235,True,50,8.5,5 8.5 mm,B,1
+broadband omitted setting,WSe2,oxide + pedestal,,-16.76734246567634,7.098989107085862,23.866331572762203,True,50,8.5,5 8.5 mm,R,2
+broadband omitted setting,WSe2,oxide + pedestal,,-4.081979975696026,-3.5551997050353834,0.5267802706606424,True,50,8.5,5 8.5 mm,G,2
+broadband omitted setting,WSe2,oxide + pedestal,,-2.6776781635398206,1.5030201806547128,4.180698344194534,True,50,8.5,5 8.5 mm,B,2
+narrowband omitted wavelength,WSe2,oxide + pedestal + cone,500,-3.901291,-7.828642633089133,-3.9273516330891334,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + pedestal + cone,560,2.631843,-11.817327758137107,-14.449170758137107,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + pedestal + cone,620,-13.822519,-9.62479242509604,4.19772657490396,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + pedestal + cone,460,6.6946983,2.8768104292989927,-3.817887870701007,False,,,,,
+narrowband omitted wavelength,gold,oxide + pedestal + cone,460,13.398622201491639,16.842639917485002,3.444017715993363,False,,,,,
+narrowband omitted wavelength,gold,oxide + pedestal + cone,500,-17.042803598258736,116.56027806776899,133.60308166602772,False,,,,,
+narrowband omitted wavelength,gold,oxide + pedestal + cone,560,191.58337340941296,507.51530149715745,315.9319280877445,False,,,,,
+narrowband omitted wavelength,gold,oxide + pedestal + cone,620,300.73603785098675,322.3111360164039,21.57509816541716,False,,,,,
+broadband omitted setting,WSe2,oxide + pedestal + cone,,-8.461595606402133,-5.10572165695703,3.355873949445103,True,20,2.4,02-aperture-2.4-a8d107b1,R,1
+broadband omitted setting,WSe2,oxide + pedestal + cone,,3.4505589165795185,-12.160795887610998,-15.611354804190517,True,20,2.4,02-aperture-2.4-a8d107b1,G,1
+broadband omitted setting,WSe2,oxide + pedestal + cone,,4.4396275874677755,-0.2781494238830229,-4.717777011350798,True,20,2.4,02-aperture-2.4-a8d107b1,B,1
+broadband omitted setting,WSe2,oxide + pedestal + cone,,-1.118099041402733,9.543410610724479,10.661509652127211,True,20,2.4,02-aperture-2.4-a8d107b1,R,2
+broadband omitted setting,WSe2,oxide + pedestal + cone,,7.8889278705701305,-1.8679565016084254,-9.756884372178556,True,20,2.4,02-aperture-2.4-a8d107b1,G,2
+broadband omitted setting,WSe2,oxide + pedestal + cone,,-12.014260400758799,-5.10572165695703,6.908538743801769,True,20,8.5,04-aperture-8.5-0a7bd882,R,1
+broadband omitted setting,WSe2,oxide + pedestal + cone,,1.275391038573026,-12.160795887610998,-13.436186926184025,True,20,8.5,04-aperture-8.5-0a7bd882,G,1
+broadband omitted setting,WSe2,oxide + pedestal + cone,,3.5922006070853065,-0.2781494238830229,-3.8703500309683294,True,20,8.5,04-aperture-8.5-0a7bd882,B,1
+broadband omitted setting,WSe2,oxide + pedestal + cone,,-5.684842656128738,9.543410610724479,15.228253266853216,True,20,8.5,04-aperture-8.5-0a7bd882,R,2
+broadband omitted setting,WSe2,oxide + pedestal + cone,,5.3903455753149325,-1.8679565016084254,-7.258302076923358,True,20,8.5,04-aperture-8.5-0a7bd882,G,2
+broadband omitted setting,WSe2,oxide + pedestal + cone,,2.394007151520341,2.2252591302429625,-0.16874802127737842,True,20,8.5,04-aperture-8.5-0a7bd882,B,2
+broadband omitted setting,WSe2,oxide + pedestal + cone,,-13.450139459793675,-6.826983907983141,6.623155551810534,True,50,2.4,3 2.4 mm,R,1
+broadband omitted setting,WSe2,oxide + pedestal + cone,,-0.35877602174326784,-13.404945790104394,-13.046169768361127,True,50,2.4,3 2.4 mm,G,1
+broadband omitted setting,WSe2,oxide + pedestal + cone,,1.9580485568827966,-0.7485658414713159,-2.7066143983541124,True,50,2.4,3 2.4 mm,B,1
+broadband omitted setting,WSe2,oxide + pedestal + cone,,-8.191369298894669,7.098989107085862,15.29035840598053,True,50,2.4,3 2.4 mm,R,2
+broadband omitted setting,WSe2,oxide + pedestal + cone,,2.882041554104986,-3.5551997050353834,-6.43724125914037,True,50,2.4,3 2.4 mm,G,2
+broadband omitted setting,WSe2,oxide + pedestal + cone,,0.6715462789259163,1.5030201806547128,0.8314739017287964,True,50,2.4,3 2.4 mm,B,2
+broadband omitted setting,WSe2,oxide + pedestal + cone,,-18.06344740730993,-6.826983907983141,11.236463499326788,True,50,8.5,5 8.5 mm,R,1
+broadband omitted setting,WSe2,oxide + pedestal + cone,,-4.998901204128458,-13.404945790104394,-8.406044585975936,True,50,8.5,5 8.5 mm,G,1
+broadband omitted setting,WSe2,oxide + pedestal + cone,,-0.48998064480242354,-0.7485658414713159,-0.25858519666889235,True,50,8.5,5 8.5 mm,B,1
+broadband omitted setting,WSe2,oxide + pedestal + cone,,-16.76734246567634,7.098989107085862,23.866331572762203,True,50,8.5,5 8.5 mm,R,2
+broadband omitted setting,WSe2,oxide + pedestal + cone,,-4.081979975696026,-3.5551997050353834,0.5267802706606424,True,50,8.5,5 8.5 mm,G,2
+broadband omitted setting,WSe2,oxide + pedestal + cone,,-2.6776781635398206,1.5030201806547128,4.180698344194534,True,50,8.5,5 8.5 mm,B,2
+narrowband omitted wavelength,WSe2,oxide + band shift,500,-3.901291,0.9236429668042723,4.824933966804272,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + band shift,560,2.631843,-19.399487384454538,-22.031330384454538,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + band shift,620,-13.822519,-1.1767707942762606,12.64574820572374,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + band shift,460,6.6946983,2.9726610439416046,-3.722037256058395,False,,,,,
+narrowband omitted wavelength,gold,oxide + band shift,460,13.398622201491639,-0.07536820326460303,-13.473990404756242,False,,,,,
+narrowband omitted wavelength,gold,oxide + band shift,500,-17.042803598258736,51.978206810689855,69.0210104089486,False,,,,,
+narrowband omitted wavelength,gold,oxide + band shift,560,191.58337340941296,591.3258076411123,399.74243423169935,False,,,,,
+narrowband omitted wavelength,gold,oxide + band shift,620,300.73603785098675,654.5651928876551,353.8291550366684,False,,,,,
+broadband omitted setting,WSe2,oxide + band shift,,-8.461595606402133,-5.094672038995651,3.3669235674064817,False,20,2.4,02-aperture-2.4-a8d107b1,R,1
+broadband omitted setting,WSe2,oxide + band shift,,3.4505589165795185,-14.873529617905756,-18.324088534485274,False,20,2.4,02-aperture-2.4-a8d107b1,G,1
+broadband omitted setting,WSe2,oxide + band shift,,4.4396275874677755,-1.9669134505964303,-6.406541038064206,False,20,2.4,02-aperture-2.4-a8d107b1,B,1
+broadband omitted setting,WSe2,oxide + band shift,,-1.118099041402733,13.559980691560746,14.678079732963479,False,20,2.4,02-aperture-2.4-a8d107b1,R,2
+broadband omitted setting,WSe2,oxide + band shift,,7.8889278705701305,-1.2172214582101493,-9.10614932878028,False,20,2.4,02-aperture-2.4-a8d107b1,G,2
+broadband omitted setting,WSe2,oxide + band shift,,-12.014260400758799,-7.649768770133014,4.364491630625785,True,20,8.5,04-aperture-8.5-0a7bd882,R,1
+broadband omitted setting,WSe2,oxide + band shift,,1.275391038573026,-16.653330303783044,-17.92872134235607,True,20,8.5,04-aperture-8.5-0a7bd882,G,1
+broadband omitted setting,WSe2,oxide + band shift,,3.5922006070853065,-2.6756983418429803,-6.267898948928287,True,20,8.5,04-aperture-8.5-0a7bd882,B,1
+broadband omitted setting,WSe2,oxide + band shift,,-5.684842656128738,10.088961133814989,15.773803789943727,True,20,8.5,04-aperture-8.5-0a7bd882,R,2
+broadband omitted setting,WSe2,oxide + band shift,,5.3903455753149325,-3.5449817465401767,-8.935327321855109,True,20,8.5,04-aperture-8.5-0a7bd882,G,2
+broadband omitted setting,WSe2,oxide + band shift,,2.394007151520341,0.05642871561588603,-2.337578435904455,True,20,8.5,04-aperture-8.5-0a7bd882,B,2
+broadband omitted setting,WSe2,oxide + band shift,,-13.450139459793675,-6.217833114804849,7.232306344988826,False,50,2.4,3 2.4 mm,R,1
+broadband omitted setting,WSe2,oxide + band shift,,-0.35877602174326784,-15.65651285538201,-15.297736833638742,False,50,2.4,3 2.4 mm,G,1
+broadband omitted setting,WSe2,oxide + band shift,,1.9580485568827966,-2.2747170378864867,-4.232765594769283,False,50,2.4,3 2.4 mm,B,1
+broadband omitted setting,WSe2,oxide + band shift,,-8.191369298894669,12.042322177324882,20.23369147621955,False,50,2.4,3 2.4 mm,R,2
+broadband omitted setting,WSe2,oxide + band shift,,2.882041554104986,-2.2340758532674365,-5.116117407372423,False,50,2.4,3 2.4 mm,G,2
+broadband omitted setting,WSe2,oxide + band shift,,0.6715462789259163,0.6591484069520259,-0.012397871973890418,False,50,2.4,3 2.4 mm,B,2
+broadband omitted setting,WSe2,oxide + band shift,,-18.06344740730993,-9.720836052889192,8.342611354420738,True,50,8.5,5 8.5 mm,R,1
+broadband omitted setting,WSe2,oxide + band shift,,-4.998901204128458,-18.091442368847954,-13.092541164719496,True,50,8.5,5 8.5 mm,G,1
+broadband omitted setting,WSe2,oxide + band shift,,-0.48998064480242354,-3.2732998506719624,-2.783319205869539,True,50,8.5,5 8.5 mm,B,1
+broadband omitted setting,WSe2,oxide + band shift,,-16.76734246567634,7.23135948850584,23.99870195418218,True,50,8.5,5 8.5 mm,R,2
+broadband omitted setting,WSe2,oxide + band shift,,-4.081979975696026,-5.465956978153564,-1.383977002457538,True,50,8.5,5 8.5 mm,G,2
+broadband omitted setting,WSe2,oxide + band shift,,-2.6776781635398206,-0.8403329755295785,1.837345188010242,True,50,8.5,5 8.5 mm,B,2
+narrowband omitted wavelength,WSe2,oxide + band shift + cone,500,-3.901291,-2.661980631099925,1.239310368900075,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + band shift + cone,560,2.631843,-26.83275256959763,-29.46459556959763,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + band shift + cone,620,-13.822519,-12.695415735228954,1.127103264771046,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + band shift + cone,460,6.6946983,1.0802987803293362,-5.6143995196706635,False,,,,,
+narrowband omitted wavelength,gold,oxide + band shift + cone,460,13.398622201491639,9.294167381705897,-4.104454819785742,False,,,,,
+narrowband omitted wavelength,gold,oxide + band shift + cone,500,-17.042803598258736,87.09548681929545,104.13829041755417,False,,,,,
+narrowband omitted wavelength,gold,oxide + band shift + cone,560,191.58337340941296,623.0275398854234,431.4441664760104,False,,,,,
+narrowband omitted wavelength,gold,oxide + band shift + cone,620,300.73603785098675,471.1648356640279,170.42879781304117,False,,,,,
+broadband omitted setting,WSe2,oxide + band shift + cone,,-8.461595606402133,-7.649768770133014,0.8118268362691188,True,20,2.4,02-aperture-2.4-a8d107b1,R,1
+broadband omitted setting,WSe2,oxide + band shift + cone,,3.4505589165795185,-16.653330303783044,-20.10388922036256,True,20,2.4,02-aperture-2.4-a8d107b1,G,1
+broadband omitted setting,WSe2,oxide + band shift + cone,,4.4396275874677755,-2.6756983418429803,-7.115325929310756,True,20,2.4,02-aperture-2.4-a8d107b1,B,1
+broadband omitted setting,WSe2,oxide + band shift + cone,,-1.118099041402733,10.088961133814989,11.207060175217721,True,20,2.4,02-aperture-2.4-a8d107b1,R,2
+broadband omitted setting,WSe2,oxide + band shift + cone,,7.8889278705701305,-3.5449817465401767,-11.433909617110308,True,20,2.4,02-aperture-2.4-a8d107b1,G,2
+broadband omitted setting,WSe2,oxide + band shift + cone,,-12.014260400758799,-7.649768770133014,4.364491630625785,True,20,8.5,04-aperture-8.5-0a7bd882,R,1
+broadband omitted setting,WSe2,oxide + band shift + cone,,1.275391038573026,-16.653330303783044,-17.92872134235607,True,20,8.5,04-aperture-8.5-0a7bd882,G,1
+broadband omitted setting,WSe2,oxide + band shift + cone,,3.5922006070853065,-2.6756983418429803,-6.267898948928287,True,20,8.5,04-aperture-8.5-0a7bd882,B,1
+broadband omitted setting,WSe2,oxide + band shift + cone,,-5.684842656128738,10.088961133814989,15.773803789943727,True,20,8.5,04-aperture-8.5-0a7bd882,R,2
+broadband omitted setting,WSe2,oxide + band shift + cone,,5.3903455753149325,-3.5449817465401767,-8.935327321855109,True,20,8.5,04-aperture-8.5-0a7bd882,G,2
+broadband omitted setting,WSe2,oxide + band shift + cone,,2.394007151520341,0.05642871561588603,-2.337578435904455,True,20,8.5,04-aperture-8.5-0a7bd882,B,2
+broadband omitted setting,WSe2,oxide + band shift + cone,,-13.450139459793675,-9.720836052889192,3.7293034069044833,True,50,2.4,3 2.4 mm,R,1
+broadband omitted setting,WSe2,oxide + band shift + cone,,-0.35877602174326784,-18.091442368847954,-17.732666347104686,True,50,2.4,3 2.4 mm,G,1
+broadband omitted setting,WSe2,oxide + band shift + cone,,1.9580485568827966,-3.2732998506719624,-5.2313484075547585,True,50,2.4,3 2.4 mm,B,1
+broadband omitted setting,WSe2,oxide + band shift + cone,,-8.191369298894669,7.23135948850584,15.422728787400509,True,50,2.4,3 2.4 mm,R,2
+broadband omitted setting,WSe2,oxide + band shift + cone,,2.882041554104986,-5.465956978153564,-8.34799853225855,True,50,2.4,3 2.4 mm,G,2
+broadband omitted setting,WSe2,oxide + band shift + cone,,0.6715462789259163,-0.8403329755295785,-1.5118792544554949,True,50,2.4,3 2.4 mm,B,2
+broadband omitted setting,WSe2,oxide + band shift + cone,,-18.06344740730993,-9.720836052889192,8.342611354420738,True,50,8.5,5 8.5 mm,R,1
+broadband omitted setting,WSe2,oxide + band shift + cone,,-4.998901204128458,-18.091442368847954,-13.092541164719496,True,50,8.5,5 8.5 mm,G,1
+broadband omitted setting,WSe2,oxide + band shift + cone,,-0.48998064480242354,-3.2732998506719624,-2.783319205869539,True,50,8.5,5 8.5 mm,B,1
+broadband omitted setting,WSe2,oxide + band shift + cone,,-16.76734246567634,7.23135948850584,23.99870195418218,True,50,8.5,5 8.5 mm,R,2
+broadband omitted setting,WSe2,oxide + band shift + cone,,-4.081979975696026,-5.465956978153564,-1.383977002457538,True,50,8.5,5 8.5 mm,G,2
+broadband omitted setting,WSe2,oxide + band shift + cone,,-2.6776781635398206,-0.8403329755295785,1.837345188010242,True,50,8.5,5 8.5 mm,B,2
+narrowband omitted wavelength,WSe2,oxide + band shift + pedestal,500,-3.901291,0.7104945898494419,4.6117855898494415,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + band shift + pedestal,560,2.631843,-14.922682603426562,-17.554525603426562,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + band shift + pedestal,620,-13.822519,-0.9052083032894287,12.91731069671057,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + band shift + pedestal,460,6.6946983,2.2866623414935283,-4.4080359585064715,False,,,,,
+narrowband omitted wavelength,gold,oxide + band shift + pedestal,460,13.398622201491639,-0.05797554097278779,-13.456597742464426,False,,,,,
+narrowband omitted wavelength,gold,oxide + band shift + pedestal,500,-17.042803598258736,39.983236008222974,57.02603960648171,False,,,,,
+narrowband omitted wavelength,gold,oxide + band shift + pedestal,560,191.58337340941296,454.8660058777788,263.2826324683658,False,,,,,
+narrowband omitted wavelength,gold,oxide + band shift + pedestal,620,300.73603785098675,503.5116868366578,202.77564898567107,False,,,,,
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,-8.461595606402133,-3.918978491535119,4.542617114867014,False,20,2.4,02-aperture-2.4-a8d107b1,R,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,3.4505589165795185,-11.441176629158267,-14.891735545737786,False,20,2.4,02-aperture-2.4-a8d107b1,G,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,4.4396275874677755,-1.51301034661262,-5.952637934080395,False,20,2.4,02-aperture-2.4-a8d107b1,B,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,-1.118099041402733,10.430754378123662,11.548853419526395,False,20,2.4,02-aperture-2.4-a8d107b1,R,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,7.8889278705701305,-0.9363241986231952,-8.825252069193326,False,20,2.4,02-aperture-2.4-a8d107b1,G,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,-12.014260400758799,-5.884437515486929,6.12982288527187,True,20,8.5,04-aperture-8.5-0a7bd882,R,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,1.275391038573026,-12.810254079833106,-14.085645118406132,True,20,8.5,04-aperture-8.5-0a7bd882,G,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,3.5922006070853065,-2.058229493725361,-5.650430100810667,True,20,8.5,04-aperture-8.5-0a7bd882,B,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,-5.684842656128738,7.7607393337038255,13.445581989832563,True,20,8.5,04-aperture-8.5-0a7bd882,R,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,5.3903455753149325,-2.726909035800129,-8.117254611115062,True,20,8.5,04-aperture-8.5-0a7bd882,G,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,2.394007151520341,0.04340670431990379,-2.350600447200437,True,20,8.5,04-aperture-8.5-0a7bd882,B,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,-13.450139459793675,-4.782948549849886,8.66719090994379,False,50,2.4,3 2.4 mm,R,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,-0.35877602174326784,-12.043471427216923,-11.684695405473656,False,50,2.4,3 2.4 mm,G,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,1.9580485568827966,-1.749782336835759,-3.7078308937185556,False,50,2.4,3 2.4 mm,B,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,-8.191369298894669,9.263324751788371,17.454694050683038,False,50,2.4,3 2.4 mm,R,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,2.882041554104986,-1.7185198871287888,-4.600561441233775,False,50,2.4,3 2.4 mm,G,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,0.6715462789259163,0.5070372361169584,-0.16450904280895795,False,50,2.4,3 2.4 mm,B,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,-18.06344740730993,-7.477566194530139,10.58588121277979,True,50,8.5,5 8.5 mm,R,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,-4.998901204128458,-13.91649412988304,-8.917592925754581,True,50,8.5,5 8.5 mm,G,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,-0.48998064480242354,-2.5179229620553634,-2.02794231725294,True,50,8.5,5 8.5 mm,B,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,-16.76734246567634,5.562584221927591,22.32992668760393,True,50,8.5,5 8.5 mm,R,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,-4.081979975696026,-4.20458229088736,-0.12260231519133402,True,50,8.5,5 8.5 mm,G,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal,,-2.6776781635398206,-0.6464099811765989,2.0312681823632217,True,50,8.5,5 8.5 mm,B,2
+narrowband omitted wavelength,WSe2,oxide + band shift + pedestal + cone,500,-3.901291,-2.0476774085384064,1.8536135914615937,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + band shift + pedestal + cone,560,2.631843,-20.6405788996905,-23.2724218996905,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + band shift + pedestal + cone,620,-13.822519,-9.765704411714582,4.056814588285418,False,,,,,
+narrowband omitted wavelength,WSe2,oxide + band shift + pedestal + cone,460,6.6946983,0.8309990617917817,-5.863699238208218,False,,,,,
+narrowband omitted wavelength,gold,oxide + band shift + pedestal + cone,460,13.398622201491639,7.149359524389176,-6.249262677102463,False,,,,,
+narrowband omitted wavelength,gold,oxide + band shift + pedestal + cone,500,-17.042803598258736,66.99652832253497,84.0393319207937,False,,,,,
+narrowband omitted wavelength,gold,oxide + band shift + pedestal + cone,560,191.58337340941296,479.2519537580181,287.66858034860513,False,,,,,
+narrowband omitted wavelength,gold,oxide + band shift + pedestal + cone,620,300.73603785098675,362.43448897232923,61.69845112134249,False,,,,,
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,-8.461595606402133,-5.884437515486929,2.577158090915204,True,20,2.4,02-aperture-2.4-a8d107b1,R,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,3.4505589165795185,-12.810254079833106,-16.260812996412625,True,20,2.4,02-aperture-2.4-a8d107b1,G,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,4.4396275874677755,-2.058229493725361,-6.497857081193136,True,20,2.4,02-aperture-2.4-a8d107b1,B,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,-1.118099041402733,7.7607393337038255,8.87883837510656,True,20,2.4,02-aperture-2.4-a8d107b1,R,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,7.8889278705701305,-2.726909035800129,-10.615836906370259,True,20,2.4,02-aperture-2.4-a8d107b1,G,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,-12.014260400758799,-5.884437515486929,6.12982288527187,True,20,8.5,04-aperture-8.5-0a7bd882,R,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,1.275391038573026,-12.810254079833106,-14.085645118406132,True,20,8.5,04-aperture-8.5-0a7bd882,G,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,3.5922006070853065,-2.058229493725361,-5.650430100810667,True,20,8.5,04-aperture-8.5-0a7bd882,B,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,-5.684842656128738,7.7607393337038255,13.445581989832563,True,20,8.5,04-aperture-8.5-0a7bd882,R,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,5.3903455753149325,-2.726909035800129,-8.117254611115062,True,20,8.5,04-aperture-8.5-0a7bd882,G,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,2.394007151520341,0.04340670431990379,-2.350600447200437,True,20,8.5,04-aperture-8.5-0a7bd882,B,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,-13.450139459793675,-7.477566194530139,5.972573265263536,True,50,2.4,3 2.4 mm,R,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,-0.35877602174326784,-13.91649412988304,-13.557718108139772,True,50,2.4,3 2.4 mm,G,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,1.9580485568827966,-2.5179229620553634,-4.4759715189381595,True,50,2.4,3 2.4 mm,B,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,-8.191369298894669,5.562584221927591,13.753953520822261,True,50,2.4,3 2.4 mm,R,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,2.882041554104986,-4.20458229088736,-7.086623844992346,True,50,2.4,3 2.4 mm,G,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,0.6715462789259163,-0.6464099811765989,-1.3179562601025152,True,50,2.4,3 2.4 mm,B,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,-18.06344740730993,-7.477566194530139,10.58588121277979,True,50,8.5,5 8.5 mm,R,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,-4.998901204128458,-13.91649412988304,-8.917592925754581,True,50,8.5,5 8.5 mm,G,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,-0.48998064480242354,-2.5179229620553634,-2.02794231725294,True,50,8.5,5 8.5 mm,B,1
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,-16.76734246567634,5.562584221927591,22.32992668760393,True,50,8.5,5 8.5 mm,R,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,-4.081979975696026,-4.20458229088736,-0.12260231519133402,True,50,8.5,5 8.5 mm,G,2
+broadband omitted setting,WSe2,oxide + band shift + pedestal + cone,,-2.6776781635398206,-0.6464099811765989,2.0312681823632217,True,50,8.5,5 8.5 mm,B,2

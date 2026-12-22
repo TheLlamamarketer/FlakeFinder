@@ -112,6 +112,32 @@ def contrast(plateaus):
     return 100*(plateaus[1:]/plateaus[:1]-1)
 
 
+@dataclass(frozen=True)
+class SpectralCalibration:
+    """Fitted hypotheses anchored at the physical narrowband iris setting."""
+    shift_nm: float = 0.
+    pedestal: float = 0.
+    cone_na: float = .35
+    wse2_oxide_offset_nm: float = 0.
+    gold_oxide_offset_nm: float = 0.
+
+    def specimen(self, material):
+        return Specimen(material, (280+self.gold_oxide_offset_nm if material=="gold"
+                                   else 90+self.wse2_oxide_offset_nm))
+
+    def instrument(self, objective, reference_iris):
+        return Instrument(objective, 2*self.cone_na/(reference_iris*objective))
+
+    def predict(self, sample, instrument, iris, wave, weights, *, shift_grid=False):
+        nodes = np.asarray(wave)+self.shift_nm/1000 if shift_grid else wave
+        powers = plateau(sample,instrument,iris,nodes,weights)
+        return contrast(powers+self.pedestal*powers[:1])
+
+    def relative_image(self, power, oxide):
+        """Uniform incoherent pedestal expressed relative to modeled oxide."""
+        return (power/oxide+self.pedestal)/(1+self.pedestal)
+
+
 def hybrid_scales(physical, forecast_pct):
     """Map calibrated plateau forecasts onto complex fields, retaining optical phase."""
     return np.vstack([np.ones(physical.shape[1]),
