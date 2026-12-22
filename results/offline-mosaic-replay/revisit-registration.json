@@ -1,0 +1,155 @@
+{
+  "02-aperture-8.5-7b6a6298 \u2192 01-aperture-2.4-cbb49e64": {
+    "matrix_revisit_to_discovery": [
+      [
+        1.0,
+        0.0,
+        0.24174833513484373
+      ],
+      [
+        0.0,
+        1.0,
+        0.13107727250746848
+      ]
+    ],
+    "detail": {},
+    "discovery_exposure_ms": 6.0,
+    "revisit_exposure_ms": 30.0,
+    "conditional_classification_ms": 666.9465000004493
+  },
+  "02-aperture-8.5-7b6a6298 \u2192 03-aperture-2.4-595a33b0": {
+    "matrix_revisit_to_discovery": [
+      [
+        1.0,
+        0.0,
+        0.10784769257452353
+      ],
+      [
+        0.0,
+        1.0,
+        0.4729877787598298
+      ]
+    ],
+    "detail": {},
+    "discovery_exposure_ms": 6.0,
+    "revisit_exposure_ms": 30.0,
+    "conditional_classification_ms": 570.9361999997782
+  },
+  "Dec07 20x 2.4 mm \u2192 Dec07 20x 1.6 mm": {
+    "matrix_revisit_to_discovery": [
+      [
+        1.000019230330261,
+        -1.236621570501476e-06,
+        0.030581121839276942
+      ],
+      [
+        1.236621570501476e-06,
+        1.000019230330261,
+        -0.09385450697010651
+      ]
+    ],
+    "detail": {
+      "matrix_reference_to_target": [
+        [
+          1.000019230330261,
+          -1.236621570501476e-06,
+          0.030581121839276942
+        ],
+        [
+          1.236621570501476e-06,
+          1.000019230330261,
+          -0.09385450697010651
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 1.0000192303310256,
+      "rotation_degrees": 7.085183434036407e-05,
+      "matches": 3466,
+      "inliers": 3445,
+      "inlier_rmse_target_px": 0.36266952753067017,
+      "inlier_reference_coverage": 0.9755311948381261,
+      "reference_prescale": 1.0,
+      "registration_ms": 2986.7778999996517
+    },
+    "discovery_exposure_ms": 100.0,
+    "revisit_exposure_ms": 250.0,
+    "conditional_classification_ms": null
+  },
+  "Dec07 20x 1.6 mm \u2192 Dec07 50x 1.6 mm": {
+    "matrix_revisit_to_discovery": [
+      [
+        0.40153426719007973,
+        9.314694299732064e-05,
+        891.9320903486682
+      ],
+      [
+        -9.314694299732064e-05,
+        0.40153426719007973,
+        566.1333883128702
+      ]
+    ],
+    "detail": {
+      "matrix_reference_to_target": [
+        [
+          0.40153426719007973,
+          9.314694299732064e-05,
+          891.9320903486682
+        ],
+        [
+          -9.314694299732064e-05,
+          0.40153426719007973,
+          566.1333883128702
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 0.40153427799408026,
+      "rotation_degrees": -0.013291335381925585,
+      "matches": 53,
+      "inliers": 51,
+      "inlier_rmse_target_px": 0.44618794322013855,
+      "inlier_reference_coverage": 0.5024124984049853,
+      "reference_prescale": 0.25,
+      "registration_ms": 3151.8322000001717
+    },
+    "discovery_exposure_ms": 250.0,
+    "revisit_exposure_ms": 250.0,
+    "conditional_classification_ms": null
+  },
+  "Dec07 50x 1.6 mm \u2192 Dec07 100x 1.6 mm": {
+    "matrix_revisit_to_discovery": [
+      [
+        0.49639173552731386,
+        0.0001428285489953767,
+        435.4937068428188
+      ],
+      [
+        -0.0001428285489953767,
+        0.49639173552731386,
+        536.085303698764
+      ]
+    ],
+    "detail": {
+      "matrix_reference_to_target": [
+        [
+          0.49639173552731386,
+          0.0001428285489953767,
+          435.4937068428188
+        ],
+        [
+          -0.0001428285489953767,
+          0.49639173552731386,
+          536.085303698764
+        ]
+      ],
+      "pixel_scale_relative_to_reference": 0.4963917560755951,
+      "rotation_degrees": -0.01648591674654123,
+      "matches": 95,
+      "inliers": 91,
+      "inlier_rmse_target_px": 0.7954608798027039,
+      "inlier_reference_coverage": 0.5202010801535033,
+      "reference_prescale": 0.2,
+      "registration_ms": 2921.988400000373
+    },
+    "discovery_exposure_ms": 250.0,
+    "revisit_exposure_ms": 250.0,
+    "conditional_classification_ms": null
+  }
+}

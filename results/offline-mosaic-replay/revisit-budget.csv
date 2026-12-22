@@ -1,0 +1,26 @@
+group,discovery,revisit,max_candidates,scheduled,represented_in_saved_revisit,associated,known_target_associated,revisit_exposure_sum_ms
+20× wide iris challenge,02-aperture-8.5-7b6a6298,01-aperture-2.4-cbb49e64,1,1,1,1,True,30.0
+20× wide iris challenge,02-aperture-8.5-7b6a6298,01-aperture-2.4-cbb49e64,3,3,3,3,True,90.0
+20× wide iris challenge,02-aperture-8.5-7b6a6298,01-aperture-2.4-cbb49e64,5,5,5,5,True,150.0
+20× wide iris challenge,02-aperture-8.5-7b6a6298,01-aperture-2.4-cbb49e64,10,10,10,8,True,300.0
+20× wide iris challenge,02-aperture-8.5-7b6a6298,01-aperture-2.4-cbb49e64,,52,52,33,True,1560.0
+20× wide iris challenge,02-aperture-8.5-7b6a6298,03-aperture-2.4-595a33b0,1,1,1,1,True,30.0
+20× wide iris challenge,02-aperture-8.5-7b6a6298,03-aperture-2.4-595a33b0,3,3,3,3,True,90.0
+20× wide iris challenge,02-aperture-8.5-7b6a6298,03-aperture-2.4-595a33b0,5,5,5,4,True,150.0
+20× wide iris challenge,02-aperture-8.5-7b6a6298,03-aperture-2.4-595a33b0,10,10,10,9,True,300.0
+20× wide iris challenge,02-aperture-8.5-7b6a6298,03-aperture-2.4-595a33b0,,52,52,32,True,1560.0
+Dec07 objective chain,Dec07 20x 2.4 mm,Dec07 20x 1.6 mm,1,1,1,1,True,250.0
+Dec07 objective chain,Dec07 20x 2.4 mm,Dec07 20x 1.6 mm,3,3,3,3,True,750.0
+Dec07 objective chain,Dec07 20x 2.4 mm,Dec07 20x 1.6 mm,5,5,5,3,True,1250.0
+Dec07 objective chain,Dec07 20x 2.4 mm,Dec07 20x 1.6 mm,10,10,10,8,True,2500.0
+Dec07 objective chain,Dec07 20x 2.4 mm,Dec07 20x 1.6 mm,,28,28,19,True,7000.0
+Dec07 objective chain,Dec07 20x 1.6 mm,Dec07 50x 1.6 mm,1,1,1,1,True,250.0
+Dec07 objective chain,Dec07 20x 1.6 mm,Dec07 50x 1.6 mm,3,3,1,1,True,750.0
+Dec07 objective chain,Dec07 20x 1.6 mm,Dec07 50x 1.6 mm,5,5,1,1,True,1250.0
+Dec07 objective chain,Dec07 20x 1.6 mm,Dec07 50x 1.6 mm,10,10,2,2,True,2500.0
+Dec07 objective chain,Dec07 20x 1.6 mm,Dec07 50x 1.6 mm,,27,5,4,True,6750.0
+Dec07 objective chain,Dec07 50x 1.6 mm,Dec07 100x 1.6 mm,1,1,1,1,True,250.0
+Dec07 objective chain,Dec07 50x 1.6 mm,Dec07 100x 1.6 mm,3,3,2,2,True,750.0
+Dec07 objective chain,Dec07 50x 1.6 mm,Dec07 100x 1.6 mm,5,5,3,3,True,1250.0
+Dec07 objective chain,Dec07 50x 1.6 mm,Dec07 100x 1.6 mm,10,5,3,3,True,1250.0
+Dec07 objective chain,Dec07 50x 1.6 mm,Dec07 100x 1.6 mm,,5,3,3,True,1250.0

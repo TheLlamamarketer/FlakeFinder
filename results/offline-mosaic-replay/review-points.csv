@@ -1,0 +1,11 @@
+dataset,tile,native_x,native_y,radius_px,assessment,evidence
+Dec07 50x target mosaic,tile-1-1.png,1528,915,15,previously targeted flake,Dec07 progress journal 50x pointer at central tile pose; thickness unresolved
+Dec07 50x target mosaic,tile-1-1.png,1719,913,12,visible secondary terrace,Contiguous blue-green interior beside the logged target; composition and layer unresolved
+Dec07 50x target mosaic,tile-0-0.png,478,152,16,thick-object halo,Bright white object with dark and colored rim
+Dec07 50x target mosaic,tile-2-2.png,362,1700,16,thick-object halo,Bright white object with red-blue rim
+Dec07 50x target mosaic,tile-0-1.png,786,1239,14,bright fragment,Near-ceiling narrow facet and rim
+Dec07 50x target mosaic,tile-0-0.png,530,974,15,thick-object halo,Near-ceiling plate with dark rim
+Dec04 20x Linear raster,tile_00006,2049,1833,16,chip-edge halo,Gold-colored bright edge and a neighboring dark well
+Dec04 20x Linear raster,tile_00007,2077,612,16,chip-edge halo,Dark well enclosed by a bright edge close to the camera ceiling
+Dec02 20x legacy overlap,tile_00151,2588,1717,12,previously targeted flake,Dec02 candidate 20x-096986 and later high-objective revisit; historical layer hypothesis
+Dec02 20x legacy overlap,tile_00098,502,82,12,historical provisional feature,Dec02 candidate 20x-057106 observed at two overlapping tile borders

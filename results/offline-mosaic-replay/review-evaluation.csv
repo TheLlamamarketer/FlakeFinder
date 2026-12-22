@@ -1,0 +1,71 @@
+dataset,tile,native_x,native_y,radius_px,assessment,evidence,review_id,signal,detected,native_distance_px,local_region_id
+Dec07 50x target mosaic,tile-1-1.png,1528,915,15,previously targeted flake,Dec07 progress journal 50x pointer at central tile pose; thickness unresolved,1,red,True,2.1213203435596424,2
+Dec07 50x target mosaic,tile-1-1.png,1528,915,15,previously targeted flake,Dec07 progress journal 50x pointer at central tile pose; thickness unresolved,1,red–green,True,2.1213203435596424,1
+Dec07 50x target mosaic,tile-1-1.png,1528,915,15,previously targeted flake,Dec07 progress journal 50x pointer at central tile pose; thickness unresolved,1,joint RGB,True,2.1213203435596424,3
+Dec07 50x target mosaic,tile-1-1.png,1528,915,15,previously targeted flake,Dec07 progress journal 50x pointer at central tile pose; thickness unresolved,1,RGB directions,True,2.1213203435596424,2
+Dec07 50x target mosaic,tile-1-1.png,1528,915,15,previously targeted flake,Dec07 progress journal 50x pointer at central tile pose; thickness unresolved,1,red–green 5.5%,True,2.1213203435596424,1
+Dec07 50x target mosaic,tile-1-1.png,1528,915,15,previously targeted flake,Dec07 progress journal 50x pointer at central tile pose; thickness unresolved,1,RGB directions 7%,True,2.1213203435596424,1
+Dec07 50x target mosaic,tile-1-1.png,1528,915,15,previously targeted flake,Dec07 progress journal 50x pointer at central tile pose; thickness unresolved,1,RGB directions 7% + halo gate,True,2.1213203435596424,1
+Dec07 50x target mosaic,tile-1-1.png,1719,913,12,visible secondary terrace,Contiguous blue-green interior beside the logged target; composition and layer unresolved,2,red,False,,
+Dec07 50x target mosaic,tile-1-1.png,1719,913,12,visible secondary terrace,Contiguous blue-green interior beside the logged target; composition and layer unresolved,2,red–green,True,1.5811388300841898,2
+Dec07 50x target mosaic,tile-1-1.png,1719,913,12,visible secondary terrace,Contiguous blue-green interior beside the logged target; composition and layer unresolved,2,joint RGB,True,1.5811388300841898,3
+Dec07 50x target mosaic,tile-1-1.png,1719,913,12,visible secondary terrace,Contiguous blue-green interior beside the logged target; composition and layer unresolved,2,RGB directions,True,1.5811388300841898,3
+Dec07 50x target mosaic,tile-1-1.png,1719,913,12,visible secondary terrace,Contiguous blue-green interior beside the logged target; composition and layer unresolved,2,red–green 5.5%,True,1.5811388300841898,2
+Dec07 50x target mosaic,tile-1-1.png,1719,913,12,visible secondary terrace,Contiguous blue-green interior beside the logged target; composition and layer unresolved,2,RGB directions 7%,True,1.5811388300841898,2
+Dec07 50x target mosaic,tile-1-1.png,1719,913,12,visible secondary terrace,Contiguous blue-green interior beside the logged target; composition and layer unresolved,2,RGB directions 7% + halo gate,True,1.5811388300841898,2
+Dec07 50x target mosaic,tile-0-0.png,478,152,16,thick-object halo,Bright white object with dark and colored rim,3,red,False,,
+Dec07 50x target mosaic,tile-0-0.png,478,152,16,thick-object halo,Bright white object with dark and colored rim,3,red–green,False,,
+Dec07 50x target mosaic,tile-0-0.png,478,152,16,thick-object halo,Bright white object with dark and colored rim,3,joint RGB,False,,
+Dec07 50x target mosaic,tile-0-0.png,478,152,16,thick-object halo,Bright white object with dark and colored rim,3,RGB directions,False,,
+Dec07 50x target mosaic,tile-0-0.png,478,152,16,thick-object halo,Bright white object with dark and colored rim,3,red–green 5.5%,False,,
+Dec07 50x target mosaic,tile-0-0.png,478,152,16,thick-object halo,Bright white object with dark and colored rim,3,RGB directions 7%,False,,
+Dec07 50x target mosaic,tile-0-0.png,478,152,16,thick-object halo,Bright white object with dark and colored rim,3,RGB directions 7% + halo gate,False,,
+Dec07 50x target mosaic,tile-2-2.png,362,1700,16,thick-object halo,Bright white object with red-blue rim,4,red,False,,
+Dec07 50x target mosaic,tile-2-2.png,362,1700,16,thick-object halo,Bright white object with red-blue rim,4,red–green,False,,
+Dec07 50x target mosaic,tile-2-2.png,362,1700,16,thick-object halo,Bright white object with red-blue rim,4,joint RGB,False,,
+Dec07 50x target mosaic,tile-2-2.png,362,1700,16,thick-object halo,Bright white object with red-blue rim,4,RGB directions,False,,
+Dec07 50x target mosaic,tile-2-2.png,362,1700,16,thick-object halo,Bright white object with red-blue rim,4,red–green 5.5%,False,,
+Dec07 50x target mosaic,tile-2-2.png,362,1700,16,thick-object halo,Bright white object with red-blue rim,4,RGB directions 7%,False,,
+Dec07 50x target mosaic,tile-2-2.png,362,1700,16,thick-object halo,Bright white object with red-blue rim,4,RGB directions 7% + halo gate,False,,
+Dec07 50x target mosaic,tile-0-1.png,786,1239,14,bright fragment,Near-ceiling narrow facet and rim,5,red,False,,
+Dec07 50x target mosaic,tile-0-1.png,786,1239,14,bright fragment,Near-ceiling narrow facet and rim,5,red–green,False,,
+Dec07 50x target mosaic,tile-0-1.png,786,1239,14,bright fragment,Near-ceiling narrow facet and rim,5,joint RGB,False,,
+Dec07 50x target mosaic,tile-0-1.png,786,1239,14,bright fragment,Near-ceiling narrow facet and rim,5,RGB directions,False,,
+Dec07 50x target mosaic,tile-0-1.png,786,1239,14,bright fragment,Near-ceiling narrow facet and rim,5,red–green 5.5%,False,,
+Dec07 50x target mosaic,tile-0-1.png,786,1239,14,bright fragment,Near-ceiling narrow facet and rim,5,RGB directions 7%,False,,
+Dec07 50x target mosaic,tile-0-1.png,786,1239,14,bright fragment,Near-ceiling narrow facet and rim,5,RGB directions 7% + halo gate,False,,
+Dec07 50x target mosaic,tile-0-0.png,530,974,15,thick-object halo,Near-ceiling plate with dark rim,6,red,False,,
+Dec07 50x target mosaic,tile-0-0.png,530,974,15,thick-object halo,Near-ceiling plate with dark rim,6,red–green,False,,
+Dec07 50x target mosaic,tile-0-0.png,530,974,15,thick-object halo,Near-ceiling plate with dark rim,6,joint RGB,False,,
+Dec07 50x target mosaic,tile-0-0.png,530,974,15,thick-object halo,Near-ceiling plate with dark rim,6,RGB directions,False,,
+Dec07 50x target mosaic,tile-0-0.png,530,974,15,thick-object halo,Near-ceiling plate with dark rim,6,red–green 5.5%,False,,
+Dec07 50x target mosaic,tile-0-0.png,530,974,15,thick-object halo,Near-ceiling plate with dark rim,6,RGB directions 7%,False,,
+Dec07 50x target mosaic,tile-0-0.png,530,974,15,thick-object halo,Near-ceiling plate with dark rim,6,RGB directions 7% + halo gate,False,,
+Dec04 20x Linear raster,tile_00006,2049,1833,16,chip-edge halo,Gold-colored bright edge and a neighboring dark well,7,red,False,,
+Dec04 20x Linear raster,tile_00006,2049,1833,16,chip-edge halo,Gold-colored bright edge and a neighboring dark well,7,red–green,False,,
+Dec04 20x Linear raster,tile_00006,2049,1833,16,chip-edge halo,Gold-colored bright edge and a neighboring dark well,7,joint RGB,True,7.516648189186454,157
+Dec04 20x Linear raster,tile_00006,2049,1833,16,chip-edge halo,Gold-colored bright edge and a neighboring dark well,7,RGB directions,False,,
+Dec04 20x Linear raster,tile_00006,2049,1833,16,chip-edge halo,Gold-colored bright edge and a neighboring dark well,7,red–green 5.5%,False,,
+Dec04 20x Linear raster,tile_00006,2049,1833,16,chip-edge halo,Gold-colored bright edge and a neighboring dark well,7,RGB directions 7%,False,,
+Dec04 20x Linear raster,tile_00006,2049,1833,16,chip-edge halo,Gold-colored bright edge and a neighboring dark well,7,RGB directions 7% + halo gate,False,,
+Dec04 20x Linear raster,tile_00007,2077,612,16,chip-edge halo,Dark well enclosed by a bright edge close to the camera ceiling,8,red,False,,
+Dec04 20x Linear raster,tile_00007,2077,612,16,chip-edge halo,Dark well enclosed by a bright edge close to the camera ceiling,8,red–green,False,,
+Dec04 20x Linear raster,tile_00007,2077,612,16,chip-edge halo,Dark well enclosed by a bright edge close to the camera ceiling,8,joint RGB,True,1.5811388300841898,73
+Dec04 20x Linear raster,tile_00007,2077,612,16,chip-edge halo,Dark well enclosed by a bright edge close to the camera ceiling,8,RGB directions,False,,
+Dec04 20x Linear raster,tile_00007,2077,612,16,chip-edge halo,Dark well enclosed by a bright edge close to the camera ceiling,8,red–green 5.5%,False,,
+Dec04 20x Linear raster,tile_00007,2077,612,16,chip-edge halo,Dark well enclosed by a bright edge close to the camera ceiling,8,RGB directions 7%,False,,
+Dec04 20x Linear raster,tile_00007,2077,612,16,chip-edge halo,Dark well enclosed by a bright edge close to the camera ceiling,8,RGB directions 7% + halo gate,False,,
+Dec02 20x legacy overlap,tile_00151,2588,1717,12,previously targeted flake,Dec02 candidate 20x-096986 and later high-objective revisit; historical layer hypothesis,9,red,True,1.5811388300841898,45
+Dec02 20x legacy overlap,tile_00151,2588,1717,12,previously targeted flake,Dec02 candidate 20x-096986 and later high-objective revisit; historical layer hypothesis,9,red–green,True,1.5811388300841898,17
+Dec02 20x legacy overlap,tile_00151,2588,1717,12,previously targeted flake,Dec02 candidate 20x-096986 and later high-objective revisit; historical layer hypothesis,9,joint RGB,True,1.5811388300841898,651
+Dec02 20x legacy overlap,tile_00151,2588,1717,12,previously targeted flake,Dec02 candidate 20x-096986 and later high-objective revisit; historical layer hypothesis,9,RGB directions,True,2.5495097567963922,117
+Dec02 20x legacy overlap,tile_00151,2588,1717,12,previously targeted flake,Dec02 candidate 20x-096986 and later high-objective revisit; historical layer hypothesis,9,red–green 5.5%,True,1.5811388300841898,1
+Dec02 20x legacy overlap,tile_00151,2588,1717,12,previously targeted flake,Dec02 candidate 20x-096986 and later high-objective revisit; historical layer hypothesis,9,RGB directions 7%,False,,
+Dec02 20x legacy overlap,tile_00151,2588,1717,12,previously targeted flake,Dec02 candidate 20x-096986 and later high-objective revisit; historical layer hypothesis,9,RGB directions 7% + halo gate,False,,
+Dec02 20x legacy overlap,tile_00098,502,82,12,historical provisional feature,Dec02 candidate 20x-057106 observed at two overlapping tile borders,10,red,True,6.363961030678928,1
+Dec02 20x legacy overlap,tile_00098,502,82,12,historical provisional feature,Dec02 candidate 20x-057106 observed at two overlapping tile borders,10,red–green,False,,
+Dec02 20x legacy overlap,tile_00098,502,82,12,historical provisional feature,Dec02 candidate 20x-057106 observed at two overlapping tile borders,10,joint RGB,True,0.7071067811865476,37
+Dec02 20x legacy overlap,tile_00098,502,82,12,historical provisional feature,Dec02 candidate 20x-057106 observed at two overlapping tile borders,10,RGB directions,False,,
+Dec02 20x legacy overlap,tile_00098,502,82,12,historical provisional feature,Dec02 candidate 20x-057106 observed at two overlapping tile borders,10,red–green 5.5%,False,,
+Dec02 20x legacy overlap,tile_00098,502,82,12,historical provisional feature,Dec02 candidate 20x-057106 observed at two overlapping tile borders,10,RGB directions 7%,False,,
+Dec02 20x legacy overlap,tile_00098,502,82,12,historical provisional feature,Dec02 candidate 20x-057106 observed at two overlapping tile borders,10,RGB directions 7% + halo gate,False,,
