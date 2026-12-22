@@ -269,25 +269,32 @@ def run(history, out):
 
 def plot(out, rows, regions_data):
     plt = pyplot()
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5), layout="constrained")
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), layout="constrained")
     visit = [r for r in rows if r["field"].startswith("01-aperture-2.4")]
-    for method, color in zip(METHODS, ("#607c9f", "#31866a", "#c56b37"), strict=True):
-        x = [r["recall"] for r in visit if r["method"] == method and r["layer"] == 0]
-        y = [r["recall"] for r in visit if r["method"] == method and r["layer"] == 1]
-        axes[0].scatter(x, y, color=color, label=method, s=35)
-        for r, u, v in zip((r for r in visit if r["method"] == method and r["layer"] == 0), x,y, strict=True):
-            axes[0].annotate(("G" if r["gain"] else "N")+("R" if r["refit"] else "F"), (u,v), xytext=(3,4),
-                             textcoords="offset points", fontsize=7)
-    axes[0].set(xlabel="Oxide interior recall", ylabel="Verified 1L interior recall",
-                title="Previously inspected field · G gain, N native, R refit, F frozen", xlim=(-.05,1.1), ylim=(-.05,1.1))
-    axes[0].legend(frameon=False, loc="lower left", fontsize=8)
-    negatives = [r for r in regions_data if r["false_proposals_per_mm2"] is not None]
-    for segmentation, mark in (("production regions", "o"), ("region class", "x")):
-        choices = [r for r in negatives if r["segmentation"] == segmentation]
-        axes[1].scatter([r["aperture_mm"] for r in choices], [r["false_proposals_per_mm2"] for r in choices],
-                        marker=mark, label=segmentation)
-    axes[1].set(xlabel="Iris (mm)", ylabel="False proposals per valid mm²", title="Operator bare field · same site")
-    axes[1].legend(frameon=False)
+    states = {(r["method"], r["gain"], r["refit"]) for r in visit}
+    states = sorted(states, key=lambda s: (METHODS.index(s[0]), s[1], s[2]))
+    recall = {(r["method"], r["gain"], r["refit"], r["layer"]): 100*r["recall"] for r in visit}
+    y = np.arange(len(states))
+    for layer, label, offset in ((0, "Oxide", -.16), (1, "Verified 1L", .16)):
+        axes[0].barh(y+offset, [recall[(*s, layer)] for s in states], height=.29, label=label)
+    labels = [f"{method} · {'gain' if gain else 'native'} · {'refit' if refit else 'frozen'}"
+              for method, gain, refit in states]
+    axes[0].set(xlabel="Interior recall (%)", title="First 2.4 mm visit · inspected field",
+                yticks=y, yticklabels=labels, xlim=(0, 105))
+    axes[0].invert_yaxis()
+    axes[0].legend(frameon=False, loc="upper center", bbox_to_anchor=(.5, -.11), ncol=2)
+    negatives = [r for r in regions_data if r["false_proposals_per_mm2"] is not None and r["aperture_mm"] == 2.4]
+    names = list(dict.fromkeys(r["name"] for r in negatives))
+    for segmentation, marker, offset in (("production regions", "o", -.13), ("region class", "x", .13)):
+        choices = {r["name"]: r["false_proposals_per_mm2"] for r in negatives if r["segmentation"] == segmentation}
+        axes[1].scatter([choices[name] for name in names], np.arange(len(names))+offset,
+                        marker=marker, label=segmentation)
+    axes[1].set(xlabel="False proposals per valid mm²", title="2.4 mm · operator-cleared field",
+                yticks=range(len(names)), yticklabels=[name.replace(" | ", " · ") for name in names])
+    axes[1].set_xscale("symlog", linthresh=2)
+    axes[1].set(xlim=(-.2, 750), xticks=[0, 1, 10, 100, 500], xticklabels=["0", "1", "10", "100", "500"])
+    axes[1].invert_yaxis()
+    axes[1].legend(frameon=False, loc="upper center", bbox_to_anchor=(.5, -.11), ncol=2)
     fig.savefig(out/"detector-ablation.png", dpi=150)
     plt.close(fig)
 
