@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 from flakefinder.history import history_path
+from flakefinder.analysis.surface_replay import linear_plane, predict
 
 import cv2
 import numpy as np
@@ -44,25 +45,6 @@ def historical_gold_model():
 
 def rms(values):
     return float(np.sqrt(np.mean(np.square(values))))
-
-
-def linear_plane(xy, z, *, origin=None, anchor=None):
-    xy = np.asarray(xy)
-    origin = xy.mean(0) if origin is None else np.asarray(origin)
-    basis = xy - origin
-    design = np.c_[basis, np.ones(len(xy))]
-    if anchor is None:
-        coefficients = np.linalg.lstsq(design, z, rcond=None)[0]
-    else:
-        slopes = np.linalg.lstsq(basis, np.asarray(z) - anchor, rcond=None)[0]
-        coefficients = np.r_[slopes, anchor]
-    return dict(origin=origin.tolist(), coefficients=coefficients.tolist(),
-                residuals_um=(np.asarray(z) - design @ coefficients).tolist(),
-                rms_um=rms(np.asarray(z) - design @ coefficients))
-
-
-def predict(model, xy):
-    return np.r_[np.asarray(xy) - model["origin"], 1.] @ model["coefficients"]
 
 
 def surface(history, campaign, out):

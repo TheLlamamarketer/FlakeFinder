@@ -9,12 +9,13 @@ import warnings
 import numpy as np
 from scipy.optimize import OptimizeWarning, curve_fit
 
+from flakefinder.analysis.stack_io import image_path, normalize_shape
 from flakefinder.analysis.evidence_plots import manifest, plt, save_figure
 from flakefinder.imaging.images import gray, read_image, write_json
 from flakefinder.imaging.log_backends import ANALYSIS_BACKENDS, analysis_backend, score
 from flakefinder.imaging.focus import estimate_focus
 from flakefinder.workflows.focus_experiment import save_png
-from flakefinder.analysis.autofocus_benchmark import collect_curve, describe_curve, gaussian, image_path, load_json, write_table
+from flakefinder.analysis.autofocus_benchmark import collect_curve, describe_curve, gaussian, load_json, write_table
 
 
 BANDS = {"R": "#b12b46", "G": "#288451", "B": "#2d63bc", "gray": "#222222"}
@@ -25,14 +26,6 @@ def channels(pixels):
     if pixels.ndim != 3 or pixels.shape[-1] != 3:
         raise ValueError("RGB focus replay requires original RGB pixels")
     return dict(zip(BANDS, (*np.moveaxis(pixels, 2, 0), gray(pixels))))
-
-
-def normalize_shape(metadata):
-    keys = ("exposure_us", "gain", "exposure_mode", "trigger_mode", "mode", "color", "width", "height",
-            "roi_left", "roi_top")
-    info = bytes.fromhex(metadata.get("sdk_image_info_hex", ""))
-    codes = tuple(info[a:b].hex() for a, b in ((97, 100), (106, 110), (120, 132), (140, 152)))
-    return tuple(metadata.get(key) for key in keys) + codes
 
 
 def read_stack(path, backend):

@@ -12,6 +12,7 @@ matplotlib.use("Agg")
 from matplotlib import pyplot as plt
 from matplotlib.patches import Rectangle
 
+from flakefinder.analysis.surface_replay import linear_plane, predict
 from flakefinder.imaging.focus import estimate_focus, tenengrad
 from flakefinder.workflows.focus_experiment import log_energy
 from flakefinder.imaging.images import read_image
@@ -337,12 +338,11 @@ def corner_planes(estimates, sites, interior_xy):
         if len(accepted) == 4:
             xy = np.array([sites[row["site"]]["cross_xy_um"] for row in accepted])/1000
             z = np.array([row["fit_um"] for row in accepted])
-            origin = xy.mean(axis=0)
-            design = np.column_stack([xy-origin, np.ones(len(xy))])
-            coeff = np.linalg.lstsq(design, z, rcond=None)[0]
-            result.update(slope_x_um_per_mm=coeff[0], slope_y_um_per_mm=coeff[1],
-                          rms_um=np.sqrt(np.mean((z-design@coeff)**2)),
-                          interior_prediction_um=(interior_xy-origin)@coeff[:2]+coeff[2])
+            plane = linear_plane(xy, z)
+            a, b, _ = plane["coefficients"]
+            result.update(slope_x_um_per_mm=a, slope_y_um_per_mm=b,
+                          rms_um=plane["rms_um"],
+                          interior_prediction_um=predict(plane, interior_xy))
         yield result
 
 

@@ -30,7 +30,8 @@ def preview_pixels(pixels):
     return pixels if pixels.dtype == np.uint8 else (pixels >> 8).astype(np.uint8)
 
 
-def read_image(path):
+def native_image_path(path):
+    """Resolve a saved TIFF or its lossless archive companion in original priority order."""
     path = Path(path)
     if path.suffix.lower() in (".tif", ".tiff") and not path.is_file():
         for suffix in (".source.png", ".png"):
@@ -38,6 +39,11 @@ def read_image(path):
             if companion.is_file():
                 path = companion
                 break
+    return path
+
+
+def read_image(path):
+    path = native_image_path(path)
     if path.suffix.lower() in (".tif", ".tiff"):
         with tifffile.TiffFile(path) as tif:
             if len(tif.pages) != 1:

@@ -7,7 +7,7 @@ import warnings
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
-from pathlib import Path, PureWindowsPath
+from pathlib import Path
 from time import perf_counter_ns
 
 import cv2
@@ -16,6 +16,8 @@ import numpy as np
 from PIL import Image
 from scipy.optimize import OptimizeWarning, curve_fit
 from scipy.signal import find_peaks, peak_prominences, peak_widths
+
+from flakefinder.analysis.stack_io import image_path
 
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
@@ -57,15 +59,6 @@ def optional_float(value):
     except (TypeError, ValueError):
         return None
     return value if np.isfinite(value) else None
-
-
-def image_path(directory, name):
-    windows = PureWindowsPath(name)
-    relative = windows.name if windows.is_absolute() or Path(name).is_absolute() else Path(*windows.parts)
-    path = directory / relative
-    if not path.is_file():
-        raise FileNotFoundError(path)
-    return path
 
 
 def read_saved_stack(manifest, name):
