@@ -21,9 +21,11 @@ FlakeFinder is a Python-based project for automating optical microscopy of exfol
 
 The intended system will eventually scan substrates, detect candidate flakes, record their stage positions, and distinguish optical regions corresponding to different layer thicknesses.
 
-The immediate priority is **direct camera acquisition from the Nikon DS-Fi3 using the Nikon DSCam SDK**, without NIS-Elements screenshots, keyboard automation, or human interaction between captures.
+Direct acquisition is established on documented profiles. Preserve the verified acquisition path and keep offline replay separate from attended hardware qualification.
 
-Do not implement the later scanning, autofocus, or flake-classification features until direct camera acquisition works.
+## Offline acceptance
+
+Start with one PDMS sample on glass. Prioritize focus quality and a surface estimate that can follow local changes, then WSe2 controls and hBN visibility. Keep chip-edge plane estimation and multi-chip automation secondary. Score withheld heights before revealing them. Keep rejected fields visible in scan coverage. Require a matching material, substrate and camera profile before transferring colour thresholds. See [the offline audit](docs/offline_audit.md).
 
 ## Hardware and environment
 

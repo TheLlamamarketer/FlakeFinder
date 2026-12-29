@@ -2,6 +2,12 @@
 
 FlakeFinder acquires native Nikon DS-Fi3 images, records microscope observations and replays measurements of exfoliated materials. The lab acquisition path uses DSCam for pixels, the installed Nikon automation server for microscope readback, and the Tango interface for stage operations. The development computer can run the scientific analysis offline.
 
+## Replay a saved field
+
+Run `python -m flakefinder.analysis.stack_replay "path/to/stack.json"` on one fixed crop with measured Z in micrometres. Add `--stride 2` to compare both alternate-height subsets. Inspect each sweep's sampled peak, flags and source frames. A fit with clipping still needs review. [Offline audit and surface comparison](docs/offline_audit.md)
+
+The first scan target is one PDMS sample on a glass slide. WSe2 controls and hBN visibility take priority over multiple-chip automation. Current colour evidence is specific to the measured profiles and samples.
+
 ## Start here
 
 [Follow the standalone quickstart](docs/quickstart.md) to review saved measurements, replay a session or make a first stationary capture. The [PowerShell command reference](docs/powershell_commands.md) lists the launcher commands and lab scripts. The [documentation index](docs/README.md) points to current procedures, scientific results and historical reports.
@@ -57,6 +63,6 @@ On another PC that already has the baseline Git objects, `python -m tools.preser
 | `docs/inventory/` | Source migration inventory, archive checksums, dataset catalogue and replay results |
 | `docs/lab/`, `results/` | Historical procedures, analyses and numerical evidence |
 
-The old `Nikon_test`, `2d-finder`, `new_functions` and `optical_model` directories have been retired from the active checkout. `flakefinder-archive` is a sibling directory for historical evidence and preserved prototypes. The checkout’s untracked `.local` folder holds machine settings, the transfer ledger and disposable scratch work. New measurements go to `flakefinder-data` or the configured acquisition root. [Workspace layout](docs/operation.md)
+The old `Nikon_test`, `2d-finder`, `new_functions` and `optical_model` directories have been retired from the active checkout. `flakefinder-archive` is a sibling directory for historical evidence and preserved prototypes. The checkout’s untracked `.local` folder holds machine settings, the transfer ledger and local review packages that may be costly to reconstruct. New measurements go to `flakefinder-data` or the configured acquisition root. [Workspace layout](docs/operation.md)
 
 For example, `python -m flakefinder.detection.region_layer_map` analyzes the annotated WSe₂ reference using its archived images and masks. Layer assignments from that training sample need independent validation before transfer to new chips. [Scientific evidence](docs/scientific_evidence.md) · [Hardware qualification](docs/hardware_capabilities.md) · [Reconstruction state](docs/project_state.md)

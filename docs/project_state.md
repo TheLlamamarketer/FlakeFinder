@@ -1,4 +1,6 @@
-# FlakeFinder status · 7 December 2026
+# FlakeFinder status - 29 December 2026
+
+[Offline audit](offline_audit.md) - Saved stack replay and held-out height prediction are available. PDMS interface selection, adaptive scan safety and hBN identification remain open. The December 15-17 WSe2 data support offline controls. [Mosaic replay](../results/offline-mosaic-replay/README.md) | [Interior measurements](../results/wse2-interior/README.md)
 
 The current checkout uses one FlakeFinder package. On an analysis computer you can browse saved images, mosaics, focus plots and journals, regenerate the catalogue and replay the final 4 December and small 7 December acquisitions. Use the launcher and the configured history directory described in the [quickstart](quickstart.md).
 
@@ -6,9 +8,9 @@ On BOLOTIN18 the service owns attended experiments, the observer displays report
 
 Initialization planning can read a saved overview for a registered mounting. A stack can acquire one bounded follow-up in an independently approved envelope. Surface fitting retains optical rejections and marks edge-only fits as provisional. The 7 December pilot exercised bounded motion and candidate replacement in a detached script. Integration into the service and manual intervention within a paused reservation remain open. [Operating procedure](operation.md) [Physical qualification](qualification.md)
 
-## Verified evidence
+## Historical checks through 7 December
 
-- The Windows offline suite passed 238 tests and 35 subtests, including real Tk widget tests, isolated service dispatch with fixtures and replay against local physical measurements.
+- The 7 December Windows offline suite passed 238 tests and 35 subtests, including real Tk widget tests, isolated service dispatch with fixtures and replay against local physical measurements.
 - The Friday replay reproduced individual focus scores and darkfield frame statistics. Both 20× brightfield directions failed the focus fit. The 50× bottom-site stack yielded two valid local peaks. The final rasters acquired at fixed height with zero locked overlap test pairs. Independent Linear flat-field grids improved median overlap agreement at all five tested objectives. [Scientific evidence](scientific_evidence.md)
 - The 7 December review verified the flake mosaic repair against twelve held-out overlap pairs. The median error fell from 39.1 to 3.2 native pixels. Read the acquisition findings and recorded issues in the [7 December offline review](lab/reports/2026-12-07_OFFLINE_REVIEW.md).
 - The published pre-7 December catalogue contains 540 journals, including 358 with an original decodable DS-Fi3 header. Camera quantities are scoped to the source observation, initial camera setting or reference frame. [Dataset catalogue](inventory/datasets.csv)
