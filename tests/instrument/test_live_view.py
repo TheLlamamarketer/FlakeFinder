@@ -210,10 +210,16 @@ class LiveViewTests(unittest.TestCase):
                 return getattr(actual,name)
         Context.Process = Process
         with tempfile.TemporaryDirectory() as folder,redirect_stdout(io.StringIO()):
+            # Simulated viewers must never join the workstation's live ownership database.
+            directory = Path(folder) / "ownership"
+            state = patch("flakefinder.ownership.state_dir", return_value=directory)
+            self.addCleanup(state.stop)
+            state.start()
             args=SimpleNamespace(output=Path(folder)/"view",dll=None,index=None,timeout=1,
                                  metric="tenengrad",roi_size=256)
             with patch.object(cv_live.mp,"get_context",return_value=Context()),patch.object(cv_live.cv2,"namedWindow"),patch.object(cv_live.cv2,"imshow"),patch.object(cv_live.cv2,"setMouseCallback"),patch.object(cv_live.cv2,"getWindowProperty",return_value=1),patch.object(cv_live.cv2,"destroyWindow"),patch.object(cv_live.cv2,"waitKey",side_effect=[32,ord("s"),32,ord("m"),ord("z"),ord("c"),ord("q")]):
                 self.assertEqual(cv_live.run(args),0)
+            self.assertTrue((directory / "instrument.sqlite3").is_file())
             images=list(args.output.glob("*.png"))
             self.assertEqual(len(images),1)
             np.testing.assert_array_equal(read_image(images[0]),fixture_frame(32100).pixels)
