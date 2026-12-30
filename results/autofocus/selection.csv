@@ -1,0 +1,35 @@
+path,feature,operator_um
+2026-11-27/Focus and surface/chip-edge-focus/stacks-retry/bottom_2/stack.json,chip-edge,617.25
+2026-11-27/Studies/objective-recovery/5/A0_stack/stack.json,unknown,
+2026-11-30/Studies/cross-A/stack-speed50-stationary/stack.json,cross,
+2026-11-30/Studies/sample/focus10/tiles/tile_00001_001/stack/stack.json,flake,
+2026-12-07/Studies/flake-0002-183225/50x-BF/focus/stack.json,generic,
+2026-12-07/Studies/flake-0002-183320/50x-BF/focus/stack.json,generic,
+2026-12-11/Studies/Objective and aperture campaign/aperture-cross/cross-aperture/01-aperture-1.2-a8560c82/reference/stack.json,cross,
+2026-12-11/Studies/Objective and aperture campaign/aperture-cross/cross-aperture/02-aperture-2-6e4d73a4/reference/stack.json,cross,
+2026-12-11/Studies/Objective and aperture campaign/aperture-cross/cross-aperture/03-aperture-2.4-d3e84533/reference/stack.json,cross,
+2026-12-11/Studies/Objective and aperture campaign/aperture-cross/cross-aperture/04-aperture-1.2-db2d0f12/reference/stack.json,cross,
+2026-12-11/Studies/Objective and aperture campaign/aperture-cross/cross-aperture-wide/01-aperture-4-a3c1bb42/reference/stack.json,cross,
+2026-12-11/Studies/Objective and aperture campaign/aperture-cross/cross-aperture-wide/02-aperture-8.5-8ee15409/reference/stack.json,cross,
+2026-12-11/Studies/Objective and aperture campaign/aperture-cross/cross-aperture-wide/03-aperture-4-5671a664/reference/stack.json,cross,
+2026-12-16/Layers and aperture/layers/verified-mono-20261216-124602/01-aperture-2.4-cbb49e64/reference/stack.json,flake,
+2026-12-16/Layers and aperture/layers/verified-mono-20261216-124602/03-aperture-2.4-595a33b0/reference/stack.json,flake,
+2026-12-07/Studies/cross-averaged-20261207-9482ee4b/stack.json,cross,
+2026-12-07/Studies/cross-fast-20261207-935289da/stack.json,cross,
+2026-11-27/Focus and surface/chip-edge-focus/stacks/bottom_1/stack.json,chip-edge,623.2
+2026-11-27/Focus and surface/chip-edge-focus/stacks/bottom_2/stack.json,chip-edge,617.25
+2026-11-27/Focus and surface/chip-edge-focus/stacks/bottom_3/stack.json,chip-edge,612.55
+2026-11-27/Focus and surface/chip-edge-focus/stacks/left_1/stack.json,chip-edge,611.6
+2026-11-27/Focus and surface/chip-edge-focus/stacks/left_2/stack.json,chip-edge,619.65
+2026-11-27/Focus and surface/chip-edge-focus/stacks/left_3/stack.json,chip-edge,627.35
+2026-11-27/Focus and surface/chip-edge-focus/stacks/right_1/stack.json,chip-edge,632.75
+2026-11-27/Focus and surface/chip-edge-focus/stacks/right_2/stack.json,chip-edge,624.15
+2026-11-27/Focus and surface/chip-edge-focus/stacks/right_3/stack.json,chip-edge,639.9
+2026-11-27/Focus and surface/chip-edge-focus/stacks/top_1/stack.json,chip-edge,641.2
+2026-11-27/Focus and surface/chip-edge-focus/stacks/top_2/stack.json,chip-edge,635.6
+2026-11-27/Focus and surface/chip-edge-focus/stacks/top_3/stack.json,chip-edge,630.9
+2026-11-27/Focus and surface/chip-edge-focus/stacks-retry/bottom_3/stack.json,chip-edge,612.55
+2026-11-27/Focus and surface/chip-edge-focus/stacks-retry/left_1/stack.json,chip-edge,611.6
+2026-11-27/Focus and surface/chip-edge-focus/stacks-retry/left_2/stack.json,chip-edge,619.65
+2026-11-27/Focus and surface/chip-edge-focus/stacks-retry/right_1/stack.json,chip-edge,632.75
+2026-11-27/Focus and surface/chip-edge-focus/stacks-retry/right_2/stack.json,chip-edge,624.15
