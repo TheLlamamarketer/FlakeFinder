@@ -432,20 +432,16 @@ def frame_row(name, journal, pointer, record, meta, missing):
                 **data)
 
 
-def collect_frame(db, root, base, file, pointer, ref, item, meta, frames):
+def recorded_path(base, file, ref):
+    """Resolve journal references using the same archive layout for indexing and replay."""
     win = PureWindowsPath(ref)
     if win.is_absolute() and ".." not in win.parts:
         # Never probe a foreign workstation path. Map by a matching parent context.
         indexes = [i for i, part in enumerate(win.parts[:-1]) if part == file.parent.name]
         if len(indexes) != 1:
-            db.execute("INSERT INTO issues VALUES(?,?,?)",(root,file.relative_to(base).as_posix(), "unresolved workstation path: "+ref))
-            return
+            raise ValueError("unresolved workstation path: "+ref)
         ref = Path(*win.parts[indexes[0]+1:]).as_posix()
-    try:
-        rel = relative(ref)
-    except ValueError as exc:
-        db.execute("INSERT INTO issues VALUES(?,?,?)", (root, str(file), str(exc)))
-        return
+    rel = relative(ref)
     local = file.parent / rel
     # Camera journals use both run-relative and capture-relative names.
     if len(rel.parts)>1 and rel.parts[0] == file.parent.name:
@@ -463,6 +459,15 @@ def collect_frame(db, root, base, file, pointer, ref, item, meta, frames):
                 if native_image_path(candidate).is_file():
                     local = candidate
                 break
+    return local
+
+
+def collect_frame(db, root, base, file, pointer, ref, item, meta, frames):
+    try:
+        local = recorded_path(base, file, ref)
+    except ValueError as exc:
+        db.execute("INSERT INTO issues VALUES(?,?,?)", (root, str(file), str(exc)))
+        return
     actual = native_image_path(local)
     found = actual.is_file()
     expected = local.relative_to(base).as_posix()

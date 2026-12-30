@@ -10,6 +10,7 @@ from .history import history_path
 from .workspace import roots
 
 OFFLINE_WORKFLOWS = {
+    'replay': ('flakefinder.replay', None),
     'burst-review': ('flakefinder.workflows.color_test', 'burst-review'),
     'research-storage-benchmark': ('flakefinder.analysis.research_storage', None),
     'research-export': ('flakefinder.analysis.optical_research', None),
@@ -191,6 +192,7 @@ def parser():
     p.add_argument('--expect-scene', choices=('linear','wafer-ic','default','current'), default='linear',
                    help='Select and verify the Nikon scene (default: linear); current leaves it as configured')
     for name,help_text in [('compact-images','Convert and verify a local TIFF folder as reversible PNGs'),
+                           ('replay','Inspect recorded microscope frames and positions offline'),
                            ('mosaic-repair','Validate and rebuild a small saved grid offline'),
                            ('edge-candidates','Find chip edges in a saved coarse overview for review'),
                            ('motion-envelope','Record operator-reviewed limits for a mounted chip'),
