@@ -1,0 +1,7 @@
+root,reference,objective,verified,policy,scene,optics,band
+archive,e0f5e44/results/calibration/2026-12-02_offline_analysis/flatfield-profile-20x/profile.json,20,1,"Same original channels multiplied by one gain before stitching, float32",16,null,
+history,2026-12-04/Studies/Linear and darkfield qualification/linear5-flatfield-163007-000947/profile/profile.json,5,1,"One shared RGB gain, independently qualified for overlap brightness only",80,null,
+history,2026-12-04/Studies/Linear and darkfield qualification/linear10-flatfield-163133-072953/profile/profile.json,10,1,"One shared RGB gain, independently qualified for overlap brightness only",80,null,
+history,2026-12-04/Studies/Linear and darkfield qualification/linear20-flatfield-161503-657220/profile/profile.json,20,1,"One shared RGB gain, independently qualified for overlap brightness only",80,null,
+history,2026-12-04/Studies/Linear and darkfield qualification/linear50-flatfield-161040-278412/profile/profile.json,50,1,"One shared RGB gain, independently qualified for overlap brightness only",80,null,
+history,2026-12-04/Studies/Linear and darkfield qualification/linear100-flatfield-164105-168833/profile/profile.json,100,1,"One shared RGB gain, independently qualified for overlap brightness only",80,null,

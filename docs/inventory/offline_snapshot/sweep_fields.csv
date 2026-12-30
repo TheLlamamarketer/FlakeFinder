@@ -1,0 +1,5 @@
+site,objective,folders,settings,recorded_poses
+annotated-20x-iris-full-20261215-185319-crop,20.0,17,"1.2,2.4,4.0,8.5",1
+annotated-20x-short-20261215-180736,20.0,11,"1.2,8.5",1
+annotated-intermediate-20261216-134817,20.0,32,"2.4,1.6,2.0,2.8,3.2,6.0",1
+verified-mono-20261216-124602,20.0,13,"2.4,8.5",1

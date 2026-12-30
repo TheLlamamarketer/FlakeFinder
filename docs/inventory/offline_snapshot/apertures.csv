@@ -1,0 +1,8 @@
+root,date,mounting,site,objective,stage_mm,rotation,rotation_unit,stops,settings,visits,linear_frames
+history,2026-12-11,cross-chip-4dc941969fb6,cross-aperture,50.0,"[41.2586,24.8854]",246.0,2,3,"1.2,2.0,2.4",12,426
+history,2026-12-11,cross-chip-4dc941969fb6,cross-aperture-wide,50.0,"[41.2586,24.8854]",246.0,2,2,"4.0,8.5",9,462
+history,2026-12-11,cross-chip-4dc941969fb6,cross-wide,50.0,"[41.2586,24.8854]",246.0,2,2,"2.0,8.5",8,419
+history,2026-12-15,annotated-20261215-180736,annotated-20x-iris-full-20261215-185319-crop,20.0,"[44.7039,25.7056]",68.9,2,4,"1.2,2.4,4.0,8.5",17,480
+history,2026-12-15,annotated-20261215-180736,annotated-20x-short-20261215-180736,20.0,"[44.7039,25.7055]",68.9,2,2,"1.2,8.5",11,330
+history,2026-12-16,wse2-chip-2026-12-16,annotated-intermediate-20261216-134817,20.0,"[46.2067,23.9707]",72.0,2,6,"2.4,1.6,2.0,2.8,3.2,6.0",32,565
+history,2026-12-16,wse2-chip-2026-12-16,verified-mono-20261216-124602,20.0,"[43.8194,21.5948]",72.0,2,2,"2.4,8.5",13,317
