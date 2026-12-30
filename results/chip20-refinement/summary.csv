@@ -1,0 +1,5 @@
+model,region_rms_pp,isolated_rms_pp,matched,windows
+linear_,3.732281,4.173605,2,7
+old20,0.448568,0.5557301,7,7
+old50,1.539526,1.633558,7,7
+tone_only_,3.227637,3.493097,2,7
