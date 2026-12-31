@@ -30,6 +30,7 @@ from flakefinder.hardware.camera import EXPOSURE_RANGE_MS, exposure_timeout, man
 from flakefinder.imaging.images import new_run_directory, write_json, write_tiff
 from flakefinder.calibration.imaging_profile import matched_objective_exposure
 from flakefinder.diagnostics.lab_support import Evidence, error_detail
+from flakefinder.imaging.frame_display import FrameDisplay, viewer_display
 from flakefinder.ui.live_view import (
     LatestFrame, acquire, camera_options, camera_wait, exposure_label, open_stage, preview_pixels,
     preview_ready, recent_fps, roi_bounds, save_snapshot, stability_text,
@@ -333,6 +334,8 @@ class Viewer(QWidget):
         self.objective_choices = {}
         self.objective_selector = None
         self.rotation_button = None
+        self.flat_display = FrameDisplay()
+        self.display_frame = None
         self.process = self.slot = self.stop = self.frame = None
         self.last_sequence = self.session = self.snapshot_number = self.saved_count = 0
         self.had_error = False
@@ -832,7 +835,7 @@ class Viewer(QWidget):
         self.stop = self.context.Event()
         self.last_sequence = 0
         self.error_seen = self.paused = False
-        self.frame = None
+        self.frame = self.display_frame = None
         self.history.clear()
         self.graph.update()
         self.render()
@@ -892,7 +895,7 @@ class Viewer(QWidget):
         self.graph.update()
 
     def render(self):
-        pixels = None if self.frame is None else self.frame.pixels
+        pixels = None if self.frame is None else self.display_frame.pixels
         bounds = None if pixels is None else roi_bounds(pixels.shape, self.center, self.args.roi_size)
         self.preview.set_frame(pixels, bounds, self.zoom.isChecked())
 
@@ -1001,6 +1004,7 @@ class Viewer(QWidget):
         self.snapshot_number += 1
         path = self.directory/f"snapshot_{self.snapshot_number:04d}.png"
         frame = self.frame
+        display = self.display_frame
         context = {"paused": self.paused, "metric": self.metric.currentText(),
                    "preview_rotation_deg": self.preview.angle,
                    "roi_xyxy": roi_bounds(frame.pixels.shape, self.center, self.args.roi_size),
@@ -1012,7 +1016,7 @@ class Viewer(QWidget):
 
         def save():
             try:
-                result = {"ok": True, **save_snapshot(path, frame, context)}
+                result = {"ok": True, **save_snapshot(path, frame, context, display=display)}
             except Exception as exc:
                 result = {"ok": False, "error": error_detail(exc)}
             self.save_results.put(result)
@@ -1029,7 +1033,8 @@ class Viewer(QWidget):
         self.evidence.log("SNAPSHOT RESULT", **saved)
         self.saved_count += int(saved["ok"])
         self.had_error |= not saved["ok"]
-        self.message.setText(f"Saved in {saved['write_s']:.3f} s to {saved['path']}" if saved["ok"]
+        self.message.setText("Raw saved. Preview failed: "+saved["display_error"] if "display_error" in saved else
+                             f"Saved in {saved['write_s']:.3f} s to {saved['path']}" if saved["ok"]
                              else "Snapshot failed: "+saved["error"]["message"])
 
     def update_frame_status(self, now, alive):
@@ -1042,7 +1047,7 @@ class Viewer(QWidget):
                 self.set_status(state, f"Frame {m['frame_number']}  ·  Age {age:.2f} s"+stability_text(s))
             self.information.setText(
                 f"{m['width']} × {m['height']}  {m['color_format']}   ·   "
-                f"Exposure {exposure_label(m)}   ·   Gain code {m['gain']}"
+                f"Flat field: {self.display_frame.status}   |   Exposure {exposure_label(m)}   ·   Gain code {m['gain']}"
                 f"   ·   WB {('/'.join(map(str, white_balance_codes(m))) if m.get('sdk_image_info_hex') else 'unavailable')}"
             )
             self.telemetry.setText(
@@ -1216,6 +1221,7 @@ class Viewer(QWidget):
                                 self.exposure_presets[self.save_exposure_for] = value
                                 self.message.setText(f"Verified {value/1000:g} ms and remembered it for {self.save_exposure_for:g}×.")
                     self.save_exposure_for = None
+                self.display_frame = viewer_display(self.frame, self.stage, self.flat_display, self.args)
                 self.measure()
                 self.render()
                 self.display_times.append(time.monotonic())

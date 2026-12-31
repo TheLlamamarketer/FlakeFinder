@@ -20,6 +20,8 @@ def parser():
     commands = root.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor", help="Check Python/dependencies without loading a DLL or moving hardware")
     p = commands.add_parser("view",help="Live DS-Fi3 viewer with selectable focus ROI, explicit PNG snapshots and opt-in stage controls")
+    p.add_argument("--view-band", help="Confirmed preview illumination, e.g. broadband or 560nm")
+    p.add_argument("--view-filter-placement", help="Verified filter location for narrowband previews")
     p.add_argument("--backend", choices=("auto", "qt", "opencv"), default="auto",
                    type=lambda name: "qt" if name == "tk" else name,
                    help="Auto tries PyQt6 and falls back to OpenCV")

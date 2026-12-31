@@ -11,6 +11,7 @@ import numpy as np
 from flakefinder.imaging.focus import METRICS,score
 from flakefinder.imaging.images import new_run_directory,write_json
 from flakefinder.diagnostics.lab_support import Evidence
+from flakefinder.imaging.frame_display import FrameDisplay, viewer_display
 from flakefinder.ui.live_view import (LatestFrame, acquire, camera_options, camera_wait, exposure_label, open_stage, preview_pixels, preview_ready,
                         roi_bounds, save_snapshot, stability_text)
 from flakefinder.storage.local_output import local_run_path
@@ -31,7 +32,8 @@ def _run(args):
     jog_buttons = []
     pressed = released = None
     evidence = None
-    frame = None
+    frame = display = None
+    resolver = FrameDisplay()
     count = 0
     failed = paused = zoom = False
     center = None
@@ -77,6 +79,7 @@ def _run(args):
             update = slot.read(sequence) if not paused else None
             if update is not None:
                 sequence,frame,statistics = update
+                display = viewer_display(frame, stage, resolver, args)
                 x0,y0,x1,y1 = roi_bounds(frame.pixels.shape,center,args.roi_size)
                 history.append(score(frame.pixels[y0:y1,x0:x1],metric))
             panel = np.full((881 if jog_buttons else 840,1280,3),(30,23,16),np.uint8)
@@ -84,7 +87,7 @@ def _run(args):
                 # Metadata/path strings may contain Unicode; keep full text in logs.
                 cv2.putText(panel,line,(x,y),cv2.FONT_HERSHEY_SIMPLEX,0.5,color,1,cv2.LINE_AA)
             if frame is not None:
-                a = frame.pixels
+                a = display.pixels
                 x0,y0,x1,y1 = roi_bounds(a.shape,center,args.roi_size)
                 if zoom:
                     width,height = min(1280,a.shape[1]),min(620,a.shape[0])
@@ -110,7 +113,7 @@ def _run(args):
                 m,s = frame.metadata,statistics
                 age = max(0,now-s["published_monotonic_s"])
                 state = "CAMERA STOPPED" if not process.is_alive() else "PAUSED" if paused else "STALE" if age>camera_wait(2, frame) else "LIVE"
-                text(f"{state} | Frame {m['frame_number']} | Age {age:.2f}s | Camera delivery {s['fps']:.1f} fps | Skipped {s['skipped']} | Recovered errors {s['recovered_errors']}"+stability_text(s),12,22)
+                text(f"{state} | Flat field: {display.status} | Frame {m['frame_number']} | Age {age:.2f}s | Camera delivery {s['fps']:.1f} fps | Skipped {s['skipped']} | Recovered errors {s['recovered_errors']}"+stability_text(s),12,22)
                 text(f"{m['width']}x{m['height']} {m['color_format']} | Exposure {exposure_label(m)} | Gain code {m['gain']} | {metric}: {history[-1] if history else 0:.2f}",12,45)
             else:
                 text("Opening physical DS-Fi3. Close NIS and other camera consumers.",12,30)
@@ -168,9 +171,10 @@ def _run(args):
                     metadata = {"paused":paused,"metric":metric,"roi_xyxy":roi_bounds(frame.pixels.shape,center,args.roi_size)}
                     if stage:
                         metadata['stage_at_snapshot_request'] = stage.snapshot()
-                    saved = save_snapshot(directory/f"snapshot_{count:04d}.png",frame,metadata)
+                    saved = save_snapshot(directory/f"snapshot_{count:04d}.png",frame,metadata,display=display)
                     evidence.log("SNAPSHOT SAVED",**saved)
-                    message=f"Saved in {saved['write_s']:.3f}s to {saved['path']}"
+                    message = ("Raw saved. Preview failed: "+saved["display_error"] if "display_error" in saved
+                               else f"Saved in {saved['write_s']:.3f}s to {saved['path']}")
                 except Exception as exc:
                     from flakefinder.diagnostics.lab_support import error_detail
                     evidence.log("SNAPSHOT FAILED",error=error_detail(exc))

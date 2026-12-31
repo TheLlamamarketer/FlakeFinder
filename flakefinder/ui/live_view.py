@@ -255,14 +255,26 @@ def roi_bounds(shape,center,size):
     return x,y,x+width,y+height
 
 
-def save_snapshot(path,frame,context):
+def save_snapshot(path,frame,context, *, display=None):
     # Drawings, display resize, 16-bit preview conversion and ROI crop never
     # modify the original array passed here.
+    if display is not None:
+        context = dict(context, preview_calibration=display.evidence())
     metadata = {**frame.metadata,"viewer_snapshot":context}
     start = time.perf_counter()
     writer = write_png if Path(path).suffix.lower() == ".png" else write_tiff
     writer(path, frame.pixels, metadata)
-    return {"path":str(path),"bytes":Path(path).stat().st_size,
+    derivative = {}
+    if display is not None and display.digest:
+        dest = Path(path).parent / "flatfield-display" / Path(path).with_suffix(".png").name
+        try:
+            dest.parent.mkdir(exist_ok=True)
+            write_png(dest, display.pixels, dict(source="../"+Path(path).name, display_only=True,
+                                                 **display.evidence()))
+            derivative["display_path"] = str(dest)
+        except (ValueError, OSError, RuntimeError) as exc:
+            derivative["display_error"] = str(exc)
+    return {**derivative, "path":str(path),"bytes":Path(path).stat().st_size,
             "write_s":time.perf_counter()-start,"metadata":metadata}
 
 
