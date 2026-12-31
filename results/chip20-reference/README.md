@@ -4,8 +4,8 @@
 
 | Field | Outcome with frozen masks | Evidence |
 |---|---|---|
-| Isolated PL control, site 1 | Recovered | Four views, one union. Prior annotated coverage 92%. |
-| Main, site 138 | Recovered by subdivision | A/C 1L-like, B 2L-like in both views. The empirical reference includes this terrace. |
+| Isolated 1L, site 1 | Recovered | Operator identified by appearance, no PL measurement. Four views, one union. Prior annotated coverage 92%. |
+| Main, site 138 | Recovered by subdivision | Operator reports PL confirmation of both 1L and 2L here. A/C 1L-like, B 2L-like in both views. The empirical reference includes this terrace. |
 | 63 | Apex missed | Four views of the upper tip. Strong halo. Largest local 1-like component falls from 175 to 26 binned pixels after opening, below 40. |
 | 145 | Partially covered | Center maps to the upper shoulder near the frame boundary. The re-centered view contains a retained 2-like band nearby. |
 | Right A | Missed | 36% 2-like seeds in the sampling box. A 7 µm connected trace disappears during opening. |

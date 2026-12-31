@@ -303,7 +303,7 @@ def review(root,work,out):
     chosen[['site','tile','local_x','local_y','decision','reason','halo','oxide','R','G','B']].to_csv(
         out/'visits.csv',index=False,float_format='%.3f')
     fig,axes=plt.subplots(3,3,figsize=(12,10),layout='constrained')
-    locations=[('PL control',150,2580,1710,410,'snap03'),('Main terrace',229,600,577,460,'snap04'),
+    locations=[('Isolated 1L',150,2580,1710,410,'snap03'),('Main terrace',229,600,577,460,'snap04'),
                ('Right fragment',229,1490,555,300,'snap05')]
     fields={i:profiles(work,i) for i in [150,229,338]}
     counts=[]
