@@ -1,0 +1,11 @@
+site,rank,tile,reason,decision,spread,halo,core_um
+1,0,161,review,1L-like,1.4518,0.0000,24.6809
+29,0,393,ambiguous,unresolved,2.1745,0.0318,5.0170
+56,0,394,heterogeneous,unresolved,2.3553,0.0000,4.2417
+17,0,14,heterogeneous,unresolved,3.2783,0.0000,4.0546
+33,0,14,heterogeneous,unresolved,2.8003,0.0034,6.3626
+63,0,228,strong halo,subdivide,2.8815,0.2177,6.7577
+55,0,13,review,unresolved,1.0110,0.0118,4.0516
+110,0,399,heterogeneous,unresolved,2.3266,0.0610,3.0862
+11,0,356,narrow,unresolved,1.7121,0.0000,2.8962
+144,0,483,strong halo,unresolved,0.9630,0.0905,3.0862

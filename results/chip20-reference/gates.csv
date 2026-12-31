@@ -1,0 +1,10 @@
+region,layer,opening,pixels,extent_um,shared_with_frozen
+A window vicinity,2,1,46,7.021,0
+A window vicinity,2,3,36,4.449,0
+A window vicinity,2,5,0,0.000,0
+63 apex,1,1,175,18.090,0
+63 apex,1,3,61,7.236,0
+63 apex,1,5,26,2.413,0
+145 shoulder,2,1,1734,68.632,1482
+145 shoulder,2,3,1105,50.614,994
+145 shoulder,2,5,998,41.838,998

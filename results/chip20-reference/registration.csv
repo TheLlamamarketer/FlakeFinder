@@ -1,0 +1,63 @@
+name,file,objective,group,tile,score,scale,dx,dy,x_mm,y_mm,review_only
+snap03,2026-12-16/Snapshots/120654-2b9f98-snapshot_0001.png,50.000000,mono,150,0.467744,0.402000,1977.600264,1287.631504,,,False
+snap16,2026-12-17/Snapshots/154628-d4d499-snapshot_0001.png,50.000000,mono,150,0.362184,0.402000,1978.957146,1313.929940,,,False
+verified-mono-01,2026-12-16/Layers and aperture/layers/verified-mono-20261216-124602/01-aperture-2.4-cbb49e64/samples/frame-01.tif,20.000000,mono,150,1.000000,1.000000,1088.500000,722.500000,43.819400,21.594800,False
+verified-mono-02,2026-12-16/Layers and aperture/layers/verified-mono-20261216-124602/02-aperture-8.5-7b6a6298/samples/frame-01.tif,20.000000,mono,150,0.455439,1.000000,1088.346561,722.200920,43.819400,21.594800,False
+verified-mono-03,2026-12-16/Layers and aperture/layers/verified-mono-20261216-124602/03-aperture-2.4-595a33b0/samples/frame-01.tif,20.000000,mono,150,0.478343,1.000000,1088.383034,722.603459,43.819400,21.594800,False
+WSe2 monolayer 50x 2.4 mm - 154859-unfiltered-start-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/unfiltered-start-e898f090/light-wb0-35500/frame-01.tif,50.000000,mono,150,0.379723,0.402000,1979.390859,1313.963377,,,False
+WSe2 monolayer 50x 2.4 mm - 154859-500nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/500nm-9a598fb2/light-wb0-5000000/frame-01.tif,50.000000,mono,150,0.064065,0.400000,1515.500000,1191.500000,,,True
+WSe2 monolayer 50x 2.4 mm - 154859-560nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/560nm-11093b0f/light-wb0-1000000/frame-01.tif,50.000000,mono,150,0.065598,0.398000,1520.300000,1192.980000,,,True
+WSe2 monolayer 50x 2.4 mm - 154859-620nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/620nm-e530e389/light-wb0-2000000/frame-01.tif,50.000000,mono,150,0.105567,0.402000,1527.700000,1170.020000,,,True
+WSe2 monolayer 50x 2.4 mm - 154859-460nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/460nm-15f5aa70/light-wb0-947000/frame-01.tif,50.000000,mono,150,0.072396,0.402000,1511.700000,1190.020000,,,True
+WSe2 monolayer 50x 2.4 mm - 154859-580nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/580nm-093bc51b/light-wb0-1000000/frame-01.tif,50.000000,mono,150,0.076134,0.400000,1518.500000,1190.500000,,,True
+WSe2 monolayer 50x 2.4 mm - 154859-440nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/440nm-aa3b8a48/light-wb0-621000/frame-01.tif,50.000000,mono,150,0.029586,0.404000,2404.900000,1535.540000,,,True
+WSe2 monolayer 50x 2.4 mm - 154859-480nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/480nm-6d0f4d5c/light-wb0-5000000/frame-01.tif,50.000000,mono,150,0.077209,0.398000,1517.300000,1190.980000,,,True
+WSe2 monolayer 50x 2.4 mm - 154859-520nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/520nm-61cc64f5/light-wb0-5000000/frame-01.tif,50.000000,mono,150,0.083917,0.398000,1519.300000,1190.980000,,,True
+WSe2 monolayer 50x 2.4 mm - 154859-540nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/540nm-0f8861f2/light-wb0-1000000/frame-01.tif,50.000000,mono,150,0.063812,0.398000,1519.300000,1191.980000,,,True
+WSe2 monolayer 50x 2.4 mm - 154859-600nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/600nm-503c5d0c/light-wb0-1000000/frame-01.tif,50.000000,mono,150,0.103231,0.398000,1926.300000,1524.980000,,,True
+WSe2 monolayer 50x 2.4 mm - 154859-unfiltered-end-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/unfiltered-end-6766a4d3/light-wb0-35500/frame-01.tif,50.000000,mono,150,0.380542,0.402000,1979.092339,1314.489277,,,False
+WSe2 monolayer 50x 2.4 mm - 154859,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/reference.tif,50.000000,mono,150,0.366594,0.402000,1979.076399,1313.769083,,,False
+transfer-mono,2026-12-16/Focus and surface/objective-transfer/transfer-mono-123238/01-objective-50-aff9604d/observation.tif,50.000000,mono,150,0.649784,0.400000,2350.653346,1497.265344,,,False
+snap00,2026-12-16/Snapshots/103142-3d1ba2-snapshot_0001.png,20.000000,terrace,229,0.211110,1.000000,-852.500000,-403.500000,,,True
+snap01,2026-12-16/Snapshots/114918-6302d3-snapshot_0001.png,50.000000,terrace,229,0.480174,0.398000,-0.181171,194.896694,,,False
+snap04,2026-12-16/Snapshots/122011-68c31c-snapshot_0001.png,50.000000,terrace,229,0.355711,0.398000,7.520347,186.118752,,,False
+snap05,2026-12-16/Snapshots/122011-68c31c-snapshot_0002.png,50.000000,side,229,0.502597,0.402000,929.802853,95.591356,,,False
+snap06,2026-12-16/Snapshots/122011-68c31c-snapshot_0003.png,50.000000,side,229,0.493872,0.400000,1047.916655,305.288867,,,False
+snap08,2026-12-16/Snapshots/132905-8c4ed9-snapshot_0001.png,20.000000,terrace,229,0.656858,1.000000,-888.507706,-379.238941,,,False
+snap09,2026-12-17/Snapshots/144553-6ab53e-snapshot_0001.png,50.000000,terrace,229,0.433340,0.400000,10.508750,209.300654,,,False
+snap10,2026-12-17/Snapshots/144553-6ab53e-snapshot_0002.png,50.000000,terrace,229,0.455821,0.400000,10.118448,184.645474,,,False
+snap11,2026-12-17/Snapshots/145224-51e88a-snapshot_0001.png,20.000000,terrace,229,0.754841,1.000000,-880.295730,-389.424416,,,False
+snap15,2026-12-17/Snapshots/150353-7962af-snapshot_0001.png,50.000000,terrace,229,0.471369,0.400000,-7.606482,203.331484,,,False
+annotated-intermediate-01,2026-12-16/Layers and aperture/layers/annotated-intermediate-20261216-134817/01-aperture-2.4-3eade021/samples/frame-01.tif,20.000000,terrace,229,0.728532,1.000000,-888.254058,-378.422529,46.206700,23.970700,False
+annotated-intermediate-02,2026-12-16/Layers and aperture/layers/annotated-intermediate-20261216-134817/02-aperture-1.6-4db610fe/samples/frame-01.tif,20.000000,terrace,229,0.619238,1.000000,-888.340793,-378.825000,46.206700,23.970700,False
+annotated-intermediate-03,2026-12-16/Layers and aperture/layers/annotated-intermediate-20261216-134817/03-aperture-2-31349020/samples/frame-01.tif,20.000000,terrace,229,0.677832,1.000000,-888.536164,-378.843734,46.206700,23.970700,False
+annotated-intermediate-04,2026-12-16/Layers and aperture/layers/annotated-intermediate-20261216-134817/04-aperture-2.8-441ff75d/samples/frame-01.tif,20.000000,terrace,229,0.737092,1.000000,-888.478227,-378.238261,46.206700,23.970700,False
+annotated-intermediate-05,2026-12-16/Layers and aperture/layers/annotated-intermediate-20261216-134817/05-aperture-3.2-fc9aba04/samples/frame-01.tif,20.000000,terrace,229,0.715339,1.000000,-892.283989,-379.884712,46.206700,23.970700,False
+annotated-intermediate-06,2026-12-16/Layers and aperture/layers/annotated-intermediate-20261216-134817/06-aperture-6-5badc2f8/samples/frame-01.tif,20.000000,terrace,229,0.727407,1.000000,-891.875312,-379.722528,46.206700,23.970700,False
+annotated-intermediate-07,2026-12-16/Layers and aperture/layers/annotated-intermediate-20261216-134817/07-aperture-2.4-caa7b844/samples/frame-01.tif,20.000000,terrace,229,0.724414,1.000000,-891.771457,-379.247958,46.206700,23.970700,False
+transfer-terrace-auto-01,2026-12-16/Focus and surface/objective-transfer/transfer-terrace-auto-162808/01-objective-50-e5a1a580/samples/frame-01.tif,50.000000,terrace,229,0.330142,0.402000,370.977112,387.455900,46.206700,23.970700,False
+transfer-terrace-auto-02,2026-12-16/Focus and surface/objective-transfer/transfer-terrace-auto-162808/02-objective-20-6ca9d9ca/samples/frame-01.tif,20.000000,terrace,229,0.584009,1.000000,35.245317,125.833173,46.206700,23.970700,False
+transfer-terrace-auto-03,2026-12-16/Focus and surface/objective-transfer/transfer-terrace-auto-162808/03-objective-50-05bdcd9d/samples/frame-01.tif,50.000000,terrace,229,0.322462,0.402000,368.882671,387.910932,46.206700,23.970700,False
+terrace-center-exposure-01-2.4mm,2026-12-16/Reviews/reviews/terrace-center-exposure-20261216-162216-393970/01-2.4mm/frame-01.tif,,terrace,229,0.578935,1.000000,-892.322084,-380.577379,,,False
+terrace-center-exposure-02-1.6mm,2026-12-16/Reviews/reviews/terrace-center-exposure-20261216-162216-393970/02-1.6mm/frame-01.tif,,terrace,229,0.594366,1.000000,-892.230035,-380.021970,,,False
+terrace-center-exposure-03-2mm,2026-12-16/Reviews/reviews/terrace-center-exposure-20261216-162216-393970/03-2mm/frame-01.tif,,terrace,229,0.590175,1.000000,-892.313863,-380.206256,,,False
+terrace-center-exposure-04-2.8mm,2026-12-16/Reviews/reviews/terrace-center-exposure-20261216-162216-393970/04-2.8mm/frame-01.tif,,terrace,229,0.571104,1.000000,-892.208532,-380.621732,,,False
+terrace-center-exposure-05-3.2mm,2026-12-16/Reviews/reviews/terrace-center-exposure-20261216-162216-393970/05-3.2mm/frame-01.tif,,terrace,229,0.558722,1.000000,-892.396467,-380.742124,,,False
+terrace-center-exposure-06-6mm,2026-12-16/Reviews/reviews/terrace-center-exposure-20261216-162216-393970/06-6mm/frame-01.tif,,terrace,229,0.579419,1.000000,-892.453154,-380.870256,,,False
+terrace-center-exposure-07-2.4mm,2026-12-16/Reviews/reviews/terrace-center-exposure-20261216-162216-393970/07-2.4mm/frame-01.tif,,terrace,229,0.582874,1.000000,-892.408861,-380.082836,,,False
+terrace-wb-baseline,2026-12-16/Reviews/reviews/terrace-wb-20261216-162516-682276/baseline/frame-01.tif,,terrace,229,0.650966,1.000000,-891.980456,-379.828991,,,False
+terrace-wb-baseline-return,2026-12-16/Reviews/reviews/terrace-wb-20261216-162516-682276/baseline-return/frame-01.tif,,terrace,229,0.654383,1.000000,-891.793488,-379.645298,,,False
+terrace-wb-red-boost,2026-12-16/Reviews/reviews/terrace-wb-20261216-162516-682276/red-boost/frame-01.tif,,terrace,229,0.102597,1.000000,-861.500000,-400.500000,,,True
+WSe2 terraces 50x 2.4 mm - 151031-unfiltered-start-frame-01,2026-12-17/Spectra/WSe2 terraces 50x 2.4 mm - 151031/unfiltered-start-9af18ef9/light-wb0-10000/frame-01.tif,50.000000,terrace,229,0.578655,0.400000,-7.618664,202.896803,,,False
+WSe2 terraces 50x 2.4 mm - 151031-440nm-frame-01,2026-12-17/Spectra/WSe2 terraces 50x 2.4 mm - 151031/440nm-b368a28c/light-wb0-125000/frame-01.tif,50.000000,terrace,229,0.027019,0.400000,-32.500000,425.500000,,,True
+WSe2 terraces 50x 2.4 mm - 151031-480nm-frame-01,2026-12-17/Spectra/WSe2 terraces 50x 2.4 mm - 151031/480nm-309cdf2a/light-wb0-1250000/frame-01.tif,50.000000,terrace,229,0.137681,0.398000,-7.700000,216.980000,,,True
+WSe2 terraces 50x 2.4 mm - 151031-520nm-frame-01,2026-12-17/Spectra/WSe2 terraces 50x 2.4 mm - 151031/520nm-1c5b7818/light-wb0-1000000/frame-01.tif,50.000000,terrace,229,0.125843,0.398000,1.300000,202.980000,,,True
+WSe2 terraces 50x 2.4 mm - 151031-560nm-frame-01,2026-12-17/Spectra/WSe2 terraces 50x 2.4 mm - 151031/560nm-04bb3f7d/light-wb0-1000000/frame-01.tif,50.000000,terrace,229,0.118184,0.404000,-14.100000,195.540000,,,True
+WSe2 terraces 50x 2.4 mm - 151031-600nm-frame-01,2026-12-17/Spectra/WSe2 terraces 50x 2.4 mm - 151031/600nm-466fd5e3/light-wb0-1000000/frame-01.tif,50.000000,terrace,229,0.144965,0.404000,-31.100000,172.540000,,,True
+WSe2 terraces 50x 2.4 mm - 151031-unfiltered-end-frame-01,2026-12-17/Spectra/WSe2 terraces 50x 2.4 mm - 151031/unfiltered-end-f1f6710a/light-wb0-10000/frame-01.tif,50.000000,terrace,229,0.582213,0.400000,-7.717789,202.625379,,,False
+WSe2 terraces 50x 2.4 mm - 151031,2026-12-17/Spectra/WSe2 terraces 50x 2.4 mm - 151031/reference.tif,50.000000,terrace,229,0.467401,0.400000,-7.527603,202.699229,,,False
+WSe2 terraces 540 nm 50x 2.4 mm - 153524-unfiltered-start-frame-01,2026-12-17/Spectra/WSe2 terraces 540 nm 50x 2.4 mm - 153524/unfiltered-start-8adc5606/light-wb0-1000000/frame-01.tif,50.000000,terrace,229,0.123645,0.404000,-12.100000,193.540000,,,True
+WSe2 terraces 540 nm 50x 2.4 mm - 153524-540nm-frame-01,2026-12-17/Spectra/WSe2 terraces 540 nm 50x 2.4 mm - 153524/540nm-3f3a7591/light-wb0-1000000/frame-01.tif,50.000000,terrace,229,0.149900,0.404000,-12.100000,192.540000,,,True
+WSe2 terraces 540 nm 50x 2.4 mm - 153524-unfiltered-end-frame-01,2026-12-17/Spectra/WSe2 terraces 540 nm 50x 2.4 mm - 153524/unfiltered-end-82fe62aa/light-wb0-10000/frame-01.tif,50.000000,terrace,229,0.573260,0.400000,-5.377439,201.245908,,,False
+WSe2 terraces 540 nm 50x 2.4 mm - 153524,2026-12-17/Spectra/WSe2 terraces 540 nm 50x 2.4 mm - 153524/reference.tif,50.000000,terrace,229,0.127842,0.404000,-12.100000,192.540000,,,True
+published,2026-12-15/Layers and aperture/layers/annotated-20x-iris-full-20261215-185319-crop/01-aperture-1.2-284cf51c/samples/frame-01.tif,20.000000,terrace,229,1.000000,1.000000,-871.500000,-422.500000,,,False

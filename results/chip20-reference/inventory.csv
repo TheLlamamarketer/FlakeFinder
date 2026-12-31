@@ -1,0 +1,70 @@
+key,file,objective,attempted_match
+snap00,2026-12-16/Snapshots/103142-3d1ba2-snapshot_0001.png,20.0,True
+snap01,2026-12-16/Snapshots/114918-6302d3-snapshot_0001.png,50.0,True
+snap02,2026-12-16/Snapshots/115828-ce8f70-snapshot_0001.png,50.0,False
+snap03,2026-12-16/Snapshots/120654-2b9f98-snapshot_0001.png,50.0,True
+snap04,2026-12-16/Snapshots/122011-68c31c-snapshot_0001.png,50.0,True
+snap05,2026-12-16/Snapshots/122011-68c31c-snapshot_0002.png,50.0,True
+snap06,2026-12-16/Snapshots/122011-68c31c-snapshot_0003.png,50.0,True
+snap07,2026-12-16/Snapshots/130142-ebd1f5-snapshot_0001.png,20.0,False
+snap08,2026-12-16/Snapshots/132905-8c4ed9-snapshot_0001.png,20.0,True
+snap09,2026-12-17/Snapshots/144553-6ab53e-snapshot_0001.png,50.0,True
+snap10,2026-12-17/Snapshots/144553-6ab53e-snapshot_0002.png,50.0,True
+snap11,2026-12-17/Snapshots/145224-51e88a-snapshot_0001.png,20.0,True
+snap12,2026-12-17/Snapshots/145224-51e88a-snapshot_0002.png,20.0,False
+snap13,2026-12-17/Snapshots/145224-51e88a-snapshot_0003.png,20.0,False
+snap14,2026-12-17/Snapshots/145643-3f3293-snapshot_0001.png,20.0,False
+snap15,2026-12-17/Snapshots/150353-7962af-snapshot_0001.png,50.0,True
+snap16,2026-12-17/Snapshots/154628-d4d499-snapshot_0001.png,50.0,True
+snap17,2026-12-17/Snapshots/160735-fb322e-snapshot_0001.png,50.0,False
+snap18,2026-12-17/Snapshots/170026-e0ef62-snapshot_0001.png,5.0,False
+verified-mono-01,2026-12-16/Layers and aperture/layers/verified-mono-20261216-124602/01-aperture-2.4-cbb49e64/samples/frame-01.tif,20.0,True
+verified-mono-02,2026-12-16/Layers and aperture/layers/verified-mono-20261216-124602/02-aperture-8.5-7b6a6298/samples/frame-01.tif,20.0,True
+verified-mono-03,2026-12-16/Layers and aperture/layers/verified-mono-20261216-124602/03-aperture-2.4-595a33b0/samples/frame-01.tif,20.0,True
+annotated-intermediate-01,2026-12-16/Layers and aperture/layers/annotated-intermediate-20261216-134817/01-aperture-2.4-3eade021/samples/frame-01.tif,20.0,True
+annotated-intermediate-02,2026-12-16/Layers and aperture/layers/annotated-intermediate-20261216-134817/02-aperture-1.6-4db610fe/samples/frame-01.tif,20.0,True
+annotated-intermediate-03,2026-12-16/Layers and aperture/layers/annotated-intermediate-20261216-134817/03-aperture-2-31349020/samples/frame-01.tif,20.0,True
+annotated-intermediate-04,2026-12-16/Layers and aperture/layers/annotated-intermediate-20261216-134817/04-aperture-2.8-441ff75d/samples/frame-01.tif,20.0,True
+annotated-intermediate-05,2026-12-16/Layers and aperture/layers/annotated-intermediate-20261216-134817/05-aperture-3.2-fc9aba04/samples/frame-01.tif,20.0,True
+annotated-intermediate-06,2026-12-16/Layers and aperture/layers/annotated-intermediate-20261216-134817/06-aperture-6-5badc2f8/samples/frame-01.tif,20.0,True
+annotated-intermediate-07,2026-12-16/Layers and aperture/layers/annotated-intermediate-20261216-134817/07-aperture-2.4-caa7b844/samples/frame-01.tif,20.0,True
+transfer-terrace-auto-01,2026-12-16/Focus and surface/objective-transfer/transfer-terrace-auto-162808/01-objective-50-e5a1a580/samples/frame-01.tif,50.0,True
+transfer-terrace-auto-02,2026-12-16/Focus and surface/objective-transfer/transfer-terrace-auto-162808/02-objective-20-6ca9d9ca/samples/frame-01.tif,20.0,True
+transfer-terrace-auto-03,2026-12-16/Focus and surface/objective-transfer/transfer-terrace-auto-162808/03-objective-50-05bdcd9d/samples/frame-01.tif,50.0,True
+terrace-center-exposure-01-2.4mm,2026-12-16/Reviews/reviews/terrace-center-exposure-20261216-162216-393970/01-2.4mm/frame-01.tif,,True
+terrace-center-exposure-02-1.6mm,2026-12-16/Reviews/reviews/terrace-center-exposure-20261216-162216-393970/02-1.6mm/frame-01.tif,,True
+terrace-center-exposure-03-2mm,2026-12-16/Reviews/reviews/terrace-center-exposure-20261216-162216-393970/03-2mm/frame-01.tif,,True
+terrace-center-exposure-04-2.8mm,2026-12-16/Reviews/reviews/terrace-center-exposure-20261216-162216-393970/04-2.8mm/frame-01.tif,,True
+terrace-center-exposure-05-3.2mm,2026-12-16/Reviews/reviews/terrace-center-exposure-20261216-162216-393970/05-3.2mm/frame-01.tif,,True
+terrace-center-exposure-06-6mm,2026-12-16/Reviews/reviews/terrace-center-exposure-20261216-162216-393970/06-6mm/frame-01.tif,,True
+terrace-center-exposure-07-2.4mm,2026-12-16/Reviews/reviews/terrace-center-exposure-20261216-162216-393970/07-2.4mm/frame-01.tif,,True
+terrace-wb-baseline,2026-12-16/Reviews/reviews/terrace-wb-20261216-162516-682276/baseline/frame-01.tif,,True
+terrace-wb-baseline-return,2026-12-16/Reviews/reviews/terrace-wb-20261216-162516-682276/baseline-return/frame-01.tif,,True
+terrace-wb-red-boost,2026-12-16/Reviews/reviews/terrace-wb-20261216-162516-682276/red-boost/frame-01.tif,,True
+WSe2 monolayer 50x 2.4 mm - 154859-unfiltered-start-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/unfiltered-start-e898f090/light-wb0-35500/frame-01.tif,50.0,True
+WSe2 monolayer 50x 2.4 mm - 154859-500nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/500nm-9a598fb2/light-wb0-5000000/frame-01.tif,50.0,True
+WSe2 monolayer 50x 2.4 mm - 154859-560nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/560nm-11093b0f/light-wb0-1000000/frame-01.tif,50.0,True
+WSe2 monolayer 50x 2.4 mm - 154859-620nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/620nm-e530e389/light-wb0-2000000/frame-01.tif,50.0,True
+WSe2 monolayer 50x 2.4 mm - 154859-460nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/460nm-15f5aa70/light-wb0-947000/frame-01.tif,50.0,True
+WSe2 monolayer 50x 2.4 mm - 154859-580nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/580nm-093bc51b/light-wb0-1000000/frame-01.tif,50.0,True
+WSe2 monolayer 50x 2.4 mm - 154859-440nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/440nm-aa3b8a48/light-wb0-621000/frame-01.tif,50.0,True
+WSe2 monolayer 50x 2.4 mm - 154859-480nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/480nm-6d0f4d5c/light-wb0-5000000/frame-01.tif,50.0,True
+WSe2 monolayer 50x 2.4 mm - 154859-520nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/520nm-61cc64f5/light-wb0-5000000/frame-01.tif,50.0,True
+WSe2 monolayer 50x 2.4 mm - 154859-540nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/540nm-0f8861f2/light-wb0-1000000/frame-01.tif,50.0,True
+WSe2 monolayer 50x 2.4 mm - 154859-600nm-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/600nm-503c5d0c/light-wb0-1000000/frame-01.tif,50.0,True
+WSe2 monolayer 50x 2.4 mm - 154859-unfiltered-end-frame-01,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/unfiltered-end-6766a4d3/light-wb0-35500/frame-01.tif,50.0,True
+WSe2 monolayer 50x 2.4 mm - 154859,2026-12-17/Spectra/WSe2 monolayer 50x 2.4 mm - 154859/reference.tif,50.0,True
+WSe2 terraces 50x 2.4 mm - 151031-unfiltered-start-frame-01,2026-12-17/Spectra/WSe2 terraces 50x 2.4 mm - 151031/unfiltered-start-9af18ef9/light-wb0-10000/frame-01.tif,50.0,True
+WSe2 terraces 50x 2.4 mm - 151031-440nm-frame-01,2026-12-17/Spectra/WSe2 terraces 50x 2.4 mm - 151031/440nm-b368a28c/light-wb0-125000/frame-01.tif,50.0,True
+WSe2 terraces 50x 2.4 mm - 151031-480nm-frame-01,2026-12-17/Spectra/WSe2 terraces 50x 2.4 mm - 151031/480nm-309cdf2a/light-wb0-1250000/frame-01.tif,50.0,True
+WSe2 terraces 50x 2.4 mm - 151031-520nm-frame-01,2026-12-17/Spectra/WSe2 terraces 50x 2.4 mm - 151031/520nm-1c5b7818/light-wb0-1000000/frame-01.tif,50.0,True
+WSe2 terraces 50x 2.4 mm - 151031-560nm-frame-01,2026-12-17/Spectra/WSe2 terraces 50x 2.4 mm - 151031/560nm-04bb3f7d/light-wb0-1000000/frame-01.tif,50.0,True
+WSe2 terraces 50x 2.4 mm - 151031-600nm-frame-01,2026-12-17/Spectra/WSe2 terraces 50x 2.4 mm - 151031/600nm-466fd5e3/light-wb0-1000000/frame-01.tif,50.0,True
+WSe2 terraces 50x 2.4 mm - 151031-unfiltered-end-frame-01,2026-12-17/Spectra/WSe2 terraces 50x 2.4 mm - 151031/unfiltered-end-f1f6710a/light-wb0-10000/frame-01.tif,50.0,True
+WSe2 terraces 50x 2.4 mm - 151031,2026-12-17/Spectra/WSe2 terraces 50x 2.4 mm - 151031/reference.tif,50.0,True
+WSe2 terraces 540 nm 50x 2.4 mm - 153524-unfiltered-start-frame-01,2026-12-17/Spectra/WSe2 terraces 540 nm 50x 2.4 mm - 153524/unfiltered-start-8adc5606/light-wb0-1000000/frame-01.tif,50.0,True
+WSe2 terraces 540 nm 50x 2.4 mm - 153524-540nm-frame-01,2026-12-17/Spectra/WSe2 terraces 540 nm 50x 2.4 mm - 153524/540nm-3f3a7591/light-wb0-1000000/frame-01.tif,50.0,True
+WSe2 terraces 540 nm 50x 2.4 mm - 153524-unfiltered-end-frame-01,2026-12-17/Spectra/WSe2 terraces 540 nm 50x 2.4 mm - 153524/unfiltered-end-82fe62aa/light-wb0-10000/frame-01.tif,50.0,True
+WSe2 terraces 540 nm 50x 2.4 mm - 153524,2026-12-17/Spectra/WSe2 terraces 540 nm 50x 2.4 mm - 153524/reference.tif,50.0,True
+transfer-mono,2026-12-16/Focus and surface/objective-transfer/transfer-mono-123238/01-objective-50-aff9604d/observation.tif,50.0,True
+published,2026-12-15/Layers and aperture/layers/annotated-20x-iris-full-20261215-185319-crop/01-aperture-1.2-284cf51c/samples/frame-01.tif,20.0,True
