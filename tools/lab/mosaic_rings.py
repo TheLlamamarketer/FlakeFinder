@@ -1,6 +1,7 @@
 from pathlib import Path
 import cv2
 import numpy as np
+from flakefinder.imaging.display_rgb import quantize_rgb
 import tifffile as tf
 import json
 from scipy.spatial import cKDTree
@@ -113,7 +114,6 @@ def build(source, dest, cache):
         meta=dict(axes="YXS",PhysicalSizeX=sx,PhysicalSizeY=sy,PhysicalSizeXUnit=chr(181)+"m",
                   PhysicalSizeYUnit=chr(181)+"m",Name="20x substrate / ring correction",
                   Description="Review only. 2x binning. Registered per-channel sensor residual and slow oxide compensation.")
-        rng=np.random.default_rng(20261202)
         with tf.TiffWriter(part,ome=True,bigtiff=True) as wr:
             for k,level in enumerate(levels[1:]):
                 im=level.asarray(maxworkers=6)
@@ -134,7 +134,7 @@ def build(source, dest, cache):
                     change=np.clip((np.min(patch,axis=2).astype("float32")-12)/32,0,1)
                     change*=np.clip((255.-np.max(patch,axis=2))/50,0,1)
                     value=patch+(corrected-patch)*change[...,None]
-                    patch[:]=np.clip(np.floor(value+rng.random(change.shape,dtype=np.float32)[...,None]),0,255).astype('uint8')
+                    patch[:]=quantize_rgb(value, origin=(0,y))
                 wr.write(im,photometric='rgb',tile=(512,512),compression='deflate',compressionargs=dict(level=2),
                          predictor=2,maxworkers=6,subifds=len(levels)-2 if k==0 else None,
                          subfiletype=1 if k else 0,metadata=meta if not k else None,

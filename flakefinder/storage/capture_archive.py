@@ -8,6 +8,7 @@ from time import perf_counter
 
 import numpy as np
 
+from flakefinder.imaging.display_rgb import QUANTIZATION, quantize_rgb
 from flakefinder.imaging.images import read_image, write_png
 from flakefinder.imaging.flatfield import FlatFields, apply_gain
 from flakefinder.calibration.map_recipe import read_recipe
@@ -76,7 +77,7 @@ class CaptureArchive:
             # Cap all three channels together for the viewer. Quantitative
             # analysis uses the original RGB and the gain in floating point.
             multiplier = np.minimum(1, np.float32(255)/np.maximum(1,corrected.max(axis=2)))
-            pixels = np.rint(corrected*multiplier[...,None]).astype(np.uint8)
+            pixels = quantize_rgb(corrected*multiplier[...,None], origin=tuple(roi[:2]) if roi else (0,0))
             display = self.root / "flatfield-display" / path.relative_to(self.root).with_suffix(".png")
             display.parent.mkdir(parents=True, exist_ok=True)
             if not display.exists():
@@ -85,7 +86,7 @@ class CaptureArchive:
                 try:
                     write_png(temporary, pixels, dict(source=source.relative_to(self.root).as_posix(), camera=metadata,
                                                       gain_sha256=self.profile["sha256"] if self.profile else automatic.digest, roi_xywh=roi,
-                                                      purpose="8-bit display derivative"),
+                                                      quantization=QUANTIZATION, purpose="8-bit display derivative"),
                               encoder_parameters=png_parameters(1, fast=True))
                     temporary.rename(display)
                 finally:

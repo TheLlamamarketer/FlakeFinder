@@ -9,6 +9,7 @@ import zlib
 import cv2
 import numpy as np
 
+from flakefinder.imaging.display_rgb import QUANTIZATION, quantize_rgb
 from flakefinder.imaging.images import read_image, write_json
 from flakefinder.workflows.recover_scan import plane_for
 from flakefinder.analysis.report import pyplot
@@ -70,38 +71,39 @@ def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None, *, load_image
         canvas = np.zeros((bh,bw,4),np.uint8)
         if feather:
             weights_sum = np.zeros((bh,bw),np.float32)
-            rgb_sum = np.zeros((bh,bw,3),np.float32)
         else:
             distances = np.full((bh,bw),np.inf,np.float32)
+        block_rgb = np.zeros((bh,bw,3),np.float32)
         for site,translation,(x0,y0,x1,y1) in sources:
             x0,y0 = max(left,x0),max(top,y0)
             x1,y1 = min(left+bw,x1),min(top+bh,y1)
             transform = np.column_stack((linear, translation-[x0,y0]))
             rgb = load(site["image"])
-            if rgb.dtype != np.uint8 or list(rgb.shape) != [h,w,3]:
+            if rgb.dtype not in (np.uint8, np.float32) or list(rgb.shape) != [h,w,3]:
                 raise ValueError(f'Image differs from the recorded RGB24 geometry: {site["image"]}')
-            tile = cv2.warpAffine(rgb, transform, (x1-x0,y1-y0), borderMode=cv2.BORDER_REPLICATE)
+            tile = cv2.warpAffine(rgb.astype(np.float32,copy=False), transform, (x1-x0,y1-y0), borderMode=cv2.BORDER_REPLICATE)
             mask = cv2.warpAffine(coverage, transform, (x1-x0,y1-y0),
                                   flags=cv2.INTER_NEAREST).astype(bool)
             if feather:
                 weight = cv2.warpAffine(weights,transform,(x1-x0,y1-y0)) * mask
                 region = (slice(y0-top,y1-top), slice(x0-left,x1-left))
                 weights_sum[region] += weight
-                rgb_sum[region] += weight[...,None]*tile
+                block_rgb[region] += weight[...,None]*tile
                 continue
             fx, fy = scale@(np.array(site["cross_xy_um"])-origin)
             yy, xx = np.ogrid[y0:y1,x0:x1]
             distance = (xx-fx)**2+(yy-fy)**2
             previous = distances[y0-top:y1-top,x0-left:x1-left]
             use = mask & (distance < previous)
-            patch = canvas[y0-top:y1-top,x0-left:x1-left]
-            patch[use,:3] = tile[use]
-            patch[use,3] = 255
+            region = np.s_[y0-top:y1-top,x0-left:x1-left]
+            block_rgb[region][use] = tile[use]
+            canvas[region][use,3] = 255
             previous[use] = distance[use]
         if feather:
             visible = weights_sum > 0
-            canvas[visible,:3] = np.rint(rgb_sum[visible] / weights_sum[visible,None]).clip(0,255).astype(np.uint8)
+            np.divide(block_rgb, weights_sum[...,None], out=block_rgb, where=visible[...,None])
             canvas[visible,3] = 255
+        canvas[...,:3] = quantize_rgb(block_rgb, origin=(left,top))
         count = np.count_nonzero(canvas[...,3])
         if count:
             fname = "mosaic.png" if tile_size is None else f"tile_r{by}_c{bx}.png"
@@ -115,6 +117,7 @@ def mosaic(source, dest, good, cfg, max_side=3072, tile_size=None, *, load_image
                 width_px=int(size[0]), height_px=int(size[1]), axes="right +X, up +Y",
                 covered_fraction=float(covered/(int(size[0])*int(size[1]))), files=files,
                 pixel_to_stage_um=matrix.tolist(), registration=alignment,
+                display_quantization=QUANTIZATION,
                 block_size_px=tile_size, resampling="bilinear, feathered overlap" if feather else "bilinear from nearest field center")
 
 

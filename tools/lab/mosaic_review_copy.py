@@ -1,4 +1,4 @@
-﻿"""Compact OME review copies of the Dec 2 oxide chip. Never overwrite source files."""
+"""Compact OME review copies of the Dec 2 oxide chip. Never overwrite source files."""
 import argparse
 from pathlib import Path
 import json
@@ -7,6 +7,7 @@ from xml.etree import ElementTree
 
 import cv2
 import numpy as np
+from flakefinder.imaging.display_rgb import quantize_rgb
 import tifffile
 
 
@@ -61,7 +62,7 @@ def export(source, dest):
                     g=cv2.remap(gain,u,v,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
                     crop=im[y:y+384]
                     limited=np.minimum(g,255/np.maximum(crop,1))
-                    crop[:]=np.rint(crop*limited).astype(np.uint8)
+                    crop[:]=quantize_rgb(crop*limited, origin=(0,y))
                 writer.write(im,photometric='rgb',tile=(512,512),compression='deflate',
                              compressionargs={'level':2},predictor=2,maxworkers=6,
                              subifds=len(levels)-2 if k==0 else None,subfiletype=1 if k else 0,

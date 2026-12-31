@@ -275,7 +275,7 @@ def render(directory, out, validation=None, plane=None, *, choose_sharper=True,
             checkpoint("Reading saved tiles for mosaic registration")
         if image in verified:
             a,b = (read_image(source/item) for item in verified[image])
-            return cv2.addWeighted(a,.5,b,.5,0.)
+            return cv2.addWeighted(a,.5,b,.5,0.,dtype=cv2.CV_32F)
         return read_image(source/image)
 
     if frame_selection:
@@ -351,7 +351,7 @@ def render(directory, out, validation=None, plane=None, *, choose_sharper=True,
             src = map_pixels(image)
             peak = np.maximum(np.maximum(src[...,0],src[...,1]),src[...,2])
             multiplier = np.minimum(full_gain,np.float32(255)/np.maximum(1,peak))
-            return np.rint(src*multiplier[...,None]).astype(np.uint8)
+            return src*multiplier[...,None]
 
         assemble(out/"illumination-corrected",registered,originals,load=corrected,feather=local_result)
     focus = read_recipe(plane) if plane else plan["plane"]

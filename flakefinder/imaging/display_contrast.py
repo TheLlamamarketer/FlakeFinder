@@ -1,6 +1,8 @@
-﻿"""Build and apply display-only RGB lookup tables from substrate-relative contrast."""
+"""Build and apply display-only RGB lookup tables from substrate-relative contrast."""
 
 import numpy as np
+
+from .display_rgb import quantize_rgb
 
 
 def crop_box(image, box):
@@ -81,4 +83,6 @@ def render_display(image,profile):
     contrast = 100*(image.astype(np.float32)/bare-1)
     scaled = 16+223*(contrast-low)/(high-low)
     rgb = 128+(scaled-128)*gain+offset
+    if rgb.ndim == 3 and not profile.get("live_compatible",True):
+        return quantize_rgb(np.nan_to_num(rgb,nan=0))
     return np.clip(np.rint(np.nan_to_num(rgb,nan=0)),0,255).astype(np.uint8)
