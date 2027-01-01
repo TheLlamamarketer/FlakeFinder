@@ -76,7 +76,9 @@ def analyze(index, group, replay, cfg, matrix, meta, gain, methods, polygon):
         try:
             if path is None:
                 raise ValueError('Missing source or unresolved reference')
-            if isinstance(f,Path):
+            if getattr(f,'pixels',None) is not None:
+                pixels=f.pixels
+            elif isinstance(f,Path):
                 pixels=read_image(f)
             else:
                 capture=replay.capture(f.index)
@@ -144,6 +146,8 @@ def analyze(index, group, replay, cfg, matrix, meta, gain, methods, polygon):
             if polygon is not None and cv2.pointPolygonTest(polygon,(row['x_mm'],row['y_mm']),False)<0:
                 row['reasons'].append('outside selected region')
             if not row['reasons']:
+                row['_region']=pts
+                row['_bin']=cfg.binning
                 mask[pts[:,1],pts[:,0]]=1+list(cfg.references).index(row['layer']) if row['layer'] in cfg.references else 255
                 x,y,w,h=cv2.boundingRect(np.int32(pts))
                 crop=image[max(0,y-18):y+h+18,max(0,x-18):x+w+18]
@@ -160,19 +164,23 @@ def analyze(index, group, replay, cfg, matrix, meta, gain, methods, polygon):
         visible=cv2.dilate(mask,np.ones((profile_scale,profile_scale),np.uint8))
     if image_dtype==np.uint16:
         image/=257
+    if any(not item['reasons'] for item in rows):
+        info['_red']=cv2.resize(image[:,:,0],(info['shape'][1]//2,info['shape'][0]//2),interpolation=cv2.INTER_AREA)
     return info,rows,np.uint8(cv2.resize(image,size,interpolation=cv2.INTER_AREA)),cv2.resize(visible,size,interpolation=cv2.INTER_NEAREST)
 
 
 def register(thumbs, rows, matrix):
     """Refine stage-seeded overlap translations from red texture in candidate fields."""
     inverse=np.linalg.inv(matrix)*1000
+    components={}
     used={r['field'] for r in rows if not r['reasons']}
     previous={}
     for info,thumb,_ in thumbs:
         i=info['field']
         if i not in used or info['xy_mm'] is None:
+            info.pop('_red',None)
             continue
-        red=thumb[:,:,0].astype(np.float32)
+        red=info.pop('_red',thumb[:,:,0]).astype(np.float32)
         signal=cv2.GaussianBlur(red,(0,0),.55)-cv2.GaussianBlur(red,(0,0),3)
         origin=inverse@info['xy_mm']
         h,w=signal.shape
@@ -181,24 +189,37 @@ def register(thumbs, rows, matrix):
         for j,(prior,other,offset) in previous.items():
             if other.shape!=signal.shape:
                 continue
-            dx,dy=np.rint((origin-prior)/12).astype(int)
-            x,y=max(0,-dx)+7,max(0,-dy)+7
-            xe,ye=min(w,w-dx)-7,min(h,h-dy)-7
-            if min(xe-x,ye-y)<10:
+            dx,dy=np.rint((origin-prior)/2).astype(int)
+            x,y=max(0,-dx)+30,max(0,-dy)+30
+            xe,ye=min(w,w-dx)-30,min(h,h-dy)-30
+            if min(xe-x,ye-y)<45:
                 continue
             template=signal[y:ye,x:xe]
             if template.std()<.3:
                 continue
-            window=other[y+dy-6:ye+dy+6,x+dx-6:xe+dx+6]
+            window=other[y+dy-24:ye+dy+24,x+dx-24:xe+dx+24]
             _,peak,_,pt=cv2.minMaxLoc(cv2.matchTemplate(window,template,cv2.TM_CCOEFF_NORMED))
             if peak>best:
                 best=peak
-                shift=prior+offset+12*(np.array([dx,dy])+pt-6)-origin
+                shift=prior+offset+2*(np.array([dx,dy])+pt-24)-origin
                 info.update(anchor=j,ncc=peak)
+        components[i]=components[info['anchor']] if 'anchor' in info else i
+        info['registration_group']=components[i]
         previous[i]=origin,signal,shift
         info['shift_px']=shift.tolist()
         for row in rows:
             if row['field']==i:
+                if '_region' in row:
+                    pts=row['_region']
+                    b=row['_bin']
+                    xy=pts+np.rint((origin+shift-(np.array(info['shape'][::-1])-1)/2)/b).astype(int)
+                    row['_component']=components[i]
+                    row['_mask']=set(map(tuple,xy))
+                    x,y,w,h=cv2.boundingRect(np.int32(pts))
+                    roi=np.zeros((h+2,w+2),np.uint8)
+                    roi[pts[:,1]-y+1,pts[:,0]-x+1]=1
+                    ds=cv2.distanceTransform(roi,cv2.DIST_L2,5)
+                    row['_core']=set(map(tuple,xy[ds[pts[:,1]-y+1,pts[:,0]-x+1]>1.5]))
                 row['registered_um']=(matrix@(origin+shift+np.array([row['x_px'],row['y_px']])-
                                       (np.array(info['shape'][::-1])-1)/2)).tolist()
 
@@ -236,7 +257,7 @@ def save_table(out,name,rows):
         writer.writerows(rows)
 
 
-def run(source, profile, output, methods=('rgb',), polygon=None, workers=2):
+def run(source, profile, output, methods=('rgb',), polygon=None, workers=2, merging='mask'):
     start=perf_counter()
     source=Path(source).resolve()
     if polygon is not None:
@@ -278,7 +299,17 @@ def run(source, profile, output, methods=('rgb',), polygon=None, workers=2):
             if thumb is not None:
                 thumbs.append((info,thumb,mask))
     register(thumbs,rows,matrix)
-    candidates=merge(rows,matrix)
+    from .overlap import union_masks
+    center=merge([dict(r) for r in rows],matrix)
+    for row in rows:
+        row.pop('_bin',None)
+    unions=union_masks(rows,cfg.binning*np.sqrt(abs(np.linalg.det(matrix))))
+    candidates=unions if merging=='mask' else center
+    for row in center:
+        for key in list(row):
+            if key.startswith('_'):
+                del row[key]
+    save_table(out,'center_baseline',center)
     overview(out,thumbs,matrix,candidates)
     save_table(out,'candidates',candidates)
     save_table(out,'observations',rows)
@@ -292,7 +323,7 @@ def run(source, profile, output, methods=('rgb',), polygon=None, workers=2):
         if mount:
             mounting=dict(id=mount,objective_slot=plan.get('objective_slot'),
                           angle_deg=(plan.get('recipe') or {}).get('stage_rotation_deg'))
-    summary=dict(source=str(source),mounting=mounting,journal_sha256=hashlib.sha256(replay.journal.read_bytes()).hexdigest() if replay else None,
+    summary=dict(source=str(source),merging=merging,center_count=len(center),mounting=mounting,journal_sha256=hashlib.sha256(replay.journal.read_bytes()).hexdigest() if replay else None,
                  selection_mm=polygon.tolist() if polygon is not None else None,
                  flat_sha256=hashlib.sha256(gain.tobytes()).hexdigest() if gain is not None else None,profile=vars(cfg),recorded=meta,methods=methods,
                  pixel_to_stage_um=matrix.tolist(),fields=len(groups),assessed=len(thumbs),
@@ -337,10 +368,11 @@ def main(argv=None):
     p.add_argument('--profile',required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--method',action='append',choices=list(METHODS))
+    p.add_argument('--merge',choices=['mask','center'],default='mask')
     p.add_argument('--polygon',type=json.loads)
     args=p.parse_args(argv)
     run(args.replay,args.profile,args.output,args.method or ['rgb'],
-        np.float32(args.polygon) if args.polygon else None)
+        np.float32(args.polygon) if args.polygon else None,merging=args.merge)
 
 
 if __name__=='__main__':
