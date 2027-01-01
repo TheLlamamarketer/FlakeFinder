@@ -420,7 +420,7 @@ class StageMonitor:
             notice = self.rotation_notice()
             if notice:
                 steps.append(notice)
-        if self.config['xy_bounds']:
+        if self.config['xy_bounds'] or self.config.get('manual_xy'):
             steps.append(f"XY step {self.config['xy_step']:g} mm")
         if self.config['z_bounds']:
             steps.append(self.z_bounds_notice() or f"Z step {self.config['z_step']:g} um")
@@ -429,13 +429,13 @@ class StageMonitor:
             position.append(z_text)
         if self.latest['move'] and 'error' in self.latest['move']:
             return '  |  '.join([*position, f"Jog stopped: {self.latest['move']['error']}"])
-        if self.latest['move'] and self.latest.get('objective_slots',{}).get(self.latest.get('objective_slot'))==100:
-            action=self.latest['move']
-            if action.get('axis') in ('z','z_target') or (action.get('axis')=='direct' and
-                    action['start']['z_um']!=action['target']['z_um']):
-                return f"100x Z: check clearance. {action}"
+        high_power=self.latest.get('objective_slots',{}).get(self.latest.get('objective_slot'))==100
+        if high_power and isinstance(self.pending,tuple) and self.pending[0] in ('z','z_target'):
+            steps.append('100x Z: check focus clearance')
         if self.latest['move'] and self.latest['move'].get('axis')=='direct':
-            return f"Requested {self.latest['move']['target']} landed {self.latest['move']['actual']}"
+            action=self.latest['move']
+            warning='100x Z: check focus clearance. ' if high_power and action['start']['z_um']!=action['target']['z_um'] else ''
+            return f"{warning}Requested {action['target']} landed {action['actual']}"
         if not show_position:
             steps = [step for step in (self.z_bounds_notice(),) if step]
         return '  |  '.join([*position, state, *steps])
