@@ -534,7 +534,7 @@ class Viewer(QWidget):
         self.z_range = label(muted=True, wrap=True)
         layout.addWidget(self.z_range)
         jogs = QGridLayout()
-        axes = "zxy" if getattr(self.args, "allow_jog", False) and self.args.xy_bounds else "z"
+        axes = "zxy" if getattr(self.args, "allow_jog", False) else "z"
         for row, axis in enumerate(axes):
             for col, sign in enumerate((-1, 1)):
                 control = button(

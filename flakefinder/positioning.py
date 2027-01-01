@@ -47,6 +47,10 @@ def move(xy,z,config,axes,relative=False,cancelled=lambda:False):
         for key,limits in [('x_mm',(config['xy_bounds'] or [])[:2]),
                            ('y_mm',(config['xy_bounds'] or [])[2:]),('z_um',config['z_bounds'])]:
             if key in axes or (planar and key!='z_um'):
+                if key!='z_um' and not limits and config.get('manual_lens'):
+                    if not math.isfinite(target[key]):
+                        raise ValueError('Check finite mm targets')
+                    continue
                 if not limits or not all(limits[0]<=v<=limits[1] for v in (target[key],start[key])):
                     raise ValueError(f'{key} outside {limits}. Check clearance and supply approved bounds')
         if 'z_um' in axes:
@@ -83,7 +87,7 @@ def move(xy,z,config,axes,relative=False,cancelled=lambda:False):
                         z.abort()
                         raise
                 else:
-                    jog_xy(xy,'xy'.index(key[0]),inc,config['xy_bounds'],start=[now['x_mm'],now['y_mm']])
+                    jog_xy(xy,'xy'.index(key[0]),inc,config['xy_bounds'],start=[now['x_mm'],now['y_mm']],**({} if config['xy_bounds'] else {'verified_manual':True}))
                 if abs(target[key]-now[key])>step and abs(target[key]-position(xy,z)[key])>=abs(delta):
                     raise RuntimeError('No forward progress. Check controller, do not retry')
                 expected[key]=now[key]+inc
@@ -117,7 +121,12 @@ def execute(xy,z,config,request):
             check_nosepiece(z.owner.Nosepiece,z)
             if read_property(z.owner.Nosepiece,'Position')!=slot:
                 raise RuntimeError('Objective changed. Recheck clearance')
-        config=dict(config,check_interlock=check_locked)
+        lenses={read_property(lens,'Position'):read_property(lens,'Magnification')
+                for lens in z.owner.Nosepiece.Objectives}
+        lens=lenses.get(slot)
+        if lens is None or not math.isfinite(lens) or lens<=0:
+            raise RuntimeError("Restore objective readback before movement")
+        config=dict(config,check_interlock=check_locked,manual_lens=True)
     else:
         raise RuntimeError("Enable objective feedback for interlock checks")
     if request.get('revisit'):
@@ -138,6 +147,11 @@ def execute(xy,z,config,request):
         if any(saved[k]!=current[k] for k in ('rotation','rotation_unit')):
             raise ValueError('Restore saved rotation before returning')
         request['axes']={k:saved[k] for k in ('x_mm','y_mm','z_um')}
+    if lens==100 and 'z_um' in request['axes']:
+        requested=request['axes']['z_um']
+        if requested!=(0 if request.get('relative') else z.position()):
+            import warnings
+            warnings.warn('100x Z: check objective clearance before focus travel',RuntimeWarning)
     return move(xy,z,config,request['axes'],request.get('relative',False),config['cancel'].is_set)
 
 
@@ -179,11 +193,11 @@ def main(argv):
     if args.action!='position' and not axes and not args.return_name and not args.revisit:
         p.error("Supply at least one target or a saved name")
     args.xyz=True
-    args.allow_jog=args.action!='position'
+    args.allow_jog=bool(args.xy_bounds or args.z_bounds)
     args.xy_step_mm=.05
     args.z_step_um=1.
     cfg=options(args,default_z=True)
-    cfg['direct_cli']=True
+    cfg.update(direct_cli=True,read_xy=True,read_rotation=True)
     ctx=get_context('spawn')
     cfg['cancel']=ctx.Event()
     parent,child=ctx.Pipe()

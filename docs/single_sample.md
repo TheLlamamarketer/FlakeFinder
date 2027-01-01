@@ -41,16 +41,16 @@ The imaging.adaptive autofocus callback accepts a requested Z and returns actual
 
 ## Positioning and commissioning
 
-The positioning CLI uses the live service and the manual viewer's stage worker. Only use on the instrument computer with exclusive controller ownership. Readback requires no mounting registration. Copy or save from the PyQt manual viewer using Go / save. Numerical input takes three comma-separated slots with blank axes held. The live viewer needs objective feedback and explicitly approved bounds for requested axes. Use the same bounds for the CLI. Replace capital placeholders with values established at the instrument.
+The positioning CLI uses the live service and the manual viewer's stage worker. Only use on the instrument computer with exclusive controller ownership. Readback requires no mounting registration. Copy or save from the PyQt manual viewer using Go / save. Numerical input takes three comma-separated slots with blank axes held. The live viewer needs objective feedback and Z limits for Z travel. Manual XY needs no range or approval prompt at any magnification. Explicit XY limits remain optional. At 100x verify physical clearance. Z still uses its own limits. Replace capital placeholders with values established at the instrument.
 
 ```text
 ff position --save start
-ff move --x-mm X --xy-bounds XMIN XMAX YMIN YMAX
+ff move --x-mm X
 ff move --z-um Z --z-bounds ZMIN ZMAX
-ff move --x-mm X --y-mm Y --z-um Z --xy-bounds XMIN XMAX YMIN YMAX --z-bounds ZMIN ZMAX
-ff move-relative --dx-um DX --dy-um DY --dz-um DZ --xy-bounds XMIN XMAX YMIN YMAX --z-bounds ZMIN ZMAX
-ff move --return-name start --xy-bounds XMIN XMAX YMIN YMAX --z-bounds ZMIN ZMAX
-ff move --revisit FOLDER ID CURRENT_MOUNT --xy-bounds XMIN XMAX YMIN YMAX
+ff move --x-mm X --y-mm Y --z-um Z --z-bounds ZMIN ZMAX
+ff move-relative --dx-um DX --dy-um DY --dz-um DZ --z-bounds ZMIN ZMAX
+ff move --return-name start --z-bounds ZMIN ZMAX
+ff move --revisit FOLDER ID CURRENT_MOUNT
 ```
 
 1. On the lab PC with the camera idle, check service ownership, controller identity, port settings, readback units, objective interlock and sensor position against the physical displays. Record initial XYZ, rotation and objective. Use the same approved controller configuration as the manual viewer.

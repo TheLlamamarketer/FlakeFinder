@@ -184,3 +184,29 @@ def test_stack_holdout_uses_read_positions():
     repeat=[r for r in replay_curve(curve) if r['n']=='3' and r['offset']==0 and r['stride']==1][0]
     assert subset['estimate_um']==repeat['estimate_um']==5.
     assert repeat['reference_um'] is None
+
+
+@pytest.mark.parametrize('magnification',[5,10,20,50,100])
+def test_direct_manual_xy_no_limits(monkeypatch,magnification):
+    import warnings
+    from threading import Event
+    import flakefinder.ui.viewer_stage as stage
+    controller=XY()
+    z=Z()
+    z.drive=object()
+    z.owner=SimpleNamespace(Nosepiece=SimpleNamespace(Objectives=[object()]))
+    config=dict(xy_bounds=None,z_bounds=(40,60),scale=20,xy_step=.05,z_step=1,
+                read_xy=True,objective_switch=True,cancel=Event(),xy_port='fixture')
+    monkeypatch.setattr(positioning,'verify_tango_port',lambda port:None)
+    monkeypatch.setattr(positioning,'read_property',lambda obj,key: magnification if key=='Magnification' else 1)
+    monkeypatch.setattr(stage,'check_nosepiece',lambda *args:None)
+    def jog(xy,axis,delta,bounds,**kw):
+        assert bounds is None and kw['verified_manual']
+        xy.x+=delta
+    monkeypatch.setattr(positioning,'jog_xy',jog)
+    with warnings.catch_warnings(record=True) as caught:
+        positioning.execute(controller,z,config,dict(axes={'x_mm':1.02}))
+        assert not caught
+        positioning.execute(controller,z,config,dict(axes={'z_um':51}))
+        assert len(caught)==int(magnification==100)
+    assert z.height==51

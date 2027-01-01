@@ -335,13 +335,17 @@ def write_planar_move(port, native_xy, *, relative):
         raise OSError("Incomplete Tango planar write")
 
 
-def jog_xy(xy, axis, delta, bounds, settle=.2, *, start=None):
+def jog_xy(xy, axis, delta, bounds, settle=.2, *, start=None, verified_manual=False):
     from flakefinder.runtime import checkpoint
     checkpoint('before XY movement')
-    intervals = (bounds[:2], bounds[2:])
+    if bounds is None and not verified_manual:
+        raise ValueError('Missing XY travel bounds')
+    intervals = (bounds[:2], bounds[2:]) if bounds else None
 
     def check(point):
-        if not all(lo <= value <= hi for value, (lo, hi) in zip(point, intervals)):
+        if len(point)!=2 or not all(map(math.isfinite,point)):
+            raise ValueError('Nonfinite XY readback or target')
+        if intervals is not None and not all(lo <= value <= hi for value, (lo, hi) in zip(point, intervals)):
             raise ValueError('XY position or target outside approved bounds')
         return point
 

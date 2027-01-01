@@ -39,7 +39,7 @@ def options(args, *, default_z=False):
     z_bounds = getattr(args, 'z_bounds', None)
     if not (default_z or jog or objective_switch or xyz or z_bounds or r_bounds):
         return None
-    if jog and not (xy_bounds or z_bounds):
+    if jog and not (xy_bounds or z_bounds or default_z):
         raise ValueError('--allow-jog requires approved --xy-bounds or --z-bounds')
     if jog and xy_bounds and (not all(map(math.isfinite, xy_bounds)) or
                               not (xy_bounds[0] < xy_bounds[1] and xy_bounds[2] < xy_bounds[3])):
@@ -47,13 +47,13 @@ def options(args, *, default_z=False):
     if z_bounds and (not all(map(math.isfinite, z_bounds)) or
                              not z_bounds[0] < z_bounds[1]):
         raise ValueError('Z bounds must be finite ZMIN ZMAX in um')
-    if jog and xy_bounds and not 0.001 < args.xy_step_mm <= 0.05:
+    if jog and not 0.001 < args.xy_step_mm <= 0.05:
         raise ValueError('XY jog step must be >0.001 and <=0.05 mm')
     if z_bounds:
         scale = NIKON_Z_UNITS_PER_UM
         if not .05 <= args.z_step_um <= 1 or abs(round(args.z_step_um*scale)/scale-args.z_step_um) > .02:
             raise ValueError('Z jog must be 0.05..1 um and representable at the verified command scale')
-    return {'xy_port': args.xy_port, 'xy_baud': args.xy_baud,
+    return {'manual_xy':bool(default_z and jog), 'xy_port': args.xy_port, 'xy_baud': args.xy_baud,
             'xy_bounds': xy_bounds, 'z_bounds': z_bounds,
             'xy_step': args.xy_step_mm, 'z_step': args.z_step_um,
             'scale': NIKON_Z_UNITS_PER_UM, 'objective_switch': objective_switch,
@@ -224,9 +224,15 @@ def worker(connection, config):
                                 result['errors']['abort'] = str(exc)
                             raise
                     else:
-                        if xy is None or not config['xy_bounds']:
+                        if config.get('manual_xy') and not config['xy_bounds']:
+                            from flakefinder.positioning import execute
+                            report=execute(xy,z,config,dict(axes={axis+'_mm':value*config['xy_step']},relative=True))
+                            result['move']=dict(axis=axis,**report)
+                            start,target,actual=report['start'],report['target'],report['actual']
+                        elif xy is None or not config['xy_bounds']:
                             raise RuntimeError('XY jog unavailable')
-                        start, target, actual = jog_xy(xy, 'xy'.index(axis), value*config['xy_step'], config['xy_bounds'])
+                        else:
+                            start, target, actual = jog_xy(xy, 'xy'.index(axis), value*config['xy_step'], config['xy_bounds'])
                     if axis not in ('objective','direct'):
                         result['move'] = {'axis': axis, 'start': start, 'target': target, 'actual': actual}
                 except Exception as exc:
@@ -355,7 +361,7 @@ class StageMonitor:
                         and not self.latest['motion_fault'] and self.process.is_alive()
                         and time.monotonic()-self.latest['sampled_monotonic_s'] < 2.)
         name = 'z' if axis in ('z', 'z_target') else 'xy'
-        return bool(self.latest and self.config[f'{name}_bounds'] and self.latest[name] is not None
+        return bool(self.latest and (self.config[f'{name}_bounds'] or (name=='xy' and self.config.get('manual_xy'))) and self.latest[name] is not None
                     and not self.latest['motion_fault'] and self.process.is_alive()
                     and time.monotonic()-self.latest['sampled_monotonic_s'] < 2.
                     and (name != 'z' or self.z_bounds_notice() is None))
@@ -423,6 +429,11 @@ class StageMonitor:
             position.append(z_text)
         if self.latest['move'] and 'error' in self.latest['move']:
             return '  |  '.join([*position, f"Jog stopped: {self.latest['move']['error']}"])
+        if self.latest['move'] and self.latest.get('objective_slots',{}).get(self.latest.get('objective_slot'))==100:
+            action=self.latest['move']
+            if action.get('axis') in ('z','z_target') or (action.get('axis')=='direct' and
+                    action['start']['z_um']!=action['target']['z_um']):
+                return f"100x Z: check clearance. {action}"
         if self.latest['move'] and self.latest['move'].get('axis')=='direct':
             return f"Requested {self.latest['move']['target']} landed {self.latest['move']['actual']}"
         if not show_position:
