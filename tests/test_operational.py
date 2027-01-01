@@ -1,0 +1,186 @@
+import json
+from types import SimpleNamespace
+import numpy as np
+import cv2
+import pytest
+
+from flakefinder import positioning
+from flakefinder.imaging.adaptive import Surface,autofocus,decide,quality
+from flakefinder.analysis.sparse_focus import replay_curve,spatial
+from flakefinder.detection.discovery import Profile,regions
+from flakefinder.detection.catalogue import run,merge
+from flakefinder.ui.flake_results import Results
+
+
+class XY:
+    x=1.
+    y=2.
+    def rotation_unit_code(self):
+        return 3
+    def axes_native(self,n):
+        return self.x,self.y,5.
+
+
+class Z:
+    height=50.
+    def position(self):
+        return self.height
+    def check(self,v):
+        assert 40<=v<=60
+    def move(self,v,expected_z):
+        assert self.height==expected_z
+        self.height=v
+
+
+def test_position(monkeypatch,tmp_path):
+    xy,z=XY(),Z()
+    cfg=dict(xy_bounds=(0,4,0,4),z_bounds=(40,60),scale=20,xy_step=.05,z_step=1)
+    def jog(stage,axis,delta,bounds,*,start):
+        assert start==[stage.x,stage.y]
+        assert axis==0
+        stage.x+=delta
+    monkeypatch.setattr(positioning,'jog_xy',jog)
+    result=positioning.move(xy,z,cfg,dict(x_mm=.08,z_um=-2),True)
+    assert result['actual']==result['target']
+    assert z.height==48 and xy.x==pytest.approx(1.08) and xy.y==2
+    path=tmp_path/'saved.json'
+    positioning.named('one',result['actual'],path)
+    assert positioning.named('one',book=path)==result['actual']
+    with pytest.raises(RuntimeError,match='bounds'):
+        positioning.move(xy,z,cfg,dict(x_mm=2,z_um=65))
+    assert xy.x==pytest.approx(1.08)
+    with pytest.raises(RuntimeError,match='Cancel'):
+        positioning.move(xy,z,cfg,dict(z_um=49),cancelled=lambda:True)
+    assert z.height==48
+
+
+def test_surface_control():
+    for method in ('global','local','triangle'):
+        model=Surface(100,method)
+        model.observe(0,0,dict(accepted=False,z_um=99))
+        assert not model.history
+        for x,y in [(0,0),(1,0),(0,1)]:
+            model.observe(x,y,dict(accepted=True,z_um=80+x+y))
+        assert model.predict(.2,.3)['z_um']==pytest.approx(80.5)
+        assert not model.predict(.2,.3)['extrapolation']
+        assert model.predict(2,2)['extrapolation']
+    assert spatial([(0,0,50,False),(1,1,80,True)],10)[1]['z_um']==10
+
+
+def test_sparse():
+    data=[(i,float(100-(i-6)**2)) for i in range(13)]
+    assert {r['n'] for r in replay_curve(data)}=={'3','5','7','full'}
+    assert not decide([(0,0),(1,1),(2,2)])['accepted']
+    assert not decide(data,9)['accepted']
+    sample=np.zeros((36,36,3),np.uint8)
+    assert quality(sample)[0] is None
+    model=Surface(5)
+    result=autofocus(lambda v:(v,sample),model,(0,0),(3,7),mode='recover')
+    assert not result['accepted'] and not model.history
+
+
+def test_profile():
+    cfg=Profile(acquisition=dict(scene=16))
+    assert not cfg.compatible(dict(scene=80))
+    rgb=np.full((128,128,3),100,np.float32)
+    rgb[50:58,20:108,0]=70
+    rows,_=regions(rgb,Profile(length=5,width=0),np.eye(2),False)
+    assert any(r['layer']=='unsupported' and not r['reasons'] for r,_ in rows)
+
+
+def test_overlaps():
+    rows=[dict(field=i,x_mm=x,y_mm=2.,diameter_um=8.,method='rgb',layer='unknown',score=2,reasons=[])
+          for i,x in enumerate([1.,1.001,2.])]
+    assert len(merge(rows,np.eye(2)))==2
+
+
+def test_scan(tmp_path):
+    (tmp_path/'bad.png').write_bytes(b'broken')
+    image=np.full((128,128,3),100,np.uint8)
+    image[48:70,50:73,2]=70
+    cv2.imwrite(str(tmp_path/'a.png'),image)
+    journal=tmp_path/'run.json'
+    journal.write_text(json.dumps(dict(plan=dict(pixel_to_stage_um=[[1,0],[0,1]]),
+                        tiles=[dict(actual=dict(stage_mm=[1,2],z_um=3),images=[name],frames=[{}])
+                               for name in ['a.png','bad.png','absent.png']])))
+    out=tmp_path/'result'
+    summary=run(journal,'generic',out)
+    assert summary['fields']==3 and summary['assessed']==1
+    data=Results(out)
+    assert data.select() and data.fields[1]['errors'] and data.fields[2]['errors']
+    hit=data.rows[0]
+    assert hit['x_mm']==pytest.approx(1+(hit['x_px']-63.5)/1000)
+    data.export(data.select(),tmp_path/'targets.csv')
+    assert data.select(length=500)==[]
+
+
+def test_no_blind_revisit(tmp_path):
+    viewer=Results.__new__(Results)
+    viewer.summary={}
+    pose=dict(rotation=21,rotation_unit=3)
+    hit=dict(x_mm=1.,y_mm=2.,z_um=100.)
+    with pytest.raises(ValueError):
+        viewer.target(hit,'M',pose,1)
+    viewer.summary['mounting']=dict(id='M',angle_deg=21,objective_slot=1)
+    assert viewer.target(hit,'M',pose,1)=={'x_mm':1.,'y_mm':2.}
+    with pytest.raises(ValueError):
+        viewer.target(hit,'M',pose,2)
+
+
+def test_backpressure_and_exceptions():
+    from flakefinder.detection.inbox import FieldQueue
+    from threading import Event
+    release=Event()
+    def blocked(*args):
+        release.wait(5)
+        return 'done'
+    queue=FieldQueue(1,blocked)
+    queue.submit('a',None,Profile(),np.eye(2),{})
+    with pytest.raises(TimeoutError):
+        queue.submit('b',None,Profile(),np.eye(2),{},timeout=0)
+    release.set()
+    assert queue.close()==[('a','done')]
+
+
+def test_generic_edge_no_layer_and_scene_guard():
+    from flakefinder.detection.discovery import edges
+    image=np.full((120,120,3),100,np.float32)
+    image[35:61,40:90]=180
+    profile=Profile(references={'1L':[5,6,7]},acquisition=dict(scene=16))
+    proposals,_=edges(image,profile,np.eye(2),False)
+    assert proposals and all(row['layer']=='unsupported' for row,_ in proposals)
+    assert not profile.compatible({'scene':80})
+
+
+def test_color_neighbors_remain_distinct():
+    rgb=np.full((144,144,3),100,np.float32)
+    rgb[61:77,45:71]=[90,103,103]
+    rgb[61:77,71:94]=[100,110,102]
+    profile=Profile(references={'A':[-10,3,3],'B':[0,10,2]},opening=3)
+    proposals,_=regions(rgb,profile,np.eye(2),True)
+    assert {row['layer'] for row,_ in proposals if not row['reasons']}=={'A','B'}
+
+
+def test_sensor_axis_and_direction(monkeypatch):
+    stage,z=XY(),Z()
+    cfg=dict(xy_bounds=(0,3,0,3),z_bounds=(40,60),scale=20,xy_step=.05,z_step=1)
+    calls=[]
+    def changed(*args,**kwargs):
+        calls.append(1)
+        stage.y+=.1
+    monkeypatch.setattr(positioning,'jog_xy',changed)
+    with pytest.raises(RuntimeError):
+        positioning.move(stage,z,cfg,{'x_mm':1.2})
+    assert len(calls)==1
+    with pytest.raises(RuntimeError):
+        positioning.move(stage,z,cfg,{'z_um':50.011})
+    assert z.height==50
+
+
+def test_stack_holdout_uses_read_positions():
+    curve=[(float(i),10.-abs(i-5)) for i in range(11)]
+    subset=[r for r in replay_curve(curve) if r['n']=='3' and r['offset']==0 and r['stride']==1][0]
+    curve[0]=(0.,20.)
+    repeat=[r for r in replay_curve(curve) if r['n']=='3' and r['offset']==0 and r['stride']==1][0]
+    assert subset['estimate_um']==repeat['estimate_um']==5.
+    assert repeat['reference_um'] is None
