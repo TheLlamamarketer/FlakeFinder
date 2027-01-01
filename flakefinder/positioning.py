@@ -52,7 +52,7 @@ def move(xy,z,config,axes,relative=False,cancelled=lambda:False):
                         raise ValueError('Check finite mm targets')
                     continue
                 if not limits or not all(limits[0]<=v<=limits[1] for v in (target[key],start[key])):
-                    raise ValueError(f'{key} outside {limits}. Check clearance and supply approved bounds')
+                    raise ValueError(f'{key} outside {limits}. Check the configured travel limits')
         if 'z_um' in axes:
             z.check(target['z_um'])
             raw=(target['z_um']-start['z_um'])*config['scale']
@@ -184,12 +184,12 @@ def main(argv):
             axes[k+('_um' if k=='z' else '_mm')]=d/(1 if k=='z' else 1000) if relative else a
     if args.revisit:
         if axes or args.return_name or args.action!='move':
-            p.error('Choose move --revisit alone with approved XY bounds')
+            p.error('Use move --revisit alone')
         args.revisit[1]=int(args.revisit[1])
     if args.action=='position' and (axes or args.return_name):
         p.error('Use move for targets')
     if args.return_name and (axes or relative):
-        p.error('Use move --return-name alone with bounds')
+        p.error('Use move --return-name alone with Z limits')
     if args.action!='position' and not axes and not args.return_name and not args.revisit:
         p.error("Supply at least one target or a saved name")
     args.xyz=True

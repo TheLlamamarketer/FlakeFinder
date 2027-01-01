@@ -1,0 +1,15 @@
+stack,direction,objective,feature,aperture,metric,offset,experiment,step_um,stage,estimate,missing,initial,accepted,recovery,error_um,images,moves,distance_um,flags,observed,support
+reference_before,recorded,,cross,,journal_score,,sequential,0.2000000000000454,fast,625.946899538945,0,True,True,False,0.0098355055245065,5,5,1.1999999999999318,,"[625.35, 625.55, 625.75, 625.95, 626.15]",other or clear
+interior_01,recorded,,cross,,journal_score,,sequential,0.2000000000000454,fast,,0,False,False,False,,0,0,0.0,unusable,[],unusable pixels
+interior_02,recorded,,cross,,journal_score,,sequential,0.2000000000000454,fast,,0,False,False,False,,0,0,0.0,unusable,[],unusable pixels
+interior_03,recorded,,cross,,journal_score,,sequential,0.2000000000000454,fast,,0,False,False,False,,0,0,0.0,unusable,[],unusable pixels
+interior_04,recorded,,cross,,journal_score,,sequential,0.2000000000000454,wide,,9,False,False,False,,0,0,0.0,unusable,[],unrecorded request
+interior_05,recorded,,cross,,journal_score,,sequential,0.2000000000000454,fast,,0,False,False,False,,1,1,0.7968995389450129,insufficient positions,[625.15],other or clear
+interior_06,recorded,,cross,,journal_score,,sequential,0.2000000000000454,fast,,5,False,False,False,,0,0,0.0,unusable,[],unrecorded request
+interior_07,recorded,,cross,,journal_score,,sequential,0.2000000000000454,fast,,0,False,False,False,,0,0,0.0,unusable,[],unusable pixels
+interior_08,recorded,,cross,,journal_score,,sequential,0.2000000000000454,fast,,0,False,False,False,,0,0,0.0,unusable,[],unusable pixels
+interior_09,recorded,,cross,,journal_score,,sequential,0.2000000000000454,wide,,8,False,False,False,,0,0,0.0,unusable,[],unrecorded request
+interior_10,recorded,,cross,,journal_score,,sequential,0.2000000000000454,fast,,0,False,False,False,,0,0,0.0,unusable,[],unusable pixels
+interior_11,recorded,,cross,,journal_score,,sequential,0.2000000000000454,fast,,0,False,False,False,,0,0,0.0,unusable,[],unusable pixels
+interior_12,recorded,,cross,,journal_score,,sequential,0.2000000000000454,fast,,0,False,False,False,,0,0,0.0,unusable,[],unusable pixels
+reference_after,recorded,,cross,,journal_score,,sequential,0.2000000000000454,wide,625.9111225758363,0,False,True,True,0.0,9,9,3.996899538945172,,"[625.55, 625.75, 625.95, 626.15, 626.35, 625.15, 625.35, 626.55, 626.75]",other or clear
