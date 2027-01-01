@@ -127,6 +127,9 @@ def switch_objective(nose, z, slots, source, target, confirmed_z):
 
 
 def worker(connection, config):
+    if config.get('direct_cli'):
+        import signal
+        signal.signal(signal.SIGINT,signal.SIG_IGN)
     errors = {}
     with connection, ExitStack() as stack:
         xy = z = nose = None
@@ -170,11 +173,14 @@ def worker(connection, config):
             if action != 'read':
                 axis, value = action
                 try:
-                    if motion_fault or axis not in ('x','y','z','z_target','objective','rotation'):
+                    if motion_fault or axis not in ('x','y','z','z_target','objective','rotation','direct'):
                         raise RuntimeError('Jog disabled after a fault or invalid request')
-                    if axis not in ('z_target','objective','rotation') and value not in (-1, 1):
+                    if axis not in ('z_target','objective','rotation','direct') and value not in (-1, 1):
                         raise RuntimeError('Jog disabled after a fault or invalid request')
-                    if axis == 'objective':
+                    if axis == 'direct':
+                        from flakefinder.positioning import execute
+                        result['move'] = dict(axis=axis, **execute(xy,z,config,value))
+                    elif axis == 'objective':
                         if nose is None:
                             raise RuntimeError('Objective selection unavailable')
                         result['move'] = {'axis':axis, **switch_objective(nose,z,slots,*value)}
@@ -221,7 +227,7 @@ def worker(connection, config):
                         if xy is None or not config['xy_bounds']:
                             raise RuntimeError('XY jog unavailable')
                         start, target, actual = jog_xy(xy, 'xy'.index(axis), value*config['xy_step'], config['xy_bounds'])
-                    if axis != 'objective':
+                    if axis not in ('objective','direct'):
                         result['move'] = {'axis': axis, 'start': start, 'target': target, 'actual': actual}
                 except Exception as exc:
                     motion_fault = True
@@ -267,6 +273,8 @@ class StageMonitor:
         self.config, self.evidence = config, evidence
         self.evidence.log('Stage settings', **config)
         self.connection, child = context.Pipe()
+        config = dict(config, cancel=context.Event())
+        self.cancel = config['cancel']
         self.process = context.Process(target=worker, args=(child, config))
         self.process.start()
         child.close()
@@ -291,6 +299,8 @@ class StageMonitor:
             return False
         if not self.ready(axis):
             return False
+        if axis == 'direct':
+            self.cancel.clear()
         self.queued_jog = (axis, value)
         self.queued_at = time.monotonic()
         return True
@@ -334,6 +344,9 @@ class StageMonitor:
         return rotation_bounds_for(self.config, code)
 
     def ready(self, axis):
+        if axis == 'direct':
+            return bool(self.latest and not self.latest['motion_fault'] and self.process.is_alive()
+                        and time.monotonic()-self.latest['sampled_monotonic_s'] < 2.)
         if axis == 'rotation':
             return self.rotation_notice() is None
         if axis == 'objective':
@@ -365,6 +378,8 @@ class StageMonitor:
             self.queued_jog = None
             if action and camera_live and now-self.queued_at < 1. and self.ready(action[0]):
                 self.send(action, now)
+            elif action and action[0]=='direct':
+                return f"Target {action[1]} expired. Check current position {self.latest} and restore live feedback."
             elif now >= self.next_poll:
                 self.send('read', now)
                 self.next_poll = now+.5
@@ -408,6 +423,8 @@ class StageMonitor:
             position.append(z_text)
         if self.latest['move'] and 'error' in self.latest['move']:
             return '  |  '.join([*position, f"Jog stopped: {self.latest['move']['error']}"])
+        if self.latest['move'] and self.latest['move'].get('axis')=='direct':
+            return f"Requested {self.latest['move']['target']} landed {self.latest['move']['actual']}"
         if not show_position:
             steps = [step for step in (self.z_bounds_notice(),) if step]
         return '  |  '.join([*position, state, *steps])
@@ -449,6 +466,7 @@ class StageMonitor:
         return None
 
     def close(self):
+        self.cancel.set()
         self.queued_jog = None
         if isinstance(self.pending, tuple):
             try:

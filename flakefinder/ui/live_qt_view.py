@@ -556,6 +556,8 @@ class Viewer(QWidget):
         self.stage_reconnect_button = button("Reconnect stage", self.reconnect_stage, enabled=False)
         stage_actions.addWidget(self.rotation_button)
         stage_actions.addWidget(self.stage_reconnect_button)
+        stage_actions.addWidget(button("Go / save", self.direct_position))
+        stage_actions.addWidget(button("Stop", self.stop_direct))
         layout.addLayout(stage_actions)
         self.stage_text = label("Reading stage position", muted=True, wrap=True)
         layout.addWidget(self.stage_text)
@@ -596,6 +598,56 @@ class Viewer(QWidget):
             self.state_label.setText(state)
             self.state = state
         self.status.setText(detail)
+
+    def stop_direct(self):
+        if self.stage:
+            self.stage.queued_jog = None
+            self.stage.cancel.set()
+            self.stage_text.setText("Cancel requested after current increment. Use controller stop for active travel.")
+
+    def direct_position(self):
+        from flakefinder.positioning import named
+        if not self.stage or not self.stage.ready('direct'):
+            QMessageBox.warning(self, "Position", "Wait for fresh stage feedback or reconnect.")
+            return
+        r = self.stage.latest
+        if r['xy'] is None or r['z'] is None or r.get('rotation_native') is None:
+            QMessageBox.warning(self, "Position", "Check XY, Z and rotation readbacks.")
+            return
+        pose = dict(x_mm=r['xy'][0], y_mm=r['xy'][1], z_um=r['z'],
+                    rotation=r['rotation_native'], rotation_unit=r['rotary_dim_code'])
+        action, ok = QInputDialog.getItem(self, "Position", str(pose),
+                                         ["Absolute", "Relative", "Copy", "Save", "Return"], 0, False)
+        if not ok:
+            return
+        if action == "Copy":
+            QApplication.clipboard().setText(str(pose))
+            return
+        try:
+            if action in ("Save", "Return"):
+                name, ok = QInputDialog.getText(self, action, "Position name")
+                if not ok:
+                    return
+                if action == "Save":
+                    named(name, pose)
+                    return
+                request = dict(return_name=name)
+            else:
+                relative = action == "Relative"
+                line, ok = QInputDialog.getText(self, action, "X, Y, Z (blank keeps axis). " +
+                                                 ("Offsets in um" if relative else "mm, mm, um"))
+                if not ok:
+                    return
+                x,y,z = line.split(',')
+                axes = {k:float(v)/(1000 if relative and k!='z_um' else 1)
+                        for k,v in zip(('x_mm','y_mm','z_um'),(x,y,z)) if v.strip()}
+                if not axes:
+                    raise ValueError("Enter at least one axis")
+                request = dict(axes=axes,relative=relative)
+            if not self.stage.queue_move('direct', request, self.camera_live()):
+                raise ValueError("Wait for a live camera and idle stage with fresh feedback")
+        except (ValueError, OSError) as exc:
+            QMessageBox.warning(self, "Position", str(exc))
 
     def request_rotation(self):
         if not self.camera_live() or self.stage.queued_jog or isinstance(self.stage.pending, tuple):

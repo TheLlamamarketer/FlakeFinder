@@ -1,0 +1,220 @@
+"""Attended stage positioning. Bounds describe the cleared volume for the current objective."""
+import argparse
+import json
+import math
+from pathlib import Path
+
+
+from flakefinder.hardware.motion import jog_xy, verify_tango_port
+from flakefinder.hardware.z_diagnostics import read_property
+
+BOOK = Path.home()/'.flakefinder'/'positions.json'
+
+
+def named(name, pose=None, book=BOOK):
+    entries=json.loads(book.read_bytes()) if book.exists() else {}
+    if pose is None:
+        if name not in entries:
+            raise ValueError(f'No position {name!r}. Save it first.')
+        return entries[name]
+    if not name.strip() or name in entries:
+        raise ValueError('Choose a new nonempty position name')
+    entries[name]=pose
+    book.parent.mkdir(parents=True,exist_ok=True)
+    tmp=book.with_suffix('.tmp')
+    tmp.write_text(json.dumps(entries,indent=2,allow_nan=False))
+    tmp.replace(book)
+
+
+def position(xy,z):
+    code=xy.rotation_unit_code()
+    x,y,r=xy.axes_native(3)
+    height=z.position()
+    if not all(map(math.isfinite,(x,y,r,height))):
+        raise RuntimeError('Invalid controller feedback. Check both controllers.')
+    return dict(x_mm=x,y_mm=y,z_um=height,rotation=r,rotation_unit=code)
+
+
+def move(xy,z,config,axes,relative=False,cancelled=lambda:False):
+    start=position(xy,z)
+    target=dict(start)
+    try:
+        if not axes or not axes.keys() <= {'x_mm','y_mm','z_um'}:
+            raise ValueError('Supply X, Y or Z')
+        for key,value in axes.items():
+            target[key]=start[key]+value if relative else value
+        planar=bool({'x_mm','y_mm'} & axes.keys())
+        for key,limits in [('x_mm',(config['xy_bounds'] or [])[:2]),
+                           ('y_mm',(config['xy_bounds'] or [])[2:]),('z_um',config['z_bounds'])]:
+            if key in axes or (planar and key!='z_um'):
+                if not limits or not all(limits[0]<=v<=limits[1] for v in (target[key],start[key])):
+                    raise ValueError(f'{key} outside {limits}. Check clearance and supply approved bounds')
+        if 'z_um' in axes:
+            z.check(target['z_um'])
+            raw=(target['z_um']-start['z_um'])*config['scale']
+            if abs(raw-round(raw))>1e-6:
+                raise ValueError(f"Use Z increments of {1/config['scale']} um from readback")
+        expected=dict(start)
+        # Translate at the lower of the two supplied heights within the approved volume.
+        order=['x_mm','y_mm']
+        order.insert(0 if target['z_um']<start['z_um'] else 2,'z_um')
+        for key in order:
+            while abs(target[key]-expected[key])>1e-9:
+                if cancelled():
+                    raise InterruptedError('Cancelled. Inspect readback before resuming')
+                if config.get('check_interlock'):
+                    config['check_interlock']()
+                now=position(xy,z)
+                if any(abs(now[k]-expected[k])>tol for k,tol in
+                       [('x_mm',.0005),('y_mm',.0005),('z_um',.02)]) or now['rotation']!=start['rotation']:
+                    raise RuntimeError('Unexpected movement. Inspect controller readbacks')
+                dz=key=='z_um'
+                step=config['z_step' if dz else 'xy_step']
+                delta=target[key]-now[key]
+                if abs(delta)<1e-9:
+                    break
+                if not math.isfinite(step) or step<=0 or step>(1. if dz else .05):
+                    raise ValueError('Check approved jog increments')
+                inc=math.copysign(min(step,abs(delta)),delta)
+                if dz:
+                    try:
+                        z.move(now[key]+inc,expected_z=now[key])
+                    except Exception:
+                        z.abort()
+                        raise
+                else:
+                    jog_xy(xy,'xy'.index(key[0]),inc,config['xy_bounds'],start=[now['x_mm'],now['y_mm']])
+                if abs(target[key]-now[key])>step and abs(target[key]-position(xy,z)[key])>=abs(delta):
+                    raise RuntimeError('No forward progress. Check controller, do not retry')
+                expected[key]=now[key]+inc
+        actual=position(xy,z)
+        if actual['rotation']!=start['rotation'] or actual['rotation_unit']!=start['rotation_unit']:
+            raise RuntimeError("Stage rotation changed. Stop and inspect position")
+        if any(abs(actual[k]-target[k])>(.02 if k=='z_um' else .0005) for k in ('x_mm','y_mm','z_um')):
+            raise RuntimeError('Landing mismatch. Inspect the stage')
+        return dict(start=start,target=target,actual=actual)
+    except Exception as exc:
+        try:
+            last=position(xy,z)
+        except Exception:
+            last='unavailable; inspect controller'
+        raise RuntimeError(f'{exc}. Last feedback {last}. Start {start}, requested {target}') from exc
+
+
+def execute(xy,z,config,request):
+    if xy is None or z is None:
+        raise RuntimeError("Restore Tango and Nikon readback before positioning")
+    verify_tango_port(config['xy_port'])
+    if config.get('read_xy') is not True:
+        raise RuntimeError("Enable stage feedback before direct positioning")
+    if read_property(z.drive,'IsMounted')!=1:
+        raise RuntimeError("Check Nikon Z mounting")
+    if config.get('objective_switch'):
+        from flakefinder.ui.viewer_stage import check_nosepiece
+        check_nosepiece(z.owner.Nosepiece,z)
+        slot=read_property(z.owner.Nosepiece,'Position')
+        def check_locked():
+            check_nosepiece(z.owner.Nosepiece,z)
+            if read_property(z.owner.Nosepiece,'Position')!=slot:
+                raise RuntimeError('Objective changed. Recheck clearance')
+        config=dict(config,check_interlock=check_locked)
+    else:
+        raise RuntimeError("Enable objective feedback for interlock checks")
+    if request.get('revisit'):
+        path,candidate,mount=request['revisit']
+        from flakefinder.ui.flake_results import Results
+        data=Results(path)
+        matches=[row for row in data.rows if row['id']==candidate]
+        if len(matches)!=1:
+            raise ValueError('Select an existing catalogue ID')
+        current=position(xy,z)
+        objective=read_property(z.owner.Nosepiece,'Position')
+        request['axes']=data.target(matches[0],mount,current,objective)
+    if not request.get('axes') and not request.get('return_name'):
+        raise ValueError('Enter an absolute or relative target')
+    if request.get('return_name'):
+        saved=named(request['return_name'])
+        current=position(xy,z)
+        if any(saved[k]!=current[k] for k in ('rotation','rotation_unit')):
+            raise ValueError('Restore saved rotation before returning')
+        request['axes']={k:saved[k] for k in ('x_mm','y_mm','z_um')}
+    return move(xy,z,config,request['axes'],request.get('relative',False),config['cancel'].is_set)
+
+
+def main(argv):
+    from .ui.viewer_stage import options, worker
+    from multiprocessing import get_context
+    p=argparse.ArgumentParser()
+    p.add_argument('action',choices=['position','move','move-relative'])
+    for k in ('x-mm','y-mm','z-um','dx-um','dy-um','dz-um'):
+        p.add_argument('--'+k,type=float)
+    p.add_argument('--save')
+    p.add_argument('--return-name')
+    p.add_argument('--revisit',nargs=3,metavar=('FOLDER','ID','CURRENT_MOUNT'))
+    p.add_argument('--xy-bounds',type=float,nargs=4)
+    p.add_argument('--z-bounds',type=float,nargs=2)
+    p.add_argument('--xy-port',default='COM7')
+    p.add_argument('--xy-baud',type=int,default=9600)
+    args=p.parse_args(argv)
+    import socket
+    if socket.gethostname().casefold()!='bolotin18':
+        raise RuntimeError("Live positioning is disabled outside BOLOTIN18")
+    relative=args.action=='move-relative'
+    axes={}
+    for k in 'xyz':
+        a=getattr(args,k+('_um' if k=='z' else '_mm'))
+        d=getattr(args,'d'+k+'_um')
+        if (a if relative else d) is not None:
+            p.error('Use the units for the selected command')
+        if (d if relative else a) is not None:
+            axes[k+('_um' if k=='z' else '_mm')]=d/(1 if k=='z' else 1000) if relative else a
+    if args.revisit:
+        if axes or args.return_name or args.action!='move':
+            p.error('Choose move --revisit alone with approved XY bounds')
+        args.revisit[1]=int(args.revisit[1])
+    if args.action=='position' and (axes or args.return_name):
+        p.error('Use move for targets')
+    if args.return_name and (axes or relative):
+        p.error('Use move --return-name alone with bounds')
+    if args.action!='position' and not axes and not args.return_name and not args.revisit:
+        p.error("Supply at least one target or a saved name")
+    args.xyz=True
+    args.allow_jog=args.action!='position'
+    args.xy_step_mm=.05
+    args.z_step_um=1.
+    cfg=options(args,default_z=True)
+    cfg['direct_cli']=True
+    ctx=get_context('spawn')
+    cfg['cancel']=ctx.Event()
+    parent,child=ctx.Pipe()
+    proc=ctx.Process(target=worker,args=(child,cfg))
+    proc.start()
+    child.close()
+    try:
+        parent.send('read')
+        result=parent.recv()
+        print(json.dumps(result,default=str))
+        if args.action!='position':
+            if result['motion_fault']:
+                raise RuntimeError(result['errors'])
+            parent.send(('direct',dict(axes=axes,relative=relative,return_name=args.return_name,revisit=args.revisit)))
+            result=parent.recv()
+            print(json.dumps(result['move']))
+            if 'error' in result['move']:
+                raise RuntimeError(result['move']['error'])
+        if args.save:
+            if result['xy'] is None or result['z'] is None or result['rotation_native'] is None:
+                raise ValueError('Restore complete readback to save a position')
+            named(args.save,dict(x_mm=result['xy'][0],y_mm=result['xy'][1],z_um=result['z'],
+                                 rotation=result['rotation_native'],rotation_unit=result['rotary_dim_code']))
+    except KeyboardInterrupt:
+        cfg['cancel'].set()
+        print('Cancel pending after active step. Use physical controller stop for immediate halt.')
+        raise
+    finally:
+        try:
+            parent.send(None)
+        except (BrokenPipeError,OSError):
+            pass
+        proc.join(10)
+        parent.close()
