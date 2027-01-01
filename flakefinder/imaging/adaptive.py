@@ -109,7 +109,7 @@ def decide(samples,reverse_peak=None,tolerance=.5):
 
 
 def autofocus(read, surface, xy, bounds, *, mode='fast', step=.5, metric='log1',
-              current=None, boundary=None, reverse_peak=None):
+              current=None, boundary=None, reverse_peak=None, scorer=quality):
     """read(requested_um) returns (actual_um, pixels), or None for absent measurements."""
     prediction=surface.predict(*xy)
     center=prediction['z_um']
@@ -140,7 +140,7 @@ def autofocus(read, surface, xy, bounds, *, mode='fast', step=.5, metric='log1',
             actual,image=data
             if not lo<=actual<=hi:
                 raise ValueError('Readback outside focus bounds')
-            value,reason=quality(image,metric,boundary)
+            value,reason=scorer(image,metric,boundary)
             samples.append((actual,value,reason))
         result=decide(samples,reverse_peak)
         return result
