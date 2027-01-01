@@ -8,9 +8,26 @@ from pathlib import Path
 class Results:
     def __init__(self, path):
         self.path=Path(path)
-        self.summary=json.loads((self.path/'summary.json').read_bytes())
-        self.rows=json.loads((self.path/'candidates.json').read_bytes())
-        self.fields=json.loads((self.path/'fields.json').read_bytes())
+        self.update()
+
+    def update(self):
+        progress=self.path/'progress.json'
+        self.running=progress.exists() and not (self.path/'summary.json').exists()
+        if self.running:
+            info=json.loads(progress.read_bytes())
+            self.summary=info
+            self.rows=[dict(r,id=i+1) for i,r in enumerate(info['candidates'])]
+            self.fields={r['field']:r for r in info['readings']}
+            if (self.path/'origins.json').is_file():
+                origins=json.loads((self.path/'origins.json').read_bytes())
+                for r in self.rows:
+                    if str(r['field']) in origins:
+                        x,y=origins[str(r['field'])]
+                        r['overview_px']=[int(x+r['x_px']/12),int(y+r['y_px']/12)]
+        else:
+            self.summary=json.loads((self.path/'summary.json').read_bytes())
+            self.rows=json.loads((self.path/'candidates.json').read_bytes())
+            self.fields={r['field']:r for r in json.loads((self.path/'fields.json').read_bytes())}
 
     def select(self, layer='', length=0., confidence=0.):
         return [r for r in self.rows if (not layer or r['layer']==layer)
@@ -84,7 +101,7 @@ def browser(data):
             detail.setText('No matches')
             return
         r=selected()[0]
-        detail.setText(json.dumps(r))
+        detail.setText(json.dumps(dict(candidate=r,focus=data.fields[r['field']].get('focus'))))
         crop.setPixmap(QPixmap(str(data.path/'crops'/r['crop'])).scaled(320,320,fit,scaling))
         display=base.copy()
         if display.isNull():
@@ -97,6 +114,9 @@ def browser(data):
             painter.drawImage(0,0,mask)
             painter.setOpacity(1.)
         painter.setPen(QPen(QColor('yellow'),7))
+        if 'overview_px' not in r:
+            painter.end()
+            return
         x,y=r['overview_px']
         painter.drawEllipse(x-32,y-32,64,64)
         painter.end()
@@ -149,7 +169,63 @@ def browser(data):
         button=QPushButton(title)
         button.clicked.connect(command)
         actions.addWidget(button)
-    apply()
+    from PyQt6.QtCore import QTimer,QProcess
+    from PyQt6.QtWidgets import QInputDialog
+    import sys
+    def reload_scan():
+        nonlocal base
+        prior=[r['crop'] for r in selected()]
+        data.update()
+        counts=list(data.fields.values())
+        prediction=data.summary.get('remaining_s')
+        current=data.summary.get('latest')
+        feedback=data.fields.get(current,{}).get('xy_mm') if current is not None else None
+        progress.setText(f"{data.summary.get('status','Checkpoint')}   {len(counts)} / {data.summary['fields']}   "
+            f"Unassessed {sum(not r.get('frames') for r in counts)}   Latest recorded XY mm {feedback}   "
+            f"Remaining seconds {round(prediction) if prediction is not None else 'n/a'}")
+        base=QPixmap(str(data.path/'overview.png'))
+        apply()
+        for idx,r in enumerate(filtered):
+            if r['crop'] in prior:
+                listing.setCurrentRow(idx)
+                break
+        if not data.running:
+            timer.stop()
+
+    progress=QLabel()
+    layout.addWidget(progress)
+    timer=QTimer(window)
+    timer.timeout.connect(reload_scan)
+    timer.start(2500)
+    if (data.path/'config.json').exists():
+        for label,flag in [('Pause / resume','PAUSE'), ('Cancel scan','CANCEL')]:
+            control=QPushButton(label)
+            def signal(_=False,name=flag):
+                path=data.path/name
+                if name=='PAUSE' and path.exists():
+                    path.unlink()
+                else:
+                    path.touch()
+            control.clicked.connect(signal)
+            control.setEnabled(data.running)
+            actions.addWidget(control)
+    command=QProcess(window)
+    def revisit():
+        if not selected() or data.running or not data.summary.get('mounting'):
+            detail.setText('Historical or incomplete catalogue. Export for offline review.')
+            return
+        mount,ok=QInputDialog.getText(window,'Revisit','Current mounting ID')
+        if ok and mount and command.state()==QProcess.ProcessState.NotRunning:
+            command.start(sys.executable,['-m','flakefinder','move','--revisit',
+                                         str(data.path.resolve()),str(selected()[0]['id']),mount])
+    def complete(*_):
+        detail.setText(bytes(command.readAllStandardOutput()+command.readAllStandardError()).decode(errors='replace'))
+    command.finished.connect(complete)
+    jump=QPushButton('Revisit XY')
+    jump.clicked.connect(revisit)
+    jump.setEnabled(bool(data.summary.get('mounting')) and not data.running)
+    actions.addWidget(jump)
+    reload_scan()
     return window
 
 

@@ -210,3 +210,58 @@ def test_direct_manual_xy_no_limits(monkeypatch,magnification):
         positioning.execute(controller,z,config,dict(axes={'z_um':51}))
         assert len(caught)==int(magnification==100)
     assert z.height==51
+
+
+def test_resume_queue_and_faults(tmp_path):
+    from flakefinder.workflows.single_scan import simulation, scan
+    from threading import Event
+    source=simulation()
+    source.sites=source.sites[:6]
+    cancel=Event()
+    saved=source.land
+    visits=[]
+    def finish(ctx,z):
+        visits.append(ctx[0])
+        cancel.set()
+        return saved(ctx,z)
+    source.land=finish
+    interrupted=scan(source,tmp_path,stop=cancel.is_set)
+    assert interrupted['status']=='cancelled'
+    previous=visits[:]
+    source.land=saved
+    summary=scan(source,tmp_path)
+    assert summary['completed']==6 and summary['assessed']==4
+    records=Results(tmp_path)
+    assert list(records.fields)==list(range(6))
+    assert not records.fields[1]['focus']['usable']
+    assert not records.fields[2]['focus']['accepted']
+    assert records.fields[0]['focus']['attempted']>5
+    assert previous
+    with pytest.raises(ValueError):
+        scan(source,tmp_path,step=.1)
+
+
+def test_mask_connectivity_and_conflicting_cores():
+    from flakefinder.detection.overlap import union_masks
+    bar={(x,1) for x in range(25)}|{(1,y) for y in range(5)}
+    def fragment(field,pts,layer='A'):
+        return dict(field=field,reasons=[],method='rgb',layer=layer,score=4,confidence=.5,
+                    _mask=pts,_core=pts,_component=0)
+    parts=[fragment(0,bar),fragment(0,{(x,1) for x in range(27,36)}),
+           fragment(1,{(x,1) for x in range(10,36)})]
+    result=union_masks(parts,.5)
+    assert len(result)==1 and result[0]['pieces']==3 and result[0]['union_um2']==10
+    opposed=union_masks([fragment(1,bar),fragment(2,bar,'B')],1)
+    assert len(opposed)==2 and all(r['conflict'] and r['review_only'] for r in opposed)
+    assert len(union_masks([fragment(1,bar),fragment(1,bar)],1))==2
+
+
+def test_recorded_controller_does_not_invent_frames():
+    from flakefinder.analysis.recovery import trial
+    data={z:(50.-abs(z-2),None) for z in range(-5,6)}
+    r=trial(data,'recorded',2.,0,1)
+    assert r['recovery'] and r['images']==9
+    for z in (0,-1,-2):
+        del data[z]
+    r=trial(data,'recorded',2.,0,1)
+    assert not r['accepted'] and r['missing']>0

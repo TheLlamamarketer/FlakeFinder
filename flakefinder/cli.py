@@ -10,6 +10,7 @@ from .history import history_path
 from .workspace import roots
 
 OFFLINE_WORKFLOWS = {
+    'single-scan': ('flakefinder.workflows.single_scan', None),
     'find-flakes': ('flakefinder.detection.catalogue', None),
     'flake-results': ('flakefinder.ui.flake_results', None),
     'focus-replay': ('flakefinder.analysis.sparse_focus', None),
@@ -115,7 +116,7 @@ def parser():
     root.add_argument('--session', dest='attached_session',
                       help='Attach a live experiment or optics survey to an existing session')
     commands=root.add_subparsers(dest='command',required=True)
-    for key in ('position','move','move-relative','find-flakes','flake-results','focus-replay'):
+    for key in ('single-scan','position','move','move-relative','find-flakes','flake-results','focus-replay'):
         commands.add_parser(key)
     for name,help_text in [('doctor','Inspect installed dependencies and storage offline'),
                            ('serve','Run the local instrument owner on the microscope PC'),
