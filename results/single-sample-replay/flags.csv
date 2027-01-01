@@ -1,0 +1,53 @@
+n,caution,0
+3,clear,121
+3,insufficient positions,3
+3,unusable,88
+3,weak or boundary peak,2728
+5,clear,650
+5,flat_curve,297
+5,flat_curve|multiple_focus_peaks|nonconcave_peak,3
+5,flat_curve|multiple_focus_peaks|unstable_peak_fit,4
+5,flat_curve|nonconcave_peak,14
+5,flat_curve|peak_at_stack_boundary,188
+5,flat_curve|unstable_peak_fit,28
+5,insufficient positions,3
+5,insufficient_z_positions,2
+5,multiple_focus_peaks|unstable_peak_fit,1
+5,nonconcave_peak,10
+5,peak_at_stack_boundary,1268
+5,unstable_peak_fit,48
+5,unusable,87
+5,weak or boundary peak,1
+7,clear,706
+7,flat_curve,138
+7,flat_curve|multiple_focus_peaks,5
+7,flat_curve|multiple_focus_peaks|nonconcave_peak,4
+7,flat_curve|multiple_focus_peaks|unstable_peak_fit,6
+7,flat_curve|nonconcave_peak,6
+7,flat_curve|peak_at_stack_boundary,65
+7,flat_curve|unstable_peak_fit,21
+7,insufficient positions,2
+7,multiple_focus_peaks,7
+7,multiple_focus_peaks|nonconcave_peak,1
+7,multiple_focus_peaks|unstable_peak_fit,1
+7,nonconcave_peak,5
+7,peak_at_stack_boundary,766
+7,unstable_peak_fit,64
+7,unusable,57
+7,weak or boundary peak,1
+full,clear,322
+full,flat_curve,7
+full,flat_curve|multiple_focus_peaks,6
+full,flat_curve|multiple_focus_peaks|nonconcave_peak,1
+full,flat_curve|multiple_focus_peaks|unstable_peak_fit,2
+full,flat_curve|nonconcave_peak,1
+full,flat_curve|peak_at_stack_boundary,4
+full,flat_curve|unstable_peak_fit,2
+full,insufficient_z_positions,1
+full,multiple_focus_peaks,9
+full,multiple_focus_peaks|nonconcave_peak,2
+full,multiple_focus_peaks|unstable_peak_fit,5
+full,nonconcave_peak,2
+full,peak_at_stack_boundary,89
+full,unstable_peak_fit,26
+full,unusable,14

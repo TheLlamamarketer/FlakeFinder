@@ -1,0 +1,112 @@
+{
+  "source": "December 2 scene 16, mosaic20/run.json",
+  "journal_sha256": "6822583c6efaa1bf6b53797b36a5f33a1cf9a51d14842b4114e6075e652860ba",
+  "selection_mm": null,
+  "flat_sha256": "a5c45c13c5f9b28b996dac1e78107bd8fb68f024714591ed05537868d94c2a3b",
+  "profile": {
+    "material": "WSe2",
+    "substrate": "SiO2",
+    "thickness_nm": 90,
+    "acquisition": {
+      "objective": 20,
+      "scene": 16,
+      "processing": {
+        "exposure_bias": 1,
+        "scene": 16,
+        "brightness": 0,
+        "sharpness": 0,
+        "hue": 0,
+        "saturation": 0
+      },
+      "exposure_us": 16000,
+      "gain": 200,
+      "white_balance_rgb": [
+        322,
+        100,
+        98
+      ],
+      "illumination": "unfiltered current mounting",
+      "width": 2880,
+      "height": 2048
+    },
+    "references": {
+      "1L-like": [
+        -7.306038856506348,
+        4.498396873474121,
+        4.309254169464111
+      ],
+      "2L-like": [
+        -0.6690953373908997,
+        8.882128715515137,
+        1.8774865865707397
+      ]
+    },
+    "aperture_mm": null,
+    "flat": "regenerate using the reference replay",
+    "substrate_rgb": [
+      96,
+      91,
+      81
+    ],
+    "binning": 2,
+    "length": 5,
+    "width": 0,
+    "extended": true,
+    "diameter": 0,
+    "area": 0,
+    "threshold": 4,
+    "tolerance": 3.4641016151377544,
+    "opening": 5,
+    "min_pixels": 40,
+    "core_pixels": 12,
+    "sigma": 1.6,
+    "pixel_to_stage_um": null
+  },
+  "recorded": {
+    "exposure_mode": 2,
+    "exposure_us": 16000,
+    "gain": 200,
+    "mode": 1,
+    "color": 1,
+    "width": 2880,
+    "height": 2048,
+    "trigger_mode": 0,
+    "roi_left": 1,
+    "roi_top": 1,
+    "white_balance_rgb": [
+      322,
+      100,
+      98
+    ],
+    "processing": {
+      "exposure_bias": 1,
+      "scene": 16,
+      "brightness": 0,
+      "sharpness": 0,
+      "hue": 0,
+      "saturation": 0
+    },
+    "illumination": "unfiltered current mounting",
+    "gamma": null,
+    "objective": 20,
+    "scene": 16
+  },
+  "methods": [
+    "rgb"
+  ],
+  "pixel_to_stage_um": [
+    [
+      -0.23765144454798276,
+      0.011649580615097195
+    ],
+    [
+      0.009319664492077757,
+      0.2446411929170411
+    ]
+  ],
+  "fields": 620,
+  "assessed": 620,
+  "candidates": 7,
+  "seconds": 117.02515270000004,
+  "bytes_written": 15329126
+}
