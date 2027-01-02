@@ -30,6 +30,7 @@ OFFLINE_WORKFLOWS = {
 }
 
 LIVE_WORKFLOWS = {
+    'live-scan': ('flakefinder.workflows.attended_scan', None),
     'research-acquire': ('flakefinder.workflows.optical_research', None),
     'research-mosaic': ('flakefinder.workflows.research_mosaic', None),
     'research-init': ('flakefinder.workflows.research_mount', None),
@@ -116,7 +117,7 @@ def parser():
     root.add_argument('--session', dest='attached_session',
                       help='Attach a live experiment or optics survey to an existing session')
     commands=root.add_subparsers(dest='command',required=True)
-    for key in ('single-scan','position','move','move-relative','find-flakes','flake-results','focus-replay'):
+    for key in ('live-scan','single-scan','position','move','move-relative','find-flakes','flake-results','focus-replay'):
         commands.add_parser(key)
     for name,help_text in [('doctor','Inspect installed dependencies and storage offline'),
                            ('serve','Run the local instrument owner on the microscope PC'),
@@ -254,7 +255,7 @@ def main(argv=None, *, in_service=False):
         from importlib import import_module
         module, _ = LIVE_WORKFLOWS[command]
         return import_module(module).main(argv[1:])
-    if command in ("research-init", "research-mosaic", "research-acquire") and not any(
+    if command in ("live-scan", "research-init", "research-mosaic", "research-acquire") and not any(
             flag in argv for flag in ("--help", "-h")):
         import os
         import socket

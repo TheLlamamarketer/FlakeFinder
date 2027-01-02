@@ -1,5 +1,7 @@
 # Single-sample controls and replay
 
+[Attended instrument command, saved Z settings and first-field checks](attended_sample.md).
+
 From the checkout use `python -m flakefinder` or the Windows launcher `./ff.ps1`. The [archived replay](../results/single-sample-replay/README.md) includes one complete 20× scan and archived focus sweeps. Raw data and native output catalogues stay outside Git.
 
 ## Analyze and review
@@ -41,7 +43,7 @@ The imaging.adaptive autofocus callback accepts a requested Z and returns actual
 
 ## Positioning and commissioning
 
-The positioning CLI uses the live service and the manual viewer's stage worker. Only use on the instrument computer with exclusive controller ownership. Readback requires no mounting registration. Copy or save from the PyQt manual viewer using Go / save. Numerical input takes three comma-separated slots with blank axes held. The live viewer needs objective feedback and Z limits for Z travel. Manual XY needs no range or approval prompt at any magnification. Explicit XY limits remain optional. At 100x verify physical clearance. Z still uses its own limits. Replace capital placeholders with values established at the instrument.
+The positioning CLI uses the live service and the manual viewer's stage worker. Only use on the instrument computer with exclusive controller ownership. Readback requires no mounting registration. Copy or save from the PyQt manual viewer using Go / save. Numerical input takes three comma-separated slots with blank axes held. The live viewer needs objective feedback and Z limits for Z travel. Manual XY needs no range or approval prompt at any magnification. Explicit XY limits remain optional. At 100x verify physical clearance. Z reuses the saved setup interval after position --remember-z --z-bounds LOW HIGH. Replace capital placeholders with values established at the instrument.
 
 ```text
 ff position --save start

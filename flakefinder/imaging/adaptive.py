@@ -109,14 +109,14 @@ def decide(samples,reverse_peak=None,tolerance=.5):
 
 
 def autofocus(read, surface, xy, bounds, *, mode='fast', step=.5, metric='log1',
-              current=None, boundary=None, reverse_peak=None, scorer=quality):
+              current=None, boundary=None, reverse_peak=None, scorer=quality, recovery_steps=4):
     """read(requested_um) returns (actual_um, pixels), or None for absent measurements."""
     prediction=surface.predict(*xy)
     center=prediction['z_um']
     if mode=='predict':
         return dict(prediction=prediction,accepted=False,images=0)
     lo,hi=bounds
-    if step<=0 or not np.isfinite([lo,hi,step]).all() or lo>=hi:
+    if not 3<=recovery_steps<=32 or step<=0 or not np.isfinite([lo,hi,step]).all() or lo>=hi:
         raise ValueError('Invalid focus window')
     if mode=='assess':
         if current is None or not lo<=current<=hi:
@@ -148,7 +148,7 @@ def autofocus(read, surface, xy, bounds, *, mode='fast', step=.5, metric='log1',
     started=perf_counter()
     result=visit(targets)
     if mode=='recover' and not result['accepted']:
-        result=visit(center+step*np.array([-4,-3,3,4]))
+        result=visit(center+step*np.r_[np.arange(-recovery_steps,-2),np.arange(3,recovery_steps+1)])
     result['seconds']=perf_counter()-started
     result['attempted']=len(samples)
     result['images']=sum(len(s)<3 or s[-1]!='unrecorded' for s in samples)

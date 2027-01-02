@@ -3,6 +3,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 import json
+import time
 from pathlib import Path
 from time import perf_counter
 from types import SimpleNamespace
@@ -13,7 +14,7 @@ import numpy as np
 from flakefinder.detection.inbox import FieldQueue
 from flakefinder.detection.catalogue import fields,load_profile,analyze,register,overview,save_table
 from flakefinder.detection.overlap import union_masks
-from flakefinder.imaging.adaptive import Surface,autofocus
+from flakefinder.imaging.adaptive import Surface,autofocus,quality
 from flakefinder.imaging.images import write_tiff
 from .predicted_raster import grid
 
@@ -85,16 +86,26 @@ def instrument(sites,matrix,*,stage,focus,camera,verify,translate,metadata,ident
         if not window[0]<=z<=window[1]:
             raise ValueError('Outside the objective focus window')
         verify()
+        from flakefinder.calibration.map_recipe import snapped_z
+        z=snapped_z(z,window)
         focus.check(z)
+        before=getattr(source,'before_focus',None)
+        if before is not None:
+            before(z)
         focus.move(z,expected_z=ctx['z_um'])
-        pose=fresh_pose(stage,focus,verify)
-        if (abs(pose['z_um']-z)>.02 or pose['stage_rotation_deg']!=ctx['stage_rotation_deg'] or
+        # The pre-command pose is no longer the expected pose once the command succeeds.
+        expected=dict(ctx,z_um=z)
+        pose=fresh_pose(stage,focus,lambda:verify(expected))
+        if (abs(pose['z_um']-z)>.02 or not np.isfinite([pose['z_um'],*pose['stage_mm'],pose['stage_rotation_deg']]).all() or
+                pose['stage_rotation_unit_code']!=ctx['stage_rotation_unit_code'] or
+                abs(pose['stage_rotation_deg']-ctx['stage_rotation_deg'])>.02 or
                 np.max(abs(np.subtract(pose['stage_mm'],ctx['stage_mm'])))>.0005):
             raise RuntimeError('Pose changed. Stop and inspect readbacks')
         ctx.update(pose)
-        frame=camera()
-        return pose['z_um'],frame.pixels
-    return Source(sites,matrix,begin,capture,capture,metadata,identity,live=True)
+        frame=camera(ctx)
+        return pose['z_um'],frame[0]
+    source=Source(sites,matrix,begin,capture,capture,metadata,identity,live=True)
+    return source
 
 
 def simulation():
@@ -124,15 +135,14 @@ def persist(out,name,value):
 
 
 def scan(source,out,*,profile='generic',seed=50.,window=(45.,55.),step=.5,model='local',
-         frequency=1,anchors=3,policy='skip',stop=lambda:False,paused=lambda:False,attended=False):
+         frequency=1,anchors=1,policy='skip',metric='tenengrad',recovery_steps=4,quality_ratio=.6,stop=lambda:False,paused=lambda:False,attended=False):
     """begin returns a field handle. read and land return measured Z and a stable native RGB array."""
     if source.live and not attended:
         raise PermissionError('Use the instrument owner for attended acquisition')
     if source.live and (source.simulated or hasattr(source,'recording')):
         raise ValueError('Conflicting source modes')
-    import time
     from collections import deque
-    if frequency<0 or policy not in ('skip','record','stop'):
+    if not 0<quality_ratio<=1 or not 3<=recovery_steps<=32 or frequency<0 or policy not in ('skip','record','stop'):
         raise ValueError('Choose a valid cadence and field policy')
     cfg=load_profile(profile)
     gain=np.load(Path(profile).parent/cfg.flat) if cfg.flat else None
@@ -150,14 +160,18 @@ def scan(source,out,*,profile='generic',seed=50.,window=(45.,55.),step=.5,model=
     archived=hasattr(source,'recording')
     if not archived and (step<=0 or not np.isfinite([seed,*window,step]).all() or not window[0]<=seed<=window[1]):
         raise ValueError('Check initial focus and measurable Z window before beginning')
+    if not archived and anchors<1:
+        raise ValueError('Provide an initial focus anchor')
     order=list(range(len(source.sites))) if archived else distributed(source.sites,anchors)
     config=dict(identity=source.identity,sites=source.sites,metadata=source.metadata,
                 flat_hash=None if gain is None else hashlib.sha256(gain.tobytes()).hexdigest(),profile=vars(cfg),seed=seed,window=window,step=step,
                 mode='archive' if archived else ('simulation' if source.simulated else 'attended'),
-                model=model,frequency=frequency,anchors=anchors,policy=policy,matrix=matrix.tolist())
+                model=model,frequency=frequency,anchors=anchors,policy=policy,metric=metric,recovery_steps=recovery_steps,quality_ratio=quality_ratio,matrix=matrix.tolist())
     state=out/'config.json'
     if not state.exists() and (any(out.glob('site-*')) or (out/'summary.json').exists()):
         raise ValueError('Choose an empty scan folder')
+    if source.live and state.exists():
+        raise ValueError('Never auto-resume a physical scan after a fault. Choose a new run.')
     if state.exists() and json.loads(state.read_bytes())!=json.loads(json.dumps(config)):
         raise ValueError('Resume requires identical scan settings and source')
     persist(out,'config',config)
@@ -169,6 +183,7 @@ def scan(source,out,*,profile='generic',seed=50.,window=(45.,55.),step=.5,model=
     work=deque()
     writes={}
     started=perf_counter()
+    trusted=[]
     if (out/'summary.json').exists():
         (out/'summary.json').replace(out/'previous-summary.json')
 
@@ -181,19 +196,25 @@ def scan(source,out,*,profile='generic',seed=50.,window=(45.,55.),step=.5,model=
                 future.result()
                 persist(out,f'site-{index}',reading)
             from flakefinder.imaging.images import read_image
-            group[0].pixels=read_image(group[0].path)
+            for frame in group:
+                frame.pixels=read_image(frame.path)
         return analyze(index,group,getattr(source,'recording',None),cfg,matrix,source.metadata,gain,['rgb'],None)
 
     def publish(i,item):
         info,items,thumb,mask=item
         reading=json.loads((out/f'site-{i}.json').read_bytes())
         info['focus']=reading['focus']
+        info['products']=reading.get('products',[])
+        info['quality_issue']=reading.get('quality_issue')
         info['xy_stage_mm']=reading['xy']
         info['focus_state']=('recorded' if archived else 'measured' if reading['focus']['accepted']
                              else 'predicted' if reading['z'] is not None else 'unassessed')
+        if reading.get('quality_issue') or (not archived and not reading['focus']['accepted'] and
+                reading['focus'].get('trigger')!='prediction'):
+            info['focus_state']='uncertain'
         if 'focus' in info:
             info['measured_z_um']=reading['z']
-        if not archived and not reading['focus']['accepted']:
+        if not archived and info['focus_state']=='uncertain':
             for row in items:
                 row['review_only']=True
         for row in items:
@@ -227,6 +248,8 @@ def scan(source,out,*,profile='generic',seed=50.,window=(45.,55.),step=.5,model=
         pass
 
     def checkpoint():
+        if source.live:
+            source.checkpoint()
         while paused() and not stop():
             collect()
             time.sleep(.05)
@@ -238,6 +261,9 @@ def scan(source,out,*,profile='generic',seed=50.,window=(45.,55.),step=.5,model=
     try:
         for index,i in enumerate(order):
             checkpoint()
+            for future,_ in list(writes.values()):
+                if future.done():
+                    future.result()
             collect(len(work)>=3)
             xy=source.sites[i]
             key=f'site-{i}'
@@ -250,24 +276,47 @@ def scan(source,out,*,profile='generic',seed=50.,window=(45.,55.),step=.5,model=
                 xy=entry['xy']
                 if xy is not None:
                     surface.observe(*xy,entry['focus'])
+                    if entry['focus']['accepted'] and entry.get('landing_quality'):
+                        trusted.append(entry['landing_quality'])
             elif archived:
                 entry=dict(index=i,xy=xy,z=source.groups[i][0].z_um,focus=dict(accepted=False,flags=['recorded height only']))
             else:
                 ctx=source.begin(i,xy)
                 if source.live:
                     xy=list(ctx['stage_mm'])
+                    source.delivery.trace=[]
+                    source.delivery.kind='focus'
                 def read(z):
                     checkpoint()
+                    if source.live:
+                        from flakefinder.calibration.map_recipe import snapped_z
+                        z=snapped_z(z,window)
                     return source.read(ctx,z)
                 mode='recover' if index<anchors or (frequency and index%frequency==0) else 'predict'
-                focus=autofocus(read,surface,xy,window,mode=mode,step=step,metric='tenengrad')
+                trigger='scheduled' if mode=='recover' else 'prediction'
+                assessment=None
+                if mode=='predict':
+                    predicted=surface.predict(*xy)['z_um']
+                    probe=read(predicted) if predicted is not None and window[0]<=predicted<=window[1] else None
+                    value,reason=quality(probe[1],metric) if probe is not None else (None,'missing prediction or frame')
+                    threshold=float(np.median(trusted[-5:])*quality_ratio) if trusted else None
+                    assessment=dict(z_um=probe[0] if probe else None,value=value,reason=reason,threshold=threshold)
+                    if value is None or threshold is None or value<threshold:
+                        mode='recover'
+                        trigger=reason or ('no reference' if threshold is None else 'quality drop')
+                focus=autofocus(read,surface,xy,window,mode=mode,step=step,metric=metric,recovery_steps=recovery_steps)
+                focus.update(trigger=trigger,assessment=assessment)
                 if focus['accepted']:
                     # Readback and durable storage must both succeed before publishing the anchor.
                     surface.history.pop()
                 if not focus['accepted'] and mode!='predict' and policy=='record':
                     focus['review_only']=True
                 landing=focus.get('z_um') if focus['accepted'] else focus['prediction']['z_um']
+                if mode=='predict' and assessment and assessment['z_um'] is not None:
+                    landing=assessment['z_um']
                 entry=dict(index=i,xy=xy,z=None,focus=focus)
+                if source.live:
+                    entry['captures']=source.delivery.trace
                 if not focus['accepted'] and mode!='predict' and policy=='stop':
                     persist(out,'failed',entry)
                     raise RuntimeError('Focus rejected. Inspect failed.json')
@@ -275,6 +324,11 @@ def scan(source,out,*,profile='generic',seed=50.,window=(45.,55.),step=.5,model=
                     if not window[0]<=landing<=window[1]:
                         raise ValueError('Landing outside focus window')
                     checkpoint()
+                    if source.live:
+                        from flakefinder.calibration.map_recipe import snapped_z
+                        entry['requested_z_um']=float(landing)
+                        landing=snapped_z(landing,window)
+                        source.delivery.kind='landing'
                     final=source.land(ctx,landing)
                     if final is None and focus['accepted']:
                         focus['accepted']=False
@@ -284,14 +338,38 @@ def scan(source,out,*,profile='generic',seed=50.,window=(45.,55.),step=.5,model=
                         if not np.isfinite(actual) or abs(actual-landing)>.02:
                             raise RuntimeError('Focus landing mismatch')
                         entry['z']=float(actual)
+                        score,issue=quality(image,metric)
+                        entry['landing_quality']=score
+                        entry['quality_issue']=issue
+                        if score is None or (trusted and score<quality_ratio*np.median(trusted[-5:])):
+                            focus['accepted']=False
+                            entry['quality_issue']=issue or 'weak final focus'
+                            focus['flags'].append(entry['quality_issue'])
+                            if policy=='stop':
+                                persist(out,'failed',entry)
+                                raise RuntimeError('Landing image rejected. Inspect failed.json')
+                        if focus['accepted']:
+                            trusted.append(score)
                         if focus['accepted']:
                             focus['estimate_um']=focus['z_um']
                             focus['z_um']=float(actual)
                         entry['file']=f"{key}-{time.time_ns()}.tif"
                         path=out/entry['file']
-                        writes[i]=(saved.submit(write_tiff,path,image.copy(),zstd_level=source.metadata.get('zstd_level')),entry)
+                        if source.live:
+                            entry['products']=[]
+                            # The SDK may recycle buffers. Delivery already owns stable copies.
+                            entry['file']=None
+                            future=saved.submit(store_landing,out,key,entry,source.delivery.frames,source.metadata)
+                        else:
+                            future=saved.submit(write_tiff,path,image.copy(),zstd_level=source.metadata.get('zstd_level'))
+                        writes[i]=(future,entry)
             if archived:
                 group=source.begin(i,xy)
+            elif source.live and i in writes:
+                writes[i][0].result()
+                group=[SimpleNamespace(path=out/item['file'],index=j,xy_mm=xy,z_um=entry['z'],
+                                       metadata=item['metadata']) for j,item in enumerate(entry['products'])]
+                surface.observe(*xy,entry['focus'])
             elif entry.get('file'):
                 path=out/entry['file']
                 if not marker.exists():
@@ -323,6 +401,18 @@ def scan(source,out,*,profile='generic',seed=50.,window=(45.,55.),step=.5,model=
         result['views']=sorted(result['views'])
     for name,records in [('fields',reports),('observations',rows),('candidates',merged),('revisits',merged)]:
         save_table(out,name,records)
+    if source.live:
+        # Keep the acquisition journal independently replayable, including skipped sites.
+        tiles=[]
+        for r in reports:
+            site=json.loads((out/f"site-{r['field']}.json").read_bytes())
+            assets=site.get('products',[])
+            tiles.append(dict(id=str(r['field']),actual=dict(stage_mm=site['xy'],z_um=site['z']),
+                              images=[v['file'] for v in assets],frames=[v['metadata'] for v in assets],
+                              focus_state=r['focus_state']))
+        persist(out,'run',dict(status=status,tiles=tiles,mounting_id=source.metadata['mounting']['id'],
+                plan=dict(pixel_to_stage_um=matrix.tolist(),profile=source.metadata,
+                          recipe=dict(objective=source.metadata.get('objective')))))
     summary=dict(status=status,source=source.identity,fields=len(source.sites),completed=len(reports),
                  assessed=len(thumbs),unassessed=[i for i in order if not any(r['field']==i and r['frames'] for r in reports)],
                  mounting=source.metadata.get('mounting'),
@@ -330,6 +420,30 @@ def scan(source,out,*,profile='generic',seed=50.,window=(45.,55.),step=.5,model=
     persist(out,'summary',summary)
     print({k:v for k,v in summary.items() if k!='profile'})
     return summary
+
+
+def store_landing(folder,key,entry,frames,meta):
+    from .predicted_raster import save_scan_tile
+    names,settings,averaging=save_scan_tile(folder,frames,dict(average=len(frames)==2,
+            zstd_level=meta['zstd_level']),stem=f'{key}-{time.time_ns()}')
+    entry['products']=[dict(file=name,metadata=setting) for name,setting in zip(names,settings,strict=True)]
+    entry['storage']=averaging
+    entry['file']=names[0]
+
+
+def controls(p):
+    p.add_argument('--frequency',type=int,default=1)
+    p.add_argument('--model',choices=['constant','global','local','triangle'],default='local')
+    p.add_argument('--policy',choices=['skip','record','stop'],default='skip')
+    p.add_argument('--metric',choices=['tenengrad','log1','log2','log4','R','G','B','fft'],default='tenengrad')
+    p.add_argument('--anchors',type=int,default=1)
+    p.add_argument('--step',type=float,default=.5)
+    p.add_argument('--recovery-steps',type=int,choices=range(3,33),default=4)
+    p.add_argument('--quality-ratio',type=float,default=.6)
+
+
+def settings(args):
+    return {k:getattr(args,k) for k in ('frequency','anchors','model','step','policy','metric','recovery_steps','quality_ratio')}
 
 
 def main(argv=None):
@@ -340,9 +454,7 @@ def main(argv=None):
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--profile',default='generic')
     p.add_argument('--area',type=json.loads,help='Simulation XY polygon or opposite corners in mm')
-    p.add_argument('--frequency',type=int,default=1)
-    p.add_argument('--model',choices=['constant','global','local','triangle'],default='local')
-    p.add_argument('--policy',choices=['skip','record','stop'],default='skip')
+    controls(p)
     args=p.parse_args(argv)
     cv2.setNumThreads(1)
     source=simulation() if args.simulate else recorded(args.replay)
@@ -352,4 +464,4 @@ def main(argv=None):
         source.sites=rectangle(args.area,source.matrix,[256,192])
     events=args.output/'CANCEL'
     scan(source,args.output,profile=args.profile,stop=events.exists,paused=(args.output/'PAUSE').exists,
-         frequency=args.frequency,model=args.model,policy=args.policy)
+         **settings(args))
