@@ -174,9 +174,9 @@ def worker(connection, config):
             if action != 'read':
                 axis, value = action
                 try:
-                    if motion_fault or axis not in ('x','y','z','z_target','objective','rotation','direct'):
+                    if motion_fault or axis not in ('x','y','z','z_target','objective','rotation','direct','iris'):
                         raise RuntimeError('Jog disabled after a fault or invalid request')
-                    if axis not in ('z_target','objective','rotation','direct') and value not in (-1, 1):
+                    if axis not in ('z_target','objective','rotation','direct','iris') and value not in (-1, 1):
                         raise RuntimeError('Jog disabled after a fault or invalid request')
                     if config.get('stored_scope') and axis in ('z','z_target','direct'):
                         uses_z=axis!='direct' or 'z_um' in value.get('axes',{}) or (value.get('return_name') and value.get('only')!='xy')
@@ -190,6 +190,17 @@ def worker(connection, config):
                     if axis == 'direct':
                         from flakefinder.positioning import execute
                         result['move'] = dict(axis=axis, **execute(xy,z,config,value))
+                    elif axis == 'iris':
+                        from flakefinder.hardware.optics import set_aperture
+                        mm,pose,slot,folder=value
+                        if (not config.get('record_optics') or xy is None or z is None
+                                or config['xy_port'].upper()!='COM7' or config['xy_baud']!=9600
+                                or slots.get(slot) not in (20,50)):
+                            raise RuntimeError('Restore standard controllers and 20x/50x brightfield feedback')
+                        folder.mkdir()
+                        set_aperture(folder,mm,expected_pose=pose,expected_objective=slots[slot],
+                                     controllers=(z,xy),expected_slot=slot)
+                        result['move']=dict(axis='iris',target=mm,actual=mm)
                     elif axis == 'objective':
                         if nose is None:
                             raise RuntimeError('Objective selection unavailable')
@@ -243,7 +254,7 @@ def worker(connection, config):
                             raise RuntimeError('XY jog unavailable')
                         else:
                             start, target, actual = jog_xy(xy, 'xy'.index(axis), value*config['xy_step'], config['xy_bounds'])
-                    if axis not in ('objective','direct'):
+                    if axis not in ('objective','direct','iris'):
                         result['move'] = {'axis': axis, 'start': start, 'target': target, 'actual': actual}
                 except Exception as exc:
                     motion_fault = True
@@ -273,6 +284,11 @@ def worker(connection, config):
                     motion_fault = True
             if config.get('record_optics') and result['objective_slot'] is not None and result['z'] is not None:
                 result['optics'] = imaging_optics(z.owner)
+                try:
+                    from flakefinder.hardware.optics import aperture_limits
+                    result['iris_limits']=aperture_limits(z.owner)
+                except Exception as exc:
+                    result['errors']['iris']=str(exc)
             if config.get('auto_limits') and z is not None:
                 from flakefinder.stage_settings import context,load
                 scope=None
@@ -369,6 +385,14 @@ class StageMonitor:
         return rotation_bounds_for(self.config, code)
 
     def ready(self, axis):
+        if axis == 'iris':
+            r=self.latest
+            return bool(self.ready('direct') and r.get('iris_limits') and r.get('xy') is not None
+                        and r.get('z') is not None and r.get('rotation_native') is not None
+                        and r.get('rotary_dim_code') in (2,3)
+                        and r.get('objective_slots',{}).get(r.get('objective_slot')) in (20,50)
+                        and (r.get('optics') or {}).get('observation_mode')==1
+                        and self.config['xy_port'].upper()=='COM7' and self.config['xy_baud']==9600)
         if axis == 'direct':
             return bool(self.latest and not self.latest['motion_fault'] and self.process.is_alive()
                         and time.monotonic()-self.latest['sampled_monotonic_s'] < 2.)
@@ -462,7 +486,9 @@ class StageMonitor:
     def send(self, action, now):
         if isinstance(action,tuple):
             axis, value = action
-            if axis == 'objective':
+            if axis=='iris':
+                details=dict(opening_mm=value[0],slot=value[2],directory=str(value[3]))
+            elif axis == 'objective':
                 details = dict(zip(('source_slot','target_slot','confirmed_z_um'),value))
             elif axis == 'rotation':
                 details = dict(zip(('rotary_target','initial_xyr','initial_z_um','rotary_dim_code'),value))

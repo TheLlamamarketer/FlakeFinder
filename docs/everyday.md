@@ -36,6 +36,8 @@ Absolute XY is in mm. Relative offsets and Z are in micrometres. For saved retur
 
 Autofocus defaults to log1, the existing LoG energy at sigma 1 pixel. The adaptive controller scores textured tiles, starting with five positions around feedback Z. It extends a rejected peak within the recovery interval. Use --metric tenengrad for comparison, --roi X Y WIDTH HEIGHT for native pixels, --diagnostic for the full local curve and --return-start to restore starting Z after assessment. The frame total includes the initial settings frame. Rejected curves return to start. Hardware or delivery faults interrupt movement. Inspect feedback before resuming. In the viewer, Autofocus uses the selected metric, temporarily releases preview and stage ownership, then reconnects. Return + autofocus requires successful arrival.
 
+The Qt viewer starts with native camera RGB. WSe2 and loaded contrast presets affect the display only. Click the feature of interest before Autofocus to use the displayed ROI. Without a click the search scores the whole frame. For the standard stage connection, choose a measured iris opening from the optical controls at 20x or 50x in brightfield. The stage worker checks readback and logs the change in the viewer directory. Check exposure after changing the opening.
+
 ## Scan after positioning
 
 ~~~powershell

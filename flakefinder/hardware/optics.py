@@ -150,7 +150,7 @@ def aperture_limits(owner):
     return lo / 10, hi / 10
 
 
-def set_aperture(directory, target_mm, *, expected_pose=None, expected_objective=50):
+def set_aperture(directory, target_mm, *, expected_pose=None, expected_objective=50, controllers=None, expected_slot=None):
     import pythoncom
     from types import SimpleNamespace
     from flakefinder.calibration.config import MotionSettings
@@ -178,7 +178,13 @@ def set_aperture(directory, target_mm, *, expected_pose=None, expected_objective
             'success': 'Target readback agrees and the pose and optical state remain fixed',
             'failure': 'Stop the sequence and inspect the saved readbacks',
         }
-    with real_z(SimpleNamespace(), connect=True) as z, TangoXY(MotionSettings()) as xy:
+    from contextlib import ExitStack
+    with ExitStack() as stack:
+        if controllers is None:
+            z=stack.enter_context(real_z(SimpleNamespace(),connect=True))
+            xy=stack.enter_context(TangoXY(MotionSettings()))
+        else:
+            z,xy=controllers
         owner = z.owner
         aperture = owner.EpiApertureStop
 
@@ -202,6 +208,8 @@ def set_aperture(directory, target_mm, *, expected_pose=None, expected_objective
             before = read_state()
             journal['before'] = before
             write_json(journal_path, journal)
+            if expected_slot is not None and before['objective'][0]!=expected_slot:
+                raise RuntimeError('Objective changed before iris command. Refresh optical feedback.')
             if expected_pose is not None:
                 check_pose(before, expected_pose)
             if (before['mounted'] != 1 or before['mode'] != 1 or before['objective'][1] != expected_objective

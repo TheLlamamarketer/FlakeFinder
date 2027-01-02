@@ -446,6 +446,7 @@ def test_viewer_releases_preview_before_focus(rig,monkeypatch):
     hw,_=rig
     hw.z=53.
     viewer=Mock()
+    viewer.focus_roi=(10,10,200,160)
     viewer.args.z_bounds=(45,55)
     viewer.stage.config={'auto_limits':False}
     viewer.process.exitcode=0
@@ -462,3 +463,29 @@ def test_viewer_releases_preview_before_focus(rig,monkeypatch):
     assert viewer.evidence.log.call_args.kwargs['accepted']
     assert viewer.evidence.log.call_args.kwargs['final_um']==hw.z
     viewer.timer.start.assert_called_once()
+
+
+def test_iris_requires_measured_brightfield():
+    from unittest.mock import Mock
+    from time import monotonic
+    from flakefinder.ui.viewer_stage import StageMonitor
+    monitor=object.__new__(StageMonitor)
+    monitor.process=Mock()
+    monitor.config=dict(xy_port='COM7',xy_baud=9600)
+    r=monitor.latest=dict(xy=[1,2],z=51,objective_slot=2,objective_slots={2:50},
+                          rotation_native=0,rotary_dim_code=3,motion_fault=False,
+                          sampled_monotonic_s=monotonic(),iris_limits=(1.2,8.5),
+                          optics={'observation_mode':1})
+    assert monitor.ready('iris')
+    r['objective_slots'][2]=100
+    assert not monitor.ready('iris')
+    r['objective_slots'][2]=20
+    assert monitor.ready('iris')
+    r['optics']['observation_mode']=2
+    assert not monitor.ready('iris')
+    r['optics']['observation_mode']=1
+    r['iris_limits']=None
+    assert not monitor.ready('iris')
+    r['iris_limits']=(1.2,8.5)
+    r['sampled_monotonic_s']-=3
+    assert not monitor.ready('iris')

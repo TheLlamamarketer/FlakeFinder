@@ -100,7 +100,7 @@ class Preview(QWidget):
         super().__init__()
         self.pixels = self.bounds = None
         self.native_pixels = False
-        self.color_table = WSE2_PREVIEW_RGB
+        self.color_table = None
         self.loaded_table = None
         self.angle = 0.
         self.setMinimumSize(300, 220)
@@ -114,7 +114,7 @@ class Preview(QWidget):
         self.repaint()
 
     def set_preview_color(self, preset):
-        self.color_table = (WSE2_PREVIEW_RGB,None,self.loaded_table)[preset]
+        self.color_table = (None,WSE2_PREVIEW_RGB,self.loaded_table)[preset]
         self.update()
 
     def image_rects(self):
@@ -445,9 +445,9 @@ class Viewer(QWidget):
         self.zoom.toggled.connect(self.render)
         layout.addWidget(self.zoom)
         self.preview_color = QComboBox()
-        self.preview_color.addItems(["WSe₂ on 90 nm oxide", "Native camera RGB"])
+        self.preview_color.addItems(["Native camera RGB", "WSe₂ on 90 nm oxide"])
         self.preview_color.setAccessibleName("Preview color")
-        self.preview_color.setToolTip("Match the 8.5 mm WSe₂ reference color in the preview. Saved images keep their camera RGB.")
+        self.preview_color.setToolTip("Optional preset matches the 8.5 mm WSe₂ reference color in the preview. Saved images keep their camera RGB.")
         self.preview_color.currentIndexChanged.connect(self.preview.set_preview_color)
         layout.addWidget(self.preview_color)
         layout.addWidget(button("Load contrast preset…",self.load_contrast_preset))
@@ -556,7 +556,9 @@ class Viewer(QWidget):
         self.stage_reconnect_button = button("Reconnect stage", self.reconnect_stage, enabled=False)
         stage_actions.addWidget(self.rotation_button)
         stage_actions.addWidget(self.stage_reconnect_button)
-        stage_actions.addWidget(button("Autofocus", self.request_focus))
+        self.autofocus_button = button("Autofocus", self.request_focus)
+        self.autofocus_button.setToolTip("Click a feature to focus its ROI, or use the full frame. An accepted peak stays in focus.")
+        stage_actions.addWidget(self.autofocus_button)
         stage_actions.addWidget(button("Go / save", self.direct_position))
         stage_actions.addWidget(button("Stop", self.stop_direct))
         layout.addLayout(stage_actions)
@@ -575,9 +577,15 @@ class Viewer(QWidget):
         layout.addWidget(self.objective_selector)
         self.optics_text = label("Waiting for optical readback", muted=True, wrap=True)
         self.optics_text.setToolTip(
-            "Use the microscope controls or the existing ff.cmd aperture and illumination commands to change these settings."
+            "Measured optical settings. Choose an iris opening below in 20x or 50x brightfield."
         )
         layout.addWidget(self.optics_text)
+        self.iris = QComboBox()
+        self.iris.setAccessibleName("Iris opening in mm")
+        self.iris.setPlaceholderText("Iris (mm)")
+        self.iris.setEnabled(False)
+        self.iris.activated.connect(self.select_iris)
+        layout.addWidget(self.iris)
 
     def start(self):
         self.reconnect()
@@ -606,6 +614,7 @@ class Viewer(QWidget):
             self.stage.cancel.set()
             self.stage_text.setText("Cancel requested after current increment. Use controller stop for active travel.")
 
+    focus_roi = None
     focus_pending = False
     focus_after_move = False
 
@@ -617,6 +626,10 @@ class Viewer(QWidget):
         if self.args.xy_port.upper()!='COM7' or self.args.xy_baud!=9600:
             self.message.setText("Use the standard microscope stage port for autofocus.")
             return
+        self.focus_roi = None
+        if self.center is not None:
+            x,y,right,bottom = roi_bounds(self.frame.pixels.shape,self.center,self.args.roi_size)
+            self.focus_roi = (x,y,right-x,bottom-y)
         self.focus_pending = True
         self.reconnect()
 
@@ -634,7 +647,7 @@ class Viewer(QWidget):
             with mosaic.research.instruments(None,with_camera=True,with_xy=True) as owned:
                 bounds = None if self.stage_automatic_limits else self.args.z_bounds
                 report = focus_here(*owned[:4],z_bounds=bounds,
-                                    metric=self.metric.currentText())
+                                    metric=self.metric.currentText(),roi=self.focus_roi)
             self.evidence.log("Autofocus", **report)
             self.message.setText(f"Focus {report['final_um']:.2f} um, {report['frames']} frames, "
                                  f"{report['elapsed_s']:.1f} s. {report['flags']}")
@@ -713,6 +726,23 @@ class Viewer(QWidget):
             self.focus_after_move = action == "Return + autofocus"
         except (ValueError, OSError) as exc:
             QMessageBox.warning(self, "Position", str(exc))
+
+    def select_iris(self, index):
+        reading = self.stage.latest
+        mm = self.iris.itemData(index)
+        self.iris.setCurrentIndex(-1)
+        if mm is None or not reading or not self.stage.ready('iris'):
+            self.message.setText("Wait for stable brightfield and XYZ feedback at 20x or 50x.")
+            return
+        pose = dict(stage_mm=reading['xy'],z_um=reading['z'],
+                    stage_rotation_deg=reading['rotation_native'],
+                    stage_rotation_unit_code=reading['rotary_dim_code'])
+        folder = self.directory / f"iris-{time.monotonic_ns()}"
+        if self.stage.queue_move('iris',(mm,pose,reading['objective_slot'],folder),self.camera_live()):
+            self.iris.setEnabled(False)
+            self.message.setText(f"Setting iris to {mm:g} mm")
+        else:
+            self.message.setText("Wait for an idle stage and live preview.")
 
     def request_rotation(self):
         if not self.camera_live() or self.stage.queued_jog or isinstance(self.stage.pending, tuple):
@@ -1235,6 +1265,12 @@ class Viewer(QWidget):
                 self.set_z_slider_range(self.args)
             self.observe_objective(current)
             move = current.get("move")
+            if move and move["axis"]=="iris":
+                if move.get('error'):
+                    self.message.setText(f"Iris stopped: {move['error']}")
+                else:
+                    self.reset_focus()
+                    self.message.setText(f"Iris verified at {move['actual']:g} mm")
             if move and move["axis"]=="direct" and self.focus_after_move is True:
                 self.focus_after_move = False
                 if move.get("actual") and not move.get("error") and not current.get('motion_fault'):
@@ -1294,6 +1330,16 @@ class Viewer(QWidget):
         else:
             text = "Mode and aperture readback unavailable"
         self.optics_text.setText(text)
+        limits = reading.get('iris_limits')
+        if limits and limits != getattr(self,'iris_limits',None):
+            self.iris_limits = limits
+            self.iris.clear()
+            for code in range(round(10*limits[0]),round(10*limits[1])+1):
+                self.iris.addItem(f"{code/10:.1f} mm",code/10)
+        if optics:
+            self.iris.setCurrentIndex(self.iris.findData(optics['aperture_mm']))
+        self.iris.setEnabled(bool(limits and self.stage.ready('iris') and self.camera_live()
+                                  and not self.stage.queued_jog and not isinstance(self.stage.pending,tuple)))
 
     def update_z_feedback(self, live, reading):
         bounds = self.args.z_bounds
