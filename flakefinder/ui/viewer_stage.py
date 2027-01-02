@@ -35,8 +35,18 @@ def options(args, *, default_z=False):
     if objective_switch and backend == 'opencv':
         raise ValueError('Objective selection requires the PyQt6 viewer')
     xyz = getattr(args, 'xyz', False)
+    stored_scope=None
     xy_bounds = args.xy_bounds if jog else None
     z_bounds = getattr(args, 'z_bounds', None)
+    if default_z and not z_bounds:
+        from flakefinder.stage_settings import SETTINGS
+        if SETTINGS.is_file():
+            from flakefinder.stage_settings import load
+            import json
+            scope=json.loads(SETTINGS.read_bytes())['context']
+            if scope.get('port')==args.xy_port.upper():
+                z_bounds=load(scope)
+                stored_scope=scope
     if not (default_z or jog or objective_switch or xyz or z_bounds or r_bounds):
         return None
     if jog and not (xy_bounds or z_bounds or default_z):
@@ -53,7 +63,7 @@ def options(args, *, default_z=False):
         scale = NIKON_Z_UNITS_PER_UM
         if not .05 <= args.z_step_um <= 1 or abs(round(args.z_step_um*scale)/scale-args.z_step_um) > .02:
             raise ValueError('Z jog must be 0.05..1 um and representable at the verified command scale')
-    return {'manual_xy':bool(default_z and jog), 'xy_port': args.xy_port, 'xy_baud': args.xy_baud,
+    return {'stored_scope':stored_scope,'manual_xy':bool(default_z and jog), 'xy_port': args.xy_port, 'xy_baud': args.xy_baud,
             'xy_bounds': xy_bounds, 'z_bounds': z_bounds,
             'xy_step': args.xy_step_mm, 'z_step': args.z_step_um,
             'scale': NIKON_Z_UNITS_PER_UM, 'objective_switch': objective_switch,
@@ -177,6 +187,15 @@ def worker(connection, config):
                         raise RuntimeError('Jog disabled after a fault or invalid request')
                     if axis not in ('z_target','objective','rotation','direct') and value not in (-1, 1):
                         raise RuntimeError('Jog disabled after a fault or invalid request')
+                    if config.get('stored_scope') and axis in ('z','z_target','direct'):
+                        uses_z=axis!='direct' or 'z_um' in value.get('axes',{}) or value.get('return_name')
+                        if uses_z:
+                            from flakefinder.stage_settings import context,load
+                            code=xy.rotation_unit_code()
+                            slot=read_property(nose,'Position')
+                            actual_scope=context(config,slot,xy.axes_native(3)[2],code)
+                            if actual_scope!=config['stored_scope'] or load(actual_scope)!=config['z_bounds']:
+                                raise RuntimeError('Objective, rotation or stored clearance changed. Reopen controls.')
                     if axis == 'direct':
                         from flakefinder.positioning import execute
                         result['move'] = dict(axis=axis, **execute(xy,z,config,value))

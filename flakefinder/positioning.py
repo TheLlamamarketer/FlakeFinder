@@ -52,7 +52,7 @@ def move(xy,z,config,axes,relative=False,cancelled=lambda:False):
                         raise ValueError('Check finite mm targets')
                     continue
                 if not limits or not all(limits[0]<=v<=limits[1] for v in (target[key],start[key])):
-                    raise ValueError(f'{key} outside {limits}. Check the configured travel limits')
+                    raise ValueError(f'{key} outside {limits}. Check the configured travel bounds')
         if 'z_um' in axes:
             z.check(target['z_um'])
             raw=(target['z_um']-start['z_um'])*config['scale']
@@ -147,6 +147,14 @@ def execute(xy,z,config,request):
         if any(saved[k]!=current[k] for k in ('rotation','rotation_unit')):
             raise ValueError('Restore saved rotation before returning')
         request['axes']={k:saved[k] for k in ('x_mm','y_mm','z_um')}
+    if 'z_um' in request['axes'] and not config['z_bounds']:
+        from .stage_settings import context,load
+        pose=position(xy,z)
+        limits=load(context(config,slot,pose['rotation'],pose['rotation_unit']))
+        if not limits:
+            raise ValueError("Set the current objective's interval once using position --remember-z --z-bounds MIN MAX")
+        config=dict(config,z_bounds=limits)
+
     if lens==100 and 'z_um' in request['axes']:
         requested=request['axes']['z_um']
         if requested!=(0 if request.get('relative') else z.position()):
@@ -162,6 +170,7 @@ def main(argv):
     p.add_argument('action',choices=['position','move','move-relative'])
     for k in ('x-mm','y-mm','z-um','dx-um','dy-um','dz-um'):
         p.add_argument('--'+k,type=float)
+    p.add_argument('--remember-z',action='store_true')
     p.add_argument('--save')
     p.add_argument('--return-name')
     p.add_argument('--revisit',nargs=3,metavar=('FOLDER','ID','CURRENT_MOUNT'))
@@ -174,6 +183,8 @@ def main(argv):
     if socket.gethostname().casefold()!='bolotin18':
         raise RuntimeError("Live positioning is disabled outside BOLOTIN18")
     relative=args.action=='move-relative'
+    if args.remember_z and (args.action!='position' or not args.z_bounds):
+        p.error('Use position --remember-z with --z-bounds LOW HIGH')
     axes={}
     for k in 'xyz':
         a=getattr(args,k+('_um' if k=='z' else '_mm'))
@@ -197,7 +208,7 @@ def main(argv):
     args.xy_step_mm=.05
     args.z_step_um=1.
     cfg=options(args,default_z=True)
-    cfg.update(direct_cli=True,read_xy=True,read_rotation=True)
+    cfg.update(direct_cli=True,read_xy=True,read_rotation=True,objective_switch=True)
     ctx=get_context('spawn')
     cfg['cancel']=ctx.Event()
     parent,child=ctx.Pipe()
@@ -208,6 +219,11 @@ def main(argv):
         parent.send('read')
         result=parent.recv()
         print(json.dumps(result,default=str))
+        if args.remember_z:
+            from .stage_settings import context,store
+            if result['motion_fault'] or result['z'] is None or not args.z_bounds[0]<=result['z']<=args.z_bounds[1]:
+                raise RuntimeError('Check initial feedback and focus range')
+            store(context(cfg,result['objective_slot'],result['rotation_native'],result['rotary_dim_code']),args.z_bounds)
         if args.action!='position':
             if result['motion_fault']:
                 raise RuntimeError(result['errors'])
