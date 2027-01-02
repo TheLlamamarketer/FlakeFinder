@@ -70,6 +70,14 @@ def analyze(index, group, replay, cfg, matrix, meta, gain, methods, polygon):
         return info,[],None,None
     image=None
     settings=[]
+    if len(group)==2 and replay is not None and hasattr(replay,'document') and 'tiles' in replay.document:
+        tile=replay.document['tiles'][index]
+        storage=tile.get('storage') or tile.get('averaging') or {}
+        if isinstance(storage,dict) and (storage.get('analysis')=='first_native_only' or
+                storage.get('status')=='originals_kept'):
+            info['errors'].append('Rejected pair: analyzing first native frame only')
+            info['excluded_sources']=[str(group[1].path)]
+            group=group[:1]
     for f in group:
         path=getattr(f,'path',f)
         info['sources'].append(str(path) if path else getattr(f,'reference',None))
@@ -136,7 +144,7 @@ def analyze(index, group, replay, cfg, matrix, meta, gain, methods, polygon):
         info['background_fraction']=support
         for row,pts in candidates:
             row.update(field=index,method=method)
-            row['review_only']=not calibrated or len(group)!=info['frames']
+            row['review_only']=bool(info.get('excluded_sources')) or not calibrated or len(group)!=info['frames']
             row['source_indices']=[v.index if not isinstance(v,Path) else 0 for v in group]
             if info['frames']<len(group):
                 row['partial']=True

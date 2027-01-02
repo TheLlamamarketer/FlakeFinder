@@ -32,7 +32,13 @@ class Delivery:
         self.trace=[]
 
     def normalize(self,metadata):
-        return json.loads(json.dumps(dict(self.settings,**metadata,objective=self.objective,
+        current=profile(dict(metadata=metadata,illumination=self.illumination,optics=self.optics))
+        delivered={**metadata,**current}
+        scene=current.get('processing',{}).get('scene',metadata.get('scene'))
+        if metadata.get('scene',scene)!=scene:
+            raise RuntimeError('Top-level scene disagrees with delivered camera bytes')
+        delivered['scene']=scene
+        return json.loads(json.dumps(dict(delivered,objective=self.objective,
                                           aperture_mm=self.optics.get('aperture_mm')),allow_nan=False))
 
     def accept(self,frame,kind,pose):
@@ -81,11 +87,14 @@ class Delivery:
 
 
 def bind(camera,z,pose,verify,stage,*,window,seed,objective,illumination,area,overlap,
-         expected_mount,folder,calibration,count,level,stack):
+         expected_mount,folder,calibration,count,level,stack,scene=80):
     '''Use only the controllers yielded by the existing optical research context.'''
     if not 1<=count<=8 or level not in (1,5):
         raise ValueError('Check burst size and TIFF compression')
     start=pose()
+    expected_mount=dict(expected_mount)
+    expected_mount.setdefault('rotation_unit',start['stage_rotation_unit_code'])
+    expected_mount.setdefault('rotation',start['stage_rotation_deg'])
     slot=verify()[0]
     optics=mosaic.imaging_optics(z.owner)
     if not optics or optics['observation_mode']!=1:
@@ -109,7 +118,7 @@ def bind(camera,z,pose,verify,stage,*,window,seed,objective,illumination,area,ov
     if (start['stage_rotation_unit_code']!=expected_mount['rotation_unit'] or
             abs(start['stage_rotation_deg']-expected_mount['rotation'])>.02):
         raise RuntimeError('Current rotation differs from the mounting')
-    initial=mosaic.first_scene_frame(camera,80)
+    initial=mosaic.first_scene_frame(camera,scene)
     initial=mosaic.verified_exposure(camera,initial.metadata['exposure_us'],initial=initial)
     if list(initial.pixels.shape[1::-1])!=list(mosaic.FRAME_WH):
         raise RuntimeError('Choose the calibrated full frame')
@@ -171,11 +180,17 @@ def bind(camera,z,pose,verify,stage,*,window,seed,objective,illumination,area,ov
 def run_owned(folder,args,mount,area,window,camera,z,pose,verify,stage):
     from flakefinder.detection.catalogue import load_profile
     from .single_scan import settings
+    cfg=load_profile(args.profile)
+    desired=cfg.acquisition.get('scene')
+    selected=args.scene if args.scene is not None else (desired if desired is not None else 80)
+    if type(selected)!=int or not 0<=selected<=255 or (desired is not None and desired!=selected):
+        raise ValueError('Select the calibrated detector scene')
     with ExitStack() as stack:
         source=bind(camera,z,pose,verify,stage,window=window,seed=args.seed,objective=args.objective,
                     illumination='bf',area=area,overlap=args.overlap,expected_mount=mount,folder=folder,
-                    calibration=args.calibration,count=args.frames,level=args.tiff_level,stack=stack)
-        cfg=load_profile(args.profile)
+                    calibration=args.calibration,count=args.frames,level=args.tiff_level,stack=stack,scene=selected)
+        if source.delivery.expected.get('scene')!=selected:
+            raise RuntimeError('Camera delivered a different scene')
         if (cfg.references or cfg.flat) and (cfg.aperture_mm is None or
                 not cfg.compatible(source.delivery.expected)):
             raise ValueError('Selected detector profile is incompatible with delivered settings')
@@ -195,8 +210,10 @@ def run_owned(folder,args,mount,area,window,camera,z,pose,verify,stage):
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--campaign',required=True)
-    p.add_argument('--mount',required=True)
+    p.add_argument('--campaign')
+    p.add_argument('--travel',type=float,nargs=4,metavar=('XMIN','XMAX','YMIN','YMAX'))
+    p.add_argument('--scene',type=int,choices=range(256),metavar='CODE')
+    p.add_argument('--mount',required=True,help='Fresh sample label or existing campaign mounting name')
     p.add_argument('--objective',choices=(20,50,100),type=int,required=True)
     region=p.add_mutually_exclusive_group(required=True)
     region.add_argument('--area',type=json.loads,help='Absolute stage XY mm corners or polygon')
@@ -213,10 +230,23 @@ def main(argv=None):
     args=p.parse_args(argv)
     if not attended() or socket.gethostname().casefold()!='bolotin18':
         raise PermissionError('Use the microscope service for attended acquisition')
-    mount=mosaic.active_mount(args.campaign,args.mount)
+    if args.travel:
+        if args.campaign:
+            p.error('Choose an existing campaign or explicit scan travel')
+        limits=np.asarray(args.travel).reshape(2,2)
+        if not np.isfinite(limits).all() or np.any(limits[:,0]>=limits[:,1]):
+            p.error('Check scan travel in mm')
+        from uuid import uuid4
+        mount=dict(id=f'{args.mount}-{uuid4().hex}',name=args.mount,xy_bounds_mm=limits.tolist())
+    elif args.campaign:
+        mount=mosaic.active_mount(args.campaign,args.mount)
+    else:
+        p.error('Provide --travel for a new sample or --campaign for a saved mounting')
     if args.corners:
         from flakefinder.positioning import named
         poses=[named(k) for k in args.corners]
+        mount.setdefault('rotation_unit',poses[0]['rotation_unit'])
+        mount.setdefault('rotation',poses[0]['rotation'])
         if any(r['rotation_unit']!=mount['rotation_unit'] or abs(r['rotation']-mount['rotation'])>.02
                for r in poses):
             p.error('Stage rotation differs from the two recorded corners')

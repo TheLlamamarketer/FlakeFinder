@@ -204,6 +204,11 @@ def scan(source,out,*,profile='generic',seed=50.,window=(45.,55.),step=.5,model=
         info,items,thumb,mask=item
         reading=json.loads((out/f'site-{i}.json').read_bytes())
         info['focus']=reading['focus']
+        info['storage']=reading.get('storage')
+        if reading.get('detection_input'):
+            info['errors'].append(reading['detection_input'])
+            for row in items:
+                row['review_only']=True
         info['products']=reading.get('products',[])
         info['quality_issue']=reading.get('quality_issue')
         info['xy_stage_mm']=reading['xy']
@@ -367,8 +372,13 @@ def scan(source,out,*,profile='generic',seed=50.,window=(45.,55.),step=.5,model=
                 group=source.begin(i,xy)
             elif source.live and i in writes:
                 writes[i][0].result()
+                # Preserve both originals in the site journal. Rejected pairs use a single native observation.
+                assets=entry['products']
+                if len(assets)==2:
+                    assets=assets[:1]
+                    entry['detection_input']='first original; pair not accepted for averaging'
                 group=[SimpleNamespace(path=out/item['file'],index=j,xy_mm=xy,z_um=entry['z'],
-                                       metadata=item['metadata']) for j,item in enumerate(entry['products'])]
+                                       metadata=item['metadata']) for j,item in enumerate(assets)]
                 surface.observe(*xy,entry['focus'])
             elif entry.get('file'):
                 path=out/entry['file']
@@ -393,6 +403,9 @@ def scan(source,out,*,profile='generic',seed=50.,window=(45.,55.),step=.5,model=
         for i,value in queue.close():
             publish(i,value)
     reports.sort(key=lambda t:t['field'])
+    # Replay visits the journal in field order. Acquisition order can differ for anchors.
+    thumbs.sort(key=lambda t:t[0]['field'])
+    rows.sort(key=lambda row:row['field'])
     register(thumbs,rows,matrix)
     from flakefinder.detection.overlap import union_masks
     merged=union_masks(rows,cfg.binning*np.sqrt(abs(np.linalg.det(matrix))))
@@ -409,7 +422,7 @@ def scan(source,out,*,profile='generic',seed=50.,window=(45.,55.),step=.5,model=
             assets=site.get('products',[])
             tiles.append(dict(id=str(r['field']),actual=dict(stage_mm=site['xy'],z_um=site['z']),
                               images=[v['file'] for v in assets],frames=[v['metadata'] for v in assets],
-                              focus_state=r['focus_state']))
+                              storage=site.get('storage'),focus_state=r['focus_state']))
         persist(out,'run',dict(status=status,tiles=tiles,mounting_id=source.metadata['mounting']['id'],
                 plan=dict(pixel_to_stage_um=matrix.tolist(),profile=source.metadata,
                           recipe=dict(objective=source.metadata.get('objective')))))
@@ -427,6 +440,8 @@ def store_landing(folder,key,entry,frames,meta):
     names,settings,averaging=save_scan_tile(folder,frames,dict(average=len(frames)==2,
             zstd_level=meta['zstd_level']),stem=f'{key}-{time.time_ns()}')
     entry['products']=[dict(file=name,metadata=setting) for name,setting in zip(names,settings,strict=True)]
+    if len(frames)==2 and len(names)==2:
+        averaging['analysis']='first_native_only'
     entry['storage']=averaging
     entry['file']=names[0]
 

@@ -284,3 +284,91 @@ def test_interrupt_before_focus(rig,tmp_path):
     hw,s=rig
     report=single.scan(s,tmp_path,attended=True,seed=50.,window=(45.,55.),stop=lambda:True)
     assert report['status']=='cancelled' and not hw.commands and hw.n==1
+
+
+def test_new_sample_multifield_owned_scan(tmp_path,monkeypatch,rig):
+    from flakefinder.detection.catalogue import run
+    from flakefinder.hardware import camera
+    from flakefinder.calibration import objective_review
+    from contextlib import contextmanager
+    import inspect,re
+    hw,_=rig
+    # Exercise SDK byte decoding and the production guard, with no synthetic top-level scene.
+    monkeypatch.setattr(live,'profile',objective_review.profile)
+    monkeypatch.setattr(live,'verify_profile',objective_review.verify_profile)
+    from flakefinder.hardware.camera import ConstantSettings
+    # The fixture replaces this symbol in the mosaic module, not in the driver.
+    monkeypatch.setattr(live.mosaic,'ConstantSettings',ConstantSettings)
+    raw=bytearray(512)
+    raw[99]=16
+    hw.settings={k:0 for k in objective_review.PROFILE_KEYS}
+    hw.settings.update(exposure_mode=2,trigger_mode=0,exposure_us=5000,gain=2,width=256,height=192,
+                       sdk_image_info_hex=raw.hex())
+    first=hw.fresh_frame()
+    cfg=objective_review.profile(dict(metadata=first.metadata,illumination='bf'))
+    assert cfg['processing']['scene']==16
+    cfg={k:v for k,v in cfg.items() if v is not None}
+    from flakefinder.detection.discovery import Profile
+    from dataclasses import asdict
+    calibration=Profile(acquisition=dict(cfg,scene=16,objective=20),aperture_mm=2.4)
+    profile=tmp_path/'detector.json'
+    profile.write_text(json.dumps(asdict(calibration)))
+    @contextmanager
+    def owned(*a,**kw):
+        yield hw,hw,hw.pose,hw.verify,hw
+    requested=[]
+    def select(camera,scene):
+        requested.append(scene)
+        return camera.fresh_frame()
+    monkeypatch.setattr(live.mosaic,'first_scene_frame',select)
+    monkeypatch.setattr(live.mosaic.research,'instruments',owned)
+    monkeypatch.setattr(live.mosaic,'active_mount',lambda *a: pytest.fail('must not need a research mounting'))
+    monkeypatch.setattr(live,'attended',lambda:True)
+    monkeypatch.setattr(live.socket,'gethostname',lambda:re.search("casefold\\(\\)!='([^']+)'",inspect.getsource(live.main))[1])
+    monkeypatch.setattr(live,'run_directory',lambda:tmp_path)
+    hw.z=51.5
+    hw.ctx[1][60:119,90:162]=[68,118,110]
+    native=hw.fresh_frame
+    def drift(*a,**kw):
+        f=native()
+        # A local step following the first field must trigger unscheduled autofocus.
+        target=52.5 if hw.xy[0]>1.04 else 51.5
+        f.pixels=hw.image.read((0,hw.ctx[1],target),hw.z)[1]
+        return f
+    hw.fresh_frame=hw.next_frame=drift
+    live.main(['--travel','0','5','0','5','--mount','fresh','--objective','20',
+               '--area','[[0.95,1.99],[1.09,2.01]]','--seed','51.5','--window','45','55',
+               '--anchors','1','--step','0.5','--frequency','0','--frames','2',
+               '--policy','record','--profile',str(profile)])
+    out=tmp_path/'sample'
+    assert requested==[16]
+    deliveries=[json.loads(line) for line in (out/'deliveries.jsonl').read_text().splitlines()]
+    assert all(event['metadata']['scene']==16 and event['metadata']['processing']['scene']==16
+               for event in deliveries)
+    assert all('sdk_image_info_hex' in event['metadata'] for event in deliveries)
+    reports=json.loads((out/'fields.json').read_bytes())
+    assert len(reports)==3 and all(r['calibrated'] for r in reports)
+    assert {r['focus_state'] for r in reports}=={'measured','predicted'}
+    assert any(r['focus']['trigger']=='prediction' for r in reports)
+    assert any(r['focus'].get('assessment') and r['focus']['trigger']!='prediction'
+               and r['focus']['accepted'] for r in reports)
+    current=json.loads((out/'candidates.json').read_bytes())
+    assert current
+    run(out/'run.json',profile,tmp_path/'reanalysis')
+    replay=json.loads((tmp_path/'reanalysis'/'candidates.json').read_bytes())
+    assert [(r['field'],r['bbox_px']) for r in current]==[(r['field'],r['bbox_px']) for r in replay]
+
+
+def test_rejected_pair_originals_not_averaged(rig,tmp_path,monkeypatch):
+    stage,source=rig
+    import flakefinder.workflows.predicted_raster as raster
+    monkeypatch.setattr(raster,'pair_quality',lambda *a:dict(stable=False))
+    single.scan(source,tmp_path,attended=True,seed=50.,window=(45.,55.),anchors=1,policy='record')
+    entry=json.loads((tmp_path/'site-0.json').read_bytes())
+    assert len(entry['products'])==2
+    assert entry['storage']['analysis']=='first_native_only'
+    assert json.loads((tmp_path/'fields.json').read_bytes())[0]['frames']==1
+    from flakefinder.detection.catalogue import run
+    run(tmp_path/'run.json','generic',tmp_path/'rerun')
+    field=json.loads((tmp_path/'rerun'/'fields.json').read_bytes())[0]
+    assert field['frames']==1 and field['excluded_sources']
