@@ -22,6 +22,11 @@ def brenner(image):
     return float(np.mean((g[:, 2:] - g[:, :-2]) ** 2))
 
 
+def log1(image):
+    from .log_backends import grayscale_energy
+    return grayscale_energy(gray(image),1)
+
+
 METRICS = {"tenengrad": tenengrad, "laplacian": laplacian, "brenner": brenner}
 
 
@@ -33,7 +38,7 @@ def register_metric(name, function):
 
 
 def score(image, metric="tenengrad"):
-    value = float(METRICS[metric](image))
+    value = float(log1(image) if metric=="log1" else METRICS[metric](image))
     if not np.isfinite(value) or value < 0:
         raise ValueError("Focus metric returned an invalid score")
     return value

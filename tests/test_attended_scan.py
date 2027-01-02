@@ -141,6 +141,9 @@ def test_saved_scope(tmp_path):
     store(scope,[20,24],path)
     assert load(scope,path)==(20,24)
     assert load(dict(scope,slot=4),path) is None
+    store(dict(scope,slot=4),[10,12],path)
+    assert load(scope,path)==(20,24)
+    assert load(dict(scope,slot=4),path)==(10,12)
     assert load(dict(scope,rotation=64.),path) is None
 
 
@@ -372,3 +375,90 @@ def test_rejected_pair_originals_not_averaged(rig,tmp_path,monkeypatch):
     run(tmp_path/'run.json','generic',tmp_path/'rerun')
     field=json.loads((tmp_path/'rerun'/'fields.json').read_bytes())[0]
     assert field['frames']==1 and field['excluded_sources']
+
+def test_current_focus(rig):
+    from flakefinder.workflows.autofocus import focus_here
+    hw,_=rig
+    hw.z=53.
+    result=focus_here(hw,hw,hw.pose,hw.verify,z_bounds=(45,55),frames=2)
+    assert result['accepted'] and hw.z==result['final_um']
+    assert result['frames']==1+2*result['images']
+    assert hw.xy==[1.,2.]
+
+
+def test_focus_diagnostics_and_faults(rig):
+    from flakefinder.workflows.autofocus import focus_here
+    hw,_=rig
+    def focus(**options):
+        return focus_here(hw,hw,hw.pose,hw.verify,z_bounds=(45,55),**options)
+    with pytest.raises(ValueError):
+        focus(roi=(0,0,500,500))
+    hw.z=53.
+    result=focus(diagnostic=True,return_start=True,roi=(10,10,200,160))
+    assert result['accepted'] and hw.z==53.
+    assert result['images']==9
+    hw.z=47.
+    assert not focus()['accepted'] and hw.z==47.
+    hw.freeze=True
+    with pytest.raises(RuntimeError):
+        focus()
+
+
+def test_fresh_microscope_book(tmp_path,monkeypatch):
+    from flakefinder import positioning as pos,stage_settings as settings
+    monkeypatch.setattr(pos,'BOOK',tmp_path/'positions.json')
+    monkeypatch.setattr(settings,'SETTINGS',tmp_path/'limits.json')
+    assert pos.catalogue()=={}
+    pos.manage(['mount','slide'])
+    r=dict(xy=[2.,3.],z=49.,objective_slot=1,objective_slots={1:20},
+           rotation_native=1.,rotary_dim_code=3)
+    pos.named('a',pos.snapshot(r))
+    pos.manage(['rename','a','b'])
+    pos.named('b',pos.snapshot(dict(r,z=51.)),action='update')
+    saved=pos.named('b')
+    assert saved['sample']=='slide' and saved['timestamp']
+    assert pos.saved_axes(saved,saved,1,20,'z')==dict(z_um=51.)
+    assert pos.saved_axes(saved,saved,2,50,'xy')==dict(x_mm=2.,y_mm=3.)
+    with pytest.raises(ValueError):
+        pos.saved_axes(saved,saved,2,50,'xyz')
+    pos.manage(['mount','slide'])
+    with pytest.raises(ValueError):
+        pos.saved_axes(saved,saved,1,20,'z')
+    pos.manage(['delete','b'])
+    assert pos.catalogue()=={}
+    key=settings.instrument_key(20,1,(200,300),dict(aperture_mm=2.4))
+    matrix=tmp_path/'cal.json'
+    matrix.write_text('{}')
+    settings.remember_instrument(key,matrix,dict(scene=80,serial='simulated'))
+    assert settings.instrument_profile(key)['camera']['scene']==80
+    assert settings.instrument_profile(settings.instrument_key(50,2,(200,300),{}))=={}
+    matrix.write_text('changed')
+    with pytest.raises(ValueError):
+        settings.instrument_profile(key)
+
+
+def test_viewer_releases_preview_before_focus(rig,monkeypatch):
+    from unittest.mock import Mock
+    from contextlib import nullcontext
+    pytest.importorskip('PyQt6')
+    from flakefinder.ui.live_qt_view import Viewer
+    from flakefinder.ui import live_qt_view as qt
+    hw,_=rig
+    hw.z=53.
+    viewer=Mock()
+    viewer.args.z_bounds=(45,55)
+    viewer.stage.config={'auto_limits':False}
+    viewer.process.exitcode=0
+    viewer.metric.currentText.return_value='log1'
+    old=viewer.stage
+    def open_focus(*a,**kw):
+        old.close.assert_called_once()
+        assert viewer.stage is None
+        return nullcontext((hw,hw,hw.pose,hw.verify,hw))
+    monkeypatch.setattr(live.mosaic.research,'instruments',open_focus)
+    monkeypatch.setattr(qt,'open_stage',lambda *a,**kw:old)
+    Viewer.focus_between_sessions(viewer)
+    assert viewer.stage is old
+    assert viewer.evidence.log.call_args.kwargs['accepted']
+    assert viewer.evidence.log.call_args.kwargs['final_um']==hw.z
+    viewer.timer.start.assert_called_once()

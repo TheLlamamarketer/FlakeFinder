@@ -47,7 +47,7 @@ def parser():
     p.add_argument("--index",type=int)
     p.add_argument("--timeout",type=float,default=10)
     p.add_argument("--roi-size",type=int,default=256)
-    p.add_argument("--metric",choices=("tenengrad","laplacian","brenner"),default="tenengrad")
+    p.add_argument("--metric",choices=("log1","tenengrad","laplacian","brenner"),default="log1")
     p = commands.add_parser("rotate-stage", help="Read or move the Tango rotary axis")
     p.add_argument("--xy-port",default="COM7")
     p.add_argument("--xy-baud",type=int,default=9600)

@@ -171,6 +171,7 @@ def bind(camera,z,pose,verify,stage,*,window,seed,objective,illumination,area,ov
         return camera_frame(ctx,delivery.kind)
     source=instrument(sites,measured,stage=stage,focus=z,camera=trigger,verify=locked,
                       translate=translate,metadata=metadata,identity=identity,window=window)
+    source.calibration=reference
     source.delivery=delivery
     source.before_focus=lambda goal:intent('z',target_um=goal)
     source.checkpoint=locked
@@ -181,19 +182,31 @@ def run_owned(folder,args,mount,area,window,camera,z,pose,verify,stage):
     from flakefinder.detection.catalogue import load_profile
     from .single_scan import settings
     cfg=load_profile(args.profile)
+    from flakefinder.stage_settings import instrument_key,instrument_profile,remember_instrument
+    key=instrument_key(args.objective,verify()[0],mosaic.FRAME_WH,mosaic.imaging_optics(z.owner))
+    previous=instrument_profile(key) if args.calibration is None else {}
+    path=args.calibration or (Path(previous['calibration']) if previous else None)
     desired=cfg.acquisition.get('scene')
-    selected=args.scene if args.scene is not None else (desired if desired is not None else 80)
+    selected=args.scene if args.scene is not None else (desired if desired is not None else previous.get('camera',{}).get('scene',80))
     if type(selected)!=int or not 0<=selected<=255 or (desired is not None and desired!=selected):
         raise ValueError('Select the calibrated detector scene')
     with ExitStack() as stack:
         source=bind(camera,z,pose,verify,stage,window=window,seed=args.seed,objective=args.objective,
                     illumination='bf',area=area,overlap=args.overlap,expected_mount=mount,folder=folder,
-                    calibration=args.calibration,count=args.frames,level=args.tiff_level,stack=stack,scene=selected)
+                    calibration=path,count=args.frames,level=args.tiff_level,stack=stack,scene=selected)
         if source.delivery.expected.get('scene')!=selected:
             raise RuntimeError('Camera delivered a different scene')
         if (cfg.references or cfg.flat) and (cfg.aperture_mm is None or
                 not cfg.compatible(source.delivery.expected)):
             raise ValueError('Selected detector profile is incompatible with delivered settings')
+        if key!=instrument_key(args.objective,verify()[0],mosaic.FRAME_WH,mosaic.imaging_optics(z.owner)):
+            raise RuntimeError('Objective or optics changed during setup. Restore the selected objective.')
+        current=source.delivery.expected
+        if previous and any(previous['camera'].get(k)!=current.get(k) for k in
+                            ('serial','device_serial','mode','color','width','height','roi_top','roi_left')):
+            raise ValueError('Camera identity or geometry changed. Select --calibration for this camera.')
+        if (current.get('serial') or current.get('device_serial')) and Path(source.calibration).is_file():
+            remember_instrument(key,source.calibration,current)
         def interrupted():
             checkpoint('before scan increment')
             return (folder/'CANCEL').exists()
@@ -245,6 +258,9 @@ def main(argv=None):
     if args.corners:
         from flakefinder.positioning import named
         poses=[named(k) for k in args.corners]
+        from flakefinder.positioning import mounting
+        if any('mount_id' in r and r['mount_id']!=mounting()['mount_id'] for r in poses):
+            p.error('Corners belong to another mounting. Record both current corners or use --area.')
         mount.setdefault('rotation_unit',poses[0]['rotation_unit'])
         mount.setdefault('rotation',poses[0]['rotation'])
         if any(r['rotation_unit']!=mount['rotation_unit'] or abs(r['rotation']-mount['rotation'])>.02

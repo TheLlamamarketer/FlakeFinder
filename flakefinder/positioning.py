@@ -11,19 +11,94 @@ from flakefinder.hardware.z_diagnostics import read_property
 BOOK = Path.home()/'.flakefinder'/'positions.json'
 
 
-def named(name, pose=None, book=BOOK):
+def write_local(path, data):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix('.tmp')
+    tmp.write_bytes(json.dumps(data,indent=2,allow_nan=False).encode())
+    tmp.replace(path)
+
+
+def mounting(sample=None):
+    from uuid import uuid4
+    path=BOOK.with_name('mount.json')
+    if sample is None and path.exists():
+        return json.loads(path.read_bytes())
+    if sample is not None and not sample.strip():
+        raise ValueError('Enter a nonempty sample name')
+    record=dict(sample=sample,mount_id=uuid4().hex if sample else None)
+    write_local(path,record)
+    return record
+
+
+def catalogue():
+    return json.loads(BOOK.read_bytes()) if BOOK.exists() else {}
+
+
+def named(name, pose=None, book=None, *, action=None, new=None):
+    book=BOOK if book is None else book
     entries=json.loads(book.read_bytes()) if book.exists() else {}
-    if pose is None:
+    if action=='update' and pose is None:
+        raise ValueError('Update requires measured coordinates')
+    if pose is None or action=='update':
         if name not in entries:
             raise ValueError(f'No position {name!r}. Save it first.')
-        return entries[name]
-    if not name.strip() or name in entries:
-        raise ValueError('Choose a new nonempty position name')
-    entries[name]=pose
-    book.parent.mkdir(parents=True,exist_ok=True)
-    tmp=book.with_suffix('.tmp')
-    tmp.write_text(json.dumps(entries,indent=2,allow_nan=False))
-    tmp.replace(book)
+        if action is None:
+            return entries[name]
+        if action=='rename':
+            if not new or not new.strip() or new in entries:
+                raise ValueError('Choose a new nonempty position name')
+            entries[new]=entries.pop(name)
+        elif action=='delete':
+            del entries[name]
+        elif action=='update':
+            entries[name]=pose
+        else:
+            raise ValueError('Choose rename, delete or update')
+    else:
+        if not name.strip() or name in entries:
+            raise ValueError('Choose a new nonempty position name')
+        entries[name]=pose
+    write_local(book,entries)
+
+
+def snapshot(r):
+    from datetime import datetime, timezone
+    slot=r['objective_slot']
+    mag=r['objective_slots'].get(slot)
+    if mag is None or None in (r['z'],r['rotation_native'],r['rotary_dim_code'],slot) or r['xy'] is None:
+        raise ValueError('Restore XYZ, rotation and objective readback before saving')
+    return dict(x_mm=r['xy'][0],y_mm=r['xy'][1],z_um=r['z'],rotation=r['rotation_native'],
+                rotation_unit=r['rotary_dim_code'],slot=slot,objective=mag,
+                timestamp=datetime.now(timezone.utc).isoformat(),**mounting())
+
+
+def saved_axes(saved,current,slot,lens,which):
+    if any(saved[k]!=current[k] for k in ('rotation','rotation_unit')):
+        raise ValueError('Restore saved rotation before returning')
+    if which not in ('xy','z','xyz'):
+        raise ValueError('Choose xy, z or xyz')
+    if 'z' in which and (saved.get('slot')!=slot or saved.get('objective')!=lens or
+                         'mount_id' not in saved or saved['mount_id']!=mounting()['mount_id']):
+        raise ValueError('Objective or mounting differs. Return with --only xy and refocus.')
+    return {k:saved[k] for k in ('x_mm','y_mm','z_um') if k[0] in which}
+
+
+def manage(argv):
+    p=argparse.ArgumentParser(prog='ff positions')
+    sub=p.add_subparsers(dest='operation',required=True)
+    sub.add_parser('list')
+    for action in ('rename','delete','mount'):
+        cmd=sub.add_parser(action)
+        cmd.add_argument('name')
+        if action=='rename':
+            cmd.add_argument('new')
+    args=p.parse_args(argv)
+    if args.operation=='mount':
+        print(json.dumps(mounting(args.name)))
+    elif args.operation=='list':
+        print(json.dumps(catalogue(),indent=2))
+    else:
+        named(args.name,action=args.operation,new=getattr(args,'new',None))
 
 
 def position(xy,z):
@@ -144,9 +219,7 @@ def execute(xy,z,config,request):
     if request.get('return_name'):
         saved=named(request['return_name'])
         current=position(xy,z)
-        if any(saved[k]!=current[k] for k in ('rotation','rotation_unit')):
-            raise ValueError('Restore saved rotation before returning')
-        request['axes']={k:saved[k] for k in ('x_mm','y_mm','z_um')}
+        request['axes']=saved_axes(saved,current,slot,lens,request.get('only','xyz'))
     if 'z_um' in request['axes'] and not config['z_bounds']:
         from .stage_settings import context,load
         pose=position(xy,z)
@@ -164,6 +237,8 @@ def execute(xy,z,config,request):
 
 
 def main(argv):
+    if argv and argv[0]=='positions':
+        return manage(argv[1:])
     from .ui.viewer_stage import options, worker
     from multiprocessing import get_context
     p=argparse.ArgumentParser()
@@ -171,7 +246,11 @@ def main(argv):
     for k in ('x-mm','y-mm','z-um','dx-um','dy-um','dz-um'):
         p.add_argument('--'+k,type=float)
     p.add_argument('--remember-z',action='store_true')
-    p.add_argument('--save')
+    group=p.add_mutually_exclusive_group()
+    group.add_argument('--save')
+    group.add_argument('--update')
+    p.add_argument('--only',choices=['xy','z','xyz'])
+    p.add_argument('--autofocus',action='store_true')
     p.add_argument('--return-name')
     p.add_argument('--revisit',nargs=3,metavar=('FOLDER','ID','CURRENT_MOUNT'))
     p.add_argument('--xy-bounds',type=float,nargs=4)
@@ -179,6 +258,10 @@ def main(argv):
     p.add_argument('--xy-port',default='COM7')
     p.add_argument('--xy-baud',type=int,default=9600)
     args=p.parse_args(argv)
+    if args.only and not args.return_name:
+        p.error('Use --only with --return-name')
+    if (args.save or args.update) and args.action!='position':
+        p.error('Use position --save or position --update after arrival')
     import socket
     if socket.gethostname().casefold()!='bolotin18':
         raise RuntimeError("Live positioning is disabled outside BOLOTIN18")
@@ -227,16 +310,13 @@ def main(argv):
         if args.action!='position':
             if result['motion_fault']:
                 raise RuntimeError(result['errors'])
-            parent.send(('direct',dict(axes=axes,relative=relative,return_name=args.return_name,revisit=args.revisit)))
+            parent.send(('direct',dict(axes=axes,relative=relative,return_name=args.return_name,only=args.only or 'xyz',revisit=args.revisit)))
             result=parent.recv()
             print(json.dumps(result['move']))
             if 'error' in result['move']:
                 raise RuntimeError(result['move']['error'])
-        if args.save:
-            if result['xy'] is None or result['z'] is None or result['rotation_native'] is None:
-                raise ValueError('Restore complete readback to save a position')
-            named(args.save,dict(x_mm=result['xy'][0],y_mm=result['xy'][1],z_um=result['z'],
-                                 rotation=result['rotation_native'],rotation_unit=result['rotary_dim_code']))
+        if args.save or args.update:
+            named(args.save or args.update,snapshot(result),action='update' if args.update else None)
     except KeyboardInterrupt:
         cfg['cancel'].set()
         print('Cancel pending after active step. Use physical controller stop for immediate halt.')
@@ -248,3 +328,11 @@ def main(argv):
             pass
         proc.join(10)
         parent.close()
+
+    if args.autofocus:
+        if proc.is_alive() or proc.exitcode:
+            raise RuntimeError('Stage worker did not exit cleanly. Inspect stage before autofocus.')
+        if args.xy_port.upper()!='COM7' or args.xy_baud!=9600:
+            raise ValueError('Use the standard microscope port for autofocus')
+        from .workflows.autofocus import main as focus
+        return focus(['--z-bounds',*map(str,args.z_bounds)] if args.z_bounds else [])

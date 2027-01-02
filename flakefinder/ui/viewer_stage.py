@@ -35,18 +35,9 @@ def options(args, *, default_z=False):
     if objective_switch and backend == 'opencv':
         raise ValueError('Objective selection requires the PyQt6 viewer')
     xyz = getattr(args, 'xyz', False)
-    stored_scope=None
     xy_bounds = args.xy_bounds if jog else None
     z_bounds = getattr(args, 'z_bounds', None)
-    if default_z and not z_bounds:
-        from flakefinder.stage_settings import SETTINGS
-        if SETTINGS.is_file():
-            from flakefinder.stage_settings import load
-            import json
-            scope=json.loads(SETTINGS.read_bytes())['context']
-            if scope.get('port')==args.xy_port.upper():
-                z_bounds=load(scope)
-                stored_scope=scope
+    auto_limits=default_z and not z_bounds
     if not (default_z or jog or objective_switch or xyz or z_bounds or r_bounds):
         return None
     if jog and not (xy_bounds or z_bounds or default_z):
@@ -63,7 +54,7 @@ def options(args, *, default_z=False):
         scale = NIKON_Z_UNITS_PER_UM
         if not .05 <= args.z_step_um <= 1 or abs(round(args.z_step_um*scale)/scale-args.z_step_um) > .02:
             raise ValueError('Z jog must be 0.05..1 um and representable at the verified command scale')
-    return {'stored_scope':stored_scope,'manual_xy':bool(default_z and jog), 'xy_port': args.xy_port, 'xy_baud': args.xy_baud,
+    return {'auto_limits':auto_limits,'stored_scope':None,'manual_xy':bool(default_z and jog), 'xy_port': args.xy_port, 'xy_baud': args.xy_baud,
             'xy_bounds': xy_bounds, 'z_bounds': z_bounds,
             'xy_step': args.xy_step_mm, 'z_step': args.z_step_um,
             'scale': NIKON_Z_UNITS_PER_UM, 'objective_switch': objective_switch,
@@ -188,7 +179,7 @@ def worker(connection, config):
                     if axis not in ('z_target','objective','rotation','direct') and value not in (-1, 1):
                         raise RuntimeError('Jog disabled after a fault or invalid request')
                     if config.get('stored_scope') and axis in ('z','z_target','direct'):
-                        uses_z=axis!='direct' or 'z_um' in value.get('axes',{}) or value.get('return_name')
+                        uses_z=axis!='direct' or 'z_um' in value.get('axes',{}) or (value.get('return_name') and value.get('only')!='xy')
                         if uses_z:
                             from flakefinder.stage_settings import context,load
                             code=xy.rotation_unit_code()
@@ -282,6 +273,15 @@ def worker(connection, config):
                     motion_fault = True
             if config.get('record_optics') and result['objective_slot'] is not None and result['z'] is not None:
                 result['optics'] = imaging_optics(z.owner)
+            if config.get('auto_limits') and z is not None:
+                from flakefinder.stage_settings import context,load
+                scope=None
+                if None not in (result['objective_slot'],result['rotation_native'],result['rotary_dim_code']):
+                    scope=context(config,result['objective_slot'],result['rotation_native'],result['rotary_dim_code'])
+                bounds=load(scope) if scope else None
+                config.update(stored_scope=scope,z_bounds=bounds)
+                z.args.z_min,z.args.z_max=bounds or (None,None)
+                result['active_bounds']=bounds
             result['sampled_monotonic_s'] = time.monotonic()
             result['motion_fault'] = motion_fault
             try:

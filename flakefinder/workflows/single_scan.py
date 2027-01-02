@@ -135,7 +135,7 @@ def persist(out,name,value):
 
 
 def scan(source,out,*,profile='generic',seed=50.,window=(45.,55.),step=.5,model='local',
-         frequency=1,anchors=1,policy='skip',metric='tenengrad',recovery_steps=4,quality_ratio=.6,stop=lambda:False,paused=lambda:False,attended=False):
+         frequency=1,anchors=1,policy='skip',metric='log1',recovery_steps=4,quality_ratio=.6,stop=lambda:False,paused=lambda:False,attended=False):
     """begin returns a field handle. read and land return measured Z and a stable native RGB array."""
     if source.live and not attended:
         raise PermissionError('Use the instrument owner for attended acquisition')
@@ -450,7 +450,7 @@ def controls(p):
     p.add_argument('--frequency',type=int,default=1)
     p.add_argument('--model',choices=['constant','global','local','triangle'],default='local')
     p.add_argument('--policy',choices=['skip','record','stop'],default='skip')
-    p.add_argument('--metric',choices=['tenengrad','log1','log2','log4','R','G','B','fft'],default='tenengrad')
+    p.add_argument('--metric',choices=['tenengrad','log1','log2','log4','R','G','B','fft'],default='log1')
     p.add_argument('--anchors',type=int,default=1)
     p.add_argument('--step',type=float,default=.5)
     p.add_argument('--recovery-steps',type=int,choices=range(3,33),default=4)

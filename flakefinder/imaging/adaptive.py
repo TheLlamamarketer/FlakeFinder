@@ -62,7 +62,11 @@ def quality(image,metric='log1',boundary=None):
     def single(tile):
         if callable(metric):
             return metric(tile)
-        if metric in ('log1','log2','log4','fft','R','G','B','regional_median'):
+        if metric in ('log1','log2','log4'):
+            from .log_backends import grayscale_energy
+            from .images import gray
+            return grayscale_energy(gray(tile),int(metric[-1]))
+        if metric in ('fft','R','G','B','regional_median'):
             return dict(measures(tile))[metric]
         return score(tile,metric)
     tiles=[t for band in np.array_split(image,3) for t in np.array_split(band,3)]

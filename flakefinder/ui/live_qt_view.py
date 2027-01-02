@@ -465,7 +465,7 @@ class Viewer(QWidget):
         layout.addLayout(rotate_row)
         focus_row = QHBoxLayout()
         self.metric = QComboBox()
-        self.metric.addItems(list(METRICS))
+        self.metric.addItems(["log1", *METRICS])
         self.metric.setCurrentText(self.args.metric)
         self.metric.currentTextChanged.connect(self.reset_focus)
         self.metric.setAccessibleName("Focus metric")
@@ -556,6 +556,7 @@ class Viewer(QWidget):
         self.stage_reconnect_button = button("Reconnect stage", self.reconnect_stage, enabled=False)
         stage_actions.addWidget(self.rotation_button)
         stage_actions.addWidget(self.stage_reconnect_button)
+        stage_actions.addWidget(button("Autofocus", self.request_focus))
         stage_actions.addWidget(button("Go / save", self.direct_position))
         stage_actions.addWidget(button("Stop", self.stop_direct))
         layout.addLayout(stage_actions)
@@ -605,8 +606,72 @@ class Viewer(QWidget):
             self.stage.cancel.set()
             self.stage_text.setText("Cancel requested after current increment. Use controller stop for active travel.")
 
+    focus_pending = False
+    focus_after_move = False
+
+    def request_focus(self):
+        if (not self.camera_live() or not self.stage or not self.stage.ready('direct')
+                or self.stage.queued_jog or isinstance(self.stage.pending,tuple) or self.control_pending):
+            self.message.setText("Wait for live preview and idle stage with fresh feedback.")
+            return
+        if self.args.xy_port.upper()!='COM7' or self.args.xy_baud!=9600:
+            self.message.setText("Use the standard microscope stage port for autofocus.")
+            return
+        self.focus_pending = True
+        self.reconnect()
+
+    def focus_between_sessions(self):
+        # Both controller workers must release their handles before acquiring the stack.
+        from flakefinder.workflows.autofocus import focus_here, mosaic
+        self.focus_pending = False
+        self.timer.stop()
+        self.stage_automatic_limits = self.stage.config.get("auto_limits")
+        self.stage.close()
+        self.stage = None
+        try:
+            if self.process.exitcode:
+                raise RuntimeError("Preview failed to shut down cleanly. Reconnect first.")
+            with mosaic.research.instruments(None,with_camera=True,with_xy=True) as owned:
+                bounds = None if self.stage_automatic_limits else self.args.z_bounds
+                report = focus_here(*owned[:4],z_bounds=bounds,
+                                    metric=self.metric.currentText())
+            self.evidence.log("Autofocus", **report)
+            self.message.setText(f"Focus {report['final_um']:.2f} um, {report['frames']} frames, "
+                                 f"{report['elapsed_s']:.1f} s. {report['flags']}")
+        except Exception as exc:
+            self.message.setText(f"Autofocus stopped. Check position. {exc}")
+        finally:
+            if self.stage_automatic_limits:
+                self.args.z_bounds = None
+            self.stage = open_stage(self.context, self.args, self.evidence, default_z=True)
+            self.timer.start(25)
+
     def direct_position(self):
-        from flakefinder.positioning import named
+        from flakefinder.positioning import named, catalogue, snapshot, mounting
+        actions = ["Absolute","Relative","Copy","Save","Update","Return","Return + autofocus","List","Rename","Delete","New mounting"]
+        action, ok = QInputDialog.getItem(self, "Position", "Action", actions, 0, False)
+        if not ok:
+            return
+        try:
+            if action == "List":
+                QMessageBox.information(self,"Positions",str(catalogue()))
+                return
+            if action in ("Rename","Delete","New mounting"):
+                name, ok = QInputDialog.getText(self,action,"Sample name" if action=="New mounting" else "Position name")
+                if not ok:
+                    return
+                if action=="New mounting":
+                    mounting(name)
+                elif action=="Rename":
+                    new,ok=QInputDialog.getText(self,action,"New name")
+                    if ok:
+                        named(name,action='rename',new=new)
+                else:
+                    named(name,action='delete')
+                return
+        except (ValueError,OSError) as exc:
+            QMessageBox.warning(self,"Position",str(exc))
+            return
         if not self.stage or not self.stage.ready('direct'):
             QMessageBox.warning(self, "Position", "Wait for fresh stage feedback or reconnect.")
             return
@@ -616,22 +681,21 @@ class Viewer(QWidget):
             return
         pose = dict(x_mm=r['xy'][0], y_mm=r['xy'][1], z_um=r['z'],
                     rotation=r['rotation_native'], rotation_unit=r['rotary_dim_code'])
-        action, ok = QInputDialog.getItem(self, "Position", str(pose),
-                                         ["Absolute", "Relative", "Copy", "Save", "Return"], 0, False)
-        if not ok:
-            return
         if action == "Copy":
             QApplication.clipboard().setText(str(pose))
             return
         try:
-            if action in ("Save", "Return"):
+            if action in ("Save", "Update", "Return", "Return + autofocus"):
                 name, ok = QInputDialog.getText(self, action, "Position name")
                 if not ok:
                     return
-                if action == "Save":
-                    named(name, pose)
+                if action in ("Save","Update"):
+                    named(name,snapshot(r),action='update' if action=='Update' else None)
                     return
-                request = dict(return_name=name)
+                only,ok=QInputDialog.getItem(self,"Return","Axes",["xyz","xy","z"],0,False)
+                if not ok:
+                    return
+                request = dict(return_name=name,only=only)
             else:
                 relative = action == "Relative"
                 line, ok = QInputDialog.getText(self, action, "X, Y, Z (blank keeps axis). " +
@@ -646,6 +710,7 @@ class Viewer(QWidget):
                 request = dict(axes=axes,relative=relative)
             if not self.stage.queue_move('direct', request, self.camera_live()):
                 raise ValueError("Wait for a live camera and idle stage with fresh feedback")
+            self.focus_after_move = action == "Return + autofocus"
         except (ValueError, OSError) as exc:
             QMessageBox.warning(self, "Position", str(exc))
 
@@ -780,10 +845,16 @@ class Viewer(QWidget):
             lo, hi = map(float, value.split())
             new_args.z_bounds = [lo, hi]
             stage_options(new_args, default_z=True)
+            from flakefinder.stage_settings import context, store
+            r = self.stage.latest
+            scope = context(self.stage.config,r['objective_slot'],r['rotation_native'],r['rotary_dim_code'])
+            store(scope, new_args.z_bounds)
             self.set_z_slider_range(new_args)
         except ValueError as exc:
             self.message.setText(f"Z bounds not set: {exc}")
             return
+        # Reload by measured slot and rotation on the next stage read.
+        new_args.z_bounds = None
         self.args = new_args
         self.reconnect_stage()
 
@@ -1158,8 +1229,16 @@ class Viewer(QWidget):
         self.stage_text.setText(self.stage.tick(live, show_position=False))
         current = self.stage.latest
         if current is not previous and current:
+            if getattr(self.stage,"config",{}).get('auto_limits') is True and current.get('active_bounds') != self.args.z_bounds:
+                self.args.z_bounds = current.get('active_bounds')
+                self.stage.config['z_bounds'] = self.args.z_bounds
+                self.set_z_slider_range(self.args)
             self.observe_objective(current)
             move = current.get("move")
+            if move and move["axis"]=="direct" and self.focus_after_move is True:
+                self.focus_after_move = False
+                if move.get("actual") and not move.get("error") and not current.get('motion_fault'):
+                    self.request_focus()
             if move and move["axis"] in ("z", "z_target"):
                 self.last_z_move = move
         self.update_position_readback(current or {})
@@ -1294,6 +1373,8 @@ class Viewer(QWidget):
             alive = self.stop_overdue_camera(alive, now, self.restart_started)
             if not alive:
                 self.restarting = False
+                if self.focus_pending:
+                    self.focus_between_sessions()
                 self.reconnect()
             else:
                 self.set_status("Reconnecting", "Waiting for camera session to close")
